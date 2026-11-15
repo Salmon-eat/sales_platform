@@ -23,10 +23,10 @@ class ListingSearch(Base):
 
 
 class SearchWord(Base):
-    """A word that really appears in the ads, in any language; the site's own vocabulary.
+    """A word that appears in the ads, in any language: the site's own vocabulary.
 
-    It is what a misspelled or differently-ended word is repaired against, so no correction can ever
-    point at something nobody wrote.
+    Misspelled or inflected words are corrected against it, so a correction always points at a word
+    that some ad contains.
     """
 
     __tablename__ = "search_words"
@@ -39,10 +39,10 @@ class SearchWord(Base):
 class SynonymProposal(Base):
     """A word that found nothing, and the category people opened after searching for it.
 
-    This is how the dictionary grows without anybody editing a file: the nightly job watches what
-    visitors typed and where they went next. Strong, repeated evidence is applied on its own; the rest
-    waits for a person to agree, because a wrong synonym is worse than a missing one — it attaches
-    itself to every ad in the category.
+    The nightly job uses these rows to add synonyms without manual edits: it looks at what visitors
+    typed and which category they opened next. Strong, repeated evidence is applied automatically; the
+    rest waits for an admin to approve it, because a wrong synonym is worse than a missing one: it
+    attaches to every ad in the category.
     """
 
     __tablename__ = "synonym_proposals"

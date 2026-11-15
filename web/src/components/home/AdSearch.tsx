@@ -31,7 +31,7 @@ export function AdSearch({ sections, initialQuery = "", initialCity = null }: Pr
   const [cityMenu, setCityMenu] = useState(false);
   const box = useRef<HTMLFormElement>(null);
 
-  // what is being typed, and the words the site can finish it with
+  // what is being typed, and the autocomplete suggestions for it
   const [query, setQuery] = useState(initialQuery);
   const [words, setWords] = useState<SuggestWord[]>([]);
   const [wordMenu, setWordMenu] = useState(false);
@@ -46,7 +46,7 @@ export function AdSearch({ sections, initialQuery = "", initialCity = null }: Pr
       setWords([]);
       return;
     }
-    // a request per keystroke would be a request per keystroke; wait until the typing pauses
+    // don't send a request on every keystroke; wait until the typing pauses
     const timer = setTimeout(() => {
       fetch(`/v1/suggest?lang=${locale}&q=${encodeURIComponent(text)}`)
         .then((r) => (r.ok ? r.json() : null))
@@ -72,8 +72,8 @@ export function AdSearch({ sections, initialQuery = "", initialCity = null }: Pr
 
   useEffect(() => {
     const close = (event: MouseEvent) => {
-      // the path as it was at the click: a row that removed itself from the menu (a forgotten search)
-      // is no longer inside the box, yet the click was
+      // check the event path from the click: a row that removed itself from the menu (a forgotten
+      // search) is no longer inside the box, but the click still happened inside it
       if (box.current && !event.composedPath().includes(box.current)) {
         setCityMenu(false);
         setWordMenu(false);
@@ -83,10 +83,11 @@ export function AdSearch({ sections, initialQuery = "", initialCity = null }: Pr
     return () => document.removeEventListener("click", close);
   }, []);
 
-  /** A chosen word goes straight to the place it belongs to: that is what the count under it means.
+  /** A chosen suggestion goes straight to the section/category it belongs to: that is what the count
+   * under it refers to.
    *
-   * The word travels in the address. Without it the page fills the box with the name of the category
-   * instead, and somebody who typed "car" lands on a page that says "Авто" — their own word gone.
+   * The word is passed in the URL. Without it the page fills the box with the category name instead,
+   * so a visitor who typed "car" would land on a page titled "Авто" (Cars) and lose their query.
    */
   function pick(word: SuggestWord) {
     setQuery(word.text);
@@ -191,7 +192,7 @@ export function AdSearch({ sections, initialQuery = "", initialCity = null }: Pr
           <div className="suggest-group">
             <div className="suggest-title">{ts("suggestTitle")}</div>
             {words.map((word, i) => {
-              // the part already typed stays plain, the rest is what the site is offering
+              // the part already typed stays plain, the rest is the suggested completion
               const typed = word.text.toLowerCase().startsWith(query.trim().toLowerCase())
                 ? query.trim().length
                 : 0;

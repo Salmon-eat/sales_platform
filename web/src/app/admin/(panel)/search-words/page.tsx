@@ -28,11 +28,11 @@ type Lookup = {
 };
 
 /**
- * Words the site wants to learn.
+ * Suggested search synonyms awaiting review.
  *
- * Every night it looks at what people searched for in vain and which ad they opened next. When many
- * separate visits point at the same category it adds the word by itself; what is left is here,
- * because a wrong synonym sticks to every ad in the category.
+ * A nightly job looks at searches with no results and at the ad opened next. When many separate
+ * visits point at the same category, the word is added automatically; the rest is reviewed here,
+ * because a wrong synonym applies to every ad in the category.
  */
 export default async function SearchWordsPage({
   searchParams,

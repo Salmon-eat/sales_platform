@@ -103,12 +103,12 @@ class SearchResponse(BaseModel):
     understood: Understood | None = None
     relaxations: list[Relaxation] = Field(default_factory=list)
     fuzzy: bool = False
-    # words repaired against the site's own vocabulary: [["дiвани", "диван"]]
+    # words repaired against the site's own vocabulary: [["дiвани", "диван"]] ("sofas" typo -> "sofa")
     corrected: list[list[str]] = Field(
         default_factory=list, description="what was searched instead of what was typed"
     )
     # set when no ad on the page carries the typed words: they are all from the category those
-    # words belong to, and the page says so instead of pretending it found them
+    # words belong to, and the page says so
     close_enough: CloseEnough | None = None
 
 
@@ -135,9 +135,9 @@ class SuggestCombo(BaseModel):
 
 
 class SuggestWord(BaseModel):
-    """A word the site knows, finished for somebody who is still typing it.
+    """Completion of a partly typed word from the site's vocabulary.
 
-    "ноут" -> "ноутбук", with the place it belongs to written underneath, the way every board does it.
+    "ноут" -> "ноутбук" (laptop), with the category it belongs to shown underneath.
     """
 
     text: str

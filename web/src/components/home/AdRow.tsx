@@ -14,7 +14,7 @@ import type { ListingCard as Card } from "@/lib/types";
 const MAX_TAGS = 5;
 
 /**
- * An ad in a section's list, as the big classifieds show it: the photo on the left, the title with the
+ * An ad in a section's list, in the usual classifieds layout: the photo on the left, the title with the
  * main facts under it, where and when at the bottom, the price on the right. Jobs keep their own card
  * (salary, "apply"); this one is for things, cars, flats, services.
  */

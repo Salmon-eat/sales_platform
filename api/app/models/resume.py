@@ -10,7 +10,7 @@ from app.models.base import Base, TimestampMixin
 
 # what a person can say about a language, from "a few words" to "my own"
 LANGUAGE_LEVELS = ("a1", "a2", "b1", "b2", "c1", "native")
-# what counts on a Spanish building site or behind a wheel
+# licences and permits that matter for driving and construction jobs in Spain
 LICENCES = ("b", "c", "ce", "d", "code95", "adr", "forklift", "crane")
 MAX_ABOUT = 3000
 

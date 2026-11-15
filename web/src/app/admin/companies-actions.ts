@@ -11,7 +11,7 @@ function back(params?: Record<string, string>): never {
   redirect(`/admin/moderation${qs.size ? `?${qs}` : ""}`);
 }
 
-/** The firm's page is fine; "verified" means somebody has actually seen its papers. */
+/** Approve the company page; "verified" means staff have checked its documents. */
 export async function approveCompany(form: FormData): Promise<void> {
   const id = String(form.get("id") ?? "");
   const verified = form.get("verified") !== null;

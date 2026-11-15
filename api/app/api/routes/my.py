@@ -301,7 +301,7 @@ async def my_searches(user: CurrentUser, session: SessionDep) -> list[SearchOut]
 async def save_search(
     body: SearchIn, user: CurrentUser, session: SessionDep, redis: RedisDep, lang: Lang = "es"
 ) -> SearchOut:
-    """Saved as it stands; the first letter is about what appears after this moment."""
+    """Saved as is; the first email covers only ads that appear after this moment."""
     search = await searches.save(
         session,
         redis,
@@ -359,7 +359,7 @@ async def my_orders(user: CurrentUser, session: SessionDep) -> list[OrderOut]:
 
 @router.post("/orders", response_model=OrderOut, status_code=status.HTTP_201_CREATED)
 async def create_order(body: OrderIn, user: CurrentUser, session: SessionDep) -> OrderOut:
-    """Written down first; nothing is switched on until the money is there."""
+    """Recorded first; nothing is activated until the payment arrives."""
     order = await payments.create(session, user, body.product, body.target_id)
     return OrderOut.model_validate(order, from_attributes=True)
 

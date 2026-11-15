@@ -9,8 +9,8 @@ type InstallEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{
 const HIDDEN_KEY = "cb_install_hidden";
 
 /**
- * Two small jobs: keep the service worker registered, and — when the browser says the site can be
- * installed — offer it once. Somebody who says no is not asked again on this device.
+ * Keeps the service worker registered and, once the browser reports the site as installable, offers
+ * to install it. A visitor who declines is not asked again on this device.
  */
 export function InstallApp() {
   const t = useTranslations("install");
@@ -23,7 +23,7 @@ export function InstallApp() {
       return;
     }
     // dev: file names under /_next/static don't change between edits, so the worker's cache-first
-    // would serve stale CSS/JS forever — drop the worker and its caches instead
+    // would serve stale CSS/JS forever, so unregister the worker and clear its caches instead
     navigator.serviceWorker
       .getRegistrations()
       .then((registrations) => registrations.forEach((registration) => registration.unregister()))
@@ -59,7 +59,7 @@ export function InstallApp() {
     try {
       localStorage.setItem(HIDDEN_KEY, "1");
     } catch {
-      // a private window: we simply ask again next time
+      // private window: ask again next time
     }
   }
 

@@ -22,7 +22,7 @@ class SavedSearch(Base):
     section_key: Mapped[str | None] = mapped_column(String(50))
     category_slug: Mapped[str | None] = mapped_column(String(120))
     location_slug: Mapped[str | None] = mapped_column(String(120))
-    # everything else exactly as it stood in the address bar: {"q": "piso", "price_max": "900"}
+    # the remaining query params as they were in the URL: {"q": "piso", "price_max": "900"}
     params: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict, server_default="{}")
     notify: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
     # the highest ad id this person has already been told about

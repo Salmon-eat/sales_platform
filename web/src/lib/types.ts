@@ -180,7 +180,7 @@ export type Relaxation = {
   label_value: string | null;
 };
 
-/** What was searched instead of what was typed: [["ноутбукк", "ноутбук"]] */
+/** What was searched instead of what was typed: [["ноутбукк", "ноутбук"]] (a typo of "ноутбук", laptop) */
 export type Correction = [string, string];
 
 export type SearchResponse = {

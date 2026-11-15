@@ -135,7 +135,7 @@ TELEGRAM_MAX_AGE = 86400  # Telegram signs the moment of the sign-in; a day-old 
 
 def check_telegram(data: dict[str, str]) -> None:
     """Telegram signs the sign-in data with our bot's token; without the signature anyone could claim
-    to be anyone. The token is only a key here — no request is ever made to Telegram with it."""
+    to be anyone. The token is only a key here: no request is ever made to Telegram with it."""
     if not settings.telegram_login_token:
         raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "telegram_not_configured")
     given = data.get("hash", "")

@@ -1,8 +1,7 @@
 """Reviews of a seller, and the public page that shows them.
 
-One rule carries the whole thing: only somebody who actually wrote to the seller about one of their
-ads may review them. A rating from a person who never got in touch tells the next buyer nothing, and
-is the easiest thing in the world to abuse.
+The main rule: only somebody who wrote to the seller about one of their ads may review them. A rating
+from a person who never got in touch tells the next buyer nothing and is easy to abuse.
 """
 
 from datetime import UTC, datetime
@@ -83,7 +82,7 @@ async def remove(session: AsyncSession, author: User, seller_id: int) -> None:
 
 
 async def answer(session: AsyncSession, seller: User, review_id: int, text: str) -> SellerReview:
-    """The seller's reply; only about themselves, and only once written it can be changed."""
+    """The seller's reply to a review of themselves; answering again replaces it."""
     review = await session.scalar(
         select(SellerReview).where(SellerReview.id == review_id, SellerReview.seller_id == seller.id)
     )

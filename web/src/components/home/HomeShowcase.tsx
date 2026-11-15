@@ -36,7 +36,7 @@ export async function HomeShowcase({ locale, home }: { locale: Locale; home: Hom
       <div className="container home-content">
         <SectionGrid locale={locale} sections={home.sections} />
 
-        {/* the ads this visitor opened; nothing at all for somebody who has opened none */}
+        {/* the ads this visitor opened; hidden if there are none */}
         <ViewedHistory />
 
         <section className="home-cta">

@@ -23,7 +23,7 @@
 		-X-Powered-By
 	}
 
-	# A huge body is an attack on memory: 1 MB everywhere, except the two places that carry a file —
+	# Cap request bodies to protect memory: 1 MB everywhere, except the two endpoints that take a file:
 	# a CV attached to an application (5 MB + slack) and a photo of an ad (8 MB + slack).
 	@cv path_regexp ^/v1/applications/cv/[A-Za-z0-9_-]+$
 	@photo path_regexp ^/v1/my/listings/[0-9]+/photos$

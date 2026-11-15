@@ -1,4 +1,4 @@
-"""The automatic look at an ad: it flags, it does not judge."""
+"""Automatic ad screening only flags issues; the decision stays with a moderator."""
 
 from app.services.screening import check_text
 

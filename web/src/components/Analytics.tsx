@@ -48,10 +48,10 @@ export function Analytics() {
   return null;
 }
 
-/** What was typed and how many ads came back. Together with the ad opened next, this is what lets the
- * site learn that people who search "холодильник" end up in "Дім і сад" — and propose it as a word of
- * that category, without anybody editing a file. In this browser the search also goes into the recent
- * searches, with this very page, however the visitor got here (typed, picked, followed a link). */
+/** The query and how many ads came back. Combined with the ad opened next, this lets the site learn
+ * that people who search "холодильник" (fridge) end up in Home & Garden and suggest the word for that
+ * category without a manual edit. The search is also added to this browser's recent searches, with
+ * this page's URL, however the visitor got here (typed, picked, followed a link). */
 export function TrackSearch({ q, found }: { q: string; found: number }) {
   useEffect(() => {
     if (!q.trim()) return;
@@ -61,8 +61,8 @@ export function TrackSearch({ q, found }: { q: string; found: number }) {
   return null;
 }
 
-/** Card page: "someone looked at this job" for the views -> applications numbers; in this browser the
- * job's cards now show it was opened. */
+/** Card page: records a view for the views -> applications stats; in this browser the job's cards
+ * then show it as opened. */
 export function TrackListingView({ listingId }: { listingId: number }) {
   useEffect(() => {
     track("listing_view", { listing_id: listingId });

@@ -21,7 +21,7 @@ type Report = {
   owner_active: boolean | null;
 };
 
-/** Complaints from readers. A complaint changes nothing by itself — a person decides here. */
+/** Reports from readers. A report changes nothing by itself; a moderator decides here. */
 export default async function ReportsPage({
   searchParams,
 }: {

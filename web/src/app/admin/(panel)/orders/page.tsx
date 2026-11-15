@@ -19,7 +19,7 @@ type Order = {
   paid_at: string | null;
 };
 
-/** What people bought. Until the card account exists, a transfer is confirmed here by hand. */
+/** Purchased extras. Until card payments are set up, bank transfers are confirmed here by hand. */
 export default async function OrdersPage({
   searchParams,
 }: {

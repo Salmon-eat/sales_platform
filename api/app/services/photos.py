@@ -1,7 +1,7 @@
 """Photos of an ad.
 
-A phone photo arrives as it was taken: 4 MB, sideways, with the place it was taken written inside it.
-We never keep that file. Pillow opens it, turns it the right way up, drops everything but the pixels and
+A phone photo arrives as taken: around 4 MB, often rotated, with the GPS location in its EXIF. We never
+keep the original. Pillow opens it, applies the EXIF rotation, drops everything but the pixels and
 writes two JPEGs: one for the ad page and a small one for the cards. The names are random, so nobody can
 guess another person's photo by its address.
 """
@@ -20,7 +20,7 @@ from app.core.config import settings
 log = logging.getLogger("bazarcito.photos")
 
 MAX_BYTES = 8 * 1024 * 1024
-# a picture that unpacks into hundreds of megapixels is an attack on memory, not a photo of a sofa
+# decompression bomb guard: no real photo unpacks into hundreds of megapixels
 MAX_PIXELS = 50_000_000
 FULL_SIDE = 1600
 THUMB_SIDE = 420

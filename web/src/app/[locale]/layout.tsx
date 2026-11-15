@@ -77,7 +77,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   setRequestLocale(locale);
   // the browser gets the site texts only, not the admin ones
   const { admin: _admin, ...messages } = await getMessages();
-  // messengers for the floating "write to a manager" orange; the contact page's data is the one source
+  // messengers for the floating "write to a manager" button; the contact page data is the single source
   const contact = await getContent("contact", locale)
     .then((c) => c.data as { telegram?: string; whatsapp?: string; viber?: string; hours?: string })
     .catch(() => ({}) as Record<string, undefined>);

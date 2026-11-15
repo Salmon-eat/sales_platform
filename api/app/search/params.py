@@ -17,7 +17,7 @@ CONTRACTS = ("fijo_discontinuo", "indefinido", "temporal")
 POSTED_DAYS = {"3d": 3}  # one "new" switch instead of day / week / month
 RADII = (10, 25, 50, 100)
 SORTS = ("new", "relevance", "salary", "price_asc", "price_desc")
-# a visitor who picked one of these asked for exactly that order: no paid ads pushed on top of it
+# an explicit sort order: paid ads are not pushed on top of it
 EXPLICIT_SORTS = ("salary", "price_asc", "price_desc")
 MAX_PAGE = 100
 MAX_Q = 200
@@ -33,7 +33,7 @@ JOBS_SECTION = "empleo"
 
 @dataclass(frozen=True)
 class SectionRules:
-    """Which filters a section has. The one place that knows jobs differ from everything else: a job has
+    """Which filters a section has. The only place that knows jobs differ from other sections: a job has
     a salary, housing, "no experience", a schedule and a contract; a car, a flat or a sofa has a price.
     The whole-board search (no section) mixes both and keeps the job filters."""
 

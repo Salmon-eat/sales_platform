@@ -1,8 +1,7 @@
 """Saved searches and the letters they send.
 
-A saved search is the search itself, kept exactly as it stood in the address bar, so the notice that
-goes out is found by the same code that fills the page — not by a second, slightly different query
-that would quietly drift apart from it.
+A saved search is the query string as it stood in the address bar, so the email is built by the same
+code that renders the page, not by a second query that could drift from it.
 """
 
 import logging
@@ -109,7 +108,7 @@ async def set_notify(session: AsyncSession, user: User, search_id: int, notify: 
 
 
 async def _matches(session: AsyncSession, redis: Redis, search: SavedSearch):
-    """The newest ads this search finds, through the very same code the page uses."""
+    """The newest ads this search finds, through the same code the page uses."""
     raw = {key: [value] for key, value in (search.params or {}).items() if value}
     raw.setdefault("sort", ["new"])
     try:

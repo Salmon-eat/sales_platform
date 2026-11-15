@@ -1,7 +1,7 @@
 """Complaints about ads, and what the team does with them.
 
-A report changes nothing on the site by itself — it only puts the ad in front of a person. The same
-visitor reporting the same ad twice is one report, so a single annoyed reader cannot make a queue.
+A report changes nothing on the site by itself: it only queues the ad for a moderator. The same
+visitor reporting the same ad twice is one report, so one person cannot flood the queue.
 """
 
 from datetime import UTC, datetime, timedelta

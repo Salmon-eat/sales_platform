@@ -1,7 +1,7 @@
 """Paying for an extra, and switching it on once the money is there.
 
-Two ways in: a card through Stripe, or the team marking a transfer as received. Both end in the same
-place — `mark_paid`, which is the only function that switches anything on, and only once.
+Two ways in: a card through Stripe, or the team marking a transfer as received. Both end in
+`mark_paid`, the only function that switches anything on, and only once.
 
 Stripe is called over plain HTTPS: one endpoint to open a checkout page, one signature to check when
 it calls back. That is less to keep up to date than a whole SDK.
@@ -46,7 +46,7 @@ async def create(session: AsyncSession, user: User, product_key: str, target_id:
         if listing is None or listing.owner_id != user.id:
             raise HTTPException(status.HTTP_404_NOT_FOUND, "not_found")
         if listing.status != "active":
-            # paying to raise an ad nobody can see would be taking money for nothing
+            # don't take money for promoting an ad that is not visible
             raise HTTPException(status.HTTP_409_CONFLICT, "listing_not_active")
         listing_id = listing.id
     else:

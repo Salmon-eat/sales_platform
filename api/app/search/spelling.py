@@ -1,15 +1,15 @@
-"""Repairing a typed word against the words the site actually contains.
+"""Spelling correction of typed words against the words in live ads.
 
-Postgres can stem Spanish and English; for Ukrainian and Russian it has nothing. Rather than hunting
-for a dictionary per language, the site keeps its own vocabulary — every word that appears in a live
-ad — and compares an unknown word against it by trigrams.
+Postgres can stem Spanish and English but has no stemmer for Ukrainian or Russian. Instead of a
+dictionary per language, we keep a vocabulary of every word that appears in a live ad and match an
+unknown word against it by trigrams.
 
-That one mechanism covers both cases people care about:
-    "дiвани"  (a slip)          -> "диван"
-    "coches"  (another ending)  -> "coche"
-and it works the same in all four languages, because the vocabulary is the content, not a language.
+This covers both common cases:
+    "дiвани"  (typo, Latin "i")  -> "диван" (sofa)
+    "coches"  (other ending)     -> "coche"
+and works the same in all four languages, since the vocabulary comes from the content.
 
-A word is only ever replaced by one that is really on the site, so a correction always leads to results.
+A word is only replaced by one that exists in live ads, so a correction always has results.
 """
 
 import logging
@@ -39,14 +39,14 @@ async def known(session: AsyncSession, words: list[str]) -> set[str]:
 async def repair(session: AsyncSession, query: str) -> tuple[str, list[tuple[str, str]]]:
     """Returns the query to search with, and what was changed in it.
 
-    Words the site knows are left exactly as they are — the correction never touches a word that
-    already finds something.
+    Words already in the vocabulary are left as they are: a word that already finds something is
+    never corrected.
     """
     words = normalize(query).split()
     if not words:
         return query, []
 
-    # a word typed on two keyboard layouts is first put back into one alphabet, and only then looked up
+    # a word mixing two keyboard layouts is converted to one alphabet before the lookup
     one_script = {word: one_alphabet(word) for word in words}
     seen = await known(session, words + [w for w in one_script.values() if w])
     fixed: list[str] = []
@@ -70,7 +70,7 @@ async def repair(session: AsyncSession, query: str) -> tuple[str, list[tuple[str
 
 
 async def _closest(session: AsyncSession, word: str) -> str | None:
-    """The most-used word on the site that is close enough to this one."""
+    """The most frequent vocabulary word that is close enough to this one."""
     similarity = func.similarity(SearchWord.word, word)
     rows = await session.execute(
         select(SearchWord.word, SearchWord.hits, similarity.label("score"))
@@ -79,7 +79,7 @@ async def _closest(session: AsyncSession, word: str) -> str | None:
         .order_by(similarity.desc(), SearchWord.hits.desc())
         .limit(CANDIDATES)
     )
-    # close by trigrams, or simply one keystroke away: the second catches "leptop" -> "laptop",
+    # close by trigrams, or one keystroke away: the second catches "leptop" -> "laptop",
     # which shares too few trigrams to pass a threshold that is safe for everything else
     best = [
         (w, hits, score)
@@ -99,16 +99,16 @@ SELECT word, ndoc
  WHERE length(word) BETWEEN 3 AND 60 AND word !~ '^[0-9]+$'
 """
 
-# words from ads that are gone: nothing on the site contains them any more
+# words left over from ads that are gone
 PRUNE_SQL = "DELETE FROM search_words WHERE updated_at < now() - interval '2 days'"
 
 
 async def refresh(session: AsyncSession) -> int:
     """Rebuild the vocabulary from the live ads (worker job, and a CLI command).
 
-    Words are stored the way a typed query is normalized — otherwise "розкладний" in an ad and
-    "розкладнии" from the search box would look like two different words, and the site would keep
-    "correcting" a word that was right in the first place.
+    Words are stored normalized the same way as a typed query. Otherwise the same word from an ad
+    and from the search box could differ ("розкладний" vs "розкладнии", "folding"), and a correct
+    word would keep getting "corrected".
     """
     counted: dict[str, int] = {}
     for word, ndoc in (await session.execute(text(COLLECT_SQL))).all():

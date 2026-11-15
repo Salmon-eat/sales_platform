@@ -11,7 +11,7 @@ function back(params?: Record<string, string>): never {
   redirect(`/admin/orders${qs.size ? `?${qs}` : ""}`);
 }
 
-/** The money arrived some other way (a transfer): switch the extra on. */
+/** Payment arrived another way (bank transfer): activate the extra. */
 export async function markOrderPaid(form: FormData): Promise<void> {
   const id = String(form.get("id") ?? "");
   try {

@@ -51,8 +51,8 @@ export function Honeypot() {
 export const honeypotValue = (form: FormData) => String(form.get("website") ?? "") || null;
 
 /**
- * The anti-bot check for a form. Most people never see it; a doubtful visitor gets a one-click box.
- * `slot` goes into the form; `token()` is sent with the request; `reset()` after each submit
+ * The anti-bot check for a form. Most people never see it; a suspicious visitor gets a one-click
+ * checkbox. `slot` goes into the form; `token()` is sent with the request; `reset()` after each submit
  * (a token works once).
  */
 export function useHumanCheck(lang: string) {

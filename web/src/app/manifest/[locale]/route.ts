@@ -2,8 +2,8 @@ import { NextResponse } from "next/server";
 
 import { isLocale, localePrefix } from "@/i18n/routing";
 
-/** The file that lets a phone keep the site as an app. One per language, so the app opens in the
- * language the person installed it from, with its name and description in that language. */
+/** Web app manifest (install to home screen). One per language, so the installed app opens in the
+ * language it was installed from, with its name and description in that language. */
 const NAMES: Record<string, { name: string; short: string; description: string }> = {
   es: {
     name: "Citobazar — anuncios en España",

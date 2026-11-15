@@ -16,7 +16,7 @@ function reason(error: unknown): string {
 
 export type SaveSearchResult = { ok: true; search: SavedSearch } | { ok: false; error: string };
 
-/** Keep this search and hear about what turns up after today. */
+/** Save this search and get notified about new matches. */
 export async function saveSearch(
   input: {
     title: string;

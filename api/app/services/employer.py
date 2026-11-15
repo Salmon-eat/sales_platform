@@ -1,6 +1,6 @@
 """Answers to the vacancies a person posted themselves.
 
-The whole file is one rule: somebody sees an application only if it came to a listing they own. The
+One rule for this module: somebody sees an application only if it came to a listing they own. The
 listing id travels with every query as a condition, never as something we trust from the request.
 """
 

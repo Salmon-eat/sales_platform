@@ -124,7 +124,7 @@ export function getPopularLocations(lang: string, limit = 50) {
   return apiFetch<LocationRef[]>(`/locations/popular?lang=${lang}&limit=${limit}`, { revalidate: 3600 });
 }
 
-/** For pages that must still render (build time, API hiccup) — ISR will refresh them later. */
+/** For pages that must still render (build time, API hiccup); ISR refreshes them later. */
 export async function orFallback<T>(promise: Promise<T>, fallback: T): Promise<T> {
   try {
     return await promise;

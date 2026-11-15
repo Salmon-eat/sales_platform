@@ -2,7 +2,7 @@
 
 Two separate things are at work: `close_enough` says "this is the same word with another tail", and
 the dictionary only offers it towns people actually search for. The first one is deliberately loose;
-the second is what keeps "ремонт" from turning into the village of Remondo.
+the second is what keeps "ремонт" (renovation) from turning into the village of Remondo.
 """
 
 import pytest
@@ -56,6 +56,6 @@ def test_a_village_never_swallows_a_common_word() -> None:
 
 
 def test_without_the_population_floor_the_village_would_match() -> None:
-    """The floor is doing the work here, not the word comparison — this is what it protects against."""
+    """The floor does the work here, not the word comparison: this is the case it protects against."""
     grouped = _by_stem({"ремондо": a_place("ремондо", 200)})
     assert _similar("ремонт", grouped) == "ремондо"

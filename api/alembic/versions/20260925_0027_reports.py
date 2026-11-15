@@ -1,7 +1,7 @@
 """anyone can report an ad, and a blocked account's ads go off the site with it
 
-A board where strangers post needs a way for the people reading it to say "this one is wrong". The
-report itself changes nothing: it puts the ad in front of a person on the team.
+Readers need a way to flag a bad ad. A report changes nothing by itself: it puts the ad in front of
+someone on the team.
 
 Revision ID: 0027
 Revises: 0026

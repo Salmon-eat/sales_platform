@@ -15,7 +15,7 @@ type Props = {
 
 /**
  * "Recent searches": what this visitor searched for, shown under an empty search box the way every big
- * site does it. Each one opens the very page it led to; each can be forgotten, or all of them at once.
+ * site does it. Each one opens the same page it led to; each can be forgotten, or all of them at once.
  * Nothing is shown to somebody who has not searched yet.
  */
 export function RecentSearches({ className = "suggest", onChoose }: Props) {

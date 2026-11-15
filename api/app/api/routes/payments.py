@@ -1,7 +1,7 @@
 """The price list and Stripe's callback.
 
-The callback is open to the internet on purpose — that is how Stripe reaches us — and is protected by
-the signature it carries, not by who is calling.
+The callback is public because Stripe has to reach it; it is protected by the signature it carries,
+not by who is calling.
 """
 
 import json

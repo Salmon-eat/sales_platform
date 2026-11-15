@@ -92,7 +92,7 @@ export async function ListingPage({ locale, resolved }: { locale: Locale; resolv
           ? tl("priceAsk")
           : null;
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "Europe/Madrid" });
-  // "5 places", "start 1 October", "3 months": set by the manager in the "Набір" block
+  // "5 places", "start 1 October", "3 months": set by the manager in the "Hiring" block
   const facts = [
     listing.vacancies && { label: t("vacancies"), value: String(listing.vacancies) },
     listing.start_date && { label: t("startDate"), value: date.format(new Date(`${listing.start_date}T12:00:00`)) },

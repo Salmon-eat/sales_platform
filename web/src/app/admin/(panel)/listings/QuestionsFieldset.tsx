@@ -18,7 +18,7 @@ type Props = {
 
 /**
  * Optional questions to the candidate. Ready-made ones are ticked (already translated into the 4 site
- * languages); an own yes/no question is typed per language, like the listing text. The candidate may skip them.
+ * languages); a custom yes/no question is typed per language, like the listing text. The candidate may skip them.
  */
 export function QuestionsFieldset({ presets, value, onChange, disabled }: Props) {
   const t = useTranslations("admin.listings");

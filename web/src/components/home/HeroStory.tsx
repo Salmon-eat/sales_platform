@@ -1,14 +1,14 @@
 import { ArrowRight, ChefHat, HardHat, Pointer, Truck } from "lucide-react";
 import Link from "next/link";
 
-/** Scene 3 jobs: a driver, a waiter, a builder — the platform is about all kinds of work. */
+/** Scene 3 jobs: a driver, a waiter, a builder (the platform covers all kinds of work). */
 const JOB_ICONS = [Truck, ChefHat, HardHat];
 /** The builder is picked: the mascot wears a hard hat, and scene 4 pays this job's salary. */
 const PICKED = 2;
 
 /**
- * Hero picture: the candidate's way in four looping scenes — a request in two minutes, the manager's
- * call, going to work, the salary and the life they wanted. Pure SVG + CSS (no JS); with "reduce
+ * Hero picture: the candidate's path in four looping scenes (a request in two minutes, the manager's
+ * call, going to work, the salary and the life they wanted). Pure SVG + CSS (no JS); with "reduce
  * motion" only the last scene is shown.
  */
 

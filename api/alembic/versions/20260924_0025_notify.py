@@ -1,7 +1,7 @@
-"""each person decides how they hear about a waiting message
+"""per-account choice of how to be notified about unread messages
 
-Both ways are on for a new account, and either can be switched off in the account. Somebody who signed
-in with Telegram gets it there; everybody else by email.
+Both channels are on for a new account, and either can be switched off in the account settings. Users
+who signed in with Telegram are notified there; everyone else by email.
 
 Revision ID: 0025
 Revises: 0024

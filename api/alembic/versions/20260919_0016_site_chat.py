@@ -1,6 +1,6 @@
-"""site chat: a conversation in the orange window; the phone becomes optional for it
+"""site chat: a conversation in the chat widget; the phone becomes optional for it
 
-- applications.phone nullable (a chat message may come without a phone: the reply goes to the window)
+- applications.phone nullable (a chat message may come without a phone: the reply goes to the widget)
 - applications.chat_token: the visitor's browser keeps it to read and continue the conversation
 - application_messages: the conversation (visitor / staff), read_at marks what staff has seen
 

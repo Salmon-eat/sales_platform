@@ -1,7 +1,7 @@
 """Sending email: sign-in codes now, notifications later.
 
 Two ways, chosen by the settings: Resend (an HTTPS request, nothing to install) or a plain SMTP server.
-With neither configured — local development — the letter is written to the log instead of being sent, so
+With neither configured (local development), the email is written to the log instead of being sent, so
 the sign-in code is visible in the console.
 """
 
@@ -49,7 +49,7 @@ def _send_smtp(to: str, subject: str, text: str) -> None:
 
 
 async def send(to: str, subject: str, text: str) -> bool:
-    """True if the letter left the building. Failures are logged, never raised at the visitor."""
+    """True if the email was sent. Failures are logged, never raised at the visitor."""
     if settings.resend_api_key:
         sender = _send_resend
     elif settings.smtp_host:

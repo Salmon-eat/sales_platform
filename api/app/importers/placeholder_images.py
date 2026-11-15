@@ -1,8 +1,8 @@
 """Stand-in photos for test data: a coloured background with a plain shape on it.
 
 Test ads need pictures, but not real ones. A flat colour and a square, circle or triangle is enough to
-see that the cards, the galleries, the thumbnails and the page weight all behave — and it is instantly
-obvious to anyone looking at the site that this ad is not real.
+check the cards, the galleries, the thumbnails and the page weight, and it is obvious to anyone looking
+at the site that the ad is not real.
 
 The files are written the way real photos are written (a full size and a small copy next to it, same
 naming), but into a folder of their own, so removing the test data removes the pictures with it.
@@ -18,7 +18,7 @@ from app.services.photos import FULL_SIDE, QUALITY, THUMB_QUALITY, THUMB_SIDE, m
 FOLDER = "ads/placeholder"
 WIDTH, HEIGHT = 1600, 1200
 
-# muted backgrounds; a test card should look calm next to a real one, not shout
+# muted backgrounds, so a test card does not stand out next to a real one
 BACKGROUNDS: tuple[tuple[int, int, int], ...] = (
     (222, 232, 242), (238, 226, 214), (226, 240, 228), (244, 232, 240),
     (232, 236, 216), (216, 234, 240), (240, 224, 222), (228, 226, 244),
@@ -78,7 +78,7 @@ def build_pool() -> list[tuple[str, int, int, int]]:
 
 
 def delete_pool() -> int:
-    """The whole folder goes at once; no real photo has ever lived in it."""
+    """Delete the whole folder at once: it only ever holds placeholders."""
     folder = media_root() / FOLDER
     if not folder.exists():
         return 0

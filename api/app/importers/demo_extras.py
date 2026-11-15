@@ -1,10 +1,10 @@
-"""A site with people on it: firms, CVs, reviews, conversations, orders and a few articles.
+"""Demo activity: firms, CVs, reviews, conversations, orders and a few articles.
 
-Everything here hangs off a handful of accounts at `@demo.citobazar.invalid` — a domain that can never
-receive mail — so `delete-demo-extras` finds and removes the lot without guessing.
+Everything here belongs to a few accounts at `@demo.citobazar.invalid` (a domain that can never
+receive mail), so `delete-demo-extras` can find and remove all of it reliably.
 
-Data goes in through the same services the website uses, so what you see locally is what a real visitor
-would have produced.
+Data goes in through the same services the website uses, so it matches what real visitors would
+produce.
 """
 
 import io
@@ -207,7 +207,7 @@ async def _publish(session: AsyncSession, listing: Listing, days_ago: int = 0) -
 
 
 async def seed_demo_extras(session: AsyncSession) -> dict[str, int]:
-    """Everything a person would see on a site that is already being used."""
+    """Create the content a visitor would see on a site that is in active use."""
     if await session.scalar(select(User.id).where(User.email.like(f"%@{DOMAIN}")).limit(1)):
         return {}
 
@@ -415,7 +415,7 @@ async def seed_demo_extras(session: AsyncSession) -> dict[str, int]:
 
 
 async def delete_demo_extras(session: AsyncSession) -> dict[str, int]:
-    """Everything hangs off the demo accounts, so removing them removes the lot."""
+    """Everything belongs to the demo accounts, so removing them removes all of it."""
     people = (await session.scalars(select(User).where(User.email.like(f"%@{DOMAIN}")))).all()
     if not people:
         return {}

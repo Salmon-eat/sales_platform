@@ -1,6 +1,6 @@
-"""The blog: what people search for before they search for an ad.
+"""The blog: articles on what people search for before they look for an ad.
 
-Public reading here; writing is in the admin. One article is one language — never a machine
+Public reading here; writing is in the admin. One article is one language, never a machine
 translation of another one.
 """
 

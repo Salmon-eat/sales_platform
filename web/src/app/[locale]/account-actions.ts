@@ -41,7 +41,7 @@ async function keepSession(session: SessionOut, ids: number[]): Promise<void> {
   }
 }
 
-/** Step one: a code to the address. */
+/** Step one: email a sign-in code. */
 export async function requestCode(email: string, lang: string): Promise<SignInState> {
   try {
     await apiFetch("/account/code", { method: "POST", body: { email, lang } });
@@ -51,7 +51,7 @@ export async function requestCode(email: string, lang: string): Promise<SignInSt
   }
 }
 
-/** Step two: the code from the letter opens the account (and creates it on the first sign-in). */
+/** Step two: the emailed code signs in (and creates the account on the first sign-in). */
 export async function signInWithCode(
   email: string,
   code: string,
@@ -112,7 +112,7 @@ export async function signOut(): Promise<void> {
   revalidatePath("/", "layout");
 }
 
-/** Used straight as a <form action>: it answers with nothing and the page re-renders with the new data. */
+/** Used directly as a <form action>: returns nothing, and the page re-renders with the new data. */
 export async function updateProfile(formData: FormData): Promise<void> {
   const token = await accountToken();
   if (!token) return;
@@ -127,7 +127,7 @@ export async function updateProfile(formData: FormData): Promise<void> {
   revalidatePath("/", "layout");
 }
 
-/** GDPR: the visitor deletes the account themselves, no letters to anyone. */
+/** GDPR: self-service account deletion, no email request needed. */
 export async function deleteAccount(): Promise<void> {
   const token = await accountToken();
   if (token) await apiFetch("/account/me", { method: "DELETE", token }).catch(() => undefined);

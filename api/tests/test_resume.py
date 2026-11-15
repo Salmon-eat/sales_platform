@@ -1,4 +1,4 @@
-"""What the CV form accepts and what it quietly tidies up."""
+"""What the CV form accepts and what it normalizes silently."""
 
 import pytest
 from pydantic import ValidationError

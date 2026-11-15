@@ -24,11 +24,10 @@ type SectionUi = {
  * What each section offers on top of its plain filters. Data, not code: another section gets its own
  * panel or buttons by adding a line here; the components read whatever is listed.
  *
- * Nothing here guesses who the visitor is. The site is Spanish and its visitors are of every kind: a
- * Spaniard, a Ukrainian with Spanish citizenship reading in Ukrainian, a newcomer reading in Spanish. The
- * language of the interface says how somebody likes to read, not what papers they have, so everybody is
- * offered the same filters; the ones about languages and papers sit folded at the end for whoever needs
- * them.
+ * Nothing here infers who the visitor is. Visitors vary: a Spaniard, a Ukrainian with Spanish citizenship
+ * reading in Ukrainian, a newcomer reading in Spanish. The interface language says how somebody prefers
+ * to read, not what papers they have, so everybody gets the same filters; the language and papers ones
+ * are folded at the end.
  */
 export const SECTION_UI: Record<string, SectionUi> = {
   [JOBS_SECTION]: {
@@ -42,8 +41,8 @@ export const SECTION_UI: Record<string, SectionUi> = {
       ["contract", "indefinido"],
       ["a.suitable_for", "students"],
     ],
-    // reading in Ukrainian says nothing about papers, but a team that speaks Ukrainian is a comfort worth
-    // one click; Spanish is taken for granted on a Spanish site
+    // the interface language says nothing about papers, but a team that speaks it is worth a quick
+    // filter; Spanish is assumed on a Spanish site
     quickInOwnLanguage: (locale) => (locale === "es" ? null : ["a.team_language", locale]),
   },
 };

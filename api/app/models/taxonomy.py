@@ -15,7 +15,7 @@ SECTION_KINDS = ("listings", "services")
 class Section(Base):
     """Top level: empleo, servicios, vivienda. Enabled/disabled by data, not code.
 
-    kind = listings: vacancies/ads published and closed by managers (Робота, Житло);
+    kind = listings: vacancies/ads published and closed by managers (Jobs, Housing);
     kind = services: permanent services of the agency (documents, training): content pages with an
     application form, never listings."""
 

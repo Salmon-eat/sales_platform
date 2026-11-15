@@ -1,7 +1,7 @@
-"""a candidate keeps one CV in their account and applies with it in a click
+"""a candidate keeps one CV in their account and applies with it in one click
 
 The file itself lives in the database next to the row, like the CV attached to an application: it is
-personal data, so it must never end up in the folder the web server hands out to anyone who asks.
+personal data, so it must never end up in the folder the web server serves publicly.
 
 Revision ID: 0026
 Revises: 0025
@@ -40,7 +40,7 @@ def upgrade() -> None:
         ),
         sa.Column("relocate", sa.Boolean(), server_default="false", nullable=False),
         sa.Column("experience_years", sa.SmallInteger()),
-        # {"es": "b1", "en": "a2"} — the four languages of the site plus the level
+        # {"es": "b1", "en": "a2"}: one of the four site languages -> CEFR level
         sa.Column(
             "languages", postgresql.JSONB(astext_type=sa.Text()), server_default="{}", nullable=False
         ),

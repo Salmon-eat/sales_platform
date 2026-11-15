@@ -20,7 +20,7 @@ depends_on: str | Sequence[str] | None = None
 
 
 def _types(*types: str) -> None:
-    # raw SQL on purpose: the naming convention would rename a constraint created through op.*
+    # raw SQL because the naming convention would rename a constraint created through op.*
     listed = ", ".join(f"'{t}'" for t in types)
     op.execute("ALTER TABLE attribute_definitions DROP CONSTRAINT ck_attribute_definitions_type")
     op.execute(

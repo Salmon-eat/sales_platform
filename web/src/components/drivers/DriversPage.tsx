@@ -14,7 +14,7 @@ const DOCUMENT_OPTIONS = 3;
 
 type Direction = { code: string; title: string; accent?: string; text: string; meta: string; href: string };
 
-/** Agency landing page for CE truck drivers (spec §6 "Сторінки агенції"). */
+/** Agency landing page for CE truck drivers (spec §6 "Agency pages"). */
 export async function DriversPage({ locale }: { locale: Locale }) {
   const t = await getTranslations("drivers");
   const tApply = await getTranslations("apply");

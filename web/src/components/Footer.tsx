@@ -21,7 +21,7 @@ export async function Footer() {
 
   const columns: { title: string; items: Item[] }[] = [
     {
-      // the agency's own pages: they are no longer header tabs, the header now shows the board's sections
+      // the agency's own pages live here; the header shows the board's sections
       title: t("footer.agency"),
       items: [
         { label: t("sections.drivers"), route: { type: "agency", key: "drivers" } },

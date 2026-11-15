@@ -27,7 +27,7 @@ type Props = {
 
 const digits = (phone: string) => phone.replace(/\D/g, "");
 
-/** The mascot as the floating "write to a manager" button: a cat in a headset, a manager on the line.
+/** The mascot as the floating "write to a manager" button: a cat wearing a headset.
  * Colours come from CSS (light: a cream cat on an orange disc; dark theme: an orange cat on a dark one). */
 function CatHead() {
   return (

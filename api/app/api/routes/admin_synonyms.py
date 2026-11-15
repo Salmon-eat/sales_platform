@@ -1,7 +1,7 @@
-"""Words the site learned, and the ones it is not sure enough about.
+"""Synonyms learned from searches, and the candidates too weak to apply automatically.
 
-The nightly job adds a word on its own only when many separate visits point at the same category.
-Everything weaker lands here, because a wrong synonym attaches itself to every ad in the category and
+The nightly job applies a synonym by itself only when many separate visits point at the same category.
+Everything weaker lands here, because a wrong synonym attaches to every ad in the category and
 is worse than a missing one.
 """
 
@@ -24,7 +24,7 @@ Staff = Annotated[User, Depends(require_staff)]
 
 class DecideIn(BaseModel):
     action: Literal["add", "ignore"]
-    # the person may know better than the guess
+    # the admin can pick a different category than the suggested one
     category_id: int | None = None
     # the same thing in the other languages, as a Wikidata lookup returned it
     words: dict[str, list[str]] | None = None
@@ -84,7 +84,7 @@ async def decide(
         user_id=user.id,
         words=body.words,
     )
-    # the ads of that category carry a new word now
+    # the ads of that category now match the new word
     await bump_cache_version(redis, taxonomy=True)
 
 
@@ -95,7 +95,7 @@ async def lookup(
     user: Staff,
     proposal_id: Annotated[int, Query()],
 ) -> dict[str, Any]:
-    """What this word means, in all four languages, so one "yes" teaches the site all of them."""
+    """What this word means, in all four languages, so one approval adds it in all of them."""
     proposal = await session.get(SynonymProposal, proposal_id)
     if proposal is None:
         return {"found": None}
@@ -105,7 +105,7 @@ async def lookup(
 
 @router.post("/collect")
 async def collect_now(session: SessionDep, redis: RedisDep, user: Staff) -> dict[str, int]:
-    """Run the nightly job by hand, for when somebody wants to see it work."""
+    """Run the nightly job manually (for testing)."""
     written, applied = await synonyms.collect(session)
     await bump_cache_version(redis, taxonomy=True)
     return {"proposals": written, "applied": applied}

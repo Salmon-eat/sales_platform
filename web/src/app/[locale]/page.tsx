@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const EMPTY = { totals: { listings: 0, today: 0, sections: 0 }, sections: [], fresh: [] };
 
-/** Home: the whole board at a glance — search, sections, the newest ads. */
+/** Home page: search, sections and the newest ads. */
 export default async function HomePage({ params }: Props) {
   const locale = asLocale((await params).locale);
   setRequestLocale(locale);

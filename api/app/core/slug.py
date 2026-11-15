@@ -24,7 +24,7 @@ _RU = {
 def transliterate(value: str, lang: str = "es") -> str:
     """Lowercase ASCII text: Cyrillic by language rules, Latin accents stripped. Keeps spaces."""
     table = _RU if lang == "ru" else _UK
-    # Latin elision (L'Hospitalet) separates words; a Cyrillic apostrophe (Кур'єр) is dropped by the table.
+    # Latin elision (L'Hospitalet) separates words; Cyrillic apostrophe (Кур'єр, courier) is dropped.
     text = re.sub(r"(?<=[a-z])['’](?=[a-z])", " ", value.lower())
     text = "".join(table.get(ch, ch) for ch in text)
     return unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()

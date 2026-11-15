@@ -3,16 +3,16 @@
     docker compose --profile search up -d meilisearch
     docker compose exec api python scripts/search_engine_trial.py
 
-Run it again whenever the question "should we move to a search engine?" comes back — the answer
-depends on how many ads the site has, and the answer on 39 ads is not the answer on 50 000.
+Rerun it whenever "should we move to a search engine?" comes up again: the answer depends on the
+number of ads, and the result on 39 ads says little about 50 000.
 
 
-Nothing on the site talks to Meilisearch. This only answers one question: on OUR data, in OUR four
-languages, does a real search engine find things our Postgres search does not?
+Nothing on the site talks to Meilisearch. The script answers one question: on our data, in our four
+languages, does a dedicated search engine find things our Postgres search does not?
 
-The documents carry exactly what the Postgres search document carries — the ad in every language it
-was written in, plus the category name and its synonyms — so what is being compared is the engine,
-not the dictionary.
+The documents carry the same content as the Postgres search document (the ad in every language it
+was written in, plus the category name and its synonyms), so the comparison is between engines, not
+dictionaries.
 """
 
 import asyncio

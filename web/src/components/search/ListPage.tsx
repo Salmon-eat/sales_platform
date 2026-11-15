@@ -193,8 +193,8 @@ export async function ListPage({
             <SearchBox
               key={path}
               sectionPaths={{ empleo: localizedPath(locale, { type: "list", key: "work" }), servicios: localizedPath(locale, { type: "list", key: "services" }) }}
-              // a word recognised as a profession became a path: show it back, so the box never looks
-              // as if the site swallowed what was typed
+              // a word recognised as a profession became a path: show it in the box again, so the
+              // query does not look lost
               initialQuery={q ?? state.profession?.name ?? state.sector?.name ?? ""}
               initialPlace={resolved.location && resolved.location.level === "municipio" ? { slug: resolved.location.slug, name: resolved.location.name } : null}
             />
@@ -249,11 +249,11 @@ export async function Catalog({ locale, data, canonical, state, path, head }: Ca
   // jobs are compared by salary and shown as job cards; everything else by price, with its photo
   const jobs = isJobsSection(state.section.key);
   const Card = jobs ? ListingCard : AdRow;
-  const foundKey = jobs ? "found" : "foundAds"; // "3 вакансії" / "3 оголошення"
-  // "we will find you a job" belongs in the jobs section; on a page of sofas it is nonsense
+  const foundKey = jobs ? "found" : "foundAds"; // "3 вакансії" ("3 vacancies") / "3 оголошення" ("3 ads")
+  // "we will find you a job" only fits the jobs section, not a page of sofas
   const applyOptions = data.total === 0 && jobs ? await getApplicationOptions(locale) : null;
-  // A page that says "nothing found" and stops is a dead end: whatever the search was, the section
-  // still has its newest ads, and they are better than an apology.
+  // A bare "nothing found" page is a dead end: whatever the search was, show the section's newest
+  // ads instead.
   const instead =
     data.total === 0
       ? await orFallback(searchListings(locale, state.section.key, [["sort", "new"]], 120), null)
@@ -334,7 +334,7 @@ export async function Catalog({ locale, data, canonical, state, path, head }: Ca
             })}
           </p>
         )}
-        {/* "пилосос" with no vacuum for sale: say that these are the neighbours, not the thing asked for */}
+        {/* "пилосос" (vacuum cleaner) with none for sale: say these are related ads, not a match */}
         {data.close_enough && q && (
           <p className="search-hint">{t("closeEnough", { q, category: data.close_enough.category })}</p>
         )}
@@ -461,7 +461,8 @@ function activeChips(data: SearchResponse, pairs: Pairs, state: ListState, link:
       chips.push({ key: `${key}:${v}`, label, href: link({}, setParam(pairs, key, rest || null)) });
     }
   }
-  // "from–to": one chip for the whole range, "Рік: 2015–2020", "Ціна: до 8 000 €"
+  // "from–to": one chip for the whole range, e.g. "Рік: 2015–2020" ("Year"), "Ціна: до 8 000 €"
+  // ("Price: up to")
   for (const group of data.facets.filter((g) => g.type === "range")) {
     const { chosen_from: lo, chosen_to: hi } = group;
     if (lo === null && hi === null) continue;

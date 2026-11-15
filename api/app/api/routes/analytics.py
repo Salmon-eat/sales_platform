@@ -34,8 +34,8 @@ async def _over_limit(redis: RedisDep, session_id: str, count: int) -> bool:
 
 @router.post("/events", status_code=status.HTTP_204_NO_CONTENT)
 async def collect_events(body: EventsIn, request: Request, session: SessionDep, redis: RedisDep) -> Response:
-    """Batch of page views, time on page, form opens etc. from the site. Always 204: the browser does
-    not care, and a dropped event must never break a page."""
+    """Batch of page views, time on page, form opens etc. from the site. Always 204: the client ignores
+    the response, and a dropped event must never break a page."""
     if BOT_RE.search(request.headers.get("user-agent", "")) or await _over_limit(
         redis, body.session, len(body.events)
     ):

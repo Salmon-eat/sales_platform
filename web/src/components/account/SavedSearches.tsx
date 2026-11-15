@@ -9,7 +9,7 @@ import { deleteSearch, setSearchNotify } from "@/app/[locale]/search-actions";
 import { asLocale } from "@/i18n/routing";
 import type { SavedSearch } from "@/lib/types";
 
-/** The searches I asked to be told about, and the switch that stops the letters. */
+/** Searches I subscribed to, and the switch that turns off the emails. */
 export function SavedSearches({ initial }: { initial: SavedSearch[] }) {
   const t = useTranslations("savedSearch");
   const locale = asLocale(useLocale());

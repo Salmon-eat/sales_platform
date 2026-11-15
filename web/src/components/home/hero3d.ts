@@ -264,7 +264,7 @@ export function mountHeroScene(container: HTMLElement): () => void {
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
   } catch {
-    return () => undefined; // no WebGL: the hero simply stays plain
+    return () => undefined; // no WebGL: the hero stays plain
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -334,7 +334,7 @@ export function mountHeroScene(container: HTMLElement): () => void {
     camera.position.set(0, distance * 0.16, distance);
     camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
-    // the objects further back fade into the page colour, the way far things do in air
+    // the objects further back fade into the page colour (aerial perspective)
     fog.near = distance - 1;
     fog.far = distance + 7;
     half = Math.min(width, MAX_BAND) / 2;

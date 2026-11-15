@@ -70,7 +70,7 @@ export function ApplicationForm({ sectors, cities, title, categoryId, listingId,
   const locale = asLocale(useLocale());
   const id = useId();
   const [state, setState] = useState<State>({ status: "idle" });
-  // name and phone from the last application: the next one is one click (20 applications, one typing)
+  // name and phone are prefilled from the last application, so the next one is a single click
   const saved = useSavedContact();
   const [editing, setEditing] = useState(false);
   const quick = saved !== null && !editing;

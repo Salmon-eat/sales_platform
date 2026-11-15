@@ -2,7 +2,7 @@
 
 Nothing here rejects an ad on its own, except a plain repeat of one the same person already posted.
 Everything else is a note for the moderator: "there is a phone number in the text", "this word is
-usually a scam". The moderator decides; the machine only says where to look first.
+usually a scam". The moderator decides; screening only points at what to check first.
 """
 
 import re
@@ -47,7 +47,7 @@ PUNCTUATION = re.compile(r"[^\w\s]+", re.UNICODE)
 
 
 def _words(text: str) -> str:
-    """Lowercase, punctuation out: "Купить-права!" and "купить права" must look the same."""
+    """Lowercase, punctuation out: "Купить-права!" ("buy a licence!") and "купить права" must match."""
     return f" {PUNCTUATION.sub(' ', text.lower())} "
 
 
@@ -62,7 +62,7 @@ def check_text(title: str, description: str) -> list[str]:
         flags.append("link_in_title")
     haystack = _words(body)
     for group, words in STOP_WORDS.items():
-        # stems on purpose ("предоплат" catches both "предоплата" and "предоплату")
+        # stems: "предоплат" (prepayment) catches both "предоплата" and "предоплату"
         if any(word in haystack for word in words):
             flags.append(f"stop_word:{group}")
     return flags

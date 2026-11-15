@@ -1,6 +1,7 @@
 """Query understanding, a light version of the Navtiro intent resolver (spec §7).
 
-"водій се мадрид" -> profession conductor-ce + municipality madrid, nothing left -> redirect to the path.
+"водій се мадрид" ("CE driver Madrid") -> profession conductor-ce + municipality madrid, nothing left
+-> redirect to the path.
 Phrases (names + synonyms of categories in all languages, names + aliases of places) are matched
 greedily, longest first. The dictionary lives in process memory and is rebuilt when the cache version
 changes (seed-taxonomy / import-locations bump it; listing edits don't) or every 10 minutes.
@@ -74,14 +75,14 @@ class Dictionary:
     by_category_id: dict[int, CategoryEntry]
     version: str
     built_at: float
-    # phrases are stored stripped of accents for matching; this gives back the spelling to show
-    # somebody who is typing ("portatil" -> "portátil")
+    # phrases are stored stripped of accents for matching; this keeps the spelling to show in
+    # autocomplete ("portatil" -> "portátil")
     display: dict[str, str] = field(default_factory=dict)
     # the order words were written in the seed files: the common word comes before the slang for it
     phrase_order: dict[str, int] = field(default_factory=dict)
     sections: dict[int, SectionEntry] = field(default_factory=dict)
     # the same words grouped by their first letters, so a word with a different ending can be found
-    # without walking the whole dictionary: {"вале": ["валencia", "valencia"…]}
+    # without walking the whole dictionary: {"вале": ["валенсія", "валенсії"…]}
     places_by_stem: dict[str, list[str]] = field(default_factory=dict)
     categories_by_stem: dict[str, list[str]] = field(default_factory=dict)
 
@@ -111,8 +112,8 @@ async def get_dictionary(session: AsyncSession, redis: Redis) -> Dictionary:
         section = sections[c.section_id]
         if not section.is_enabled:
             continue
-        # what the site was taught by hand and what it learned by itself are the same thing here:
-        # a word nobody can be suggested or understood by is a word that only half works
+        # seeded and learned synonyms are treated the same: a learned word has to work both in
+        # autocomplete and in query understanding
         known_words = {**c.synonyms}
         for lang, words in (c.extra_synonyms or {}).items():
             known_words[lang] = [*known_words.get(lang, []), *words]
@@ -175,8 +176,8 @@ async def get_dictionary(session: AsyncSession, redis: Redis) -> Dictionary:
     return _cache
 
 
-# Spain has thousands of villages, and one of them is called Remondo — close enough to "ремонт" to
-# swallow the word. Only towns people actually search for are matched by a changed ending.
+# Spain has thousands of villages, and one is called Remondo, close enough to "ремонт" (repair) to
+# capture the word. Only towns people actually search for are matched by a changed ending.
 FUZZY_MIN_POPULATION = 20_000
 
 
@@ -224,7 +225,8 @@ def understand(dictionary: Dictionary, q: str, section_key: str | None = None) -
                 " ".join(latin_lookalike(w) or w for w in chunk),
                 " ".join(one_alphabet(w) or w for w in chunk),
             }
-            # one word written with a different ending ("у Валенсії", "ремонту") still counts
+            # one word written with a different ending still counts ("у Валенсії" "in Valencia",
+            # "ремонту" "of repair")
             if n == 1:
                 same_place = _similar(chunk[0], dictionary.places_by_stem)
                 if same_place:

@@ -1,11 +1,11 @@
-"""search: words the site learns by itself, and the proposals behind them
+"""search: synonyms learned from search behaviour, and the proposals behind them
 
 The synonyms in seeds/taxonomy.json are overwritten every time the taxonomy is seeded, so anything
 added from the admin has to live somewhere the seed never touches: categories.extra_synonyms.
 
-synonym_proposals is what the nightly job writes: a word somebody searched for that found nothing,
-together with the category people opened afterwards. Strong evidence is applied on its own; the rest
-waits for a person to say yes or no.
+synonym_proposals is what the nightly job writes: a query word that found nothing, together with the
+category people opened afterwards. Proposals with strong evidence are applied automatically; the rest
+wait for manual review.
 
 Revision ID: 0035
 Revises: 0034
@@ -22,7 +22,7 @@ down_revision: str | None = "0034"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
-# the category part of the document, now with the words the site learned on its own
+# the category part of the document, now including the learned synonyms (extra_synonyms)
 LEARNED = {
     "learned_es": "\n                          public.f_jsonb_words(c.extra_synonyms, 'es'),",
     "learned_en": "\n                          public.f_jsonb_words(c.extra_synonyms, 'en'),",

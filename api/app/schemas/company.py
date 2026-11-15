@@ -17,7 +17,7 @@ class CompanyIn(BaseModel):
     about: str = Field("", max_length=MAX_ABOUT)
     city_id: int | None = None
     address: str | None = Field(None, max_length=200)
-    hours: str | None = Field(None, max_length=200, description="«Пн–Пт 9:00–18:00», free text")
+    hours: str | None = Field(None, max_length=200, description="«Пн–Пт 9:00–18:00» (Mon–Fri), free text")
     category_ids: list[int] = Field(default_factory=list, max_length=MAX_CATEGORIES)
     phone: str | None = Field(None, max_length=30)
     whatsapp: str | None = Field(None, max_length=30)
@@ -74,7 +74,7 @@ class CompanyOut(CompanyCard):
     address: str | None
     hours: str | None
     site: str | None
-    # contacts are handed over on a press, like a seller's phone
+    # contacts are returned only on request, like a seller's phone
     created_at: datetime
 
 

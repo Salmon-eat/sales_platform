@@ -1,9 +1,9 @@
 """Test ads at real scale (spec §11: 10k listings, p95 of list+facets < 300 ms).
 
-A business does not start with a thousand ads either — which is exactly why the site has to be tried
-at that size before anyone depends on it. This fills every section, not only jobs: flats with a monthly
-rent, cars with a price, things people sell, services, courses, pets. Ads carry pictures, so the cards,
-the galleries and the page weight are tested too.
+A new site has few ads, so it has to be tested at this size before anyone depends on it. This fills
+every section, not only jobs: flats with a monthly rent, cars with a price, things people sell,
+services, courses, pets. Ads carry pictures, so the cards, the galleries and the page weight are
+tested too.
 
 Every row carries contact = {"_loadtest": true} (never shown on the site) and every picture lives in
 one folder, so delete-fake-listings takes all of it away again.
@@ -244,8 +244,8 @@ async def create_fake_listings(
 
     # Jobs go two levels deep (sector -> profession) and the ad belongs to the profession. Goods, motor
     # and the rest are one level, so there the top level is where the ad belongs. Both lists are
-    # collected first and the choice is made per section — picking as we go would have filled a whole
-    # section from its first category alone.
+    # collected first and the choice is made per section; picking as we go would fill a whole section
+    # from its first category alone.
     children: dict[int, list[Category]] = {}
     tops: dict[int, list[Category]] = {}
     for c in (await session.scalars(select(Category).where(Category.is_enabled))).all():

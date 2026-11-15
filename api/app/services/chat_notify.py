@@ -25,7 +25,7 @@ BATCH_LIMIT = 200
 URL_PREFIX = {"es": "es", "en": "en", "uk": "ua", "ru": "ru"}
 ACCOUNT_SLUG = {"es": "cuenta", "en": "account", "uk": "kabinet", "ru": "kabinet"}
 
-# one / few / many, because "1 нових повідомлень" is how a robot writes
+# Ukrainian and Russian plurals have three forms (one / few / many); "1 нових повідомлень" is ungrammatical
 FORMS = {
     "es": ("mensaje nuevo", "mensajes nuevos", "mensajes nuevos"),
     "en": ("new message", "new messages", "new messages"),
@@ -143,7 +143,7 @@ async def notify_unread(session: AsyncSession) -> int:
         lines = []
         for message, chat in items:
             sender = await session.get(User, message.sender_id) if message.sender_id else None
-            # nobody has to fill in a name to write; say who they are in this deal instead
+            # a name is optional, so describe the sender by their role in this deal
             role = SELLER_WORD[lang] if chat.is_seller(message.sender_id or 0) else BUYER_WORD[lang]
             name = (sender.name if sender else None) or role
             lines.append(LINE[lang].format(name=name, text=_short(message.text)))

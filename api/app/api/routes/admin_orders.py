@@ -1,7 +1,7 @@
 """Orders in the admin: what people bought, and marking a transfer as received.
 
-Marking an order paid by hand is how a bank transfer is handled, and the only way to sell anything at
-all until the card account exists. It is an admin's job, not a manager's.
+Marking an order paid by hand is how a bank transfer is handled, and the only way to take payment
+until the card account exists. It is an admin's job, not a manager's.
 """
 
 from typing import Annotated, Any

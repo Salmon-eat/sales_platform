@@ -1,7 +1,7 @@
 """The price list.
 
-Kept in code on purpose: four lines that the team changes about once a year, and a table nobody can
-edit by accident. Amounts are in cents, so nothing here is ever a float.
+Kept in code rather than a table: a few lines the team changes about once a year, and nobody can edit
+them by accident. Amounts are in cents, so nothing here is ever a float.
 """
 
 from dataclasses import dataclass

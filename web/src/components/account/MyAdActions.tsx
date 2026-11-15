@@ -8,7 +8,7 @@ import { actOnAd, deleteAd } from "@/app/[locale]/my-actions";
 import { asLocale } from "@/i18n/routing";
 import type { MyListingStatus } from "@/lib/types";
 
-/** The buttons under one of my ads; what is possible depends on where the ad is in its life. */
+/** The buttons under one of my ads; which actions are available depends on the ad's status. */
 export function MyAdActions({ id, status }: { id: number; status: MyListingStatus }) {
   const t = useTranslations("myAds");
   const locale = asLocale(useLocale());

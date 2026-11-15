@@ -9,12 +9,12 @@ _WORD = re.compile(r"\w+", re.UNICODE)
 def normalize(text: str) -> str:
     """Lowercase, Latin accents stripped (á -> a), single spaces.
 
-    Marks are only stripped from Latin letters. In Spanish "sofá" and "sofa" are the same word, but
-    in Ukrainian "й" is not "и" and "ї" is not "і" — they are separate letters, and an ad that says
-    "водій" is stored with the "й". Stripping it turned every query into a word the index does not
-    contain, and the site could only ever find such ads by approximate match.
+    Marks are stripped only from Latin letters. In Spanish "sofá" and "sofa" are the same word, but in
+    Ukrainian "й"/"и" and "ї"/"і" are separate letters, and an ad with "водій" (driver) is indexed with
+    the "й". Don't strip them: queries would stop matching the index, and only fuzzy matching would find
+    such ads.
 
-    "ё" is the exception: Russian writes it as "е" half the time, so both sides become "е".
+    "ё" is the exception: Russian often writes it as "е", so both become "е".
     """
     text = text.lower().replace("ё", "е")
     out: list[str] = []
@@ -29,8 +29,8 @@ def tokens(text: str, limit: int = 8) -> list[str]:
     return normalize(text).split()[:limit]
 
 
-# words that say nothing about what is wanted: every ad in the section is "work", every page is a
-# "job offer". Four languages, because the site has four.
+# words that don't narrow the search: every ad in Jobs is "work", every page is a "job offer".
+# One list per site language.
 STOPWORDS = {
     "в", "у", "на", "з", "із", "по", "робота", "роботу", "вакансія", "вакансії", "вакансия", "вакансии",
     "работа", "работу", "во", "trabajo", "empleo", "oferta", "ofertas", "de", "en", "el", "la",
@@ -39,9 +39,8 @@ STOPWORDS = {
 
 
 def meaningful(text: str) -> list[str]:
-    """The words worth matching on. "робота водієм" is a search for a driver, not for the word "робота";
-    keeping it turned a search that should find five ads into one. A query made of nothing but such
-    words ("робота") keeps them — it is all the visitor gave us."""
+    """Query words with stopwords removed. "робота водієм" ("driver job") should match drivers, not every
+    ad containing "робота" (job). If the query is only stopwords, keep them."""
     words = tokens(text)
     kept = [w for w in words if w not in STOPWORDS]
     return kept or words
@@ -58,11 +57,10 @@ _TO_CYRILLIC = str.maketrans("aceopxkmtbhi", "асеорхкмтвні")
 
 
 def one_alphabet(token: str) -> str | None:
-    """"дiван" with a Latin "i" in the middle: one word typed on two keyboard layouts.
+    """"дiван" (sofa) with a Latin "i" in the middle: one word typed on two keyboard layouts.
 
-    People here switch between a Spanish and a Ukrainian keyboard all day, and the letters that look
-    the same get mixed. Only a word that really contains both alphabets is touched — "bmw" and
-    "диван" are left exactly as they were.
+    Users switch between Spanish and Ukrainian keyboards, and look-alike letters get mixed. Only a
+    word that contains both alphabets is changed: "bmw" and "диван" are left as they are.
     """
     has_cyrillic = any("Ѐ" <= ch <= "ӿ" for ch in token)
     has_latin = any("a" <= ch <= "z" for ch in token)
@@ -72,16 +70,16 @@ def one_alphabet(token: str) -> str | None:
     return together if together != token else None
 
 
-# how many letters at the start of a word we trust to stay put: "Валенсія" and "Валенсії" share four
+# prefix length that stays the same across endings: "Валенсія" and "Валенсії" (locative) share four
 STEM = 4
 
 
 def close_enough(typed: str, known: str) -> bool:
     """Is this the same word in a different case ending, or a small typo?
 
-    People write "у Валенсії", not "Валенсія", and "в Малазі", not "Малага"; Spanish and Ukrainian
-    endings change the tail of a word while the beginning stays. So: the same first letters, a similar
-    length, and at most one or two letters different overall.
+    People write "у Валенсії" ("in Valencia", locative case), not "Валенсія", and "в Малазі", not
+    "Малага"; Ukrainian and Spanish endings change the end of a word and keep the beginning. So: the
+    same first letters, a similar length, and at most one or two letters different overall.
     """
     if typed == known:
         return True
@@ -95,11 +93,11 @@ def close_enough(typed: str, known: str) -> bool:
 
 
 def close_by_edits(typed: str, known: str) -> bool:
-    """One slip in a short word, two in a long one — the bar every search engine uses.
+    """One typo allowed in a short word, two in a long one (the usual fuzzy-search limit).
 
-    Trigram similarity alone misses the commonest mistake of all: "leptop" and "laptop" share only
-    0.40 of their trigrams, below any threshold loose enough to be safe, yet they are one keystroke
-    apart. Counting the keystrokes catches it without loosening anything else.
+    Trigram similarity alone misses the most common typo: "leptop" and "laptop" share only 0.40 of
+    their trigrams, below any safe threshold, yet they are one edit apart. Edit distance catches it
+    without loosening the trigram threshold.
     """
     allowed = 1 if len(typed) < 8 else 2
     if abs(len(typed) - len(known)) > allowed:

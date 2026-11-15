@@ -1,4 +1,4 @@
-"""A firm in the directory: it stays, collects reviews and is found by what it does."""
+"""A firm in the directory: a permanent page with reviews, found by what the firm does."""
 
 from datetime import datetime
 

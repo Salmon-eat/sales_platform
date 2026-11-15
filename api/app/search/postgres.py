@@ -201,8 +201,8 @@ class PostgresSearchBackend:
             order.append((Listing.location_scope == "spain_wide").asc())  # local first
         sort = f.effective_sort
         if sort not in EXPLICIT_SORTS:
-            # paid ads come first, as on other boards (the card carries a "top" mark); a visitor who
-            # sorted by salary or price gets exactly that order
+            # paid ads come first (the card carries a "top" mark), unless the visitor sorted by salary
+            # or price
             order.append(func.coalesce(Listing.promoted_until > func.now(), False).desc())
         if sort == "relevance" and f.q:
             age_days = func.extract("epoch", func.now() - Listing.published_at) / 86400.0
@@ -243,12 +243,12 @@ class PostgresSearchBackend:
         )
 
     async def _own_words(self, q: str | None, ids: list[int]) -> int:
-        """Of the ads on this page, how many carry the typed words themselves?
+        """Of the ads on this page, how many contain the typed words themselves?
 
-        "пилосос" is a word of the category "Дім і сад", so it brings back every ad in it. That is the
-        right answer when no vacuum is for sale — but the visitor has to be told, or the page looks
-        like it found three hundred vacuum cleaners. Only the ids already on the page are looked at,
-        by primary key, so this costs nothing.
+        "пилосос" (vacuum cleaner) is a synonym of the "Home & Garden" category, so it matches every
+        ad there. That is the right result when no vacuum is for sale, but the page has to say so, or
+        it looks like it found three hundred vacuum cleaners. Only the ids already on the page are
+        checked, by primary key, so this is cheap.
         """
         if not q or not ids or not meaningful(q):
             return 0

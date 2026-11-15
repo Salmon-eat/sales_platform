@@ -64,7 +64,7 @@ export type ApplyResult =
   | { ok: true; duplicate: boolean; withFile: boolean }
   | { ok: false; error: string };
 
-/** One press on a vacancy: the application goes to the managers with the CV attached. */
+/** One-click apply to a vacancy: the application goes to the managers with the CV attached. */
 export async function applyWithResume(
   listingId: number,
   comment?: string,

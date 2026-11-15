@@ -28,9 +28,9 @@ class SearchQuery:
     per_page: int = 20
     # which filters this section has: the job ones, a price (see SectionRules)
     rules: SectionRules = field(default_factory=SectionRules)
-    # Matching words that merely resemble the ones in the ads means reading every ad, which costs real
-    # time once there are thousands. The caller turns it off for the first attempt and only pays for it
-    # when the plain search and the spelling repair have both come back nearly empty.
+    # Fuzzy (trigram) matching scans every ad, which gets slow with thousands of them. The caller turns
+    # it off for the first attempt and enables it only when the plain search and the spelling correction
+    # both return almost nothing.
     allow_fuzzy: bool = True
 
 
@@ -46,7 +46,7 @@ class SearchPage:
     total: int
     used_fuzzy: bool = False  # FTS found < 5, trigram similarity was added
     # of the ads on this page, how many contain the typed words themselves rather than matching only
-    # through the words of their category ("пилосос" -> every ad in "Дім і сад")
+    # through the words of their category ("пилосос" (vacuum cleaner) -> every ad in "Home & Garden")
     own_words: int = 0
 
 

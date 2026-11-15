@@ -2,7 +2,7 @@
 
 One conversation per (ad, buyer): whoever writes first starts it, the owner of the ad answers from
 their own area. Messages carry when they were read and when the other side was told about them by
-email, so nobody gets a letter for a message they already saw.
+email, so nobody gets an email about a message they have already read.
 
 Revision ID: 0024
 Revises: 0023

@@ -101,7 +101,7 @@ def test_page_is_bounded() -> None:
 
 def test_text_normalization() -> None:
     assert normalize("  Conductor  CÉ, Frigorífico! ") == "conductor ce frigorifico"
-    # "й" is a letter of its own: the ad says "водій", and so must the query
+    # "й" is a letter of its own: the ad says "водій" (driver), and so must the query
     assert tokens("водій   се  мадрид") == ["водій", "се", "мадрид"]
     assert latin_lookalike("се") == "ce"
     assert latin_lookalike("водій") is None
@@ -111,7 +111,7 @@ def test_a_word_typed_on_two_keyboards() -> None:
     """A Spanish and a Ukrainian layout on the same machine: the letters that look the same get mixed."""
     assert one_alphabet("кoмната") == "комната"  # latin "o"
     assert one_alphabet("мaшина") == "машина"  # latin "a"
-    # a latin "i" becomes the Ukrainian "і"; turning "діван" into "диван" is the speller's job
+    # a latin "i" becomes the Ukrainian "і"; turning "діван" into "диван" (sofa) is the speller's job
     assert one_alphabet("дiван") == "діван"
     assert one_alphabet("диван") is None  # one alphabet already
     assert one_alphabet("bmw") is None

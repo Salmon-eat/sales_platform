@@ -2,7 +2,7 @@
 
 /**
  * Saved listings and sent applications, kept in this browser until sign-in exists (stage 6).
- * After sign-in they move into the account (spec §10: "перенесення обраного з localStorage в акаунт").
+ * After sign-in they move into the account (spec §10: "move favourites from localStorage to the account").
  */
 import { useCallback, useMemo, useSyncExternalStore } from "react";
 

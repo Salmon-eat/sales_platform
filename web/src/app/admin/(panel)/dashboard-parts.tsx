@@ -49,7 +49,7 @@ export function Kpi({
   );
 }
 
-/** Horizontal bars: the line is the row's share of the total (all rows unless given), not of the largest row. */
+/** Horizontal bars: bar length is the row's share of the total (all rows unless given), not of the largest row. */
 export function Bars({
   rows,
   format,

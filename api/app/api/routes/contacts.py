@@ -1,8 +1,8 @@
 """The seller's contacts, handed over one ad at a time.
 
-The phone is never part of the ad page itself: a robot that walks the site collects nothing. It is
-asked for here, when a person presses "show the number", and only for ads a visitor posted themselves —
-the agency's own listings are answered through the application form, as before.
+The phone is never part of the ad page itself: a crawler collects nothing. It is
+asked for here, when a person presses "show the number", and only for ads a visitor posted themselves;
+the agency's own listings are answered through the application form.
 """
 
 from fastapi import APIRouter, HTTPException, status

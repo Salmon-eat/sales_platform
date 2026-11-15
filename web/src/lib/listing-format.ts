@@ -6,7 +6,7 @@ export function formatEuro(value: number, locale: string): string {
   return `€${new Intl.NumberFormat(locale === "es" ? "es" : "uk", { useGrouping: true }).format(value)}`;
 }
 
-/** "2 h ago", "yesterday": coarse on purpose, so server and client render the same text. */
+/** "2 h ago", "yesterday": kept coarse so server and client render the same text. */
 export function ago(iso: string | null, locale: string): string {
   if (!iso) return "";
   const minutes = Math.round((Date.now() - new Date(iso).getTime()) / 60_000);

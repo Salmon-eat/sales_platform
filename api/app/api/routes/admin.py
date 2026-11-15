@@ -201,7 +201,7 @@ async def application_detail(
         .order_by(ApplicationNote.created_at)
     )
     messages = await chat_messages(session, application_id)
-    # opening the card is reading the conversation
+    # opening the card marks the conversation as read
     unread = [m for m in messages if m.author == "visitor" and m.read_at is None]
     if unread:
         now = datetime.now(UTC)

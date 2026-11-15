@@ -5,8 +5,8 @@ import { localizedPath } from "@/lib/routes";
 import { SITE_URL } from "@/lib/seo";
 
 /**
- * Crawlers that only collect text to train models: they take the employers' listings and send nobody back.
- * Search engines and the assistants that answer with a link to us stay welcome (that brings candidates).
+ * Crawlers that only collect text for model training: they take employers' listings and send no traffic back.
+ * Search engines and assistants that answer with a link to us stay allowed (that brings candidates).
  */
 const AI_TRAINING_BOTS = [
   "GPTBot",

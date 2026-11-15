@@ -27,7 +27,7 @@ services:
       - "443:443/udp"
     volumes:
       - ./infra/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
-      # photos of ads: Caddy hands out the files itself, read-only, without waking Python
+      # photos of ads: Caddy serves the files directly, read-only, without going through the API
       - media:/srv/media:ro
       - caddy_data:/data
       - caddy_config:/config

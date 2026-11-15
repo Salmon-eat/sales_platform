@@ -27,8 +27,8 @@ class Settings(BaseSettings):
     # GDPR (admin spec §9): closed applications lose their personal data after this many months
     anonymize_after_months: int = 24
 
-    # Photos of ads: where the files live. Caddy serves this folder at /media/*, so the address of a
-    # photo on the site is exactly its place here.
+    # Photos of ads: where the files live. Caddy serves this folder at /media/*, so a photo's URL path
+    # matches its path here.
     media_root: str = "/app/media"
     # a person may post this many ads; a limit keeps one account from flooding a section
     listings_per_user: int = 30

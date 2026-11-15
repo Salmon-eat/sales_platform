@@ -1,4 +1,4 @@
-"""Staff whitelist (admin spec §1, §2 "Користувачі"): emails allowed to sign in, roles, access switch."""
+"""Staff whitelist (admin spec §1, §2 "Users"): emails allowed to sign in, roles, access switch."""
 
 import logging
 from datetime import UTC, datetime

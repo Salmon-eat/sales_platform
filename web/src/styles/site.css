@@ -101,7 +101,7 @@
 .search-box {
   position: relative;
   display: grid;
-  /* the job field takes the room; the place is a short picker ("Уся Іспанія", a city) */
+  /* the job field takes the room; the place is a short picker ("All of Spain", a city) */
   grid-template-columns: minmax(0, 1fr) minmax(150px, min(280px, 32%)) auto;
   gap: 6px;
   padding: 6px;
@@ -1519,7 +1519,7 @@
   color: var(--muted);
   font-size: 14px;
 }
-/* the categories may take two lines, so "Ремонт і будівництво · Перевезення" is read whole */
+/* the categories may take two lines, so "Renovation & Construction · Moving" is read whole */
 .section-card__hints {
   display: -webkit-box;
   overflow: hidden;

@@ -9,7 +9,8 @@ export function facetTitle(group: FacetGroup, t: Translate): string {
   return group.label ?? t(group.key);
 }
 
-/** One value of a filter group, as a person reads it: "Неповний день", "від 1 500 €", "Українською". */
+/** One value of a filter group, as a person reads it: "Неповний день" (part-time), "від 1 500 €"
+ * (from €1,500), "Українською" (in Ukrainian). */
 export function facetValueLabel(group: FacetGroup, value: string, label: string | null, t: Translate): string {
   // attributes and section tags (a.<key>) come with labels from the dictionary
   if (group.key.startsWith("a.")) return label ?? group.label ?? t("yes");

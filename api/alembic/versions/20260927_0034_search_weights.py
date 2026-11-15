@@ -1,9 +1,9 @@
 """search: the words of a category weigh less than the words of the ad itself
 
-The category name and its synonyms are written into every ad's search document — that is what lets a
-Ukrainian word find a Spanish ad. They used to carry weight A, the same as the title, so once the
-goods and motor categories got a proper list of synonyms, a search for "диван" would have ranked every
-piece of furniture exactly as high as the sofa somebody is actually selling.
+The category name and its synonyms are written into every ad's search document; that is what lets a
+Ukrainian word find a Spanish ad. With weight A, the same as the title, and the full synonym lists of
+the goods and motor categories, a search for "диван" (sofa) would rank every piece of furniture as
+high as an actual sofa.
 
 Title A, category B, place C, body D: what the seller wrote comes first, what we know about the ad
 comes after it.

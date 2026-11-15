@@ -46,8 +46,8 @@
   color-scheme: light;
 }
 
-/* Dark theme: chosen with the switch in the header (or the device setting until then). Only the public
- * site sets data-theme; the admin stays light. */
+/* Dark theme: chosen with the switch in the header. Only the public site sets data-theme; the admin
+ * stays light. */
 :root[data-theme="dark"] {
   --bg: #121418;
   --surface: #1b1e24;

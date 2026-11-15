@@ -18,7 +18,7 @@ type Post = {
 
 const LANGS = ["es", "en", "uk", "ru"] as const;
 
-/** Writing an article. One article is one language, written by hand — never a machine translation. */
+/** Writing an article. One article is one language, written by hand, never machine-translated. */
 export default async function PostsPage({
   searchParams,
 }: {

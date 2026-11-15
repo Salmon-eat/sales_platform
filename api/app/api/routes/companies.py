@@ -46,7 +46,7 @@ async def _reviews(session: SessionDep, owner_id: int) -> list[dict]:
 
 @router.get("/{slug}/contact", response_model=CompanyContactOut)
 async def contact(slug: str, session: SessionDep) -> CompanyContactOut:
-    """Handed over on a press, like a seller's phone: never printed into the page itself."""
+    """Returned only when the visitor presses the button, like a seller's phone; never in the page itself."""
     firm = await session.scalar(select(Company).where(Company.slug == slug, Company.status == "active"))
     if firm is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "not_found")

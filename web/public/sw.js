@@ -1,8 +1,8 @@
 /**
  * Service worker for the installed app.
  *
- * Deliberately careful: a classifieds site is mostly fresh data, and a worker that serves yesterday's
- * page from a cache is worse than no worker at all. So:
+ * Conservative caching: listings change all the time, and serving yesterday's page from a cache is
+ * worse than having no worker. So:
  *   - files with a hashed name (/_next/static, icons) are served from the cache, they never change;
  *   - everything else goes to the network first, and only falls back to the cache when there is none;
  *   - anything that is not a plain GET is never touched.

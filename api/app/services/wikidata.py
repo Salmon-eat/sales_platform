@@ -1,15 +1,15 @@
-"""Looking a word up in Wikidata, so one decision teaches the site four languages at once.
+"""Wikidata lookup, so one admin decision adds a synonym in all four languages.
 
-Somebody searched for "пилосос" and found nothing. A person in the admin can see what it is and which
-category it belongs to — but they would be adding one Ukrainian word, and the Spanish visitor typing
-"aspiradora" would still find nothing.
+Somebody searched for "пилосос" (vacuum cleaner) and found nothing. An admin can tell which category
+it belongs to, but adding only the Ukrainian word leaves a Spanish visitor typing "aspiradora" with
+no results.
 
-Wikidata knows the same thing in every language, with the everyday names people use for it:
+Wikidata has the same concept in every language, with the common aliases:
 
     Q101674  пилосос | пилосмок, пилотяг   пылесос   aspiradora | aspirador   vacuum cleaner | hoover, vac
 
-It is free (CC0), needs no account and no key. Nothing is added by itself: the lookup only shows what
-it found, with the description, so the person can see it is the right thing before agreeing.
+It is free (CC0), needs no account and no key. Nothing is added automatically: the lookup shows what
+it found, with the description, so the admin can confirm it is the right concept.
 """
 
 import asyncio
@@ -38,7 +38,7 @@ MAX_WORDS_PER_LANG = 6
 
 
 class WikidataLookup(BaseModel):
-    """What was found, in the visitor's four languages, for a person to agree with or reject."""
+    """What was found, in the four site languages, for a person to agree with or reject."""
 
     id: str
     title: str

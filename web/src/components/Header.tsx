@@ -27,7 +27,7 @@ export async function Header() {
   const unread = account
     ? ((await accountFetch<{ messages: number }>("/my/unread").catch(() => null))?.messages ?? 0)
     : 0;
-  // the sections come from the taxonomy, so a new one appears in the header on its own
+  // the sections come from the taxonomy, so a new one shows up in the header without code changes
   const home = await orFallback(getHome(locale), null);
   // no "everything" tab: the logo leads home, and the search there already covers the whole board
   const tabs: Tab[] = (home?.sections ?? []).slice(0, MAX_SECTION_TABS).map((section) => ({

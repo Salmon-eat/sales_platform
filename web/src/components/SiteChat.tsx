@@ -50,8 +50,8 @@ const lastStaffId = (messages: ChatMessage[]) =>
     .reduce((max, m) => Math.max(max, m.id), 0);
 
 /**
- * A manager replied while the window was closed: the orange shows a dot. Checks once a minute and only
- * for people who have started a chat.
+ * A manager replied while the window was closed: the orange button shows a dot. Checks once a
+ * minute and only for people who have started a chat.
  */
 export function useChatUnread(active: boolean): boolean {
   const [unread, setUnread] = useState(false);

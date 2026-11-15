@@ -1,7 +1,7 @@
-"""people who dealt with each other can say how it went
+"""reviews between people who have been in contact
 
-Only somebody who actually wrote to a seller about one of their ads may review them: a rating left by
-a stranger who never got in touch is not worth reading.
+Only someone who wrote to a seller about one of their ads may review them, so a rating never comes
+from a stranger who was never in touch.
 
 Revision ID: 0028
 Revises: 0027
@@ -42,7 +42,7 @@ def upgrade() -> None:
         ),
         sa.Column("rating", sa.SmallInteger(), nullable=False),
         sa.Column("text", sa.Text(), nullable=False, server_default=""),
-        # the seller's answer, so one side of a story is never the only one
+        # the seller's reply, so a review is not the only side shown
         sa.Column("reply", sa.Text()),
         sa.Column("replied_at", sa.DateTime(timezone=True)),
         sa.Column("is_hidden", sa.Boolean(), server_default="false", nullable=False),

@@ -37,7 +37,7 @@ export const SEARCH_PAGE: Entry<"search"> = {
   indexable: false,
 };
 
-/** Articles: /es/blog and /es/blog/{slug} — the same word in every language, it reads everywhere. */
+/** Articles: /es/blog and /es/blog/{slug}: the same word in every language, understood in all of them. */
 export const BLOG_PAGE: Entry<"blog"> = {
   key: "blog",
   slug: { es: "blog", en: "blog", uk: "blog", ru: "blog" },

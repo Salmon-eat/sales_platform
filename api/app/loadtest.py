@@ -1,4 +1,4 @@
-"""Load test of GET /v1/listings (list + facets) — spec §11 stage 3: p95 < 300 ms on 10k listings.
+"""Load test of GET /v1/listings (list + facets), spec §11 stage 3: p95 < 300 ms on 10k listings.
 
     python -m app.loadtest --base http://localhost:8000 --requests 600 --concurrency 8
 

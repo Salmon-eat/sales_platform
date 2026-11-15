@@ -16,7 +16,7 @@ class Order(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
-    # no foreign key on purpose: the receipt outlives the ad it paid for
+    # no foreign key: the receipt outlives the ad it paid for
     listing_id: Mapped[int | None]
     company_id: Mapped[int | None]
     product: Mapped[str] = mapped_column(String(30))

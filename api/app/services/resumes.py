@@ -1,8 +1,7 @@
 """The candidate's CV and applying with it in one press.
 
-The point of the whole thing: somebody looking for work fills this in once, and afterwards answering a
-vacancy is a single button. What the manager sees in the admin does not change at all — the application
-arrives the same way it always did, with the file attached.
+A job seeker fills this in once, and afterwards applies to a vacancy with one button. Nothing changes
+for the manager in the admin: the application arrives as usual, with the file attached.
 """
 
 from datetime import UTC, datetime, timedelta

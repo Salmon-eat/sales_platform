@@ -1,7 +1,7 @@
 """a saved search tells its owner when something new turns up
 
-Somebody looking for a flat under 900 € in Valencia should not have to come back every day. They save
-the search once and hear about the new ones.
+A user saves a search once (say, a flat under 900 € in Valencia) and is notified about new matching
+ads instead of checking every day.
 
 `last_seen_id` is the highest ad id they have already been told about; everything above it is new.
 
@@ -34,11 +34,11 @@ def upgrade() -> None:
         ),
         sa.Column("title", sa.String(200), nullable=False),
         sa.Column("lang", sa.String(2), nullable=False, server_default="es"),
-        # what was searched for: the section, the category and the town by their slugs…
+        # what was searched for: the section, the category and the town by their slugs...
         sa.Column("section_key", sa.String(50)),
         sa.Column("category_slug", sa.String(120)),
         sa.Column("location_slug", sa.String(120)),
-        # …and everything else exactly as it stood in the address bar
+        # ...and the rest of the query string as it was in the URL
         sa.Column("params", postgresql.JSONB(astext_type=sa.Text()), server_default="{}", nullable=False),
         sa.Column("notify", sa.Boolean(), server_default="true", nullable=False),
         sa.Column("last_seen_id", sa.Integer(), server_default="0", nullable=False),

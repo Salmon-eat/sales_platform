@@ -19,7 +19,7 @@ from app.schemas.chat import ChatItem, ChatOut, MessageOut
 from app.seo.paths import listing_path
 from app.services import photos as photo_files
 
-# a conversation can only be about an ad that someone still stands behind
+# conversations only about ads that have been published (no draft, pending or rejected ones)
 OPEN_STATUSES = ("active", "paused", "expired", "closed")
 
 

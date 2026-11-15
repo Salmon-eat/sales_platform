@@ -28,7 +28,7 @@ async def approve(
     user: Staff,
     verified: bool = False,
 ) -> None:
-    """`verified=true` means somebody has actually seen the firm's papers."""
+    """`verified=true` means a staff member has checked the firm's documents."""
     await companies.approve(session, company_id, user, verified)
     await bump_cache_version(redis)
 

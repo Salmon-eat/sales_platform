@@ -11,7 +11,7 @@ function back(params?: Record<string, string>): never {
   redirect(`/admin/search-words${qs.size ? `?${qs}` : ""}`);
 }
 
-/** Yes or no to a word the site wants to learn. "Yes" may point at a different category than guessed. */
+/** Approve or reject a suggested search word. Approval may point at a different category than suggested. */
 export async function decideWord(form: FormData): Promise<void> {
   const id = String(form.get("id") ?? "");
   const category = String(form.get("category_id") ?? "").trim();
@@ -32,7 +32,7 @@ export async function decideWord(form: FormData): Promise<void> {
   back({ ok: "1" });
 }
 
-/** Run the nightly collection now, so somebody can watch it work instead of waiting until 03:20. */
+/** Run the nightly collection now instead of waiting for the 03:20 run. */
 export async function collectWords(): Promise<void> {
   try {
     await adminFetch("/admin/search-words/collect", { method: "POST", body: {} });

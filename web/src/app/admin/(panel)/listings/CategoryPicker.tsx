@@ -23,7 +23,7 @@ const fold = (s: string) =>
     .replace(/[̀-ͯ]/g, "");
 
 /** Professions (and sectors without professions) found by name in any language or by synonym:
- * "хост" -> Хостес, "дальнобійник" -> Водій CE, "camarero" -> Офіціант. */
+ * "хост" (host) -> Hostess, "дальнобійник" (long-haul trucker) -> CE driver, "camarero" -> Waiter. */
 export function CategoryPicker({ sections, value, onChange, disabled }: Props) {
   const t = useTranslations("admin.listings");
   const locale = useLocale();
@@ -46,7 +46,7 @@ export function CategoryPicker({ sections, value, onChange, disabled }: Props) {
       for (const sector of section.categories) {
         const nodes = sector.children.length ? sector.children : [sector];
         for (const node of nodes) {
-          // a disabled section (Житло) is hidden on the site: offer it only to a listing already there
+          // a disabled section (Housing) is hidden on the site: offer it only to a listing already there
           if (!section.is_enabled && node.id !== value) continue;
           const words = [
             ...Object.values(node.name),

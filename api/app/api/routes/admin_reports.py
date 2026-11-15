@@ -1,7 +1,7 @@
 """The complaints queue and switching an account off.
 
 Taking an ad down is a judgement, so a person makes it. Blocking somebody takes their ads down with
-them — otherwise a blocked account keeps selling.
+them; otherwise a blocked account keeps selling.
 """
 
 from typing import Annotated, Literal

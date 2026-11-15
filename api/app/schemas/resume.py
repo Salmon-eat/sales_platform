@@ -14,7 +14,9 @@ Lang = Literal["es", "en", "uk", "ru"]
 
 
 class ResumeIn(BaseModel):
-    title: str = Field(min_length=3, max_length=120, description="what they do: «Водій категорії CE»")
+    title: str = Field(
+        min_length=3, max_length=120, description="what they do: «Водій категорії CE» (CE driver)"
+    )
     about: str = Field("", max_length=MAX_ABOUT)
     city_id: int | None = None
     relocate: bool = False

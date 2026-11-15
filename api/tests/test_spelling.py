@@ -8,11 +8,11 @@ from app.search.text import close_by_edits, normalize
 def test_the_threshold_is_loose_enough_for_one_wrong_letter() -> None:
     """A single slip in a seven-letter word must stay above the bar, or nothing is ever repaired."""
     assert SIMILAR_ENOUGH <= 0.5
-    assert MIN_LENGTH >= 3  # "два", "bmw": too short to guess at
+    assert MIN_LENGTH >= 3  # "два" (two), "bmw": too short to guess at
 
 
 def test_a_ukrainian_word_survives_normalising() -> None:
-    """"й" and "ї" are letters, not decorated "и" and "і". An ad says "водій"; if the search box
+    """"й" and "ї" are letters, not decorated "и" and "і". An ad says "водій" (driver); if the search box
     turns the same word into "водіи", it no longer matches anything the index holds."""
     assert normalize("Розкладний") == "розкладний"
     assert normalize("Водій") == "водій"
@@ -40,8 +40,8 @@ def test_a_correction_has_to_earn_its_place() -> None:
     """Guessing is only allowed to help. A search that already found five ads is never second-guessed,
     and a guess that finds fewer than the visitor's own words is thrown away."""
     assert repair_helped(0, 3)
-    assert not repair_helped(5, 1)  # what "водієм" -> "водіи" used to do
-    assert not repair_helped(4, 4)  # no gain, no reason to tell anybody anything
+    assert not repair_helped(5, 1)  # regression: "водієм" was once normalized to "водіи"
+    assert not repair_helped(4, 4)  # no gain, so no correction is shown
     assert POOR_RESULT <= 5  # a full page is never touched
 
 

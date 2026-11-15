@@ -1,12 +1,12 @@
-"""the words that actually exist on the site, so a misspelled one can be repaired
+"""search vocabulary: the words used in live ads, so a misspelled query word can be corrected
 
-Postgres knows the endings of Spanish and English and nothing about Ukrainian or Russian. Instead of
-hunting for dictionaries for every language, the site collects its own vocabulary: every word that
-appears in a live ad, in any of the four languages, with how many ads contain it.
+Postgres has stemmers for Spanish and English but not for Ukrainian or Russian. Instead of adding a
+dictionary per language, we collect our own vocabulary: every word that appears in a live ad, in any
+of the four languages, with the number of ads that contain it.
 
-A typed word that is not in that list is compared against it by trigrams — so "дивани", "diwan" and
-"диван" all arrive at the word the ads really use. Nothing is ever corrected to a word nobody wrote,
-which means a correction always leads somewhere.
+A query word that is not in that list is matched against it by trigrams, so "дивани" (sofas), "diwan"
+and "диван" (sofa) all resolve to the word the ads use. A word is only corrected to one that appears in
+some ad, so a correction always returns results.
 
 Revision ID: 0033
 Revises: 0032

@@ -48,15 +48,15 @@ from app.services.listings import public_cards
 
 MULTI_GROUPS = {"schedule", "contract"}
 SINGLE_GROUPS = {"posted", "salary_min", "radius"}
-# a page this empty is worth a second attempt with the spelling repaired
+# below this many results, retry with the spelling corrected
 POOR_RESULT = 5
 
 
 def repair_helped(typed_found: int, repaired_found: int) -> bool:
-    """A guess at what somebody meant is kept only when it beats what they actually typed.
+    """Keep a spelling correction only if it finds more than the query as typed.
 
-    "водієм" is a perfectly good word; the site used to replace it anyway and lose four of the five
-    ads it had found. Nothing is ever shown as "corrected" unless the correction earned it.
+    "водієм" ("as a driver", instrumental case) is a valid word; replacing it loses results. A query
+    is shown as "corrected" only when the correction found more.
     """
     return repaired_found > typed_found
 
@@ -222,7 +222,7 @@ def _facet_groups(
                     values=[FacetValue(value=b.value, count=b.count) for b in facets.groups[key]],
                 )
             )
-    # price "from–to" first: on a board of things it is the filter people reach for before any other
+    # price "from–to" first: outside jobs it is the most used filter
     if "price" in facets.ranges:
         groups.insert(0, _range_group("price", 2, None, None, facets.ranges["price"], applied.get("price")))
     # section tags -> tier 2 (always shown in the section), category attributes -> tier 3 (spec §5)
@@ -304,13 +304,13 @@ async def search_listings(
 
     filters = read(raw)
 
-    # "диван у Валенсії": the town named inside the query becomes the place filter, and only the rest
-    # is looked for in the text. Without this the words "у валенсії" are searched for in the ad itself
-    # and find nothing. A town given in the path always wins.
+    # "диван у Валенсії" ("sofa in Valencia"): a town named in the query becomes the place filter and
+    # only the rest is searched as text; otherwise "у валенсії" is matched against the ad text and finds
+    # nothing. A town given in the path wins.
     if filters.q and location is None:
         guess = understand(await get_dictionary(session, redis), filters.q, section_key)
-        # only when something is left over: a query that is fully understood ("прибирання Валенсія")
-        # belongs to a page of its own, and the caller sends the visitor there instead
+        # only when something is left over: a fully understood query ("прибирання Валенсія", "cleaning
+        # Valencia") has a page of its own, and the caller redirects there instead
         if guess.place and guess.rest and guess.rest != filters.q:
             location, place = await resolve_place(session, guess.place.slug)
             filters = read({**raw, "q": [guess.rest]})
@@ -330,10 +330,9 @@ async def search_listings(
     backend = get_backend(session)
     page = await backend.search(query)
 
-    # Only a search that went badly is worth second-guessing. A typed word is repaired against the
-    # words the site really contains, and the repair is kept only if it finds more than the visitor's
-    # own wording did — "водієм" is a perfectly good word, and guessing at it used to cost results.
-    # This step is cheap: it looks in a small table of the site's own words, not in the ads.
+    # Retry only a poor result. Each typed word is corrected against the vocabulary of live ads, and the
+    # correction is kept only if it finds more than the original query ("водієм" is a valid word and must
+    # not be replaced). Cheap: it reads a small vocabulary table, not the ads.
     corrections: list[tuple[str, str]] = []
     if filters.q and page.total < POOR_RESULT:
         repaired, guesses = await spelling.repair(session, filters.q)
@@ -351,8 +350,8 @@ async def search_listings(
                     retry,
                 )
 
-    # Last resort, and the only expensive one: words that merely resemble what the ads contain. Reading
-    # every ad costs time, so it happens once, after the two cheap attempts have both come back empty.
+    # Last resort and the only expensive step: fuzzy (trigram) matching against the ads. It scans every
+    # ad, so it runs once, after both cheap attempts came back empty.
     if filters.q and page.total < POOR_RESULT:
         forgiving = replace(query, allow_fuzzy=True)
         forgiving_backend = get_backend(session)
@@ -435,11 +434,11 @@ async def search_listings(
 def _close_enough(
     page: SearchPage, understood: UnderstoodOut | None, chosen: tuple[int, ...]
 ) -> CloseEnough | None:
-    """Ads that answer the query without containing it: "пилосос" brings back "Дім і сад".
+    """Ads that match the query only through their category: "пилосос" (vacuum cleaner) returns all of
+    "Home & Garden".
 
-    Worth saying out loud, and only when the whole page is like that — one real match among the
-    neighbours means the search did find what was asked for. And only when it explains something: to
-    somebody already standing in that category it says nothing they did not choose themselves.
+    Reported only when the whole page is like that (one real match means the search found what was
+    asked for), and not when the visitor is already in that category, since they chose it themselves.
     """
     if not page.hits or page.own_words or understood is None or understood.category is None:
         return None

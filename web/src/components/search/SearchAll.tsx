@@ -74,11 +74,11 @@ export async function SearchAll({
   const items = data?.items ?? NO_RESULTS;
   const page = data?.page ?? 1;
   const pages = data?.pages ?? 1;
-  // "юридичні послуги" is a category we know, even when not one ad carries those words: the section
-  // page is the answer, and without the section the path cannot be built at all
+  // "юридичні послуги" (legal services) is a known category even when no ad contains those words: the
+  // section page is the answer, and without the section the path cannot be built
   const understood = data?.understood;
-  // only a query we understood whole: "продам холодильник" reads "продам" as the sales profession and
-  // suggesting it would send the visitor somewhere they never asked to go
+  // only a query understood as a whole: in "продам холодильник" ("selling a fridge") the word "продам"
+  // matches the sales profession, and suggesting it would send the visitor to the wrong place
   const understoodHref =
     understood?.section_slug && !understood.rest_q && (understood.category || understood.location)
       ? prefixed(

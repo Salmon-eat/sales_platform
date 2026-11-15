@@ -65,25 +65,25 @@ def _match_professions(d: Dictionary, prefix: str, counts: dict[int, int]) -> li
 
 
 WORDS = 8
-# One category can own a dozen phrases for the same thing ("Квартири", "квартира", "зняти квартиру"...)
-# and would fill the whole list with itself. Two is enough to show what it is; the rest of the room
-# goes to other categories, which is what the visitor cannot guess.
+# One category can have a dozen phrases for the same thing ("Квартири", "квартира", "зняти квартиру":
+# flats, flat, rent a flat) and would fill the whole list. Two are enough to show it; the remaining
+# slots go to other categories.
 PER_CATEGORY = 2
 
 
 def _words(d: Dictionary, prefix: str, counts: dict[int, int], lang: str) -> list[SuggestWord]:
-    """Finish the word somebody is typing, and say where it belongs.
+    """Complete the word being typed, and show which category it belongs to.
 
-    A board answers "ноут" with "ноутбук", not with the name of a section — the visitor is halfway
-    through a word, and what they want is the rest of it. Every phrase the site knows is a candidate:
-    category names and all their synonyms, which is where the slang lives.
+    "ноут" should complete to "ноутбук" (laptop), not to a section name: the visitor is in the middle
+    of a word. Candidates are all known phrases: category names and all their synonyms, which include
+    the slang.
     """
     if not prefix:
         return []
     found: dict[str, tuple[int, CategoryEntry]] = {}
     for phrase, entries in d.categories.items():
         if phrase == prefix:
-            continue  # they have typed it already; finishing it with itself helps nobody
+            continue  # already typed in full; nothing to complete
         if phrase.startswith(prefix):
             rank = 0
         elif f" {prefix}" in f" {phrase}":  # a later word of the phrase starts with it
@@ -107,7 +107,7 @@ def _words(d: Dictionary, prefix: str, counts: dict[int, int], lang: str) -> lis
     shown_per_category: dict[int, int] = {}
     for phrase, (_, entry) in ordered:
         section = d.sections.get(entry.section_id)
-        # the agency's own pages are not a place to send somebody looking for ads
+        # agency service pages hold no ads
         if section is None or section.kind != "listings":
             continue
         if shown_per_category.get(entry.id, 0) >= PER_CATEGORY:

@@ -1,21 +1,21 @@
-"""The dictionary that grows by itself.
+"""Learning category synonyms from what visitors search and open.
 
-Two things already run without anybody: the site's vocabulary (what a typo is repaired against) is
-rebuilt from the live ads every half hour, and zero-result queries are recorded as they happen.
+Two things already run automatically: the vocabulary used for spelling correction is rebuilt from the
+live ads every half hour, and zero-result queries are recorded as they happen.
 
-What could not be automated is meaning: no machine knows that "холодильник" belongs in "Дім і сад".
-But the visitors do know, and they show it — they search a word, find nothing, and then open an ad
-anyway. This job watches exactly that:
+Meaning can't be derived that way: nothing tells us that "холодильник" (fridge) belongs in "Home &
+Garden". Visitors show it, though: they search a word, find nothing, then open an ad anyway. This job
+looks for that pattern:
 
-    searched "холодильник", found nothing, then opened an ad in Дім і сад
+    searched "холодильник", found nothing, then opened an ad in Home & Garden
     ... 7 different sessions did the same
-    -> "холодильник" is a word of Дім і сад
+    -> "холодильник" is a synonym of Home & Garden
 
-Evidence that strong is applied on its own. Anything weaker waits for a person, because a wrong
-synonym is worse than a missing one: it attaches itself to every ad in the category.
+Evidence that strong is applied automatically. Anything weaker waits for a person, because a wrong
+synonym is worse than a missing one: it matches every ad in the category.
 
 Approved words go into categories.extra_synonyms, never into the seed file, so seeding the taxonomy
-cannot wipe what the site has learned.
+cannot wipe learned words.
 """
 
 import logging
@@ -30,9 +30,9 @@ from app.search.text import normalize
 
 log = logging.getLogger("bazarcito.synonyms")
 
-# a word one person typed once is noise; this many separate visits make it a question worth asking
+# separate visits needed before a word becomes a proposal; fewer is noise
 MIN_SEARCHES = 3
-# ...and this many of them ending in the same category make it an answer
+# ...and how many of them must end in the same category for it to be applied automatically
 AUTO_SEARCHES = 6
 AUTO_SHARE = 0.6
 LOOK_BACK_DAYS = 30
@@ -72,7 +72,7 @@ SELECT empty.q AS word,
 
 
 async def collect(session: AsyncSession) -> tuple[int, int]:
-    """Look at the last month and write down what the site could learn. Returns (proposals, applied)."""
+    """Scan the last month and record synonym proposals. Returns (proposals, applied)."""
     rows = (
         await session.execute(text(EVIDENCE_SQL), {"days": LOOK_BACK_DAYS, "max_word": MAX_WORD})
     ).all()
@@ -96,8 +96,8 @@ async def collect(session: AsyncSession) -> tuple[int, int]:
             continue
         went_to = by_category.get((word, lang), {})
         winner, opened = max(went_to.items(), key=lambda kv: kv[1], default=(None, 0))
-        # nothing to propose if that category already knows the word (the search failed for some
-        # other reason — the ads it would match are simply not there)
+        # nothing to propose if that category already has the word (the search failed for another
+        # reason: there are no matching ads)
         if winner is not None:
             category = await session.get(Category, winner)
             if category is not None and knows(category, lang, word):
@@ -132,7 +132,7 @@ def knows(category: Category, lang: str, word: str) -> bool:
 
 
 async def add_word(session: AsyncSession, category_id: int, lang: str, word: str) -> bool:
-    """Teach a category a word. The search documents of its ads are rebuilt by the database trigger."""
+    """Add a synonym to a category. The search documents of its ads are rebuilt by the database trigger."""
     category = await session.get(Category, category_id)
     if category is None or knows(category, lang, word):
         return False
@@ -147,7 +147,7 @@ async def add_word(session: AsyncSession, category_id: int, lang: str, word: str
 async def add_words(
     session: AsyncSession, category_id: int, words: dict[str, list[str]]
 ) -> int:
-    """Teach a category the same thing in several languages at once (what a Wikidata lookup returns)."""
+    """Add the same synonym to a category in several languages at once (what a Wikidata lookup returns)."""
     added = 0
     for lang, items in words.items():
         if lang not in LANGS:
@@ -171,8 +171,8 @@ async def decide(
 ) -> SynonymProposal | None:
     """A person says yes or no.
 
-    "Yes" may point at a different category than the one guessed, and may carry the same thing in the
-    other languages — one decision, and the Spanish visitor finds the ads too.
+    "Yes" may name a different category than the guessed one and may include the word in the other
+    languages, so Spanish visitors find the ads too.
     """
     proposal = await session.get(SynonymProposal, proposal_id)
     if proposal is None or proposal.status != "new":

@@ -63,7 +63,7 @@ function flagKey(flag: string): string {
   return flag.startsWith("stop_word:") ? `flag_stop_${flag.slice("stop_word:".length)}` : `flag_${flag}`;
 }
 
-/** Pre-moderation: nothing a visitor writes appears on the site before someone here has read it. */
+/** Pre-moderation: nothing a visitor submits is published until a moderator has reviewed it. */
 export default async function ModerationPage({
   searchParams,
 }: {

@@ -12,7 +12,7 @@ function back(params?: Record<string, string>): never {
   redirect(`/admin/reports${qs.size ? `?${qs}` : ""}`);
 }
 
-/** The complaint is right: the ad goes down, and with a reason given, its author too. */
+/** Report upheld: the ad is removed, and if a block reason is given, its author is blocked too. */
 export async function resolveReport(form: FormData): Promise<void> {
   const id = String(form.get("id") ?? "");
   const blockReason = String(form.get("block_reason") ?? "").trim();

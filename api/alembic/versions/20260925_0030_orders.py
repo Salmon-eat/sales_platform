@@ -1,7 +1,7 @@
 """paid extras: raising an ad, colouring it, putting it on top
 
-Money needs a record that outlives the thing it paid for, so an order keeps what was bought, for how
-much and when, even after the ad is gone. Nothing is switched on until an order is paid.
+A payment record must outlive what it paid for, so an order keeps what was bought, for how much and
+when, even after the ad is gone. Nothing is switched on until an order is paid.
 
 Revision ID: 0030
 Revises: 0029
@@ -33,7 +33,7 @@ def upgrade() -> None:
         sa.Column("company_id", sa.Integer()),
         sa.Column("product", sa.String(30), nullable=False),
         sa.Column("days", sa.SmallInteger(), server_default="0", nullable=False),
-        # in cents, so nothing is ever a float
+        # in cents, to avoid floats
         sa.Column("amount", sa.Integer(), nullable=False),
         sa.Column("currency", sa.String(3), server_default="EUR", nullable=False),
         sa.Column("status", sa.String(20), server_default="new", nullable=False),

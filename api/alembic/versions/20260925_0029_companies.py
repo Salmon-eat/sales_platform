@@ -1,10 +1,10 @@
 """a directory of firms: who they are, what they do, how to reach them
 
-A company is not an ad. An ad goes away in thirty days; a firm stays, collects reviews and is the thing
+A company is not an ad. An ad expires after thirty days; a firm stays, collects reviews and is what
 people look for when they want "a builder in Valencia" rather than one particular job.
 
-The page is checked by a person before it appears, like every ad, and the team can mark a firm as
-verified once they have seen its papers.
+The page is moderated before it goes live, like every ad, and the team can mark a firm as verified
+once they have seen its papers.
 
 Revision ID: 0029
 Revises: 0028

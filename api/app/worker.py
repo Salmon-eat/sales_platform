@@ -31,7 +31,7 @@ SEO_RECOUNT_EVERY_MINUTES = 60
 CHAT_NOTIFY_EVERY_MINUTES = 3
 # often enough to be useful, rare enough that nobody gets a letter every ten minutes
 SAVED_SEARCH_EVERY_MINUTES = 60
-# new ads bring new words; often enough to matter, rare enough to be free
+# new ads bring new words; often enough to matter, rare enough to be cheap
 WORDS_EVERY_MINUTES = 30
 
 
@@ -93,7 +93,7 @@ async def search_words_job() -> None:
 
 
 async def synonyms_job() -> None:
-    """What people searched for in vain, and where they went instead: the dictionary grows by itself."""
+    """What people searched for in vain, and where they went instead: synonyms learned from it."""
     try:
         async with SessionLocal() as session:
             written, applied = await collect_synonyms(session)

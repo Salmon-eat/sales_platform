@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { myOrders } from "@/app/[locale]/order-actions";
 import type { Locale } from "@/i18n/routing";
 
-/** What I bought and whether it has been paid for; a receipt outlives the ad it paid for. */
+/** What I bought and whether it has been paid; receipts are kept after the ad is gone. */
 export async function Orders({ locale }: { locale: Locale }) {
   const t = await getTranslations("promote");
   const orders = await myOrders();

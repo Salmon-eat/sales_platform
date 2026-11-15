@@ -8,7 +8,7 @@ from app.models import AttributeDefinition, Listing
 from app.models.i18n import format_number, tr
 from app.schemas.listing import CardTag
 
-# the order people scan a card in: can I talk there, are my papers fine, what do I get, is it for me
+# the order people read a card in: language spoken, papers, benefits, who it is for
 KIND = {
     "team_language": "lang",
     "spanish_level": "lang",

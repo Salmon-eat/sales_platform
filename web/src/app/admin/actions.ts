@@ -66,7 +66,7 @@ export async function setApplicationStatus(formData: FormData) {
   revalidatePath("/admin/applications", "layout");
 }
 
-/** A manager's reply in the site chat: the visitor sees it in the orange window. */
+/** A manager's reply in the site chat: the visitor sees it in the chat widget. */
 export async function replyInChat(formData: FormData) {
   const id = Number(formData.get("id"));
   const text = String(formData.get("text") ?? "").trim();
@@ -98,7 +98,7 @@ export async function logout() {
   await endSession("/auth/logout");
 }
 
-/** admin spec §1: "Вийти на всіх пристроях" after a lost phone. */
+/** admin spec §1: "Sign out on all devices", e.g. after a lost phone. */
 export async function logoutEverywhere() {
   await endSession("/auth/logout-all");
 }

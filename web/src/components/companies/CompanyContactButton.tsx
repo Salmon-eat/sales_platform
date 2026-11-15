@@ -7,7 +7,7 @@ import { useState } from "react";
 import { track } from "@/lib/analytics";
 import type { CompanyContact } from "@/lib/types";
 
-/** The firm's phone is not printed into the page; it comes on a press, like a seller's. */
+/** The firm's phone is not in the page HTML; it is fetched on click, same as a seller's. */
 export function CompanyContactButton({ slug }: { slug: string }) {
   const t = useTranslations("companies");
   const [contact, setContact] = useState<CompanyContact | null>(null);

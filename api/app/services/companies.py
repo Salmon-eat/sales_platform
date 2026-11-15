@@ -1,8 +1,7 @@
 """The directory of firms: writing one's own page, and finding somebody else's.
 
-A firm goes through the same gate as an ad — a person reads it before it appears. Its rating comes
-from the reviews of the person who owns it, so a company cannot collect praise separately from the
-human being answering the phone.
+A firm page is moderated like an ad: a person reviews it before it appears. Its rating comes from the
+reviews of its owner, so a company cannot collect ratings separately from the person behind it.
 """
 
 from datetime import UTC, datetime
@@ -69,7 +68,7 @@ async def save(session: AsyncSession, user: User, data: CompanyIn) -> Company:
         setattr(company, field, value)
     if renamed:
         company.slug = await _free_slug(session, data.name, company.id)
-    # an edited page goes back for a look, exactly like an edited ad
+    # an edited page goes back to moderation, like an edited ad
     if company.status == "active":
         company.status = "pending"
     await session.commit()
@@ -245,8 +244,8 @@ async def catalogue(
     per_page: int = 20,
     redis=None,
 ) -> dict:
-    # "юридичні послуги в Малазі": the trade and the town are read out of the words, because a firm
-    # writes its own page in its own words and almost never in the ones people search with
+    # "юридичні послуги в Малазі" ("legal services in Malaga"): the trade and the town are extracted from
+    # the query, because a firm writes its page in its own words, rarely the ones people search with
     if q and redis is not None:
         from app.search.understanding import get_dictionary, understand
 

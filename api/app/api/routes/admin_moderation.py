@@ -1,7 +1,7 @@
-"""The moderation queue: every ad a visitor sends in waits here until a person looks at it.
+"""The moderation queue: every ad a visitor sends in waits here until a moderator reviews it.
 
-Pre-moderation, on purpose: nothing a stranger writes appears on the site before one of the team has
-read it. The list is ordered oldest first, so nobody waits longer than they have to.
+Pre-moderation: nothing a visitor writes appears on the site until someone on the team has read
+it. The list is ordered oldest first, so nobody waits longer than they have to.
 """
 
 from datetime import UTC, datetime, timedelta

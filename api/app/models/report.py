@@ -1,4 +1,4 @@
-"""A complaint about an ad: the reader's way of saying "look at this one"."""
+"""A complaint about an ad, sent by a reader for the team to review."""
 
 from datetime import datetime
 

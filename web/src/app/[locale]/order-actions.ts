@@ -32,7 +32,7 @@ export type OrderResult =
   | { ok: true; order: Order; checkout?: string }
   | { ok: false; error: string };
 
-/** Order an extra. With the card set up we also get the link to Stripe's page. */
+/** Order an extra. When card payments are configured, the response also has the Stripe checkout link. */
 export async function buy(product: string, targetId: number): Promise<OrderResult> {
   const token = await accountToken();
   if (!token) return { ok: false, error: "signed_out" };
@@ -50,7 +50,7 @@ export async function buy(product: string, targetId: number): Promise<OrderResul
       });
       return { ok: true, order, checkout: url };
     } catch {
-      // the card is not set up yet: the order waits for the team to confirm a transfer
+      // card payments are not configured yet: the order waits for staff to confirm a bank transfer
       return { ok: true, order };
     }
   } catch (error) {

@@ -17,7 +17,7 @@ function code(error: unknown): string {
   return error instanceof ApiError && typeof error.detail === "string" ? error.detail : "failed";
 }
 
-/** The ad is fine: it goes live for the usual thirty days. */
+/** Approve: the ad goes live for the standard 30 days. */
 export async function approveAd(form: FormData): Promise<void> {
   const id = String(form.get("id") ?? "");
   try {
@@ -28,7 +28,7 @@ export async function approveAd(form: FormData): Promise<void> {
   back({ ok: "approved" });
 }
 
-/** Refused with a reason the author will read in their own area. */
+/** Reject with a reason the author sees in their account. */
 export async function rejectAd(form: FormData): Promise<void> {
   const id = String(form.get("id") ?? "");
   const body = {

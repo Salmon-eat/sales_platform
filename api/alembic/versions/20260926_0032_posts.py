@@ -1,7 +1,7 @@
-"""articles: what people search for before they search for an ad
+"""articles: content for what people search for before they look for an ad
 
-"How to exchange a driving licence in Spain" brings the person who will later look for a job as a
-driver. One article is written in one language, by hand — the same rule as everywhere else here.
+"How to exchange a driving licence in Spain" brings in a reader who may later look for a driver job.
+Each article is written by hand in one language, the same rule as for all free text on the site.
 
 Revision ID: 0032
 Revises: 0031

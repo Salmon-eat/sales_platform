@@ -1,10 +1,10 @@
 """Sending a short notice through the sign-in bot.
 
-This is the site's own bot (@…LoginBot), never the agency's working bot that takes applications — that
-one lives on its own server and this code has no idea it exists.
+This is the site's own bot (@…LoginBot), never the agency's working bot that takes applications; that
+one runs on its own server and this code does not talk to it.
 
 Telegram only lets a bot write to someone who has opened a chat with it at least once. If they have
-not, the API answers 403 and we quietly fall back to email; the person is not told off for it.
+not, the API answers 403 and we fall back to email.
 """
 
 import asyncio
@@ -22,7 +22,7 @@ TIMEOUT = 10
 
 
 def _post(chat_id: int, text: str) -> None:
-    # plain text on purpose: the notice quotes what a stranger wrote, and no markup means nothing to
+    # plain text: the notice quotes what a stranger wrote, and no markup means nothing to
     # escape and nothing to abuse
     payload = json.dumps(
         {"chat_id": chat_id, "text": text, "disable_web_page_preview": True}

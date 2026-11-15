@@ -11,8 +11,8 @@ const BOT_RE = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|l
 
 /**
  * "/" -> the language the visitor chose before (cookie), otherwise the site's default: Spanish in
- * production. The browser's own language is deliberately ignored: this is a Spanish site, and everybody
- * starts on the Spanish version until they pick another language in the header.
+ * production. The browser's language is ignored: this is a Spanish site, and everybody starts on the
+ * Spanish version until they pick another language in the header.
  */
 function pickLocale(request: NextRequest): Locale {
   if (BOT_RE.test(request.headers.get("user-agent") ?? "")) return X_DEFAULT_LOCALE;
