@@ -9,16 +9,31 @@ const intl = createMiddleware(routing);
 const LOCALE_COOKIE = "NEXT_LOCALE";
 const BOT_RE = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|lighthouse/i;
 
+/** The first of the browser's languages (by their q weight) that the site has, e.g. "uk-UA" -> "uk". */
+function browserLocale(header: string | null): Locale | null {
+  const wanted = (header ?? "")
+    .split(",")
+    .map((part) => {
+      const [tag, ...params] = part.trim().split(";");
+      const q = params.find((p) => p.trim().startsWith("q="));
+      return { lang: tag.split("-")[0].toLowerCase(), q: q ? Number(q.trim().slice(2)) || 0 : 1 };
+    })
+    .filter(({ q }) => q > 0)
+    .sort((a, b) => b.q - a.q);
+  return wanted.map(({ lang }) => lang).find(isLocale) ?? null;
+}
+
 /**
- * "/" -> the language the visitor chose before (cookie), otherwise the site's default: Spanish in
- * production. The browser's language is ignored: this is a Spanish site, and everybody starts on the
- * Spanish version until they pick another language in the header.
+ * "/" -> the language the visitor chose before (cookie), otherwise their browser's language if the
+ * site has it, otherwise the site's default (Spanish in production). Crawlers always get Spanish,
+ * the x-default of the hreflang links.
  */
 function pickLocale(request: NextRequest): Locale {
   if (BOT_RE.test(request.headers.get("user-agent") ?? "")) return X_DEFAULT_LOCALE;
 
   const cookie = request.cookies.get(LOCALE_COOKIE)?.value;
-  return isLocale(cookie) ? cookie : routing.defaultLocale;
+  if (isLocale(cookie)) return cookie;
+  return browserLocale(request.headers.get("accept-language")) ?? routing.defaultLocale;
 }
 
 const API_URL = process.env.API_INTERNAL_URL ?? "http://localhost:8000";
@@ -77,7 +92,7 @@ export default async function proxy(request: NextRequest) {
 
   if (pathname === "/") {
     const response = NextResponse.redirect(new URL(localePrefix(pickLocale(request)), request.url), 302);
-    response.headers.set("Vary", "Cookie, User-Agent");
+    response.headers.set("Vary", "Cookie, User-Agent, Accept-Language");
     return response;
   }
 
