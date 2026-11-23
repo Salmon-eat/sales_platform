@@ -949,6 +949,8 @@
 /* ---------- home content ---------- */
 .home-content {
   display: grid;
+  /* minmax(0, …): a sideways-scrolling row of cards must not stretch the column (and the page) to its full length */
+  grid-template-columns: minmax(0, 1fr);
   gap: 40px;
   padding-top: 24px;
   padding-bottom: 64px;
@@ -3745,6 +3747,13 @@ button.contact-channel {
   }
 }
 @media (max-width: 640px) {
+  /* logo and the three buttons have to share one row even on a 360px phone */
+  .header-row {
+    column-gap: 10px;
+  }
+  .header-row > a.logo {
+    font-size: 21px;
+  }
   .home-search {
     padding: 14px 0 12px;
     text-align: left;
@@ -3856,6 +3865,8 @@ button.contact-channel {
     padding: 0 16px 4px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
+    /* without it the first card snaps flush against the screen edge */
+    scroll-padding-inline: 16px;
     scrollbar-width: none;
   }
   .home-ads__list > li {
