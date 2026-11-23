@@ -35,6 +35,9 @@ AGENTS.md
 .github/copilot-instructions.md
 .mcp.json
 
+# working reports, notes, reviews and mockups: kept on the developer's machine, not shipped to the client
+local/
+
 # os / editors
 .DS_Store
 Thumbs.db
