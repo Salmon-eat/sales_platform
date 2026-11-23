@@ -209,8 +209,8 @@ def _facet_groups(
     facets: FacetResult, definitions: list[AttributeDefinition], lang: str, applied: dict[str, Range]
 ) -> list[FacetGroup]:
     groups: list[FacetGroup] = []
-    # the radius filter is not shown (the client removed it); old links with ?radius= still work
-    order = [*BOOL_KEYS, "salary_min", "schedule", "contract", "posted"]
+    # radius is back in client spec 2.0 §5; the backend only counts it when a municipality is chosen
+    order = [*BOOL_KEYS, "salary_min", "schedule", "contract", "posted", "radius"]
     for key in order:
         if key in facets.groups:
             kind = "bool" if key in BOOL_KEYS else "multi" if key in MULTI_GROUPS else "single"

@@ -10,6 +10,7 @@ import { RecentSearches } from "@/components/search/RecentSearches";
 import { asLocale } from "@/i18n/routing";
 import { track } from "@/lib/analytics";
 import { localizedPath, prefixed } from "@/lib/routes";
+import { RADII_KM } from "@/lib/search-url";
 import type { HomeSection, LocationRef, SuggestWord } from "@/lib/types";
 
 type Props = {
@@ -17,16 +18,21 @@ type Props = {
   /** what was searched for: on the results page the box shows it back, on the home page it is empty */
   initialQuery?: string;
   initialCity?: string | null;
+  initialRadius?: string | null;
 };
 
+/** The API applies a radius only around a municipality, so only then is the choice offered. */
+const takesRadius = (place: LocationRef | null) => place?.level === "municipio";
+
 /** The one search of the whole site: what, in which section, where. */
-export function AdSearch({ sections, initialQuery = "", initialCity = null }: Props) {
+export function AdSearch({ sections, initialQuery = "", initialCity = null, initialRadius = null }: Props) {
   const t = useTranslations("home");
   const ts = useTranslations("search");
   const locale = asLocale(useLocale());
   const router = useRouter();
   const [section, setSection] = useState("");
   const [place, setPlace] = useState<LocationRef | null>(null);
+  const [radius, setRadius] = useState(initialRadius ?? "");
   const [cities, setCities] = useState<LocationRef[]>([]);
   const [cityMenu, setCityMenu] = useState(false);
   const box = useRef<HTMLFormElement>(null);
@@ -125,6 +131,7 @@ export function AdSearch({ sections, initialQuery = "", initialCity = null }: Pr
     const params = new URLSearchParams();
     if (query) params.set("q", query);
     if (place) params.set("location", place.slug);
+    if (radius && takesRadius(place)) params.set("radius", radius);
     // a chosen section goes to that section's page; otherwise the search across everything
     const target = section ? prefixed(locale, section) : localizedPath(locale, { type: "search" });
     router.push(`${target}${params.size ? `?${params}` : ""}`);
@@ -170,15 +177,32 @@ export function AdSearch({ sections, initialQuery = "", initialCity = null }: Pr
           ))}
         </select>
       </label>
-      <button
-        type="button"
-        className="ad-search__field ad-search__where"
-        onClick={() => setCityMenu((open) => !open)}
-        aria-expanded={cityMenu}
-      >
-        <MapPin size={18} aria-hidden />
-        <span>{place?.name ?? ts("allPlaces")}</span>
-      </button>
+      <div className="ad-search__field ad-search__where">
+        <button
+          type="button"
+          className="ad-search__city"
+          onClick={() => setCityMenu((open) => !open)}
+          aria-expanded={cityMenu}
+        >
+          <MapPin size={18} aria-hidden />
+          <span>{place?.name ?? ts("allPlaces")}</span>
+        </button>
+        {takesRadius(place) && (
+          <select
+            className="ad-search__radius"
+            value={radius}
+            onChange={(e) => setRadius(e.target.value)}
+            aria-label={ts("radius")}
+          >
+            <option value="">{t("radiusCityOnly")}</option>
+            {RADII_KM.map((km) => (
+              <option key={km} value={String(km)}>
+                +{ts("radiusValue", { km })}
+              </option>
+            ))}
+          </select>
+        )}
+      </div>
       <button type="submit" className="btn btn--primary ad-search__submit">
         {t("searchButton")}
       </button>

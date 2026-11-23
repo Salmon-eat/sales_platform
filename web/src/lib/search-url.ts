@@ -1,6 +1,9 @@
 /** Query-string helpers for search pages. The API decides what is canonical; these only build links. */
 
 export type Pairs = [string, string][];
+
+/** Radius choices in km; must match RADII in api/app/search/params.py (the API ignores other values). */
+export const RADII_KM = [10, 25, 50, 100] as const;
 export type RawSearchParams = Record<string, string | string[] | undefined>;
 
 export function pairsFromSearchParams(sp: RawSearchParams): Pairs {

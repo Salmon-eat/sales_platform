@@ -100,7 +100,12 @@ export async function SearchAll({
       <section className="home-search">
         <div className="container">
           <h1>{t("everywhere")}</h1>
-          <AdSearch sections={home.sections} initialQuery={q} initialCity={one(searchParams.location) || null} />
+          <AdSearch
+            sections={home.sections}
+            initialQuery={q}
+            initialCity={one(searchParams.location) || null}
+            initialRadius={one(searchParams.radius) || null}
+          />
         </div>
       </section>
 

@@ -1430,10 +1430,15 @@
 .ad-search__where {
   border-left: 1px solid var(--line);
 }
-.ad-search__where {
-  border-top: 0;
-  border-right: 0;
-  border-bottom: 0;
+.ad-search__city {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: inherit;
+  padding: 0;
+  border: 0;
   background: transparent;
   color: var(--ink);
   font: inherit;
@@ -1441,10 +1446,29 @@
   text-align: left;
   cursor: pointer;
 }
-.ad-search__where span {
+.ad-search__city svg {
+  flex: none;
+  color: var(--faint);
+}
+.ad-search__city span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+@media (min-width: 901px) {
+  /* the place column makes room for the radius once a town is chosen */
+  .ad-search:has(.ad-search__radius) {
+    grid-template-columns: minmax(0, 1fr) minmax(150px, 200px) minmax(280px, 320px) auto;
+  }
+}
+/* "+25 km" next to the town: narrow, so the town name keeps the room */
+.ad-search__field .ad-search__radius {
+  flex: none;
+  max-width: 140px;
+  padding-left: 8px;
+  border-left: 1px solid var(--line);
+  color: var(--ink-muted);
+  font-size: 14px;
 }
 .ad-search__submit {
   min-height: 48px;
@@ -3796,7 +3820,7 @@ button.contact-channel {
     font-size: 14px;
   }
   .ad-search__field select,
-  .ad-search__where {
+  .ad-search__city {
     font-size: 14px;
   }
   .ad-search__submit {
@@ -3809,6 +3833,14 @@ button.contact-channel {
   .ad-search .suggest--cities {
     grid-column: 1 / -1;
     grid-row: 3;
+  }
+  /* a chosen town brings the radius: the section and "town + radius" then each take a full row */
+  .ad-search:has(.ad-search__radius) .ad-search__section,
+  .ad-search:has(.ad-search__radius) .ad-search__where {
+    grid-column: 1 / -1;
+  }
+  .ad-search:has(.ad-search__radius) .suggest--cities {
+    grid-row: 4;
   }
   .home-content {
     gap: 0;
