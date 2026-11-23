@@ -93,10 +93,24 @@ MODIFIERS = {
         "en": ["furnished", "no agency fee", "near the metro", "bright and outward-facing", "renovated"],
     },
     "jobs": {
-        "es": ["urgente", "con experiencia", "sin experiencia", "temporada", "fin de semana", "turno de noche"],
+        "es": [
+            "urgente",
+            "con experiencia",
+            "sin experiencia",
+            "temporada",
+            "fin de semana",
+            "turno de noche",
+        ],
         "uk": ["терміново", "з досвідом", "без досвіду", "сезон", "вихідні", "нічна зміна"],
         "ru": ["срочно", "с опытом", "без опыта", "сезон", "выходные", "ночная смена"],
-        "en": ["urgent", "experience required", "no experience needed", "seasonal", "weekends", "night shift"],
+        "en": [
+            "urgent",
+            "experience required",
+            "no experience needed",
+            "seasonal",
+            "weekends",
+            "night shift",
+        ],
     },
     "services": {
         "es": ["presupuesto sin compromiso", "a domicilio", "10 años de experiencia", "fines de semana"],
@@ -115,21 +129,45 @@ KIND_OF_SECTION = {
 
 BODIES = {
     "goods": {
-        "es": "En buen estado y listo para llevar. Se puede ver antes de comprar; entrega en mano en la ciudad.",
+        "es": (
+            "En buen estado y listo para llevar. Se puede ver antes de "
+            "comprar; entrega en mano en la ciudad."
+        ),
         "uk": "У доброму стані, готове до передачі. Можна оглянути перед покупкою, зустріч у місті.",
         "ru": "В хорошем состоянии, готово к передаче. Можно посмотреть перед покупкой, встреча в городе.",
         "en": "In good condition and ready to go. You can see it before buying; handover in the city.",
     },
     "home": {
-        "es": "Vivienda lista para entrar. Gastos aparte salvo indicación; se piden nómina y fianza habitual.",
-        "uk": "Житло готове до заселення. Комунальні окремо, якщо не вказано інше; потрібні довідка про дохід і застава.",
-        "ru": "Жильё готово к заселению. Коммунальные отдельно, если не указано иное; нужны справка о доходе и залог.",
-        "en": "Ready to move into. Bills separate unless stated; proof of income and the usual deposit required.",
+        "es": (
+            "Vivienda lista para entrar. Gastos aparte salvo indicación; "
+            "se piden nómina y fianza habitual."
+        ),
+        "uk": (
+            "Житло готове до заселення. Комунальні окремо, якщо не вказано "
+            "інше; потрібні довідка про дохід і застава."
+        ),
+        "ru": (
+            "Жильё готово к заселению. Коммунальные отдельно, если не указано "
+            "иное; нужны справка о доходе и залог."
+        ),
+        "en": (
+            "Ready to move into. Bills separate unless stated; proof of "
+            "income and the usual deposit required."
+        ),
     },
     "jobs": {
-        "es": "Buscamos personal para incorporación inmediata. Contrato, alta en la Seguridad Social y buen ambiente.",
-        "uk": "Шукаємо працівників із виходом одразу. Офіційне оформлення, стабільні виплати й житло за потреби.",
-        "ru": "Ищем работников с выходом сразу. Официальное оформление, стабильные выплаты и жильё при необходимости.",
+        "es": (
+            "Buscamos personal para incorporación inmediata. Contrato, alta en "
+            "la Seguridad Social y buen ambiente."
+        ),
+        "uk": (
+            "Шукаємо працівників із виходом одразу. Офіційне оформлення, "
+            "стабільні виплати й житло за потреби."
+        ),
+        "ru": (
+            "Ищем работников с выходом сразу. Официальное оформление, "
+            "стабильные выплаты и жильё при необходимости."
+        ),
         "en": "We are hiring with an immediate start. Proper contract, social security and a decent team.",
     },
     "services": {

@@ -11,15 +11,15 @@ import logging
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from sqlalchemy import text
 
-from app.core.db import SessionLocal, engine
 from app.core.config import settings
+from app.core.db import SessionLocal, engine
 from app.core.redis import redis
+from app.search.spelling import refresh as refresh_search_words
 from app.seo.counts import recount_seo_pages
 from app.services.cache import bump_cache_version
 from app.services.chat_notify import notify_unread
 from app.services.gdpr import anonymize_expired
 from app.services.listings import expire_listings
-from app.search.spelling import refresh as refresh_search_words
 from app.services.searches import notify_new
 from app.services.synonyms import collect as collect_synonyms
 

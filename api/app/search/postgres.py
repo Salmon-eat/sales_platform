@@ -21,7 +21,7 @@ from app.search.params import (
     Filters,
     Range,
 )
-from app.search.text import latin_lookalike, meaningful, normalize, one_alphabet, tokens
+from app.search.text import latin_lookalike, meaningful, one_alphabet, tokens
 
 FUZZY_BELOW = 5  # spec §7: if FTS gives < 5 results, add trigram similarity
 # spec says similarity() > 0.3; word_similarity() (substring-aware, fits long texts) needs a higher bar

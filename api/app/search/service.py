@@ -26,6 +26,7 @@ from app.schemas.search import (
     SelectedPlace,
 )
 from app.schemas.search import Understood as UnderstoodOut
+from app.search import spelling
 from app.search.backend import FacetResult, PlaceRef, SearchBackend, SearchPage, SearchQuery
 from app.search.params import (
     BOOL_KEYS,
@@ -40,7 +41,6 @@ from app.search.params import (
 )
 from app.search.postgres import PostgresSearchBackend
 from app.search.text import normalize
-from app.search import spelling
 from app.search.understanding import get_dictionary, understand
 from app.services.attributes import attribute_definitions
 from app.services.cache import cached

@@ -32,7 +32,9 @@ def list_path(*segments: str | None) -> str:
     return "/".join(s for s in segments if s)
 
 
-def listing_path(section_slug: str, lang: str, slug: str, listing_id: int, section_key: str = JOBS_SECTION) -> str:
+def listing_path(
+    section_slug: str, lang: str, slug: str, listing_id: int, section_key: str = JOBS_SECTION
+) -> str:
     return f"{section_slug}/{listing_word(section_key, lang)}/{slug}-{listing_id}"
 
 

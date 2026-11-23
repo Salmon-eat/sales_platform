@@ -8,11 +8,10 @@ from datetime import datetime
 from urllib.parse import quote, unquote
 
 from fastapi import APIRouter, HTTPException, Request, Response, status
+from pydantic import BaseModel, Field
 
 from app.api.deps import CurrentUser, RedisDep, SessionDep
 from app.core.config import settings
-from pydantic import BaseModel, Field
-
 from app.models import Order, Resume
 from app.models.listing import MAX_PHOTOS
 from app.models.review import MAX_REPLY, MAX_REVIEW

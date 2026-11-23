@@ -14,8 +14,8 @@ from app.core.db import SessionLocal, engine
 from app.core.redis import redis
 from app.importers.ads_demo import delete_demo_ads, seed_demo_ads
 from app.importers.analytics_demo import delete_demo_analytics, seed_demo_analytics
-from app.importers.demo_extras import delete_demo_extras, seed_demo_extras
 from app.importers.content import seed_content
+from app.importers.demo_extras import delete_demo_extras, seed_demo_extras
 from app.importers.listings_demo import seed_demo_listings
 from app.importers.loadtest_data import create_fake_listings, delete_fake_listings
 from app.importers.locations import import_locations

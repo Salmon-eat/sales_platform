@@ -4,18 +4,16 @@ One rule for this module: somebody sees an application only if it came to a list
 listing id travels with every query as a condition, never as something we trust from the request.
 """
 
+from fastapi import HTTPException, status
 from sqlalchemy import exists, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload, undefer
-
-from fastapi import HTTPException, status
 
 from app.models import (
     Application,
     ApplicationFile,
     ApplicationNote,
     Listing,
-    ListingTranslation,
     Resume,
     User,
 )
