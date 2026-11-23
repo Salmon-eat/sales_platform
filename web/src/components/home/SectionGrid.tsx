@@ -27,7 +27,9 @@ export async function SectionGrid({ locale, sections }: { locale: Locale; sectio
               </span>
               <span className="section-card__body">
                 <span className="section-card__title">{section.name}</span>
-                <span className="section-card__count">{t("search.foundAds", { count: section.count })}</span>
+                {section.count > 0 && (
+                  <span className="section-card__count">{t("search.foundAds", { count: section.count })}</span>
+                )}
                 <span className="section-card__hints">{section.categories.map((c) => c.name).join(" · ")}</span>
               </span>
             </>

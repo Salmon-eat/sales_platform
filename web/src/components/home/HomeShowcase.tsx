@@ -24,13 +24,20 @@ export async function HomeShowcase({ locale, home }: { locale: Locale; home: Hom
         <div className="container">
           <h1>{t("searchTitle")}</h1>
           <AdSearch sections={home.sections} />
-          <p className="home-search__stats">
-            <strong>{number.format(home.totals.listings)}</strong> {t("statsListings")}
-            <span aria-hidden> · </span>
-            <strong>{number.format(home.totals.today)}</strong> {t("statsToday")}
-            <span aria-hidden> · </span>
-            <strong>{home.totals.sections}</strong> {t("statsSections")}
-          </p>
+          {/* the client asked for no zero counters: an empty board shows no numbers at all */}
+          {home.totals.listings > 0 && (
+            <p className="home-search__stats">
+              <strong>{number.format(home.totals.listings)}</strong> {t("statsListings")}
+              {home.totals.today > 0 && (
+                <>
+                  <span aria-hidden> · </span>
+                  <strong>{number.format(home.totals.today)}</strong> {t("statsToday")}
+                </>
+              )}
+              <span aria-hidden> · </span>
+              <strong>{home.totals.sections}</strong> {t("statsSections")}
+            </p>
+          )}
         </div>
       </section>
 
