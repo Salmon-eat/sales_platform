@@ -1,5 +1,5 @@
 /*
- * Design tokens and base elements (spec §11: light theme, Onest for text, Unbounded 500 for the logo
+ * Design tokens and base elements (spec §11: light theme; client spec 2.0: Inter for text, Unbounded 500 for the logo
  * and main headings, accent #FF6A1A never carries text under 18 px on a light background).
  */
 :root {

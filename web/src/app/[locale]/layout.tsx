@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Onest, Unbounded } from "next/font/google";
+import { Inter, Unbounded } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
@@ -19,8 +19,9 @@ import { SITE_URL } from "@/lib/seo";
 
 import "../globals.css";
 
-// spec §11: Onest for all text, Unbounded 500 only for the logo and main headings (next/font self-hosts both)
-const onest = Onest({ subsets: ["latin", "cyrillic"], weight: ["400", "500", "600"], display: "swap", variable: "--font-sans" });
+// client spec 2.0 §2: Inter for all text; Unbounded 500 stays for the logo and main headings, which the
+// client asked to keep (next/font self-hosts both)
+const inter = Inter({ subsets: ["latin", "cyrillic"], weight: ["400", "500", "600"], display: "swap", variable: "--font-sans" });
 const unbounded = Unbounded({ subsets: ["latin", "cyrillic"], weight: "500", display: "swap", variable: "--font-display" });
 
 type Props = {
@@ -84,7 +85,7 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   return (
     // browser extensions (LanguageTool, Grammarly, translators) add attributes to <html> before React loads
-    <html lang={locale} className={`${onest.variable} ${unbounded.variable}`} suppressHydrationWarning>
+    <html lang={locale} className={`${inter.variable} ${unbounded.variable}`} suppressHydrationWarning>
       <head>
         {/* the light/dark theme before the first paint */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
