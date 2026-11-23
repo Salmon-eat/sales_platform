@@ -32,7 +32,10 @@ services:
       retries: 20
 
   api:
-    build: ./api
+    build:
+      context: ./api
+      args:
+        DEV: "true"
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
     environment:
       ENV: development

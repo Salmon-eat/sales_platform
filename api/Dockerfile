@@ -11,6 +11,9 @@ WORKDIR /app
 # After changing pyproject.toml: uv pip compile pyproject.toml --generate-hashes --python-version 3.13 -o requirements.lock
 COPY pyproject.toml requirements.lock ./
 RUN uv pip install --system --no-cache --require-hashes -r requirements.lock
+# local development only (docker-compose.yml sets DEV=true): pytest, httpx, ruff, the same way CI installs them
+ARG DEV=false
+RUN if [ "$DEV" = "true" ]; then uv pip install --system --no-cache -r pyproject.toml --extra dev; fi
 
 COPY . .
 
