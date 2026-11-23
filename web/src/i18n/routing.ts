@@ -24,6 +24,9 @@ export const routing = defineRouting({
 
 export const LOCALE_LABELS: Record<Locale, string> = { es: "ES", en: "EN", uk: "UA", ru: "RU" };
 
+/** Each language named in itself, for the language menu on phones. */
+export const LOCALE_NAMES: Record<Locale, string> = { es: "Español", en: "English", uk: "Українська", ru: "Русский" };
+
 export function localePrefix(locale: Locale): string {
   return locale === "uk" ? "/ua" : `/${locale}`;
 }

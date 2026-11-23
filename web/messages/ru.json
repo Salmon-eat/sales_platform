@@ -88,6 +88,8 @@
     "allSections": "Все разделы",
     "seeAll": "Смотреть все",
     "freshAds": "Свежие объявления",
+    "topTitle": "TOP-объявления",
+    "topLabel": "Реклама",
     "history": "История",
     "pickerTitleJobs": "Какую работу ищете?",
     "pickerTitle": "Что ищете: {section}",
@@ -376,7 +378,8 @@
     "home": "Главная",
     "search": "Поиск",
     "saved": "Избранное",
-    "account": "Кабинет"
+    "account": "Кабинет",
+    "help": "Помощь"
   },
   "account": {
     "tabSaved": "Избранное",

@@ -249,6 +249,8 @@ export type Home = {
   totals: { listings: number; today: number; sections: number };
   sections: HomeSection[];
   fresh: ListingCard[];
+  /** paid TOP ads in random order; may be missing from an older API */
+  top?: ListingCard[];
 };
 
 export type ListingPhoto = { path: string; thumb: string; width: number; height: number };

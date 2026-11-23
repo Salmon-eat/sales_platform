@@ -4,14 +4,15 @@ import { getTranslations } from "next-intl/server";
 
 import { AdSearch } from "@/components/home/AdSearch";
 import { HeroScene } from "@/components/home/HeroScene";
+import { HomeAds } from "@/components/home/HomeAds";
 import { SectionGrid } from "@/components/home/SectionGrid";
 import { ViewedHistory } from "@/components/home/ViewedHistory";
 import type { Locale } from "@/i18n/routing";
 import { localizedPath } from "@/lib/routes";
 import type { Home } from "@/lib/types";
 
-/** The home page of the classifieds: search, the sections, and the visitor's own history of opened ads.
- * Paid ads have no block of their own here: they come first in their section and in the search. */
+/** The home page of the classifieds: search, the sections, the paid TOP ads (labelled as advertising),
+ * the newest ads and the visitor's own history of opened ads. Empty blocks are not shown. */
 export async function HomeShowcase({ locale, home }: { locale: Locale; home: Home }) {
   const t = await getTranslations("home");
   const number = new Intl.NumberFormat(locale);
@@ -35,6 +36,15 @@ export async function HomeShowcase({ locale, home }: { locale: Locale; home: Hom
 
       <div className="container home-content">
         <SectionGrid locale={locale} sections={home.sections} />
+
+        <HomeAds title={t("topTitle")} label={t("topLabel")} listings={home.top ?? []} locale={locale} />
+
+        <HomeAds
+          title={t("freshAds")}
+          more={{ href: `${localizedPath(locale, { type: "search" })}?sort=new`, text: t("seeAll") }}
+          listings={home.fresh}
+          locale={locale}
+        />
 
         {/* the ads this visitor opened; hidden if there are none */}
         <ViewedHistory />

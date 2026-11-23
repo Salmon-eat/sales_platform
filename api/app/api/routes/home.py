@@ -1,5 +1,6 @@
-"""Everything the home page shows, in one request: the sections and the newest ads. Paid ads have no
-block here: like on other boards, they come first in their section and in the search."""
+"""Everything the home page shows, in one request: the sections, the newest ads and the paid TOP ads.
+The TOP block is advertising, so the page labels it as such; the same ads also come first in their
+section and in the search."""
 
 from datetime import UTC, datetime, timedelta
 from typing import Annotated
@@ -19,6 +20,7 @@ from app.services.listings import public_cards
 router = APIRouter(tags=["home"])
 
 FRESH = 12
+TOP = 10
 CATEGORY_HINTS = 4
 CACHE_TTL = 60
 
@@ -86,10 +88,21 @@ async def _build(session: SessionDep, lang: str) -> HomeOut:
         )
     ).all()
 
+    # random order, so every paying advertiser gets seen; the minute-long cache keeps one order a minute
+    top_rows = (
+        await session.scalars(
+            _cards_query()
+            .where(active, Listing.promoted_until > func.now())
+            .order_by(func.random())
+            .limit(TOP)
+        )
+    ).all()
+
     return HomeOut(
         totals=HomeTotals(listings=total, today=fresh_count, sections=len(blocks)),
         sections=blocks,
         fresh=await public_cards(session, list(fresh_rows), lang),
+        top=await public_cards(session, list(top_rows), lang),
     )
 
 

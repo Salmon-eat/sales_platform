@@ -56,11 +56,12 @@ export async function Header() {
               {unread > 0 && <span className="icon-badge">{unread}</span>}
             </Link>
           )}
-          <Link href={`${localizedPath(locale, { type: "static", key: "account" })}?tab=saved`} className="icon-button" aria-label={t("favorites")}>
+          {/* "header-extra": on phones the bottom menu already has Saved and Help */}
+          <Link href={`${localizedPath(locale, { type: "static", key: "account" })}?tab=saved`} className="icon-button header-extra" aria-label={t("favorites")}>
             <Heart size={20} />
             <SavedCount />
           </Link>
-          <a href={TELEGRAM_URL} className="icon-button" aria-label={t("telegram")} rel="noopener">
+          <a href={TELEGRAM_URL} className="icon-button header-extra" aria-label={t("telegram")} rel="noopener">
             <Send size={18} />
           </a>
           <Link

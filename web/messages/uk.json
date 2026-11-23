@@ -88,6 +88,8 @@
     "allSections": "Усі розділи",
     "seeAll": "Дивитись усе",
     "freshAds": "Свіжі оголошення",
+    "topTitle": "TOP-оголошення",
+    "topLabel": "Реклама",
     "history": "Історія",
     "pickerTitleJobs": "Яку роботу шукаєте?",
     "pickerTitle": "Що шукаєте: {section}",
@@ -376,7 +378,8 @@
     "home": "Головна",
     "search": "Пошук",
     "saved": "Збережене",
-    "account": "Кабінет"
+    "account": "Кабінет",
+    "help": "Допомога"
   },
   "account": {
     "tabSaved": "Збережене",

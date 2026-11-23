@@ -21,3 +21,6 @@ class HomeOut(BaseModel):
     totals: HomeTotals
     sections: list[HomeSection]
     fresh: list[ListingCard]
+    top: list[ListingCard] = Field(
+        default_factory=list, description="paid TOP ads, in random order; marked as advertising on the page"
+    )

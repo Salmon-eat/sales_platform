@@ -27,6 +27,13 @@ type Props = {
 
 const digits = (phone: string) => phone.replace(/\D/g, "");
 
+/** Other parts of the page (the mobile bottom menu) open the panel through this event. */
+const OPEN_EVENT = "contact-widget:open";
+
+export function openContactWidget() {
+  window.dispatchEvent(new Event(OPEN_EVENT));
+}
+
 /** The mascot as the floating "write to a manager" button: a cat wearing a headset.
  * Colours come from CSS (light: a cream cat on an orange disc; dark theme: an orange cat on a dark one). */
 function CatHead() {
@@ -95,6 +102,12 @@ export function ContactWidget({
   const box = useRef<HTMLDivElement>(null);
   // a manager replied while the window was closed
   const unread = useChatUnread(open && chat);
+
+  useEffect(() => {
+    const onOpen = () => setOpen(true);
+    window.addEventListener(OPEN_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_EVENT, onOpen);
+  }, []);
 
   useEffect(() => {
     if (!open) return;

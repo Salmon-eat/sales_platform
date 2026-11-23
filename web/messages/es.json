@@ -88,6 +88,8 @@
     "allSections": "Todas las secciones",
     "seeAll": "Ver todo",
     "freshAds": "Anuncios recientes",
+    "topTitle": "Anuncios TOP",
+    "topLabel": "Promocionado",
     "history": "Vistos recientemente",
     "pickerTitleJobs": "¿Qué trabajo buscas?",
     "pickerTitle": "¿Qué buscas en {section}?",
@@ -376,7 +378,8 @@
     "home": "Inicio",
     "search": "Buscar",
     "saved": "Guardados",
-    "account": "Cuenta"
+    "account": "Cuenta",
+    "help": "Ayuda"
   },
   "account": {
     "tabSaved": "Guardados",

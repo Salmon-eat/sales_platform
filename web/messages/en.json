@@ -88,6 +88,8 @@
     "allSections": "All sections",
     "seeAll": "See all",
     "freshAds": "Newest listings",
+    "topTitle": "TOP ads",
+    "topLabel": "Sponsored",
     "history": "Recently viewed",
     "pickerTitleJobs": "What job are you looking for?",
     "pickerTitle": "What are you looking for in {section}?",
@@ -376,7 +378,8 @@
     "home": "Home",
     "search": "Search",
     "saved": "Saved",
-    "account": "Account"
+    "account": "Account",
+    "help": "Help"
   },
   "account": {
     "tabSaved": "Saved",

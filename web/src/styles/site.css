@@ -54,11 +54,20 @@
   margin-left: auto;
 }
 .locale-switcher {
-  display: flex;
-  gap: 2px;
+  position: relative;
   margin-right: 6px;
   font-size: 13px;
   font-weight: 600;
+}
+.locale-switcher__list {
+  display: flex;
+  gap: 2px;
+}
+/* wide screens: just the codes in a row; the button, flags and names belong to the phone menu */
+.locale-switcher__toggle,
+.locale-mark,
+.locale-switcher__name {
+  display: none;
 }
 .locale-switcher a {
   padding: 6px 7px;
@@ -2823,7 +2832,7 @@
     inset: auto 0 0 0;
     z-index: 40;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     padding-bottom: env(safe-area-inset-bottom);
     background: var(--surface);
     border-top: 1px solid var(--line);
@@ -2898,7 +2907,83 @@
   }
 }
 @media (max-width: 640px) {
+  /* phones: one "ES ⌄" button; the list drops down with a flag or code and the language's own name */
   .locale-switcher {
+    margin-right: 0;
+  }
+  .locale-switcher__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 36px;
+    padding: 0 8px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .locale-switcher--open .locale-switcher__toggle {
+    border-color: var(--ink);
+  }
+  .locale-switcher__list {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 60;
+    display: none;
+    flex-direction: column;
+    width: 220px;
+    padding: 6px;
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: 0 14px 40px rgba(22, 24, 29, 0.28);
+  }
+  .locale-switcher--open .locale-switcher__list {
+    display: flex;
+  }
+  .locale-switcher__list a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 0 10px;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .locale-switcher__list a[aria-current="true"] {
+    font-weight: 700;
+  }
+  .locale-switcher__code {
+    display: none;
+  }
+  .locale-mark {
+    display: block;
+    flex: none;
+    width: 27px;
+    height: 18px;
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px rgba(22, 24, 29, 0.12);
+  }
+  .locale-mark--code {
+    display: grid;
+    place-items: center;
+    background: var(--chip-bg);
+    box-shadow: none;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .locale-switcher__name {
+    display: inline;
+  }
+  /* the bottom menu has Saved and Help; the theme switch stays on wider screens */
+  .header-extra,
+  .theme-toggle {
     display: none;
   }
   .header-post span {
@@ -3608,5 +3693,174 @@ button.contact-channel {
   .install-bar {
     left: auto;
     width: 380px;
+  }
+}
+
+/* ---------- home, phones and tablets (spec §4: short header, compact search, 3 × 3 sections) ---------- */
+.home-ads__label {
+  margin-left: 10px;
+  padding: 2px 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  vertical-align: middle;
+}
+.bottom-nav-help {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.bottom-nav-help__cat {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+@media (max-width: 900px) {
+  .bottom-nav-item {
+    font-size: 12px;
+  }
+  /* the cat is in the bottom menu here: nothing floats over the ads; the panel opens above the menu */
+  .contact-mascot {
+    display: none;
+  }
+  .contact-widget {
+    right: 12px;
+    bottom: calc(66px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 1000px) {
+  /* the section tabs repeat the section tiles of the home page, so the home header is one short row */
+  body:has(.home-search) .section-tabs {
+    display: none;
+  }
+  body:has(.home-search) .header-row {
+    min-height: 52px;
+    padding-top: 0;
+  }
+}
+@media (max-width: 640px) {
+  .home-search {
+    padding: 14px 0 12px;
+    text-align: left;
+  }
+  .home-search h1 {
+    margin-bottom: 10px;
+    font-size: 20px;
+  }
+  .hero-scene,
+  .home-search__stats {
+    display: none;
+  }
+  /* what + search button on one row; the section and the place side by side under it */
+  .ad-search {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .ad-search > .ad-search__field:first-child {
+    grid-column: 1 / -1;
+    padding-right: 96px;
+  }
+  .ad-search__field {
+    min-height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+  .ad-search > .ad-search__field:first-child {
+    min-height: 50px;
+    border-radius: 14px;
+  }
+  .ad-search__section,
+  .ad-search__where {
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .ad-search__field select,
+  .ad-search__where {
+    font-size: 14px;
+  }
+  .ad-search__submit {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    min-height: 42px;
+    padding: 0 16px;
+  }
+  .ad-search .suggest--cities {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+  .home-content {
+    gap: 0;
+    padding-top: 0;
+  }
+  .home-block {
+    margin: 18px 0;
+  }
+  .home-block__head {
+    margin-bottom: 10px;
+  }
+  .home-block__head h2 {
+    font-size: 17px;
+  }
+  /* sections: compact 3 × 3 tiles, picture and name; counts and hints stay on wider screens */
+  .section-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .section-card {
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    min-height: 76px;
+    padding: 8px 4px;
+    border-radius: 14px;
+    text-align: center;
+  }
+  .section-card__art {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+  }
+  .section-card__art svg {
+    width: 24px;
+    height: 24px;
+  }
+  .section-card__title {
+    font-size: 13px;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  .section-card__count,
+  .section-card__hints,
+  .section-card__chevron {
+    display: none;
+  }
+  /* ads on the home page scroll sideways, so the next block is still in sight */
+  .home-ads__list {
+    display: flex;
+    gap: 10px;
+    margin: 0 -16px;
+    padding: 0 16px 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .home-ads__list > li {
+    flex: none;
+    width: 160px;
+    scroll-snap-align: start;
   }
 }
