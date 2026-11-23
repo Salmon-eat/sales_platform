@@ -8,11 +8,12 @@ import { HomeAds } from "@/components/home/HomeAds";
 import { SectionGrid } from "@/components/home/SectionGrid";
 import { ViewedHistory } from "@/components/home/ViewedHistory";
 import type { Locale } from "@/i18n/routing";
-import { localizedPath } from "@/lib/routes";
+import { localizedPath, prefixed } from "@/lib/routes";
 import type { Home } from "@/lib/types";
 
 /** The home page of the classifieds: search, the sections, the paid TOP ads (labelled as advertising),
- * the newest ads and the visitor's own history of opened ads. Empty blocks are not shown. */
+ * the newest ads, a row per featured section (Motor, Inmobiliaria) and the visitor's own history of
+ * opened ads. Empty blocks are not shown. */
 export async function HomeShowcase({ locale, home }: { locale: Locale; home: Home }) {
   const t = await getTranslations("home");
   const number = new Intl.NumberFormat(locale);
@@ -52,6 +53,16 @@ export async function HomeShowcase({ locale, home }: { locale: Locale; home: Hom
           listings={home.fresh}
           locale={locale}
         />
+
+        {(home.strips ?? []).map((strip) => (
+          <HomeAds
+            key={strip.key}
+            title={strip.name}
+            more={{ href: prefixed(locale, strip.slug), text: t("seeAll") }}
+            listings={strip.listings}
+            locale={locale}
+          />
+        ))}
 
         {/* the ads this visitor opened; hidden if there are none */}
         <ViewedHistory />

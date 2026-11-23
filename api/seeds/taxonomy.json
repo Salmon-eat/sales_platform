@@ -3028,6 +3028,7 @@
     {
       "key": "inmobiliaria",
       "is_enabled": true,
+      "home_strip": true,
       "sort": 2,
       "slug": {
         "es": "inmobiliaria",
@@ -3449,6 +3450,7 @@
     {
       "key": "motor",
       "is_enabled": true,
+      "home_strip": true,
       "sort": 3,
       "slug": {
         "es": "motor",

@@ -215,6 +215,7 @@ async def seed_taxonomy(session: AsyncSession, path: Path = SEED_FILE) -> SeedRe
         if section.kind not in SECTION_KINDS:
             raise SeedError(f"section {item['key']}: unknown kind {section.kind!r}")
         section.sort = item.get("sort", i)
+        section.home_strip = item.get("home_strip", False)
         await session.flush()
         report.sections += 1
 

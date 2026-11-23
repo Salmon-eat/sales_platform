@@ -17,10 +17,22 @@ class HomeSection(BaseModel):
     categories: list[dict[str, str]] = Field(description="a few category names shown under the section")
 
 
+class HomeStrip(BaseModel):
+    """The newest ads of one section, for sections flagged home_strip in the taxonomy."""
+
+    key: str
+    slug: str
+    name: str
+    listings: list[ListingCard]
+
+
 class HomeOut(BaseModel):
     totals: HomeTotals
     sections: list[HomeSection]
     fresh: list[ListingCard]
+    strips: list[HomeStrip] = Field(
+        default_factory=list, description="sections with their own row; empty ones left out"
+    )
     top: list[ListingCard] = Field(
         default_factory=list, description="paid TOP ads, in random order; marked as advertising on the page"
     )

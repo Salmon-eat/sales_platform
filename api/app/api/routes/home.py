@@ -1,4 +1,5 @@
-"""Everything the home page shows, in one request: the sections, the newest ads and the paid TOP ads.
+"""Everything the home page shows, in one request: the sections, the newest ads, a row of newest ads for
+the sections flagged home_strip, and the paid TOP ads.
 The TOP block is advertising, so the page labels it as such; the same ads also come first in their
 section and in the search."""
 
@@ -13,13 +14,14 @@ from app.api.deps import RedisDep, SessionDep
 from app.models import Category, Listing, Section
 from app.models.i18n import tr
 from app.schemas.common import Lang
-from app.schemas.home import HomeOut, HomeSection, HomeTotals
+from app.schemas.home import HomeOut, HomeSection, HomeStrip, HomeTotals
 from app.services.cache import cached
 from app.services.listings import public_cards
 
 router = APIRouter(tags=["home"])
 
 FRESH = 12
+STRIP = 8
 TOP = 10
 CATEGORY_HINTS = 4
 CACHE_TTL = 60
@@ -79,14 +81,23 @@ async def _build(session: SessionDep, lang: str) -> HomeOut:
         for section in sections
     ]
 
-    fresh_rows = (
-        await session.scalars(
-            _cards_query()
-            .where(active)
-            .order_by(func.coalesce(Listing.bumped_at, Listing.published_at).desc(), Listing.id.desc())
-            .limit(FRESH)
-        )
-    ).all()
+    fresh_rows = (await session.scalars(_newest().where(active).limit(FRESH))).all()
+
+    strips = []
+    for section in sections:
+        if not section.home_strip:
+            continue
+        in_section = _newest().where(active, Listing.section_id == section.id).limit(STRIP)
+        rows = (await session.scalars(in_section)).all()
+        if rows:
+            strips.append(
+                HomeStrip(
+                    key=section.key,
+                    slug=section.slug[lang],
+                    name=tr(section.name, lang),
+                    listings=await public_cards(session, list(rows), lang),
+                )
+            )
 
     # random order, so every paying advertiser gets seen; the minute-long cache keeps one order a minute
     top_rows = (
@@ -102,9 +113,17 @@ async def _build(session: SessionDep, lang: str) -> HomeOut:
         totals=HomeTotals(listings=total, today=fresh_count, sections=len(blocks)),
         sections=blocks,
         fresh=await public_cards(session, list(fresh_rows), lang),
+        strips=strips,
         top=await public_cards(session, list(top_rows), lang),
     )
 
 
 def _cards_query():
     return select(Listing).options(selectinload(Listing.translations))
+
+
+def _newest():
+    """Newest first; a bumped ad counts as new again."""
+    return _cards_query().order_by(
+        func.coalesce(Listing.bumped_at, Listing.published_at).desc(), Listing.id.desc()
+    )

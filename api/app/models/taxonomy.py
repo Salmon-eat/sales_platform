@@ -28,6 +28,8 @@ class Section(Base):
     name: Mapped[Localized] = mapped_column(JSONB)
     is_enabled: Mapped[bool] = mapped_column(default=True, server_default="true")
     sort: Mapped[int] = mapped_column(default=0, server_default="0")
+    # gets its own row of newest ads on the home page (client spec 2.0 §4: Motor, Inmobiliaria)
+    home_strip: Mapped[bool] = mapped_column(default=False, server_default="false")
 
     categories: Mapped[list["Category"]] = relationship(back_populates="section", lazy="raise")
 

@@ -249,9 +249,13 @@ export type Home = {
   totals: { listings: number; today: number; sections: number };
   sections: HomeSection[];
   fresh: ListingCard[];
+  /** the newest ads of sections flagged home_strip (Motor, Inmobiliaria); may be missing from an older API */
+  strips?: HomeStrip[];
   /** paid TOP ads in random order; may be missing from an older API */
   top?: ListingCard[];
 };
+
+export type HomeStrip = { key: string; slug: string; name: string; listings: ListingCard[] };
 
 export type ListingPhoto = { path: string; thumb: string; width: number; height: number };
 
