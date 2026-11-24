@@ -1734,7 +1734,7 @@
 }
 @media (max-width: 900px) {
   .ad-search {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .ad-search__section,
   .ad-search__where {
@@ -1868,7 +1868,7 @@
 }
 @media (max-width: 640px) {
   .account-guest {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: start;
   }
 }
@@ -2652,6 +2652,7 @@
 }
 .search-empty {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   padding: 24px;
   border-radius: var(--radius-lg);
@@ -2726,7 +2727,8 @@
 }
 @media (max-width: 900px) {
   .search-layout {
-    grid-template-columns: 1fr;
+    /* minmax(0, …): a wide child (the sort bar, a long word) must not stretch the page sideways */
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
   .filters-button {
@@ -2858,7 +2860,8 @@
   border-top: 1px solid var(--line);
   font-size: 13px;
 }
-@media (max-width: 1000px) {
+/* six columns need about 1180px: below that the Russian "конфиденциальности" overflows its column */
+@media (max-width: 1180px) {
   .footer-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -2937,7 +2940,7 @@
     display: inline;
   }
   .hero-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding-top: 24px;
   }
   .plaza-tile {
@@ -2946,7 +2949,7 @@
 }
 @media (max-width: 760px) {
   .listing-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .drivers-banner {
     flex-direction: column;
@@ -3042,7 +3045,7 @@
     padding: 0;
   }
   .search-box {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   /* the catalog goes right after the search on phones; the plaza is decoration here */
   .plaza-tile {
@@ -3063,7 +3066,7 @@
   }
   /* spec §11: on mobile the salary is the first row of the card */
   .job-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "salary"
       "main"
@@ -3927,5 +3930,68 @@ button.contact-channel {
     flex: none;
     width: 160px;
     scroll-snap-align: start;
+  }
+}
+
+/* "Недвижимость", the longest section name, still fits a third of a 360px phone whole */
+@media (max-width: 379px) {
+  .section-card__title {
+    font-size: 12px;
+  }
+}
+
+/* narrower than common phones (a folded screen, a split window): everything still fits the width */
+@media (max-width: 359px) {
+  /* "Account" is in the bottom menu as well; the header keeps the language and "post an ad" */
+  .header-account {
+    display: none;
+  }
+  .header-row > a.logo {
+    font-size: 18px;
+  }
+  /* "Недвижимость" has to fit a third of a 320px screen whole: Chrome on Windows does not hyphenate Russian */
+  .section-grid {
+    gap: 6px;
+  }
+  .section-card {
+    padding-inline: 2px;
+  }
+  .section-card__title {
+    font-size: 11px;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+  .bottom-nav-item {
+    font-size: 10.5px;
+  }
+  .bottom-nav-item > span:last-child {
+    max-width: 100%;
+    padding: 0 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* the section and the place each take a full row */
+  .ad-search .ad-search__section,
+  .ad-search .ad-search__where {
+    grid-column: 1 / -1;
+  }
+  .ad-search .suggest--cities {
+    grid-row: 4;
+  }
+  /* long words like "конфиденциальности" do not fit half of such a screen */
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 329px) {
+  /* three tiles in a row would cut the longest section names */
+  .section-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 299px) {
+  .header-row > a.logo {
+    font-size: 16px;
   }
 }
