@@ -20,7 +20,7 @@ import { ApiError, getListingDetail } from "@/lib/api";
 import { getApplicationOptions } from "@/lib/application-options";
 import { formatEuro } from "@/lib/listing-format";
 import { localizedPath, prefixed, sellerPath } from "@/lib/routes";
-import { absoluteUrl, apiAlternates, jsonLd } from "@/lib/seo";
+import { absoluteUrl, apiAlternates, jsonLd, localePathMeta } from "@/lib/seo";
 import { TELEGRAM_URL } from "@/lib/telegram";
 import type { ListingDetail, ResolveOut } from "@/lib/types";
 
@@ -63,6 +63,7 @@ export async function listingMetadata(locale: Locale, resolved: ResolveOut): Pro
     // indexed only in languages with a text and while open or closed < 30 days (spec §2, §6)
     alternates: resolved.indexable ? apiAlternates(locale, resolved.alternates) : { canonical: prefixed(locale, resolved.alternates[locale] ?? listing.path) },
     robots: resolved.indexable ? undefined : { index: false, follow: true },
+    other: localePathMeta(resolved),
     openGraph: { title: listing.title, type: "article" },
   };
 }

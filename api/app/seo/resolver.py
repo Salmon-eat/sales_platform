@@ -40,6 +40,8 @@ class Resolved:
     location: Location | None = None
     listing: Listing | None = None
     alternates: dict[str, str] = field(default_factory=dict)
+    # the same page in every language, for the language switcher; empty = same as alternates
+    paths: dict[str, str] = field(default_factory=dict)
     tier: str | None = None
     indexable: bool = False
     count: int | None = None
@@ -280,10 +282,18 @@ async def _resolve_listing(
         section if listing.section_id == section.id else await session.get(Section, listing.section_id)
     )
     by_lang = {t.lang: t for t in listing.translations}
-    text = by_lang.get(lang) or by_lang[listing.original_lang]
-    canonical = listing_path(
-        listing_section.slug[lang], lang, text.slug, listing.id, listing_section.key
-    )
+    # a language without its own text shows the original one, under the original slug
+    paths = {
+        code: listing_path(
+            listing_section.slug[code],
+            code,
+            (by_lang.get(code) or by_lang[listing.original_lang]).slug,
+            listing.id,
+            listing_section.key,
+        )
+        for code in LANGS
+    }
+    canonical = paths[lang]
     if canonical != path.strip("/").lower():
         return Resolved(type="redirect", redirect=canonical)
 
@@ -300,11 +310,6 @@ async def _resolve_listing(
         listing=listing,
         listing_state=state,
         indexable=translated and state in {"active", "closed"},
-        alternates={
-            code: listing_path(
-                listing_section.slug[code], code, by_lang[code].slug, listing.id, listing_section.key
-            )
-            for code in LANGS
-            if code in by_lang
-        },
+        alternates={code: p for code, p in paths.items() if code in by_lang},
+        paths=paths,
     )

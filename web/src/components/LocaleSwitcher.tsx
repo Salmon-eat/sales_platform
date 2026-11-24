@@ -8,16 +8,12 @@ import { type MouseEvent, useEffect, useRef, useState } from "react";
 
 import { LOCALE_LABELS, LOCALE_NAMES, LOCALES, type Locale, asLocale, localeFromPrefix } from "@/i18n/routing";
 import { localizedPath, resolveSegments } from "@/lib/routes";
+import { LOCALE_PATH_META } from "@/lib/seo";
 
-/** The equivalent page from the hreflang alternates rendered in <head> (API-resolved pages). */
+/** The equivalent page an API-resolved page names in <head> (see localePathMeta). */
 function alternateFromHead(locale: Locale): string | null {
-  const link = document.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${locale}"]`);
-  if (!link) return null;
-  try {
-    return new URL(link.href).pathname;
-  } catch {
-    return null;
-  }
+  const meta = document.querySelector<HTMLMetaElement>(`meta[name="${LOCALE_PATH_META}${locale}"]`);
+  return meta?.content || null;
 }
 
 /** Flags only where a flag names the language well; Ukrainian and Russian are shown by their code. */

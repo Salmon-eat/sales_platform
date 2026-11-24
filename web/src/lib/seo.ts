@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { LOCALES, type Locale, X_DEFAULT_LOCALE } from "@/i18n/routing";
 
 import { type AppRoute, isIndexable, localizedPath, prefixed } from "./routes";
+import type { ResolveOut } from "./types";
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
@@ -26,6 +27,18 @@ export function apiAlternates(locale: Locale, alternates: Partial<Record<Locale,
     canonical: `${prefixed(locale, alternates[locale] ?? "")}${canonicalSuffix}`,
     languages,
   } satisfies Metadata["alternates"];
+}
+
+/** The language switcher's targets, one <meta> per language. Kept apart from hreflang: a noindex page
+ * lists only its own language for search engines, but people still need its equivalent elsewhere. */
+export const LOCALE_PATH_META = "locale-path-";
+
+export function localePathMeta(resolved: Pick<ResolveOut, "paths" | "alternates">): Record<string, string> {
+  // a response cached before the API had "paths" (right after a deploy) still has the alternates
+  const paths = resolved.paths ?? resolved.alternates;
+  return Object.fromEntries(
+    LOCALES.filter((l) => paths[l] !== undefined).map((l) => [`${LOCALE_PATH_META}${l}`, prefixed(l, paths[l]!)]),
+  );
 }
 
 export function routeRobots(route: AppRoute): Metadata["robots"] {

@@ -28,7 +28,7 @@ import {
 } from "@/lib/search-url";
 import { formatFilterNumber } from "@/lib/listing-format";
 import { isJobsSection } from "@/lib/sections";
-import { absoluteUrl, apiAlternates, jsonLd } from "@/lib/seo";
+import { absoluteUrl, apiAlternates, jsonLd, localePathMeta } from "@/lib/seo";
 import type { ResolveOut, SearchResponse } from "@/lib/types";
 
 import { FiltersPanel } from "./FiltersPanel";
@@ -84,6 +84,7 @@ export async function listMetadata(locale: Locale, resolved: ResolveOut, searchP
     description: resolved.description_override ?? t("description", { what, where, count: data.total }),
     alternates: indexable ? apiAlternates(locale, resolved.alternates, page > 1 ? `?page=${page}` : "") : apiAlternates(locale, { [locale]: resolved.alternates[locale] }),
     robots: indexable ? undefined : { index: false, follow: true },
+    other: localePathMeta(resolved),
   };
 }
 

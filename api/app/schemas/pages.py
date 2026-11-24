@@ -36,6 +36,10 @@ class ResolveOut(BaseModel):
     listing_id: int | None = None
     listing_state: Literal["active", "closed", "closed_noindex", "gone"] | None = None
     alternates: dict[str, str] = Field(default_factory=dict, description="lang -> path without prefix")
+    paths: dict[str, str] = Field(
+        default_factory=dict,
+        description="the same page in every language, for the language switcher (hreflang = alternates)",
+    )
     tier: str | None = None
     indexable: bool = False
     count: int | None = None

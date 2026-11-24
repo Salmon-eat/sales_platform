@@ -66,6 +66,7 @@ async def resolve(
         listing_id=r.listing.id if r.listing else None,
         listing_state=r.listing_state,
         alternates=r.alternates,
+        paths=r.paths or r.alternates,
         tier=r.tier,
         indexable=r.indexable,
         count=r.count,

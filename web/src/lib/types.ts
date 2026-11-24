@@ -229,6 +229,8 @@ export type ResolveOut = {
   listing_id: number | null;
   listing_state: "active" | "closed" | "closed_noindex" | "gone" | null;
   alternates: Partial<Record<Lang, string>>;
+  /** the same page in every language, for the language switcher; alternates is the hreflang subset */
+  paths?: Partial<Record<Lang, string>>;
   tier: string | null;
   indexable: boolean;
   count: number | null;

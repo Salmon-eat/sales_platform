@@ -11,7 +11,7 @@ import type { Locale } from "@/i18n/routing";
 import { getContent, getTaxonomy, orFallback } from "@/lib/api";
 import { getApplicationOptions } from "@/lib/application-options";
 import { localizedPath, prefixed } from "@/lib/routes";
-import { absoluteUrl, apiAlternates, jsonLd } from "@/lib/seo";
+import { absoluteUrl, apiAlternates, jsonLd, localePathMeta } from "@/lib/seo";
 import type { CategoryNode, ContentBlock, ResolveOut, Taxonomy } from "@/lib/types";
 
 /**
@@ -43,7 +43,7 @@ export async function servicesMetadata(locale: Locale, resolved: ResolveOut): Pr
   const content = service ? await orFallback(getContent(contentKey(service), locale), null) : null;
   const title = service ? (content?.title ?? service.name) : sector ? `${sector.name} — ${t("catalogTitle")}` : t("catalogTitle");
   const description = service ? (content?.data.summary as string | undefined) ?? t("genericIntro") : t("catalogSubtitle");
-  return { title, description, alternates: apiAlternates(locale, resolved.alternates) };
+  return { title, description, alternates: apiAlternates(locale, resolved.alternates), other: localePathMeta(resolved) };
 }
 
 /** /{lang}/{services}: all services by sector; /{lang}/{services}/{sector}: one sector. */
