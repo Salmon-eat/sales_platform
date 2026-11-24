@@ -1371,9 +1371,9 @@
   display: none;
 }
 @media (max-width: 640px) {
-  /* a phone has no free corners: only the street front, pale, so the title over it stays easy to read */
+  /* a phone has no free corners: smaller and pale, so the title over them stays easy to read */
   :root:not([data-theme="dark"]) .home-search::before {
-    background: url("/decor/facade.webp") right top / auto 100% no-repeat;
+    background-size: auto 60px, auto 100%;
     opacity: 0.45;
   }
 }
