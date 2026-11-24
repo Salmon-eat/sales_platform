@@ -2878,6 +2878,10 @@
   display: none;
 }
 @media (max-width: 900px) {
+  /* "Account" is in the bottom menu: the header keeps only the language and "post an ad" */
+  .header-account {
+    display: none;
+  }
   .bottom-nav {
     position: fixed;
     inset: auto 0 0 0;
@@ -2958,14 +2962,14 @@
   }
 }
 @media (max-width: 640px) {
-  /* phones: one "ES ⌄" button; the list drops down with a flag or code and the language's own name */
+  /* phones: one "flag ES ⌄" button; the list drops down with a flag or code and the language's own name */
   .locale-switcher {
     margin-right: 0;
   }
   .locale-switcher__toggle {
     display: inline-flex;
     align-items: center;
-    gap: 2px;
+    gap: 6px;
     height: 36px;
     padding: 0 8px;
     border: 1px solid var(--line);
@@ -3019,6 +3023,11 @@
     height: 18px;
     border-radius: 3px;
     box-shadow: 0 0 0 1px rgba(22, 24, 29, 0.12);
+  }
+  .locale-switcher__toggle .locale-mark {
+    width: 21px;
+    height: 14px;
+    border-radius: 2px;
   }
   .locale-mark--code {
     display: grid;
@@ -3942,10 +3951,6 @@ button.contact-channel {
 
 /* narrower than common phones (a folded screen, a split window): everything still fits the width */
 @media (max-width: 359px) {
-  /* "Account" is in the bottom menu as well; the header keeps the language and "post an ad" */
-  .header-account {
-    display: none;
-  }
   .header-row > a.logo {
     font-size: 18px;
   }
@@ -3985,6 +3990,10 @@ button.contact-channel {
   }
 }
 @media (max-width: 329px) {
+  /* the flag alone names the language, so the header stays one row */
+  .locale-switcher__current {
+    display: none;
+  }
   /* three tiles in a row would cut the longest section names */
   .section-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

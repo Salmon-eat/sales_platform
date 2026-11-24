@@ -110,7 +110,8 @@ export function LocaleSwitcher() {
         aria-label={`${t("language")}: ${LOCALE_NAMES[current]}`}
         onClick={() => setOpen((value) => !value)}
       >
-        {LOCALE_LABELS[current]}
+        <LocaleMark locale={current} />
+        <span className="locale-switcher__current">{LOCALE_LABELS[current]}</span>
         <ChevronDown size={14} aria-hidden />
       </button>
       <nav className="locale-switcher__list" aria-label={t("language")}>
