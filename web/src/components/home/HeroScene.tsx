@@ -12,9 +12,12 @@ export function HeroScene() {
     let cancelled = false;
     let stop: (() => void) | undefined;
     let turn = 0; // a load that finishes after the window changed again is dropped
-    // follows the window: widened later, the objects appear; narrowed, they go
+    // the stylesheet may hide the scene (the light theme has a watercolour instead): then nothing loads
+    const wanted = () => wide.matches && !!box.current && getComputedStyle(box.current).display !== "none";
+    // follows the window and the theme: the objects appear and go as they change
     const sync = () => {
-      if (wide.matches && !stop) {
+      const on = wanted();
+      if (on && !stop) {
         const mine = ++turn;
         stop = () => undefined; // taken while the 3D code loads
         import("./hero3d")
@@ -24,7 +27,7 @@ export function HeroScene() {
             else stop = mountHeroScene(box.current);
           })
           .catch(() => (stop = undefined));
-      } else if (!wide.matches && stop) {
+      } else if (!on && stop) {
         turn++;
         stop();
         stop = undefined;
@@ -33,9 +36,12 @@ export function HeroScene() {
     };
     sync();
     wide.addEventListener("change", sync);
+    const theme = new MutationObserver(sync);
+    theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     return () => {
       cancelled = true;
       wide.removeEventListener("change", sync);
+      theme.disconnect();
       stop?.();
     };
   }, []);
