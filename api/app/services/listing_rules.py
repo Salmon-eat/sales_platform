@@ -10,7 +10,15 @@ from app.core.slug import slugify
 MONTHLY_FACTOR = {"hour": 160, "day": 21.7, "week": 4.33, "month": 1}
 DEFAULT_LIFETIME = timedelta(days=30)
 
-SPAIN_WIDE_SLUG = {"es": "toda-espana", "en": "all-spain", "uk": "vsia-ispaniia", "ru": "vsya-ispaniya"}
+SPAIN_WIDE_SLUG = {
+    "es": "toda-espana",
+    "en": "all-spain",
+    "pt": "toda-espanha",
+    "fr": "toute-espagne",
+    "de": "ganz-spanien",
+    "uk": "vsia-ispaniia",
+    "ru": "vsya-ispaniya",
+}
 
 
 def monthly_min(salary_min: int | None, salary_max: int | None, period: str | None) -> int | None:

@@ -8,21 +8,46 @@ Paths returned by the API have no language prefix: the web app adds /es, /en, /u
 
 import re
 
-LANGS = ("es", "en", "uk", "ru")
+from app.models.i18n import LANGS  # noqa: F401  (re-exported for the resolver and sitemaps)
 
 # spec §6 example uses "oferta"; the word is translated like the other service words
-OFFER_WORD = {"es": "oferta", "en": "job", "uk": "vakansiia", "ru": "vakansiya"}
+OFFER_WORD = {
+    "es": "oferta",
+    "en": "job",
+    "pt": "vaga",
+    "fr": "offre",
+    "de": "stelle",
+    "uk": "vakansiia",
+    "ru": "vakansiya",
+}
 # everything outside jobs is an ad, not a vacancy: /es/motor/anuncio/ford-transit-12345
-AD_WORD = {"es": "anuncio", "en": "ad", "uk": "oholoshennia", "ru": "obyavlenie"}
+AD_WORD = {
+    "es": "anuncio",
+    "en": "ad",
+    "pt": "anuncio",
+    "fr": "annonce",
+    "de": "anzeige",
+    "uk": "oholoshennia",
+    "ru": "obyavlenie",
+}
 JOBS_SECTION = "empleo"
 
 
 def listing_word(section_key: str, lang: str) -> str:
     return (OFFER_WORD if section_key == JOBS_SECTION else AD_WORD)[lang]
 
+
 # tier-2 filters lifted into the path (spec §6, "second stage"): at most one, between category and location
 FEATURES: dict[str, dict[str, str]] = {
-    "housing": {"es": "con-alojamiento", "en": "with-housing", "uk": "z-zhytlom", "ru": "s-zhilyom"},
+    "housing": {
+        "es": "con-alojamiento",
+        "en": "with-housing",
+        "pt": "com-alojamento",
+        "fr": "avec-logement",
+        "de": "mit-unterkunft",
+        "uk": "z-zhytlom",
+        "ru": "s-zhilyom",
+    },
 }
 
 _LISTING_TAIL = re.compile(r"^(?P<slug>[a-z0-9-]*?)-?(?P<id>\d+)$")

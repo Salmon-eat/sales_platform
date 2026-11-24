@@ -13,10 +13,11 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import SavedSearch, Section, User
+from app.models.i18n import DEFAULT_LANG, LANGS, url_prefix
 from app.models.saved_search import MAX_SEARCHES
 from app.search.service import search_listings
 from app.services import mail, telegram_send
-from app.services.chat_notify import URL_PREFIX, _short
+from app.services.chat_notify import _short
 
 log = logging.getLogger("bazarcito.searches")
 
@@ -28,12 +29,18 @@ PER_RUN = 100
 SUBJECT = {
     "es": "Novedades para tu búsqueda «{title}»",
     "en": "New ads for your search “{title}”",
+    "pt": "Novidades para a sua pesquisa «{title}»",
+    "fr": "Nouveautés pour votre recherche « {title} »",
+    "de": "Neues zu Ihrer Suche „{title}“",
     "uk": "Нове за вашим пошуком «{title}»",
     "ru": "Новое по вашему поиску «{title}»",
 }
 BODY = {
     "es": "Han aparecido {count} anuncios nuevos:\n\n{lines}\n\nVer todos: {url}",
     "en": "{count} new ads have appeared:\n\n{lines}\n\nSee them all: {url}",
+    "pt": "Surgiram {count} anúncios novos:\n\n{lines}\n\nVer todos: {url}",
+    "fr": "{count} nouvelles annonces sont parues :\n\n{lines}\n\nVoir toutes : {url}",
+    "de": "{count} neue Anzeigen sind erschienen:\n\n{lines}\n\nAlle ansehen: {url}",
     "uk": "Зʼявилося нових оголошень: {count}\n\n{lines}\n\nПодивитися всі: {url}",
     "ru": "Появилось новых объявлений: {count}\n\n{lines}\n\nПосмотреть все: {url}",
 }
@@ -132,7 +139,7 @@ async def _matches(session: AsyncSession, redis: Redis, search: SavedSearch):
 async def _url(session: AsyncSession, search: SavedSearch, site: str) -> str:
     """The address as the owner would see it: the section is stored by key, the page shows its slug
     in their language ("articulos" is the key, "rechi" is what a Ukrainian reader sees)."""
-    code = search.lang if search.lang in URL_PREFIX else "es"
+    code = search.lang if search.lang in LANGS else DEFAULT_LANG
     section_slug = None
     if search.section_key:
         section = await session.scalar(select(Section).where(Section.key == search.section_key))
@@ -140,7 +147,7 @@ async def _url(session: AsyncSession, search: SavedSearch, site: str) -> str:
     parts = [p for p in (section_slug, search.category_slug, search.location_slug) if p]
     query = "&".join(f"{k}={v}" for k, v in (search.params or {}).items() if v)
     path = "/".join(parts)
-    return f"{site}/{URL_PREFIX[code]}/{path}{'?' + query if query else ''}"
+    return f"{site}/{url_prefix(code)}/{path}{'?' + query if query else ''}"
 
 
 async def notify_new(session: AsyncSession, redis: Redis, site: str) -> int:
@@ -167,9 +174,7 @@ async def notify_new(session: AsyncSession, redis: Redis, site: str) -> int:
         lang = search.lang if search.lang in SUBJECT else "es"
         lines = "\n".join(f"· {_short(item.title, 80)}" for item in fresh[:IN_LETTER])
         subject = SUBJECT[lang].format(title=_short(search.title, 60))
-        body = BODY[lang].format(
-            count=len(fresh), lines=lines, url=await _url(session, search, site)
-        )
+        body = BODY[lang].format(count=len(fresh), lines=lines, url=await _url(session, search, site))
 
         delivered = False
         if user.notify_telegram and user.telegram_id:

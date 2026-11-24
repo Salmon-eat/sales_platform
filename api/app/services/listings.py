@@ -18,7 +18,7 @@ from app.models import (
     User,
     UserRole,
 )
-from app.models.i18n import tr
+from app.models.i18n import LANGS, tr
 from app.schemas.listing import (
     AdminListingDetail,
     AdminListingItem,
@@ -43,7 +43,6 @@ from app.services.listing_rules import (
 )
 
 ADMIN_LANG = "uk"  # default language of admin lists; the admin UI sends its own (AdminLang)
-FALLBACK_LANGS = ("es", "en", "uk", "ru")
 
 
 def unprocessable(field: str, *messages: str) -> HTTPException:
@@ -123,7 +122,7 @@ async def save_listing(
     listing.geog = WKTElement(f"POINT({point.lon} {point.lat})", srid=4326) if point else None
     # the language shown where a translation is missing: Spanish, else the first filled one
     langs = {t.lang for t in data.translations}
-    listing.original_lang = next(code for code in FALLBACK_LANGS if code in langs)
+    listing.original_lang = next(code for code in LANGS if code in langs)
     listing.salary_min, listing.salary_max, listing.salary_period = (
         data.salary_min,
         data.salary_max,

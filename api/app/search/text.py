@@ -35,6 +35,9 @@ STOPWORDS = {
     "в", "у", "на", "з", "із", "по", "робота", "роботу", "вакансія", "вакансії", "вакансия", "вакансии",
     "работа", "работу", "во", "trabajo", "empleo", "oferta", "ofertas", "de", "en", "el", "la",
     "job", "jobs", "work", "in", "at", "spain", "espana", "іспанія", "іспанії", "испания", "испании",
+    "emprego", "trabalho", "vaga", "vagas", "em", "na", "no", "do", "da", "espanha",
+    "emploi", "travail", "offre", "offres", "a", "au", "du", "le", "les", "espagne",
+    "arbeit", "stelle", "stellen", "im", "spanien",
 }  # fmt: skip
 
 

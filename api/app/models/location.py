@@ -7,14 +7,15 @@ from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.models.base import Base
+from app.models.i18n import LANGS
 
 LOCATION_LEVELS = ("comunidad", "provincia", "municipio", "localidad")
 
+# a place is found by its name in any site language (migration 0038 keeps the column the same)
 SEARCH_TEXT_SQL = (
     "public.f_unaccent(lower("
-    "coalesce(names->>'es', '') || ' ' || coalesce(names->>'en', '') || ' ' || "
-    "coalesce(names->>'uk', '') || ' ' || coalesce(names->>'ru', '') || ' ' || "
-    "public.f_text_join(aliases)))"
+    + "".join(f"coalesce(names->>'{code}', '') || ' ' || " for code in LANGS)
+    + "public.f_text_join(aliases)))"
 )
 
 

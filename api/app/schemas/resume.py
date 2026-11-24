@@ -5,12 +5,12 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
 
+from app.models.i18n import Lang
 from app.models.resume import MAX_ABOUT
 from app.schemas.listing import SalaryPeriod, Schedule
 
 LanguageLevel = Literal["a1", "a2", "b1", "b2", "c1", "native"]
 Licence = Literal["b", "c", "ce", "d", "code95", "adr", "forklift", "crane"]
-Lang = Literal["es", "en", "uk", "ru"]
 
 
 class ResumeIn(BaseModel):

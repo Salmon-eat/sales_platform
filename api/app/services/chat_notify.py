@@ -13,6 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
 from app.models import Conversation, ConversationMessage, User
+from app.models.i18n import url_prefix
 from app.services import mail, telegram_send
 
 log = logging.getLogger("bazarcito.chat_notify")
@@ -22,19 +23,33 @@ QUIET_MINUTES = 5
 # never write to the same person more often than this
 BATCH_LIMIT = 200
 
-URL_PREFIX = {"es": "es", "en": "en", "uk": "ua", "ru": "ru"}
-ACCOUNT_SLUG = {"es": "cuenta", "en": "account", "uk": "kabinet", "ru": "kabinet"}
+ACCOUNT_SLUG = {
+    "es": "cuenta",
+    "en": "account",
+    "pt": "conta",
+    "fr": "compte",
+    "de": "konto",
+    "uk": "kabinet",
+    "ru": "kabinet",
+}
 
-# Ukrainian and Russian plurals have three forms (one / few / many); "1 нових повідомлень" is ungrammatical
+# Ukrainian and Russian plurals have three forms (one / few / many): "1 нових повідомлень" is wrong.
+# The other languages need only one / many.
 FORMS = {
     "es": ("mensaje nuevo", "mensajes nuevos", "mensajes nuevos"),
     "en": ("new message", "new messages", "new messages"),
+    "pt": ("mensagem nova", "mensagens novas", "mensagens novas"),
+    "fr": ("nouveau message", "nouveaux messages", "nouveaux messages"),
+    "de": ("neue Nachricht", "neue Nachrichten", "neue Nachrichten"),
     "uk": ("нове повідомлення", "нові повідомлення", "нових повідомлень"),
     "ru": ("новое сообщение", "новых сообщения", "новых сообщений"),
 }
 SUBJECT = {
     "es": "Tienes {count} {word} en Citobazar",
     "en": "You have {count} {word} on Citobazar",
+    "pt": "Tem {count} {word} no Citobazar",
+    "fr": "Vous avez {count} {word} sur Citobazar",
+    "de": "Sie haben {count} {word} auf Citobazar",
     "uk": "У вас {count} {word} на Citobazar",
     "ru": "У вас {count} {word} на Citobazar",
 }
@@ -42,7 +57,7 @@ SUBJECT = {
 
 def _plural(lang: str, count: int) -> str:
     one, few, many = FORMS[lang]
-    if lang in ("es", "en"):
+    if lang not in ("uk", "ru"):
         return one if count == 1 else few
     tens, unit = count % 100, count % 10
     if 11 <= tens <= 14:
@@ -52,6 +67,8 @@ def _plural(lang: str, count: int) -> str:
     if 2 <= unit <= 4:
         return few
     return many
+
+
 BODY = {
     "es": (
         "Alguien te ha escrito sobre tus anuncios.\n\n{lines}\n\n"
@@ -62,6 +79,21 @@ BODY = {
         "Somebody wrote to you about your ads.\n\n{lines}\n\n"
         "Answer from your account: {url}\n\n"
         "If you would rather not get these, tell us from the contact page."
+    ),
+    "pt": (
+        "Alguém lhe escreveu sobre os seus anúncios.\n\n{lines}\n\n"
+        "Responda a partir da sua conta: {url}\n\n"
+        "Se não quiser estes avisos, escreva-nos a partir da página de contacto."
+    ),
+    "fr": (
+        "Quelqu'un vous a écrit au sujet de vos annonces.\n\n{lines}\n\n"
+        "Répondez depuis votre compte : {url}\n\n"
+        "Si vous ne souhaitez plus recevoir ces messages, écrivez-nous depuis la page de contact."
+    ),
+    "de": (
+        "Jemand hat Ihnen zu Ihren Anzeigen geschrieben.\n\n{lines}\n\n"
+        "Antworten Sie in Ihrem Konto: {url}\n\n"
+        "Wenn Sie diese E-Mails nicht möchten, schreiben Sie uns über die Kontaktseite."
     ),
     "uk": (
         "Вам написали щодо ваших оголошень.\n\n{lines}\n\n"
@@ -74,20 +106,31 @@ BODY = {
         "Если такие письма не нужны — напишите нам со страницы контактов."
     ),
 }
-LINE = {
-    "es": "· {name}: {text}",
-    "en": "· {name}: {text}",
-    "uk": "· {name}: {text}",
-    "ru": "· {name}: {text}",
+LINE = "· {name}: {text}"
+BUYER_WORD = {
+    "es": "Comprador",
+    "en": "Buyer",
+    "pt": "Comprador",
+    "fr": "Acheteur",
+    "de": "Käufer",
+    "uk": "Покупець",
+    "ru": "Покупатель",
 }
-BUYER_WORD = {"es": "Comprador", "en": "Buyer", "uk": "Покупець", "ru": "Покупатель"}
-SELLER_WORD = {"es": "Vendedor", "en": "Seller", "uk": "Продавець", "ru": "Продавец"}
+SELLER_WORD = {
+    "es": "Vendedor",
+    "en": "Seller",
+    "pt": "Vendedor",
+    "fr": "Vendeur",
+    "de": "Verkäufer",
+    "uk": "Продавець",
+    "ru": "Продавец",
+}
 
 
 def _account_url(lang: str) -> str:
     site = settings.public_site_url.rstrip("/")
-    code = lang if lang in URL_PREFIX else "es"
-    return f"{site}/{URL_PREFIX[code]}/{ACCOUNT_SLUG[code]}?tab=chats"
+    code = lang if lang in ACCOUNT_SLUG else "es"
+    return f"{site}/{url_prefix(code)}/{ACCOUNT_SLUG[code]}?tab=chats"
 
 
 def _short(text: str, limit: int = 120) -> str:
@@ -130,8 +173,10 @@ async def notify_unread(session: AsyncSession) -> int:
     for user_id, items in for_person.items():
         user = await session.get(User, user_id)
         ids = [message.id for message, _ in items]
-        reachable = user is not None and user.is_active and (
-            (user.notify_email and user.email) or (user.notify_telegram and user.telegram_id)
+        reachable = (
+            user is not None
+            and user.is_active
+            and ((user.notify_email and user.email) or (user.notify_telegram and user.telegram_id))
         )
         if not reachable:
             # nobody to write to, or they asked not to be written to: mark and move on
@@ -146,7 +191,7 @@ async def notify_unread(session: AsyncSession) -> int:
             # a name is optional, so describe the sender by their role in this deal
             role = SELLER_WORD[lang] if chat.is_seller(message.sender_id or 0) else BUYER_WORD[lang]
             name = (sender.name if sender else None) or role
-            lines.append(LINE[lang].format(name=name, text=_short(message.text)))
+            lines.append(LINE.format(name=name, text=_short(message.text)))
 
         subject = SUBJECT[lang].format(count=len(items), word=_plural(lang, len(items)))
         body = BODY[lang].format(lines="\n".join(lines), url=_account_url(lang))

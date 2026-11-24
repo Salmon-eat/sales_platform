@@ -32,6 +32,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.slug import slugify, transliterate
 from app.models import Category, Location, Section
+from app.models.i18n import LANGS
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW_DIR = ROOT / "data" / "raw"
@@ -48,7 +49,8 @@ SOURCES = {
     ),
 }
 
-NAME_LANGS = ("en", "uk", "ru")
+# site languages that take a name from GeoNames; Spanish comes from the INE register
+NAME_LANGS = tuple(code for code in LANGS if code != "es")
 # Latin-script languages whose names become search aliases (Castilian + co-official).
 ALIAS_LANGS = ("es", "ca", "gl", "eu", "oc", "ast", "an")
 ARTICLES = {"a", "o", "as", "os", "el", "la", "los", "las", "les", "els", "es", "sa", "ses", "lo", "l'"}

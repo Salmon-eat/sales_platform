@@ -1,11 +1,9 @@
 from math import ceil
-from typing import Generic, Literal, TypeVar
+from typing import Generic, TypeVar
 
 from pydantic import BaseModel, computed_field
 
-# Internal language codes are ISO 639-1 ("uk" = Ukrainian); the website shows Ukrainian under /ua/.
-Lang = Literal["es", "en", "uk", "ru"]
-LANGS: tuple[str, ...] = ("es", "en", "uk", "ru")
+from app.models.i18n import LANGS, Lang  # noqa: F401  (re-exported: routes and schemas import them from here)
 
 T = TypeVar("T")
 

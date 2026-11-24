@@ -22,7 +22,7 @@ ORDER = list(KIND)
 # a car is read make first, then year and kilometres, then the rest
 LEADING = ["brand", "year", "km", "fuel", "gearbox", "body"]
 SKIP = {"housing_cost"}  # merged into the "housing" tag by the card itself
-LOWERCASE_LANGS = {"uk", "ru", "es"}  # language names are not capitalized mid-sentence there
+LOWERCASE_LANGS = {"es", "pt", "fr", "uk", "ru"}  # language names are not capitalized mid-sentence there
 
 
 def _short(label: str) -> str:

@@ -32,12 +32,24 @@ CODES_PER_DAY = 10
 SUBJECT = {
     "es": "Tu código de acceso a Citobazar",
     "en": "Your Citobazar sign-in code",
+    "pt": "O seu código de acesso ao Citobazar",
+    "fr": "Votre code de connexion à Citobazar",
+    "de": "Ihr Anmeldecode für Citobazar",
     "uk": "Ваш код входу на Citobazar",
     "ru": "Ваш код входа на Citobazar",
 }
 BODY = {
     "es": "Tu código es {code}. Caduca en 10 minutos.\n\nSi no lo has pedido, ignora este mensaje.",
     "en": "Your code is {code}. It expires in 10 minutes.\n\nIf you did not ask for it, ignore this email.",
+    "pt": "O seu código é {code}. É válido durante 10 minutos.\n\nSe não o pediu, ignore esta mensagem.",
+    "fr": (
+        "Votre code est {code}. Il expire dans 10 minutes.\n\n"
+        "Si vous ne l'avez pas demandé, ignorez ce message."
+    ),
+    "de": (
+        "Ihr Code lautet {code}. Er ist 10 Minuten gültig.\n\n"
+        "Falls Sie ihn nicht angefordert haben, ignorieren Sie diese E-Mail."
+    ),
     "uk": "Ваш код: {code}. Він дійсний 10 хвилин.\n\nЯкщо ви його не замовляли, просто проігноруйте лист.",
     "ru": "Ваш код: {code}. Он действует 10 минут.\n\nЕсли вы его не запрашивали, проигнорируйте письмо.",
 }
