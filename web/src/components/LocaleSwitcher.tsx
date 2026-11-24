@@ -16,16 +16,32 @@ function alternateFromHead(locale: Locale): string | null {
   return meta?.content || null;
 }
 
-/** Flags only where a flag names the language well; Ukrainian and Russian are shown by their code. */
+/** Horizontal stripes from top to bottom: [colour, share of the height]. */
+const STRIPED_FLAGS: Partial<Record<Locale, [string, number][]>> = {
+  es: [["#c60b1e", 1], ["#ffc400", 2], ["#c60b1e", 1]],
+  uk: [["#0057b7", 1], ["#ffd700", 1]],
+  ru: [["#ffffff", 1], ["#0039a6", 1], ["#d52b1e", 1]],
+};
+
+function StripedFlag({ stripes }: { stripes: [string, number][] }) {
+  const total = stripes.reduce((sum, [, share]) => sum + share, 0);
+  let y = 0;
+  return (
+    <svg viewBox="0 0 30 20" preserveAspectRatio="none" className="locale-mark" aria-hidden>
+      {stripes.map(([fill, share]) => {
+        const height = (share / total) * 20;
+        const rect = <rect key={y} y={y} width="30" height={height} fill={fill} />;
+        y += height;
+        return rect;
+      })}
+    </svg>
+  );
+}
+
+/** A small flag drawn in SVG (emoji flags do not show on Windows); the code if a language has none. */
 function LocaleMark({ locale }: { locale: Locale }) {
-  if (locale === "es") {
-    return (
-      <svg viewBox="0 0 30 20" className="locale-mark" aria-hidden>
-        <rect width="30" height="20" fill="#c60b1e" />
-        <rect y="5" width="30" height="10" fill="#ffc400" />
-      </svg>
-    );
-  }
+  const stripes = STRIPED_FLAGS[locale];
+  if (stripes) return <StripedFlag stripes={stripes} />;
   if (locale === "en") {
     return (
       <svg viewBox="0 0 60 40" className="locale-mark" aria-hidden>
