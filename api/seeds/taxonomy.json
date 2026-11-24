@@ -128,6 +128,42 @@
               }
             },
             {
+              "value": "pt",
+              "label": {
+                "es": "Portugués",
+                "en": "Portuguese",
+                "pt": "Português",
+                "fr": "Portugais",
+                "de": "Portugiesisch",
+                "uk": "Португальською",
+                "ru": "По-португальски"
+              }
+            },
+            {
+              "value": "fr",
+              "label": {
+                "es": "Francés",
+                "en": "French",
+                "pt": "Francês",
+                "fr": "Français",
+                "de": "Französisch",
+                "uk": "Французькою",
+                "ru": "По-французски"
+              }
+            },
+            {
+              "value": "de",
+              "label": {
+                "es": "Alemán",
+                "en": "German",
+                "pt": "Alemão",
+                "fr": "Allemand",
+                "de": "Deutsch",
+                "uk": "Німецькою",
+                "ru": "По-немецки"
+              }
+            },
+            {
               "value": "ru",
               "label": {
                 "es": "Ruso",
