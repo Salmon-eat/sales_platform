@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState, useTransition } from "react";
 
+import { LOCALES } from "@/i18n/routing";
 import { formatEuro, formatSalaryRange, MONTHLY_FACTOR } from "@/lib/listing-format";
 import type {
   AdminAttribute,
@@ -24,7 +25,7 @@ import { LocationPicker } from "./LocationPicker";
 import { QuestionsFieldset } from "./QuestionsFieldset";
 
 type Text = { title: string; description: string; requirements: string; conditions: string };
-const LANGS: Lang[] = ["es", "en", "uk", "ru"];
+const LANGS: readonly Lang[] = LOCALES;
 const PERIODS: SalaryPeriod[] = ["hour", "day", "week", "month"];
 const SCHEDULES = ["full", "part", "weekends", "shifts"] as const;
 const CONTRACTS = ["indefinido", "temporal", "fijo_discontinuo"] as const;

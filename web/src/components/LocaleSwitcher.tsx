@@ -16,32 +16,47 @@ function alternateFromHead(locale: Locale): string | null {
   return meta?.content || null;
 }
 
-/** Horizontal stripes from top to bottom: [colour, share of the height]. */
-const STRIPED_FLAGS: Partial<Record<Locale, [string, number][]>> = {
-  es: [["#c60b1e", 1], ["#ffc400", 2], ["#c60b1e", 1]],
-  uk: [["#0057b7", 1], ["#ffd700", 1]],
-  ru: [["#ffffff", 1], ["#0039a6", 1], ["#d52b1e", 1]],
+/** Stripes in order (top to bottom, or left to right when vertical): [colour, share]. A small flag
+ * drops the coats of arms; Portugal keeps a gold disc where its arms sit. */
+type Flag = { stripes: [string, number][]; vertical?: boolean; disc?: string };
+
+const STRIPED_FLAGS: Partial<Record<Locale, Flag>> = {
+  es: { stripes: [["#c60b1e", 1], ["#ffc400", 2], ["#c60b1e", 1]] },
+  pt: { stripes: [["#006600", 2], ["#ff0000", 3]], vertical: true, disc: "#ffcc00" },
+  fr: { stripes: [["#002395", 1], ["#ffffff", 1], ["#ed2939", 1]], vertical: true },
+  de: { stripes: [["#000000", 1], ["#dd0000", 1], ["#ffce00", 1]] },
+  uk: { stripes: [["#0057b7", 1], ["#ffd700", 1]] },
+  ru: { stripes: [["#ffffff", 1], ["#0039a6", 1], ["#d52b1e", 1]] },
 };
 
-function StripedFlag({ stripes }: { stripes: [string, number][] }) {
-  const total = stripes.reduce((sum, [, share]) => sum + share, 0);
-  let y = 0;
+const W = 30;
+const H = 20;
+
+function StripedFlag({ flag }: { flag: Flag }) {
+  const length = flag.vertical ? W : H;
+  const total = flag.stripes.reduce((sum, [, share]) => sum + share, 0);
+  let at = 0;
   return (
-    <svg viewBox="0 0 30 20" preserveAspectRatio="none" className="locale-mark" aria-hidden>
-      {stripes.map(([fill, share]) => {
-        const height = (share / total) * 20;
-        const rect = <rect key={y} y={y} width="30" height={height} fill={fill} />;
-        y += height;
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="locale-mark" aria-hidden>
+      {flag.stripes.map(([fill, share]) => {
+        const size = (share / total) * length;
+        const rect = flag.vertical ? (
+          <rect key={at} x={at} width={size} height={H} fill={fill} />
+        ) : (
+          <rect key={at} y={at} width={W} height={size} fill={fill} />
+        );
+        at += size;
         return rect;
       })}
+      {flag.disc && <circle cx={(flag.stripes[0][1] / total) * W} cy={H / 2} r={4.5} fill={flag.disc} />}
     </svg>
   );
 }
 
 /** A small flag drawn in SVG (emoji flags do not show on Windows); the code if a language has none. */
 function LocaleMark({ locale }: { locale: Locale }) {
-  const stripes = STRIPED_FLAGS[locale];
-  if (stripes) return <StripedFlag stripes={stripes} />;
+  const flag = STRIPED_FLAGS[locale];
+  if (flag) return <StripedFlag flag={flag} />;
   if (locale === "en") {
     return (
       <svg viewBox="0 0 60 40" className="locale-mark" aria-hidden>
@@ -69,7 +84,7 @@ export function LocaleSwitcher() {
   const router = useRouter();
   const search = useSearchParams().toString();
   const query = search ? `?${search}` : "";
-  // phones show one "ES ⌄" button that opens the list; wider screens show the list itself (CSS)
+  // one "flag ES ⌄" button opens the list of languages
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
 
@@ -125,7 +140,6 @@ export function LocaleSwitcher() {
             onClick={(event) => onClick(event, locale)}
           >
             <LocaleMark locale={locale} />
-            <span className="locale-switcher__code">{LOCALE_LABELS[locale]}</span>
             <span className="locale-switcher__name">{LOCALE_NAMES[locale]}</span>
           </Link>
         ))}

@@ -5,7 +5,9 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const DIR = new URL("../messages/", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
-const LOCALES = ["uk", "es", "en", "ru"];
+// the site is in seven languages, the admin panel in four (see ADMIN_LOCALES in src/i18n/routing.ts)
+const SITE_LOCALES = ["uk", "es", "en", "pt", "fr", "de", "ru"];
+const ADMIN_LOCALES = ["uk", "es", "en", "ru"];
 
 function keys(obj, prefix = "") {
   return Object.entries(obj).flatMap(([k, v]) =>
@@ -17,10 +19,10 @@ const load = (file) => JSON.parse(readFileSync(file, "utf8"));
 let failed = false;
 let total = 0;
 
-function compare(label, files) {
+function compare(label, files, locales) {
   const source = new Set(keys(load(files.uk)));
   total += source.size;
-  for (const locale of LOCALES.filter((l) => l !== "uk")) {
+  for (const locale of locales.filter((l) => l !== "uk")) {
     if (!existsSync(files[locale])) {
       console.error(`${label}: missing file for ${locale}`);
       failed = true;
@@ -32,9 +34,9 @@ function compare(label, files) {
   }
 }
 
-compare("site", Object.fromEntries(LOCALES.map((l) => [l, join(DIR, `${l}.json`)])));
+compare("site", Object.fromEntries(SITE_LOCALES.map((l) => [l, join(DIR, `${l}.json`)])), SITE_LOCALES);
 for (const ns of readdirSync(join(DIR, "admin", "uk")).filter((f) => f.endsWith(".json"))) {
-  compare(`admin/${ns}`, Object.fromEntries(LOCALES.map((l) => [l, join(DIR, "admin", l, ns)])));
+  compare(`admin/${ns}`, Object.fromEntries(ADMIN_LOCALES.map((l) => [l, join(DIR, "admin", l, ns)])), ADMIN_LOCALES);
 }
 
 if (failed) process.exit(1);

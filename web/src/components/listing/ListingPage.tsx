@@ -13,7 +13,7 @@ import { ReportButton } from "@/components/listing/ReportButton";
 import { SellerContact } from "@/components/listing/SellerContact";
 import { AppliedNotice } from "@/components/saved/AppliedNotice";
 import { FavoriteButton } from "@/components/saved/FavoriteButton";
-import type { Locale } from "@/i18n/routing";
+import { asLocale, type Locale, LOCALE_LABELS } from "@/i18n/routing";
 import { getResume } from "@/app/[locale]/resume-actions";
 import { getAccount } from "@/lib/account";
 import { ApiError, getListingDetail } from "@/lib/api";
@@ -24,7 +24,6 @@ import { absoluteUrl, apiAlternates, jsonLd, localePathMeta } from "@/lib/seo";
 import { TELEGRAM_URL } from "@/lib/telegram";
 import type { ListingDetail, ResolveOut } from "@/lib/types";
 
-const LANG_LABEL: Record<string, string> = { es: "ES", en: "EN", uk: "UA", ru: "RU" };
 const UNIT: Record<string, string> = { hour: "HOUR", day: "DAY", week: "WEEK", month: "MONTH" };
 const PRICE_PERIOD = { month: "perMonth", week: "perWeek", day: "perDay", hour: "perHour" } as const;
 
@@ -219,7 +218,7 @@ export async function ListingPage({ locale, resolved }: { locale: Locale; resolv
             </div>
           )}
           {!listing.is_translated && (
-            <p className="notice">{t("originalText", { lang: LANG_LABEL[listing.lang] })}</p>
+            <p className="notice">{t("originalText", { lang: LOCALE_LABELS[asLocale(listing.lang)] })}</p>
           )}
 
           {listing.photos?.length > 0 && <PhotoGallery photos={listing.photos} alt={listing.title} />}

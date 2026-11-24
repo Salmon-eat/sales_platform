@@ -33,14 +33,14 @@ type Entry<K> = { key: K; slug: Localized; indexable: boolean };
 /** Search across every section: what the home search falls back to when no section is chosen. */
 export const SEARCH_PAGE: Entry<"search"> = {
   key: "search",
-  slug: { es: "buscar", en: "search", uk: "poshuk", ru: "poisk" },
+  slug: { es: "buscar", en: "search", pt: "pesquisar", fr: "recherche", de: "suche", uk: "poshuk", ru: "poisk" },
   indexable: false,
 };
 
 /** Articles: /es/blog and /es/blog/{slug}: the same word in every language, understood in all of them. */
 export const BLOG_PAGE: Entry<"blog"> = {
   key: "blog",
-  slug: { es: "blog", en: "blog", uk: "blog", ru: "blog" },
+  slug: { es: "blog", en: "blog", pt: "blog", fr: "blog", de: "blog", uk: "blog", ru: "blog" },
   indexable: true,
 };
 
@@ -52,7 +52,7 @@ export function blogPath(locale: Locale, slug?: string): string {
 /** The directory of firms: /es/empresas and /es/empresas/{slug} */
 export const COMPANIES_PAGE: Entry<"companies"> = {
   key: "companies",
-  slug: { es: "empresas", en: "companies", uk: "firmy", ru: "firmy" },
+  slug: { es: "empresas", en: "companies", pt: "empresas", fr: "entreprises", de: "firmen", uk: "firmy", ru: "firmy" },
   indexable: true,
 };
 
@@ -64,7 +64,7 @@ export function companyPath(locale: Locale, slug?: string): string {
 /** The public page of somebody who sells: /es/vendedor/42 */
 export const SELLER_PAGE: Entry<"seller"> = {
   key: "seller",
-  slug: { es: "vendedor", en: "seller", uk: "prodavets", ru: "prodavets" },
+  slug: { es: "vendedor", en: "seller", pt: "vendedor", fr: "vendeur", de: "verkaeufer", uk: "prodavets", ru: "prodavets" },
   indexable: false,
 };
 
@@ -73,32 +73,32 @@ export function sellerPath(locale: Locale, id: number): string {
 }
 
 export const STATIC_PAGES: Entry<StaticKey>[] = [
-  { key: "publish", slug: { es: "publicar-oferta", en: "post-a-job", uk: "rozmistyty-oholoshennia", ru: "razmestit-obyavlenie" }, indexable: true },
-  { key: "contact", slug: { es: "contacto", en: "contact", uk: "kontakty", ru: "kontakty" }, indexable: true },
+  { key: "publish", slug: { es: "publicar-oferta", en: "post-a-job", pt: "publicar-anuncio", fr: "publier-une-annonce", de: "anzeige-aufgeben", uk: "rozmistyty-oholoshennia", ru: "razmestit-obyavlenie" }, indexable: true },
+  { key: "contact", slug: { es: "contacto", en: "contact", pt: "contacto", fr: "contact", de: "kontakt", uk: "kontakty", ru: "kontakty" }, indexable: true },
   // "didn't find a job?": a request for the manager to find work (or help with anything else)
-  { key: "request", slug: { es: "te-buscamos-trabajo", en: "find-me-a-job", uk: "pidberemo-robotu", ru: "podberem-rabotu" }, indexable: true },
-  { key: "faq", slug: { es: "preguntas-frecuentes", en: "faq", uk: "pytannia", ru: "voprosy" }, indexable: true },
+  { key: "request", slug: { es: "te-buscamos-trabajo", en: "find-me-a-job", pt: "procuramos-trabalho", fr: "on-vous-trouve-un-emploi", de: "wir-finden-ihren-job", uk: "pidberemo-robotu", ru: "podberem-rabotu" }, indexable: true },
+  { key: "faq", slug: { es: "preguntas-frecuentes", en: "faq", pt: "perguntas-frequentes", fr: "questions-frequentes", de: "faq", uk: "pytannia", ru: "voprosy" }, indexable: true },
   // spec §6: static pages are indexed "always, except the policy"
-  { key: "privacy", slug: { es: "privacidad", en: "privacy", uk: "konfidentsiinist", ru: "konfidentsialnost" }, indexable: false },
+  { key: "privacy", slug: { es: "privacidad", en: "privacy", pt: "privacidade", fr: "confidentialite", de: "datenschutz", uk: "konfidentsiinist", ru: "konfidentsialnost" }, indexable: false },
   // LSSI art. 10 (owner of the site) and the cookie / browser storage policy
-  { key: "legal", slug: { es: "aviso-legal", en: "legal-notice", uk: "pravova-informatsiia", ru: "pravovaya-informatsiya" }, indexable: false },
-  { key: "cookies", slug: { es: "politica-de-cookies", en: "cookie-policy", uk: "polityka-cookies", ru: "politika-cookies" }, indexable: false },
-  { key: "account", slug: { es: "cuenta", en: "account", uk: "kabinet", ru: "kabinet" }, indexable: false },
-  { key: "login", slug: { es: "entrar", en: "sign-in", uk: "vhid", ru: "vhod" }, indexable: false },
+  { key: "legal", slug: { es: "aviso-legal", en: "legal-notice", pt: "aviso-legal", fr: "mentions-legales", de: "impressum", uk: "pravova-informatsiia", ru: "pravovaya-informatsiya" }, indexable: false },
+  { key: "cookies", slug: { es: "politica-de-cookies", en: "cookie-policy", pt: "politica-de-cookies", fr: "politique-de-cookies", de: "cookie-richtlinie", uk: "polityka-cookies", ru: "politika-cookies" }, indexable: false },
+  { key: "account", slug: { es: "cuenta", en: "account", pt: "conta", fr: "compte", de: "konto", uk: "kabinet", ru: "kabinet" }, indexable: false },
+  { key: "login", slug: { es: "entrar", en: "sign-in", pt: "entrar", fr: "connexion", de: "anmelden", uk: "vhid", ru: "vhod" }, indexable: false },
 ];
 
 /** spec §6: /es/conductores-ce (the service pages /es/servicios/cap-95 etc. come from the API) */
 export const AGENCY_PAGES: Entry<AgencyKey>[] = [
-  { key: "drivers", slug: { es: "conductores-ce", en: "ce-drivers", uk: "vodiiam-ce", ru: "voditelyam-ce" }, indexable: true },
+  { key: "drivers", slug: { es: "conductores-ce", en: "ce-drivers", pt: "motoristas-ce", fr: "chauffeurs-ce", de: "ce-fahrer", uk: "vodiiam-ce", ru: "voditelyam-ce" }, indexable: true },
 ];
 
 /** List pages behind the header tabs; they match seeds/taxonomy.json, and old slugs are 301-ed by the API. */
 export const LIST_PAGES: (Entry<ListKey> & { section: string; category?: string; feature?: string })[] = [
-  { key: "work", section: "empleo", slug: { es: "empleo", en: "jobs", uk: "robota", ru: "rabota" }, indexable: true },
-  { key: "services", section: "servicios", slug: { es: "nuestros-servicios", en: "our-services", uk: "nashi-posluhy", ru: "nashi-uslugi" }, indexable: true },
-  { key: "documents", section: "servicios", category: "documentos", slug: { es: "nuestros-servicios/documentos", en: "our-services/documents", uk: "nashi-posluhy/dokumenty", ru: "nashi-uslugi/dokumenty" }, indexable: true },
-  { key: "training", section: "servicios", category: "formacion", slug: { es: "nuestros-servicios/formacion", en: "our-services/training", uk: "nashi-posluhy/navchannia", ru: "nashi-uslugi/obuchenie" }, indexable: true },
-  { key: "housingJobs", section: "empleo", feature: "housing", slug: { es: "empleo/con-alojamiento", en: "jobs/with-housing", uk: "robota/z-zhytlom", ru: "rabota/s-zhilyom" }, indexable: true },
+  { key: "work", section: "empleo", slug: { es: "empleo", en: "jobs", pt: "emprego", fr: "emploi", de: "jobs", uk: "robota", ru: "rabota" }, indexable: true },
+  { key: "services", section: "servicios", slug: { es: "nuestros-servicios", en: "our-services", pt: "nossos-servicos", fr: "nos-services", de: "unsere-leistungen", uk: "nashi-posluhy", ru: "nashi-uslugi" }, indexable: true },
+  { key: "documents", section: "servicios", category: "documentos", slug: { es: "nuestros-servicios/documentos", en: "our-services/documents", pt: "nossos-servicos/documentos", fr: "nos-services/documents", de: "unsere-leistungen/dokumente", uk: "nashi-posluhy/dokumenty", ru: "nashi-uslugi/dokumenty" }, indexable: true },
+  { key: "training", section: "servicios", category: "formacion", slug: { es: "nuestros-servicios/formacion", en: "our-services/training", pt: "nossos-servicos/formacao", fr: "nos-services/formation", de: "unsere-leistungen/weiterbildung", uk: "nashi-posluhy/navchannia", ru: "nashi-uslugi/obuchenie" }, indexable: true },
+  { key: "housingJobs", section: "empleo", feature: "housing", slug: { es: "empleo/con-alojamiento", en: "jobs/with-housing", pt: "emprego/com-alojamento", fr: "emploi/avec-logement", de: "jobs/mit-unterkunft", uk: "robota/z-zhytlom", ru: "rabota/s-zhilyom" }, indexable: true },
 ];  // prettier-ignore
 
 function entryOf(route: AppRoute): Entry<string> | undefined {

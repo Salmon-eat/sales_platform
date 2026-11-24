@@ -39,6 +39,9 @@
   "langLower": {
     "es": "español",
     "en": "inglés",
+    "pt": "portugués",
+    "fr": "francés",
+    "de": "alemán",
     "uk": "ucraniano",
     "ru": "ruso"
   },

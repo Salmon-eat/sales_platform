@@ -3,7 +3,7 @@
  * uk is the reference (npm run check:messages compares the other languages with it).
  * Loaded by src/i18n/request.ts under the "admin" key; the public site never ships them.
  */
-import type { Locale } from "@/i18n/routing";
+import { isAdminLocale, type Locale } from "@/i18n/routing";
 
 import type applications from "./uk/applications.json";
 import type common from "./uk/common.json";
@@ -54,7 +54,9 @@ export type AdminMessages = {
   searchWords: typeof searchWords;
 };
 
-export async function loadAdminMessages(locale: Locale): Promise<AdminMessages> {
+/** A site language the admin has no texts for (the site layout loads these too) gets the Spanish ones. */
+export async function loadAdminMessages(siteLocale: Locale): Promise<AdminMessages> {
+  const locale = isAdminLocale(siteLocale) ? siteLocale : "es";
   const entries = await Promise.all(
     ADMIN_NAMESPACES.map(async (ns) => [ns, (await import(`./${locale}/${ns}.json`)).default] as const),
   );

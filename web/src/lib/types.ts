@@ -1,5 +1,7 @@
 // Mirrors api/app/schemas.
 
+import type { Locale } from "@/i18n/routing";
+
 export type UserRole = "user" | "manager" | "admin";
 
 export type User = {
@@ -31,7 +33,7 @@ export type Page<T> = {
   pages: number;
 };
 
-export type Localized = Record<"es" | "en" | "uk" | "ru", string>;
+export type Localized = Record<Lang, string>;
 
 // ---------- public taxonomy / locations (one language) ----------
 
@@ -87,7 +89,7 @@ export type ApplicationOptions = {
 
 // ---------- listings ----------
 
-export type Lang = "es" | "en" | "uk" | "ru";
+export type Lang = Locale;
 export type ListingStatus = "draft" | "pending" | "active" | "paused" | "expired" | "closed" | "rejected";
 export type SalaryPeriod = "hour" | "day" | "week" | "month";
 export type ListingAction = "publish" | "pause" | "resume" | "close" | "extend";
@@ -503,7 +505,7 @@ export type Chat = {
 
 export type ChatDetail = Chat & { messages: DirectMessage[] };
 
-export type ListingQuestionSetting = { key: string; text?: Partial<Record<"es" | "en" | "uk" | "ru", string>> };
+export type ListingQuestionSetting = { key: string; text?: Partial<Record<Lang, string>> };
 
 /** A ready-made question the manager can tick, in the admin language. */
 export type QuestionPreset = { key: string; text: string };

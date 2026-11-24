@@ -6,7 +6,7 @@ import { href, isActive, type Pairs, toggleValue } from "./search-url";
 import type { NamedSlug } from "./types";
 
 export const FEATURE_SLUGS: Record<"housing", Record<Locale, string>> = {
-  housing: { es: "con-alojamiento", en: "with-housing", uk: "z-zhytlom", ru: "s-zhilyom" },
+  housing: { es: "con-alojamiento", en: "with-housing", pt: "com-alojamento", fr: "avec-logement", de: "mit-unterkunft", uk: "z-zhytlom", ru: "s-zhilyom" },
 };
 
 export type ListState = {

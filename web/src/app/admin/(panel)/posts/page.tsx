@@ -1,3 +1,4 @@
+import { LOCALES } from "@/i18n/routing";
 import { adminT, getAdminLocale } from "@/lib/admin-locale";
 import { adminFetch } from "@/lib/auth";
 
@@ -16,7 +17,7 @@ type Post = {
   body?: string;
 };
 
-const LANGS = ["es", "en", "uk", "ru"] as const;
+const LANGS = LOCALES;
 
 /** Writing an article. One article is one language, written by hand, never machine-translated. */
 export default async function PostsPage({

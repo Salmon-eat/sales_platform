@@ -2,9 +2,10 @@
 
 import { useTranslations } from "next-intl";
 
+import { LOCALES } from "@/i18n/routing";
 import type { Lang, ListingQuestionSetting, QuestionPreset } from "@/lib/types";
 
-const LANGS: Lang[] = ["es", "en", "uk", "ru"];
+const LANGS: readonly Lang[] = LOCALES;
 const CUSTOM = ["custom1", "custom2"] as const;
 const MAX = 6;
 const langCode = (lang: Lang) => (lang === "uk" ? "UA" : lang.toUpperCase());

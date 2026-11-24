@@ -5,12 +5,12 @@ import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, useRef, useState } from "react";
 
 import { deleteResume, deleteResumeFile, saveResume } from "@/app/[locale]/resume-actions";
-import { asLocale } from "@/i18n/routing";
+import { asLocale, LOCALES } from "@/i18n/routing";
 import type { LanguageLevel, Licence, LocationRef, Resume } from "@/lib/types";
 
 const LICENCES: Licence[] = ["b", "c", "ce", "d", "code95", "adr", "forklift", "crane"];
 const LEVELS: LanguageLevel[] = ["a1", "a2", "b1", "b2", "c1", "native"];
-const LANGS = ["es", "en", "uk", "ru"] as const;
+const LANGS = LOCALES;
 const SCHEDULES = ["full", "part", "shifts", "weekends"] as const;
 
 type Props = { initial: Resume | null; cities: (LocationRef & { id: number })[] };
