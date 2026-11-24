@@ -2963,7 +2963,13 @@
 }
 @media (max-width: 640px) {
   /* phones: one "flag ES ⌄" button; the list drops down with a flag or code and the language's own name */
+  /* the list hangs from the header's right edge, not from the button: on a very narrow screen the
+     button is not at the edge, and a list under it would run off the left side */
+  .header-row {
+    position: relative;
+  }
   .locale-switcher {
+    position: static;
     margin-right: 0;
   }
   .locale-switcher__toggle {
@@ -2987,11 +2993,12 @@
   .locale-switcher__list {
     position: absolute;
     top: calc(100% + 6px);
-    right: 0;
+    right: 8px;
     z-index: 60;
     display: none;
     flex-direction: column;
     width: 220px;
+    max-width: calc(100% - 16px);
     padding: 6px;
     border-radius: 14px;
     background: var(--surface);
