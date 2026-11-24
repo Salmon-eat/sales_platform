@@ -32,6 +32,27 @@
         "licence upgrade",
         "truck test",
         "hgv training"
+      ],
+      "pt": [
+        "carta C",
+        "carta CE",
+        "carta de pesados",
+        "exame de camião",
+        "aulas de camião"
+      ],
+      "fr": [
+        "permis C",
+        "permis CE",
+        "permis poids lourd",
+        "permis super lourd",
+        "examen poids lourd"
+      ],
+      "de": [
+        "Lkw-Führerschein",
+        "Führerschein C",
+        "Führerschein CE",
+        "Lkw-Prüfung",
+        "carnet ce"
       ]
     },
     "empleo/ayudante-cocina": {
@@ -62,6 +83,25 @@
         "commis chef",
         "kitchen hand",
         "prep cook"
+      ],
+      "pt": [
+        "ajudante de cozinha",
+        "auxiliar de cozinha",
+        "ajudante de cozinheiro",
+        "copa"
+      ],
+      "fr": [
+        "commis de cuisine",
+        "aide-cuisinier",
+        "aide de cuisine",
+        "pinche"
+      ],
+      "de": [
+        "Küchenhilfe",
+        "Beikoch",
+        "Küchenhelfer",
+        "pinche",
+        "Commis"
       ]
     },
     "articulos/bebes": {
@@ -114,6 +154,30 @@
         "baby bath",
         "steriliser",
         "kids clothes"
+      ],
+      "pt": [
+        "carrinho de bebé",
+        "cadeira auto",
+        "berço",
+        "cadeira de papa",
+        "espreguiçadeira de bebé",
+        "roupa de criança"
+      ],
+      "fr": [
+        "poussette",
+        "landau",
+        "siège auto",
+        "lit parapluie",
+        "chaise haute",
+        "porte-bébé"
+      ],
+      "de": [
+        "Kinderwagen",
+        "Maxi-Cosi",
+        "Hochstuhl",
+        "Babyschale",
+        "Babywippe",
+        "Kinderkleidung"
       ]
     },
     "formacion-sec/idiomas": {
@@ -154,6 +218,30 @@
         "online classes",
         "dele preparation",
         "spanish for foreigners"
+      ],
+      "pt": [
+        "aulas de espanhol",
+        "DELE",
+        "espanhol para estrangeiros",
+        "escola de línguas",
+        "aulas online",
+        "conversação"
+      ],
+      "fr": [
+        "cours d'espagnol",
+        "DELE",
+        "conversation en espagnol",
+        "école de langues",
+        "cours en ligne",
+        "espagnol pour étrangers"
+      ],
+      "de": [
+        "Spanischkurs",
+        "DELE",
+        "Sprachschule",
+        "Konversation",
+        "Spanisch für Ausländer",
+        "Online-Unterricht"
       ]
     },
     "articulos/moda": {
@@ -204,6 +292,30 @@
         "suit",
         "boots",
         "winter jacket"
+      ],
+      "pt": [
+        "roupa em segunda mão",
+        "ténis",
+        "casaco",
+        "mala",
+        "calças de ganga",
+        "botas"
+      ],
+      "fr": [
+        "baskets",
+        "vêtements d'occasion",
+        "manteau",
+        "sac à main",
+        "robe",
+        "jean"
+      ],
+      "de": [
+        "Second Hand Kleidung",
+        "Sneaker",
+        "Jeans",
+        "Mantel",
+        "Stiefel",
+        "Winterjacke"
       ]
     },
     "negocios/empresas": {
@@ -226,6 +338,21 @@
         "business directory",
         "ukrainian business",
         "services for ukrainians"
+      ],
+      "pt": [
+        "diretório de empresas",
+        "empresa ucraniana",
+        "serviços para ucranianos"
+      ],
+      "fr": [
+        "annuaire d'entreprises",
+        "entreprise ukrainienne",
+        "services pour Ukrainiens"
+      ],
+      "de": [
+        "Branchenverzeichnis",
+        "ukrainische Firma",
+        "Service für Ukrainer"
       ]
     },
     "empleo/cuidado-mayores": {
@@ -259,6 +386,27 @@
         "care home assistant",
         "companion for the elderly",
         "nursing home"
+      ],
+      "pt": [
+        "cuidado de idosos",
+        "cuidadora de idosos",
+        "lar de idosos",
+        "acompanhante de idosos",
+        "auxiliar de lar"
+      ],
+      "fr": [
+        "aide aux personnes âgées",
+        "auxiliaire de vie",
+        "maison de retraite",
+        "EHPAD",
+        "dame de compagnie"
+      ],
+      "de": [
+        "Altenpflege",
+        "Seniorenbetreuung",
+        "Pflegeheim",
+        "Altenheim",
+        "Seniorenbegleitung"
       ]
     },
     "articulos/aficiones": {
@@ -289,6 +437,27 @@
         "vinyl records",
         "board games",
         "fishing gear"
+      ],
+      "pt": [
+        "livros",
+        "guitarra",
+        "discos de vinil",
+        "jogos de tabuleiro",
+        "pesca"
+      ],
+      "fr": [
+        "livres",
+        "guitare",
+        "vinyles",
+        "jeux de société",
+        "pêche"
+      ],
+      "de": [
+        "Bücher",
+        "Gitarre",
+        "Schallplatten",
+        "Brettspiele",
+        "Angeln"
       ]
     },
     "articulos/electronica": {
@@ -351,6 +520,30 @@
         "graphics card",
         "smart watch",
         "mobile"
+      ],
+      "pt": [
+        "portátil",
+        "computador",
+        "telemóvel",
+        "televisão",
+        "consola",
+        "auscultadores"
+      ],
+      "fr": [
+        "ordi portable",
+        "PC",
+        "téléphone portable",
+        "télé",
+        "console",
+        "casque audio"
+      ],
+      "de": [
+        "Handy",
+        "PC",
+        "Smart TV",
+        "Konsole",
+        "Kopfhörer",
+        "Drucker"
       ]
     },
     "inmobiliaria/locales": {
@@ -395,6 +588,30 @@
         "with licence",
         "premises to let",
         "storage unit"
+      ],
+      "pt": [
+        "loja",
+        "pavilhão industrial",
+        "escritório para arrendar",
+        "armazém",
+        "espaço comercial",
+        "com licença"
+      ],
+      "fr": [
+        "local commercial",
+        "entrepôt",
+        "bureau à louer",
+        "pas-de-porte",
+        "hangar",
+        "avec licence"
+      ],
+      "de": [
+        "Ladenlokal",
+        "Gewerbehalle",
+        "Büro mieten",
+        "Lager",
+        "mit Lizenz",
+        "Erdgeschoss Gewerbe"
       ]
     },
     "empleo/operario": {
@@ -430,6 +647,27 @@
         "assembly line worker",
         "factory operative",
         "process operator"
+      ],
+      "pt": [
+        "operador de fábrica",
+        "linha de produção",
+        "fábrica",
+        "linha de montagem",
+        "operário fabril"
+      ],
+      "fr": [
+        "opérateur de production",
+        "ouvrier d'usine",
+        "chaîne de production",
+        "usine",
+        "chaîne de montage"
+      ],
+      "de": [
+        "Produktionshelfer",
+        "Fabrikarbeit",
+        "Fließband",
+        "Maschinenbediener",
+        "Montagearbeiter"
       ]
     },
     "empleo/peon": {
@@ -466,6 +704,27 @@
         "site labourer",
         "farm labourer",
         "general hand"
+      ],
+      "pt": [
+        "servente",
+        "servente de obra",
+        "ajudante de obra",
+        "trabalhador agrícola",
+        "indiferenciado"
+      ],
+      "fr": [
+        "manœuvre",
+        "manœuvre BTP",
+        "aide-maçon",
+        "ouvrier agricole",
+        "ouvrier polyvalent"
+      ],
+      "de": [
+        "Hilfsarbeiter",
+        "Bauhelfer",
+        "Helfer",
+        "Landarbeiter",
+        "peón"
       ]
     },
     "empleo/limpieza-hogar": {
@@ -492,6 +751,24 @@
         "cleaning by the hour",
         "ironing",
         "domestic help"
+      ],
+      "pt": [
+        "empregada doméstica",
+        "limpeza à hora",
+        "passar a ferro",
+        "mulher a dias"
+      ],
+      "fr": [
+        "femme de ménage",
+        "ménage à l'heure",
+        "repassage",
+        "aide ménagère"
+      ],
+      "de": [
+        "Putzfrau",
+        "Haushaltshilfe",
+        "Putzen stundenweise",
+        "Bügeln"
       ]
     },
     "negocios/traspasos": {
@@ -525,6 +802,27 @@
         "licensed premises",
         "running business",
         "restaurant for sale"
+      ],
+      "pt": [
+        "trespasse de loja",
+        "trespasse de bar",
+        "negócio em funcionamento",
+        "espaço com licença",
+        "restaurante para trespasse"
+      ],
+      "fr": [
+        "cession de bail",
+        "bar à reprendre",
+        "affaire en activité",
+        "local avec licence",
+        "restaurant à céder"
+      ],
+      "de": [
+        "Traspaso",
+        "Bar übernehmen",
+        "laufendes Geschäft",
+        "Lokal mit Lizenz",
+        "Ablöse"
       ]
     },
     "empleo/conductor-b": {
@@ -558,6 +856,27 @@
         "last mile",
         "delivery van",
         "parcel van driver"
+      ],
+      "pt": [
+        "motorista de carrinha",
+        "carrinha",
+        "entregas",
+        "última milha",
+        "distribuição"
+      ],
+      "fr": [
+        "chauffeur-livreur",
+        "camionnette",
+        "livraison",
+        "dernier kilomètre",
+        "livreur de colis"
+      ],
+      "de": [
+        "Transporterfahrer",
+        "Kurierfahrer",
+        "Paketzustellung",
+        "letzte Meile",
+        "Auslieferungsfahrer"
       ]
     },
     "empleo/ganaderia": {
@@ -600,6 +919,30 @@
         "farmhand",
         "cattle farm",
         "pig unit"
+      ],
+      "pt": [
+        "pecuária",
+        "quinta",
+        "vacas",
+        "suinicultura",
+        "ordenha",
+        "avicultura"
+      ],
+      "fr": [
+        "élevage",
+        "ferme",
+        "vaches",
+        "porcherie",
+        "traite",
+        "élevage de volailles"
+      ],
+      "de": [
+        "Bauernhof",
+        "Milchviehbetrieb",
+        "Schweinezucht",
+        "Geflügelfarm",
+        "Melker",
+        "Viehwirt"
       ]
     },
     "motor/recambios": {
@@ -648,6 +991,30 @@
         "brake pads",
         "headlights",
         "mirrors"
+      ],
+      "pt": [
+        "pneus",
+        "jantes",
+        "bateria",
+        "peças usadas",
+        "amortecedores",
+        "pastilhas de travão"
+      ],
+      "fr": [
+        "pneus",
+        "jantes",
+        "batterie",
+        "casse auto",
+        "amortisseurs",
+        "plaquettes de frein"
+      ],
+      "de": [
+        "Reifen",
+        "Felgen",
+        "Autobatterie",
+        "Stoßdämpfer",
+        "Bremsbeläge",
+        "Scheinwerfer"
       ]
     },
     "inmobiliaria/garajes": {
@@ -685,6 +1052,29 @@
         "lock up garage",
         "motorbike parking",
         "garage to rent"
+      ],
+      "pt": [
+        "lugar de garagem",
+        "arrecadação",
+        "estacionamento",
+        "garagem fechada",
+        "box",
+        "lugar para mota"
+      ],
+      "fr": [
+        "place de parking",
+        "box",
+        "garage fermé",
+        "parking moto",
+        "débarras",
+        "cave"
+      ],
+      "de": [
+        "Stellplatz",
+        "Tiefgaragenstellplatz",
+        "Abstellraum",
+        "Einzelgarage",
+        "Motorradstellplatz"
       ]
     },
     "empleo/invernadero": {
@@ -724,6 +1114,28 @@
         "horticulture",
         "greenhouse job",
         "picking under glass"
+      ],
+      "pt": [
+        "estufa",
+        "estufas",
+        "trabalho em estufa",
+        "horticultura",
+        "embalamento de fruta",
+        "colheita"
+      ],
+      "fr": [
+        "serre",
+        "serres",
+        "conditionnement de fruits et légumes",
+        "culture sous serre",
+        "récolte"
+      ],
+      "de": [
+        "Gewächshausarbeit",
+        "Treibhaus",
+        "Gemüsebau",
+        "Obst- und Gemüseverpackung",
+        "Ernte"
       ]
     },
     "empleo/limpieza-hoteles": {
@@ -757,6 +1169,26 @@
         "hotel cleaner",
         "holiday let cleaning",
         "linen and turndown"
+      ],
+      "pt": [
+        "empregada de andares",
+        "limpeza de hotéis",
+        "governanta",
+        "limpeza de alojamento local"
+      ],
+      "fr": [
+        "femme de chambre",
+        "gouvernante",
+        "ménage en hôtel",
+        "valet de chambre",
+        "ménage de locations saisonnières"
+      ],
+      "de": [
+        "Zimmermädchen",
+        "Housekeeping",
+        "Hausdame",
+        "Ferienwohnung reinigen",
+        "Zimmerreinigung"
       ]
     },
     "empleo/ninera": {
@@ -794,6 +1226,28 @@
         "live-in nanny",
         "school run",
         "au pair"
+      ],
+      "pt": [
+        "ama",
+        "babysitter",
+        "cuidar de crianças",
+        "ama interna",
+        "au pair"
+      ],
+      "fr": [
+        "baby-sitter",
+        "nounou",
+        "garde d'enfants",
+        "nounou logée",
+        "sortie d'école",
+        "au pair"
+      ],
+      "de": [
+        "Babysitter",
+        "Kinderbetreuung",
+        "Tagesmutter",
+        "Au-pair",
+        "Kindermädchen"
       ]
     },
     "empleo/carretillero": {
@@ -833,6 +1287,27 @@
         "pallet truck",
         "fork truck",
         "warehouse forklift"
+      ],
+      "pt": [
+        "empilhador",
+        "operador de empilhador",
+        "porta-paletes",
+        "carta de empilhador",
+        "retrátil"
+      ],
+      "fr": [
+        "cariste",
+        "chariot élévateur",
+        "CACES",
+        "transpalette",
+        "chariot rétractable"
+      ],
+      "de": [
+        "Gabelstaplerfahrer",
+        "Staplerschein",
+        "Schubmaststapler",
+        "Hubwagen",
+        "Lagerlogistik"
       ]
     },
     "motor/motos": {
@@ -875,6 +1350,30 @@
         "trail bike",
         "enduro",
         "learner legal"
+      ],
+      "pt": [
+        "mota em segunda mão",
+        "scooter",
+        "ciclomotor",
+        "scooter 125",
+        "trail",
+        "enduro"
+      ],
+      "fr": [
+        "moto d'occasion",
+        "scooter",
+        "cyclomoteur",
+        "125 cm3",
+        "trail",
+        "roadster"
+      ],
+      "de": [
+        "Motorroller",
+        "125er",
+        "Chopper",
+        "Enduro",
+        "Naked Bike",
+        "Gebrauchtmotorrad"
       ]
     },
     "motor/camiones": {
@@ -918,6 +1417,30 @@
         "crane lorry",
         "curtainsider",
         "tipper truck"
+      ],
+      "pt": [
+        "camião",
+        "trator",
+        "basculante",
+        "frigorífico",
+        "cabeça tratora",
+        "grua"
+      ],
+      "fr": [
+        "camion",
+        "tracteur routier",
+        "benne",
+        "camion frigorifique",
+        "porteur",
+        "camion-grue"
+      ],
+      "de": [
+        "Sattelzugmaschine",
+        "Kipper",
+        "Kühlkoffer",
+        "Kranwagen",
+        "Planen-Lkw",
+        "Solo-Lkw"
       ]
     },
     "inmobiliaria/habitaciones": {
@@ -959,6 +1482,30 @@
         "bills included",
         "female only",
         "male only"
+      ],
+      "pt": [
+        "partilhar casa",
+        "casa partilhada",
+        "quarto individual",
+        "quarto duplo",
+        "quarto para arrendar",
+        "despesas incluídas"
+      ],
+      "fr": [
+        "coloc",
+        "colocation",
+        "chambre individuelle",
+        "chambre double",
+        "chambre à louer",
+        "charges comprises"
+      ],
+      "de": [
+        "WG-Zimmer",
+        "Mitbewohner",
+        "Einzelzimmer",
+        "Doppelzimmer",
+        "Zimmer zur Miete",
+        "Nebenkosten inklusive"
       ]
     },
     "articulos/deportes": {
@@ -1016,6 +1563,30 @@
         "padel",
         "surfboard",
         "skates"
+      ],
+      "pt": [
+        "bicicleta",
+        "trotinete",
+        "halteres",
+        "passadeira",
+        "BTT",
+        "padel"
+      ],
+      "fr": [
+        "vélo",
+        "trottinette",
+        "haltères",
+        "VTT",
+        "padel",
+        "surf"
+      ],
+      "de": [
+        "Mountainbike",
+        "Hanteln",
+        "Crosstrainer",
+        "Padel",
+        "Surfbrett",
+        "Inliner"
       ]
     },
     "comunidad/eventos": {
@@ -1045,6 +1616,27 @@
         "fair",
         "workshop",
         "market"
+      ],
+      "pt": [
+        "encontro",
+        "concerto",
+        "feira",
+        "workshop",
+        "mercado"
+      ],
+      "fr": [
+        "rencontre",
+        "concert",
+        "salon",
+        "atelier",
+        "marché aux puces"
+      ],
+      "de": [
+        "Treffen",
+        "Konzert",
+        "Messe",
+        "Workshop",
+        "Flohmarkt"
       ]
     },
     "formacion-sec/profesores": {
@@ -1071,6 +1663,25 @@
         "home tutor",
         "homework help",
         "maths"
+      ],
+      "pt": [
+        "explicações",
+        "professor ao domicílio",
+        "apoio escolar",
+        "matemática"
+      ],
+      "fr": [
+        "cours particuliers",
+        "prof à domicile",
+        "soutien scolaire",
+        "aide aux devoirs",
+        "maths"
+      ],
+      "de": [
+        "Nachhilfe",
+        "Privatunterricht",
+        "Hausaufgabenhilfe",
+        "Mathe-Nachhilfe"
       ]
     },
     "empleo/recogida-fruta": {
@@ -1119,6 +1730,30 @@
         "orchard",
         "olive harvest",
         "almond picking"
+      ],
+      "pt": [
+        "apanha de fruta",
+        "campanha",
+        "morango",
+        "laranja",
+        "azeitona",
+        "vindima"
+      ],
+      "fr": [
+        "cueillette",
+        "vendanges",
+        "saisonnier agricole",
+        "récolte des olives",
+        "oranges",
+        "fraises"
+      ],
+      "de": [
+        "Erntehelfer",
+        "Saisonarbeit",
+        "Weinlese",
+        "Olivenernte",
+        "Orangenernte",
+        "Erdbeerernte"
       ]
     },
     "articulos/casa-y-jardin": {
@@ -1186,6 +1821,30 @@
         "shelving",
         "dining table",
         "curtains"
+      ],
+      "pt": [
+        "frigorífico",
+        "máquina de lavar",
+        "micro-ondas",
+        "aspirador",
+        "sofá",
+        "colchão"
+      ],
+      "fr": [
+        "frigo",
+        "machine à laver",
+        "micro-ondes",
+        "aspirateur",
+        "électroménager",
+        "lave-vaisselle"
+      ],
+      "de": [
+        "Kühlschrank",
+        "Waschmaschine",
+        "Mikrowelle",
+        "Staubsauger",
+        "Spülmaschine",
+        "Haushaltsgeräte"
       ]
     },
     "empleo/mozo-almacen": {
@@ -1217,6 +1876,28 @@
         "picker packer",
         "order picker",
         "stock handler"
+      ],
+      "pt": [
+        "operador de armazém",
+        "armazém",
+        "cargas e descargas",
+        "picking",
+        "preparação de encomendas"
+      ],
+      "fr": [
+        "magasinier",
+        "entrepôt",
+        "chargement et déchargement",
+        "picking",
+        "préparation de commandes",
+        "manutention"
+      ],
+      "de": [
+        "Lagerarbeiter",
+        "Lagerhelfer",
+        "Be- und Entladen",
+        "Kommissionierer",
+        "Picking"
       ]
     },
     "animales/gatos": {
@@ -1239,6 +1920,21 @@
         "kittens for adoption",
         "neutered cat",
         "pedigree cat"
+      ],
+      "pt": [
+        "gatinhos para adoção",
+        "gato esterilizado",
+        "gato de raça"
+      ],
+      "fr": [
+        "chatons à adopter",
+        "chat stérilisé",
+        "chat de race"
+      ],
+      "de": [
+        "Kätzchen abzugeben",
+        "kastrierte Katze",
+        "Rassekatze"
       ]
     },
     "servicios-sec/reformas": {
@@ -1288,6 +1984,30 @@
         "plasterboard",
         "laminate flooring",
         "flat painting"
+      ],
+      "pt": [
+        "faz-tudo",
+        "biscates",
+        "azulejos",
+        "pladur",
+        "remodelação total",
+        "remodelação de casa de banho"
+      ],
+      "fr": [
+        "bricoleur",
+        "petits travaux",
+        "carrelage",
+        "placo",
+        "rénovation complète",
+        "rénovation de salle de bain"
+      ],
+      "de": [
+        "Handwerker",
+        "Fliesenarbeiten",
+        "Trockenbau",
+        "Komplettsanierung",
+        "Badsanierung",
+        "Laminat verlegen"
       ]
     },
     "animales/perros": {
@@ -1315,6 +2035,27 @@
         "small dog",
         "large dog",
         "pedigree"
+      ],
+      "pt": [
+        "cachorros para adoção",
+        "cão pequeno",
+        "cão grande",
+        "cão de raça",
+        "pastor alemão"
+      ],
+      "fr": [
+        "chiots à adopter",
+        "petit chien",
+        "grand chien",
+        "chien de race",
+        "berger allemand"
+      ],
+      "de": [
+        "Welpen abzugeben",
+        "kleiner Hund",
+        "großer Hund",
+        "Rassehund",
+        "Schäferhund"
       ]
     },
     "formacion-sec/autoescuelas": {
@@ -1354,6 +2095,30 @@
         "category b",
         "driving instructor",
         "intensive course"
+      ],
+      "pt": [
+        "escola de condução",
+        "teste DGT",
+        "aulas práticas",
+        "código",
+        "carta B",
+        "aulas intensivas"
+      ],
+      "fr": [
+        "auto-école",
+        "code de la route",
+        "test DGT",
+        "leçons de conduite",
+        "permis B",
+        "stage intensif"
+      ],
+      "de": [
+        "Fahrschule",
+        "Theorieprüfung",
+        "Fahrstunden",
+        "Führerschein B",
+        "Fahrlehrer",
+        "Intensivkurs"
       ]
     },
     "servicios/empadronamiento": {
@@ -1393,6 +2158,30 @@
         "change of address",
         "padron certificate",
         "proof of residence"
+      ],
+      "pt": [
+        "empadronamiento",
+        "padrón",
+        "certificado de empadronamiento",
+        "ayuntamiento",
+        "câmara municipal",
+        "mudança de morada"
+      ],
+      "fr": [
+        "padrón",
+        "certificat d'empadronamiento",
+        "mairie",
+        "ayuntamiento",
+        "volante de empadronamiento",
+        "changement d'adresse"
+      ],
+      "de": [
+        "Padrón",
+        "Meldebescheinigung",
+        "Anmeldung Rathaus",
+        "Wohnsitzanmeldung",
+        "Ummeldung",
+        "certificado de empadronamiento"
       ]
     },
     "empleo/camarero": {
@@ -1435,6 +2224,30 @@
         "food runner",
         "waiting staff",
         "bar back"
+      ],
+      "pt": [
+        "empregado de mesa",
+        "empregada de mesa",
+        "empregado de balcão",
+        "esplanada",
+        "camarero",
+        "runner"
+      ],
+      "fr": [
+        "serveuse",
+        "serveur en salle",
+        "terrasse",
+        "chef de rang",
+        "runner",
+        "barman"
+      ],
+      "de": [
+        "Kellnerin",
+        "Servicekraft",
+        "Bedienung",
+        "Barpersonal",
+        "Terrasse",
+        "Runner"
       ]
     },
     "empleo/repartidor": {
@@ -1472,6 +2285,30 @@
         "parcel delivery",
         "food delivery",
         "moped courier"
+      ],
+      "pt": [
+        "estafeta",
+        "entregas",
+        "rider",
+        "entregas ao domicílio",
+        "encomendas",
+        "estafeta de mota"
+      ],
+      "fr": [
+        "livreur",
+        "coursier",
+        "rider",
+        "livraison à domicile",
+        "livreur à scooter",
+        "colis"
+      ],
+      "de": [
+        "Kurier",
+        "Rider",
+        "Lieferdienst",
+        "Paketdienst",
+        "Essenslieferung",
+        "Rollerkurier"
       ]
     },
     "motor/remolques": {
@@ -1500,6 +2337,27 @@
         "motorhome",
         "touring caravan",
         "flatbed"
+      ],
+      "pt": [
+        "reboque de carro",
+        "reboque para motas",
+        "autocaravana",
+        "caravana",
+        "plataforma"
+      ],
+      "fr": [
+        "remorque voiture",
+        "remorque moto",
+        "camping-car",
+        "caravane",
+        "plateau"
+      ],
+      "de": [
+        "Autoanhänger",
+        "Motorradanhänger",
+        "Wohnmobil",
+        "Wohnwagen",
+        "Plattformanhänger"
       ]
     },
     "empleo/limpieza-oficinas": {
@@ -1530,6 +2388,26 @@
         "commercial cleaner",
         "communal areas cleaning",
         "cleaning staff"
+      ],
+      "pt": [
+        "limpeza de escritórios",
+        "pessoal de limpeza",
+        "limpeza de condomínios",
+        "limpeza de escadas"
+      ],
+      "fr": [
+        "nettoyage de bureaux",
+        "agent d'entretien",
+        "nettoyage de copropriétés",
+        "agent de propreté",
+        "entretien des parties communes"
+      ],
+      "de": [
+        "Büroreinigung",
+        "Gebäudereinigung",
+        "Treppenhausreinigung",
+        "Reinigungspersonal",
+        "Unterhaltsreinigung"
       ]
     },
     "inmobiliaria/terrenos": {
@@ -1557,6 +2435,27 @@
         "rural land",
         "smallholding",
         "allotment"
+      ],
+      "pt": [
+        "lote urbano",
+        "terreno rústico",
+        "terreno para construção",
+        "horta",
+        "quinta"
+      ],
+      "fr": [
+        "terrain constructible",
+        "terrain rural",
+        "potager",
+        "finca",
+        "parcelle urbaine"
+      ],
+      "de": [
+        "Baugrundstück",
+        "Bauland",
+        "Ackerland",
+        "Gemüsegarten",
+        "Finca rústica"
       ]
     },
     "empleo/friegaplatos": {
@@ -1587,6 +2486,25 @@
         "pot wash",
         "kitchen porter",
         "washing up"
+      ],
+      "pt": [
+        "copeiro",
+        "lavagem de loiça",
+        "copa",
+        "limpeza de cozinha",
+        "friegaplatos"
+      ],
+      "fr": [
+        "plongeur",
+        "plonge",
+        "aide de cuisine",
+        "nettoyage de cuisine"
+      ],
+      "de": [
+        "Spüler",
+        "Tellerwäscher",
+        "Spülkraft",
+        "Küchenreinigung"
       ]
     },
     "comunidad/perdidos": {
@@ -1632,6 +2550,30 @@
         "reward",
         "found keys",
         "lost documents"
+      ],
+      "pt": [
+        "procura-se",
+        "perdido",
+        "encontrado",
+        "desaparecido",
+        "recompensa",
+        "cão perdido"
+      ],
+      "fr": [
+        "perdu",
+        "trouvé",
+        "disparu",
+        "récompense",
+        "chien perdu",
+        "chat perdu"
+      ],
+      "de": [
+        "vermisst",
+        "Hund entlaufen",
+        "Katze entlaufen",
+        "Finderlohn",
+        "Schlüssel gefunden",
+        "Dokumente verloren"
       ]
     },
     "motor/coches": {
@@ -1683,6 +2625,30 @@
         "automatic",
         "mot",
         "used cars"
+      ],
+      "pt": [
+        "carro em segunda mão",
+        "carro usado",
+        "seminovo",
+        "km 0",
+        "gasóleo",
+        "ITV em dia"
+      ],
+      "fr": [
+        "voiture d'occasion",
+        "occasion",
+        "quasi neuve",
+        "km 0",
+        "diesel",
+        "ITV à jour"
+      ],
+      "de": [
+        "Gebrauchtwagen",
+        "Jahreswagen",
+        "Kleinwagen",
+        "Tageszulassung",
+        "ITV gültig",
+        "Automatik"
       ]
     },
     "servicios-sec/salud": {
@@ -1728,6 +2694,30 @@
         "nutritionist",
         "blood tests",
         "osteopath"
+      ],
+      "pt": [
+        "dentista",
+        "fisioterapeuta",
+        "psicólogo",
+        "clínica dentária",
+        "nutricionista",
+        "análises"
+      ],
+      "fr": [
+        "dentiste",
+        "kiné",
+        "psychologue",
+        "cabinet dentaire",
+        "podologue",
+        "ostéopathe"
+      ],
+      "de": [
+        "Zahnarzt",
+        "Physiotherapeut",
+        "Psychologe",
+        "Zahnklinik",
+        "Podologe",
+        "Osteopath"
       ]
     },
     "servicios-sec/belleza": {
@@ -1778,6 +2768,30 @@
         "microblading",
         "mobile hairdresser",
         "highlights"
+      ],
+      "pt": [
+        "cabeleireiro",
+        "unhas",
+        "sobrancelhas",
+        "pestanas",
+        "depilação",
+        "barbearia"
+      ],
+      "fr": [
+        "coiffure",
+        "ongles",
+        "sourcils",
+        "cils",
+        "épilation",
+        "barbier"
+      ],
+      "de": [
+        "Nägel",
+        "Wimpern",
+        "Augenbrauen",
+        "Waxing",
+        "Pediküre",
+        "Barbershop"
       ]
     },
     "inmobiliaria/pisos": {
@@ -1835,6 +2849,30 @@
         "with lift",
         "long term let",
         "long let"
+      ],
+      "pt": [
+        "apartamento",
+        "T1",
+        "T2",
+        "penthouse",
+        "duplex",
+        "mobilado"
+      ],
+      "fr": [
+        "appart",
+        "penthouse",
+        "duplex",
+        "studio",
+        "meublé",
+        "avec ascenseur"
+      ],
+      "de": [
+        "Penthouse",
+        "Maisonette",
+        "Studio",
+        "möbliert",
+        "unmöbliert",
+        "Neubau"
       ]
     },
     "articulos/herramientas": {
@@ -1893,6 +2931,30 @@
         "wheelbarrow",
         "power tools",
         "hand tools"
+      ],
+      "pt": [
+        "berbequim",
+        "rebarbadora",
+        "martelo perfurador",
+        "escada",
+        "serra",
+        "compressor"
+      ],
+      "fr": [
+        "perceuse",
+        "meuleuse",
+        "perforateur",
+        "échelle",
+        "poste à souder",
+        "compresseur"
+      ],
+      "de": [
+        "Bohrmaschine",
+        "Winkelschleifer",
+        "Bohrhammer",
+        "Kompressor",
+        "Kreissäge",
+        "Elektrowerkzeug"
       ]
     },
     "animales/cuidado-animales": {
@@ -1935,6 +2997,30 @@
         "dog trainer",
         "dog walking",
         "vet clinic"
+      ],
+      "pt": [
+        "veterinário",
+        "tosquia de cães",
+        "hotel para cães",
+        "passeador de cães",
+        "treinador de cães",
+        "clínica veterinária"
+      ],
+      "fr": [
+        "vétérinaire",
+        "toilettage",
+        "pension canine",
+        "promeneur de chiens",
+        "dressage",
+        "garde de chiens"
+      ],
+      "de": [
+        "Tierarzt",
+        "Hundefriseur",
+        "Hundepension",
+        "Hundesitter",
+        "Hundetrainer",
+        "Tierklinik"
       ]
     },
     "negocios/maquinaria": {
@@ -1977,6 +3063,30 @@
         "props",
         "generator set",
         "dumper"
+      ],
+      "pt": [
+        "betoneira",
+        "andaimes",
+        "gerador",
+        "compressor",
+        "maquinaria de obra",
+        "escoras"
+      ],
+      "fr": [
+        "bétonnière",
+        "échafaudage",
+        "groupe électrogène",
+        "compresseur",
+        "engins de chantier",
+        "dumper"
+      ],
+      "de": [
+        "Betonmischer",
+        "Gerüst",
+        "Stromaggregat",
+        "Kompressor",
+        "Baumaschinen",
+        "Dumper"
       ]
     },
     "comunidad/se-regala": {
@@ -2014,6 +3124,30 @@
         "free furniture",
         "moving out giveaway",
         "moving out"
+      ],
+      "pt": [
+        "oferece-se",
+        "grátis",
+        "dá-se",
+        "levantar no local",
+        "ofereço móveis",
+        "oferta por mudança"
+      ],
+      "fr": [
+        "à donner",
+        "gratuit",
+        "à récupérer sur place",
+        "don",
+        "meubles à donner",
+        "donne cause déménagement"
+      ],
+      "de": [
+        "umsonst",
+        "gratis abzugeben",
+        "zu verschenken",
+        "nur Abholung",
+        "Möbel gratis",
+        "Umzug verschenken"
       ]
     },
     "empleo/albanil": {
@@ -2052,6 +3186,30 @@
         "blockwork",
         "plasterer",
         "site mason"
+      ],
+      "pt": [
+        "pedreiro",
+        "trolha",
+        "oficial de primeira",
+        "obra",
+        "cofrador",
+        "ladrilhador"
+      ],
+      "fr": [
+        "maçon",
+        "ouvrier qualifié",
+        "chantier",
+        "coffreur",
+        "carreleur",
+        "cloisons"
+      ],
+      "de": [
+        "Maurer",
+        "Bauarbeiter",
+        "Geselle",
+        "Einschaler",
+        "Fliesenleger",
+        "albañil"
       ]
     },
     "empleo/electricista": {
@@ -2082,6 +3240,26 @@
         "electrical work",
         "sparky",
         "electrical maintenance"
+      ],
+      "pt": [
+        "eletricista",
+        "instalador elétrico",
+        "instalações elétricas",
+        "quadros elétricos"
+      ],
+      "fr": [
+        "électricien",
+        "installateur électrique",
+        "installations électriques",
+        "tableau électrique",
+        "électricien du bâtiment"
+      ],
+      "de": [
+        "Elektroinstallateur",
+        "Elektroinstallation",
+        "Elektriker",
+        "Schaltschrankbau",
+        "Elektrofachkraft"
       ]
     },
     "empleo/cuidadora-interna": {
@@ -2117,6 +3295,28 @@
         "weekend live-in",
         "night carer",
         "weekday live-in"
+      ],
+      "pt": [
+        "interna",
+        "cuidadora interna",
+        "interna fim de semana",
+        "externa",
+        "cuidadora noturna"
+      ],
+      "fr": [
+        "interna",
+        "auxiliaire de vie logée",
+        "garde de nuit",
+        "externa",
+        "garde le week-end",
+        "présence 24h/24"
+      ],
+      "de": [
+        "24-Stunden-Pflege",
+        "Live-in-Betreuung",
+        "Wochenendbetreuung",
+        "Nachtbetreuung",
+        "interna"
       ]
     },
     "inmobiliaria/casas": {
@@ -2161,6 +3361,30 @@
         "country cottage",
         "with pool",
         "house with pool"
+      ],
+      "pt": [
+        "moradia",
+        "vivenda",
+        "casa de aldeia",
+        "moradia geminada",
+        "casa rural",
+        "com piscina"
+      ],
+      "fr": [
+        "finca",
+        "chalet",
+        "maison mitoyenne",
+        "maison de village",
+        "maison individuelle",
+        "avec piscine"
+      ],
+      "de": [
+        "Finca",
+        "Chalet",
+        "Reihenhaus",
+        "Doppelhaushälfte",
+        "Landhaus",
+        "Haus mit Pool"
       ]
     },
     "formacion-sec/cursos-profesionales": {
@@ -2189,6 +3413,27 @@
         "forklift course",
         "food handling certificate",
         "safety course"
+      ],
+      "pt": [
+        "certificado de profesionalidad",
+        "curso de empilhador",
+        "manipulador de alimentos",
+        "PRL 60 horas",
+        "formação profissional"
+      ],
+      "fr": [
+        "certificado de profesionalidad",
+        "formation cariste",
+        "hygiène alimentaire",
+        "PRL 60 heures",
+        "formation professionnelle"
+      ],
+      "de": [
+        "Berufszertifikat",
+        "Staplerkurs",
+        "Lebensmittelhygiene",
+        "Arbeitsschutzkurs",
+        "certificado de profesionalidad"
       ]
     },
     "servicios-sec/limpieza": {
@@ -2227,6 +3472,29 @@
         "housekeeper",
         "communal cleaning",
         "ironing service"
+      ],
+      "pt": [
+        "limpeza a fundo",
+        "limpeza de vidros",
+        "limpeza pós-obra",
+        "limpeza à hora",
+        "empregada doméstica",
+        "engomadoria"
+      ],
+      "fr": [
+        "grand ménage",
+        "nettoyage de vitres",
+        "nettoyage fin de chantier",
+        "ménage à l'heure",
+        "femme de ménage",
+        "repassage"
+      ],
+      "de": [
+        "Grundreinigung",
+        "Fensterreinigung",
+        "Bauendreinigung",
+        "Putzen stundenweise",
+        "Bügelservice"
       ]
     },
     "empleo/soldador": {
@@ -2265,6 +3533,30 @@
         "pipe fitter",
         "metalworker",
         "fabricator"
+      ],
+      "pt": [
+        "soldador",
+        "soldadura",
+        "TIG",
+        "MIG",
+        "tubista",
+        "serralheiro"
+      ],
+      "fr": [
+        "soudeur",
+        "soudure",
+        "TIG",
+        "MIG",
+        "tuyauteur",
+        "serrurier"
+      ],
+      "de": [
+        "Schweißer",
+        "Schweißen",
+        "WIG-Schweißer",
+        "MIG/MAG",
+        "Rohrschlosser",
+        "Schlosser"
       ]
     },
     "servicios/canje-permiso": {
@@ -2310,6 +3602,30 @@
         "medical test",
         "traffic department",
         "licence swap"
+      ],
+      "pt": [
+        "troca de carta",
+        "troca de carta de condução",
+        "DGT",
+        "exame de código",
+        "psicotécnico",
+        "Jefatura de Tráfico"
+      ],
+      "fr": [
+        "échange de permis",
+        "permis de conduire",
+        "DGT",
+        "psychotechnique",
+        "Jefatura de Tráfico",
+        "permis ukrainien"
+      ],
+      "de": [
+        "Führerschein umtauschen",
+        "Führerscheinumschreibung",
+        "DGT",
+        "Theorieprüfung",
+        "psicotécnico",
+        "Jefatura de Tráfico"
       ]
     },
     "servicios/nie-tie": {
@@ -2359,6 +3675,30 @@
         "extension",
         "temporary protection",
         "asylum"
+      ],
+      "pt": [
+        "NIE",
+        "TIE",
+        "cartão de residência",
+        "cita previa",
+        "extranjería",
+        "proteção temporária"
+      ],
+      "fr": [
+        "NIE",
+        "TIE",
+        "carte de séjour",
+        "cita previa",
+        "extranjería",
+        "protection temporaire"
+      ],
+      "de": [
+        "NIE",
+        "TIE",
+        "Aufenthaltskarte",
+        "cita previa",
+        "extranjería",
+        "vorübergehender Schutz"
       ]
     },
     "servicios-sec/juridico": {
@@ -2420,6 +3760,30 @@
         "residency appeal",
         "work permit",
         "legal advice"
+      ],
+      "pt": [
+        "gestoría",
+        "gestor",
+        "autónomo",
+        "arraigo",
+        "advogado de imigração",
+        "nacionalidade espanhola"
+      ],
+      "fr": [
+        "gestoría",
+        "avocat en droit des étrangers",
+        "autónomo",
+        "arraigo",
+        "nationalité espagnole",
+        "regroupement familial"
+      ],
+      "de": [
+        "Gestor",
+        "Gestoría",
+        "Ausländerrecht",
+        "Autónomo",
+        "Aufenthaltsgenehmigung",
+        "arraigo"
       ]
     },
     "empleo/auxiliar": {
@@ -2453,6 +3817,27 @@
         "healthcare assistant",
         "domiciliary care",
         "support worker"
+      ],
+      "pt": [
+        "auxiliar",
+        "apoio domiciliário",
+        "auxiliar de geriatria",
+        "ajudante de ação direta",
+        "SAD"
+      ],
+      "fr": [
+        "auxiliaire de vie",
+        "aide à domicile",
+        "SAD",
+        "aide-soignant en gériatrie",
+        "auxiliaire en clinique"
+      ],
+      "de": [
+        "Pflegehelfer",
+        "häusliche Pflege",
+        "Altenpflegehelfer",
+        "ambulante Pflege",
+        "Betreuungskraft"
       ]
     },
     "empleo/conductor-ce": {
@@ -2498,6 +3883,29 @@
         "tachograph",
         "long distance",
         "international haulage"
+      ],
+      "pt": [
+        "camionista",
+        "motorista de TIR",
+        "transporte internacional",
+        "tacógrafo",
+        "carta CE"
+      ],
+      "fr": [
+        "routier",
+        "semi-remorque",
+        "transport international",
+        "chauffeur super lourd",
+        "tachygraphe",
+        "grand routier"
+      ],
+      "de": [
+        "Fernfahrer",
+        "Berufskraftfahrer",
+        "Sattelzug",
+        "Fahrer CE",
+        "Tachograph",
+        "internationaler Fernverkehr"
       ]
     },
     "empleo/empaquetado": {
@@ -2526,6 +3934,26 @@
         "packaging operative",
         "labelling",
         "food packing"
+      ],
+      "pt": [
+        "embalagem",
+        "embalamento",
+        "rotulagem",
+        "linha de embalagem"
+      ],
+      "fr": [
+        "emballage",
+        "conditionnement",
+        "emballeur",
+        "étiquetage",
+        "conditionnement alimentaire"
+      ],
+      "de": [
+        "Verpacken",
+        "Verpackungshelfer",
+        "Abpacken",
+        "Etikettieren",
+        "Lebensmittelverpackung"
       ]
     },
     "servicios-sec/traducciones": {
@@ -2564,6 +3992,30 @@
         "interpreter",
         "document legalisation",
         "diploma translation"
+      ],
+      "pt": [
+        "tradutor ajuramentado",
+        "tradução juramentada",
+        "apostila",
+        "tradução oficial",
+        "intérprete",
+        "legalização de documentos"
+      ],
+      "fr": [
+        "traducteur assermenté",
+        "traduction assermentée",
+        "apostille",
+        "traduction officielle",
+        "interprète",
+        "légalisation de documents"
+      ],
+      "de": [
+        "beeidigte Übersetzung",
+        "beglaubigte Übersetzung",
+        "Apostille",
+        "Dolmetscher",
+        "traductor jurado",
+        "Diplom übersetzen"
       ]
     },
     "servicios-sec/mudanzas": {
@@ -2605,6 +4057,30 @@
         "van with driver",
         "furniture assembly",
         "storage"
+      ],
+      "pt": [
+        "fretes",
+        "mudança",
+        "transporte de móveis",
+        "esvaziamento de casas",
+        "carrinha com motorista",
+        "montagem de móveis"
+      ],
+      "fr": [
+        "déménagement",
+        "transport de meubles",
+        "débarras",
+        "camionnette avec chauffeur",
+        "montage de meubles",
+        "garde-meubles"
+      ],
+      "de": [
+        "Umzug",
+        "Umzugsfirma",
+        "Möbeltransport",
+        "Wohnungsauflösung",
+        "Transporter mit Fahrer",
+        "Möbelmontage"
       ]
     },
     "servicios/cap-95": {
@@ -2642,6 +4118,30 @@
         "periodic cpc",
         "driver training",
         "driver card"
+      ],
+      "pt": [
+        "CAP",
+        "código 95",
+        "cartão de tacógrafo",
+        "CAP inicial",
+        "CAP contínuo",
+        "cartão de motorista"
+      ],
+      "fr": [
+        "CAP",
+        "code 95",
+        "FIMO",
+        "FCO",
+        "carte conducteur",
+        "carte tachygraphe"
+      ],
+      "de": [
+        "CAP",
+        "Code 95",
+        "Fahrerkarte",
+        "Berufskraftfahrer-Weiterbildung",
+        "Fahrerschulung",
+        "Tachographenkarte"
       ]
     },
     "empleo/pintor": {
@@ -2672,6 +4172,27 @@
         "painter and decorator",
         "spray painter",
         "filling and painting"
+      ],
+      "pt": [
+        "pintor",
+        "pintura",
+        "pintor de construção civil",
+        "pintura decorativa",
+        "estuque"
+      ],
+      "fr": [
+        "peintre en bâtiment",
+        "peinture",
+        "peintre décorateur",
+        "peinture décorative",
+        "enduit"
+      ],
+      "de": [
+        "Maler",
+        "Malerarbeiten",
+        "Anstreicher",
+        "Wände streichen",
+        "Lackierer"
       ]
     },
     "motor/furgonetas": {
@@ -2709,6 +4230,30 @@
         "camper van",
         "crew van",
         "refrigerated van"
+      ],
+      "pt": [
+        "carrinha",
+        "furgão",
+        "combi",
+        "furgão de carga",
+        "camper",
+        "isotérmica"
+      ],
+      "fr": [
+        "fourgon",
+        "camionnette",
+        "combi",
+        "van aménagé",
+        "fourgon frigorifique",
+        "utilitaire"
+      ],
+      "de": [
+        "Kastenwagen",
+        "Lieferwagen",
+        "Kombi",
+        "Campervan",
+        "Kühltransporter",
+        "Sprinter"
       ]
     },
     "empleo/fontanero": {
@@ -2739,6 +4284,27 @@
         "heating engineer",
         "boiler installer",
         "pipework"
+      ],
+      "pt": [
+        "canalizador",
+        "canalização",
+        "aquecimento",
+        "instalador de caldeiras",
+        "picheleiro"
+      ],
+      "fr": [
+        "plombier",
+        "plomberie",
+        "chauffagiste",
+        "installateur de chaudières",
+        "chauffage"
+      ],
+      "de": [
+        "Installateur",
+        "Sanitär",
+        "Heizung",
+        "Heizungsbauer",
+        "Klempner"
       ]
     }
   }

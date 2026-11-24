@@ -55,6 +55,87 @@
             }
           ]
         }
+      },
+      "pt": {
+        "title": "Perguntas frequentes",
+        "data": {
+          "items": [
+            {
+              "q": "Quanto custa procurar emprego no Citobazar?",
+              "a": "Para os candidatos é grátis. Quem nos paga são as empresas e os parceiros."
+            },
+            {
+              "q": "Preciso de me registar para me candidatar a uma oferta?",
+              "a": "Não. Deixe o seu nome e telefone no formulário e um gestor ligar-lhe-á. Entrar com Google ou Telegram serve apenas para guardar os seus favoritos e o histórico."
+            },
+            {
+              "q": "Posso encontrar trabalho sem falar espanhol?",
+              "a": "Sim. Use o filtro «Sem idioma»: são ofertas em que o idioma não é exigido no início."
+            },
+            {
+              "q": "Que documentos preciso para trabalhar em Espanha?",
+              "a": "Normalmente o NIE/TIE e o número da Seguridad Social. Para motoristas, carta CE e CAP. Ajudamos com a troca da carta de condução e com os trâmites."
+            },
+            {
+              "q": "O que significa «Toda a Espanha» numa oferta?",
+              "a": "Trabalho em rota sem cidade fixa, por exemplo rotas nacionais ou internacionais de motoristas."
+            }
+          ]
+        }
+      },
+      "fr": {
+        "title": "Questions fréquentes",
+        "data": {
+          "items": [
+            {
+              "q": "Combien coûte la recherche d'emploi sur Citobazar ?",
+              "a": "C'est gratuit pour les candidats. Ce sont les entreprises et nos partenaires qui nous rémunèrent."
+            },
+            {
+              "q": "Dois-je créer un compte pour postuler à une offre ?",
+              "a": "Non. Laissez votre nom et votre téléphone dans le formulaire et un conseiller vous appellera. La connexion avec Google ou Telegram sert seulement à conserver vos favoris et votre historique."
+            },
+            {
+              "q": "Puis-je trouver du travail sans parler espagnol ?",
+              "a": "Oui. Utilisez le filtre « Sans langue » : ce sont des offres pour lesquelles la langue n'est pas exigée au départ."
+            },
+            {
+              "q": "De quels documents ai-je besoin pour travailler en Espagne ?",
+              "a": "En général, le NIE/TIE et un numéro de la Seguridad Social. Pour les chauffeurs, le permis CE et le CAP. Nous vous aidons pour l'échange du permis et les démarches."
+            },
+            {
+              "q": "Que signifie « Toute l'Espagne » dans une offre ?",
+              "a": "Un travail sur la route sans ville fixe, par exemple des trajets nationaux ou internationaux pour les chauffeurs."
+            }
+          ]
+        }
+      },
+      "de": {
+        "title": "Häufige Fragen",
+        "data": {
+          "items": [
+            {
+              "q": "Was kostet die Jobsuche bei Citobazar?",
+              "a": "Für Bewerber ist sie kostenlos. Uns bezahlen die Unternehmen und Partner."
+            },
+            {
+              "q": "Muss ich mich registrieren, um mich auf ein Angebot zu bewerben?",
+              "a": "Nein. Hinterlassen Sie Ihren Namen und Ihre Telefonnummer im Formular, und ein Betreuer ruft Sie an. Die Anmeldung mit Google oder Telegram speichert nur Ihre Favoriten und Ihren Verlauf."
+            },
+            {
+              "q": "Kann ich Arbeit finden, ohne Spanisch zu sprechen?",
+              "a": "Ja. Nutzen Sie den Filter „Ohne Sprachkenntnisse“: Das sind Angebote, bei denen zum Start keine Sprachkenntnisse verlangt werden."
+            },
+            {
+              "q": "Welche Dokumente brauche ich, um in Spanien zu arbeiten?",
+              "a": "In der Regel NIE/TIE und eine Nummer der Seguridad Social. Für Fahrer den Führerschein CE und den CAP. Wir helfen beim Umtausch des Führerscheins und bei den Behördengängen."
+            },
+            {
+              "q": "Was bedeutet „Ganz Spanien“ in einem Angebot?",
+              "a": "Arbeit unterwegs ohne festen Ort, zum Beispiel nationale oder internationale Touren für Fahrer."
+            }
+          ]
+        }
       }
     },
     "contact": {
@@ -81,6 +162,42 @@
           "phone": "+34 600 000 000",
           "hours": "9:00–20:00"
         }
+      },
+      "pt": {
+        "title": "Contacto",
+        "body": "Escreva-nos pelo Telegram: é a forma mais rápida. Os gestores respondem todos os dias das 9:00 às 20:00 (hora de Madrid).\n\nEmpresas: podem publicar uma oferta através do formulário «Publicar oferta» ou pelo Telegram.",
+        "data": {
+          "telegram": "https://t.me/DalnoboySpainCE_bot",
+          "whatsapp": "+34 600 000 000",
+          "viber": "+34 600 000 000",
+          "email": "hola@citobazar.com",
+          "phone": "+34 600 000 000",
+          "hours": "9:00–20:00"
+        }
+      },
+      "fr": {
+        "title": "Contact",
+        "body": "Écrivez-nous sur Telegram : c'est le moyen le plus rapide. Les conseillers répondent tous les jours de 9:00 à 20:00 (heure de Madrid).\n\nEntreprises : vous pouvez publier une offre avec le formulaire « Publier une offre » ou par Telegram.",
+        "data": {
+          "telegram": "https://t.me/DalnoboySpainCE_bot",
+          "whatsapp": "+34 600 000 000",
+          "viber": "+34 600 000 000",
+          "email": "hola@citobazar.com",
+          "phone": "+34 600 000 000",
+          "hours": "9:00–20:00"
+        }
+      },
+      "de": {
+        "title": "Kontakt",
+        "body": "Schreiben Sie uns über Telegram: Das ist der schnellste Weg. Unsere Betreuer antworten täglich von 9:00 bis 20:00 Uhr (Madrider Zeit).\n\nUnternehmen: Sie können ein Angebot über das Formular „Angebot veröffentlichen“ oder über Telegram einstellen.",
+        "data": {
+          "telegram": "https://t.me/DalnoboySpainCE_bot",
+          "whatsapp": "+34 600 000 000",
+          "viber": "+34 600 000 000",
+          "email": "hola@citobazar.com",
+          "phone": "+34 600 000 000",
+          "hours": "9:00–20:00"
+        }
       }
     },
     "privacy": {
@@ -99,6 +216,18 @@
       "es": {
         "title": "Política de privacidad",
         "body": "## Responsable del tratamiento\n\nResponsable: [EMPRESA], NIF [NIF], domicilio: [DIRECCIÓN]. Para cualquier cuestión sobre tus datos escribe a [EMAIL].\n\n## Qué datos tratamos\n\n- del formulario de solicitud: nombre, teléfono, forma de contacto preferida, sector y ciudad, si ya estás en España, comentario;\n- del chat de la web: tus mensajes, tu nombre y, si quieres, tu teléfono;\n- si nos escribes por Telegram, WhatsApp o Viber: tu nombre o alias, número de teléfono y la conversación;\n- de las empresas: nombre de la empresa, persona de contacto, teléfono, descripción de la oferta;\n- datos técnicos: dirección IP (protección contra spam), idioma del sitio, de dónde llegas (enlace publicitario, etiquetas UTM);\n- estadística anónima de visitas: un identificador aleatorio del navegador, páginas vistas y tiempo en el sitio. No incluye nombre, teléfono ni IP.\n\n## Finalidad y base jurídica\n\n- contactarte y buscarte una oferta o servicio — tu consentimiento en el formulario (art. 6.1.a RGPD);\n- enviar tu candidatura a una empresa — solo con tu consentimiento, que el gestor te pedirá aparte;\n- proteger el sitio contra spam y abusos — interés legítimo (art. 6.1.f RGPD);\n- estadística anónima para mejorar el sitio — interés legítimo;\n- cumplir obligaciones legales — obligación legal (art. 6.1.c RGPD).\n\n## ¿Es obligatorio facilitar los datos?\n\nPara una solicitud necesitamos tu nombre y teléfono, para que un gestor pueda contactarte; sin ellos no podemos atenderla. En el chat de la web el teléfono es opcional: la respuesta llegará a la ventana del chat. El resto de campos son opcionales.\n\n## Destinatarios\n\n- empresas — solo con tu consentimiento y solo los datos necesarios para la selección;\n- encargados del tratamiento que actúan por nuestra cuenta: alojamiento [PROVEEDOR DE HOSTING] (servidores en la UE);\n- Telegram, WhatsApp (Meta) y Viber — si eliges hablar con nosotros por ellos. Estas empresas pueden tratar datos fuera de la UE según sus propias políticas y las cláusulas contractuales tipo de la UE;\n- autoridades públicas — solo cuando lo exija la ley.\n\nNo vendemos tus datos.\n\n## Plazo de conservación\n\n- solicitudes y conversaciones — hasta 24 meses desde el último contacto; después se anonimizan;\n- estadística de visitas — hasta 13 meses;\n- datos en tu navegador (ofertas guardadas, nombre y teléfono guardados) — hasta que los borres.\n\n## Tus derechos\n\nPuedes en cualquier momento acceder a tus datos, rectificarlos, suprimirlos, limitar u oponerte a su tratamiento, solicitar su portabilidad y retirar tu consentimiento (sin que afecte a la licitud del tratamiento anterior). Escríbenos a [EMAIL]; respondemos en el plazo de un mes.\n\nSi consideras que no hemos atendido tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos (AEPD): www.aepd.es.\n\n## Menores\n\nEl sitio está dirigido a personas de 16 años o más. No recogemos conscientemente datos de menores de esa edad.\n\n## Decisiones automatizadas\n\nNo tomamos decisiones automatizadas ni elaboramos perfiles.\n\n## Cookies y datos en el navegador\n\nConsulta la «Política de cookies».\n\n## Cambios\n\nVersión de [FECHA]. Cada solicitud se guarda junto con la versión de la política que aceptaste."
+      },
+      "pt": {
+        "title": "Política de privacidade",
+        "body": "## Responsável pelo tratamento\n\nResponsável: [EMPRESA], NIF [NIF], domicílio: [DIRECCIÓN]. Para qualquer questão sobre os seus dados, escreva para [EMAIL].\n\n## Que dados tratamos\n\n- do formulário de candidatura: nome, telefone, forma de contacto preferida, setor e cidade, se já está em Espanha, comentário;\n- do chat do site: as suas mensagens, o seu nome e, se quiser, o seu telefone;\n- se nos escrever pelo Telegram, WhatsApp ou Viber: o seu nome ou alcunha, número de telefone e a conversa;\n- das empresas: nome da empresa, pessoa de contacto, telefone, descrição da oferta;\n- dados técnicos: endereço IP (proteção contra spam), idioma do site, de onde chega (link publicitário, etiquetas UTM);\n- estatística anónima de visitas: um identificador aleatório do navegador, páginas vistas e tempo no site. Não inclui nome, telefone nem IP.\n\n## Finalidade e fundamento jurídico\n\n- contactá-lo e encontrar-lhe uma oferta ou serviço — o seu consentimento no formulário (art. 6.º, n.º 1, al. a) do RGPD);\n- enviar a sua candidatura a uma empresa — apenas com o seu consentimento, que o gestor lhe pedirá à parte;\n- proteger o site contra spam e abusos — interesse legítimo (art. 6.º, n.º 1, al. f) do RGPD);\n- estatística anónima para melhorar o site — interesse legítimo;\n- cumprir obrigações legais — obrigação jurídica (art. 6.º, n.º 1, al. c) do RGPD).\n\n## É obrigatório fornecer os dados?\n\nPara uma candidatura precisamos do seu nome e telefone, para que um gestor possa contactá-lo; sem eles não a podemos tratar. No chat do site o telefone é opcional: a resposta chegará à janela do chat. Os restantes campos são opcionais.\n\n## Destinatários\n\n- empresas — apenas com o seu consentimento e apenas os dados necessários para o recrutamento;\n- subcontratantes que atuam por nossa conta: alojamento [PROVEEDOR DE HOSTING] (servidores na UE);\n- Telegram, WhatsApp (Meta) e Viber — se optar por falar connosco através deles. Estas empresas podem tratar dados fora da UE de acordo com as suas próprias políticas e as cláusulas contratuais-tipo da UE;\n- autoridades públicas — apenas quando a lei o exigir.\n\nNão vendemos os seus dados.\n\n## Prazo de conservação\n\n- candidaturas e conversas — até 24 meses a contar do último contacto; depois são anonimizadas;\n- estatística de visitas — até 13 meses;\n- dados no seu navegador (ofertas guardadas, nome e telefone guardados) — até que os apague.\n\n## Os seus direitos\n\nPode, a qualquer momento, aceder aos seus dados, retificá-los, apagá-los, limitar ou opor-se ao seu tratamento, solicitar a sua portabilidade e retirar o seu consentimento (sem que isso afete a licitude do tratamento anterior). Escreva-nos para [EMAIL]; respondemos no prazo de um mês.\n\nSe considerar que não atendemos os seus direitos, pode apresentar reclamação junto da Agencia Española de Protección de Datos (AEPD): www.aepd.es.\n\n## Menores\n\nO site destina-se a pessoas com 16 anos ou mais. Não recolhemos conscientemente dados de menores dessa idade.\n\n## Decisões automatizadas\n\nNão tomamos decisões automatizadas nem definimos perfis.\n\n## Cookies e dados no navegador\n\nConsulte a «Política de cookies».\n\n## Alterações\n\nVersão de [FECHA]. Cada candidatura é guardada juntamente com a versão da política que aceitou."
+      },
+      "fr": {
+        "title": "Politique de confidentialité",
+        "body": "## Responsable du traitement\n\nResponsable : [EMPRESA], NIF [NIF], adresse : [DIRECCIÓN]. Pour toute question concernant vos données, écrivez à [EMAIL].\n\n## Données que nous traitons\n\n- issues du formulaire de demande : nom, téléphone, moyen de contact préféré, secteur et ville, si vous êtes déjà en Espagne, commentaire ;\n- issues du chat du site : vos messages, votre nom et, si vous le souhaitez, votre téléphone ;\n- si vous nous écrivez sur Telegram, WhatsApp ou Viber : votre nom ou pseudonyme, votre numéro de téléphone et la conversation ;\n- concernant les entreprises : nom de l'entreprise, personne de contact, téléphone, description de l'offre ;\n- données techniques : adresse IP (protection contre le spam), langue du site, provenance (lien publicitaire, balises UTM) ;\n- statistiques anonymes de visites : un identifiant aléatoire du navigateur, les pages vues et le temps passé sur le site. Elles n'incluent ni nom, ni téléphone, ni adresse IP.\n\n## Finalités et base juridique\n\n- vous contacter et vous trouver une offre ou un service — votre consentement donné dans le formulaire (art. 6.1.a RGPD) ;\n- transmettre votre candidature à une entreprise — uniquement avec votre consentement, que le conseiller vous demandera séparément ;\n- protéger le site contre le spam et les abus — intérêt légitime (art. 6.1.f RGPD) ;\n- statistiques anonymes pour améliorer le site — intérêt légitime ;\n- respecter nos obligations légales — obligation légale (art. 6.1.c RGPD).\n\n## La communication des données est-elle obligatoire ?\n\nPour une demande, nous avons besoin de votre nom et de votre téléphone afin qu'un conseiller puisse vous contacter ; sans eux, nous ne pouvons pas la traiter. Dans le chat du site, le téléphone est facultatif : la réponse arrivera dans la fenêtre du chat. Les autres champs sont facultatifs.\n\n## Destinataires\n\n- les entreprises — uniquement avec votre consentement et uniquement les données nécessaires au recrutement ;\n- les sous-traitants qui agissent pour notre compte : hébergement [PROVEEDOR DE HOSTING] (serveurs dans l'UE) ;\n- Telegram, WhatsApp (Meta) et Viber — si vous choisissez de communiquer avec nous par leur intermédiaire. Ces entreprises peuvent traiter des données hors de l'UE selon leurs propres politiques et les clauses contractuelles types de l'UE ;\n- les autorités publiques — uniquement lorsque la loi l'exige.\n\nNous ne vendons pas vos données.\n\n## Durée de conservation\n\n- demandes et conversations — jusqu'à 24 mois à compter du dernier contact ; elles sont ensuite anonymisées ;\n- statistiques de visites — jusqu'à 13 mois ;\n- données dans votre navigateur (offres enregistrées, nom et téléphone enregistrés) — jusqu'à ce que vous les supprimiez.\n\n## Vos droits\n\nVous pouvez à tout moment accéder à vos données, les rectifier, les effacer, limiter leur traitement ou vous y opposer, demander leur portabilité et retirer votre consentement (sans que cela affecte la licéité du traitement antérieur). Écrivez-nous à [EMAIL] ; nous répondons dans un délai d'un mois.\n\nSi vous estimez que nous n'avons pas respecté vos droits, vous pouvez introduire une réclamation auprès de l'Agence espagnole de protection des données (AEPD) : www.aepd.es.\n\n## Mineurs\n\nLe site s'adresse aux personnes âgées de 16 ans ou plus. Nous ne collectons pas sciemment de données de personnes n'ayant pas atteint cet âge.\n\n## Décisions automatisées\n\nNous ne prenons pas de décisions automatisées et ne réalisons pas de profilage.\n\n## Cookies et données dans le navigateur\n\nConsultez la « Politique de cookies ».\n\n## Modifications\n\nVersion du [FECHA]. Chaque demande est enregistrée avec la version de la politique que vous avez acceptée."
+      },
+      "de": {
+        "title": "Datenschutzerklärung",
+        "body": "## Verantwortlicher\n\nVerantwortlicher: [EMPRESA], NIF [NIF], Anschrift: [DIRECCIÓN]. Bei Fragen zu Ihren Daten schreiben Sie an [EMAIL].\n\n## Welche Daten wir verarbeiten\n\n- aus dem Anfrageformular: Name, Telefonnummer, bevorzugter Kontaktweg, Branche und Stadt, ob Sie sich bereits in Spanien befinden, Kommentar;\n- aus dem Chat auf der Website: Ihre Nachrichten, Ihr Name und, wenn Sie möchten, Ihre Telefonnummer;\n- wenn Sie uns über Telegram, WhatsApp oder Viber schreiben: Ihr Name oder Benutzername, Ihre Telefonnummer und der Gesprächsverlauf;\n- von Unternehmen: Name des Unternehmens, Ansprechpartner, Telefonnummer, Beschreibung des Angebots;\n- technische Daten: IP-Adresse (Schutz vor Spam), Sprache der Website, Herkunft Ihres Besuchs (Werbelink, UTM-Parameter);\n- anonyme Besuchsstatistik: eine zufällige Kennung des Browsers, aufgerufene Seiten und Verweildauer auf der Website. Sie enthält weder Name noch Telefonnummer noch IP-Adresse.\n\n## Zweck und Rechtsgrundlage\n\n- Sie zu kontaktieren und ein Angebot oder eine Dienstleistung für Sie zu finden — Ihre Einwilligung im Formular (Art. 6 Abs. 1 lit. a DSGVO);\n- Ihre Bewerbung an ein Unternehmen weiterzuleiten — nur mit Ihrer Einwilligung, um die der Betreuer Sie gesondert bittet;\n- die Website vor Spam und Missbrauch zu schützen — berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO);\n- anonyme Statistik zur Verbesserung der Website — berechtigtes Interesse;\n- gesetzliche Pflichten zu erfüllen — rechtliche Verpflichtung (Art. 6 Abs. 1 lit. c DSGVO).\n\n## Müssen Sie die Daten angeben?\n\nFür eine Anfrage benötigen wir Ihren Namen und Ihre Telefonnummer, damit ein Betreuer Sie kontaktieren kann; ohne diese Angaben können wir die Anfrage nicht bearbeiten. Im Chat auf der Website ist die Telefonnummer freiwillig: Die Antwort erscheint im Chatfenster. Alle anderen Felder sind freiwillig.\n\n## Empfänger\n\n- Unternehmen — nur mit Ihrer Einwilligung und nur die für die Auswahl erforderlichen Daten;\n- Auftragsverarbeiter, die in unserem Auftrag handeln: Hosting [PROVEEDOR DE HOSTING] (Server in der EU);\n- Telegram, WhatsApp (Meta) und Viber — wenn Sie sich entscheiden, über diese Dienste mit uns zu sprechen. Diese Unternehmen können Daten außerhalb der EU nach ihren eigenen Richtlinien und den Standardvertragsklauseln der EU verarbeiten;\n- Behörden — nur wenn das Gesetz es verlangt.\n\nWir verkaufen Ihre Daten nicht.\n\n## Speicherdauer\n\n- Anfragen und Gespräche — bis zu 24 Monate nach dem letzten Kontakt; danach werden sie anonymisiert;\n- Besuchsstatistik — bis zu 13 Monate;\n- Daten in Ihrem Browser (gespeicherte Angebote, gespeicherter Name und gespeicherte Telefonnummer) — bis Sie sie löschen.\n\n## Ihre Rechte\n\nSie können jederzeit Auskunft über Ihre Daten verlangen, sie berichtigen oder löschen lassen, die Verarbeitung einschränken oder ihr widersprechen, die Übertragbarkeit Ihrer Daten verlangen und Ihre Einwilligung widerrufen (ohne dass dies die Rechtmäßigkeit der bis dahin erfolgten Verarbeitung berührt). Schreiben Sie uns an [EMAIL]; wir antworten innerhalb eines Monats.\n\nWenn Sie der Meinung sind, dass wir Ihre Rechte nicht gewahrt haben, können Sie sich bei der spanischen Datenschutzbehörde (Agencia Española de Protección de Datos, AEPD) beschweren: www.aepd.es.\n\n## Minderjährige\n\nDie Website richtet sich an Personen ab 16 Jahren. Wir erheben nicht wissentlich Daten von Personen unter diesem Alter.\n\n## Automatisierte Entscheidungen\n\nWir treffen keine automatisierten Entscheidungen und erstellen keine Profile.\n\n## Cookies und Daten im Browser\n\nSiehe die „Cookie-Richtlinie“.\n\n## Änderungen\n\nFassung vom [FECHA]. Jede Anfrage wird zusammen mit der Fassung der Richtlinie gespeichert, der Sie zugestimmt haben."
       }
     },
     "publish": {
@@ -109,6 +238,18 @@
       "es": {
         "title": "Publicar oferta",
         "body": "Cuéntanos la oferta: un gestor aclarará los detalles y la publicará en cuatro idiomas. Para empresas en España la publicación es gratuita durante el lanzamiento."
+      },
+      "pt": {
+        "title": "Publicar oferta",
+        "body": "Fale-nos da oferta: um gestor esclarecerá os detalhes e publicá-la-á em quatro idiomas. Para empresas em Espanha, a publicação é gratuita durante o lançamento."
+      },
+      "fr": {
+        "title": "Publier une offre",
+        "body": "Décrivez-nous l'offre : un conseiller précisera les détails et la publiera en quatre langues. Pour les entreprises en Espagne, la publication est gratuite pendant le lancement."
+      },
+      "de": {
+        "title": "Angebot veröffentlichen",
+        "body": "Beschreiben Sie uns das Angebot: Ein Betreuer klärt die Details und veröffentlicht es in vier Sprachen. Für Unternehmen in Spanien ist die Veröffentlichung während der Startphase kostenlos."
       }
     },
     "service_cap-95": {
@@ -136,6 +277,45 @@
             "Después del curso — empleo con nuestros colaboradores"
           ],
           "summary": "Formación continua e inicial, tarjeta válida en España."
+        }
+      },
+      "pt": {
+        "title": "Cursos CAP (código 95)",
+        "body": "O CAP é obrigatório para motoristas C e CE na UE. Ajudamos a fazer o curso de formação contínua (35 h) ou a qualificação inicial (140 h) e a obter o cartão válido em Espanha.",
+        "data": {
+          "points": [
+            "Formação contínua — 35 horas",
+            "Qualificação inicial — 140 horas",
+            "Formação na Lituânia com partidas em grupo",
+            "Depois do curso — emprego com os nossos parceiros"
+          ],
+          "summary": "Formação contínua e inicial, cartão válido em Espanha."
+        }
+      },
+      "fr": {
+        "title": "Formations CAP (code 95)",
+        "body": "Le CAP est obligatoire pour les chauffeurs C et CE dans l'UE. Nous vous aidons à suivre la formation continue (35 h) ou la qualification initiale (140 h) et à obtenir la carte valable en Espagne.",
+        "data": {
+          "points": [
+            "Formation continue — 35 heures",
+            "Qualification initiale — 140 heures",
+            "Formation en Lituanie avec départs en groupe",
+            "Après la formation — un emploi chez nos partenaires"
+          ],
+          "summary": "Formation continue et initiale, carte valable en Espagne."
+        }
+      },
+      "de": {
+        "title": "CAP-Kurse (Code 95)",
+        "body": "Der CAP ist in der EU für Fahrer der Klassen C und CE Pflicht. Wir helfen Ihnen, die Weiterbildung (35 Std.) oder die Grundqualifikation (140 Std.) zu absolvieren und die in Spanien gültige Karte zu erhalten.",
+        "data": {
+          "points": [
+            "Weiterbildung — 35 Stunden",
+            "Grundqualifikation — 140 Stunden",
+            "Ausbildung in Litauen mit Gruppenreisen",
+            "Nach dem Kurs — Arbeit bei unseren Partnern"
+          ],
+          "summary": "Weiterbildung und Grundqualifikation, in Spanien gültige Karte."
         }
       }
     },
@@ -165,6 +345,45 @@
           ],
           "summary": "Permisos B, C y CE por el español sin examen."
         }
+      },
+      "pt": {
+        "title": "Troca da carta de condução",
+        "body": "As cartas de condução ucranianas B, C e CE podem ser trocadas pela espanhola sem exame. Preparamos os documentos, marcamos a cita previa na DGT e acompanhamo-lo até ter a carta.",
+        "data": {
+          "points": [
+            "Consulta e revisão de documentos grátis",
+            "Cita previa na DGT",
+            "Tradução ajuramentada e atestado médico",
+            "Código 95 na carta espanhola"
+          ],
+          "summary": "Cartas B, C e CE trocadas pela espanhola sem exame."
+        }
+      },
+      "fr": {
+        "title": "Échange du permis de conduire",
+        "body": "Les permis ukrainiens B, C et CE peuvent être échangés contre un permis espagnol sans examen. Nous préparons les documents, prenons rendez-vous à la DGT et vous accompagnons jusqu'à l'obtention du permis.",
+        "data": {
+          "points": [
+            "Consultation et vérification des documents gratuites",
+            "Cita previa à la DGT",
+            "Traduction assermentée et certificat médical",
+            "Code 95 sur le permis espagnol"
+          ],
+          "summary": "Permis B, C et CE échangés contre le permis espagnol sans examen."
+        }
+      },
+      "de": {
+        "title": "Führerscheinumtausch",
+        "body": "Ukrainische Führerscheine der Klassen B, C und CE können ohne Prüfung in einen spanischen umgetauscht werden. Wir bereiten die Unterlagen vor, vereinbaren einen Termin bei der DGT und begleiten Sie, bis Sie den Führerschein haben.",
+        "data": {
+          "points": [
+            "Kostenlose Beratung und Prüfung der Unterlagen",
+            "Termin (cita previa) bei der DGT",
+            "Beeidigte Übersetzung und ärztliches Attest",
+            "Code 95 im spanischen Führerschein"
+          ],
+          "summary": "Führerscheine B, C und CE ohne Prüfung gegen einen spanischen tauschen."
+        }
       }
     },
     "service_nie-tie": {
@@ -191,6 +410,45 @@
             "Formularios EX y pago de tasas",
             "Protección temporal: primera solicitud y renovación",
             "Acompañamiento a la cita si hace falta"
+          ]
+        }
+      },
+      "pt": {
+        "title": "NIE e TIE",
+        "body": "Ajudamos a obter o NIE e o TIE, também com proteção temporária. Marcamos a cita previa, preparamos os formulários e explicamos que documentos levar.",
+        "data": {
+          "summary": "Número de estrangeiro e cartão de residente, cita previa.",
+          "points": [
+            "Cita previa na polícia",
+            "Formulários EX e pagamento de taxas",
+            "Proteção temporária: primeiro pedido e renovação",
+            "Acompanhamento à cita previa, se necessário"
+          ]
+        }
+      },
+      "fr": {
+        "title": "NIE et TIE",
+        "body": "Nous vous aidons à obtenir le NIE et la TIE, y compris sous protection temporaire. Nous prenons le rendez-vous, préparons les formulaires et vous expliquons quels documents apporter.",
+        "data": {
+          "summary": "Numéro d'étranger et carte de résident, cita previa.",
+          "points": [
+            "Cita previa auprès de la police",
+            "Formulaires EX et paiement des taxes",
+            "Protection temporaire : première demande et renouvellement",
+            "Accompagnement au rendez-vous si nécessaire"
+          ]
+        }
+      },
+      "de": {
+        "title": "NIE und TIE",
+        "body": "Wir helfen Ihnen, die NIE und die TIE zu erhalten, auch mit vorübergehendem Schutz. Wir vereinbaren den Termin, bereiten die Formulare vor und erklären Ihnen, welche Dokumente Sie mitbringen müssen.",
+        "data": {
+          "summary": "Ausländernummer und Aufenthaltskarte, Terminvereinbarung.",
+          "points": [
+            "Termin (cita previa) bei der Polizei",
+            "EX-Formulare und Zahlung der Gebühren",
+            "Vorübergehender Schutz: Erstantrag und Verlängerung",
+            "Begleitung zum Termin, falls nötig"
           ]
         }
       }
@@ -221,6 +479,45 @@
             "Volante de empadronamiento"
           ]
         }
+      },
+      "pt": {
+        "title": "Empadronamiento",
+        "body": "O padrón é necessário para o cartão de saúde, a escola, o banco e a maioria dos trâmites. Indicamos como fazer o empadronamiento no seu ayuntamiento e ajudamos com a documentação da habitação.",
+        "data": {
+          "summary": "Registo no ayuntamiento para saúde, escola e trâmites.",
+          "points": [
+            "Que documentos o seu ayuntamiento pede",
+            "Cita previa",
+            "Ajuda se não tiver contrato de arrendamento",
+            "Volante de empadronamiento"
+          ]
+        }
+      },
+      "fr": {
+        "title": "Empadronamiento",
+        "body": "Le padrón est nécessaire pour la carte de santé, l'école, la banque et la plupart des démarches. Nous vous indiquons comment vous inscrire au padrón de votre ayuntamiento et vous aidons avec les documents du logement.",
+        "data": {
+          "summary": "Inscription à l'ayuntamiento pour la santé, l'école et les démarches.",
+          "points": [
+            "Quels documents demande votre ayuntamiento",
+            "Cita previa",
+            "Aide si vous n'avez pas de contrat de location",
+            "Volante de empadronamiento"
+          ]
+        }
+      },
+      "de": {
+        "title": "Empadronamiento",
+        "body": "Der Padrón ist nötig für die Gesundheitskarte, die Schule, die Bank und die meisten Behördengänge. Wir zeigen Ihnen, wie Sie sich bei Ihrem Rathaus anmelden, und helfen Ihnen mit den Unterlagen zur Wohnung.",
+        "data": {
+          "summary": "Anmeldung im Rathaus für Gesundheitsversorgung, Schule und Behördengänge.",
+          "points": [
+            "Welche Dokumente Ihr Rathaus verlangt",
+            "Terminvereinbarung (cita previa)",
+            "Hilfe, wenn Sie keinen Mietvertrag haben",
+            "Meldebescheinigung (volante de empadronamiento)"
+          ]
+        }
       }
     },
     "service_carnet-c-ce": {
@@ -249,6 +546,45 @@
             "Trabajo como conductor con nuestros colaboradores"
           ]
         }
+      },
+      "pt": {
+        "title": "Carta C e C+E",
+        "body": "Formação para as cartas C e C+E numa autoescuela espanhola: teórica, prática e exame na DGT. Depois ajudamos com o CAP e com trabalho como motorista.",
+        "data": {
+          "summary": "Escola de condução, exame na DGT e trabalho como motorista.",
+          "points": [
+            "Teórica com apoio em ucraniano ou russo",
+            "Aulas práticas em camião e semirreboque",
+            "Marcação do exame na DGT",
+            "Trabalho como motorista com os nossos parceiros"
+          ]
+        }
+      },
+      "fr": {
+        "title": "Permis C et C+E",
+        "body": "Formation aux permis C et C+E dans une auto-école espagnole : code, conduite et examen à la DGT. Ensuite, nous vous aidons pour le CAP et pour trouver un emploi de chauffeur.",
+        "data": {
+          "summary": "Auto-école, examen à la DGT et emploi de chauffeur.",
+          "points": [
+            "Code avec accompagnement en ukrainien ou en russe",
+            "Conduite en camion et en semi-remorque",
+            "Rendez-vous pour l'examen à la DGT",
+            "Emploi de chauffeur chez nos partenaires"
+          ]
+        }
+      },
+      "de": {
+        "title": "Führerschein C und C+E",
+        "body": "Ausbildung für die Führerscheinklassen C und C+E in einer spanischen Fahrschule: Theorie, Praxis und Prüfung bei der DGT. Danach helfen wir Ihnen mit dem CAP und mit einer Stelle als Fahrer.",
+        "data": {
+          "summary": "Fahrschule, Prüfung bei der DGT und Arbeit als Fahrer.",
+          "points": [
+            "Theorie mit Unterstützung auf Ukrainisch oder Russisch",
+            "Fahrpraxis mit Lkw und Sattelzug",
+            "Prüfungstermin bei der DGT",
+            "Arbeit als Fahrer bei unseren Partnern"
+          ]
+        }
       }
     },
     "legal": {
@@ -267,6 +603,18 @@
       "es": {
         "title": "Aviso legal",
         "body": "## Titular del sitio\n\nEn cumplimiento del art. 10 de la Ley 34/2002 (LSSI-CE):\n\n- titular: [EMPRESA];\n- NIF: [NIF];\n- domicilio: [DIRECCIÓN];\n- email: [EMAIL];\n- teléfono: [TELÉFONO];\n- datos registrales: [DATOS REGISTRALES];\n- agencia de colocación nº: [Nº AGENCIA DE COLOCACIÓN].\n\n## Objeto\n\nCitobazar es una plataforma de ofertas de empleo y servicios de agencia para personas que buscan trabajo en España. El sitio y los servicios de búsqueda de empleo son gratuitos para los candidatos.\n\n## Condiciones de uso\n\nAl usar el sitio te comprometes a no utilizarlo con fines ilícitos, no introducir datos falsos y no perjudicar su funcionamiento. La información de las ofertas la facilitan las empresas; la revisamos, pero no podemos garantizar que las condiciones no cambien.\n\n## Propiedad intelectual\n\nLos textos, el diseño, el logotipo y las ilustraciones pertenecen a [EMPRESA] o se usan con autorización de sus titulares. No está permitida su reproducción sin permiso.\n\n## Responsabilidad\n\nProcuramos que el sitio funcione sin interrupciones ni errores, pero no respondemos de su falta de disponibilidad temporal ni del contenido de sitios enlazados.\n\n## Legislación aplicable\n\nLas relaciones con los usuarios se rigen por la legislación española."
+      },
+      "pt": {
+        "title": "Aviso legal",
+        "body": "## Titular do site\n\nEm cumprimento do art. 10.º da Lei 34/2002 (LSSI-CE):\n\n- titular: [EMPRESA];\n- NIF: [NIF];\n- domicílio: [DIRECCIÓN];\n- email: [EMAIL];\n- telefone: [TELÉFONO];\n- dados de registo: [DATOS REGISTRALES];\n- agência de colocação n.º: [Nº AGENCIA DE COLOCACIÓN].\n\n## Objeto\n\nO Citobazar é uma plataforma de ofertas de emprego e serviços de agência para pessoas que procuram trabalho em Espanha. O site e os serviços de procura de emprego são gratuitos para os candidatos.\n\n## Condições de utilização\n\nAo utilizar o site, compromete-se a não o usar para fins ilícitos, a não introduzir dados falsos e a não prejudicar o seu funcionamento. A informação das ofertas é fornecida pelas empresas; revemo-la, mas não podemos garantir que as condições não mudem.\n\n## Propriedade intelectual\n\nOs textos, o design, o logótipo e as ilustrações pertencem a [EMPRESA] ou são usados com autorização dos respetivos titulares. Não é permitida a sua reprodução sem autorização.\n\n## Responsabilidade\n\nProcuramos que o site funcione sem interrupções nem erros, mas não respondemos pela sua indisponibilidade temporária nem pelo conteúdo de sites com ligação a partir dele.\n\n## Legislação aplicável\n\nAs relações com os utilizadores regem-se pela legislação espanhola."
+      },
+      "fr": {
+        "title": "Mentions légales",
+        "body": "## Titulaire du site\n\nConformément à l'art. 10 de la Loi 34/2002 (LSSI-CE) :\n\n- titulaire : [EMPRESA] ;\n- NIF : [NIF] ;\n- adresse : [DIRECCIÓN] ;\n- e-mail : [EMAIL] ;\n- téléphone : [TELÉFONO] ;\n- données d'immatriculation : [DATOS REGISTRALES] ;\n- agence de placement n° : [Nº AGENCIA DE COLOCACIÓN].\n\n## Objet\n\nCitobazar est une plateforme d'offres d'emploi et de services d'agence pour les personnes qui cherchent du travail en Espagne. Le site et les services de recherche d'emploi sont gratuits pour les candidats.\n\n## Conditions d'utilisation\n\nEn utilisant le site, vous vous engagez à ne pas l'utiliser à des fins illicites, à ne pas saisir de fausses données et à ne pas nuire à son fonctionnement. Les informations des offres sont fournies par les entreprises ; nous les vérifions, mais nous ne pouvons pas garantir que les conditions ne changeront pas.\n\n## Propriété intellectuelle\n\nLes textes, le design, le logo et les illustrations appartiennent à [EMPRESA] ou sont utilisés avec l'autorisation de leurs titulaires. Toute reproduction sans autorisation est interdite.\n\n## Responsabilité\n\nNous nous efforçons d'assurer le fonctionnement du site sans interruptions ni erreurs, mais nous ne sommes pas responsables de son indisponibilité temporaire ni du contenu des sites liés.\n\n## Législation applicable\n\nLes relations avec les utilisateurs sont régies par la législation espagnole."
+      },
+      "de": {
+        "title": "Impressum",
+        "body": "## Inhaber der Website\n\nGemäß Art. 10 des Gesetzes 34/2002 (LSSI-CE):\n\n- Inhaber: [EMPRESA];\n- NIF: [NIF];\n- Anschrift: [DIRECCIÓN];\n- E-Mail: [EMAIL];\n- Telefon: [TELÉFONO];\n- Registerangaben: [DATOS REGISTRALES];\n- Nr. der Arbeitsvermittlungsagentur: [Nº AGENCIA DE COLOCACIÓN].\n\n## Gegenstand\n\nCitobazar ist eine Plattform für Stellenangebote und Vermittlungsleistungen für Menschen, die Arbeit in Spanien suchen. Die Website und die Leistungen bei der Jobsuche sind für Bewerber kostenlos.\n\n## Nutzungsbedingungen\n\nMit der Nutzung der Website verpflichten Sie sich, sie nicht für rechtswidrige Zwecke zu nutzen, keine falschen Angaben zu machen und ihren Betrieb nicht zu beeinträchtigen. Die Informationen zu den Angeboten stammen von den Unternehmen; wir prüfen sie, können aber nicht garantieren, dass sich die Bedingungen nicht ändern.\n\n## Geistiges Eigentum\n\nTexte, Design, Logo und Illustrationen gehören [EMPRESA] oder werden mit Genehmigung ihrer Inhaber verwendet. Eine Vervielfältigung ohne Erlaubnis ist nicht gestattet.\n\n## Haftung\n\nWir bemühen uns, dass die Website ohne Unterbrechungen und Fehler funktioniert, haften jedoch nicht für vorübergehende Nichtverfügbarkeit oder für den Inhalt verlinkter Websites.\n\n## Anwendbares Recht\n\nDie Beziehungen zu den Nutzern unterliegen spanischem Recht."
       }
     },
     "cookies": {
@@ -285,6 +633,18 @@
       "es": {
         "title": "Política de cookies",
         "body": "## Qué son\n\nLas cookies y el almacenamiento del navegador son pequeños registros que el sitio guarda en tu dispositivo para recordar ajustes.\n\n## Qué usa Citobazar\n\n- NEXT_LOCALE (cookie) — recuerda el idioma del sitio; 1 año; técnica;\n- bz_v, bz_s, bz_attr (almacenamiento del navegador) — estadística anónima de visitas y el enlace por el que llegaste; hasta 30 días para el origen;\n- bazarcito:favorites, bazarcito:applied (almacenamiento del navegador) — ofertas guardadas y marcas de «solicitud enviada»; hasta que las borres;\n- bazarcito:contact (almacenamiento del navegador) — tu nombre y teléfono para enviar la siguiente solicitud en un clic; el botón «No soy yo» del formulario los borra.\n- bazarcito:chat, bazarcito:chat-seen (almacenamiento del navegador) — tu conversación con un gestor en el chat de la web, para que las respuestas te lleguen a ti; hasta que las borres.\n\nNo usamos cookies publicitarias de terceros ni compartimos la estadística con Google u otros servicios de analítica.\n\n## Cómo gestionarlas\n\nPuedes borrar las cookies y los datos del sitio en los ajustes del navegador. El sitio seguirá funcionando, pero olvidará el idioma, las ofertas guardadas y los datos guardados."
+      },
+      "pt": {
+        "title": "Política de cookies",
+        "body": "## O que são\n\nAs cookies e o armazenamento do navegador são pequenos registos que o site guarda no seu dispositivo para memorizar definições.\n\n## O que o Citobazar usa\n\n- NEXT_LOCALE (cookie) — memoriza o idioma do site; 1 ano; técnica;\n- bz_v, bz_s, bz_attr (armazenamento do navegador) — estatística anónima de visitas e o link pelo qual chegou; até 30 dias para a origem;\n- bazarcito:favorites, bazarcito:applied (armazenamento do navegador) — ofertas guardadas e marcas de «candidatura enviada»; até que as apague;\n- bazarcito:contact (armazenamento do navegador) — o seu nome e telefone para enviar a candidatura seguinte com um clique; o botão «Não sou eu» do formulário apaga-os.\n- bazarcito:chat, bazarcito:chat-seen (armazenamento do navegador) — a sua conversa com um gestor no chat do site, para que as respostas cheguem até si; até que as apague.\n\nNão usamos cookies publicitárias de terceiros nem partilhamos a estatística com a Google ou outros serviços de análise.\n\n## Como geri-las\n\nPode apagar as cookies e os dados do site nas definições do navegador. O site continuará a funcionar, mas esquecerá o idioma, as ofertas guardadas e os dados guardados."
+      },
+      "fr": {
+        "title": "Politique de cookies",
+        "body": "## Qu'est-ce que c'est\n\nLes cookies et le stockage du navigateur sont de petits enregistrements que le site conserve sur votre appareil pour mémoriser des réglages.\n\n## Ce qu'utilise Citobazar\n\n- NEXT_LOCALE (cookie) — mémorise la langue du site ; 1 an ; technique ;\n- bz_v, bz_s, bz_attr (stockage du navigateur) — statistiques anonymes de visites et lien par lequel vous êtes arrivé ; jusqu'à 30 jours pour la provenance ;\n- bazarcito:favorites, bazarcito:applied (stockage du navigateur) — offres enregistrées et marques « demande envoyée » ; jusqu'à ce que vous les supprimiez ;\n- bazarcito:contact (stockage du navigateur) — votre nom et votre téléphone pour envoyer la demande suivante en un clic ; le bouton « Ce n'est pas moi » du formulaire les supprime.\n- bazarcito:chat, bazarcito:chat-seen (stockage du navigateur) — votre conversation avec un conseiller dans le chat du site, pour que les réponses vous parviennent ; jusqu'à ce que vous les supprimiez.\n\nNous n'utilisons pas de cookies publicitaires tiers et ne partageons pas les statistiques avec Google ni d'autres services d'analyse.\n\n## Comment les gérer\n\nVous pouvez supprimer les cookies et les données du site dans les réglages du navigateur. Le site continuera de fonctionner, mais il oubliera la langue, les offres enregistrées et les données enregistrées."
+      },
+      "de": {
+        "title": "Cookie-Richtlinie",
+        "body": "## Was sie sind\n\nCookies und der Browserspeicher sind kleine Einträge, die die Website auf Ihrem Gerät speichert, um sich Einstellungen zu merken.\n\n## Was Citobazar verwendet\n\n- NEXT_LOCALE (Cookie) — merkt sich die Sprache der Website; 1 Jahr; technisch notwendig;\n- bz_v, bz_s, bz_attr (Browserspeicher) — anonyme Besuchsstatistik und der Link, über den Sie gekommen sind; bis zu 30 Tage für die Herkunft;\n- bazarcito:favorites, bazarcito:applied (Browserspeicher) — gespeicherte Angebote und Markierungen „Anfrage gesendet“; bis Sie sie löschen;\n- bazarcito:contact (Browserspeicher) — Ihr Name und Ihre Telefonnummer, damit Sie die nächste Anfrage mit einem Klick senden können; die Schaltfläche „Das bin ich nicht“ im Formular löscht sie.\n- bazarcito:chat, bazarcito:chat-seen (Browserspeicher) — Ihr Gespräch mit einem Betreuer im Chat der Website, damit die Antworten Sie erreichen; bis Sie sie löschen.\n\nWir verwenden keine Werbe-Cookies von Drittanbietern und teilen die Statistik nicht mit Google oder anderen Analysediensten.\n\n## Wie Sie sie verwalten\n\nSie können Cookies und Websitedaten in den Einstellungen Ihres Browsers löschen. Die Website funktioniert weiterhin, vergisst aber die Sprache, die gespeicherten Angebote und die gespeicherten Daten."
       }
     }
   },
