@@ -110,7 +110,7 @@ export function Chats({ initial }: { initial: Chat[] }) {
                   <strong>{open.other_name}</strong>
                   <div className="muted small">
                     {open.listing_path ? (
-                      <Link href={prefixed(locale, open.listing_path)} className="listing-link">
+                      <Link href={prefixed(locale, open.listing_path)} className="text-link">
                         {open.listing_title}
                       </Link>
                     ) : (

@@ -288,7 +288,7 @@ export async function ListingPage({ locale, resolved }: { locale: Locale; resolv
               <TrackListingView listingId={listing.id} />
               {listing.seller && (
                 <p className="seller-line">
-                  <Link href={sellerPath(locale, listing.seller.id)} className="listing-link">
+                  <Link href={sellerPath(locale, listing.seller.id)} className="text-link">
                     {listing.seller.name}
                   </Link>
                   {listing.seller.rating !== null ? (

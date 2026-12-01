@@ -8,7 +8,7 @@ import { AdCard } from "@/components/home/AdCard";
 import { CompanyContactButton } from "@/components/companies/CompanyContactButton";
 import type { Locale } from "@/i18n/routing";
 import { ApiError, apiFetch } from "@/lib/api";
-import { companyPath } from "@/lib/routes";
+import { companyPath, sellerPath } from "@/lib/routes";
 import { absoluteUrl, jsonLd } from "@/lib/seo";
 import type { CompanyPageData } from "@/lib/types";
 
@@ -138,7 +138,7 @@ export async function CompanyPage({ locale, slug }: { locale: Locale; slug: stri
               </ul>
             )}
             <p className="muted small">
-              <Link href={`/${locale === "uk" ? "ua" : locale}/prodavets/${firm.owner_id}`} className="listing-link">
+              <Link href={sellerPath(locale, firm.owner_id)} className="text-link">
                 {t("allAboutSeller")}
               </Link>
             </p>

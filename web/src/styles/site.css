@@ -1132,6 +1132,13 @@
   inset: 0;
   border-radius: inherit;
 }
+/* a link inside running text or a side box; .listing-link above is only for a whole clickable card */
+.text-link {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 .listing-link:focus-visible {
   outline: none;
 }
