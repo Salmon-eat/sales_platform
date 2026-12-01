@@ -515,7 +515,15 @@ export type QuestionPreset = { key: string; text: string };
 /** A question on the job page, in the visitor's language. */
 export type ListingQuestion = { key: string; text: string; options: { value: string; label: string }[] };
 
+/** apply: the application form (a vacancy the agency handles); contact: the seller's contacts */
+export type VisitorAction = "apply" | "contact";
+/** a way to reach whoever is behind an ad; "agency" = the site's own contact page */
+export type ContactWay = "phone" | "whatsapp" | "telegram" | "email" | "chat" | "agency";
+
 export type ListingDetail = ListingCard & {
+  action: VisitorAction;
+  /** only the ways the ad really has: the page never shows a button that leads nowhere */
+  contact_ways: ContactWay[];
   /** optional questions to the candidate, answered in the application form */
   questions: ListingQuestion[];
   description: string;

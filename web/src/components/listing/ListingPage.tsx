@@ -76,12 +76,14 @@ export async function ListingPage({ locale, resolved }: { locale: Locale; resolv
   const tsel = await getTranslations("seller");
   const options = await getApplicationOptions(locale);
   const closed = listing.state !== "active";
-  // an ad somebody posted about their own thing: contacts and a chat, not an application form
-  const fromPerson = listing.source === "private";
+  // the API decides: a vacancy the agency handles gets the application form, everything else contacts
+  const applies = listing.action === "apply";
+  // nothing to reach: the side box explains it, so there is no button that jumps to it
+  const reachable = applies || listing.contact_ways.length > 0;
   const seller = sellerKind(listing);
   const account = await getAccount();
   // for a vacancy: the CV in the account, so answering is one press
-  const resume = !fromPerson && account ? await getResume(locale) : null;
+  const resume = applies && account ? await getResume(locale) : null;
   const where = place(listing, t("spainWide"));
   const salary = salaryText(listing, locale, tl);
   // outside jobs the number people look for is the price, not a salary
@@ -204,9 +206,9 @@ export async function ListingPage({ locale, resolved }: { locale: Locale; resolv
             <FavoriteButton id={listing.id} withLabel />
           </div>
           {/* narrow screens: the form is below the description, this takes the person there */}
-          {!closed && (
+          {!closed && reachable && (
             <a href="#apply" className="btn btn--primary btn--lg listing-apply-jump">
-              {fromPerson ? tsel("contactJump") : tl("apply")}
+              {applies ? tl("apply") : tsel("contactJump")}
             </a>
           )}
         </div>
@@ -283,7 +285,7 @@ export async function ListingPage({ locale, resolved }: { locale: Locale; resolv
         </article>
 
         <aside className="listing-aside" id="apply">
-          {!closed && fromPerson && (
+          {!closed && !applies && (
             <>
               <TrackListingView listingId={listing.id} />
               {listing.seller && (
@@ -304,13 +306,15 @@ export async function ListingPage({ locale, resolved }: { locale: Locale; resolv
               )}
               <SellerContact
                 listingId={listing.id}
+                ways={listing.contact_ways}
+                agencyHref={localizedPath(locale, { type: "static", key: "contact" })}
                 signedIn={Boolean(account)}
                 loginHref={localizedPath(locale, { type: "static", key: "login" })}
                 chatsHref={`${localizedPath(locale, { type: "static", key: "account" })}?tab=chats`}
               />
             </>
           )}
-          {!closed && !fromPerson && (
+          {!closed && applies && (
             <>
               <AppliedNotice id={listing.id} />
               <TrackListingView listingId={listing.id} />

@@ -1,6 +1,6 @@
 "use client";
 
-import { MessageSquare, Phone, Send } from "lucide-react";
+import { Mail, MessageSquare, Phone, Send } from "lucide-react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, useState } from "react";
@@ -8,10 +8,16 @@ import { type FormEvent, useState } from "react";
 import { writeToSeller } from "@/app/[locale]/chat-actions";
 import { asLocale } from "@/i18n/routing";
 import { track } from "@/lib/analytics";
-import type { SellerContact as Contact } from "@/lib/types";
+import type { ContactWay, SellerContact as Contact } from "@/lib/types";
+
+/** ways that are handed over by "show the contacts" (the chat and the agency page need no reveal) */
+const REVEALED: ContactWay[] = ["phone", "whatsapp", "telegram", "email"];
 
 type Props = {
   listingId: number;
+  ways: ContactWay[];
+  /** the site's contact page, for an ad the team posted without contacts of its own */
+  agencyHref: string;
   signedIn: boolean;
   /** where to send a guest who wants to write to the seller */
   loginHref: string;
@@ -22,7 +28,7 @@ type Props = {
  * How a buyer reaches the seller: the number is not in the page, it is asked for on a press, and the
  * message goes through the site so neither side has to give out an address to start talking.
  */
-export function SellerContact({ listingId, signedIn, loginHref, chatsHref }: Props) {
+export function SellerContact({ listingId, ways, agencyHref, signedIn, loginHref, chatsHref }: Props) {
   const t = useTranslations("seller");
   const locale = asLocale(useLocale());
   const [contact, setContact] = useState<Contact | null>(null);
@@ -59,17 +65,41 @@ export function SellerContact({ listingId, signedIn, loginHref, chatsHref }: Pro
   }
 
   const phone = contact?.phone ?? null;
+  const revealable = ways.some((way) => REVEALED.includes(way));
+
+  if (ways.length === 0) {
+    return (
+      <div className="seller-box">
+        <h2>{t("title")}</h2>
+        <p className="muted">{t("noContacts")}</p>
+      </div>
+    );
+  }
+
+  if (ways.includes("agency")) {
+    return (
+      <div className="seller-box">
+        <h2>{t("title")}</h2>
+        <p className="muted small">{t("agencyText")}</p>
+        <Link href={agencyHref} className="btn btn--primary btn--lg btn--block">
+          <MessageSquare size={16} aria-hidden /> {t("agencyButton")}
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <div className="seller-box">
       <h2>{t("title")}</h2>
 
-      {phone ? (
+      {!revealable ? null : contact ? (
         <>
-          <a href={`tel:${phone.replace(/\s/g, "")}`} className="btn btn--primary btn--lg btn--block">
-            <Phone size={16} aria-hidden /> {phone}
-          </a>
-          {contact?.whatsapp && (
+          {phone && (
+            <a href={`tel:${phone.replace(/\s/g, "")}`} className="btn btn--primary btn--lg btn--block">
+              <Phone size={16} aria-hidden /> {phone}
+            </a>
+          )}
+          {contact.whatsapp && (
             <a
               className="btn btn--outline btn--block"
               href={`https://wa.me/${contact.whatsapp.replace(/\D/g, "")}`}
@@ -87,6 +117,11 @@ export function SellerContact({ listingId, signedIn, loginHref, chatsHref }: Pro
               <Send size={15} aria-hidden /> Telegram
             </a>
           )}
+          {contact.email && (
+            <a className="btn btn--outline btn--block" href={`mailto:${contact.email}`}>
+              <Mail size={15} aria-hidden /> {contact.email}
+            </a>
+          )}
         </>
       ) : (
         <button
@@ -95,41 +130,43 @@ export function SellerContact({ listingId, signedIn, loginHref, chatsHref }: Pro
           onClick={showPhone}
           disabled={loading}
         >
-          <Phone size={16} aria-hidden /> {loading ? t("showing") : t("showPhone")}
+          <Phone size={16} aria-hidden />{" "}
+          {loading ? t("showing") : t(ways.includes("phone") ? "showPhone" : "showContacts")}
         </button>
       )}
-      {contact && !contact.phone && <p className="muted small">{t("noPhone")}</p>}
 
-      <div className="seller-box__chat">
-        <h3>
-          <MessageSquare size={15} aria-hidden /> {t("writeTitle")}
-        </h3>
-        {!signedIn ? (
-          <>
-            <p className="muted small">{t("signInToWrite")}</p>
-            <Link href={loginHref} className="btn btn--outline btn--block">
-              {t("signIn")}
-            </Link>
-          </>
-        ) : sent ? (
-          <>
-            <p className="notice notice--ok">{t("sent")}</p>
-            <Link href={chatsHref} className="btn btn--outline btn--block">
-              {t("toChats")}
-            </Link>
-          </>
-        ) : (
-          <form onSubmit={send} className="seller-box__form">
-            <label className="field">
-              <span className="sr-only">{t("writeTitle")}</span>
-              <textarea name="text" rows={3} maxLength={2000} required placeholder={t("placeholder")} />
-            </label>
-            <button type="submit" className="btn btn--primary btn--block" disabled={busy}>
-              {busy ? t("sending") : t("send")}
-            </button>
-          </form>
-        )}
-      </div>
+      {ways.includes("chat") && (
+        <div className="seller-box__chat">
+          <h3>
+            <MessageSquare size={15} aria-hidden /> {t("writeTitle")}
+          </h3>
+          {!signedIn ? (
+            <>
+              <p className="muted small">{t("signInToWrite")}</p>
+              <Link href={loginHref} className="btn btn--outline btn--block">
+                {t("signIn")}
+              </Link>
+            </>
+          ) : sent ? (
+            <>
+              <p className="notice notice--ok">{t("sent")}</p>
+              <Link href={chatsHref} className="btn btn--outline btn--block">
+                {t("toChats")}
+              </Link>
+            </>
+          ) : (
+            <form onSubmit={send} className="seller-box__form">
+              <label className="field">
+                <span className="sr-only">{t("writeTitle")}</span>
+                <textarea name="text" rows={3} maxLength={2000} required placeholder={t("placeholder")} />
+              </label>
+              <button type="submit" className="btn btn--primary btn--block" disabled={busy}>
+                {busy ? t("sending") : t("send")}
+              </button>
+            </form>
+          )}
+        </div>
+      )}
 
       {error && (
         <p className="form-error" role="alert">

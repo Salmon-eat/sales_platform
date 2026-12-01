@@ -18,6 +18,7 @@ from app.models import Conversation, ConversationMessage, Listing, Section, User
 from app.schemas.chat import ChatItem, ChatOut, MessageOut
 from app.seo.paths import listing_path
 from app.services import photos as photo_files
+from app.services.listing_contact import can_chat
 
 # conversations only about ads that have been published (no draft, pending or rejected ones)
 OPEN_STATUSES = ("active", "paused", "expired", "closed")
@@ -39,8 +40,9 @@ async def start(session: AsyncSession, user: User, listing_id: int, text: str) -
     listing = await session.get(Listing, listing_id)
     if listing is None or listing.status not in OPEN_STATUSES:
         raise _not_found()
-    if listing.owner_id is None:
-        # an agency listing: the application form is the way to answer it, not a private chat
+    owner = await session.get(User, listing.owner_id) if listing.owner_id else None
+    if not can_chat(owner):
+        # nobody's account behind the ad (the agency's own, or a deleted one): there is no one to write to
         raise HTTPException(status.HTTP_409_CONFLICT, "no_chat_for_this_ad")
     if listing.owner_id == user.id:
         raise HTTPException(status.HTTP_409_CONFLICT, "own_listing")

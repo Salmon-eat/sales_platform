@@ -72,10 +72,19 @@ class SellerBrief(BaseModel):
     reviews_count: int
 
 
+# what the listing page offers (app.services.listing_contact decides)
+Action = Literal["apply", "contact"]
+Way = Literal["phone", "whatsapp", "telegram", "email", "chat", "agency"]
+
+
 class ListingDetail(ListingCard):
     description: str
     photos: list[ListingPhotoOut] = Field(default_factory=list)
     seller: SellerBrief | None = None
+    action: Action = Field(description="apply: the application form; contact: the seller's contacts")
+    contact_ways: list[Way] = Field(
+        default_factory=list, description="the contacts the ad really has (values come from /contact)"
+    )
     requirements: str | None
     conditions: str | None
     original_lang: str

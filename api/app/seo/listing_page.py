@@ -21,6 +21,7 @@ from app.seo.rules import closed_state
 from app.services import photos as photo_files
 from app.services import questions, reviews
 from app.services.attributes import attribute_definitions
+from app.services.listing_contact import can_chat, contact_ways, listing_action
 from app.services.listings import public_cards
 
 SIMILAR = 6
@@ -128,9 +129,9 @@ async def build_listing_detail(session: AsyncSession, listing: Listing, lang: st
     similar = await public_cards(session, await similar_listings(session, listing), lang)
 
     seller = None
-    if listing.owner_id:
-        owner = await session.get(User, listing.owner_id)
-        if owner is not None and owner.is_active and owner.deleted_at is None:
+    owner = await session.get(User, listing.owner_id) if listing.owner_id else None
+    if owner is not None:
+        if can_chat(owner):
             average, count = await reviews.rating_of(session, owner.id)
             seller = SellerBrief(
                 id=owner.id,
@@ -142,6 +143,8 @@ async def build_listing_detail(session: AsyncSession, listing: Listing, lang: st
         **card.model_dump(),
         description=text.description,
         seller=seller,
+        action=listing_action(listing, section.key),
+        contact_ways=contact_ways(listing, section.key, owner),
         photos=[
             ListingPhotoOut(
                 path=photo.path,
