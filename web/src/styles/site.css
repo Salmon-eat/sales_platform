@@ -3772,6 +3772,8 @@ button.contact-channel {
   vertical-align: middle;
 }
 .bottom-nav-help {
+  /* a button gets the browser's side padding; the links next to it have none */
+  padding: 0;
   border: 0;
   background: transparent;
   font: inherit;
