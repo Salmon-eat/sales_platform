@@ -13,6 +13,8 @@ from app.schemas.pages import Action, Way
 from app.search.params import JOBS_SECTION
 
 CONTACT_FIELDS: tuple[Way, ...] = ("phone", "whatsapp", "telegram", "email")
+# an ad that is sold, expired or taken down hands out no contacts any more
+CONTACT_STATUSES = ("active", "paused")
 
 
 def listing_action(listing: Listing, section_key: str) -> Action:
@@ -31,7 +33,7 @@ def contact_ways(listing: Listing, section_key: str, owner: User | None) -> list
     An ad the team posted without contacts of its own is answered by the team: "agency" sends the visitor
     to the site's contact page. An ad whose owner left no contacts and closed the account offers nothing,
     and the page says so instead of showing a button that leads nowhere."""
-    if listing_action(listing, section_key) != "contact":
+    if listing.status not in CONTACT_STATUSES or listing_action(listing, section_key) != "contact":
         return []
     given = listing.contact or {}
     ways: list[Way] = [field for field in CONTACT_FIELDS if given.get(field)]
