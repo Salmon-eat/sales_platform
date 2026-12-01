@@ -22,6 +22,7 @@ from app.importers.locations import import_locations
 from app.importers.taxonomy import seed_taxonomy
 from app.importers.top_demo import seed_demo_top
 from app.models import User, UserRole
+from app.models.i18n import LANGS
 from app.search.spelling import refresh as refresh_search_words
 from app.seo.counts import recount_seo_pages
 from app.services.cache import bump_cache_version
@@ -76,9 +77,9 @@ async def import_locations_cmd(download: bool) -> None:
         for item in items[:40]:
             print(f"  {item}")
 
-    print("top municipalities (check uk/ru names):")
+    print("top municipalities (check the names in every language):")
     for row in report.top:
-        names = " | ".join(f"{lang}={row.names.get(lang, '—')}" for lang in ("es", "en", "uk", "ru"))
+        names = " | ".join(f"{lang}={row.names.get(lang, '—')}" for lang in LANGS)
         print(f"  {row.ine_code} {row.slug:<28} {row.population or 0:>8}  {names}")
 
 

@@ -5,6 +5,8 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field, field_validator
 
+from app.models.i18n import Lang
+
 EventType = Literal[
     "page_view", "page_leave", "listing_view", "apply_open", "apply_sent", "search", "contact_click"
 ]
@@ -44,7 +46,7 @@ class EventIn(BaseModel):
 class EventsIn(BaseModel):
     visitor: str = Field(pattern=_ID)
     session: str = Field(pattern=_ID)
-    lang: Literal["es", "en", "uk", "ru"] | None = None
+    lang: Lang | None = None
     source: str = Field("direct", max_length=40)
     campaign: str | None = Field(None, max_length=60)
     mobile: bool | None = Field(None, description="viewport width < 768 px")

@@ -6,6 +6,7 @@ from typing import Literal
 from pydantic import BaseModel, EmailStr, Field, field_validator
 
 from app.models.company import MAX_ABOUT, MAX_CATEGORIES
+from app.models.i18n import Lang
 from app.schemas.application import normalize_phone
 
 CompanyStatus = Literal["draft", "pending", "active", "rejected", "hidden"]
@@ -13,7 +14,7 @@ CompanyStatus = Literal["draft", "pending", "active", "rejected", "hidden"]
 
 class CompanyIn(BaseModel):
     name: str = Field(min_length=2, max_length=120)
-    lang: Literal["es", "en", "uk", "ru"] = "es"
+    lang: Lang = "es"
     about: str = Field("", max_length=MAX_ABOUT)
     city_id: int | None = None
     address: str | None = Field(None, max_length=200)
