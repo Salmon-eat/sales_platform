@@ -19,6 +19,7 @@ import { getAccount } from "@/lib/account";
 import { ApiError, getListingDetail } from "@/lib/api";
 import { getApplicationOptions } from "@/lib/application-options";
 import { formatEuro } from "@/lib/listing-format";
+import { sellerKind } from "@/lib/sections";
 import { localizedPath, prefixed, sellerPath } from "@/lib/routes";
 import { absoluteUrl, apiAlternates, jsonLd, localePathMeta } from "@/lib/seo";
 import { TELEGRAM_URL } from "@/lib/telegram";
@@ -77,6 +78,7 @@ export async function ListingPage({ locale, resolved }: { locale: Locale; resolv
   const closed = listing.state !== "active";
   // an ad somebody posted about their own thing: contacts and a chat, not an application form
   const fromPerson = listing.source === "private";
+  const seller = sellerKind(listing);
   const account = await getAccount();
   // for a vacancy: the CV in the account, so answering is one press
   const resume = !fromPerson && account ? await getResume(locale) : null;
@@ -232,7 +234,11 @@ export async function ListingPage({ locale, resolved }: { locale: Locale; resolv
             </div>
             <ul className="tag-list">
               {listing.is_urgent && <li className="tag-pill tag-pill--accent">{tl("urgent")}</li>}
-              {listing.source === "employer" && <li className="tag-pill">{t("directEmployer")}</li>}
+              {seller ? (
+                <li className="tag-pill">{ts(`seller_${seller}`)}</li>
+              ) : (
+                listing.source === "employer" && <li className="tag-pill">{t("directEmployer")}</li>
+              )}
               {listing.housing && <li className="tag-pill tag-pill--ok">{ts("housing")}</li>}
               {listing.no_language && <li className="tag-pill">{ts("no_language")}</li>}
               {listing.no_experience && <li className="tag-pill">{ts("no_experience")}</li>}

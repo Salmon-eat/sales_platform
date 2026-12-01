@@ -250,6 +250,7 @@ class ListingCard(BaseModel):
     no_experience: bool
     source: Source
     employer_name: str | None = Field(description="null for agency listings")
+    professional: bool = Field(False, description="sold by a business, not a private person")
     is_urgent: bool
     is_pinned: bool
     published_at: datetime | None

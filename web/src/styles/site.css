@@ -1756,6 +1756,14 @@
   color: var(--muted);
   font-size: 13px;
 }
+/* who sells: a small word in front of the place, not a coloured badge, so paid marks stay the loud ones */
+.ad-seller {
+  margin-right: 6px;
+  font-weight: 600;
+}
+.ad-seller--pro {
+  color: var(--text);
+}
 .home-cta {
   display: grid;
   grid-template-columns: auto 1fr auto;

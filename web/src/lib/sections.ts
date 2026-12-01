@@ -5,6 +5,13 @@ export const JOBS_SECTION = "empleo";
 
 export const isJobsSection = (key: string | null | undefined): boolean => key === JOBS_SECTION;
 
+/** "Business" or "private person" for a thing on sale (the search filter of the same name); a job always
+ * has an employer behind it, so it shows neither. */
+export function sellerKind(listing: { section_key: string; professional: boolean }): "pro" | "private" | null {
+  if (isJobsSection(listing.section_key)) return null;
+  return listing.professional ? "pro" : "private";
+}
+
 /** A filter as it sits in the address: its key and one value ("housing", "1"; "schedule", "part"). */
 export type FilterChoice = [key: string, value: string];
 

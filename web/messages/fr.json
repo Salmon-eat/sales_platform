@@ -310,7 +310,10 @@
     "submit": "Rechercher",
     "where": "Où",
     "showMore": "Afficher {count} de plus",
-    "correctedTo": "Résultats pour « {used} » au lieu de « {typed} »."
+    "correctedTo": "Résultats pour « {used} » au lieu de « {typed} ».",
+    "seller": "Vendeur",
+    "seller_pro": "Professionnel",
+    "seller_private": "Particulier"
   },
   "seo": {
     "whereSpain": "Espagne",

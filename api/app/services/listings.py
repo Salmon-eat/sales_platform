@@ -19,6 +19,7 @@ from app.models import (
     UserRole,
 )
 from app.models.i18n import LANGS, tr
+from app.models.listing import professional_seller
 from app.schemas.listing import (
     AdminListingDetail,
     AdminListingItem,
@@ -367,6 +368,13 @@ async def _first_photos(session: AsyncSession, ids: list[int]) -> dict[int, str]
     return first
 
 
+async def _professional(session: AsyncSession, ids: list[int]) -> set[int]:
+    """Which of these listings a business sells: one query for the whole page of cards."""
+    if not ids:
+        return set()
+    return set(await session.scalars(select(Listing.id).where(Listing.id.in_(ids), professional_seller())))
+
+
 async def public_cards(session: AsyncSession, listings: list[Listing], lang: str) -> list[ListingCard]:
     categories = await _categories(session, {item.category_id for item in listings})
     locations = await _location_briefs(
@@ -376,6 +384,7 @@ async def public_cards(session: AsyncSession, listings: list[Listing], lang: str
     # the whole dictionary is small (tens of rows): one query for all cards
     definitions = (await session.scalars(select(AttributeDefinition))).all()
     photos = await _first_photos(session, [item.id for item in listings])
+    professional = await _professional(session, [item.id for item in listings])
     now = datetime.now(UTC)
     cards = []
     for item in listings:
@@ -413,6 +422,7 @@ async def public_cards(session: AsyncSession, listings: list[Listing], lang: str
                 no_experience=item.no_experience,
                 source=item.source,
                 employer_name=item.employer_name,
+                professional=item.id in professional,
                 is_urgent=item.is_urgent,
                 is_pinned=item.is_pinned,
                 published_at=item.published_at,

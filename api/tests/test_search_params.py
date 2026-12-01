@@ -116,3 +116,12 @@ def test_a_word_typed_on_two_keyboards() -> None:
     assert one_alphabet("диван") is None  # one alphabet already
     assert one_alphabet("bmw") is None
     assert one_alphabet("iphone") is None
+
+
+def test_seller_filter_only_where_things_are_sold() -> None:
+    things = SectionRules.for_section("motor")
+    assert canonical_query(parse_filters({"seller": ["private"]}, rules=things)) == "seller=private"
+    assert parse_filters({"seller": ["robot"]}, rules=things).seller is None
+    # a job always has an employer: the filter is dropped there
+    jobs = SectionRules.for_section("empleo")
+    assert parse_filters({"seller": ["pro"]}, rules=jobs).seller is None

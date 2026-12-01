@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { useAdPrice, useCardBasics } from "@/components/home/card-basics";
+import { SellerWord } from "@/components/home/SellerWord";
 import { FavoriteButton } from "@/components/saved/FavoriteButton";
 import type { Locale } from "@/i18n/routing";
 import { ago } from "@/lib/listing-format";
@@ -64,6 +65,7 @@ export function AdRow({ listing, locale, note }: { listing: Card; locale: Locale
           </ul>
         )}
         <p className="ad-row__meta">
+          <SellerWord listing={listing} />
           {[place, ago(listing.published_at, locale)].filter(Boolean).join(" · ")}
         </p>
         {note && <p className="listing-note">{note}</p>}

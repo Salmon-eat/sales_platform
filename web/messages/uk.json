@@ -310,7 +310,10 @@
     "submit": "Шукати",
     "where": "Де шукати",
     "showMore": "Показати ще {count}",
-    "correctedTo": "Показуємо результати для «{used}» замість «{typed}»."
+    "correctedTo": "Показуємо результати для «{used}» замість «{typed}».",
+    "seller": "Продавець",
+    "seller_pro": "Компанія",
+    "seller_private": "Приватна особа"
   },
   "seo": {
     "whereSpain": "Іспанія",

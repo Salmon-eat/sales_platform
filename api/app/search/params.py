@@ -9,6 +9,7 @@ from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from urllib.parse import quote
 
+from app.models.listing import SELLERS
 from app.search.text import normalize
 
 BOOL_KEYS = ("housing", "no_experience", "no_language")
@@ -66,6 +67,7 @@ class Filters:
     contract: tuple[str, ...] = ()
     posted: str | None = None
     radius: int | None = None
+    seller: str | None = None  # "pro" | "private": who sells, in every section
     attrs: dict[str, tuple[str, ...] | bool] = field(default_factory=dict)
     # "from–to" filters: "price" and the number attributes as "a.year", "a.km"
     ranges: dict[str, Range] = field(default_factory=dict)
@@ -148,6 +150,9 @@ def parse_filters(
         f.contract = tuple(sorted({v for v in _values(raw.get("contract")) if v in CONTRACTS}))
     if (vals := _values(raw.get("posted"))) and vals[0] in POSTED_DAYS:
         f.posted = vals[0]
+    # a business or a private person sells things; a job always has an employer behind it
+    if rules.price and (vals := _values(raw.get("seller"))) and vals[0] in SELLERS:
+        f.seller = vals[0]
     if (
         radius_allowed
         and (vals := _values(raw.get("radius")))
@@ -194,6 +199,8 @@ def canonical_query(f: Filters) -> str:
         pairs.append(("posted", f.posted))
     if f.radius:
         pairs.append(("radius", str(f.radius)))
+    if f.seller:
+        pairs.append(("seller", f.seller))
     if f.salary_min:
         pairs.append(("salary_min", str(f.salary_min)))
     pairs += [(key, range_text(value)) for key, value in f.ranges.items()]

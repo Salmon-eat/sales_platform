@@ -36,7 +36,7 @@ import { FiltersSheet } from "./FiltersSheet";
 import { QuickFilters } from "./QuickFilters";
 import { SearchBox } from "./SearchBox";
 
-const TIER2_CHIP_KEYS = ["no_language", "no_experience", "salary_min", "schedule", "contract", "posted", "radius"];
+const TIER2_CHIP_KEYS = ["no_language", "no_experience", "salary_min", "schedule", "contract", "seller", "posted", "radius"];
 
 function stateOf(resolved: ResolveOut): ListState {
   return {

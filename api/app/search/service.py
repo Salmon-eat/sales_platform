@@ -47,7 +47,7 @@ from app.services.cache import cached
 from app.services.listings import public_cards
 
 MULTI_GROUPS = {"schedule", "contract"}
-SINGLE_GROUPS = {"posted", "salary_min", "radius"}
+SINGLE_GROUPS = {"posted", "salary_min", "radius", "seller"}
 # below this many results, retry with the spelling corrected
 POOR_RESULT = 5
 
@@ -210,7 +210,7 @@ def _facet_groups(
 ) -> list[FacetGroup]:
     groups: list[FacetGroup] = []
     # radius is back in client spec 2.0 §5; the backend only counts it when a municipality is chosen
-    order = [*BOOL_KEYS, "salary_min", "schedule", "contract", "posted", "radius"]
+    order = [*BOOL_KEYS, "salary_min", "schedule", "contract", "seller", "posted", "radius"]
     for key in order:
         if key in facets.groups:
             kind = "bool" if key in BOOL_KEYS else "multi" if key in MULTI_GROUPS else "single"

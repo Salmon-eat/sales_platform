@@ -2,11 +2,23 @@ from datetime import date, datetime
 from typing import Any
 
 from geoalchemy2 import Geography
-from sqlalchemy import Date, DateTime, ForeignKey, SmallInteger, String, Text, func
+from sqlalchemy import (
+    ColumnElement,
+    Date,
+    DateTime,
+    ForeignKey,
+    SmallInteger,
+    String,
+    Text,
+    func,
+    or_,
+    select,
+)
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base, TimestampMixin
+from app.models.company import Company
 
 # a visitor's ad goes draft -> pending (waiting for a manager) -> active or rejected
 LISTING_STATUSES = ("draft", "pending", "active", "paused", "expired", "closed", "rejected")
@@ -20,6 +32,8 @@ CONTRACTS = ("indefinido", "temporal", "fijo_discontinuo")
 # private: posted by a visitor about their own thing, not by a company
 SOURCES = ("agency", "partner", "employer", "private")
 LOCATION_SCOPES = ("local", "spain_wide")
+# who sells, as buyers filter it: a business or a private person (spec §5)
+SELLERS = ("pro", "private")
 
 
 class Listing(TimestampMixin, Base):
@@ -123,3 +137,11 @@ class ListingTranslation(TimestampMixin, Base):
     # without the id; the public URL is /{lang}/{section}/oferta/{slug}-{id}
     slug: Mapped[str] = mapped_column(String(160))
     is_machine: Mapped[bool] = mapped_column(default=False, server_default="false")
+
+
+def professional_seller() -> ColumnElement[bool]:
+    """The one rule for "sold by a business": the team, a partner or an employer posted it, or the
+    visitor who posted it runs a firm in our directory. Cards, the listing page and the search filter
+    all use this, so the badge and the filter can never disagree."""
+    firms = select(Company.owner_id).where(Company.status == "active")
+    return or_(Listing.source != "private", Listing.owner_id.in_(firms))

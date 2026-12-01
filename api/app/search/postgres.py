@@ -10,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.types import Integer, Text
 
 from app.models import Listing, ListingSearch, Location
+from app.models.listing import SELLERS, professional_seller
 from app.search.backend import Bucket, FacetResult, Hit, PlaceRef, SearchPage, SearchQuery
 from app.search.params import (
     BOOL_KEYS,
@@ -102,6 +103,11 @@ def range_condition(group: str, bounds: Range) -> ColumnElement[bool]:
     return and_(*parts)
 
 
+def seller_condition(seller: str) -> ColumnElement[bool]:
+    pro = professional_seller()
+    return pro if seller == "pro" else ~pro
+
+
 def filter_groups(query: SearchQuery, f: Filters) -> dict[str, ColumnElement[bool]]:
     """Applied filters by group; AND between groups, OR inside a multi-value group (spec §5)."""
     groups: dict[str, ColumnElement[bool]] = {}
@@ -116,6 +122,8 @@ def filter_groups(query: SearchQuery, f: Filters) -> dict[str, ColumnElement[boo
         groups["contract"] = Listing.contract.in_(f.contract)
     if f.posted:
         groups["posted"] = Listing.published_at >= func.now() - timedelta(days=POSTED_DAYS[f.posted])
+    if f.seller:
+        groups["seller"] = seller_condition(f.seller)
     if query.place:
         groups["place"] = place_condition(query.place, f.radius)
     for key, value in f.attrs.items():
@@ -281,6 +289,9 @@ class PostgresSearchBackend:
                 columns.append(
                     ("salary_min", str(amount), counter("salary_min", Listing.salary_monthly_min >= amount))
                 )
+        if query.rules.price:
+            for value in SELLERS:
+                columns.append(("seller", value, counter("seller", seller_condition(value))))
         for value, days in POSTED_DAYS.items():
             cond = Listing.published_at >= func.now() - timedelta(days=days)
             columns.append(("posted", value, counter("posted", cond)))

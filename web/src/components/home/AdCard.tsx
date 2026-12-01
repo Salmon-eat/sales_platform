@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { useAdPrice, useCardBasics } from "@/components/home/card-basics";
+import { SellerWord } from "@/components/home/SellerWord";
 import { FavoriteButton } from "@/components/saved/FavoriteButton";
 import type { Locale } from "@/i18n/routing";
 import { ago } from "@/lib/listing-format";
@@ -65,7 +66,10 @@ export function AdCard({ listing, locale, showStatus = false }: Props) {
             {listing.title}
           </Link>
         </h3>
-        <p className="ad-card__meta">{[place, ago(listing.published_at, locale)].filter(Boolean).join(" · ")}</p>
+        <p className="ad-card__meta">
+          <SellerWord listing={listing} />
+          {[place, ago(listing.published_at, locale)].filter(Boolean).join(" · ")}
+        </p>
       </div>
     </article>
   );

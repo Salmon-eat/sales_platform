@@ -310,7 +310,10 @@
     "submit": "Найти",
     "where": "Где искать",
     "showMore": "Показать ещё {count}",
-    "correctedTo": "Показываем результаты для «{used}» вместо «{typed}»."
+    "correctedTo": "Показываем результаты для «{used}» вместо «{typed}».",
+    "seller": "Продавец",
+    "seller_pro": "Компания",
+    "seller_private": "Частное лицо"
   },
   "seo": {
     "whereSpain": "Испания",

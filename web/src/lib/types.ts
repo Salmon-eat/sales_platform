@@ -133,6 +133,8 @@ export type ListingCard = {
   source: "agency" | "partner" | "employer" | "private";
   /** null for agency listings */
   employer_name: string | null;
+  /** sold by a business, not a private person */
+  professional: boolean;
   is_urgent: boolean;
   is_pinned: boolean;
   published_at: string | null;
