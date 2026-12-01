@@ -14,7 +14,7 @@ import { SellerPage, sellerMetadata } from "@/components/seller/SellerPage";
 import { ServicePage, ServicesCatalog, servicesMetadata } from "@/components/services/ServicePages";
 import { asLocale, type Locale } from "@/i18n/routing";
 import { resolvePath } from "@/lib/api";
-import { type AppRoute, localizedPath, prefixed, resolveSegments } from "@/lib/routes";
+import { type AppRoute, localizedPath, prefixed, resolveSegments, safeNext } from "@/lib/routes";
 import type { RawSearchParams } from "@/lib/search-url";
 import { routeAlternates, routeRobots } from "@/lib/seo";
 import type { ResolveOut } from "@/lib/types";
@@ -110,7 +110,7 @@ export default async function ResolvedPage(props: Props) {
   if (route.type === "company") return <CompanyPage locale={locale} slug={route.slug} />;
   if (route.type === "agency") return <DriversPage locale={locale} />;
   if (route.type === "static") {
-    const { tab, edit } = await props.searchParams;
+    const { tab, edit, next } = await props.searchParams;
     return (
       <StaticPage
         locale={locale}
@@ -118,6 +118,7 @@ export default async function ResolvedPage(props: Props) {
         title={await routeTitle(locale, route)}
         tab={typeof tab === "string" ? tab : undefined}
         edit={typeof edit === "string" ? edit : undefined}
+        next={safeNext(next)}
       />
     );
   }

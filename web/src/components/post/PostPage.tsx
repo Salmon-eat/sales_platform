@@ -6,7 +6,7 @@ import { PageHero } from "@/components/content/PageHero";
 import type { Locale } from "@/i18n/routing";
 import { accountFetch, getAccount } from "@/lib/account";
 import { getPopularLocations, getTaxonomy, orFallback } from "@/lib/api";
-import { localizedPath } from "@/lib/routes";
+import { localizedPath, loginPath } from "@/lib/routes";
 import type { MyLimits, MyListingDetail, Taxonomy } from "@/lib/types";
 
 import { PostAdForm } from "./PostAdForm";
@@ -40,7 +40,7 @@ export async function PostPage({
             <h2>{t("signInTitle")}</h2>
             <p className="muted">{t("signInText")}</p>
             <Link
-              href={localizedPath(locale, { type: "static", key: "login" })}
+              href={loginPath(locale, localizedPath(locale, { type: "static", key: "publish" }))}
               className="btn btn--primary btn--lg"
             >
               <LogIn size={16} aria-hidden /> {t("signInButton")}

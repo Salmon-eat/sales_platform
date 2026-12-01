@@ -120,6 +120,21 @@ export function localizedPath(locale: Locale, route: AppRoute): string {
   return entry ? `${localePrefix(locale)}/${entry.slug[locale]}` : localePrefix(locale);
 }
 
+/** A path on this site to go back to after signing in; anything else (another site, "//host") is dropped,
+ * so the parameter cannot send a person away from us. */
+export function safeNext(value: unknown): string | undefined {
+  return typeof value === "string" && value.startsWith("/") && !value.startsWith("//") && !value.includes("\\")
+    ? value
+    : undefined;
+}
+
+/** The sign-in page that brings the person back to `back` (the page they were on) once they are in. */
+export function loginPath(locale: Locale, back?: string): string {
+  const login = localizedPath(locale, { type: "static", key: "login" });
+  const next = safeNext(back);
+  return next ? `${login}?next=${encodeURIComponent(next)}` : login;
+}
+
 /** API paths come without the language prefix. */
 export function prefixed(locale: Locale, path: string): string {
   return path ? `${localePrefix(locale)}/${path.replace(/^\/+/, "")}` : localePrefix(locale);

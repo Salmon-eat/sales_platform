@@ -15,7 +15,7 @@ import { getAccount } from "@/lib/account";
 import { orFallback, resolvePath, searchListings } from "@/lib/api";
 import { getApplicationOptions } from "@/lib/application-options";
 import { FEATURE_SLUGS, type Linker, type ListState, listPath, makeLinker } from "@/lib/list-url";
-import { LIST_PAGES, localizedPath, prefixed } from "@/lib/routes";
+import { LIST_PAGES, localizedPath, loginPath, prefixed } from "@/lib/routes";
 import {
   get,
   type Pairs,
@@ -207,7 +207,7 @@ export async function ListPage({
               locationSlug={state.location}
               params={Object.fromEntries(canonical)}
               signedIn={Boolean(account)}
-              loginHref={localizedPath(locale, { type: "static", key: "login" })}
+              loginHref={loginPath(locale, link({}, canonical))}
             />
           </>
         }

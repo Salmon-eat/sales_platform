@@ -20,7 +20,7 @@ import { ApiError, getListingDetail } from "@/lib/api";
 import { getApplicationOptions } from "@/lib/application-options";
 import { formatEuro } from "@/lib/listing-format";
 import { sellerKind } from "@/lib/sections";
-import { localizedPath, prefixed, sellerPath } from "@/lib/routes";
+import { localizedPath, loginPath, prefixed, sellerPath } from "@/lib/routes";
 import { absoluteUrl, apiAlternates, jsonLd, localePathMeta } from "@/lib/seo";
 import { TELEGRAM_URL } from "@/lib/telegram";
 import type { ListingDetail, ResolveOut } from "@/lib/types";
@@ -309,7 +309,7 @@ export async function ListingPage({ locale, resolved }: { locale: Locale; resolv
                 ways={listing.contact_ways}
                 agencyHref={localizedPath(locale, { type: "static", key: "contact" })}
                 signedIn={Boolean(account)}
-                loginHref={localizedPath(locale, { type: "static", key: "login" })}
+                loginHref={loginPath(locale, prefixed(locale, listing.path))}
                 chatsHref={`${localizedPath(locale, { type: "static", key: "account" })}?tab=chats`}
               />
             </>

@@ -34,9 +34,17 @@ import { RichText } from "./RichText";
 
 type FaqItem = { q: string; a: string };
 
-type Props = { locale: Locale; page: StaticKey; title: string; tab?: string; edit?: string };
+type Props = {
+  locale: Locale;
+  page: StaticKey;
+  title: string;
+  tab?: string;
+  edit?: string;
+  /** sign-in: the page to return to afterwards (already checked by safeNext) */
+  next?: string;
+};
 
-export async function StaticPage({ locale, page, title, tab, edit }: Props) {
+export async function StaticPage({ locale, page, title, tab, edit, next }: Props) {
   const crumbs = [{ name: "Citobazar", href: localizedPath(locale, { type: "home" }) }];
   if (page === "account") {
     // signed in: the profile is on top; saved listings and applications still come from this browser
@@ -74,10 +82,10 @@ export async function StaticPage({ locale, page, title, tab, edit }: Props) {
     );
   }
   if (page === "login") {
-    if (await getAccount()) redirect(localizedPath(locale, { type: "static", key: "account" }));
+    if (await getAccount()) redirect(next ?? localizedPath(locale, { type: "static", key: "account" }));
     return (
       <div className="container static-page static-page--narrow">
-        <SignInForm />
+        <SignInForm next={next} />
       </div>
     );
   }
