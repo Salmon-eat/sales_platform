@@ -3,7 +3,8 @@ import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import type { HomeSection } from "@/lib/types";
 
-import { SectionArt, sectionHue } from "./SectionArt";
+import { SectionArt } from "./SectionArt";
+import { sectionHue } from "./sectionHues";
 import { SectionGridList } from "./SectionPicker";
 
 /** "All sections": what the whole site holds, at a glance. The picture is a look, not data. */

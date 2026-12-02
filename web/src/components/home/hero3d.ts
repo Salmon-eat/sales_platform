@@ -3,14 +3,13 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
 import { HERO_SECTION_EVENT } from "./heroEvents";
+import { sectionHue } from "./sectionHues";
 
-/** The site's palette for the clay objects. */
+/** The site's palette for the parts of the clay objects that are not in their section's colour. */
 const C = {
   orange: 0xff6a1a,
-  orangeLight: 0xff8f52,
   orangeDeep: 0xe0560f,
   graphite: 0x2a2d35,
-  graphiteSoft: 0x3a3e48,
   sand: 0xe9ddc8,
   sandDeep: 0xd9cab0,
   brass: 0xf2b72e,
@@ -28,6 +27,9 @@ const CLEAR_HALF = 540;
 const MAX_BAND = 1760;
 /** As the screen narrows, an object fades out over this many pixels of lost room instead of popping out. */
 const FADE_PX = 60;
+/** How far an object bobs up and down, in world units; two neighbours stay apart by the whole swing. */
+const BOB = 0.18;
+const BOB_PX = BOB * 2 * PX_PER_UNIT;
 /** A narrow lens: the hero is very wide and low, so a wide one stretches the objects near the screen edges. */
 const FOV = 10;
 
@@ -36,16 +38,28 @@ type Material = (color: number, roughness?: number) => THREE.MeshStandardMateria
 
 const box = (w: number, h: number, d: number, r: number) => new RoundedBoxGeometry(w, h, d, 4, r);
 
+/** A section's colour and two shades of it, for the faces of its object. */
+type Hue = { main: number; deep: number; light: number };
+
+function hueOf(key: string): Hue {
+  const main = new THREE.Color(sectionHue(key));
+  return {
+    main: main.getHex(),
+    deep: main.clone().multiplyScalar(0.82).getHex(),
+    light: main.clone().lerp(new THREE.Color(0xffffff), 0.3).getHex(),
+  };
+}
+
 function mesh(geometry: THREE.BufferGeometry, material: THREE.Material, x = 0, y = 0, z = 0) {
   const m = new THREE.Mesh(geometry, material);
   m.position.set(x, y, z);
   return m;
 }
 
-function briefcase(m: Material) {
+function briefcase(m: Material, hue: Hue) {
   const g = new THREE.Group();
-  g.add(mesh(box(2.4, 1.7, 0.95, 0.28), m(C.orange)));
-  g.add(mesh(box(2.44, 0.16, 0.99, 0.07), m(C.orangeDeep), 0, 0.12));
+  g.add(mesh(box(2.4, 1.7, 0.95, 0.28), m(hue.main)));
+  g.add(mesh(box(2.44, 0.16, 0.99, 0.07), m(hue.deep), 0, 0.12));
   g.add(mesh(box(0.38, 0.32, 0.14, 0.06), m(C.cream), 0, 0.12, 0.5));
   g.add(mesh(new THREE.TorusGeometry(0.42, 0.1, 14, 32, Math.PI), m(C.graphite), 0, 0.82));
   return g;
@@ -73,24 +87,24 @@ function carCabin(bottomBack: number, bottomFront: number, topBack: number, topF
   return geometry;
 }
 
-function car(m: Material) {
+function car(m: Material, hue: Hue) {
   const g = new THREE.Group();
-  g.add(mesh(box(2.8, 0.75, 1.35, 0.3), m(C.orange), 0, 0));
+  g.add(mesh(box(2.8, 0.75, 1.35, 0.3), m(hue.main), 0, 0));
   // the upper part: tinted glass all round, a roof on top, pillars between the windows, mirrors
   g.add(mesh(carCabin(-1.0, 0.72, -0.72, 0.12, 0.5, 1.14), m(C.glass, 0.18), 0, 0.33));
-  g.add(mesh(box(0.98, 0.1, 1.22, 0.045), m(C.orange), -0.3, 0.86));
-  g.add(mesh(box(0.12, 0.52, 1.2, 0.04), m(C.orange), -0.28, 0.6));
+  g.add(mesh(box(0.98, 0.1, 1.22, 0.045), m(hue.main), -0.3, 0.86));
+  g.add(mesh(box(0.12, 0.52, 1.2, 0.04), m(hue.main), -0.28, 0.6));
   // the slanted pillars run along the edges of the windscreen and the rear window, on both sides
   const pillar = (x: number, length: number, lean: number) => {
     for (const z of [-0.57, 0.57]) {
-      const p = mesh(box(0.1, length, 0.1, 0.04), m(C.orange), x, 0.58, z);
+      const p = mesh(box(0.1, length, 0.1, 0.04), m(hue.main), x, 0.58, z);
       p.rotation.z = lean;
       g.add(p);
     }
   };
   pillar(0.42, 0.8, Math.atan2(0.6, 0.5));
   pillar(-0.86, 0.58, -Math.atan2(0.28, 0.5));
-  for (const z of [-0.68, 0.68]) g.add(mesh(box(0.1, 0.1, 0.14, 0.04), m(C.orange), 0.58, 0.45, z));
+  for (const z of [-0.68, 0.68]) g.add(mesh(box(0.1, 0.1, 0.14, 0.04), m(hue.main), 0.58, 0.45, z));
   for (const z of [-0.4, 0.4]) g.add(mesh(box(0.1, 0.18, 0.3, 0.04), m(C.cream), 1.38, 0.08, z));
   for (const z of [-0.45, 0.45]) g.add(mesh(box(0.08, 0.14, 0.24, 0.04), m(C.orangeDeep), -1.38, 0.1, z));
   const wheel = new THREE.CylinderGeometry(0.34, 0.34, 0.26, 28);
@@ -106,7 +120,7 @@ function car(m: Material) {
   return g;
 }
 
-function houseKey(m: Material) {
+function houseKey(m: Material, hue: Hue) {
   const g = new THREE.Group();
   const brass = m(C.brass, 0.4);
   g.add(mesh(new THREE.TorusGeometry(0.5, 0.2, 16, 40), brass, -0.6, 0.35));
@@ -116,18 +130,18 @@ function houseKey(m: Material) {
   const ring = mesh(new THREE.TorusGeometry(0.2, 0.05, 10, 24), m(C.graphite), -1.02, -0.2);
   ring.rotation.y = Math.PI / 2;
   g.add(ring);
-  g.add(mesh(box(0.72, 0.56, 0.34, 0.08), m(C.orange), -1.02, -0.95));
-  const roof = mesh(new THREE.ConeGeometry(0.6, 0.42, 4), m(C.orangeDeep), -1.02, -0.47);
+  g.add(mesh(box(0.72, 0.56, 0.34, 0.08), m(hue.main), -1.02, -0.95));
+  const roof = mesh(new THREE.ConeGeometry(0.6, 0.42, 4), m(C.orange), -1.02, -0.47);
   roof.rotation.y = Math.PI / 4;
   g.add(roof);
   g.add(mesh(box(0.2, 0.3, 0.06, 0.03), m(C.cream), -1.02, -1.08, 0.18));
   return g;
 }
 
-function wrench(m: Material) {
+function wrench(m: Material, hue: Hue) {
   const g = new THREE.Group();
   g.add(mesh(box(0.36, 2.1, 0.22, 0.1), m(C.graphite), 0, -0.25));
-  g.add(mesh(box(0.46, 1.0, 0.3, 0.12), m(C.orange), 0, -0.7));
+  g.add(mesh(box(0.46, 1.0, 0.3, 0.12), m(hue.main), 0, -0.7));
   // an open jaw: a ring with a quarter cut away at the top
   const jaw = mesh(new THREE.TorusGeometry(0.42, 0.17, 12, 28, Math.PI * 1.5), m(C.graphite), 0, 1.1);
   jaw.rotation.z = Math.PI * 0.75;
@@ -136,19 +150,19 @@ function wrench(m: Material) {
   return g;
 }
 
-function sofa(m: Material) {
+function sofa(m: Material, hue: Hue) {
   const g = new THREE.Group();
   g.add(mesh(box(2.6, 0.55, 1.1, 0.2), m(C.sand), 0, -0.2));
   g.add(mesh(box(2.4, 0.85, 0.36, 0.16), m(C.sandDeep), 0, 0.35, -0.4));
   for (const x of [-1.25, 1.25]) g.add(mesh(box(0.38, 0.8, 1.12, 0.16), m(C.sandDeep), x, 0.05));
-  g.add(mesh(box(1.02, 0.26, 0.82, 0.12), m(C.orange), -0.53, 0.18, 0.08));
-  g.add(mesh(box(1.02, 0.26, 0.82, 0.12), m(C.orangeLight), 0.53, 0.18, 0.08));
+  g.add(mesh(box(1.02, 0.26, 0.82, 0.12), m(hue.main), -0.53, 0.18, 0.08));
+  g.add(mesh(box(1.02, 0.26, 0.82, 0.12), m(hue.light), 0.53, 0.18, 0.08));
   const leg = new THREE.CylinderGeometry(0.07, 0.05, 0.22, 10);
   for (const x of [-1.15, 1.15]) for (const z of [-0.4, 0.4]) g.add(mesh(leg, m(C.graphite), x, -0.57, z));
   return g;
 }
 
-function shop(m: Material) {
+function shop(m: Material, hue: Hue) {
   const g = new THREE.Group();
   g.add(mesh(box(2.2, 1.45, 1.2, 0.14), m(C.cream), 0, -0.25));
   g.add(mesh(box(2.34, 0.16, 1.34, 0.06), m(C.sandDeep), 0, 0.55));
@@ -156,31 +170,31 @@ function shop(m: Material) {
   g.add(mesh(box(0.5, 0.92, 0.06, 0.03), m(C.graphite), 0.5, -0.5, 0.61));
   // the striped awning over the front, as on a Spanish street
   for (let i = 0; i < 5; i++) {
-    const stripe = mesh(box(0.46, 0.12, 0.72, 0.05), m(i % 2 ? C.cream : C.orange), -0.96 + i * 0.48, 0.4, 0.72);
+    const stripe = mesh(box(0.46, 0.12, 0.72, 0.05), m(i % 2 ? C.cream : hue.main), -0.96 + i * 0.48, 0.4, 0.72);
     stripe.rotation.x = 0.45;
     g.add(stripe);
   }
   return g;
 }
 
-function paw(m: Material) {
+function paw(m: Material, hue: Hue) {
   const g = new THREE.Group();
-  const pad = mesh(new THREE.SphereGeometry(0.75, 28, 20), m(C.graphite), 0, -0.35);
+  const pad = mesh(new THREE.SphereGeometry(0.75, 28, 20), m(hue.main), 0, -0.35);
   pad.scale.set(1, 0.8, 0.45);
   g.add(pad);
   const toe = new THREE.SphereGeometry(0.3, 20, 14);
   for (const [x, y] of [[-0.8, 0.3], [-0.3, 0.7], [0.3, 0.7], [0.8, 0.3]]) {
-    const t = mesh(toe, m(C.graphite), x, y);
+    const t = mesh(toe, m(hue.main), x, y);
     t.scale.set(1, 1.2, 0.55);
     g.add(t);
   }
   return g;
 }
 
-function gradCap(m: Material) {
+function gradCap(m: Material, hue: Hue) {
   const g = new THREE.Group();
-  g.add(mesh(new THREE.CylinderGeometry(0.62, 0.55, 0.55, 28), m(C.graphiteSoft), 0, -0.25));
-  const board = mesh(box(1.9, 0.1, 1.9, 0.04), m(C.graphite), 0, 0.06);
+  g.add(mesh(new THREE.CylinderGeometry(0.62, 0.55, 0.55, 28), m(hue.main), 0, -0.25));
+  const board = mesh(box(1.9, 0.1, 1.9, 0.04), m(hue.deep), 0, 0.06);
   board.rotation.y = Math.PI / 4;
   g.add(board);
   g.add(mesh(new THREE.SphereGeometry(0.09, 12, 10), m(C.orange), 0, 0.14));
@@ -192,12 +206,12 @@ function gradCap(m: Material) {
   return g;
 }
 
-function megaphone(m: Material) {
+function megaphone(m: Material, hue: Hue) {
   const g = new THREE.Group();
-  const cone = mesh(new THREE.CylinderGeometry(0.75, 0.28, 1.6, 28), m(C.orange), 0.1);
+  const cone = mesh(new THREE.CylinderGeometry(0.75, 0.28, 1.6, 28), m(hue.main), 0.1);
   cone.rotation.z = -Math.PI / 2; // the wide end looks to the right
   g.add(cone);
-  const rim = mesh(new THREE.TorusGeometry(0.75, 0.08, 10, 32), m(C.orangeLight), 0.9);
+  const rim = mesh(new THREE.TorusGeometry(0.75, 0.08, 10, 32), m(hue.light), 0.9);
   rim.rotation.y = Math.PI / 2;
   g.add(rim);
   const back = mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.35, 20), m(C.graphite), -0.85);
@@ -209,7 +223,8 @@ function megaphone(m: Material) {
 
 type Spec = {
   key: string;
-  build: (m: Material) => THREE.Group;
+  /** draws the object; its main parts take the colour of its section, as on the section cards */
+  build: (m: Material, hue: Hue) => THREE.Group;
   /** -1 left of the search, 1 right of it */
   side: -1 | 1;
   /** how far into the free side, 0 at the search box, 1 at the screen edge */
@@ -317,7 +332,7 @@ export function mountHeroScene(container: HTMLElement): () => void {
       return found;
     };
     const rig = new THREE.Group();
-    const body = spec.build(material);
+    const body = spec.build(material, hueOf(spec.key));
     const shadow = new THREE.Mesh(
       shadowGeometry,
       new THREE.MeshBasicMaterial({ map: shadowMap, transparent: true, depthWrite: false }),
@@ -334,14 +349,45 @@ export function mountHeroScene(container: HTMLElement): () => void {
   let half = 0; // half the width the objects stand in
   let unit = 1; // how big the objects are on this screen
   let reach = 0; // how far from the centre the side objects may go
+  let distance = 1; // from the camera to the middle of the scene, in world units
   const objectHalf = (spec: Spec) => (62 * spec.scale + 12) * unit;
+  /** Where an object stands, in pixels from the middle of the hero (y up). Never closer to the edge of
+   * the band than its own half width. */
+  const spot = (spec: Spec) => ({
+    x: spec.side * (spec.inner ?? Math.min(CLEAR_HALF + (half - CLEAR_HALF) * (spec.across ?? 0.5), reach - objectHalf(spec))),
+    y: (spec.up * height) / 2,
+  });
+  /** The same as it looks on screen: an object further back looks smaller and nearer the middle. */
+  const seen = (spec: Spec) => {
+    const k = distance / (distance - spec.depth);
+    const { x, y } = spot(spec);
+    return { x: x * k, y: y * k, half: objectHalf(spec) * k };
+  };
+  /** Two objects must not cover each other: the later one in SPECS gives way at once. */
+  const clear = () => {
+    const kept: Spec[] = [];
+    for (const item of items) {
+      if (item.roomTarget === 0) continue;
+      const a = seen(item.spec);
+      const covers = kept.some((other) => {
+        const b = seen(other);
+        const reachX = a.half + b.half;
+        // a little more than the half width up and down: the bob and the shadow under the object
+        return Math.abs(a.x - b.x) < reachX && Math.abs(a.y - b.y) < reachX * 0.85 + BOB_PX;
+      });
+      if (covers) {
+        item.roomTarget = 0;
+        item.room = 0; // no fading out over the other one: it is gone before they touch
+      } else kept.push(item.spec);
+    }
+  };
   const layout = () => {
     width = container.clientWidth;
     height = container.clientHeight;
     if (!width || !height) return;
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
-    const distance = height / PX_PER_UNIT / 2 / Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+    distance = height / PX_PER_UNIT / 2 / Math.tan(THREE.MathUtils.degToRad(FOV / 2));
     camera.position.set(0, distance * 0.16, distance);
     camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
@@ -360,6 +406,7 @@ export function mountHeroScene(container: HTMLElement): () => void {
       const room = item.spec.inner !== undefined ? free - 75 : reach - own - (CLEAR_HALF + own);
       item.roomTarget = THREE.MathUtils.clamp(room / FADE_PX, 0, 1);
     }
+    clear();
   };
   layout();
   const resize = new ResizeObserver(layout);
@@ -391,7 +438,6 @@ export function mountHeroScene(container: HTMLElement): () => void {
     pointer.x += (pointer.tx - pointer.x) * ease;
     pointer.y += (pointer.ty - pointer.y) * ease;
 
-    const free = half - CLEAR_HALF;
     for (const item of items) {
       const { spec } = item;
       const mine = chosen === spec.key;
@@ -399,13 +445,12 @@ export function mountHeroScene(container: HTMLElement): () => void {
       item.fade += ((chosen && !mine ? 0.28 : 1) - item.fade) * ease;
 
       const near = 1 + spec.depth * 0.35;
-      const bob = Math.sin(t * 0.7 + item.phase) * 0.18;
+      const bob = Math.sin(t * 0.7 + item.phase) * BOB;
       item.room += (item.roomTarget - item.room) * ease;
       item.rig.visible = item.room > 0.01;
-      // never closer to the edge of the band than an object's own half width
-      const across = spec.inner ?? Math.min(CLEAR_HALF + free * (spec.across ?? 0.5), reach - objectHalf(spec));
-      const x = (spec.side * across) / PX_PER_UNIT;
-      const y = (spec.up * height) / 2 / PX_PER_UNIT;
+      const place = spot(spec);
+      const x = place.x / PX_PER_UNIT;
+      const y = place.y / PX_PER_UNIT;
       // a chosen object comes nearer, so it also moves in a little, or perspective pushes it off the edge;
       // one at the side also rises to the middle, one over the middle stays clear of the search
       item.rig.position.set(

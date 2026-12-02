@@ -1,10 +1,10 @@
 /**
  * Small "3D" illustrations for the home page section cards: shaded faces, a highlight and a shadow on
  * the ground. Drawn in code (no image files), so they stay sharp at any size and cost nothing to load.
- * Section key -> its picture and hue; an unknown section gets the box.
+ * Section key -> its picture; an unknown section gets the box. The colours are in sectionHues.ts.
  */
 
-type Art = { hue: string; draw: (id: string) => React.ReactNode };
+type Art = { draw: (id: string) => React.ReactNode };
 
 const shadow = <ellipse cx="32" cy="56" rx="19" ry="3.2" fill="#16181d" opacity="0.13" />;
 
@@ -21,7 +21,6 @@ function Grad({ id, from, to }: { id: string; from: string; to: string }) {
 const ARTS: Record<string, Art> = {
   // work: a briefcase
   empleo: {
-    hue: "#ff6a1a",
     draw: (id) => (
       <>
         <defs>
@@ -39,7 +38,6 @@ const ARTS: Record<string, Art> = {
   },
   // real estate: a house
   inmobiliaria: {
-    hue: "#3f7fcf",
     draw: (id) => (
       <>
         <defs>
@@ -60,7 +58,6 @@ const ARTS: Record<string, Art> = {
   },
   // transport: a van
   motor: {
-    hue: "#7057d8",
     draw: (id) => (
       <>
         <defs>
@@ -81,7 +78,6 @@ const ARTS: Record<string, Art> = {
   },
   // services: a toolbox
   "servicios-sec": {
-    hue: "#1e9c86",
     draw: (id) => (
       <>
         <defs>
@@ -99,7 +95,6 @@ const ARTS: Record<string, Art> = {
   },
   // the agency's services: a shield with a check
   servicios: {
-    hue: "#3b9e35",
     draw: (id) => (
       <>
         <defs>
@@ -115,7 +110,6 @@ const ARTS: Record<string, Art> = {
   },
   // things: a parcel, drawn as a cube
   articulos: {
-    hue: "#d8912f",
     draw: () => (
       <>
         {shadow}
@@ -128,7 +122,6 @@ const ARTS: Record<string, Art> = {
   },
   // animals: a paw
   animales: {
-    hue: "#e8577e",
     draw: (id) => (
       <>
         <defs>
@@ -148,7 +141,6 @@ const ARTS: Record<string, Art> = {
   },
   // business: an office tower
   negocios: {
-    hue: "#5f7394",
     draw: (id) => (
       <>
         <defs>
@@ -169,7 +161,6 @@ const ARTS: Record<string, Art> = {
   },
   // training: a graduation cap
   "formacion-sec": {
-    hue: "#4a52c4",
     draw: (id) => (
       <>
         <defs>
@@ -186,7 +177,6 @@ const ARTS: Record<string, Art> = {
   },
   // community: a megaphone
   comunidad: {
-    hue: "#e5484d",
     draw: (id) => (
       <>
         <defs>
@@ -203,10 +193,6 @@ const ARTS: Record<string, Art> = {
     ),
   },
 };
-
-export function sectionHue(key: string) {
-  return (ARTS[key] ?? ARTS.articulos).hue;
-}
 
 export function SectionArt({ sectionKey }: { sectionKey: string }) {
   const art = ARTS[sectionKey] ?? ARTS.articulos;
