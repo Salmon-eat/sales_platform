@@ -2,12 +2,13 @@ from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Path, Query, status
 from sqlalchemy import select
+from sqlalchemy.orm import aliased
 
 from app.api.deps import SessionDep
-from app.models import Location
+from app.models import Location, PostalCode
 from app.models.i18n import tr
 from app.schemas.common import Lang
-from app.schemas.location import LocationOut, LocationRef
+from app.schemas.location import LocationOut, LocationRef, PostalPlace
 from app.services.locations import coords
 
 router = APIRouter(prefix="/locations", tags=["locations"])
@@ -30,6 +31,34 @@ async def popular(
         .limit(limit)
     )
     return [LocationRef(id=r.id, level=r.level, slug=r.slug, name=tr(r.names, lang)) for r in rows]
+
+
+@router.get("/postal/{code}", response_model=list[PostalPlace])
+async def by_postal_code(
+    code: Annotated[str, Path(pattern=r"^[0-9]{5}$")],
+    session: SessionDep,
+    lang: Lang = "es",
+) -> list[PostalPlace]:
+    """Municipalities of a postal code: usually one, a few codes are shared by two towns, an unknown
+    code gives an empty list. The search then filters by the municipality like any other town."""
+    province = aliased(Location)
+    rows = await session.execute(
+        select(Location, province.names)
+        .join(PostalCode, PostalCode.location_id == Location.id)
+        .outerjoin(province, province.id == Location.parent_id)
+        .where(PostalCode.code == code)
+        .order_by(Location.population.desc().nulls_last())
+    )
+    return [
+        PostalPlace(
+            id=town.id,
+            level=town.level,
+            slug=town.slug,
+            name=tr(town.names, lang),
+            province=tr(province_names, lang) if province_names else None,
+        )
+        for town, province_names in rows
+    ]
 
 
 @router.get("/{slug}", response_model=LocationOut)

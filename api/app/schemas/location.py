@@ -9,6 +9,12 @@ class LocationRef(BaseModel):
     id: int | None = None
 
 
+class PostalPlace(LocationRef):
+    """A municipality found by a postal code; the province tells apart towns that share a code."""
+
+    province: str | None = None
+
+
 class LocationOut(BaseModel):
     id: int
     level: str

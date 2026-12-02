@@ -3,6 +3,7 @@
 python -m app.cli create-staff --email admin@example.com [--role manager]
 python -m app.cli seed-taxonomy
 python -m app.cli import-locations [--download]
+python -m app.cli import-postal-codes [--download]
 """
 
 import argparse
@@ -19,6 +20,7 @@ from app.importers.demo_extras import delete_demo_extras, seed_demo_extras
 from app.importers.listings_demo import seed_demo_listings
 from app.importers.loadtest_data import create_fake_listings, delete_fake_listings
 from app.importers.locations import import_locations
+from app.importers.postal_codes import import_postal_codes
 from app.importers.taxonomy import seed_taxonomy
 from app.importers.top_demo import seed_demo_top
 from app.models import User, UserRole
@@ -54,6 +56,20 @@ async def seed_taxonomy_cmd() -> None:
     )
     for warning in report.warnings:
         print(f"  ! {warning}")
+
+
+async def import_postal_codes_cmd(download: bool) -> None:
+    async with SessionLocal() as session:
+        report = await import_postal_codes(session, download=download)
+    print(f"postal codes: {report.codes}, shared by several municipalities: {len(report.shared)}")
+    for title, items in (
+        ("shared codes (the visitor picks the town)", report.shared),
+        ("matched by place name (no INE code)", report.matched_by_name),
+        ("not matched (skipped)", report.unmatched),
+    ):
+        print(f"{title}: {len(items)}")
+        for item in items[:40]:
+            print(f"  {item}")
 
 
 async def import_locations_cmd(download: bool) -> None:
@@ -197,6 +213,8 @@ async def run(args: argparse.Namespace) -> None:
                 await seed_taxonomy_cmd()
             case "import-locations":
                 await import_locations_cmd(args.download)
+            case "import-postal-codes":
+                await import_postal_codes_cmd(args.download)
             case "seed-listings":
                 await seed_listings_cmd()
             case "seed-demo-ads":
@@ -245,6 +263,8 @@ def main() -> None:
     locations = sub.add_parser("import-locations", help="import Spain locations from INE + GeoNames")
     locations.add_argument("--download", action="store_true", help="download missing source files")
 
+    postal = sub.add_parser("import-postal-codes", help="postal code -> town (after import-locations)")
+    postal.add_argument("--download", action="store_true", help="download the source file if missing")
     sub.add_parser("seed-listings", help="create demo listings (only into an empty table)")
     sub.add_parser("seed-demo-ads", help="demo ads for the classifieds sections (flats, cars, items...)")
     sub.add_parser("delete-demo-ads", help="remove those demo ads")

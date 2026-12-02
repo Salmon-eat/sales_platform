@@ -2,7 +2,7 @@ from datetime import datetime
 from typing import Any
 
 from geoalchemy2 import Geography
-from sqlalchemy import Computed, DateTime, ForeignKey, String, Text, func
+from sqlalchemy import CheckConstraint, Computed, DateTime, ForeignKey, String, Text, func
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -51,3 +51,20 @@ class SlugHistory(Base):
     lang: Mapped[str] = mapped_column(String(2))  # "*" for locations
     old_slug: Mapped[str] = mapped_column(String(120))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class PostalCode(Base):
+    """A Spanish postal code and the municipality it belongs to (GeoNames postal data).
+
+    A code is kept as text: codes start with the province number, and 08001 must not become 8001.
+    Nearly every code belongs to one municipality; the few shared by two are stored once per
+    municipality, and the visitor picks one.
+    """
+
+    __tablename__ = "postal_codes"
+    __table_args__ = (CheckConstraint("code ~ '^[0-9]{5}$'", name="ck_postal_codes_code"),)
+
+    code: Mapped[str] = mapped_column(String(5), primary_key=True)
+    location_id: Mapped[int] = mapped_column(
+        ForeignKey("locations.id", ondelete="CASCADE"), primary_key=True, index=True
+    )

@@ -25,7 +25,7 @@ from app.models.listing import (
     ListingPhoto,
     ListingTranslation,
 )
-from app.models.location import LOCATION_LEVELS, Location, SlugHistory
+from app.models.location import LOCATION_LEVELS, Location, PostalCode, SlugHistory
 from app.models.order import ORDER_STATUSES, PROVIDERS, Order
 from app.models.pages import ContentBlock, EmployerRequest, SeoPage
 from app.models.post import MAX_BODY, POST_STATUSES, Post
@@ -84,6 +84,7 @@ __all__ = [
     "Post",
     "PROVIDERS",
     "Location",
+    "PostalCode",
     "ListingReport",
     "MAX_NOTE",
     "REPORT_REASONS",

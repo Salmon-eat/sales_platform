@@ -83,10 +83,12 @@ def fix_article(part: str) -> str:
     return f"{article}{base}" if article.lower() == "l'" else f"{article} {base}"
 
 
-def ensure_sources(raw_dir: Path, download: bool, log: Log) -> dict[str, Path]:
+def ensure_sources(
+    raw_dir: Path, download: bool, log: Log, sources: dict[str, tuple[str, str]] = SOURCES
+) -> dict[str, Path]:
     raw_dir.mkdir(parents=True, exist_ok=True)
     paths = {}
-    for key, (filename, url) in SOURCES.items():
+    for key, (filename, url) in sources.items():
         path = raw_dir / filename
         if not path.exists():
             if not download:
