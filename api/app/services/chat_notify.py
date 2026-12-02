@@ -11,10 +11,8 @@ from datetime import UTC, datetime, timedelta
 from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.config import settings
 from app.models import Conversation, ConversationMessage, User
-from app.models.i18n import url_prefix
-from app.services import mail, telegram_send
+from app.services.notify import account_url, deliver, language_of, reachable
 
 log = logging.getLogger("bazarcito.chat_notify")
 
@@ -22,16 +20,6 @@ log = logging.getLogger("bazarcito.chat_notify")
 QUIET_MINUTES = 5
 # never write to the same person more often than this
 BATCH_LIMIT = 200
-
-ACCOUNT_SLUG = {
-    "es": "cuenta",
-    "en": "account",
-    "pt": "conta",
-    "fr": "compte",
-    "de": "konto",
-    "uk": "kabinet",
-    "ru": "kabinet",
-}
 
 # Ukrainian and Russian plurals have three forms (one / few / many): "1 нових повідомлень" is wrong.
 # The other languages need only one / many.
@@ -127,12 +115,6 @@ SELLER_WORD = {
 }
 
 
-def _account_url(lang: str) -> str:
-    site = settings.public_site_url.rstrip("/")
-    code = lang if lang in ACCOUNT_SLUG else "es"
-    return f"{site}/{url_prefix(code)}/{ACCOUNT_SLUG[code]}?tab=chats"
-
-
 def _short(text: str, limit: int = 120) -> str:
     one_line = " ".join(text.split())
     return one_line if len(one_line) <= limit else f"{one_line[: limit - 1]}…"
@@ -173,18 +155,13 @@ async def notify_unread(session: AsyncSession) -> int:
     for user_id, items in for_person.items():
         user = await session.get(User, user_id)
         ids = [message.id for message, _ in items]
-        reachable = (
-            user is not None
-            and user.is_active
-            and ((user.notify_email and user.email) or (user.notify_telegram and user.telegram_id))
-        )
-        if not reachable:
+        if not reachable(user):
             # nobody to write to, or they asked not to be written to: mark and move on
             await _mark(session, ids)
             continue
         assert user is not None
 
-        lang = user.lang if user.lang in SUBJECT else "es"
+        lang = language_of(user)
         lines = []
         for message, chat in items:
             sender = await session.get(User, message.sender_id) if message.sender_id else None
@@ -194,15 +171,9 @@ async def notify_unread(session: AsyncSession) -> int:
             lines.append(LINE.format(name=name, text=_short(message.text)))
 
         subject = SUBJECT[lang].format(count=len(items), word=_plural(lang, len(items)))
-        body = BODY[lang].format(lines="\n".join(lines), url=_account_url(lang))
+        body = BODY[lang].format(lines="\n".join(lines), url=account_url(lang, "chats"))
 
-        # Telegram first when they signed in with it: it arrives in seconds and costs nothing.
-        # If the bot may not write to them (they never opened it), the letter goes instead.
-        sent = False
-        if user.notify_telegram and user.telegram_id:
-            sent = await telegram_send.send(user.telegram_id, f"{subject}\n\n{body}")
-        if not sent and user.notify_email and user.email:
-            sent = await mail.send(user.email, subject, body)
+        sent = await deliver(user, subject, body)
 
         # marked either way: a notice that cannot be delivered must not be retried forever
         await _mark(session, ids)

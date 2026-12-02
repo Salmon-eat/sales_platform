@@ -18,6 +18,7 @@ from app.search.spelling import refresh as refresh_search_words
 from app.seo.counts import recount_seo_pages
 from app.services.cache import bump_cache_version
 from app.services.chat_notify import notify_unread
+from app.services.expiry_notify import notify_expiring
 from app.services.gdpr import anonymize_expired
 from app.services.listings import expire_listings
 from app.services.searches import notify_new
@@ -115,6 +116,17 @@ async def saved_searches_job() -> None:
         logger.exception("saved search notifications failed")
 
 
+async def expiry_notify_job() -> None:
+    """Ads ending in the next days: their authors hear about it once, in the morning."""
+    try:
+        async with SessionLocal() as session:
+            count = await notify_expiring(session)
+        if count:
+            logger.info("told %s people that their ads end soon", count)
+    except Exception:
+        logger.exception("expiry reminders failed")
+
+
 async def gdpr_job() -> None:
     """Closed applications older than the retention period lose their personal data (admin spec §9)."""
     try:
@@ -146,6 +158,7 @@ async def main() -> None:
     scheduler.add_job(synonyms_job, "cron", hour=3, minute=20, id="synonym_proposals", coalesce=True)
     scheduler.add_job(analytics_cleanup_job, "cron", hour=4, id="analytics_cleanup", coalesce=True)
     scheduler.add_job(gdpr_job, "cron", hour=4, minute=30, id="gdpr_anonymize", coalesce=True)
+    scheduler.add_job(expiry_notify_job, "cron", hour=10, id="expiry_notify", coalesce=True)
     scheduler.start()
     logger.info("worker started")
     await expire_job()  # catch up right after a restart

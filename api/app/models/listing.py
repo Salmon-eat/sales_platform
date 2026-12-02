@@ -83,6 +83,9 @@ class Listing(TimestampMixin, Base):
 
     published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # the end date the author was last reminded of; extending the ad moves expires_at, so a new
+    # reminder comes before the new end and never twice for the same one
+    expiry_notice_for: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     closed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_by: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     # posted by a visitor (null = by the team); every visitor's ad is checked before it appears
