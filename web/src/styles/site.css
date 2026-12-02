@@ -1425,9 +1425,9 @@
     url("/decor/facade.webp") right top / auto 100% no-repeat;
   mix-blend-mode: multiply;
 }
-/* one picture is enough: the floating 3D objects stay for the dark theme */
+/* the watercolour takes a strip at each screen edge: the 3D objects keep out of it and fade as it nears */
 :root:not([data-theme="dark"]) .hero-scene {
-  display: none;
+  --hero-edge: 170px;
 }
 @media (max-width: 640px) {
   /* a phone has no free corners: smaller and pale, so the title over them stays easy to read */

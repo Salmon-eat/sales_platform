@@ -26,6 +26,8 @@ const CLEAR_HALF = 540;
  * thousands of pixels wide while the search keeps its size; without a limit the objects drift to the far
  * edges, away from what they frame. */
 const MAX_BAND = 1760;
+/** As the screen narrows, an object fades out over this many pixels of lost room instead of popping out. */
+const FADE_PX = 60;
 /** A narrow lens: the hero is very wide and low, so a wide one stretches the objects near the screen edges. */
 const FOV = 10;
 
@@ -244,6 +246,9 @@ type Item = {
   phase: number;
   focus: number;
   fade: number;
+  /** 1 while the object has room on this screen, 0 when it has none; eased toward roomTarget */
+  room: number;
+  roomTarget: number;
 };
 
 function shadowTexture() {
@@ -289,7 +294,11 @@ export function mountHeroScene(container: HTMLElement): () => void {
     if (color && !color.startsWith("rgba(0, 0, 0, 0")) fog.color.setStyle(color, THREE.SRGBColorSpace);
   };
   paint();
-  const theme = new MutationObserver(paint);
+  // the theme also decides whether the side objects are shown (see layout)
+  const theme = new MutationObserver(() => {
+    paint();
+    layout();
+  });
   theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
   const shadowMap = shadowTexture();
   const shadowGeometry = new THREE.PlaneGeometry(3.2, 3.2);
@@ -317,13 +326,15 @@ export function mountHeroScene(container: HTMLElement): () => void {
     shadow.position.y = -1.6;
     rig.add(body, shadow);
     scene.add(rig);
-    return { spec, rig, body, shadow, materials, phase: index * 2.1, focus: 0, fade: 1 };
+    return { spec, rig, body, shadow, materials, phase: index * 2.1, focus: 0, fade: 1, room: 0, roomTarget: 0 };
   });
 
   let width = 0;
   let height = 0;
   let half = 0; // half the width the objects stand in
   let unit = 1; // how big the objects are on this screen
+  let reach = 0; // how far from the centre the side objects may go
+  const objectHalf = (spec: Spec) => (62 * spec.scale + 12) * unit;
   const layout = () => {
     width = container.clientWidth;
     height = container.clientHeight;
@@ -340,7 +351,15 @@ export function mountHeroScene(container: HTMLElement): () => void {
     half = Math.min(width, MAX_BAND) / 2;
     const free = half - CLEAR_HALF;
     unit = THREE.MathUtils.clamp(free / 300, 0.5, 1.15);
-    for (const item of items) item.rig.visible = free > 75;
+    // the stylesheet may keep a strip at each screen edge for a picture (the light theme's watercolour)
+    const edge = parseFloat(getComputedStyle(container).getPropertyValue("--hero-edge")) || 0;
+    reach = Math.min(half, width / 2 - edge);
+    // how much room each object has left; as the screen narrows it fades away instead of popping out
+    for (const item of items) {
+      const own = objectHalf(item.spec);
+      const room = item.spec.inner !== undefined ? free - 75 : reach - own - (CLEAR_HALF + own);
+      item.roomTarget = THREE.MathUtils.clamp(room / FADE_PX, 0, 1);
+    }
   };
   layout();
   const resize = new ResizeObserver(layout);
@@ -381,9 +400,10 @@ export function mountHeroScene(container: HTMLElement): () => void {
 
       const near = 1 + spec.depth * 0.35;
       const bob = Math.sin(t * 0.7 + item.phase) * 0.18;
+      item.room += (item.roomTarget - item.room) * ease;
+      item.rig.visible = item.room > 0.01;
       // never closer to the edge of the band than an object's own half width
-      const across =
-        spec.inner ?? Math.min(CLEAR_HALF + free * (spec.across ?? 0.5), half - (62 * spec.scale + 12) * unit);
+      const across = spec.inner ?? Math.min(CLEAR_HALF + free * (spec.across ?? 0.5), reach - objectHalf(spec));
       const x = (spec.side * across) / PX_PER_UNIT;
       const y = (spec.up * height) / 2 / PX_PER_UNIT;
       // a chosen object comes nearer, so it also moves in a little, or perspective pushes it off the edge;
@@ -396,7 +416,7 @@ export function mountHeroScene(container: HTMLElement): () => void {
       const size = spec.scale * unit * (1 + item.focus * 0.3) * (chosen && !mine ? 0.85 : 1);
       item.rig.scale.setScalar(size);
       item.shadow.position.y = -1.6 - bob;
-      item.shadow.material.opacity = (0.55 - bob * 0.8) * item.fade;
+      item.shadow.material.opacity = (0.55 - bob * 0.8) * item.fade * item.room;
 
       const [rx, ry, rz] = spec.turn;
       item.body.rotation.set(
@@ -404,7 +424,7 @@ export function mountHeroScene(container: HTMLElement): () => void {
         ry + Math.sin(t * 0.35 + item.phase) * 0.3 + pointer.x * 0.4 + item.focus * Math.sin(t * 0.9) * 0.25,
         rz + Math.cos(t * 0.45 + item.phase) * 0.05,
       );
-      for (const material of item.materials) material.opacity = item.fade;
+      for (const material of item.materials) material.opacity = item.fade * item.room;
     }
 
     renderer.render(scene, camera);

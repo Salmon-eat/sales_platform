@@ -12,7 +12,7 @@ export function HeroScene() {
     let cancelled = false;
     let stop: (() => void) | undefined;
     let turn = 0; // a load that finishes after the window changed again is dropped
-    // the stylesheet may hide the scene (the light theme has a watercolour instead): then nothing loads
+    // the stylesheet may hide the scene: then nothing loads
     const wanted = () => wide.matches && !!box.current && getComputedStyle(box.current).display !== "none";
     // follows the window and the theme: the objects appear and go as they change
     const sync = () => {
