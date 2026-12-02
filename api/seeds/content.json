@@ -136,6 +136,60 @@
             }
           ]
         }
+      },
+      "en": {
+        "title": "Questions and answers",
+        "data": {
+          "items": [
+            {
+              "q": "How much does it cost to find a job through Citobazar?",
+              "a": "It is free for candidates. We are paid by employers and partners."
+            },
+            {
+              "q": "Do I need to sign up to apply?",
+              "a": "No. Leave your name and phone in the form and a manager will call you back. Signing in with Google or Telegram only keeps your saved jobs and the history of your applications."
+            },
+            {
+              "q": "Can I find a job without Spanish?",
+              "a": "Yes. Use the “No language needed” filter: these are jobs where you need no language to start."
+            },
+            {
+              "q": "Which documents do I need to work in Spain?",
+              "a": "Usually an NIE/TIE and a social security number. Drivers also need a CE licence and code 95. We help to exchange a licence and with the paperwork."
+            },
+            {
+              "q": "What does “All of Spain” mean in a job ad?",
+              "a": "Work on the road that is not tied to one town, for example international or domestic routes for drivers."
+            }
+          ]
+        }
+      },
+      "ru": {
+        "title": "Вопросы и ответы",
+        "data": {
+          "items": [
+            {
+              "q": "Сколько стоит поиск работы через Citobazar?",
+              "a": "Для кандидатов — бесплатно. Нам платят работодатели и партнёры."
+            },
+            {
+              "q": "Нужна ли регистрация, чтобы откликнуться?",
+              "a": "Нет. Оставьте имя и телефон в форме — менеджер перезвонит. Вход через Google или Telegram только сохраняет избранное и историю откликов."
+            },
+            {
+              "q": "Можно ли найти работу без испанского?",
+              "a": "Да. Воспользуйтесь фильтром «Без языка» — это вакансии, где язык на старте не нужен."
+            },
+            {
+              "q": "Какие документы нужны для работы в Испании?",
+              "a": "Обычно NIE/TIE и номер социального страхования. Водителям — права CE и код 95. Помогаем с обменом прав и оформлением."
+            },
+            {
+              "q": "Что значит «Вся Испания» в вакансии?",
+              "a": "Работа в разъездах без привязки к одному городу, например международные или внутренние рейсы водителей."
+            }
+          ]
+        }
       }
     },
     "contact": {
@@ -198,6 +252,30 @@
           "phone": "+34 600 000 000",
           "hours": "9:00–20:00"
         }
+      },
+      "en": {
+        "title": "Contact",
+        "body": "Write to us on Telegram: it is the fastest way. Managers answer every day from 9:00 to 20:00 Madrid time.\n\nEmployers: you can post a job with the “Post a job” form or on Telegram.",
+        "data": {
+          "telegram": "https://t.me/DalnoboySpainCE_bot",
+          "whatsapp": "+34 600 000 000",
+          "viber": "+34 600 000 000",
+          "email": "hola@citobazar.com",
+          "phone": "+34 600 000 000",
+          "hours": "9:00–20:00"
+        }
+      },
+      "ru": {
+        "title": "Контакты",
+        "body": "Пишите нам в Telegram — это самый быстрый способ. Менеджеры отвечают каждый день с 9:00 до 20:00 по мадридскому времени.\n\nРаботодателям: разместить вакансию можно через форму «Разместить объявление» или в Telegram.",
+        "data": {
+          "telegram": "https://t.me/DalnoboySpainCE_bot",
+          "whatsapp": "+34 600 000 000",
+          "viber": "+34 600 000 000",
+          "email": "hola@citobazar.com",
+          "phone": "+34 600 000 000",
+          "hours": "9:00–20:00"
+        }
       }
     },
     "privacy": {
@@ -250,6 +328,14 @@
       "de": {
         "title": "Angebot veröffentlichen",
         "body": "Beschreiben Sie uns das Angebot: Ein Betreuer klärt die Details und veröffentlicht es in vier Sprachen. Für Unternehmen in Spanien ist die Veröffentlichung während der Startphase kostenlos."
+      },
+      "en": {
+        "title": "Post a job",
+        "body": "Tell us about the job: a manager will clarify the details and publish the ad in four languages. For employers in Spain, posting is free while the platform is launching."
+      },
+      "ru": {
+        "title": "Разместить вакансию",
+        "body": "Расскажите о вакансии — менеджер уточнит детали и опубликует объявление на четырёх языках. Для работодателей в Испании размещение бесплатно на старте платформы."
       }
     },
     "service_cap-95": {
@@ -316,6 +402,32 @@
             "Nach dem Kurs — Arbeit bei unseren Partnern"
           ],
           "summary": "Weiterbildung und Grundqualifikation, in Spanien gültige Karte."
+        }
+      },
+      "en": {
+        "title": "Code 95 courses (CAP)",
+        "body": "Code 95 is required for C and CE drivers in the EU. We help you take the short (35 h) or long (140 h) course and get a card recognised in Spain.",
+        "data": {
+          "points": [
+            "Short renewal course: 35 hours",
+            "Initial qualification: 140 hours",
+            "Training in Lithuania with group trips",
+            "A job with our partners after the course"
+          ],
+          "summary": "Short and long course, a card recognised in Spain."
+        }
+      },
+      "ru": {
+        "title": "Курсы кода 95 (CAP)",
+        "body": "Код 95 обязателен для водителей C и CE в ЕС. Помогаем пройти короткий (35 ч) или длинный (140 ч) курс и получить карту, которую признают в Испании.",
+        "data": {
+          "points": [
+            "Короткий курс для продления — 35 часов",
+            "Начальная квалификация — 140 часов",
+            "Обучение в Литве с групповыми выездами",
+            "После курса — трудоустройство у партнёров"
+          ],
+          "summary": "Короткий и длинный курс, карта, которую признают в Испании."
         }
       }
     },
@@ -384,6 +496,32 @@
           ],
           "summary": "Führerscheine B, C und CE ohne Prüfung gegen einen spanischen tauschen."
         }
+      },
+      "en": {
+        "title": "Exchanging a driving licence for a Spanish one",
+        "body": "Ukrainian licences of categories B, C and CE can be exchanged for Spanish ones without exams. We prepare the documents, book the DGT appointment and stay with you until you get the licence.",
+        "data": {
+          "points": [
+            "Consultation and document check: free",
+            "DGT appointment (cita previa)",
+            "Sworn translation and medical certificate",
+            "Code 95 on the Spanish licence"
+          ],
+          "summary": "B, C and CE licences exchanged for Spanish ones without exams."
+        }
+      },
+      "ru": {
+        "title": "Обмен водительских прав на испанские",
+        "body": "Украинские права категорий B, C и CE можно обменять на испанские без экзаменов. Готовим документы, записываем в DGT и сопровождаем до получения удостоверения.",
+        "data": {
+          "points": [
+            "Консультация и проверка документов — бесплатно",
+            "Запись в DGT (cita previa)",
+            "Присяжный перевод и медицинская справка",
+            "Код 95 на испанских правах"
+          ],
+          "summary": "Права B, C и CE на испанские без экзаменов."
+        }
       }
     },
     "service_nie-tie": {
@@ -449,6 +587,32 @@
             "EX-Formulare und Zahlung der Gebühren",
             "Vorübergehender Schutz: Erstantrag und Verlängerung",
             "Begleitung zum Termin, falls nötig"
+          ]
+        }
+      },
+      "en": {
+        "title": "NIE and TIE",
+        "body": "We help you get an NIE (foreigner's number) and a TIE (residence card), including under temporary protection. We book the appointment, fill in the forms and explain which documents to bring.",
+        "data": {
+          "summary": "Foreigner's number and residence card, appointment booking.",
+          "points": [
+            "Police appointment (cita previa)",
+            "EX forms and the fee",
+            "Temporary protection: first application and renewal",
+            "Someone with you at the appointment if needed"
+          ]
+        }
+      },
+      "ru": {
+        "title": "NIE и TIE",
+        "body": "Помогаем получить NIE (номер иностранца) и TIE (карту резидента), в том числе при временной защите. Записываем на приём, готовим анкеты и объясняем, какие документы взять.",
+        "data": {
+          "summary": "Номер иностранца и карта резидента, запись на приём.",
+          "points": [
+            "Запись на приём (cita previa) в полицию",
+            "Заполнение анкет EX и оплата пошлины",
+            "Временная защита: первое оформление и продление",
+            "Сопровождение на приёме при необходимости"
           ]
         }
       }
@@ -518,6 +682,32 @@
             "Meldebescheinigung (volante de empadronamiento)"
           ]
         }
+      },
+      "en": {
+        "title": "Registering your address (padrón)",
+        "body": "The padrón is needed for a health card, school, a bank and most documents. We explain how to register at the town hall and help with the papers for your home.",
+        "data": {
+          "summary": "Town hall registration for healthcare, school and documents.",
+          "points": [
+            "Which documents your town hall asks for",
+            "Booking the appointment",
+            "Help if you have no rental contract",
+            "The padrón certificate (volante)"
+          ]
+        }
+      },
+      "ru": {
+        "title": "Регистрация по адресу (падрон)",
+        "body": "Падрон нужен для медицинской карты, школы, банка и большинства документов. Подскажем, как зарегистрироваться в мэрии, и поможем с документами на жильё.",
+        "data": {
+          "summary": "Регистрация в мэрии для медицины, школы и документов.",
+          "points": [
+            "Какие документы нужны для вашей мэрии",
+            "Запись на приём",
+            "Помощь, если нет договора аренды",
+            "Справка (volante) о падроне"
+          ]
+        }
       }
     },
     "service_carnet-c-ce": {
@@ -583,6 +773,32 @@
             "Fahrpraxis mit Lkw und Sattelzug",
             "Prüfungstermin bei der DGT",
             "Arbeit als Fahrer bei unseren Partnern"
+          ]
+        }
+      },
+      "en": {
+        "title": "C and CE driving licences",
+        "body": "Training for categories C and CE at a Spanish driving school: theory, practice and the DGT exam. After the training we help with code 95 and a job as a driver.",
+        "data": {
+          "summary": "Driving school, the DGT exam and a job as a driver.",
+          "points": [
+            "Theory in Ukrainian or Russian with an interpreter",
+            "Practice on a truck and an articulated lorry",
+            "Booking the DGT exam",
+            "A driver's job with our partners after the training"
+          ]
+        }
+      },
+      "ru": {
+        "title": "Права категорий C и CE",
+        "body": "Обучение на категории C и CE в испанской автошколе: теория, практика и экзамен в DGT. После обучения помогаем с кодом 95 и трудоустройством водителем.",
+        "data": {
+          "summary": "Автошкола, экзамен в DGT и трудоустройство водителем.",
+          "points": [
+            "Теория на украинском или русском с переводчиком",
+            "Практика на грузовике и автопоезде",
+            "Запись на экзамен в DGT",
+            "Работа водителем у партнёров после обучения"
           ]
         }
       }

@@ -99,3 +99,14 @@ def test_cars_and_flats_ask_for_their_key_facts() -> None:
     assert not spare_parts.get("required"), "a spare part has no year or mileage"
     operation = next(a for a in sections["inmobiliaria"]["attributes"] if a["key"] == "operation")
     assert operation.get("required") is True
+
+
+def test_every_page_text_exists_in_every_language() -> None:
+    """A missing language silently shows the Spanish text (en and ru lacked eight pages until 2026-12)."""
+    from app.importers.content import SEED_FILE
+
+    blocks = json.loads(SEED_FILE.read_text(encoding="utf-8"))["blocks"]
+    for key, langs in blocks.items():
+        assert set(langs) == set(LANGS), f"{key}: missing {sorted(set(LANGS) - set(langs))}"
+        shapes = {lang: sorted(value.get("data", {})) for lang, value in langs.items()}
+        assert len({tuple(s) for s in shapes.values()}) == 1, f"{key}: data fields differ {shapes}"

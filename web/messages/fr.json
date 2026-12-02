@@ -273,7 +273,7 @@
     "contract": "Contrat",
     "contract_indefinido": "CDI (indefinido)",
     "contract_temporal": "CDD (temporal)",
-    "contract_fijo_discontinuo": "Fijo discontinuo",
+    "contract_fijo_discontinuo": "Fijo discontinuo (saisonnier)",
     "posted": "Publiée",
     "posted_3d": "Nouvelles (3 jours)",
     "radius": "Rayon",
