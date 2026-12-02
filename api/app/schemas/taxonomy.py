@@ -36,6 +36,9 @@ class CategoryNode(BaseModel):
     icon: str | None
     synonyms: list[str]
     attributes: list[AttributeOut] = Field(description="own + inherited from the parent sector")
+    required: list[str] = Field(
+        default_factory=list, description="attribute keys an ad here must fill, section tags included"
+    )
     children: list["CategoryNode"] = Field(default_factory=list)
 
 

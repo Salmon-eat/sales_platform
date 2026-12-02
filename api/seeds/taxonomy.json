@@ -4785,6 +4785,7 @@
         {
           "key": "operation",
           "type": "enum",
+          "required": true,
           "facet_order": 1,
           "label": {
             "es": "Operación",
@@ -5102,7 +5103,10 @@
               "Studio",
               "Piso"
             ]
-          }
+          },
+          "required": [
+            "rooms"
+          ]
         },
         {
           "slug": {
@@ -5174,7 +5178,10 @@
               "Reihenhaus",
               "Einfamilienhaus"
             ]
-          }
+          },
+          "required": [
+            "rooms"
+          ]
         },
         {
           "slug": {
@@ -5720,6 +5727,13 @@
               "Wagen"
             ]
           },
+          "required": [
+            "brand",
+            "year",
+            "km",
+            "fuel",
+            "gearbox"
+          ],
           "attributes": [
             {
               "key": "brand",
@@ -6357,6 +6371,12 @@
               "Sprinter"
             ]
           },
+          "required": [
+            "brand",
+            "year",
+            "km",
+            "fuel"
+          ],
           "attributes": [
             {
               "key": "brand",
@@ -6590,6 +6610,11 @@
               "Laster"
             ]
           },
+          "required": [
+            "brand",
+            "year",
+            "km"
+          ],
           "attributes": [
             {
               "key": "brand",
@@ -6778,6 +6803,11 @@
               "Quad"
             ]
           },
+          "required": [
+            "brand",
+            "year",
+            "km"
+          ],
           "attributes": [
             {
               "key": "brand",
@@ -8398,6 +8428,7 @@
         {
           "key": "condition",
           "type": "enum",
+          "required": true,
           "facet_order": 1,
           "label": {
             "es": "Estado",
@@ -9136,6 +9167,7 @@
         {
           "key": "pet_offer",
           "type": "enum",
+          "required": true,
           "facet_order": 1,
           "label": {
             "es": "Tipo de anuncio",

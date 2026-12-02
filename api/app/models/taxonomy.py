@@ -1,7 +1,7 @@
 from typing import Any
 
 from sqlalchemy import ForeignKey, String
-from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base
@@ -51,6 +51,11 @@ class Category(Base):
     sort: Mapped[int] = mapped_column(default=0, server_default="0")
     is_enabled: Mapped[bool] = mapped_column(default=True, server_default="true")
     seo_text: Mapped[Localized] = mapped_column(JSONB, default=dict, server_default="{}")
+    # attribute keys an ad in this category must fill: its own, its sector's or the section's. Kept on
+    # the category because a section-wide field (a car's year) is not needed in every category (spare parts)
+    required_attributes: Mapped[list[str]] = mapped_column(
+        ARRAY(String(50)), default=list, server_default="{}"
+    )
 
     section: Mapped[Section] = relationship(back_populates="categories", lazy="raise")
     attributes: Mapped[list["AttributeDefinition"]] = relationship(lazy="raise")

@@ -27,8 +27,8 @@ from app.schemas.my import MyListingIn, MyListingItem, MyListingOut, PhotoOut
 from app.seo.paths import listing_path
 from app.services import photos as photo_files
 from app.services import screening
-from app.services.attributes import attribute_definitions
-from app.services.listing_rules import AttributeSpec, listing_slug, validate_attributes
+from app.services.attributes import attribute_specs
+from app.services.listing_rules import listing_slug, validate_attributes
 from app.services.listings import point_of, unprocessable
 
 # statuses the author may still change the text of; a published ad goes back for checking after an edit
@@ -68,11 +68,6 @@ async def _category(session: AsyncSession, category_id: int) -> tuple[Category, 
     return category, section
 
 
-async def _specs(session: AsyncSession, category: Category) -> list[AttributeSpec]:
-    rows = await attribute_definitions(session, section_id=category.section_id, category=category)
-    return [AttributeSpec(a.key, a.type, tuple(o["value"] for o in a.options), a.required) for a in rows]
-
-
 async def count_open(session: AsyncSession, user: User) -> int:
     return (
         await session.scalar(
@@ -98,7 +93,7 @@ async def save(
         raise unprocessable("location_id", "location_required")
     municipality = town if town.level == "municipio" else await session.get(Location, town.parent_id)
 
-    attributes, errors = validate_attributes(await _specs(session, category), data.attributes)
+    attributes, errors = validate_attributes(await attribute_specs(session, category), data.attributes)
     if errors:
         raise unprocessable("attributes", *errors)
 

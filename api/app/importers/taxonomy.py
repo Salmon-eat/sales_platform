@@ -188,6 +188,16 @@ async def _upsert_category(
         where,
     )
 
+    # what an ad here must fill can only name fields that exist here
+    known = section_keys | {a["key"] for a in data.get("attributes", [])}
+    if parent is not None:
+        inherited = select(AttributeDefinition.key).where(AttributeDefinition.category_id == parent.id)
+        known |= set((await session.scalars(inherited)).all())
+    required = data.get("required", [])
+    if unknown := sorted(set(required) - known):
+        raise SeedError(f"{where}: required {unknown} are not attributes of this category")
+    category.required_attributes = list(dict.fromkeys(required))
+
     for i, child in enumerate(data.get("children", []), start=1):
         if parent is not None:
             raise SeedError(f"{where}: professions cannot have children (max depth is sector -> profession)")

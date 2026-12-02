@@ -15,6 +15,7 @@ from app.schemas.taxonomy import (
     SectionOut,
     TaxonomyOut,
 )
+from app.services.attributes import required_keys
 
 
 async def _load(session: AsyncSession, enabled_only: bool):  # noqa: ANN202
@@ -58,9 +59,14 @@ def _attribute_out(attr: AttributeDefinition, lang: str) -> AttributeOut:
 async def build_taxonomy(session: AsyncSession, lang: str) -> TaxonomyOut:
     sections, children, attrs, section_attrs = await _load(session, enabled_only=True)
 
-    def node(category: Category, inherited: list[AttributeOut]) -> CategoryNode:
+    def node(
+        category: Category, inherited: list[AttributeOut], parent: Category | None = None
+    ) -> CategoryNode:
         own = [_attribute_out(a, lang) for a in attrs[category.id]]
         effective = sorted([*inherited, *own], key=lambda a: a.facet_order)
+        # a field required everywhere (on its definition) or required in this category
+        flagged = {a.key for a in section_attrs[category.section_id] if a.required}
+        flagged |= {a.key for a in effective if a.required}
         return CategoryNode(
             id=category.id,
             slug=category.slug[lang],
@@ -69,7 +75,8 @@ async def build_taxonomy(session: AsyncSession, lang: str) -> TaxonomyOut:
             icon=category.icon,
             synonyms=category.synonyms.get(lang, []),
             attributes=effective,
-            children=[node(child, effective) for child in children[category.id]],
+            required=sorted(flagged | required_keys(category, parent)),
+            children=[node(child, effective, category) for child in children[category.id]],
         )
 
     return TaxonomyOut(

@@ -32,10 +32,9 @@ from app.schemas.listing import (
 )
 from app.seo.paths import listing_path
 from app.services import questions
-from app.services.attributes import attribute_definitions
+from app.services.attributes import attribute_specs
 from app.services.card_tags import card_tags
 from app.services.listing_rules import (
-    AttributeSpec,
     TransitionError,
     apply_action,
     listing_slug,
@@ -70,12 +69,6 @@ async def get_listing(session: AsyncSession, listing_id: int) -> Listing:
     if listing is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Listing not found")
     return listing
-
-
-async def attribute_specs(session: AsyncSession, category: Category) -> list[AttributeSpec]:
-    """Section tags + own attributes + the ones inherited from the parent sector."""
-    rows = await attribute_definitions(session, section_id=category.section_id, category=category)
-    return [AttributeSpec(a.key, a.type, tuple(o["value"] for o in a.options), a.required) for a in rows]
 
 
 async def point_of(session: AsyncSession, geog_column: Any, where: Any) -> PointIn | None:

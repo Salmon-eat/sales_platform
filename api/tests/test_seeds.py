@@ -74,3 +74,28 @@ def test_overrides_are_well_formed() -> None:
         assert len(code) == 5 and code.isdigit(), code
         assert override.get("expect"), f"{code}: 'expect' guards against a wrong INE code"
         assert set(override) <= {"expect", "es", "en", "uk", "ru", "aliases", "geonames_id", "coords_near"}
+
+
+def test_required_fields_name_attributes_of_their_category() -> None:
+    """A category can only require a field it has: the section's, its sector's or its own."""
+    data = load_seed()
+    for section in data["sections"]:
+        section_keys = {a["key"] for a in section.get("attributes", [])}
+        for category, parent in _walk(section["categories"]):
+            known = section_keys | {a["key"] for a in category.get("attributes", [])}
+            if parent:
+                known |= {a["key"] for a in parent.get("attributes", [])}
+            unknown = set(category.get("required", [])) - known
+            assert not unknown, f"{category['slug']['es']}: requires unknown {sorted(unknown)}"
+
+
+def test_cars_and_flats_ask_for_their_key_facts() -> None:
+    """Phase 2 acceptance posts a car and a flat: these must not go out without the facts people filter by."""
+    data = load_seed()
+    sections = {s["key"]: s for s in data["sections"]}
+    cars = next(c for c in sections["motor"]["categories"] if c["slug"]["es"] == "coches")
+    assert {"brand", "year", "km", "fuel", "gearbox"} <= set(cars["required"])
+    spare_parts = next(c for c in sections["motor"]["categories"] if c["slug"]["es"] == "recambios")
+    assert not spare_parts.get("required"), "a spare part has no year or mileage"
+    operation = next(a for a in sections["inmobiliaria"]["attributes"] if a["key"] == "operation")
+    assert operation.get("required") is True
