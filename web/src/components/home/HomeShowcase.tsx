@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { AdSearch } from "@/components/home/AdSearch";
 import { HeroScene } from "@/components/home/HeroScene";
 import { HomeAds } from "@/components/home/HomeAds";
+import { HomeCompanies } from "@/components/home/HomeCompanies";
 import { SectionGrid } from "@/components/home/SectionGrid";
 import { ViewedHistory } from "@/components/home/ViewedHistory";
 import type { Locale } from "@/i18n/routing";
@@ -12,7 +13,7 @@ import { localizedPath, prefixed } from "@/lib/routes";
 import type { Home } from "@/lib/types";
 
 /** The home page of the classifieds: search, the sections, the paid TOP ads (labelled as advertising),
- * the newest ads, a row per featured section (Motor, Inmobiliaria) and the visitor's own history of
+ * the newest ads, a row per featured section (Motor, Inmobiliaria), a row of firms and the visitor's own history of
  * opened ads. Empty blocks are not shown. */
 export async function HomeShowcase({ locale, home }: { locale: Locale; home: Home }) {
   const t = await getTranslations("home");
@@ -63,6 +64,8 @@ export async function HomeShowcase({ locale, home }: { locale: Locale; home: Hom
             locale={locale}
           />
         ))}
+
+        <HomeCompanies companies={home.companies ?? []} locale={locale} />
 
         {/* the ads this visitor opened; hidden if there are none */}
         <ViewedHistory />

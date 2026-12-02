@@ -259,6 +259,8 @@ export type Home = {
   strips?: HomeStrip[];
   /** paid TOP ads in random order; may be missing from an older API */
   top?: ListingCard[];
+  /** firms in the catalogue's order; may be missing from an older API */
+  companies?: CompanyCard[];
 };
 
 export type HomeStrip = { key: string; slug: string; name: string; listings: ListingCard[] };

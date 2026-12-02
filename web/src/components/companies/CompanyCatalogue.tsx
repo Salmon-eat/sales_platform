@@ -1,4 +1,4 @@
-import { BadgeCheck, Building2, MapPin, Search, Star } from "lucide-react";
+import { MapPin, Search, Star } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
@@ -8,6 +8,8 @@ import { apiFetch } from "@/lib/api";
 import { companyPath } from "@/lib/routes";
 import type { RawSearchParams } from "@/lib/search-url";
 import type { CompanyCard } from "@/lib/types";
+
+import { CompanyLogo, VerifiedBadge } from "./CompanyBits";
 
 type Page = { items: CompanyCard[]; total: number; page: number; per_page: number };
 
@@ -70,19 +72,13 @@ export async function CompanyCatalogue({
         <ul className="company-list">
           {data.items.map((firm) => (
             <li key={firm.id} className="company-row">
-              <span className="company-row__logo">
-                {firm.logo ? <img src={firm.logo} alt="" /> : <Building2 size={22} aria-hidden />}
-              </span>
+              <CompanyLogo logo={firm.logo} className="company-row__logo" size={22} />
               <div className="company-row__body">
                 <h2>
                   <Link href={companyPath(locale, firm.slug)} className="listing-link">
                     {firm.name}
                   </Link>
-                  {firm.is_verified && (
-                    <span className="badge badge--active" title={t("verifiedHint")}>
-                      <BadgeCheck size={13} aria-hidden /> {t("verified")}
-                    </span>
-                  )}
+                  {firm.is_verified && <VerifiedBadge label={t("verified")} hint={t("verifiedHint")} />}
                 </h2>
                 <p className="company-row__meta muted small">
                   {firm.city_name && (

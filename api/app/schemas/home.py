@@ -1,5 +1,6 @@
 from pydantic import BaseModel, Field
 
+from app.schemas.company import CompanyCard
 from app.schemas.listing import ListingCard
 
 
@@ -35,4 +36,7 @@ class HomeOut(BaseModel):
     )
     top: list[ListingCard] = Field(
         default_factory=list, description="paid TOP ads, in random order; marked as advertising on the page"
+    )
+    companies: list[CompanyCard] = Field(
+        default_factory=list, description="firms in the catalogue's order: paid, then verified, then recent"
     )

@@ -1,5 +1,5 @@
 """Everything the home page shows, in one request: the sections, the newest ads, a row of newest ads for
-the sections flagged home_strip, and the paid TOP ads.
+the sections flagged home_strip, the paid TOP ads and a row of firms.
 The TOP block is advertising, so the page labels it as such; the same ads also come first in their
 section and in the search."""
 
@@ -15,6 +15,7 @@ from app.models import Category, Listing, Section
 from app.models.i18n import tr
 from app.schemas.common import Lang
 from app.schemas.home import HomeOut, HomeSection, HomeStrip, HomeTotals
+from app.services import companies
 from app.services.cache import cached
 from app.services.listings import public_cards
 
@@ -23,6 +24,7 @@ router = APIRouter(tags=["home"])
 FRESH = 12
 STRIP = 8
 TOP = 10
+COMPANIES = 8
 CATEGORY_HINTS = 4
 CACHE_TTL = 60
 
@@ -115,6 +117,8 @@ async def _build(session: SessionDep, lang: str) -> HomeOut:
         fresh=await public_cards(session, list(fresh_rows), lang),
         strips=strips,
         top=await public_cards(session, list(top_rows), lang),
+        # the same order as the catalogue the row leads to, so "see all" continues the row
+        companies=(await companies.catalogue(session, lang, per_page=COMPANIES))["items"],
     )
 
 

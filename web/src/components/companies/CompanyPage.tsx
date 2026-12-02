@@ -1,10 +1,11 @@
-import { BadgeCheck, Building2, Clock, Globe, MapPin, Star } from "lucide-react";
+import { Clock, Globe, MapPin, Star } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
 import { AdCard } from "@/components/home/AdCard";
+import { CompanyLogo, VerifiedBadge } from "@/components/companies/CompanyBits";
 import { CompanyContactButton } from "@/components/companies/CompanyContactButton";
 import type { Locale } from "@/i18n/routing";
 import { ApiError, apiFetch } from "@/lib/api";
@@ -59,17 +60,11 @@ export async function CompanyPage({ locale, slug }: { locale: Locale; slug: stri
       />
 
       <section className="company-head">
-        <span className="company-head__logo">
-          {firm.logo ? <img src={firm.logo} alt="" /> : <Building2 size={30} aria-hidden />}
-        </span>
+        <CompanyLogo logo={firm.logo} className="company-head__logo" size={30} />
         <div>
           <h1>
             {firm.name}
-            {firm.is_verified && (
-              <span className="badge badge--active">
-                <BadgeCheck size={14} aria-hidden /> {t("verified")}
-              </span>
-            )}
+            {firm.is_verified && <VerifiedBadge label={t("verified")} hint={t("verifiedHint")} size={14} />}
           </h1>
           <p className="muted company-head__meta">
             {firm.categories.join(" · ")}
