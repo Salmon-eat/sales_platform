@@ -75,6 +75,8 @@ function statusOf(code: string, lookup: Lookup, t: ReturnType<typeof useTranslat
 type Props = {
   /** a town, or null for the whole of Spain */
   onPick: (place: LocationRef | null) => void;
+  /** offer "All of Spain": a search may cover everything, an ad is always somewhere */
+  anywhere?: boolean;
 };
 
 /**
@@ -84,7 +86,7 @@ type Props = {
  * other, so the query, section, sort and radius stay as they are. A code of one town picks it at once;
  * a code shared by several towns lists them and the visitor chooses, the site never picks one for them.
  */
-export function PlaceMenu({ onPick }: Props) {
+export function PlaceMenu({ onPick, anywhere = true }: Props) {
   const t = useTranslations("search");
   const locale = useLocale();
   const [cities, setCities] = useState<LocationRef[]>([]);
@@ -167,9 +169,11 @@ export function PlaceMenu({ onPick }: Props) {
       </div>
       <div className="suggest-group">
         <div className="suggest-title">{t("places")}</div>
-        <button type="button" onClick={() => onPick(null)}>
-          <span>{t("allPlaces")}</span>
-        </button>
+        {anywhere && (
+          <button type="button" onClick={() => onPick(null)}>
+            <span>{t("allPlaces")}</span>
+          </button>
+        )}
         {cities.map((city) => (
           <button key={city.slug} type="button" onClick={() => onPick(city)}>
             <span>{city.name}</span>

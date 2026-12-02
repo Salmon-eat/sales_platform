@@ -62,6 +62,8 @@ export type CategoryNode = {
   icon: string | null;
   synonyms: string[];
   attributes?: AttributeDef[];
+  /** attribute keys an ad here must fill (section tags included); may be missing from an older API */
+  required?: string[];
   children: CategoryNode[];
 };
 

@@ -28,6 +28,10 @@ function reason(error: unknown): string {
     if (typeof error.detail === "string") return error.detail;
     if (Array.isArray(error.detail)) {
       const first = error.detail[0] as { loc?: string[]; msg?: string } | undefined;
+      // our own checks answer with a code ("location_required", "attr_required:year"); the form
+      // translates it. Anything else is a generic "check the fields".
+      const code = first?.msg?.split(":")[0] ?? "";
+      if (/^[a-z_]+$/.test(code)) return code;
       return first?.loc?.[1] ? `field:${first.loc[1]}` : "invalid";
     }
     if (error.status === 401) return "signed_out";
@@ -98,6 +102,18 @@ export async function deletePhoto(listingId: number, photoId: number): Promise<{
       return { ok: false };
     }
   }) as Promise<{ ok: boolean }>;
+}
+
+/** The author's order of the photos; the first one is the cover. */
+export async function orderPhotos(listingId: number, ids: number[]): Promise<{ ok: boolean; error?: string }> {
+  return withToken(async (token) => {
+    try {
+      await apiFetch(`/my/listings/${listingId}/photos/order`, { method: "PUT", body: { ids }, token });
+      return { ok: true };
+    } catch (error) {
+      return { ok: false, error: reason(error) };
+    }
+  }) as Promise<{ ok: boolean; error?: string }>;
 }
 
 export async function myAds(lang: string): Promise<MyListing[]> {

@@ -5,11 +5,11 @@ import { getTranslations } from "next-intl/server";
 import { PageHero } from "@/components/content/PageHero";
 import type { Locale } from "@/i18n/routing";
 import { accountFetch, getAccount } from "@/lib/account";
-import { getPopularLocations, getTaxonomy, orFallback } from "@/lib/api";
+import { getTaxonomy, orFallback } from "@/lib/api";
 import { localizedPath, loginPath } from "@/lib/routes";
 import type { MyLimits, MyListingDetail, Taxonomy } from "@/lib/types";
 
-import { PostAdForm } from "./PostAdForm";
+import { PostWizard } from "./PostWizard";
 
 const NO_TAXONOMY: Taxonomy = { sections: [] };
 const DEFAULT_LIMITS: MyLimits = { open: 0, max_listings: 30, max_photos: 10, days: 30 };
@@ -51,17 +51,13 @@ export async function PostPage({
     );
   }
 
-  const [taxonomy, places, limits, editing] = await Promise.all([
+  const [taxonomy, limits, editing] = await Promise.all([
     orFallback(getTaxonomy(locale), NO_TAXONOMY),
-    orFallback(getPopularLocations(locale, 50), []),
     accountFetch<MyLimits>("/my/limits").catch(() => null),
     editId
       ? accountFetch<MyListingDetail>(`/my/listings/${editId}?lang=${locale}`).catch(() => null)
       : null,
   ]);
-  const cities = places
-    .filter((place): place is typeof place & { id: number } => typeof place.id === "number")
-    .sort((a, b) => a.name.localeCompare(b.name, locale));
   const rules = limits ?? DEFAULT_LIMITS;
 
   return (
@@ -73,9 +69,8 @@ export async function PostPage({
         {!editing && rules.open >= rules.max_listings ? (
           <p className="form-error">{t("errors.too_many_listings")}</p>
         ) : (
-          <PostAdForm
+          <PostWizard
             taxonomy={taxonomy}
-            cities={cities}
             defaults={{ name: account.name ?? "", phone: account.phone ?? "" }}
             maxPhotos={rules.max_photos}
             days={rules.days}

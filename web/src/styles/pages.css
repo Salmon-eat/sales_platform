@@ -738,29 +738,265 @@
 }
 
 /* ---------------------------------------------------------------- posting an ad */
-.post-form {
+/* the step-by-step form: a row of steps, then one panel at a time */
+.ad-wizard {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
-  gap: 28px;
-  align-items: start;
+  gap: 16px;
+  max-width: 760px;
+  scroll-margin-top: 80px;
 }
-.post-form__fields {
-  display: grid;
-  gap: 18px;
-}
-.post-form__group {
-  display: grid;
-  gap: 12px;
+.ad-wizard__steps ol {
+  display: flex;
+  gap: 6px;
   margin: 0;
-  padding: 16px;
+  padding: 0 0 4px;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+.ad-wizard__step {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 12px 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: 13.5px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ad-wizard__step:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.ad-wizard__step--current {
+  border-color: var(--ink);
+  color: var(--ink);
+  font-weight: 600;
+}
+.ad-wizard__num {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--chip-bg);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.ad-wizard__step--current .ad-wizard__num {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+/* on a phone only the current step keeps its name; the others are numbers */
+@media (max-width: 640px) {
+  .ad-wizard__step:not(.ad-wizard__step--current) .ad-wizard__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .ad-wizard__step:not(.ad-wizard__step--current) {
+    padding: 0 6px;
+  }
+}
+.ad-wizard__panel {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
 }
-.post-form__group legend {
-  padding: 0 6px;
-  font-size: 13.5px;
+.ad-wizard__title {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  font-size: 20px;
+}
+.ad-wizard__title small {
+  font-size: 13px;
+  font-weight: 500;
+}
+.ad-wizard__panel > .muted.small {
+  margin: -8px 0 0;
+}
+.ad-wizard__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+}
+.ad-wizard__nav .btn--primary {
+  margin-left: auto;
+}
+.field-required {
+  color: var(--accent-text);
+}
+.field select[aria-invalid="true"],
+.field textarea[aria-invalid="true"],
+.town-picker__button[aria-invalid="true"],
+.field[aria-invalid="true"] .chips-row {
+  border-color: #d64545;
+}
+/* the town: a button that opens the same menu as the search boxes */
+.town-picker {
+  position: relative;
+}
+.town-picker__button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.town-picker .suggest--cities {
+  top: 74px;
+  left: 0;
+  right: 0;
+}
+.town-picker .place-postal__input {
+  width: 9ch;
+  min-height: 44px;
+  padding: 0 10px;
+}
+/* photos in their order: the first is the cover; arrows for phones and keyboards, dragging on a computer */
+.photo-grid--ordered li[draggable="true"] {
+  cursor: grab;
+}
+.photo-grid__item--dragged {
+  opacity: 0.4;
+}
+.photo-grid__cover {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 11.5px;
   font-weight: 700;
+}
+.photo-grid__tools {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+.photo-grid__tools button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(22, 24, 29, 0.72);
+  color: #fff;
+  cursor: pointer;
+}
+.photo-grid__tools button:disabled {
+  visibility: hidden;
+}
+/* the last step: the ad as visitors will see it */
+.ad-preview {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+.ad-preview__photo {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+.ad-preview__photo img,
+.ad-preview__nophoto {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+.ad-preview__nophoto {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 6px;
+  padding: 10px;
+  background: var(--chip-bg);
+  color: var(--muted);
+  font-size: 12.5px;
+  text-align: center;
+}
+.ad-preview__body {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-width: 0;
+}
+.ad-preview__body p {
+  margin: 0;
+}
+.ad-preview__title {
+  margin: 0;
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+.ad-preview__price {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 18px;
+}
+.ad-preview__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0;
+}
+.ad-preview__facts dt {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.ad-preview__facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+.ad-preview__text {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.ad-preview__change {
+  margin-left: 8px;
+  font-size: 13px;
+}
+@media (max-width: 640px) {
+  .ad-preview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ad-wizard__panel {
+    padding: 14px;
+  }
 }
 .price-row {
   display: grid;
@@ -783,20 +1019,6 @@
   width: 18px;
   height: 18px;
   accent-color: var(--accent);
-}
-.post-form__photos {
-  display: grid;
-  gap: 12px;
-  padding: 18px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  position: sticky;
-  top: 90px;
-}
-.post-form__photos h2 {
-  margin: 0;
-  font-size: 17px;
 }
 .photo-grid {
   display: grid;
@@ -1019,12 +1241,6 @@
 }
 
 @media (max-width: 860px) {
-  .post-form {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .post-form__photos {
-    position: static;
-  }
   .my-ad {
     grid-template-columns: 72px minmax(0, 1fr);
   }
