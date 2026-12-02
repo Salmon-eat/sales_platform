@@ -69,7 +69,7 @@ async def build_taxonomy(session: AsyncSession, lang: str) -> TaxonomyOut:
         flagged |= {a.key for a in effective if a.required}
         return CategoryNode(
             id=category.id,
-            slug=category.slug[lang],
+            slug=tr(category.slug, lang),
             slugs=category.slug,
             name=tr(category.name, lang),
             icon=category.icon,
@@ -83,7 +83,8 @@ async def build_taxonomy(session: AsyncSession, lang: str) -> TaxonomyOut:
         sections=[
             SectionOut(
                 key=s.key,
-                slug=s.slug[lang],
+                # an old section kept for its history may lack a newer language: Spanish then
+                slug=tr(s.slug, lang),
                 slugs=s.slug,
                 name=tr(s.name, lang),
                 is_enabled=s.is_enabled,
