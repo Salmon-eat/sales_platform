@@ -163,7 +163,8 @@ async def add_photo(session: AsyncSession, user: User, listing: Listing, data: b
         width=width,
         height=height,
         size=size,
-        sort=len(listing.photos),
+        # after the last one, even when an earlier one was removed or the order changed
+        sort=max((p.sort for p in listing.photos), default=-1) + 1,
     )
     session.add(row)
     await session.commit()
@@ -178,6 +179,23 @@ async def drop_photo(session: AsyncSession, listing: Listing, photo_id: int) -> 
     await session.delete(photo)
     await session.commit()
     photo_files.delete(path)
+
+
+def photo_order(current: list[int], wanted: list[int]) -> dict[int, int]:
+    """Photo id -> its place. The new order must list every photo of the ad exactly once: a stale page
+    that misses a photo just uploaded in another tab must not drop it to the end unseen."""
+    if sorted(wanted) != sorted(current):
+        raise unprocessable("ids", "photo_order")
+    return {photo_id: place for place, photo_id in enumerate(wanted)}
+
+
+async def reorder_photos(session: AsyncSession, listing: Listing, wanted: list[int]) -> None:
+    if listing.status not in EDITABLE:
+        raise HTTPException(status.HTTP_409_CONFLICT, "not_editable")
+    places = photo_order([p.id for p in listing.photos], wanted)
+    for photo in listing.photos:
+        photo.sort = places[photo.id]
+    await session.commit()
 
 
 # ---------------------------------------------------------------------------- what the author can do

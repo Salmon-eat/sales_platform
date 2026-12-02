@@ -19,7 +19,7 @@ from app.schemas.chat import ChatItem, ChatOut, MessageIn, StartChatIn
 from app.schemas.common import Lang
 from app.schemas.company import CompanyActionIn, CompanyIn, MyCompanyOut
 from app.schemas.employer import CandidateOut, NoteIn, StatusIn
-from app.schemas.my import MyActionIn, MyListingIn, MyListingItem, MyListingOut, PhotoOut
+from app.schemas.my import MyActionIn, MyListingIn, MyListingItem, MyListingOut, PhotoOrderIn, PhotoOut
 from app.schemas.resume import ApplyIn, ApplyOut, ResumeIn, ResumeOut
 from app.services import (
     chats,
@@ -99,6 +99,13 @@ async def add_photo(
     return PhotoOut(
         id=row.id, path=row.path, thumb=photos.thumb_path(row.path), width=row.width, height=row.height
     )
+
+
+@router.put("/listings/{listing_id}/photos/order", status_code=status.HTTP_204_NO_CONTENT)
+async def order_photos(listing_id: int, data: PhotoOrderIn, user: CurrentUser, session: SessionDep) -> None:
+    """The author's order of the photos; the first one is the cover in lists and cards."""
+    listing = await my_listings.get_own(session, user, listing_id)
+    await my_listings.reorder_photos(session, listing, data.ids)
 
 
 @router.delete("/listings/{listing_id}/photos/{photo_id}", status_code=status.HTTP_204_NO_CONTENT)

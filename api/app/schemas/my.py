@@ -45,6 +45,12 @@ class MyListingIn(BaseModel):
         return self
 
 
+class PhotoOrderIn(BaseModel):
+    """Every photo of the ad, in the order to show them; the first is the cover."""
+
+    ids: list[int] = Field(min_length=1, max_length=50)
+
+
 class PhotoOut(BaseModel):
     id: int
     path: str
