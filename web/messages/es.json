@@ -330,7 +330,8 @@
       "negocios": "Traspaso, maquinaria, empresa…",
       "formacion-sec": "Inglés, autoescuela, curso…",
       "comunidad": "Evento, se regala, perdido…"
-    }
+    },
+    "fieldLabel": "Buscar anuncios"
   },
   "seo": {
     "whereSpain": "España",
@@ -762,7 +763,8 @@
     "showContacts": "Ver los contactos",
     "showing": "Un momento…",
     "noContacts": "La empresa no ha dejado contactos.",
-    "allAboutSeller": "Todas las opiniones sobre este vendedor"
+    "allAboutSeller": "Todas las opiniones sobre este vendedor",
+    "searchLabel": "Buscar empresas"
   },
   "myCompany": {
     "title": "Mi empresa",

@@ -125,8 +125,9 @@ export function SearchBox({
           type="search"
           value={query}
           autoComplete="off"
+          // the examples vanish as soon as typing starts; the field keeps a name a screen reader can say
           placeholder={hint}
-          aria-label={hint}
+          aria-label={t("search.fieldLabel")}
           onChange={(e) => {
             setQuery(e.target.value);
             setOpen(true);

@@ -330,7 +330,8 @@
       "negocios": "Trespasse, maquinaria, empresa…",
       "formacion-sec": "Inglês, escola de condução, curso…",
       "comunidad": "Evento, oferece-se, perdido…"
-    }
+    },
+    "fieldLabel": "Pesquisar anúncios"
   },
   "seo": {
     "whereSpain": "Espanha",
@@ -762,7 +763,8 @@
     "showContacts": "Ver os contactos",
     "showing": "Um momento…",
     "noContacts": "A empresa não deixou contactos.",
-    "allAboutSeller": "Todas as avaliações sobre este vendedor"
+    "allAboutSeller": "Todas as avaliações sobre este vendedor",
+    "searchLabel": "Pesquisar empresas"
   },
   "myCompany": {
     "title": "A minha empresa",

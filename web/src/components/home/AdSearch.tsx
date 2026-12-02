@@ -145,8 +145,9 @@ export function AdSearch({ sections, initialQuery = "", initialCity = null, init
           }}
           onFocus={() => setWordMenu(true)}
           onKeyDown={onKeys}
+          // the examples vanish as soon as typing starts; the field keeps a name a screen reader can say
           placeholder={hint}
-          aria-label={hint}
+          aria-label={ts("fieldLabel")}
           aria-expanded={wordMenu && words.length > 0}
           role="combobox"
           aria-controls="search-suggestions"

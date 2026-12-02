@@ -57,7 +57,7 @@ export async function CompanyCatalogue({
       <form className="ad-search company-search" role="search" action={companyPath(locale)}>
         <label className="ad-search__field">
           <Search size={18} aria-hidden />
-          <input name="q" type="search" defaultValue={q} placeholder={t("searchPlaceholder")} aria-label={t("searchPlaceholder")} />
+          <input name="q" type="search" defaultValue={q} placeholder={t("searchPlaceholder")} aria-label={t("searchLabel")} />
         </label>
         <button type="submit" className="btn btn--primary ad-search__submit">
           {t("search")}

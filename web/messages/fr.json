@@ -330,7 +330,8 @@
       "negocios": "Cession, machines, entreprise…",
       "formacion-sec": "Anglais, auto-école, cours…",
       "comunidad": "Événement, à donner, perdu…"
-    }
+    },
+    "fieldLabel": "Rechercher des annonces"
   },
   "seo": {
     "whereSpain": "Espagne",
@@ -762,7 +763,8 @@
     "showContacts": "Voir les coordonnées",
     "showing": "Un instant…",
     "noContacts": "L'entreprise n'a pas laissé de coordonnées.",
-    "allAboutSeller": "Tous les avis sur ce vendeur"
+    "allAboutSeller": "Tous les avis sur ce vendeur",
+    "searchLabel": "Rechercher des entreprises"
   },
   "myCompany": {
     "title": "Mon entreprise",

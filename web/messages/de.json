@@ -330,7 +330,8 @@
       "negocios": "Geschäftsübergabe, Maschinen, Firma…",
       "formacion-sec": "Englisch, Fahrschule, Kurs…",
       "comunidad": "Veranstaltung, zu verschenken, verloren…"
-    }
+    },
+    "fieldLabel": "Anzeigen suchen"
   },
   "seo": {
     "whereSpain": "Spanien",
@@ -762,7 +763,8 @@
     "showContacts": "Kontakte anzeigen",
     "showing": "Einen Moment…",
     "noContacts": "Die Firma hat keine Kontaktdaten hinterlassen.",
-    "allAboutSeller": "Alle Bewertungen zu diesem Verkäufer"
+    "allAboutSeller": "Alle Bewertungen zu diesem Verkäufer",
+    "searchLabel": "Firmen suchen"
   },
   "myCompany": {
     "title": "Meine Firma",

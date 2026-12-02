@@ -330,7 +330,8 @@
       "negocios": "Business for sale, machinery, company…",
       "formacion-sec": "English, driving school, course…",
       "comunidad": "Event, free stuff, lost…"
-    }
+    },
+    "fieldLabel": "Search ads"
   },
   "seo": {
     "whereSpain": "Spain",
@@ -762,7 +763,8 @@
     "showContacts": "Show the contacts",
     "showing": "One moment…",
     "noContacts": "This company left no contacts.",
-    "allAboutSeller": "All reviews about this seller"
+    "allAboutSeller": "All reviews about this seller",
+    "searchLabel": "Search companies"
   },
   "myCompany": {
     "title": "My company",
