@@ -5,7 +5,6 @@
     "description": "Ofertas de empleo, servicios y ayuda con documentos en España. Busca o publica un anuncio en un minuto."
   },
   "header": {
-    "searchPlaceholder": "Conductor, cocinero, limpieza…",
     "location": "Madrid",
     "favorites": "Favoritos",
     "telegram": "Bot de Telegram",
@@ -313,7 +312,25 @@
     "correctedTo": "Mostramos resultados de «{used}» en lugar de «{typed}».",
     "seller": "Vendedor",
     "seller_pro": "Profesional",
-    "seller_private": "Particular"
+    "seller_private": "Particular",
+    "postalLabel": "Código postal",
+    "postalHint": "5 cifras, por ejemplo 28001",
+    "postalIncomplete": "Un código postal tiene 5 cifras",
+    "postalUnknown": "No conocemos el código postal {code}. Revísalo o elige la ciudad en la lista.",
+    "postalSeveral": "El código {code} es de varios municipios. Elige uno:",
+    "postalError": "No se ha podido comprobar el código. Inténtalo de nuevo.",
+    "hints": {
+      "empleo": "Conductor, cocinero, limpieza…",
+      "inmobiliaria": "Piso, habitación, local…",
+      "motor": "Coche, moto, furgoneta…",
+      "servicios": "Documentos, reformas, mudanzas…",
+      "servicios-sec": "Reformas, limpieza, abogado…",
+      "articulos": "Móvil, sofá, bicicleta…",
+      "animales": "Perro, gato, veterinario…",
+      "negocios": "Traspaso, maquinaria, empresa…",
+      "formacion-sec": "Inglés, autoescuela, curso…",
+      "comunidad": "Evento, se regala, perdido…"
+    }
   },
   "seo": {
     "whereSpain": "España",

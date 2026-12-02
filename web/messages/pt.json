@@ -5,7 +5,6 @@
     "description": "Ofertas de emprego, serviços e ajuda com documentos em Espanha. Procure ou publique um anúncio num minuto."
   },
   "header": {
-    "searchPlaceholder": "Motorista, cozinheiro, limpezas…",
     "location": "Madrid",
     "favorites": "Favoritos",
     "telegram": "Bot do Telegram",
@@ -313,7 +312,25 @@
     "correctedTo": "Mostramos resultados de «{used}» em vez de «{typed}».",
     "seller": "Vendedor",
     "seller_pro": "Profissional",
-    "seller_private": "Particular"
+    "seller_private": "Particular",
+    "postalLabel": "Código postal",
+    "postalHint": "5 algarismos, por exemplo 28001",
+    "postalIncomplete": "Um código postal tem 5 algarismos",
+    "postalUnknown": "Não conhecemos o código postal {code}. Verifique-o ou escolha a cidade na lista.",
+    "postalSeveral": "O código {code} abrange vários municípios. Escolha um:",
+    "postalError": "Não foi possível verificar o código. Tente novamente.",
+    "hints": {
+      "empleo": "Motorista, cozinheiro, limpezas…",
+      "inmobiliaria": "Apartamento, quarto, loja…",
+      "motor": "Carro, mota, carrinha…",
+      "servicios": "Documentos, remodelações, mudanças…",
+      "servicios-sec": "Remodelações, limpezas, advogado…",
+      "articulos": "Telemóvel, sofá, bicicleta…",
+      "animales": "Cão, gato, veterinário…",
+      "negocios": "Trespasse, maquinaria, empresa…",
+      "formacion-sec": "Inglês, escola de condução, curso…",
+      "comunidad": "Evento, oferece-se, perdido…"
+    }
   },
   "seo": {
     "whereSpain": "Espanha",

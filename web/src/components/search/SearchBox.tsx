@@ -8,35 +8,52 @@ import { type FormEvent, type ReactNode, useEffect, useRef, useState } from "rea
 import { track } from "@/lib/analytics";
 import type { LocationRef, SuggestResponse } from "@/lib/types";
 
+import { PlaceMenu, takesRadius } from "./PlaceMenu";
 import { RecentSearches } from "./RecentSearches";
-
-type Place = { slug: string; name: string };
+import { useSearchHint } from "./useSearchHint";
 
 type Props = {
-  /** section key -> localized path, e.g. { empleo: "/ua/robota", servicios: "/ua/posluhy" } */
+  /** section key -> localized path, e.g. { empleo: "/ua/robota", motor: "/ua/transport" } */
   sectionPaths: Record<string, string>;
+  /** the section of the page the box is on: its own hint, and where a suggested town leads */
+  sectionKey: string;
+  /** the page's section and category without the town: a new search stays there */
+  action: string;
+  /** the page's other criteria (sort, radius, filters) that a new search keeps */
+  keep?: [string, string][];
+  /** the word searched for */
   initialQuery?: string;
-  initialPlace?: Place | null;
+  /** a category recognised from the word is shown in the box, so the query does not look lost; sent
+   * back unchanged it is that category again, not a word to search for */
+  categoryName?: string;
+  initialPlace?: LocationRef | null;
 };
 
 const DEBOUNCE_MS = 150; // spec §7
 
 /**
- * "What + where + Search" block (spec §11). Links use ?category=&location=; the list page turns them
- * into the canonical path (/robota/transport/vodii-ce/madrid) with a single 301.
+ * "What + where + Search" block of a list page (spec §11). Links use ?category=&location=; the list page
+ * turns them into the canonical path (/robota/transport/vodii-ce/madrid) with a single 301.
  */
-export function SearchBox({ sectionPaths, initialQuery = "", initialPlace = null }: Props) {
+export function SearchBox({
+  sectionPaths,
+  sectionKey,
+  action,
+  keep = [],
+  initialQuery = "",
+  categoryName = "",
+  initialPlace = null,
+}: Props) {
   const t = useTranslations();
   const locale = useLocale();
   const router = useRouter();
-  const workPath = sectionPaths.empleo;
+  const hint = useSearchHint(sectionKey);
 
-  const [query, setQuery] = useState(initialQuery);
-  const [place, setPlace] = useState<Place | null>(initialPlace);
+  const [query, setQuery] = useState(initialQuery || categoryName);
+  const [place, setPlace] = useState<LocationRef | null>(initialPlace);
   const [suggestions, setSuggestions] = useState<SuggestResponse | null>(null);
   const [open, setOpen] = useState(false);
   const [cityMenu, setCityMenu] = useState(false);
-  const [cities, setCities] = useState<LocationRef[]>([]);
   const box = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
@@ -71,14 +88,6 @@ export function SearchBox({ sectionPaths, initialQuery = "", initialPlace = null
     return () => document.removeEventListener("mousedown", close);
   }, []);
 
-  useEffect(() => {
-    if (!cityMenu || cities.length) return;
-    fetch(`/v1/locations/popular?lang=${locale}&limit=30`)
-      .then((r) => (r.ok ? r.json() : []))
-      .then(setCities)
-      .catch(() => {});
-  }, [cityMenu, cities.length, locale]);
-
   function go(path: string, entries: [string, string | null | undefined][]) {
     const qs = new URLSearchParams();
     for (const [k, v] of entries.sort(([a], [b]) => a.localeCompare(b))) if (v) qs.set(k, v);
@@ -90,11 +99,12 @@ export function SearchBox({ sectionPaths, initialQuery = "", initialPlace = null
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
-    if (query.trim()) track("search", { props: { q: query.trim().slice(0, 100), city: place?.slug ?? "" } });
-    go(workPath, [
-      ["q", query.trim()],
-      ["location", place?.slug],
-    ]);
+    const typed = query.trim();
+    const word = typed === categoryName ? "" : typed;
+    if (word) track("search", { props: { q: word.slice(0, 100), city: place?.slug ?? "" } });
+    // the radius means "around this town": it goes with a town that takes one, and only with it
+    const kept = keep.filter(([k]) => k !== "radius" || takesRadius(place));
+    go(action, [...kept, ["q", word], ["location", place?.slug]]);
   }
 
   // an agency service (documents, training) is a page of its own, not a list of listings
@@ -102,7 +112,7 @@ export function SearchBox({ sectionPaths, initialQuery = "", initialPlace = null
   const openCategory = (sectionKey: string, slug: string, location?: string | null) =>
     isService(sectionKey)
       ? go(`${sectionPaths.servicios}/${slug}`, [])
-      : go(sectionPaths[sectionKey] ?? workPath, [["category", slug], ["location", location]]);
+      : go(sectionPaths[sectionKey] ?? action, [["category", slug], ["location", location]]);
 
   const has = suggestions && (suggestions.professions.length || suggestions.places.length || suggestions.combos.length);
 
@@ -115,8 +125,8 @@ export function SearchBox({ sectionPaths, initialQuery = "", initialPlace = null
           type="search"
           value={query}
           autoComplete="off"
-          placeholder={t("header.searchPlaceholder")}
-          aria-label={t("header.searchPlaceholder")}
+          placeholder={hint}
+          aria-label={hint}
           onChange={(e) => {
             setQuery(e.target.value);
             setOpen(true);
@@ -175,7 +185,7 @@ export function SearchBox({ sectionPaths, initialQuery = "", initialPlace = null
           {suggestions.places.length > 0 && (
             <SuggestGroup title={t("search.suggestPlaces")}>
               {suggestions.places.map((p) => (
-                <button key={p.slug} type="button" onClick={() => go(workPath, [["location", p.slug]])}>
+                <button key={p.slug} type="button" onClick={() => go(action, [...keep, ["location", p.slug]])}>
                   <span>
                     {p.name}
                     {p.parent_name && <em> · {p.parent_name}</em>}
@@ -192,31 +202,12 @@ export function SearchBox({ sectionPaths, initialQuery = "", initialPlace = null
       ) : null}
 
       {cityMenu && (
-        <div className="suggest suggest--cities">
-          <SuggestGroup title={t("search.places")}>
-            <button
-              type="button"
-              onClick={() => {
-                setPlace(null);
-                setCityMenu(false);
-              }}
-            >
-              <span>{t("search.allPlaces")}</span>
-            </button>
-            {cities.map((c) => (
-              <button
-                key={c.slug}
-                type="button"
-                onClick={() => {
-                  setPlace({ slug: c.slug, name: c.name });
-                  setCityMenu(false);
-                }}
-              >
-                <span>{c.name}</span>
-              </button>
-            ))}
-          </SuggestGroup>
-        </div>
+        <PlaceMenu
+          onPick={(chosen) => {
+            setPlace(chosen);
+            setCityMenu(false);
+          }}
+        />
       )}
     </form>
   );

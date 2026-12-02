@@ -6,7 +6,9 @@ import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from "react";
 
 import { announceHeroSection } from "@/components/home/heroEvents";
+import { PlaceMenu, takesRadius, useInitialPlace } from "@/components/search/PlaceMenu";
 import { RecentSearches } from "@/components/search/RecentSearches";
+import { useSearchHint } from "@/components/search/useSearchHint";
 import { asLocale } from "@/i18n/routing";
 import { track } from "@/lib/analytics";
 import { localizedPath, prefixed } from "@/lib/routes";
@@ -21,9 +23,6 @@ type Props = {
   initialRadius?: string | null;
 };
 
-/** The API applies a radius only around a municipality, so only then is the choice offered. */
-const takesRadius = (place: LocationRef | null) => place?.level === "municipio";
-
 /** The one search of the whole site: what, in which section, where. */
 export function AdSearch({ sections, initialQuery = "", initialCity = null, initialRadius = null }: Props) {
   const t = useTranslations("home");
@@ -31,9 +30,9 @@ export function AdSearch({ sections, initialQuery = "", initialCity = null, init
   const locale = asLocale(useLocale());
   const router = useRouter();
   const [section, setSection] = useState("");
+  const hint = useSearchHint(sections.find((s) => s.slug === section)?.key);
   const [place, setPlace] = useState<LocationRef | null>(null);
   const [radius, setRadius] = useState(initialRadius ?? "");
-  const [cities, setCities] = useState<LocationRef[]>([]);
   const [cityMenu, setCityMenu] = useState(false);
   const box = useRef<HTMLFormElement>(null);
 
@@ -65,16 +64,9 @@ export function AdSearch({ sections, initialQuery = "", initialCity = null, init
     return () => clearTimeout(timer);
   }, [query, locale]);
 
-  useEffect(() => {
-    fetch(`/v1/locations/popular?lang=${locale}&limit=30`)
-      .then((r) => (r.ok ? r.json() : []))
-      .then((list: LocationRef[]) => {
-        setCities(list);
-        // the town that was searched for keeps its name in the button, not just in the address
-        if (initialCity) setPlace(list.find((item) => item.slug === initialCity) ?? null);
-      })
-      .catch(() => undefined);
-  }, [locale, initialCity]);
+  // the town that was searched for keeps its name in the button, not just in the address
+  const searchedPlace = useInitialPlace(initialCity);
+  useEffect(() => setPlace(searchedPlace), [searchedPlace]);
 
   useEffect(() => {
     const close = (event: MouseEvent) => {
@@ -153,8 +145,8 @@ export function AdSearch({ sections, initialQuery = "", initialCity = null, init
           }}
           onFocus={() => setWordMenu(true)}
           onKeyDown={onKeys}
-          placeholder={t("searchPlaceholder")}
-          aria-label={t("searchPlaceholder")}
+          placeholder={hint}
+          aria-label={hint}
           aria-expanded={wordMenu && words.length > 0}
           role="combobox"
           aria-controls="search-suggestions"
@@ -249,32 +241,12 @@ export function AdSearch({ sections, initialQuery = "", initialCity = null, init
       )}
 
       {cityMenu && (
-        <div className="suggest suggest--cities">
-          <div className="suggest-group">
-            <div className="suggest-title">{ts("places")}</div>
-            <button
-              type="button"
-              onClick={() => {
-                setPlace(null);
-                setCityMenu(false);
-              }}
-            >
-              <span>{ts("allPlaces")}</span>
-            </button>
-            {cities.map((city) => (
-              <button
-                key={city.slug}
-                type="button"
-                onClick={() => {
-                  setPlace(city);
-                  setCityMenu(false);
-                }}
-              >
-                <span>{city.name}</span>
-              </button>
-            ))}
-          </div>
-        </div>
+        <PlaceMenu
+          onPick={(chosen) => {
+            setPlace(chosen);
+            setCityMenu(false);
+          }}
+        />
       )}
     </form>
   );

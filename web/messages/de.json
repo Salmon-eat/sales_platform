@@ -5,7 +5,6 @@
     "description": "Stellenangebote, Dienstleistungen und Hilfe mit Dokumenten in Spanien. Suchen oder inserieren Sie in einer Minute."
   },
   "header": {
-    "searchPlaceholder": "Fahrer, Koch, Reinigung…",
     "location": "Madrid",
     "favorites": "Favoriten",
     "telegram": "Telegram-Bot",
@@ -313,7 +312,25 @@
     "correctedTo": "Ergebnisse für „{used}“ statt „{typed}“.",
     "seller": "Anbieter",
     "seller_pro": "Gewerblich",
-    "seller_private": "Privat"
+    "seller_private": "Privat",
+    "postalLabel": "Postleitzahl",
+    "postalHint": "5 Ziffern, z. B. 28001",
+    "postalIncomplete": "Eine Postleitzahl hat 5 Ziffern",
+    "postalUnknown": "Die Postleitzahl {code} kennen wir nicht. Prüfen Sie sie oder wählen Sie den Ort aus der Liste.",
+    "postalSeveral": "Die Postleitzahl {code} gilt für mehrere Orte. Wählen Sie einen:",
+    "postalError": "Die Postleitzahl konnte nicht geprüft werden. Bitte erneut versuchen.",
+    "hints": {
+      "empleo": "Fahrer, Koch, Reinigung…",
+      "inmobiliaria": "Wohnung, Zimmer, Gewerbefläche…",
+      "motor": "Auto, Motorrad, Transporter…",
+      "servicios": "Dokumente, Renovierung, Umzug…",
+      "servicios-sec": "Renovierung, Reinigung, Anwalt…",
+      "articulos": "Handy, Sofa, Fahrrad…",
+      "animales": "Hund, Katze, Tierarzt…",
+      "negocios": "Geschäftsübergabe, Maschinen, Firma…",
+      "formacion-sec": "Englisch, Fahrschule, Kurs…",
+      "comunidad": "Veranstaltung, zu verschenken, verloren…"
+    }
   },
   "seo": {
     "whereSpain": "Spanien",

@@ -12,7 +12,7 @@ import { ListingCard } from "@/components/home/ListingCard";
 import type { Locale } from "@/i18n/routing";
 import { SaveSearchButton } from "@/components/search/SaveSearchButton";
 import { getAccount } from "@/lib/account";
-import { orFallback, resolvePath, searchListings } from "@/lib/api";
+import { getTaxonomy, orFallback, resolvePath, searchListings } from "@/lib/api";
 import { getApplicationOptions } from "@/lib/application-options";
 import { FEATURE_SLUGS, type Linker, type ListState, listPath, makeLinker } from "@/lib/list-url";
 import { LIST_PAGES, localizedPath, loginPath, prefixed } from "@/lib/routes";
@@ -54,7 +54,10 @@ async function load(locale: Locale, resolved: ResolveOut, searchParams: RawSearc
   const api: Pairs = current.filter(([k]) => k !== "housing" && k !== "category" && k !== "location" && !k.startsWith("utm_"));
   const category = resolved.profession?.slug ?? resolved.sector?.slug;
   if (category) api.push(["category", category]);
-  if (resolved.location) api.push(["location", resolved.location.slug]);
+  // a town still in the query (from a search box) is about to move into the path; the API needs it now,
+  // or it drops the radius around it from the canonical query and the redirect loses it
+  const location = resolved.location?.slug ?? get(current, "location");
+  if (location) api.push(["location", location]);
   if (resolved.feature === "housing") api.push(["housing", "1"]);
   const data = await searchListings(locale, resolved.section!.key, api, revalidate);
   // housing is expressed by the path segment, not the query
@@ -137,6 +140,8 @@ export async function ListPage({
   const tSeo = await getTranslations("seo");
   const heading = tSeo("titleNoCount", { what, where });
   const q = get(canonical, "q");
+  const taxonomy = await orFallback(getTaxonomy(locale), { sections: [] });
+  const sectionPaths = Object.fromEntries(taxonomy.sections.map((s) => [s.key, prefixed(locale, s.slug)]));
 
   const crumbs = [
     { name: "Citobazar", href: localizedPath(locale, { type: "home" }) },
@@ -193,11 +198,14 @@ export async function ListPage({
           <>
             <SearchBox
               key={path}
-              sectionPaths={{ empleo: localizedPath(locale, { type: "list", key: "work" }), servicios: localizedPath(locale, { type: "list", key: "services" }) }}
-              // a word recognised as a profession became a path: show it in the box again, so the
-              // query does not look lost
-              initialQuery={q ?? state.profession?.name ?? state.sector?.name ?? ""}
-              initialPlace={resolved.location && resolved.location.level === "municipio" ? { slug: resolved.location.slug, name: resolved.location.name } : null}
+              sectionPaths={sectionPaths}
+              sectionKey={state.section.key}
+              action={link({ location: null })}
+              keep={canonical.filter(([k]) => k !== "q" && k !== "page")}
+              initialQuery={q ?? ""}
+              // a word recognised as a profession became a path: the box shows it again
+              categoryName={state.profession?.name ?? state.sector?.name ?? ""}
+              initialPlace={resolved.location?.level === "municipio" ? resolved.location : null}
             />
             <h1>{heading}</h1>
             <SaveSearchButton

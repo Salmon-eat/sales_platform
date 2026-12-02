@@ -5,7 +5,6 @@
     "description": "Offres d'emploi, services et aide administrative en Espagne. Cherchez ou publiez une annonce en une minute."
   },
   "header": {
-    "searchPlaceholder": "Chauffeur, cuisinier, ménage…",
     "location": "Madrid",
     "favorites": "Favoris",
     "telegram": "Bot Telegram",
@@ -313,7 +312,25 @@
     "correctedTo": "Résultats pour « {used} » au lieu de « {typed} ».",
     "seller": "Vendeur",
     "seller_pro": "Professionnel",
-    "seller_private": "Particulier"
+    "seller_private": "Particulier",
+    "postalLabel": "Code postal",
+    "postalHint": "5 chiffres, par exemple 28001",
+    "postalIncomplete": "Un code postal comporte 5 chiffres",
+    "postalUnknown": "Nous ne connaissons pas le code postal {code}. Vérifiez-le ou choisissez la ville dans la liste.",
+    "postalSeveral": "Le code {code} couvre plusieurs communes. Choisissez-en une :",
+    "postalError": "Impossible de vérifier le code. Réessayez.",
+    "hints": {
+      "empleo": "Chauffeur, cuisinier, ménage…",
+      "inmobiliaria": "Appartement, chambre, local…",
+      "motor": "Voiture, moto, utilitaire…",
+      "servicios": "Papiers, travaux, déménagement…",
+      "servicios-sec": "Travaux, ménage, avocat…",
+      "articulos": "Téléphone, canapé, vélo…",
+      "animales": "Chien, chat, vétérinaire…",
+      "negocios": "Cession, machines, entreprise…",
+      "formacion-sec": "Anglais, auto-école, cours…",
+      "comunidad": "Événement, à donner, perdu…"
+    }
   },
   "seo": {
     "whereSpain": "Espagne",

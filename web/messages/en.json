@@ -5,7 +5,6 @@
     "description": "Jobs, services and help with documents in Spain. Search or post a listing in a minute."
   },
   "header": {
-    "searchPlaceholder": "Driver, cook, cleaning…",
     "location": "Madrid",
     "favorites": "Favorites",
     "telegram": "Telegram bot",
@@ -313,7 +312,25 @@
     "correctedTo": "Showing results for “{used}” instead of “{typed}”.",
     "seller": "Seller",
     "seller_pro": "Business",
-    "seller_private": "Private"
+    "seller_private": "Private",
+    "postalLabel": "Postal code",
+    "postalHint": "5 digits, e.g. 28001",
+    "postalIncomplete": "A postal code has 5 digits",
+    "postalUnknown": "We don't know the postal code {code}. Check it or pick the town from the list.",
+    "postalSeveral": "The code {code} covers several towns. Choose one:",
+    "postalError": "Couldn't check the code. Please try again.",
+    "hints": {
+      "empleo": "Driver, cook, cleaning…",
+      "inmobiliaria": "Flat, room, premises…",
+      "motor": "Car, motorbike, van…",
+      "servicios": "Documents, renovation, moving…",
+      "servicios-sec": "Renovation, cleaning, lawyer…",
+      "articulos": "Phone, sofa, bike…",
+      "animales": "Dog, cat, vet…",
+      "negocios": "Business for sale, machinery, company…",
+      "formacion-sec": "English, driving school, course…",
+      "comunidad": "Event, free stuff, lost…"
+    }
   },
   "seo": {
     "whereSpain": "Spain",

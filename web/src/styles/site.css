@@ -310,6 +310,40 @@
   font-style: normal;
   color: var(--muted);
 }
+/* postal code at the top of the town menu: a short field, then what the code turned out to be */
+.place-postal {
+  display: grid;
+  gap: 4px;
+}
+.place-postal__input {
+  width: 9ch;
+  min-height: 44px;
+  margin: 0 10px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px; /* below 16px a phone zooms the page on focus */
+  letter-spacing: 0.08em;
+}
+.place-postal__input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.place-postal__status {
+  margin: 0;
+  padding: 0 10px 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.place-postal__status:empty {
+  display: none;
+}
+.place-postal__status--error {
+  color: var(--accent-text);
+}
 /* recent searches: a clock, the words, and a cross to forget one */
 .suggest-title--row {
   display: flex;
