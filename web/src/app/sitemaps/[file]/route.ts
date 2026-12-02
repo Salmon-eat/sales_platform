@@ -1,11 +1,13 @@
-import { type Locale, LOCALES, localeFromPrefix } from "@/i18n/routing";
+import { type Locale, LOCALES, localeFromPrefix, localePrefix } from "@/i18n/routing";
 import { ApiError, getSitemapPage, getTaxonomy } from "@/lib/api";
 import { AGENCY_PAGES, type AppRoute, isIndexable, localizedPath, prefixed, STATIC_PAGES } from "@/lib/routes";
 import { prefixAlternates, type SitemapUrl, urlset, xmlResponse } from "@/lib/sitemap-xml";
 
 export const revalidate = 3600;
 
-const FILE_RE = /^(es|en|ua|ru)-(static|lists|listings)(?:-(\d+))?\.xml$/;
+// every site language by its URL prefix (ua for Ukrainian), so a new language gets its files too
+const PREFIXES = LOCALES.map((locale) => localePrefix(locale).slice(1)).join("|");
+const FILE_RE = new RegExp(`^(${PREFIXES})-(static|lists|listings)(?:-(\\d+))?\\.xml$`);
 
 /** Agency services: catalog, sectors and service pages (always indexed, spec §6). */
 async function serviceUrls(locale: Locale): Promise<SitemapUrl[]> {
