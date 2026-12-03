@@ -1448,22 +1448,26 @@
 .home-search {
   position: relative;
 }
-/* watercolour corners: an olive branch and a Spanish street front. The pictures have white paper,
- * so multiplied onto the page colour the paper disappears and only the paint is left. */
+/* the client's picture of a Spanish coast: a town on each side, a pale haze in the middle where the
+ * title and the search stand. Light theme only: the haze would glare in the dark one. */
 :root:not([data-theme="dark"]) .home-search::before {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: url("/decor/branch.webp") left top / auto 150px no-repeat,
-    url("/decor/facade.webp") right top / auto 100% no-repeat;
-  mix-blend-mode: multiply;
+  background: url("/decor/hero-1200.webp") center bottom / cover no-repeat;
+}
+@media (min-width: 1200px) {
+  :root:not([data-theme="dark"]) .home-search::before {
+    background-image: url("/decor/hero-2400.webp");
+  }
 }
 @media (max-width: 640px) {
-  /* a phone has no free corners: smaller and pale, so the title over them stays easy to read */
+  /* a phone is too narrow for both towns: it shows the left one, paler so the title over it stays easy to read */
   :root:not([data-theme="dark"]) .home-search::before {
-    background-size: auto 60px, auto 100%;
-    opacity: 0.45;
+    background-position: left bottom;
+    background-size: auto 100%;
+    opacity: 0.6;
   }
 }
 .home-search > .container {
