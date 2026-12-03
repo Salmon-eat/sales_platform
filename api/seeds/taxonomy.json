@@ -4832,13 +4832,60 @@
                 "uk": "Підселення",
                 "ru": "Подселение"
               }
+            },
+            {
+              "value": "holiday",
+              "label": {
+                "es": "Alquiler vacacional",
+                "en": "Holiday rental",
+                "pt": "Arrendamento de férias",
+                "fr": "Location saisonnière",
+                "de": "Ferienvermietung",
+                "uk": "Подобова оренда",
+                "ru": "Посуточная аренда"
+              }
+            },
+            {
+              "value": "transfer",
+              "label": {
+                "es": "Traspaso",
+                "en": "Lease transfer",
+                "pt": "Trespasse",
+                "fr": "Cession de bail",
+                "de": "Übernahme",
+                "uk": "Переуступка оренди",
+                "ru": "Переуступка аренды"
+              }
             }
           ]
         },
         {
+          "key": "area",
+          "type": "int",
+          "facet_order": 2,
+          "label": {
+            "es": "Superficie",
+            "en": "Area",
+            "pt": "Área",
+            "fr": "Surface",
+            "de": "Fläche",
+            "uk": "Площа",
+            "ru": "Площадь"
+          },
+          "unit": {
+            "es": "m²",
+            "en": "m²",
+            "pt": "m²",
+            "fr": "m²",
+            "de": "m²",
+            "uk": "m²",
+            "ru": "m²"
+          }
+        },
+        {
           "key": "rooms",
           "type": "enum",
-          "facet_order": 2,
+          "facet_order": 3,
           "label": {
             "es": "Habitaciones",
             "en": "Rooms",
@@ -4847,6 +4894,94 @@
             "de": "Zimmer",
             "uk": "Кімнати",
             "ru": "Комнаты"
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "es": "Estudio",
+                "en": "Studio",
+                "pt": "Estúdio",
+                "fr": "Studio",
+                "de": "Studio",
+                "uk": "Студія",
+                "ru": "Студия"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "es": "1",
+                "en": "1",
+                "pt": "1",
+                "fr": "1",
+                "de": "1",
+                "uk": "1",
+                "ru": "1"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "es": "2",
+                "en": "2",
+                "pt": "2",
+                "fr": "2",
+                "de": "2",
+                "uk": "2",
+                "ru": "2"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "es": "3",
+                "en": "3",
+                "pt": "3",
+                "fr": "3",
+                "de": "3",
+                "uk": "3",
+                "ru": "3"
+              }
+            },
+            {
+              "value": "4",
+              "label": {
+                "es": "4",
+                "en": "4",
+                "pt": "4",
+                "fr": "4",
+                "de": "4",
+                "uk": "4",
+                "ru": "4"
+              }
+            },
+            {
+              "value": "5+",
+              "label": {
+                "es": "5 o más",
+                "en": "5 or more",
+                "pt": "5 ou mais",
+                "fr": "5 ou plus",
+                "de": "5 oder mehr",
+                "uk": "5 і більше",
+                "ru": "5 и больше"
+              }
+            }
+          ]
+        },
+        {
+          "key": "bathrooms",
+          "type": "enum",
+          "facet_order": 4,
+          "label": {
+            "es": "Baños",
+            "en": "Bathrooms",
+            "pt": "Casas de banho",
+            "fr": "Salles de bain",
+            "de": "Badezimmer",
+            "uk": "Ванні кімнати",
+            "ru": "Ванные комнаты"
           },
           "options": [
             {
@@ -4900,9 +5035,207 @@
           ]
         },
         {
+          "key": "features",
+          "type": "multi_enum",
+          "facet_order": 5,
+          "label": {
+            "es": "Extras",
+            "en": "Features",
+            "pt": "Extras",
+            "fr": "Équipements",
+            "de": "Ausstattung",
+            "uk": "Зручності",
+            "ru": "Удобства"
+          },
+          "options": [
+            {
+              "value": "terrace",
+              "label": {
+                "es": "Terraza",
+                "en": "Terrace",
+                "pt": "Terraço",
+                "fr": "Terrasse",
+                "de": "Terrasse",
+                "uk": "Тераса",
+                "ru": "Терраса"
+              }
+            },
+            {
+              "value": "balcony",
+              "label": {
+                "es": "Balcón",
+                "en": "Balcony",
+                "pt": "Varanda",
+                "fr": "Balcon",
+                "de": "Balkon",
+                "uk": "Балкон",
+                "ru": "Балкон"
+              }
+            },
+            {
+              "value": "lift",
+              "label": {
+                "es": "Ascensor",
+                "en": "Lift",
+                "pt": "Elevador",
+                "fr": "Ascenseur",
+                "de": "Aufzug",
+                "uk": "Ліфт",
+                "ru": "Лифт"
+              }
+            },
+            {
+              "value": "parking",
+              "label": {
+                "es": "Parking",
+                "en": "Parking",
+                "pt": "Estacionamento",
+                "fr": "Parking",
+                "de": "Stellplatz",
+                "uk": "Паркомісце",
+                "ru": "Парковочное место"
+              }
+            },
+            {
+              "value": "garage",
+              "label": {
+                "es": "Garaje",
+                "en": "Garage",
+                "pt": "Garagem",
+                "fr": "Garage",
+                "de": "Garage",
+                "uk": "Гараж",
+                "ru": "Гараж"
+              }
+            },
+            {
+              "value": "private_pool",
+              "label": {
+                "es": "Piscina privada",
+                "en": "Private pool",
+                "pt": "Piscina privada",
+                "fr": "Piscine privée",
+                "de": "Privatpool",
+                "uk": "Власний басейн",
+                "ru": "Собственный бассейн"
+              }
+            },
+            {
+              "value": "shared_pool",
+              "label": {
+                "es": "Piscina comunitaria",
+                "en": "Shared pool",
+                "pt": "Piscina comum",
+                "fr": "Piscine commune",
+                "de": "Gemeinschaftspool",
+                "uk": "Спільний басейн",
+                "ru": "Общий бассейн"
+              }
+            },
+            {
+              "value": "garden",
+              "label": {
+                "es": "Jardín",
+                "en": "Garden",
+                "pt": "Jardim",
+                "fr": "Jardin",
+                "de": "Garten",
+                "uk": "Сад",
+                "ru": "Сад"
+              }
+            },
+            {
+              "value": "air_conditioning",
+              "label": {
+                "es": "Aire acondicionado",
+                "en": "Air conditioning",
+                "pt": "Ar condicionado",
+                "fr": "Climatisation",
+                "de": "Klimaanlage",
+                "uk": "Кондиціонер",
+                "ru": "Кондиционер"
+              }
+            },
+            {
+              "value": "heating",
+              "label": {
+                "es": "Calefacción",
+                "en": "Heating",
+                "pt": "Aquecimento",
+                "fr": "Chauffage",
+                "de": "Heizung",
+                "uk": "Опалення",
+                "ru": "Отопление"
+              }
+            },
+            {
+              "value": "storage_room",
+              "label": {
+                "es": "Trastero",
+                "en": "Storage room",
+                "pt": "Arrecadação",
+                "fr": "Débarras",
+                "de": "Abstellraum",
+                "uk": "Комора",
+                "ru": "Кладовая"
+              }
+            },
+            {
+              "value": "near_beach",
+              "label": {
+                "es": "Cerca de la playa",
+                "en": "Near the beach",
+                "pt": "Perto da praia",
+                "fr": "Près de la plage",
+                "de": "Strandnah",
+                "uk": "Біля пляжу",
+                "ru": "У пляжа"
+              }
+            },
+            {
+              "value": "sea_view",
+              "label": {
+                "es": "Vistas al mar",
+                "en": "Sea view",
+                "pt": "Vista mar",
+                "fr": "Vue sur la mer",
+                "de": "Meerblick",
+                "uk": "Вид на море",
+                "ru": "Вид на море"
+              }
+            },
+            {
+              "value": "accessible",
+              "label": {
+                "es": "Acceso adaptado",
+                "en": "Step-free access",
+                "pt": "Acesso adaptado",
+                "fr": "Accès adapté",
+                "de": "Barrierefrei",
+                "uk": "Доступ для візків",
+                "ru": "Доступ для колясок"
+              }
+            }
+          ]
+        },
+        {
+          "key": "new_build",
+          "type": "bool",
+          "facet_order": 6,
+          "label": {
+            "es": "Obra nueva",
+            "en": "New build",
+            "pt": "Construção nova",
+            "fr": "Neuf",
+            "de": "Neubau",
+            "uk": "Новобудова",
+            "ru": "Новостройка"
+          }
+        },
+        {
           "key": "furnished",
           "type": "bool",
-          "facet_order": 3,
+          "facet_order": 7,
           "label": {
             "es": "Amueblado",
             "en": "Furnished",
@@ -4914,23 +5247,9 @@
           }
         },
         {
-          "key": "bills_included",
-          "type": "bool",
-          "facet_order": 4,
-          "label": {
-            "es": "Gastos incluidos",
-            "en": "Bills included",
-            "pt": "Despesas incluídas",
-            "fr": "Charges comprises",
-            "de": "Nebenkosten inklusive",
-            "uk": "Комуналка включена",
-            "ru": "Коммуналка включена"
-          }
-        },
-        {
           "key": "pets_allowed",
           "type": "bool",
-          "facet_order": 5,
+          "facet_order": 8,
           "label": {
             "es": "Se admiten mascotas",
             "en": "Pets allowed",
@@ -4942,9 +5261,23 @@
           }
         },
         {
+          "key": "bills_included",
+          "type": "bool",
+          "facet_order": 9,
+          "label": {
+            "es": "Gastos incluidos",
+            "en": "Bills included",
+            "pt": "Despesas incluídas",
+            "fr": "Charges comprises",
+            "de": "Nebenkosten inklusive",
+            "uk": "Комуналка включена",
+            "ru": "Коммуналка включена"
+          }
+        },
+        {
           "key": "empadronamiento",
           "type": "bool",
-          "facet_order": 6,
+          "facet_order": 10,
           "label": {
             "es": "Con empadronamiento",
             "en": "With registration",
@@ -4957,6 +5290,714 @@
         }
       ],
       "categories": [
+        {
+          "slug": {
+            "es": "pisos",
+            "en": "flats",
+            "pt": "apartamentos",
+            "fr": "appartements",
+            "de": "wohnungen",
+            "uk": "kvartyry",
+            "ru": "kvartiry"
+          },
+          "name": {
+            "es": "Pisos",
+            "en": "Flats",
+            "pt": "Apartamentos",
+            "fr": "Appartements",
+            "de": "Wohnungen",
+            "uk": "Квартири",
+            "ru": "Квартиры"
+          },
+          "icon": "building-2",
+          "synonyms": {
+            "uk": [
+              "квартира",
+              "квартири",
+              "зняти квартиру",
+              "оренда квартири",
+              "житло"
+            ],
+            "ru": [
+              "квартира",
+              "квартиры",
+              "снять квартиру",
+              "аренда квартиры",
+              "жильё"
+            ],
+            "es": [
+              "piso",
+              "pisos",
+              "alquiler de piso",
+              "vivienda"
+            ],
+            "en": [
+              "flat",
+              "flats",
+              "apartment",
+              "apartments",
+              "rent a flat",
+              "housing"
+            ],
+            "pt": [
+              "T2",
+              "arrendar apartamento",
+              "piso"
+            ],
+            "fr": [
+              "appartement",
+              "appart",
+              "logement",
+              "location appartement",
+              "piso"
+            ],
+            "de": [
+              "Wohnung",
+              "Wohnung mieten",
+              "Mietwohnung",
+              "Piso"
+            ]
+          },
+          "required": [
+            "rooms"
+          ]
+        },
+        {
+          "slug": {
+            "es": "casas",
+            "en": "houses",
+            "pt": "casas-moradias",
+            "fr": "maisons",
+            "de": "haeuser",
+            "uk": "budynky",
+            "ru": "doma"
+          },
+          "name": {
+            "es": "Casas",
+            "en": "Houses",
+            "pt": "Casas",
+            "fr": "Maisons",
+            "de": "Häuser",
+            "uk": "Будинки",
+            "ru": "Дома"
+          },
+          "icon": "house",
+          "synonyms": {
+            "uk": [
+              "будинок",
+              "будинки",
+              "дім"
+            ],
+            "ru": [
+              "дом",
+              "дома"
+            ],
+            "es": [
+              "casa",
+              "casas"
+            ],
+            "en": [
+              "house",
+              "houses",
+              "cottage"
+            ],
+            "pt": [],
+            "fr": [
+              "maison"
+            ],
+            "de": [
+              "Haus",
+              "Einfamilienhaus"
+            ]
+          },
+          "required": [
+            "rooms"
+          ]
+        },
+        {
+          "slug": {
+            "es": "chalets",
+            "en": "villas",
+            "pt": "moradias",
+            "fr": "villas",
+            "de": "villen",
+            "uk": "villy",
+            "ru": "villy"
+          },
+          "name": {
+            "es": "Chalets",
+            "en": "Villas",
+            "pt": "Moradias",
+            "fr": "Villas",
+            "de": "Villen",
+            "uk": "Вілли",
+            "ru": "Виллы"
+          },
+          "icon": "tree-palm",
+          "synonyms": {
+            "es": [
+              "chalet",
+              "chalets",
+              "villa",
+              "adosado",
+              "pareado"
+            ],
+            "en": [
+              "villa",
+              "detached house",
+              "townhouse"
+            ],
+            "pt": [
+              "moradia",
+              "vivenda",
+              "casa geminada"
+            ],
+            "fr": [
+              "villa",
+              "maison individuelle",
+              "maison mitoyenne"
+            ],
+            "de": [
+              "Villa",
+              "Chalet",
+              "Reihenhaus",
+              "Doppelhaushälfte"
+            ],
+            "uk": [
+              "вілла",
+              "котедж",
+              "таунхаус"
+            ],
+            "ru": [
+              "вилла",
+              "коттедж",
+              "таунхаус"
+            ]
+          },
+          "required": [
+            "rooms"
+          ]
+        },
+        {
+          "slug": {
+            "es": "apartamentos",
+            "en": "apartments",
+            "pt": "estudios-t1",
+            "fr": "studios",
+            "de": "apartments",
+            "uk": "apartamenty",
+            "ru": "apartamenty"
+          },
+          "name": {
+            "es": "Apartamentos",
+            "en": "Apartments",
+            "pt": "Estúdios e T1",
+            "fr": "Studios",
+            "de": "Apartments",
+            "uk": "Апартаменти",
+            "ru": "Апартаменты"
+          },
+          "icon": "building",
+          "synonyms": {
+            "es": [
+              "apartamento",
+              "apartamentos",
+              "estudio",
+              "loft"
+            ],
+            "en": [
+              "apartment",
+              "studio flat",
+              "loft"
+            ],
+            "pt": [
+              "estúdio",
+              "T0",
+              "T1",
+              "loft"
+            ],
+            "fr": [
+              "studio",
+              "T1",
+              "loft"
+            ],
+            "de": [
+              "Apartment",
+              "Studio",
+              "Loft",
+              "Einzimmerwohnung"
+            ],
+            "uk": [
+              "апартаменти",
+              "студія",
+              "лофт"
+            ],
+            "ru": [
+              "апартаменты",
+              "студия",
+              "лофт"
+            ]
+          },
+          "required": [
+            "rooms"
+          ]
+        },
+        {
+          "slug": {
+            "es": "aticos",
+            "en": "penthouses",
+            "pt": "penthouses",
+            "fr": "penthouses",
+            "de": "penthaeuser",
+            "uk": "penthausy",
+            "ru": "penthausy"
+          },
+          "name": {
+            "es": "Áticos",
+            "en": "Penthouses",
+            "pt": "Penthouses",
+            "fr": "Penthouses",
+            "de": "Penthäuser",
+            "uk": "Пентхауси",
+            "ru": "Пентхаусы"
+          },
+          "icon": "sun",
+          "synonyms": {
+            "es": [
+              "ático",
+              "áticos",
+              "ático con terraza"
+            ],
+            "en": [
+              "penthouse",
+              "top-floor flat"
+            ],
+            "pt": [
+              "penthouse",
+              "último andar"
+            ],
+            "fr": [
+              "penthouse",
+              "dernier étage",
+              "attique"
+            ],
+            "de": [
+              "Penthouse",
+              "Dachwohnung",
+              "Attikawohnung"
+            ],
+            "uk": [
+              "пентхаус",
+              "мансарда"
+            ],
+            "ru": [
+              "пентхаус",
+              "мансарда"
+            ]
+          },
+          "required": [
+            "rooms"
+          ]
+        },
+        {
+          "slug": {
+            "es": "duplex",
+            "en": "duplexes",
+            "pt": "duplex",
+            "fr": "duplex",
+            "de": "maisonetten",
+            "uk": "dupleksy",
+            "ru": "dupleksy"
+          },
+          "name": {
+            "es": "Dúplex",
+            "en": "Duplexes",
+            "pt": "Duplex",
+            "fr": "Duplex",
+            "de": "Maisonetten",
+            "uk": "Дуплекси",
+            "ru": "Дуплексы"
+          },
+          "icon": "layers",
+          "synonyms": {
+            "es": [
+              "dúplex",
+              "duplex",
+              "tríplex"
+            ],
+            "en": [
+              "duplex",
+              "maisonette"
+            ],
+            "pt": [
+              "duplex",
+              "triplex"
+            ],
+            "fr": [
+              "duplex",
+              "triplex"
+            ],
+            "de": [
+              "Maisonette",
+              "Duplex"
+            ],
+            "uk": [
+              "дуплекс",
+              "дворівнева квартира"
+            ],
+            "ru": [
+              "дуплекс",
+              "двухуровневая квартира"
+            ]
+          },
+          "required": [
+            "rooms"
+          ]
+        },
+        {
+          "slug": {
+            "es": "locales",
+            "en": "commercial",
+            "pt": "lojas-armazens",
+            "fr": "locaux",
+            "de": "gewerbe",
+            "uk": "komertsiina",
+            "ru": "kommercheskaya"
+          },
+          "name": {
+            "es": "Locales",
+            "en": "Shops and premises",
+            "pt": "Lojas",
+            "fr": "Locaux commerciaux",
+            "de": "Ladenlokale",
+            "uk": "Торгові приміщення",
+            "ru": "Торговые помещения"
+          },
+          "icon": "store",
+          "synonyms": {
+            "uk": [
+              "приміщення",
+              "магазин",
+              "комерційне приміщення",
+              "бар"
+            ],
+            "ru": [
+              "помещение",
+              "магазин",
+              "коммерческое помещение",
+              "бар"
+            ],
+            "es": [
+              "local",
+              "local comercial"
+            ],
+            "en": [
+              "commercial property",
+              "shop"
+            ],
+            "pt": [
+              "loja",
+              "espaço comercial"
+            ],
+            "fr": [
+              "local commercial",
+              "boutique"
+            ],
+            "de": [
+              "Ladenlokal",
+              "Gewerbefläche"
+            ]
+          }
+        },
+        {
+          "slug": {
+            "es": "oficinas",
+            "en": "offices",
+            "pt": "escritorios",
+            "fr": "bureaux",
+            "de": "bueros",
+            "uk": "ofisy",
+            "ru": "ofisy"
+          },
+          "name": {
+            "es": "Oficinas",
+            "en": "Offices",
+            "pt": "Escritórios",
+            "fr": "Bureaux",
+            "de": "Büros",
+            "uk": "Офіси",
+            "ru": "Офисы"
+          },
+          "icon": "briefcase",
+          "synonyms": {
+            "es": [
+              "oficina",
+              "oficinas",
+              "despacho",
+              "coworking"
+            ],
+            "en": [
+              "office",
+              "offices",
+              "coworking"
+            ],
+            "pt": [
+              "escritório",
+              "coworking"
+            ],
+            "fr": [
+              "bureau",
+              "bureaux",
+              "coworking"
+            ],
+            "de": [
+              "Büro",
+              "Büroraum",
+              "Coworking"
+            ],
+            "uk": [
+              "офіс",
+              "кабінет",
+              "коворкінг"
+            ],
+            "ru": [
+              "офис",
+              "кабинет",
+              "коворкинг"
+            ]
+          }
+        },
+        {
+          "slug": {
+            "es": "naves-industriales",
+            "en": "warehouses",
+            "pt": "armazens",
+            "fr": "entrepots",
+            "de": "lagerhallen",
+            "uk": "sklady",
+            "ru": "sklady"
+          },
+          "name": {
+            "es": "Naves",
+            "en": "Warehouses",
+            "pt": "Armazéns",
+            "fr": "Entrepôts",
+            "de": "Lagerhallen",
+            "uk": "Склади",
+            "ru": "Склады"
+          },
+          "icon": "warehouse",
+          "synonyms": {
+            "es": [
+              "nave",
+              "nave industrial",
+              "almacén"
+            ],
+            "en": [
+              "warehouse",
+              "industrial unit"
+            ],
+            "pt": [
+              "armazém",
+              "pavilhão"
+            ],
+            "fr": [
+              "entrepôt",
+              "hangar"
+            ],
+            "de": [
+              "Lagerhalle",
+              "Halle",
+              "Gewerbehalle"
+            ],
+            "uk": [
+              "склад",
+              "ангар",
+              "цех"
+            ],
+            "ru": [
+              "склад",
+              "ангар",
+              "цех"
+            ]
+          }
+        },
+        {
+          "slug": {
+            "es": "terrenos",
+            "en": "land",
+            "pt": "terrenos",
+            "fr": "terrains",
+            "de": "grundstuecke",
+            "uk": "zemlia",
+            "ru": "zemlya"
+          },
+          "name": {
+            "es": "Terrenos",
+            "en": "Land",
+            "pt": "Terrenos",
+            "fr": "Terrains",
+            "de": "Grundstücke",
+            "uk": "Земля",
+            "ru": "Земля"
+          },
+          "icon": "map",
+          "synonyms": {
+            "uk": [
+              "земля",
+              "ділянка",
+              "земельна ділянка",
+              "участок"
+            ],
+            "ru": [
+              "земля",
+              "участок",
+              "земельный участок"
+            ],
+            "es": [
+              "terreno",
+              "parcela",
+              "solar",
+              "finca"
+            ],
+            "en": [
+              "land",
+              "plot",
+              "parcel"
+            ],
+            "pt": [
+              "terreno",
+              "lote",
+              "parcela",
+              "quinta"
+            ],
+            "fr": [
+              "terrain",
+              "parcelle",
+              "terrain constructible",
+              "finca"
+            ],
+            "de": [
+              "Grundstück",
+              "Bauland",
+              "Parzelle",
+              "Finca"
+            ]
+          }
+        },
+        {
+          "slug": {
+            "es": "garajes",
+            "en": "garages",
+            "pt": "garagens",
+            "fr": "garages",
+            "de": "garagen",
+            "uk": "harazhi",
+            "ru": "garazhi"
+          },
+          "name": {
+            "es": "Garajes",
+            "en": "Garages",
+            "pt": "Garagens",
+            "fr": "Garages",
+            "de": "Garagen",
+            "uk": "Гаражі",
+            "ru": "Гаражи"
+          },
+          "icon": "car-front",
+          "synonyms": {
+            "uk": [
+              "гараж",
+              "паркінг",
+              "парковка",
+              "машиномісце"
+            ],
+            "ru": [
+              "гараж",
+              "паркинг",
+              "парковка",
+              "машиноместо"
+            ],
+            "es": [
+              "garaje",
+              "plaza de garaje",
+              "parking"
+            ],
+            "en": [
+              "garage",
+              "parking space"
+            ],
+            "pt": [
+              "garagem",
+              "lugar de garagem",
+              "estacionamento"
+            ],
+            "fr": [
+              "garage",
+              "place de parking",
+              "parking"
+            ],
+            "de": [
+              "Garage",
+              "Stellplatz",
+              "Parkplatz"
+            ]
+          }
+        },
+        {
+          "slug": {
+            "es": "trasteros",
+            "en": "storage-rooms",
+            "pt": "arrecadacoes",
+            "fr": "debarras",
+            "de": "abstellraeume",
+            "uk": "komory",
+            "ru": "kladovye"
+          },
+          "name": {
+            "es": "Trasteros",
+            "en": "Storage rooms",
+            "pt": "Arrecadações",
+            "fr": "Débarras",
+            "de": "Abstellräume",
+            "uk": "Комори",
+            "ru": "Кладові"
+          },
+          "icon": "archive",
+          "synonyms": {
+            "es": [
+              "trastero",
+              "trasteros",
+              "almacenaje"
+            ],
+            "en": [
+              "storage room",
+              "storage unit"
+            ],
+            "pt": [
+              "arrecadação",
+              "box"
+            ],
+            "fr": [
+              "débarras",
+              "box de stockage",
+              "cave"
+            ],
+            "de": [
+              "Abstellraum",
+              "Lagerraum",
+              "Kellerabteil"
+            ],
+            "uk": [
+              "комора",
+              "кладовка"
+            ],
+            "ru": [
+              "кладовая",
+              "кладовка"
+            ]
+          }
+        },
         {
           "slug": {
             "es": "habitaciones",
@@ -5022,368 +6063,6 @@
               "Zimmer mieten",
               "Wohngemeinschaft",
               "WG"
-            ]
-          }
-        },
-        {
-          "slug": {
-            "es": "pisos",
-            "en": "flats",
-            "pt": "apartamentos",
-            "fr": "appartements",
-            "de": "wohnungen",
-            "uk": "kvartyry",
-            "ru": "kvartiry"
-          },
-          "name": {
-            "es": "Pisos y apartamentos",
-            "en": "Flats",
-            "pt": "Apartamentos",
-            "fr": "Appartements et studios",
-            "de": "Wohnungen",
-            "uk": "Квартири",
-            "ru": "Квартиры"
-          },
-          "icon": "building-2",
-          "synonyms": {
-            "uk": [
-              "квартира",
-              "квартири",
-              "зняти квартиру",
-              "оренда квартири",
-              "житло",
-              "студія"
-            ],
-            "ru": [
-              "квартира",
-              "квартиры",
-              "снять квартиру",
-              "аренда квартиры",
-              "жильё",
-              "студия"
-            ],
-            "es": [
-              "piso",
-              "pisos",
-              "apartamento",
-              "alquiler de piso",
-              "vivienda",
-              "estudio"
-            ],
-            "en": [
-              "flat",
-              "flats",
-              "apartment",
-              "apartments",
-              "rent a flat",
-              "housing",
-              "studio"
-            ],
-            "pt": [
-              "apartamento",
-              "T1",
-              "T2",
-              "arrendar apartamento",
-              "estúdio",
-              "piso"
-            ],
-            "fr": [
-              "appartement",
-              "appart",
-              "studio",
-              "logement",
-              "location appartement",
-              "piso"
-            ],
-            "de": [
-              "Wohnung",
-              "Apartment",
-              "Wohnung mieten",
-              "Mietwohnung",
-              "Studio",
-              "Piso"
-            ]
-          },
-          "required": [
-            "rooms"
-          ]
-        },
-        {
-          "slug": {
-            "es": "casas",
-            "en": "houses",
-            "pt": "casas-moradias",
-            "fr": "maisons",
-            "de": "haeuser",
-            "uk": "budynky",
-            "ru": "doma"
-          },
-          "name": {
-            "es": "Casas y chalets",
-            "en": "Houses",
-            "pt": "Casas e moradias",
-            "fr": "Maisons et villas",
-            "de": "Häuser und Villen",
-            "uk": "Будинки",
-            "ru": "Дома"
-          },
-          "icon": "home",
-          "synonyms": {
-            "uk": [
-              "будинок",
-              "будинки",
-              "дім",
-              "котедж",
-              "вілла",
-              "таунхаус"
-            ],
-            "ru": [
-              "дом",
-              "дома",
-              "коттедж",
-              "вилла",
-              "таунхаус"
-            ],
-            "es": [
-              "casa",
-              "casas",
-              "chalet",
-              "adosado",
-              "villa"
-            ],
-            "en": [
-              "house",
-              "houses",
-              "villa",
-              "cottage",
-              "townhouse"
-            ],
-            "pt": [
-              "moradia",
-              "vivenda",
-              "chalet",
-              "casa geminada",
-              "casa em banda"
-            ],
-            "fr": [
-              "maison",
-              "villa",
-              "chalet",
-              "maison mitoyenne"
-            ],
-            "de": [
-              "Haus",
-              "Villa",
-              "Chalet",
-              "Reihenhaus",
-              "Einfamilienhaus"
-            ]
-          },
-          "required": [
-            "rooms"
-          ]
-        },
-        {
-          "slug": {
-            "es": "garajes",
-            "en": "garages",
-            "pt": "garagens",
-            "fr": "garages",
-            "de": "garagen",
-            "uk": "harazhi",
-            "ru": "garazhi"
-          },
-          "name": {
-            "es": "Garajes y trasteros",
-            "en": "Garages and storage",
-            "pt": "Garagens e arrecadações",
-            "fr": "Garages et box",
-            "de": "Garagen und Abstellräume",
-            "uk": "Гаражі та комори",
-            "ru": "Гаражи и кладовые"
-          },
-          "icon": "car-front",
-          "synonyms": {
-            "uk": [
-              "гараж",
-              "паркінг",
-              "парковка",
-              "машиномісце",
-              "комора",
-              "кладовка"
-            ],
-            "ru": [
-              "гараж",
-              "паркинг",
-              "парковка",
-              "машиноместо",
-              "кладовая"
-            ],
-            "es": [
-              "garaje",
-              "plaza de garaje",
-              "parking",
-              "trastero"
-            ],
-            "en": [
-              "garage",
-              "parking space",
-              "storage room"
-            ],
-            "pt": [
-              "garagem",
-              "lugar de garagem",
-              "estacionamento",
-              "arrecadação"
-            ],
-            "fr": [
-              "garage",
-              "place de parking",
-              "parking",
-              "box de stockage"
-            ],
-            "de": [
-              "Garage",
-              "Stellplatz",
-              "Parkplatz",
-              "Abstellraum",
-              "Trastero"
-            ]
-          }
-        },
-        {
-          "slug": {
-            "es": "locales",
-            "en": "commercial",
-            "pt": "lojas-armazens",
-            "fr": "locaux",
-            "de": "gewerbe",
-            "uk": "komertsiina",
-            "ru": "kommercheskaya"
-          },
-          "name": {
-            "es": "Locales y naves",
-            "en": "Commercial",
-            "pt": "Lojas e armazéns",
-            "fr": "Locaux et entrepôts",
-            "de": "Gewerbeimmobilien",
-            "uk": "Комерційна",
-            "ru": "Коммерческая"
-          },
-          "icon": "store",
-          "synonyms": {
-            "uk": [
-              "приміщення",
-              "офіс",
-              "магазин",
-              "комерційне приміщення",
-              "склад",
-              "бар"
-            ],
-            "ru": [
-              "помещение",
-              "офис",
-              "магазин",
-              "коммерческое помещение",
-              "склад",
-              "бар"
-            ],
-            "es": [
-              "local",
-              "local comercial",
-              "oficina",
-              "nave",
-              "almacén"
-            ],
-            "en": [
-              "commercial property",
-              "office",
-              "shop",
-              "warehouse"
-            ],
-            "pt": [
-              "loja",
-              "espaço comercial",
-              "escritório",
-              "armazém",
-              "pavilhão"
-            ],
-            "fr": [
-              "local commercial",
-              "bureau",
-              "entrepôt",
-              "hangar",
-              "boutique"
-            ],
-            "de": [
-              "Ladenlokal",
-              "Gewerbefläche",
-              "Büro",
-              "Lagerhalle",
-              "Halle"
-            ]
-          }
-        },
-        {
-          "slug": {
-            "es": "terrenos",
-            "en": "land",
-            "pt": "terrenos",
-            "fr": "terrains",
-            "de": "grundstuecke",
-            "uk": "zemlia",
-            "ru": "zemlya"
-          },
-          "name": {
-            "es": "Terrenos",
-            "en": "Land",
-            "pt": "Terrenos",
-            "fr": "Terrains",
-            "de": "Grundstücke",
-            "uk": "Земля",
-            "ru": "Земля"
-          },
-          "icon": "map",
-          "synonyms": {
-            "uk": [
-              "земля",
-              "ділянка",
-              "земельна ділянка",
-              "участок"
-            ],
-            "ru": [
-              "земля",
-              "участок",
-              "земельный участок"
-            ],
-            "es": [
-              "terreno",
-              "parcela",
-              "solar",
-              "finca"
-            ],
-            "en": [
-              "land",
-              "plot",
-              "parcel"
-            ],
-            "pt": [
-              "terreno",
-              "lote",
-              "parcela",
-              "quinta"
-            ],
-            "fr": [
-              "terrain",
-              "parcelle",
-              "terrain constructible",
-              "finca"
-            ],
-            "de": [
-              "Grundstück",
-              "Bauland",
-              "Parzelle",
-              "Finca"
             ]
           }
         }
