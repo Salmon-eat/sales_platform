@@ -4790,3 +4790,210 @@ button.contact-channel {
     grid-column: 2;
   }
 }
+
+/* ---------- the motor page (the client's mockup, 2026-12-03) ---------- */
+/* the car search under the banner: one field per thing a buyer asks, in a white card */
+.head-form {
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 14px 34px rgba(16, 43, 70, 0.16);
+}
+.head-form__fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+.head-form__field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.head-form__field select,
+.head-form__field input,
+.head-form__field .place-filter__field {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 400;
+}
+.head-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.head-form__actions .btn {
+  min-height: 46px;
+  padding: 0 22px;
+  font-weight: 700;
+}
+.head-form__clear {
+  background: var(--navy);
+  color: #fff;
+}
+@media (max-width: 900px) {
+  .head-form__fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 420px) {
+  .head-form__fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* "Used cars in Spain [72 450 ads]" */
+.count-badge {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* a long list of values (car makes) as one drop-down in a filter block */
+.facet-select select {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+.facet--pills svg {
+  flex: none;
+  color: var(--navy);
+}
+:root[data-theme="dark"] .facet--pills svg {
+  color: var(--ink);
+}
+
+/* the ads as a grid of upright cards: photo on top, then title, price, facts, where and when */
+.search-list--tile {
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+}
+.ad-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.ad-tile:hover {
+  border-color: var(--line-strong);
+  box-shadow: 0 8px 22px rgba(22, 24, 29, 0.08);
+}
+.ad-tile__photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: var(--chip-bg);
+  color: var(--faint);
+}
+.ad-tile__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ad-tile__photo .featured-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+.ad-tile__photo .favorite {
+  position: absolute;
+  z-index: 2;
+  top: 8px;
+  right: 8px;
+  border-radius: 50%;
+  background: var(--surface);
+}
+.ad-tile__body {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 8px;
+  padding: 12px 14px 14px;
+}
+.ad-tile h3 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.3;
+}
+.ad-tile__price {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+}
+.ad-tile .ad-facts {
+  justify-content: flex-start;
+  gap: 6px 12px;
+}
+.ad-tile .ad-facts li {
+  font-size: 13px;
+}
+.ad-tile__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 10px;
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.ad-tile__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* the dark card on the right: "post your car ad for free" */
+.rail-card--dark {
+  border: 0;
+  background: var(--navy);
+  color: #fff;
+}
+.rail-card--dark .rail-card__title {
+  margin-bottom: 14px;
+  font-size: 20px;
+  line-height: 1.25;
+}
+.rail-card--dark .rail-points {
+  font-size: 14.5px;
+}
+.rail-card--dark .rail-card__cta {
+  align-items: center;
+  gap: 8px;
+}
+.rail-card__motto {
+  margin: 14px 0 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 13px;
+  text-align: center;
+}

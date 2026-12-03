@@ -397,7 +397,9 @@
     "panelWhereHint": "Comunidad, provincia, ciudad o pueblo",
     "anyKind": "Todos",
     "anyValue": "Cualquiera",
-    "priceUpTo": "Hasta {amount} €"
+    "priceUpTo": "Hasta {amount} €",
+    "sort_year_desc": "Año: más nuevos",
+    "sort_km_asc": "Menos kilómetros"
   },
   "seo": {
     "whereSpain": "España",
@@ -960,6 +962,22 @@
       "countSpain": "{count, plural, one {# inmueble} other {# inmuebles}} en toda España",
       "countIn": "{count, plural, one {# inmueble} other {# inmuebles}} en {where}",
       "countWhat": "{what}: {count, plural, one {# inmueble} other {# inmuebles}}"
+    },
+    "motor": {
+      "title": "Encuentra el <accent>coche</accent> que buscas",
+      "lead": "Compra y vende vehículos en toda España",
+      "ticks": {
+        "many": "Miles de anuncios",
+        "safe": "Compra segura",
+        "price": "Al mejor precio"
+      },
+      "kind": "Tipo de vehículo",
+      "submit": "Buscar coches",
+      "countSpain": "Vehículos de segunda mano en España",
+      "countIn": "Vehículos de segunda mano en {where}",
+      "countWhat": "{name} de segunda mano en {where}",
+      "model": "Modelo",
+      "modelHint": "Serie 3, Golf, Corolla…"
     }
   },
   "rail": {
@@ -982,6 +1000,16 @@
         "mortgage": "Asesoramiento hipotecario",
         "assets": "Gestión de patrimonio"
       }
+    },
+    "motor": {
+      "title": "Publica tu anuncio de coche gratis",
+      "points": {
+        "fast": "Rápido y sencillo",
+        "buyers": "Miles de compradores",
+        "spain": "En toda España"
+      },
+      "cta": "Publicar anuncio",
+      "motto": "citobazar — Tu motor, nuestro compromiso"
     }
   }
 }

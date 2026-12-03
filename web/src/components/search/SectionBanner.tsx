@@ -84,7 +84,9 @@ export async function SectionBanner({ sectionKey, sectionName, kinds }: Props) {
   if (!banner) return null;
   const t = await getTranslations(`banners.${sectionKey}` as "banners.inmobiliaria");
   const Icon = banner.icon;
-  const ticked = banner.kinds.flatMap((key) => kinds.filter((kind) => kind.key === key));
+  const ticks: BannerTick[] = banner.ticks
+    ? banner.ticks.map((key) => ({ key, label: t(`ticks.${key}` as "title") }))
+    : (banner.kinds ?? []).flatMap((key) => kinds.filter((kind) => kind.key === key).map((kind) => ({ key, label: kind.name, href: kind.href })));
 
   return (
     <div className="container">
@@ -99,7 +101,7 @@ export async function SectionBanner({ sectionKey, sectionName, kinds }: Props) {
         // a promise, not the page heading: the h1 names what the list holds
         title={t.rich("title", { accent: (part) => <em>{part}</em> })}
         lead={t("lead")}
-        ticks={ticked.map((kind) => ({ key: kind.key, label: kind.name, href: kind.href }))}
+        ticks={ticks}
       />
     </div>
   );

@@ -30,6 +30,8 @@ type SectionUi = {
   kindTiles?: { choice: FilterChoice; icon: string }[];
   /** the search panel under the section's banner: its drop-downs after "what" and "where" */
   headSearch?: { selects: HeadSelect[] };
+  /** or, in its place, a form of separate fields that searches one category ("Make, Model, Fuel…") */
+  headForm?: { category: string; fields: FormField[] };
   /** the filters as folding blocks with icons, in this order: "place" (the town), "category", filter
    * groups (a.<key>, price) and "more" (every group not listed). titleKey names the block when its
    * own name would not fit (a message key); "pills" shows short values side by side */
@@ -37,16 +39,41 @@ type SectionUi = {
   /** the sort options offered, in this order ("relevance" is added while there is a word searched for) */
   sorts?: string[];
   /** facts a card shows with an icon ("2 hab.", "75 m²") instead of as tags; the words are in messages
-   * listing.facts.<key> */
+   * listing.facts.<key>, or the tag's own words when there is no such message ("Diésel", "2019") */
   cardFacts?: { key: string; icon: string }[];
+  /** "tile": the ads stand in a grid of upright cards (photo on top), the way car sites show them */
+  cardLook?: "tile";
+  /** the count of results as an orange badge next to the page's heading instead of inside it */
+  countBadge?: boolean;
   /** tags a card leaves out: the title and the price already say them ("for rent" -> "/month") */
   cardHides?: string[];
-  /** the column on the right of the list: a pitch to businesses and the agency's services, words in
-   * messages rail.<section key> */
-  rail?: { services: { key: string; icon: string }[] };
+  /** the column on the right of the list, words in messages rail.<section key>: a pitch to businesses
+   * with the agency's services, or an invitation to post an ad with a few promises */
+  rail?: SectionRail;
 };
 
-export type FilterBlock = { key: string; icon: string; open?: boolean; titleKey?: string; look?: "pills" };
+export type SectionRail =
+  | { pitch: "agency"; services: { key: string; icon: string }[] }
+  | { pitch: "publish"; points: string[] };
+
+/** "pills" shows short values side by side (with an icon each when valueIcons names one); "select" is a
+ * drop-down, for long lists such as car makes */
+export type FilterBlock = {
+  key: string;
+  icon: string;
+  open?: boolean;
+  titleKey?: string;
+  look?: "pills" | "select";
+  valueIcons?: Record<string, string>;
+};
+
+/** A field of the head form: a drop-down of a filter's values, words looked for in the title (a car's
+ * model), the town, or one end of a number range ("price up to", "year from"). */
+export type FormField =
+  | { param: `a.${string}`; look: "select" }
+  | { param: "q"; look: "text"; labelKey: string; hintKey: string }
+  | { param: "location"; look: "place" }
+  | { param: "price" | `a.${string}`; look: "from" | "upTo" };
 
 /** A drop-down of the head search: the categories, a one-choice filter (a.<key>) or a price cap. */
 export type HeadSelect =
@@ -112,6 +139,7 @@ export const SECTION_UI: Record<string, SectionUi> = {
     ],
     cardHides: ["operation"],
     rail: {
+      pitch: "agency",
       services: [
         { key: "valuation", icon: "calculator" },
         { key: "management", icon: "key-round" },
@@ -120,6 +148,52 @@ export const SECTION_UI: Record<string, SectionUi> = {
         { key: "assets", icon: "briefcase" },
       ],
     },
+  },
+  motor: {
+    // the client's page (2026-12-03): the kinds of vehicle as tiles, the cars as a grid of cards
+    kindTiles: [],
+    // the client's car search (2026-12-03): one field per thing a buyer asks; the model is looked for in
+    // the titles ("BMW Serie 3 320d"), as the board has no list of models
+    headForm: {
+      category: "coches",
+      fields: [
+        { param: "a.brand", look: "select" },
+        { param: "q", look: "text", labelKey: "banners.motor.model", hintKey: "banners.motor.modelHint" },
+        { param: "a.condition", look: "select" },
+        { param: "a.fuel", look: "select" },
+        { param: "a.gearbox", look: "select" },
+        { param: "location", look: "place" },
+        { param: "price", look: "upTo" },
+        { param: "a.year", look: "from" },
+        { param: "a.km", look: "upTo" },
+      ],
+    },
+    filterBlocks: [
+      { key: "price", icon: "euro", open: true },
+      { key: "a.brand", icon: "car", open: true, look: "select" },
+      { key: "place", icon: "map-pin", open: true },
+      {
+        key: "a.fuel",
+        icon: "fuel",
+        open: true,
+        look: "pills",
+        valueIcons: { diesel: "fuel", gasolina: "fuel", hibrido: "leaf", electrico: "zap", gas: "flame" },
+      },
+      { key: "a.gearbox", icon: "cog", open: true, look: "select" },
+      { key: "a.year", icon: "calendar" },
+      { key: "a.km", icon: "gauge" },
+      { key: "more", icon: "layout-grid" },
+    ],
+    sorts: ["new", "old", "price_asc", "price_desc", "year_desc", "km_asc"],
+    cardFacts: [
+      { key: "year", icon: "calendar" },
+      { key: "fuel", icon: "fuel" },
+      { key: "gearbox", icon: "cog" },
+      { key: "km", icon: "gauge" },
+    ],
+    cardLook: "tile",
+    countBadge: true,
+    rail: { pitch: "publish", points: ["fast", "buyers", "spain"] },
   },
 };
 

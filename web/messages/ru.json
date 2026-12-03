@@ -397,7 +397,9 @@
     "panelWhereHint": "Регион, провинция, город или посёлок",
     "anyKind": "Все",
     "anyValue": "Любая",
-    "priceUpTo": "До {amount} €"
+    "priceUpTo": "До {amount} €",
+    "sort_year_desc": "Год: новее",
+    "sort_km_asc": "Меньший пробег"
   },
   "seo": {
     "whereSpain": "Испания",
@@ -960,6 +962,22 @@
       "countSpain": "{count, plural, one {# объект} few {# объекта} many {# объектов} other {# объекта}} по всей Испании",
       "countIn": "{count, plural, one {# объект} few {# объекта} many {# объектов} other {# объекта}} — {where}",
       "countWhat": "{what}: {count, plural, one {# объект} few {# объекта} many {# объектов} other {# объекта}}"
+    },
+    "motor": {
+      "title": "Найдите <accent>авто</accent>, которое ищете",
+      "lead": "Покупайте и продавайте транспорт по всей Испании",
+      "ticks": {
+        "many": "Тысячи объявлений",
+        "safe": "Безопасная покупка",
+        "price": "По лучшей цене"
+      },
+      "kind": "Вид транспорта",
+      "submit": "Искать авто",
+      "countSpain": "Подержанный транспорт в Испании",
+      "countIn": "Подержанный транспорт: {where}",
+      "countWhat": "{name} с пробегом: {where}",
+      "model": "Модель",
+      "modelHint": "Serie 3, Golf, Corolla…"
     }
   },
   "rail": {
@@ -982,6 +1000,16 @@
         "mortgage": "Консультация по ипотеке",
         "assets": "Управление недвижимостью"
       }
+    },
+    "motor": {
+      "title": "Разместите объявление об авто бесплатно",
+      "points": {
+        "fast": "Быстро и просто",
+        "buyers": "Тысячи покупателей",
+        "spain": "По всей Испании"
+      },
+      "cta": "Подать объявление",
+      "motto": "citobazar — Ваш мотор, наше обязательство"
     }
   }
 }

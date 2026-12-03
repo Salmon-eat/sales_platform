@@ -6334,6 +6334,58 @@
             "uk": "ITV дійсна",
             "ru": "ITV действует"
           }
+        },
+        {
+          "key": "condition",
+          "type": "enum",
+          "facet_order": 7,
+          "label": {
+            "es": "Estado",
+            "en": "Condition",
+            "pt": "Estado",
+            "fr": "État",
+            "de": "Zustand",
+            "uk": "Стан",
+            "ru": "Состояние"
+          },
+          "options": [
+            {
+              "value": "segunda_mano",
+              "label": {
+                "es": "Segunda mano",
+                "en": "Used",
+                "pt": "Usado",
+                "fr": "Occasion",
+                "de": "Gebraucht",
+                "uk": "Вживаний",
+                "ru": "Б/у"
+              }
+            },
+            {
+              "value": "nuevo",
+              "label": {
+                "es": "Nuevo",
+                "en": "New",
+                "pt": "Novo",
+                "fr": "Neuf",
+                "de": "Neu",
+                "uk": "Новий",
+                "ru": "Новый"
+              }
+            },
+            {
+              "value": "km0",
+              "label": {
+                "es": "Km 0",
+                "en": "Nearly new (Km 0)",
+                "pt": "Km 0",
+                "fr": "Km 0",
+                "de": "Tageszulassung",
+                "uk": "Km 0 (майже новий)",
+                "ru": "Km 0 (почти новый)"
+              }
+            }
+          ]
         }
       ],
       "categories": [

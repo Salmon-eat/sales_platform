@@ -1,4 +1,4 @@
-import { Check, ChevronRight } from "lucide-react";
+import { ArrowRight, Check, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
@@ -10,13 +10,37 @@ import { sectionUi } from "@/lib/sections";
 const POINTS = ["publish", "manage", "leads", "highlight", "profile"] as const;
 
 /**
- * The column on the right of a section's list (SECTION_UI.rail): a pitch to businesses of the trade with
- * a way to register, then the agency's services. Words in messages rail.<section key>.
+ * The column on the right of a section's list (SECTION_UI.rail). Words in messages rail.<section key>.
+ * "agency": a pitch to businesses of the trade with a way to register, then the agency's services.
+ * "publish": a dark card inviting everybody to post an ad for free.
  */
 export async function SectionRail({ sectionKey, locale }: { sectionKey: string; locale: Locale }) {
   const rail = sectionUi(sectionKey).rail;
   if (!rail) return null;
   const t = await getTranslations(`rail.${sectionKey}` as "rail.inmobiliaria");
+  if (rail.pitch === "publish") {
+    const tp = await getTranslations(`rail.${sectionKey}` as "rail.motor");
+    return (
+      <aside className="section-rail">
+        <section className="rail-card rail-card--dark">
+          <h2 className="rail-card__title">{tp("title")}</h2>
+          <ul className="rail-points">
+            {rail.points.map((key) => (
+              <li key={key}>
+                <Check size={15} strokeWidth={3} aria-hidden />
+                {tp(`points.${key}` as "points.fast")}
+              </li>
+            ))}
+          </ul>
+          <Link href={localizedPath(locale, { type: "static", key: "publish" })} className="btn btn--primary rail-card__cta">
+            {tp("cta")}
+            <ArrowRight size={17} aria-hidden />
+          </Link>
+          <p className="rail-card__motto">{tp("motto")}</p>
+        </section>
+      </aside>
+    );
+  }
   // the company form is in the account; a visitor who is not signed in is asked to sign in first
   const register = localizedPath(locale, { type: "static", key: "account" });
   const contact = localizedPath(locale, { type: "static", key: "contact" });

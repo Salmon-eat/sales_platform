@@ -35,11 +35,12 @@ import type { ResolveOut, SearchResponse } from "@/lib/types";
 
 import { FiltersPanel } from "./FiltersPanel";
 import { FiltersSheet } from "./FiltersSheet";
-import { headSelects } from "./head-search";
+import { headFormFields, headSelects } from "./head-search";
+import { HeadForm } from "./HeadForm";
+import { LinkSelect } from "./LinkSelect";
 import { QuickFilters } from "./QuickFilters";
 import { SearchBox } from "./SearchBox";
 import { SectionRail } from "./SectionRail";
-import { SortSelect } from "./SortSelect";
 
 const TIER2_CHIP_KEYS = ["no_language", "no_experience", "salary_min", "schedule", "contract", "seller", "posted", "radius"];
 
@@ -179,8 +180,29 @@ export async function ListPage({
   );
   let headSearch: ReactNode = null;
   let countTitle: string | undefined;
-  if (ui.headSearch) {
-    const tb = await getTranslations(`banners.${state.section.key}` as "banners.inmobiliaria");
+  const tb = await getTranslations(`banners.${state.section.key}` as "banners.inmobiliaria");
+  if (ui.headForm) {
+    const { category: formCategory, fields } = ui.headForm;
+    const target = categories.find((c) => (c.slugs.es ?? c.slug) === formCategory);
+    const section = taxonomy.sections.find((s) => s.key === state.section.key);
+    const tAll = await getTranslations();
+    headSearch = target && (
+      <HeadForm
+        key={path}
+        fields={headFormFields(fields, {
+          attributes: [...(section?.attributes ?? []), ...(target.attributes ?? [])],
+          pairs: canonical,
+          place: resolved.location,
+          words: { price: t("price"), place: t("panelWhere"), placeHint: t("placeHint"), from: t("rangeFrom"), upTo: t("rangeTo") },
+          label: (key) => tAll(key as "search.price"),
+        })}
+        action={prefixed(locale, `${state.section.slug}/${target.slug}`)}
+        anyLabel={t("anyValue")}
+        submit={tb("submit")}
+        clear={t("clearFilters")}
+      />
+    );
+  } else if (ui.headSearch) {
     headSearch = searchBox(
       headSelects(ui.headSearch.selects, {
         categories,
@@ -192,9 +214,11 @@ export async function ListPage({
       }),
       { what: t("panelWhat"), where: t("panelWhere"), whereHint: t("panelWhereHint"), submit: tb("submit") },
     );
-    // a category page keeps its name in the heading ("Houses in Spain: 12 properties")
+  }
+  if (headSearch) {
+    // a category page keeps its name in the heading ("Houses in Spain: 12 properties", "Used cars in Spain")
     countTitle = state.sector
-      ? tb("countWhat", { what: heading, count: data.total })
+      ? tb("countWhat", { what: heading, name: state.sector.name, where, count: data.total })
       : resolved.location
         ? tb("countIn", { count: data.total, where })
         : tb("countSpain", { count: data.total });
@@ -324,7 +348,8 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
       ? await orFallback(searchListings(locale, state.section.key, [["sort", "new"]], 120), null)
       : null;
   const q = get(canonical, "q");
-  const sorts = sectionUi(state.section.key).sorts;
+  const { sorts, cardLook, countBadge } = sectionUi(state.section.key);
+  const listClass = cardLook ? `search-list search-list--${cardLook}` : "search-list";
   const sortOptions = [...(q ? ["relevance"] : []), ...(sorts ?? ["new", ...(jobs ? ["salary"] : ["price_asc", "price_desc"])])];
   const sortHref = (s: string) => link({}, setParam(canonical, "sort", s === (q ? "relevance" : "new") ? null : s));
   const sortLabel = (s: string) => t(`sort_${s}` as "sort_new");
@@ -346,7 +371,10 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
         <div className="search-toolbar">
           {/* only the jobs section counts vacancies; everywhere else these are ads */}
           {countTitle ? (
-            <h1 className="search-count search-count--title">{countTitle}</h1>
+            <h1 className="search-count search-count--title">
+              {countTitle}
+              {countBadge && <span className="count-badge">{t(foundKey, { count: data.total })}</span>}
+            </h1>
           ) : (
             <p className="search-count">{t(foundKey, { count: data.total })}</p>
           )}
@@ -363,7 +391,8 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
             )}
           </div>
           {sorts ? (
-            <SortSelect
+            <LinkSelect
+              className="sort-select"
               label={t("sortBy")}
               value={data.sort}
               options={sortOptions.map((s) => ({ value: s, label: sortLabel(s), href: sortHref(s) }))}
@@ -450,7 +479,7 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
             {instead && instead.items.length > 0 && (
               <>
                 <h3>{t("insteadTitle", { section: state.section.name })}</h3>
-                <ul className="search-list">
+                <ul className={listClass}>
                   {instead.items.slice(0, 6).map((item) => (
                     <li key={item.id}>
                       <Card listing={item} locale={locale} />
@@ -461,7 +490,7 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
             )}
           </div>
         ) : (
-          <ul className="search-list">
+          <ul className={listClass}>
             {data.items.map((item) => (
               <li key={item.id}>
                 <Card

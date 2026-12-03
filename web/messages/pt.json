@@ -397,7 +397,9 @@
     "panelWhereHint": "Comunidade, província, cidade ou aldeia",
     "anyKind": "Todos",
     "anyValue": "Qualquer",
-    "priceUpTo": "Até {amount} €"
+    "priceUpTo": "Até {amount} €",
+    "sort_year_desc": "Ano: mais recentes",
+    "sort_km_asc": "Menos quilómetros"
   },
   "seo": {
     "whereSpain": "Espanha",
@@ -960,6 +962,22 @@
       "countSpain": "{count, plural, one {# imóvel} other {# imóveis}} em toda a Espanha",
       "countIn": "{count, plural, one {# imóvel} other {# imóveis}} em {where}",
       "countWhat": "{what}: {count, plural, one {# imóvel} other {# imóveis}}"
+    },
+    "motor": {
+      "title": "Encontre o <accent>carro</accent> que procura",
+      "lead": "Compre e venda veículos em toda a Espanha",
+      "ticks": {
+        "many": "Milhares de anúncios",
+        "safe": "Compra segura",
+        "price": "Ao melhor preço"
+      },
+      "kind": "Tipo de veículo",
+      "submit": "Procurar carros",
+      "countSpain": "Veículos usados em Espanha",
+      "countIn": "Veículos usados em {where}",
+      "countWhat": "{name} usados em {where}",
+      "model": "Modelo",
+      "modelHint": "Série 3, Golf, Corolla…"
     }
   },
   "rail": {
@@ -982,6 +1000,16 @@
         "mortgage": "Aconselhamento hipotecário",
         "assets": "Gestão de património"
       }
+    },
+    "motor": {
+      "title": "Publique o anúncio do seu carro grátis",
+      "points": {
+        "fast": "Rápido e simples",
+        "buyers": "Milhares de compradores",
+        "spain": "Em toda a Espanha"
+      },
+      "cta": "Publicar anúncio",
+      "motto": "citobazar — O seu motor, o nosso compromisso"
     }
   }
 }

@@ -4,19 +4,19 @@ import { MapPin } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
+import type { LocationRef } from "@/lib/types";
+
 import { PlaceMenu } from "./PlaceMenu";
 
-type Props = {
-  /** the list without a town; the chosen one is added to it */
-  base: string;
+type PickerProps = {
   hint: string;
-  /** the town the page shows now, if any */
+  /** the name of the town chosen now, if any */
   current: string | null;
+  onPick: (place: LocationRef | null) => void;
 };
 
-/** "Province, town or postcode" in the filters: opens the same town picker as the search box. */
-export function PlaceFilter({ base, hint, current }: Props) {
-  const router = useRouter();
+/** "Province, town or postcode" as a field: opens the same town picker as the search box. */
+export function PlacePicker({ hint, current, onPick }: PickerProps) {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
 
@@ -38,15 +38,36 @@ export function PlaceFilter({ base, hint, current }: Props) {
         <PlaceMenu
           onPick={(place) => {
             setOpen(false);
-            // the list page moves ?location= into the path with one redirect
-            const [path, query = ""] = base.split("?");
-            const params = new URLSearchParams(query);
-            if (place) params.set("location", place.slug);
-            const rest = params.toString().replace(/%2C/g, ",");
-            router.push(rest ? `${path}?${rest}` : path, { scroll: false });
+            onPick(place);
           }}
         />
       )}
     </div>
+  );
+}
+
+type Props = {
+  /** the list without a town; the chosen one is added to it */
+  base: string;
+  hint: string;
+  current: string | null;
+};
+
+/** The town in the filters: picking one opens the list there. */
+export function PlaceFilter({ base, hint, current }: Props) {
+  const router = useRouter();
+  return (
+    <PlacePicker
+      hint={hint}
+      current={current}
+      onPick={(place) => {
+        // the list page moves ?location= into the path with one redirect
+        const [path, query = ""] = base.split("?");
+        const params = new URLSearchParams(query);
+        if (place) params.set("location", place.slug);
+        const rest = params.toString().replace(/%2C/g, ",");
+        router.push(rest ? `${path}?${rest}` : path, { scroll: false });
+      }}
+    />
   );
 }

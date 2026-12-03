@@ -10,6 +10,7 @@ import { type FilterBlock, isJobsSection, sectionUi } from "@/lib/sections";
 import { get, type Pairs, setParam } from "@/lib/search-url";
 import type { FacetGroup, NamedSlug, SearchResponse } from "@/lib/types";
 
+import { LinkSelect } from "./LinkSelect";
 import { PlaceFilter } from "./PlaceFilter";
 import { RangeFilter } from "./RangeFilter";
 
@@ -53,15 +54,18 @@ export async function FiltersPanel({ data, pairs, state, link }: Props) {
     label,
     count,
     look,
+    icon,
   }: {
     group: FacetGroup;
     value: string;
     label: string;
     count: number;
     look?: ReturnType<typeof variant>;
+    icon?: string;
   }) {
     const on = active(group.key, value, group.type);
     const kind = look ?? variant(group);
+    const Icon = icon ? iconByName(icon) : null;
     return (
       <li>
         <Link
@@ -72,6 +76,7 @@ export async function FiltersPanel({ data, pairs, state, link }: Props) {
           rel={group.key === "housing" ? undefined : "nofollow"}
         >
           {kind === "check" && <span className="facet-mark" aria-hidden />}
+          {Icon && <Icon size={15} aria-hidden />}
           <span className="facet-label">{label}</span>
           <span className="facet-count">{count}</span>
           {kind === "switch" && <span className="facet-switch" aria-hidden />}
@@ -98,7 +103,17 @@ export async function FiltersPanel({ data, pairs, state, link }: Props) {
   }
 
   /** One filter group. Inside a block that already names it (bare) it has no heading of its own. */
-  function Group({ group, look, bare = false }: { group: FacetGroup; look?: ReturnType<typeof variant>; bare?: boolean }) {
+  function Group({
+    group,
+    look,
+    icons,
+    bare = false,
+  }: {
+    group: FacetGroup;
+    look?: FilterBlock["look"] | ReturnType<typeof variant>;
+    icons?: Record<string, string>;
+    bare?: boolean;
+  }) {
     if (group.type === "range") {
       // no ad has this number yet (spare parts have no mileage): nothing to narrow
       if (group.min === null && group.chosen_from === null && group.chosen_to === null) return null;
@@ -117,10 +132,31 @@ export async function FiltersPanel({ data, pairs, state, link }: Props) {
         />
       );
     }
+    if (look === "select") {
+      // a long list (car makes) as one drop-down; the values without ads are left out
+      const values = group.values.filter((v) => v.count > 0 || active(group.key, v.value, group.type));
+      if (values.length === 0) return null;
+      return (
+        <LinkSelect
+          className="facet-select"
+          value={get(pairs, group.key) ?? ""}
+          options={[
+            { value: "", label: t("anyValue"), href: link({}, setParam(pairs, group.key, null)) },
+            ...values.map((v) => ({
+              value: v.value,
+              label: `${valueLabel(group, v.value, v.label)} (${v.count})`,
+              href: link({}, setParam(pairs, group.key, v.value)),
+            })),
+          ]}
+        />
+      );
+    }
     const items = group.values.map((v) => ({
       key: v.value,
       zero: v.count === 0 && !active(group.key, v.value, group.type),
-      node: <Item group={group} value={v.value} label={valueLabel(group, v.value, v.label)} count={v.count} look={look} />,
+      node: (
+        <Item group={group} value={v.value} label={valueLabel(group, v.value, v.label)} count={v.count} look={look} icon={icons?.[v.value]} />
+      ),
     }));
     if (items.every((i) => i.zero)) return null; // nothing to pick here right now
     return (
@@ -280,7 +316,7 @@ export async function FiltersPanel({ data, pairs, state, link }: Props) {
       return {
         title: facetTitle(group, t),
         on: Boolean(get(pairs, group.key)),
-        node: <Group group={group} look={block.look} bare />,
+        node: <Group group={group} look={block.look} icons={block.valueIcons} bare />,
       };
     };
     const q = get(pairs, "q");

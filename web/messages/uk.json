@@ -397,7 +397,9 @@
     "panelWhereHint": "Регіон, провінція, місто чи село",
     "anyKind": "Усі",
     "anyValue": "Будь-яка",
-    "priceUpTo": "До {amount} €"
+    "priceUpTo": "До {amount} €",
+    "sort_year_desc": "Рік: новіші",
+    "sort_km_asc": "Менший пробіг"
   },
   "seo": {
     "whereSpain": "Іспанія",
@@ -960,6 +962,22 @@
       "countSpain": "{count, plural, one {# об'єкт} few {# об'єкти} many {# об'єктів} other {# об'єкта}} по всій Іспанії",
       "countIn": "{count, plural, one {# об'єкт} few {# об'єкти} many {# об'єктів} other {# об'єкта}} — {where}",
       "countWhat": "{what}: {count, plural, one {# об'єкт} few {# об'єкти} many {# об'єктів} other {# об'єкта}}"
+    },
+    "motor": {
+      "title": "Знайдіть <accent>авто</accent>, яке шукаєте",
+      "lead": "Купуйте й продавайте транспорт по всій Іспанії",
+      "ticks": {
+        "many": "Тисячі оголошень",
+        "safe": "Безпечна покупка",
+        "price": "За найкращою ціною"
+      },
+      "kind": "Вид транспорту",
+      "submit": "Шукати авто",
+      "countSpain": "Вживаний транспорт в Іспанії",
+      "countIn": "Вживаний транспорт: {where}",
+      "countWhat": "{name} з пробігом: {where}",
+      "model": "Модель",
+      "modelHint": "Serie 3, Golf, Corolla…"
     }
   },
   "rail": {
@@ -982,6 +1000,16 @@
         "mortgage": "Консультація з іпотеки",
         "assets": "Управління нерухомістю"
       }
+    },
+    "motor": {
+      "title": "Розмістіть оголошення про авто безкоштовно",
+      "points": {
+        "fast": "Швидко й просто",
+        "buyers": "Тисячі покупців",
+        "spain": "По всій Іспанії"
+      },
+      "cta": "Подати оголошення",
+      "motto": "citobazar — Ваш мотор, наше зобовʼязання"
     }
   }
 }

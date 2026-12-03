@@ -1,4 +1,4 @@
-import { House, type LucideIcon } from "lucide-react";
+import { Car, House, type LucideIcon } from "lucide-react";
 
 /**
  * Sections that open with a photo banner on their list pages. A section is added here with its icon and
@@ -8,11 +8,15 @@ import { House, type LucideIcon } from "lucide-react";
 export type SectionBanner = {
   icon: LucideIcon;
   /** the categories ticked on the banner, by their Spanish slug, in this order */
-  kinds: string[];
+  kinds?: string[];
+  /** or plain promises instead of categories: message keys banners.<key>.ticks.<tick> */
+  ticks?: string[];
 };
 
 export const SECTION_BANNERS: Record<string, SectionBanner> = {
   inmobiliaria: { icon: House, kinds: ["casas", "pisos", "chalets", "locales", "terrenos", "oficinas"] },
+  // the kinds of vehicle are the tiles right under it, so the banner promises instead
+  motor: { icon: Car, ticks: ["many", "safe", "price"] },
 };
 
 export const BANNER_WIDTHS = { wide: [1200, 2400], phone: [720, 1440] } as const;

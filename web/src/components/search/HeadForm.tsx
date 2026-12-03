@@ -1,0 +1,101 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { type FormEvent, useState } from "react";
+
+import type { LocationRef } from "@/lib/types";
+
+import { PlacePicker } from "./PlaceFilter";
+
+/** A field of the head form as the page shows it (built on the server by headFormFields). */
+export type FormFieldView =
+  | { param: string; look: "select"; label: string; options: { value: string; label: string }[]; value: string }
+  | { param: "q"; look: "text"; label: string; hint: string; value: string }
+  | { param: "location"; look: "place"; label: string; hint: string; place: LocationRef | null }
+  | { param: string; look: "from" | "upTo"; label: string; hint: string; value: string };
+
+type Props = {
+  fields: FormFieldView[];
+  /** the category's list the form searches; "clear" goes back to it bare */
+  action: string;
+  anyLabel: string;
+  submit: string;
+  clear: string;
+};
+
+/**
+ * A search of separate fields, the way car sites ask ("Make, Model, Fuel, Price up to…"). Submitting
+ * opens the category's list with the same filters the left panel sets, so both stay in step.
+ */
+export function HeadForm({ fields, action, anyLabel, submit, clear }: Props) {
+  const router = useRouter();
+  const [values, setValues] = useState<Record<string, string>>(() =>
+    Object.fromEntries(fields.flatMap((f) => (f.look === "place" ? [] : [[f.param, f.value]]))),
+  );
+  const initialPlace = fields.find((f) => f.look === "place")?.place ?? null;
+  const [place, setPlace] = useState<LocationRef | null>(initialPlace);
+  const set = (param: string, value: string) => setValues((v) => ({ ...v, [param]: value }));
+
+  function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    const params = new URLSearchParams();
+    for (const field of fields) {
+      if (field.look === "place") {
+        if (place) params.set("location", place.slug); // the list page moves it into the path
+        continue;
+      }
+      const value = values[field.param]?.trim();
+      if (!value) continue;
+      // the list's range form: "2018-" from 2018, "-25000" up to 25 000
+      params.set(field.param, field.look === "from" ? `${value}-` : field.look === "upTo" ? `-${value}` : value);
+    }
+    const query = params.toString().replace(/%2C/g, ",");
+    router.push(query ? `${action}?${query}` : action);
+  }
+
+  return (
+    <form className="head-form" onSubmit={onSubmit}>
+      <div className="head-form__fields">
+        {fields.map((field) => {
+          // the town picker holds a button and a box of its own, so it is not wrapped in a label
+          const Wrap = field.look === "place" ? "div" : "label";
+          return (
+            <Wrap key={field.param} className="head-form__field">
+              <span>{field.label}</span>
+              {field.look === "select" ? (
+                <select value={values[field.param]} onChange={(e) => set(field.param, e.target.value)}>
+                  <option value="">{anyLabel}</option>
+                  {field.options.map((o) => (
+                    <option key={o.value} value={o.value}>
+                      {o.label}
+                    </option>
+                  ))}
+                </select>
+              ) : field.look === "place" ? (
+                <PlacePicker hint={field.hint} current={place?.name ?? null} onPick={setPlace} />
+              ) : (
+                <input
+                  type={field.look === "text" ? "search" : "number"}
+                  inputMode={field.look === "text" ? undefined : "numeric"}
+                  min={field.look === "text" ? undefined : 0}
+                  placeholder={field.hint}
+                  value={values[field.param]}
+                  onChange={(e) => set(field.param, e.target.value)}
+                />
+              )}
+            </Wrap>
+          );
+        })}
+      </div>
+      <div className="head-form__actions">
+        <button type="submit" className="btn btn--primary">
+          {submit}
+        </button>
+        <Link href={action} className="btn head-form__clear">
+          {clear}
+        </Link>
+      </div>
+    </form>
+  );
+}

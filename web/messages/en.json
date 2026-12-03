@@ -397,7 +397,9 @@
     "panelWhereHint": "Region, province, town or village",
     "anyKind": "All",
     "anyValue": "Any",
-    "priceUpTo": "Up to €{amount}"
+    "priceUpTo": "Up to €{amount}",
+    "sort_year_desc": "Year: newest",
+    "sort_km_asc": "Lowest mileage"
   },
   "seo": {
     "whereSpain": "Spain",
@@ -960,6 +962,22 @@
       "countSpain": "{count, plural, one {# property} other {# properties}} all over Spain",
       "countIn": "{count, plural, one {# property} other {# properties}} in {where}",
       "countWhat": "{what}: {count, plural, one {# property} other {# properties}}"
+    },
+    "motor": {
+      "title": "Find the <accent>car</accent> you are looking for",
+      "lead": "Buy and sell vehicles all over Spain",
+      "ticks": {
+        "many": "Thousands of ads",
+        "safe": "Safe buying",
+        "price": "At the best price"
+      },
+      "kind": "Vehicle type",
+      "submit": "Search cars",
+      "countSpain": "Used vehicles in Spain",
+      "countIn": "Used vehicles in {where}",
+      "countWhat": "Used {name} in {where}",
+      "model": "Model",
+      "modelHint": "3 Series, Golf, Corolla…"
     }
   },
   "rail": {
@@ -982,6 +1000,16 @@
         "mortgage": "Mortgage advice",
         "assets": "Property management"
       }
+    },
+    "motor": {
+      "title": "Post your car ad for free",
+      "points": {
+        "fast": "Quick and easy",
+        "buyers": "Thousands of buyers",
+        "spain": "All over Spain"
+      },
+      "cta": "Post an ad",
+      "motto": "citobazar — Your engine, our commitment"
     }
   }
 }

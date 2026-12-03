@@ -23,6 +23,7 @@ const MAX_TAGS = 5;
  */
 export function AdRow({ listing, locale, note }: { listing: Card; locale: Locale; note?: string }) {
   const ui = sectionUi(listing.section_key);
+  if (ui.cardLook === "tile") return <TileCard listing={listing} locale={locale} note={note} />;
   if (ui.cardFacts) return <FactsRow listing={listing} locale={locale} note={note} />;
   return <PlainRow listing={listing} locale={locale} note={note} />;
 }
@@ -93,13 +94,12 @@ function PlainRow({ listing, locale, note }: { listing: Card; locale: Locale; no
 const MAX_CHIPS = 3;
 
 /**
- * The card of a section that names its main facts (SECTION_UI.cardFacts): "2 bed · 1 bath · 75 m²" with
- * icons next to the title, the price large under the place, a few features as chips, an arrow to open.
+ * The facts a section's card shows with icons (SECTION_UI.cardFacts), in their words: a message
+ * listing.facts.<key> when there is one ("2 hab."), else the tag's own words ("Diésel", "2019"). The
+ * other tags, minus the ones the card hides, are left as chips.
  */
-function FactsRow({ listing, locale, note }: { listing: Card; locale: Locale; note?: string }) {
+function useCardFacts(listing: Card) {
   const t = useTranslations("listing");
-  const { href, place, viewed } = useCardBasics(listing, locale);
-  const { money, per } = useAdPrice(listing, locale);
   const ui = sectionUi(listing.section_key);
   const factKeys = new Set((ui.cardFacts ?? []).map((f) => f.key));
   const hidden = new Set(ui.cardHides ?? []);
@@ -107,10 +107,41 @@ function FactsRow({ listing, locale, note }: { listing: Card; locale: Locale; no
   const facts = (ui.cardFacts ?? []).flatMap((fact) => {
     const tag = tags.find((tg) => tg.key === fact.key);
     if (!tag?.value) return [];
-    const text = t(`facts.${fact.key}` as "facts.rooms", { value: tag.value, n: Number.parseInt(tag.value, 10) || 0 });
+    const key = `facts.${fact.key}` as "facts.rooms";
+    const text = t.has(key) ? t(key, { value: tag.value, n: Number.parseInt(tag.value, 10) || 0 }) : tag.label;
     return [{ ...fact, text }];
   });
-  const chips = tags.filter((tg) => !factKeys.has(tg.key) && !hidden.has(tg.key.split(".")[0])).slice(0, MAX_CHIPS);
+  const chips = tags.filter((tg) => !factKeys.has(tg.key) && !hidden.has(tg.key.split(".")[0]));
+  return { facts, chips };
+}
+
+function FactList({ facts }: { facts: ReturnType<typeof useCardFacts>["facts"] }) {
+  if (facts.length === 0) return null;
+  return (
+    <ul className="ad-facts">
+      {facts.map((fact) => {
+        const Icon = iconByName(fact.icon);
+        return (
+          <li key={fact.key}>
+            <Icon size={16} aria-hidden />
+            {fact.text}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/**
+ * The card of a section that names its main facts (SECTION_UI.cardFacts): "2 bed · 1 bath · 75 m²" with
+ * icons next to the title, the price large under the place, a few features as chips, an arrow to open.
+ */
+function FactsRow({ listing, locale, note }: { listing: Card; locale: Locale; note?: string }) {
+  const t = useTranslations("listing");
+  const { href, place, viewed } = useCardBasics(listing, locale);
+  const { money, per } = useAdPrice(listing, locale);
+  const { facts, chips: allChips } = useCardFacts(listing);
+  const chips = allChips.slice(0, MAX_CHIPS);
   const featured = listing.promoted || listing.highlighted;
 
   return (
@@ -135,19 +166,7 @@ function FactsRow({ listing, locale, note }: { listing: Card; locale: Locale; no
             {place}
           </p>
         )}
-        {facts.length > 0 && (
-          <ul className="ad-facts">
-            {facts.map((fact) => {
-              const Icon = iconByName(fact.icon);
-              return (
-                <li key={fact.key}>
-                  <Icon size={16} aria-hidden />
-                  {fact.text}
-                </li>
-              );
-            })}
-          </ul>
-        )}
+        <FactList facts={facts} />
         <p className="ad-row__price">
           {money}
           {per && <small>{per}</small>}
@@ -164,6 +183,52 @@ function FactsRow({ listing, locale, note }: { listing: Card; locale: Locale; no
       <Link href={href} className="ad-row__go" aria-label={t("openAd")} tabIndex={-1}>
         <ArrowRight size={18} aria-hidden />
       </Link>
+    </article>
+  );
+}
+
+/**
+ * An upright card for a grid (SECTION_UI.cardLook "tile"), the way car sites show them: the photo on
+ * top with "featured" and the heart over it, then the title, the price, the facts with icons, where
+ * and when.
+ */
+function TileCard({ listing, locale, note }: { listing: Card; locale: Locale; note?: string }) {
+  const t = useTranslations("listing");
+  const { href, place, viewed } = useCardBasics(listing, locale);
+  const { money, per } = useAdPrice(listing, locale);
+  const { facts } = useCardFacts(listing);
+  const featured = listing.promoted || listing.highlighted;
+
+  return (
+    <article className={["ad-tile", viewed ? "ad-row--seen" : "", featured ? "ad-row--featured" : ""].filter(Boolean).join(" ")}>
+      <div className="ad-tile__photo">
+        {listing.photo ? <img src={listing.photo} alt="" loading="lazy" decoding="async" /> : <Camera size={32} aria-hidden />}
+        {featured && <span className="featured-badge">{t("featured")}</span>}
+        <FavoriteButton id={listing.id} />
+      </div>
+      <div className="ad-tile__body">
+        <h3 lang={listing.lang}>
+          <Link href={href} className="listing-link">
+            {listing.title}
+          </Link>
+          {listing.is_urgent && <span className="urgent-badge">{t("urgent")}</span>}
+        </h3>
+        <p className="ad-tile__price">
+          {money}
+          {per && <small>{per}</small>}
+        </p>
+        <FactList facts={facts} />
+        <p className="ad-tile__meta">
+          {place && (
+            <span>
+              <MapPin size={14} aria-hidden />
+              {place}
+            </span>
+          )}
+          <span>{ago(listing.published_at, locale)}</span>
+        </p>
+        {note && <p className="listing-note">{note}</p>}
+      </div>
     </article>
   );
 }
