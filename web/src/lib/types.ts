@@ -147,7 +147,13 @@ export type ListingCard = {
   tags: CardTag[];
 };
 
-export type CardTag = { key: string; label: string; kind: "lang" | "doc" | "ok" | "perk" | "info" };
+export type CardTag = {
+  key: string;
+  label: string;
+  kind: "lang" | "doc" | "ok" | "perk" | "info";
+  /** the raw value of a number or one-choice attribute ("3", "4+"), for cards that word it themselves */
+  value?: string | null;
+};
 
 export type ListingStats = { total: number; today: number };
 
@@ -196,7 +202,8 @@ export type SearchResponse = {
   per_page: number;
   pages: number;
   canonical_query: string;
-  sort: "relevance" | "new" | "salary" | "price_asc" | "price_desc";
+  /** "new", "old", "relevance", "salary", "price_asc|desc" or "<number attribute>_asc|desc" */
+  sort: string;
   category: SelectedCategory | null;
   location: SelectedPlace | null;
   categories: CategoryFacet[];

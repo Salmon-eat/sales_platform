@@ -19,6 +19,8 @@ type Props = {
   /** the current list without this filter; the chosen range is added to it */
   base: string;
   locale: string;
+  /** inside a block that already names it: no heading of its own */
+  bare?: boolean;
 };
 
 const digits = (text: string) => text.replace(/\D/g, "");
@@ -27,7 +29,7 @@ const digits = (text: string) => text.replace(/\D/g, "");
  * "From – to" (price, year, kilometres), the way every classifieds site has it. The rest of the page
  * is plain links; this is the one filter that needs typing, so it is the one small client piece.
  */
-export function RangeFilter({ param, label, unit, min, max, from, to, base, locale }: Props) {
+export function RangeFilter({ param, label, unit, min, max, from, to, base, locale, bare = false }: Props) {
   const t = useTranslations("search");
   const router = useRouter();
   const [lo, setLo] = useState(from === null ? "" : String(from));
@@ -49,10 +51,12 @@ export function RangeFilter({ param, label, unit, min, max, from, to, base, loca
 
   return (
     <form className="facet-group facet-range" onSubmit={apply}>
-      <h3>
-        {label}
-        {unit && <span className="facet-range__unit">, {unit}</span>}
-      </h3>
+      {!bare && (
+        <h3>
+          {label}
+          {unit && <span className="facet-range__unit">, {unit}</span>}
+        </h3>
+      )}
       <div className="facet-range__row">
         <input
           inputMode="numeric"

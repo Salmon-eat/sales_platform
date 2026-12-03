@@ -156,7 +156,14 @@
     "statusInactive": "Nicht verfügbar",
     "priceFree": "Gratis",
     "priceAsk": "VB",
-    "perMonth": "/Monat"
+    "perMonth": "/Monat",
+    "featured": "Hervorgehoben",
+    "openAd": "Anzeige öffnen",
+    "facts": {
+      "rooms": "{value, select, 0 {Studio} other {{value} Zi.}}",
+      "bathrooms": "{n, plural, one {{value} Bad} other {{value} Bäder}}",
+      "area": "{value} m²"
+    }
   },
   "apply": {
     "badge": "Gratis",
@@ -347,7 +354,20 @@
       "servicios-sec": "Renovierung, Reinigung, Anwalt…"
     },
     "fieldLabel": "Anzeigen suchen",
-    "allKinds": "Alle"
+    "allKinds": "Alle",
+    "sortBy": "Sortieren nach:",
+    "sort_old": "Älteste",
+    "sort_area_desc": "Größte Fläche",
+    "sort_area_asc": "Kleinste Fläche",
+    "filtersTitle": "Ergebnisse filtern",
+    "clearFilters": "Filter löschen",
+    "placeHint": "Provinz, Ort oder PLZ",
+    "panelWhat": "Was suchen Sie?",
+    "panelWhere": "Ort",
+    "panelWhereHint": "Region, Provinz, Stadt oder Dorf",
+    "anyKind": "Alle",
+    "anyValue": "Beliebig",
+    "priceUpTo": "Bis {amount} €"
   },
   "seo": {
     "whereSpain": "Spanien",
@@ -904,7 +924,34 @@
   "banners": {
     "inmobiliaria": {
       "title": "Finden Sie Ihr neues <accent>Zuhause</accent>",
-      "lead": "Immobilien in ganz Spanien kaufen, verkaufen oder mieten"
+      "lead": "Immobilien in ganz Spanien kaufen, verkaufen oder mieten",
+      "kind": "Immobilientyp",
+      "submit": "Immobilien suchen",
+      "countSpain": "{count, plural, one {# Immobilie} other {# Immobilien}} in ganz Spanien",
+      "countIn": "{count, plural, one {# Immobilie} other {# Immobilien}} in {where}",
+      "countWhat": "{what}: {count, plural, one {# Immobilie} other {# Immobilien}}"
+    }
+  },
+  "rail": {
+    "inmobiliaria": {
+      "title": "Immobilienmakler auf Citobazar",
+      "question": "Sind Sie ein Immobilienmakler?",
+      "points": {
+        "publish": "Alle Ihre Immobilien veröffentlichen",
+        "manage": "Anzeigen verwalten",
+        "leads": "Anfragen von Interessenten erhalten",
+        "highlight": "Immobilien hervorheben",
+        "profile": "Professionelles Firmenprofil"
+      },
+      "cta": "Meine Agentur registrieren",
+      "servicesTitle": "Immobilienservices",
+      "services": {
+        "valuation": "Immobilienbewertung",
+        "management": "Verkauf und Vermietung",
+        "newBuild": "Neubauprojekte",
+        "mortgage": "Hypothekenberatung",
+        "assets": "Vermögensverwaltung"
+      }
     }
   }
 }

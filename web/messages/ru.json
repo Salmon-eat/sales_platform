@@ -156,7 +156,14 @@
     "statusInactive": "Неактивно",
     "priceFree": "Бесплатно",
     "priceAsk": "Договорная",
-    "perMonth": "/мес"
+    "perMonth": "/мес",
+    "featured": "Рекомендуем",
+    "openAd": "Открыть объявление",
+    "facts": {
+      "rooms": "{value, select, 0 {Студия} other {{value} комн.}}",
+      "bathrooms": "{value} ван.",
+      "area": "{value} м²"
+    }
   },
   "apply": {
     "badge": "Бесплатно",
@@ -347,7 +354,20 @@
       "servicios-sec": "Ремонт, уборка, юрист…"
     },
     "fieldLabel": "Поиск объявлений",
-    "allKinds": "Все"
+    "allKinds": "Все",
+    "sortBy": "Сортировать:",
+    "sort_old": "Сначала старые",
+    "sort_area_desc": "Большая площадь",
+    "sort_area_asc": "Меньшая площадь",
+    "filtersTitle": "Фильтровать",
+    "clearFilters": "Сбросить фильтры",
+    "placeHint": "Провинция, город или индекс",
+    "panelWhat": "Что ищете?",
+    "panelWhere": "Место",
+    "panelWhereHint": "Регион, провинция, город или посёлок",
+    "anyKind": "Все",
+    "anyValue": "Любая",
+    "priceUpTo": "До {amount} €"
   },
   "seo": {
     "whereSpain": "Испания",
@@ -904,7 +924,34 @@
   "banners": {
     "inmobiliaria": {
       "title": "Найдите свой новый <accent>дом</accent>",
-      "lead": "Покупайте, продавайте или арендуйте недвижимость по всей Испании"
+      "lead": "Покупайте, продавайте или арендуйте недвижимость по всей Испании",
+      "kind": "Тип недвижимости",
+      "submit": "Искать недвижимость",
+      "countSpain": "{count, plural, one {# объект} few {# объекта} many {# объектов} other {# объекта}} по всей Испании",
+      "countIn": "{count, plural, one {# объект} few {# объекта} many {# объектов} other {# объекта}} — {where}",
+      "countWhat": "{what}: {count, plural, one {# объект} few {# объекта} many {# объектов} other {# объекта}}"
+    }
+  },
+  "rail": {
+    "inmobiliaria": {
+      "title": "Агентства недвижимости на Citobazar",
+      "question": "Вы агентство недвижимости?",
+      "points": {
+        "publish": "Публикуйте все свои объекты",
+        "manage": "Управляйте объявлениями",
+        "leads": "Получайте обращения клиентов",
+        "highlight": "Выделяйте свои объекты",
+        "profile": "Профессиональный профиль компании"
+      },
+      "cta": "Зарегистрировать агентство",
+      "servicesTitle": "Услуги по недвижимости",
+      "services": {
+        "valuation": "Оценка недвижимости",
+        "management": "Сопровождение продажи и аренды",
+        "newBuild": "Новостройки от застройщика",
+        "mortgage": "Консультация по ипотеке",
+        "assets": "Управление недвижимостью"
+      }
     }
   }
 }

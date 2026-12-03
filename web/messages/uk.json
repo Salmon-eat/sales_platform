@@ -156,7 +156,14 @@
     "statusInactive": "Неактивне",
     "priceFree": "Безкоштовно",
     "priceAsk": "Договірна",
-    "perMonth": "/міс"
+    "perMonth": "/міс",
+    "featured": "Рекомендоване",
+    "openAd": "Відкрити оголошення",
+    "facts": {
+      "rooms": "{value, select, 0 {Студія} other {{value} кімн.}}",
+      "bathrooms": "{value} ван.",
+      "area": "{value} м²"
+    }
   },
   "apply": {
     "badge": "Безкоштовно",
@@ -347,7 +354,20 @@
       "servicios-sec": "Ремонт, прибирання, юрист…"
     },
     "fieldLabel": "Пошук оголошень",
-    "allKinds": "Усі"
+    "allKinds": "Усі",
+    "sortBy": "Сортувати:",
+    "sort_old": "Спершу старі",
+    "sort_area_desc": "Більша площа",
+    "sort_area_asc": "Менша площа",
+    "filtersTitle": "Фільтрувати",
+    "clearFilters": "Скинути фільтри",
+    "placeHint": "Провінція, місто або індекс",
+    "panelWhat": "Що шукаєте?",
+    "panelWhere": "Місце",
+    "panelWhereHint": "Регіон, провінція, місто чи село",
+    "anyKind": "Усі",
+    "anyValue": "Будь-яка",
+    "priceUpTo": "До {amount} €"
   },
   "seo": {
     "whereSpain": "Іспанія",
@@ -904,7 +924,34 @@
   "banners": {
     "inmobiliaria": {
       "title": "Знайдіть свій новий <accent>дім</accent>",
-      "lead": "Купуйте, продавайте або орендуйте нерухомість по всій Іспанії"
+      "lead": "Купуйте, продавайте або орендуйте нерухомість по всій Іспанії",
+      "kind": "Тип нерухомості",
+      "submit": "Шукати нерухомість",
+      "countSpain": "{count, plural, one {# об'єкт} few {# об'єкти} many {# об'єктів} other {# об'єкта}} по всій Іспанії",
+      "countIn": "{count, plural, one {# об'єкт} few {# об'єкти} many {# об'єктів} other {# об'єкта}} — {where}",
+      "countWhat": "{what}: {count, plural, one {# об'єкт} few {# об'єкти} many {# об'єктів} other {# об'єкта}}"
+    }
+  },
+  "rail": {
+    "inmobiliaria": {
+      "title": "Агентства нерухомості на Citobazar",
+      "question": "Ви агентство нерухомості?",
+      "points": {
+        "publish": "Публікуйте всі свої об'єкти",
+        "manage": "Керуйте оголошеннями",
+        "leads": "Отримуйте звернення від клієнтів",
+        "highlight": "Виділяйте свої об'єкти",
+        "profile": "Професійний профіль компанії"
+      },
+      "cta": "Зареєструвати агентство",
+      "servicesTitle": "Послуги з нерухомості",
+      "services": {
+        "valuation": "Оцінка нерухомості",
+        "management": "Супровід продажу й оренди",
+        "newBuild": "Новобудови від забудовника",
+        "mortgage": "Консультація з іпотеки",
+        "assets": "Управління нерухомістю"
+      }
     }
   }
 }

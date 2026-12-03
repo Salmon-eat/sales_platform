@@ -156,7 +156,14 @@
     "statusInactive": "No longer available",
     "priceFree": "Free",
     "priceAsk": "Negotiable",
-    "perMonth": "/mo"
+    "perMonth": "/mo",
+    "featured": "Featured",
+    "openAd": "Open the ad",
+    "facts": {
+      "rooms": "{value, select, 0 {Studio} other {{value} bed}}",
+      "bathrooms": "{n, plural, one {{value} bath} other {{value} baths}}",
+      "area": "{value} m²"
+    }
   },
   "apply": {
     "badge": "Free",
@@ -347,7 +354,20 @@
       "servicios-sec": "Renovation, cleaning, lawyer…"
     },
     "fieldLabel": "Search ads",
-    "allKinds": "All"
+    "allKinds": "All",
+    "sortBy": "Sort by:",
+    "sort_old": "Oldest",
+    "sort_area_desc": "Largest",
+    "sort_area_asc": "Smallest",
+    "filtersTitle": "Filter results",
+    "clearFilters": "Clear filters",
+    "placeHint": "Province, town or postcode",
+    "panelWhat": "What are you looking for?",
+    "panelWhere": "Location",
+    "panelWhereHint": "Region, province, town or village",
+    "anyKind": "All",
+    "anyValue": "Any",
+    "priceUpTo": "Up to €{amount}"
   },
   "seo": {
     "whereSpain": "Spain",
@@ -904,7 +924,34 @@
   "banners": {
     "inmobiliaria": {
       "title": "Find your new <accent>home</accent>",
-      "lead": "Buy, sell or rent property all over Spain"
+      "lead": "Buy, sell or rent property all over Spain",
+      "kind": "Property type",
+      "submit": "Search properties",
+      "countSpain": "{count, plural, one {# property} other {# properties}} all over Spain",
+      "countIn": "{count, plural, one {# property} other {# properties}} in {where}",
+      "countWhat": "{what}: {count, plural, one {# property} other {# properties}}"
+    }
+  },
+  "rail": {
+    "inmobiliaria": {
+      "title": "Estate agents on Citobazar",
+      "question": "Are you an estate agency?",
+      "points": {
+        "publish": "Publish all your properties",
+        "manage": "Manage your ads",
+        "leads": "Get enquiries from buyers and tenants",
+        "highlight": "Feature your properties",
+        "profile": "A professional company profile"
+      },
+      "cta": "Register my agency",
+      "servicesTitle": "Property services",
+      "services": {
+        "valuation": "Property valuation",
+        "management": "Sales and lettings",
+        "newBuild": "New-build developments",
+        "mortgage": "Mortgage advice",
+        "assets": "Property management"
+      }
     }
   }
 }

@@ -11,7 +11,14 @@
         "operation": "rent",
         "rooms": "2",
         "furnished": true,
-        "bills_included": false
+        "bills_included": false,
+        "bathrooms": "1",
+        "area": 75,
+        "features": [
+          "terrace",
+          "lift",
+          "air_conditioning"
+        ]
       },
       "translations": {
         "es": {
@@ -33,7 +40,12 @@
       "attributes": {
         "operation": "share",
         "furnished": true,
-        "bills_included": true
+        "bills_included": true,
+        "area": 14,
+        "features": [
+          "lift",
+          "heating"
+        ]
       },
       "translations": {
         "es": {
@@ -53,7 +65,14 @@
       "price": 235000,
       "attributes": {
         "operation": "sale",
-        "rooms": "4"
+        "rooms": "4",
+        "bathrooms": "2",
+        "area": 180,
+        "features": [
+          "garden",
+          "private_pool",
+          "near_beach"
+        ]
       },
       "translations": {
         "es": {

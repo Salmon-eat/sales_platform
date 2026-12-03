@@ -1,11 +1,12 @@
 "use client";
 
-import { MapPin, Search } from "lucide-react";
+import { ChevronDown, MapPin, Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, type ReactNode, useEffect, useRef, useState } from "react";
 
 import { track } from "@/lib/analytics";
+import { iconByName } from "@/lib/category-icons";
 import type { LocationRef, SuggestResponse } from "@/lib/types";
 
 import { PlaceMenu, takesRadius } from "./PlaceMenu";
@@ -27,7 +28,26 @@ type Props = {
    * back unchanged it is that category again, not a word to search for */
   categoryName?: string;
   initialPlace?: LocationRef | null;
+  /** a section's own drop-downs after "where" (kind of home, operation, price); each sends its param */
+  selects?: SearchSelect[];
+  /** the labelled look of a section head: a caption over each field and the section's own button */
+  panel?: SearchPanelWords;
 };
+
+/** One drop-down of the search panel. "category" is turned into the path by the list page. */
+export type SearchSelect = {
+  param: string;
+  label: string;
+  /** a lucide name (lib/category-icons.ts) */
+  icon: string;
+  /** the first option, meaning "any" */
+  anyLabel: string;
+  options: { value: string; label: string }[];
+  value?: string | null;
+};
+
+/** whatHint replaces the section's examples in the text field when a page searches something narrower */
+export type SearchPanelWords = { what: string; whatHint?: string; where: string; whereHint: string; submit: string };
 
 const DEBOUNCE_MS = 150; // spec §7
 
@@ -43,17 +63,23 @@ export function SearchBox({
   initialQuery = "",
   categoryName = "",
   initialPlace = null,
+  selects = [],
+  panel,
 }: Props) {
   const t = useTranslations();
   const locale = useLocale();
   const router = useRouter();
-  const hint = useSearchHint(sectionKey);
+  const sectionHint = useSearchHint(sectionKey);
+  const hint = panel?.whatHint ?? sectionHint;
 
   const [query, setQuery] = useState(initialQuery || categoryName);
   const [place, setPlace] = useState<LocationRef | null>(initialPlace);
   const [suggestions, setSuggestions] = useState<SuggestResponse | null>(null);
   const [open, setOpen] = useState(false);
   const [cityMenu, setCityMenu] = useState(false);
+  const [chosen, setChosen] = useState<Record<string, string>>(() =>
+    Object.fromEntries(selects.map((s) => [s.param, s.value ?? ""])),
+  );
   const box = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
@@ -103,8 +129,8 @@ export function SearchBox({
     const word = typed === categoryName ? "" : typed;
     if (word) track("search", { props: { q: word.slice(0, 100), city: place?.slug ?? "" } });
     // the radius means "around this town": it goes with a town that takes one, and only with it
-    const kept = keep.filter(([k]) => k !== "radius" || takesRadius(place));
-    go(action, [...kept, ["q", word], ["location", place?.slug]]);
+    const kept = keep.filter(([k]) => (k !== "radius" || takesRadius(place)) && !(k in chosen));
+    go(action, [...kept, ...Object.entries(chosen), ["q", word], ["location", place?.slug]]);
   }
 
   // an agency service (documents, training) is a page of its own, not a list of listings
@@ -117,9 +143,10 @@ export function SearchBox({
   const has = suggestions && (suggestions.professions.length || suggestions.places.length || suggestions.combos.length);
 
   return (
-    <form ref={box} className="search-box" role="search" onSubmit={onSubmit}>
+    <form ref={box} className={panel ? "search-box search-box--panel" : "search-box"} role="search" onSubmit={onSubmit}>
       <label className="search-box-field">
         <Search size={18} aria-hidden />
+        {panel && <span className="search-box-caption">{panel.what}</span>}
         <input
           name="q"
           type="search"
@@ -143,10 +170,42 @@ export function SearchBox({
         aria-label={t("search.where")}
       >
         <MapPin size={18} aria-hidden />
-        <span>{place?.name ?? t("search.allPlaces")}</span>
+        {panel && <span className="search-box-caption">{panel.where}</span>}
+        <span className={place || !panel ? undefined : "search-box-hint"}>
+          {place?.name ?? (panel ? panel.whereHint : t("search.allPlaces"))}
+        </span>
+        {panel && <ChevronDown size={16} className="search-box-chevron" aria-hidden />}
       </button>
+      {selects.map((select) => {
+        const Icon = iconByName(select.icon);
+        return (
+          <label key={select.param} className="search-box-field search-box-select">
+            <Icon size={18} aria-hidden />
+            <span className="search-box-caption">{select.label}</span>
+            <select
+              value={chosen[select.param] ?? ""}
+              onChange={(e) => setChosen((c) => ({ ...c, [select.param]: e.target.value }))}
+            >
+              <option value="">{select.anyLabel}</option>
+              {select.options.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+            <ChevronDown size={16} className="search-box-chevron" aria-hidden />
+          </label>
+        );
+      })}
       <button type="submit" className="btn btn--primary search-box-submit">
-        {t("search.submit")}
+        {panel ? (
+          <>
+            <Search size={18} aria-hidden />
+            {panel.submit}
+          </>
+        ) : (
+          t("search.submit")
+        )}
       </button>
 
       {/* an empty box shows what this visitor searched for before */}

@@ -29,14 +29,17 @@ import {
   sortPairs,
 } from "@/lib/search-url";
 import { formatFilterNumber } from "@/lib/listing-format";
-import { isJobsSection } from "@/lib/sections";
+import { isJobsSection, sectionUi } from "@/lib/sections";
 import { absoluteUrl, apiAlternates, jsonLd, localePathMeta } from "@/lib/seo";
 import type { ResolveOut, SearchResponse } from "@/lib/types";
 
 import { FiltersPanel } from "./FiltersPanel";
 import { FiltersSheet } from "./FiltersSheet";
+import { headSelects } from "./head-search";
 import { QuickFilters } from "./QuickFilters";
 import { SearchBox } from "./SearchBox";
+import { SectionRail } from "./SectionRail";
+import { SortSelect } from "./SortSelect";
 
 const TIER2_CHIP_KEYS = ["no_language", "no_experience", "salary_min", "schedule", "contract", "seller", "posted", "radius"];
 
@@ -155,6 +158,48 @@ export async function ListPage({
     href: prefixed(locale, `${state.section.slug}/${c.slug}`),
   }));
 
+  // a section with its own head search (real estate): the search sits under the banner, the count of
+  // results is the page's heading and the right column has the section's panels
+  const ui = sectionUi(state.section.key);
+  const searchBox = (selects: Parameters<typeof SearchBox>[0]["selects"] = [], panel?: Parameters<typeof SearchBox>[0]["panel"]) => (
+    <SearchBox
+      key={path}
+      sectionPaths={sectionPaths}
+      sectionKey={state.section.key}
+      // the head search picks the category itself, so it starts from the section
+      action={link(panel ? { sector: null, location: null } : { location: null })}
+      keep={canonical.filter(([k]) => k !== "q" && k !== "page")}
+      initialQuery={q ?? ""}
+      // a word recognised as a profession became a path: the box shows it again
+      categoryName={panel ? "" : (state.profession?.name ?? state.sector?.name ?? "")}
+      initialPlace={resolved.location?.level === "municipio" ? resolved.location : null}
+      selects={selects}
+      panel={panel}
+    />
+  );
+  let headSearch: ReactNode = null;
+  let countTitle: string | undefined;
+  if (ui.headSearch) {
+    const tb = await getTranslations(`banners.${state.section.key}` as "banners.inmobiliaria");
+    headSearch = searchBox(
+      headSelects(ui.headSearch.selects, {
+        categories,
+        data,
+        pairs: canonical,
+        sectorSlug: state.sector?.slug ?? null,
+        locale,
+        words: { kind: tb("kind"), price: t("price"), anyKind: t("anyKind"), anyValue: t("anyValue"), upTo: (amount) => t("priceUpTo", { amount }) },
+      }),
+      { what: t("panelWhat"), where: t("panelWhere"), whereHint: t("panelWhereHint"), submit: tb("submit") },
+    );
+    // a category page keeps its name in the heading ("Houses in Spain: 12 properties")
+    countTitle = state.sector
+      ? tb("countWhat", { what: heading, count: data.total })
+      : resolved.location
+        ? tb("countIn", { count: data.total, where })
+        : tb("countSpain", { count: data.total });
+  }
+
   const crumbs = [
     { name: "Citobazar", href: localizedPath(locale, { type: "home" }) },
     { name: state.section.name, href: link({ sector: null, feature: null, location: null }) },
@@ -200,6 +245,7 @@ export async function ListPage({
         </div>
       </section>
       <SectionBanner sectionKey={state.section.key} sectionName={state.section.name} kinds={kinds} />
+      {headSearch && <div className="container section-search">{headSearch}</div>}
       <KindTiles categories={categories} data={data} pairs={canonical} state={state} link={link} />
 
       <Catalog
@@ -208,20 +254,12 @@ export async function ListPage({
         canonical={canonical}
         state={state}
         path={path}
+        countTitle={countTitle}
+        rail={ui.rail ? <SectionRail sectionKey={state.section.key} locale={locale} /> : undefined}
         head={
           <>
-            <SearchBox
-              key={path}
-              sectionPaths={sectionPaths}
-              sectionKey={state.section.key}
-              action={link({ location: null })}
-              keep={canonical.filter(([k]) => k !== "q" && k !== "page")}
-              initialQuery={q ?? ""}
-              // a word recognised as a profession became a path: the box shows it again
-              categoryName={state.profession?.name ?? state.sector?.name ?? ""}
-              initialPlace={resolved.location?.level === "municipio" ? resolved.location : null}
-            />
-            <h1>{heading}</h1>
+            {!headSearch && searchBox()}
+            {!countTitle && <h1>{heading}</h1>}
             <SaveSearchButton
               title={heading}
               sectionKey={state.section.key}
@@ -262,10 +300,14 @@ type CatalogProps = {
   path: string;
   /** list pages: the search box and the heading, above the results and level with the filters */
   head?: ReactNode;
+  /** the count of results said as the page's heading ("20 382 properties all over Spain") */
+  countTitle?: string;
+  /** a third column on the right (SECTION_UI.rail) */
+  rail?: ReactNode;
 };
 
 /** Filters panel (desktop) / bottom sheet (mobile) + results; used by list pages and the home page. */
-export async function Catalog({ locale, data, canonical, state, path, head }: CatalogProps) {
+export async function Catalog({ locale, data, canonical, state, path, head, countTitle, rail }: CatalogProps) {
   const t = await getTranslations("search");
   const link = makeLinker(locale, state);
   const chips = activeChips(data, canonical, state, link, t, locale);
@@ -282,16 +324,13 @@ export async function Catalog({ locale, data, canonical, state, path, head }: Ca
       ? await orFallback(searchListings(locale, state.section.key, [["sort", "new"]], 120), null)
       : null;
   const q = get(canonical, "q");
-  const sortOptions = [...(q ? ["relevance"] : []), "new", ...(jobs ? ["salary"] : ["price_asc", "price_desc"])] as (
-    | "relevance"
-    | "new"
-    | "salary"
-    | "price_asc"
-    | "price_desc"
-  )[];
+  const sorts = sectionUi(state.section.key).sorts;
+  const sortOptions = [...(q ? ["relevance"] : []), ...(sorts ?? ["new", ...(jobs ? ["salary"] : ["price_asc", "price_desc"])])];
+  const sortHref = (s: string) => link({}, setParam(canonical, "sort", s === (q ? "relevance" : "new") ? null : s));
+  const sortLabel = (s: string) => t(`sort_${s}` as "sort_new");
 
   return (
-    <div className={head ? "container search-layout search-layout--head" : "container search-layout"}>
+    <div className={["container search-layout", head ? "search-layout--head" : "", rail ? "search-layout--rail" : ""].filter(Boolean).join(" ")}>
       {head && <div className="search-head">{head}</div>}
       <FiltersSheet
         total={data.total}
@@ -306,9 +345,11 @@ export async function Catalog({ locale, data, canonical, state, path, head }: Ca
         <QuickFilters data={data} pairs={canonical} state={state} link={link} />
         <div className="search-toolbar">
           {/* only the jobs section counts vacancies; everywhere else these are ads */}
-          <p className="search-count">
-            {t(foundKey, { count: data.total })}
-          </p>
+          {countTitle ? (
+            <h1 className="search-count search-count--title">{countTitle}</h1>
+          ) : (
+            <p className="search-count">{t(foundKey, { count: data.total })}</p>
+          )}
           <div className="chips-row">
             {chips.map((chip) => (
               <Link key={chip.key} href={chip.href} scroll={false} className="chip" aria-label={t("removeFilter")}>
@@ -321,19 +362,27 @@ export async function Catalog({ locale, data, canonical, state, path, head }: Ca
               </Link>
             )}
           </div>
-          <nav className="sort" aria-label={t("sort")}>
-            {sortOptions.map((s) => (
-              <Link
-                key={s}
-                href={link({}, setParam(canonical, "sort", s === (q ? "relevance" : "new") ? null : s))}
-                scroll={false}
-                className={data.sort === s ? "sort-link sort-link--active" : "sort-link"}
-                rel="nofollow"
-              >
-                {t(`sort_${s}`)}
-              </Link>
-            ))}
-          </nav>
+          {sorts ? (
+            <SortSelect
+              label={t("sortBy")}
+              value={data.sort}
+              options={sortOptions.map((s) => ({ value: s, label: sortLabel(s), href: sortHref(s) }))}
+            />
+          ) : (
+            <nav className="sort" aria-label={t("sort")}>
+              {sortOptions.map((s) => (
+                <Link
+                  key={s}
+                  href={sortHref(s)}
+                  scroll={false}
+                  className={data.sort === s ? "sort-link sort-link--active" : "sort-link"}
+                  rel="nofollow"
+                >
+                  {sortLabel(s)}
+                </Link>
+              ))}
+            </nav>
+          )}
         </div>
 
         {data.understood && !data.understood.complete && (data.understood.category || data.understood.location) && (
@@ -449,6 +498,7 @@ export async function Catalog({ locale, data, canonical, state, path, head }: Ca
           </nav>
         )}
       </section>
+      {rail}
     </div>
   );
 }

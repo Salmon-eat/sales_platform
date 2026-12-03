@@ -156,7 +156,14 @@
     "statusInactive": "No disponible",
     "priceFree": "Gratis",
     "priceAsk": "A convenir",
-    "perMonth": "/mes"
+    "perMonth": "/mes",
+    "featured": "Destacado",
+    "openAd": "Ver anuncio",
+    "facts": {
+      "rooms": "{value, select, 0 {Estudio} other {{value} hab.}}",
+      "bathrooms": "{n, plural, one {{value} baño} other {{value} baños}}",
+      "area": "{value} m²"
+    }
   },
   "apply": {
     "badge": "Gratis",
@@ -347,7 +354,20 @@
       "servicios-sec": "Reformas, limpieza, abogado…"
     },
     "fieldLabel": "Buscar anuncios",
-    "allKinds": "Todos"
+    "allKinds": "Todos",
+    "sortBy": "Ordenar por:",
+    "sort_old": "Más antiguos",
+    "sort_area_desc": "Mayor superficie",
+    "sort_area_asc": "Menor superficie",
+    "filtersTitle": "Filtrar resultados",
+    "clearFilters": "Limpiar filtros",
+    "placeHint": "Provincia, ciudad o código postal",
+    "panelWhat": "¿Qué buscas?",
+    "panelWhere": "Ubicación",
+    "panelWhereHint": "Comunidad, provincia, ciudad o pueblo",
+    "anyKind": "Todos",
+    "anyValue": "Cualquiera",
+    "priceUpTo": "Hasta {amount} €"
   },
   "seo": {
     "whereSpain": "España",
@@ -904,7 +924,34 @@
   "banners": {
     "inmobiliaria": {
       "title": "Encuentra tu nuevo <accent>hogar</accent>",
-      "lead": "Compra, vende o alquila propiedades en toda España"
+      "lead": "Compra, vende o alquila propiedades en toda España",
+      "kind": "Tipo de inmueble",
+      "submit": "Buscar inmuebles",
+      "countSpain": "{count, plural, one {# inmueble} other {# inmuebles}} en toda España",
+      "countIn": "{count, plural, one {# inmueble} other {# inmuebles}} en {where}",
+      "countWhat": "{what}: {count, plural, one {# inmueble} other {# inmuebles}}"
+    }
+  },
+  "rail": {
+    "inmobiliaria": {
+      "title": "Inmobiliarias en Citobazar",
+      "question": "¿Eres una agencia inmobiliaria?",
+      "points": {
+        "publish": "Publica todos tus inmuebles",
+        "manage": "Gestiona tus anuncios",
+        "leads": "Recibe contactos de interesados",
+        "highlight": "Destaca tus propiedades",
+        "profile": "Perfil de empresa profesional"
+      },
+      "cta": "Registrar mi inmobiliaria",
+      "servicesTitle": "Servicios inmobiliarios",
+      "services": {
+        "valuation": "Valoración de inmuebles",
+        "management": "Gestión de venta y alquiler",
+        "newBuild": "Promoción de obra nueva",
+        "mortgage": "Asesoramiento hipotecario",
+        "assets": "Gestión de patrimonio"
+      }
     }
   }
 }

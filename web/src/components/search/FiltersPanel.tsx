@@ -1,13 +1,16 @@
+import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Fragment, type ReactNode } from "react";
 
+import { iconByName } from "@/lib/category-icons";
 import { facetTitle, facetValueLabel } from "@/lib/facets";
 import { type Linker, type ListState, makeFacetLinks } from "@/lib/list-url";
-import { isJobsSection } from "@/lib/sections";
+import { type FilterBlock, isJobsSection, sectionUi } from "@/lib/sections";
 import { get, type Pairs, setParam } from "@/lib/search-url";
 import type { FacetGroup, NamedSlug, SearchResponse } from "@/lib/types";
 
+import { PlaceFilter } from "./PlaceFilter";
 import { RangeFilter } from "./RangeFilter";
 
 const VISIBLE_TIER2_GROUPS = 4; // spec §5: tier 2 collapses after 4 items
@@ -94,7 +97,8 @@ export async function FiltersPanel({ data, pairs, state, link }: Props) {
     );
   }
 
-  function Group({ group }: { group: FacetGroup }) {
+  /** One filter group. Inside a block that already names it (bare) it has no heading of its own. */
+  function Group({ group, look, bare = false }: { group: FacetGroup; look?: ReturnType<typeof variant>; bare?: boolean }) {
     if (group.type === "range") {
       // no ad has this number yet (spare parts have no mileage): nothing to narrow
       if (group.min === null && group.chosen_from === null && group.chosen_to === null) return null;
@@ -109,18 +113,19 @@ export async function FiltersPanel({ data, pairs, state, link }: Props) {
           to={group.chosen_to}
           base={link({}, setParam(pairs, group.key, null))}
           locale={locale}
+          bare={bare}
         />
       );
     }
     const items = group.values.map((v) => ({
       key: v.value,
       zero: v.count === 0 && !active(group.key, v.value, group.type),
-      node: <Item group={group} value={v.value} label={valueLabel(group, v.value, v.label)} count={v.count} />,
+      node: <Item group={group} value={v.value} label={valueLabel(group, v.value, v.label)} count={v.count} look={look} />,
     }));
     if (items.every((i) => i.zero)) return null; // nothing to pick here right now
     return (
-      <div className={`facet-group facet-group--${variant(group)}`}>
-        <h3>{facetTitle(group, t)}</h3>
+      <div className={`facet-group facet-group--${look ?? variant(group)}`}>
+        {!bare && <h3>{facetTitle(group, t)}</h3>}
         <Split items={items} />
       </div>
     );
@@ -187,6 +192,125 @@ export async function FiltersPanel({ data, pairs, state, link }: Props) {
     return link({ profession: c }, pairs); // professions of the sector
   };
 
+  const places = (
+    <>
+      <ul>
+        {state.location && (
+          <li>
+            <Link href={link({ location: null }, noLocation)} scroll={false} className="facet facet--back">
+              ← {t("allPlaces")}
+            </Link>
+          </li>
+        )}
+        {data.places.slice(0, 10).map((p) => (
+          <li key={p.slug}>
+            <Link
+              href={link({ location: p.selected ? null : p.slug }, noLocation)}
+              scroll={false}
+              className={`facet facet--check ${p.selected ? "facet--active" : ""}`}
+            >
+              <span className="facet-mark facet-mark--radio" aria-hidden />
+              <span className="facet-label">{p.name}</span>
+              <span className="facet-count">{p.count}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      {data.spain_wide > 0 && <p className="facet-note">{t("spainWideNote", { count: data.spain_wide })}</p>}
+    </>
+  );
+
+  const categoryList = (
+    <Split
+      items={data.categories.map((c) => ({
+        key: String(c.id),
+        zero: c.count === 0 && !c.selected,
+        node: (
+          <li>
+            <Link
+              href={categoryLink({ key: c.key, slug: c.slug, name: c.name }, c.selected)}
+              scroll={false}
+              className={`facet facet--check ${c.selected ? "facet--active" : ""} ${c.count === 0 && !c.selected ? "facet--zero" : ""}`}
+            >
+              <span className="facet-mark" aria-hidden />
+              <span className="facet-label">{c.name}</span>
+              <span className="facet-count">{c.count}</span>
+            </Link>
+          </li>
+        ),
+      }))}
+    />
+  );
+
+  const blockSpec = sectionUi(state.section.key).filterBlocks;
+  if (blockSpec) {
+    const tAll = await getTranslations();
+    const listed = new Set(blockSpec.map((b) => b.key));
+    const groups = [...tier2, ...tier3];
+    const place = data.places.find((p) => p.selected)?.name ?? null;
+    const content = (block: FilterBlock): { title: string; on: boolean; node: ReactNode } | null => {
+      if (block.key === "place") {
+        return {
+          title: t("panelWhere"),
+          on: Boolean(state.location),
+          node: (
+            <>
+              <PlaceFilter base={link({ location: null }, noLocation)} hint={t("placeHint")} current={place} />
+              <div className="facet-group facet-group--check">{places}</div>
+            </>
+          ),
+        };
+      }
+      if (block.key === "category") {
+        // the block's own name ("Property type") when the section gives one
+        const title = block.titleKey ? tAll(block.titleKey as "search.categoriesAds") : t("categoriesAds");
+        return { title, on: Boolean(selected), node: <div className="facet-group facet-group--check">{categoryList}</div> };
+      }
+      if (block.key === "more") {
+        const rest = groups.filter((g) => !listed.has(g.key) && g.key !== "posted");
+        if (rest.length === 0) return null;
+        return {
+          title: t("moreFilters"),
+          on: rest.some((g) => get(pairs, g.key)),
+          node: rest.map((g) => <Group key={g.key} group={g} />),
+        };
+      }
+      const group = groups.find((g) => g.key === block.key);
+      if (!group) return null;
+      return {
+        title: facetTitle(group, t),
+        on: Boolean(get(pairs, group.key)),
+        node: <Group group={group} look={block.look} bare />,
+      };
+    };
+    const q = get(pairs, "q");
+    return (
+      <div className="filters filters--blocks">
+        <div className="filters-head">
+          <h2 className="filters-title">{t("filtersTitle")}</h2>
+          <Link href={link({ sector: null, feature: null, location: null }, q ? [["q", q]] : [])} scroll={false} className="filters-clear">
+            {t("clearFilters")}
+          </Link>
+        </div>
+        {blockSpec.map((block) => {
+          const filled = content(block);
+          if (!filled) return null;
+          const Icon = iconByName(block.icon);
+          return (
+            <details key={block.key} className="filter-block" open={block.open || filled.on}>
+              <summary>
+                <Icon size={18} aria-hidden />
+                <span>{filled.title}</span>
+                <ChevronDown size={16} className="filter-block__chevron" aria-hidden />
+              </summary>
+              <div className="filter-block__body">{filled.node}</div>
+            </details>
+          );
+        })}
+      </div>
+    );
+  }
+
   return (
     <div className="filters">
       <h2 className="filters-title">{t("filters")}</h2>
@@ -206,25 +330,7 @@ export async function FiltersPanel({ data, pairs, state, link }: Props) {
             </li>
           )}
         </ul>
-        <Split
-          items={data.categories.map((c) => ({
-            key: String(c.id),
-            zero: c.count === 0 && !c.selected,
-            node: (
-              <li>
-                <Link
-                  href={categoryLink({ key: c.key, slug: c.slug, name: c.name }, c.selected)}
-                  scroll={false}
-                  className={`facet facet--check ${c.selected ? "facet--active" : ""} ${c.count === 0 && !c.selected ? "facet--zero" : ""}`}
-                >
-                  <span className="facet-mark" aria-hidden />
-                  <span className="facet-label">{c.name}</span>
-                  <span className="facet-count">{c.count}</span>
-                </Link>
-              </li>
-            ),
-          }))}
-        />
+        {categoryList}
       </div>
 
       {ranges.map((g) => (
@@ -235,29 +341,7 @@ export async function FiltersPanel({ data, pairs, state, link }: Props) {
 
       <div className="facet-group facet-group--check">
         <h3>{t("places")}</h3>
-        <ul>
-          {state.location && (
-            <li>
-              <Link href={link({ location: null }, noLocation)} scroll={false} className="facet facet--back">
-                ← {t("allPlaces")}
-              </Link>
-            </li>
-          )}
-          {data.places.slice(0, 10).map((p) => (
-            <li key={p.slug}>
-              <Link
-                href={link({ location: p.selected ? null : p.slug }, noLocation)}
-                scroll={false}
-                className={`facet facet--check ${p.selected ? "facet--active" : ""}`}
-              >
-                <span className="facet-mark facet-mark--radio" aria-hidden />
-                <span className="facet-label">{p.name}</span>
-                <span className="facet-count">{p.count}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-        {data.spain_wide > 0 && <p className="facet-note">{t("spainWideNote", { count: data.spain_wide })}</p>}
+        {places}
       </div>
 
       {jobs && categoryBlock}

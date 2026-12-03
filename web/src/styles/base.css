@@ -1,6 +1,6 @@
 /*
  * Design tokens and base elements (spec §11: light theme; client spec 2.0: Inter for text, Unbounded 500 for the logo
- * and main headings, accent #FF6A1A never carries text under 18 px on a light background).
+ * and main headings, accent #FF6200 never carries text under 18 px on a light background).
  */
 :root {
   --bg: #f6f2ea;
@@ -10,11 +10,11 @@
   --line: #e2dccf;
   --line-strong: #d3d1c7;
 
-  --accent: #ff6a1a;
-  --accent-hover: #ff7d38;
+  --accent: #ff6200;
+  --accent-hover: #ff7a26;
   --accent-ink: #c2521a;
   /* the second brand colour, beside orange: icons and corners that are not actions */
-  --navy: #1f3a6b;
+  --navy: #102b46;
 
   --ok-bg: #eaf3de;
   --ok-ink: #27500a;

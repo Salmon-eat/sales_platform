@@ -156,7 +156,14 @@
     "statusInactive": "Indisponible",
     "priceFree": "Gratuit",
     "priceAsk": "À négocier",
-    "perMonth": "/mois"
+    "perMonth": "/mois",
+    "featured": "À la une",
+    "openAd": "Voir l'annonce",
+    "facts": {
+      "rooms": "{value, select, 0 {Studio} other {{value} ch.}}",
+      "bathrooms": "{n, plural, one {{value} sdb} other {{value} sdb}}",
+      "area": "{value} m²"
+    }
   },
   "apply": {
     "badge": "Gratuit",
@@ -347,7 +354,20 @@
       "servicios-sec": "Travaux, ménage, avocat…"
     },
     "fieldLabel": "Rechercher des annonces",
-    "allKinds": "Tous"
+    "allKinds": "Tous",
+    "sortBy": "Trier par :",
+    "sort_old": "Plus anciens",
+    "sort_area_desc": "Plus grande surface",
+    "sort_area_asc": "Plus petite surface",
+    "filtersTitle": "Filtrer les résultats",
+    "clearFilters": "Effacer les filtres",
+    "placeHint": "Province, ville ou code postal",
+    "panelWhat": "Que cherchez-vous ?",
+    "panelWhere": "Lieu",
+    "panelWhereHint": "Région, province, ville ou village",
+    "anyKind": "Tous",
+    "anyValue": "Peu importe",
+    "priceUpTo": "Jusqu'à {amount} €"
   },
   "seo": {
     "whereSpain": "Espagne",
@@ -904,7 +924,34 @@
   "banners": {
     "inmobiliaria": {
       "title": "Trouvez votre nouveau <accent>chez-vous</accent>",
-      "lead": "Achetez, vendez ou louez un bien partout en Espagne"
+      "lead": "Achetez, vendez ou louez un bien partout en Espagne",
+      "kind": "Type de bien",
+      "submit": "Rechercher",
+      "countSpain": "{count, plural, one {# bien} other {# biens}} dans toute l'Espagne",
+      "countIn": "{count, plural, one {# bien} other {# biens}} à {where}",
+      "countWhat": "{what} : {count, plural, one {# bien} other {# biens}}"
+    }
+  },
+  "rail": {
+    "inmobiliaria": {
+      "title": "Agences immobilières sur Citobazar",
+      "question": "Vous êtes une agence immobilière ?",
+      "points": {
+        "publish": "Publiez tous vos biens",
+        "manage": "Gérez vos annonces",
+        "leads": "Recevez des demandes",
+        "highlight": "Mettez vos biens en avant",
+        "profile": "Profil d'entreprise professionnel"
+      },
+      "cta": "Inscrire mon agence",
+      "servicesTitle": "Services immobiliers",
+      "services": {
+        "valuation": "Estimation de biens",
+        "management": "Gestion de vente et location",
+        "newBuild": "Programmes neufs",
+        "mortgage": "Conseil en prêt immobilier",
+        "assets": "Gestion de patrimoine"
+      }
     }
   }
 }

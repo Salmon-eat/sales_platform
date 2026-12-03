@@ -4314,3 +4314,474 @@ button.contact-channel {
     font-size: 16px;
   }
 }
+
+/* ---------- a section with its own head (real estate, the client's page) ---------- */
+/* the search panel overlaps the bottom of the banner; the banner keeps room for it */
+.section-search {
+  position: relative;
+  z-index: 5;
+  margin-top: -46px;
+}
+.container:has(+ .section-search) .section-banner__body {
+  padding-bottom: 72px;
+}
+.search-box--panel {
+  display: flex;
+  gap: 0;
+  padding: 8px;
+  border: 0;
+  border-radius: 16px;
+  box-shadow: 0 14px 34px rgba(16, 43, 70, 0.16);
+}
+.search-box--panel .search-box-field {
+  display: grid;
+  flex: 1 1 0;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 10px;
+  min-height: 58px;
+  padding: 6px 14px;
+  border: 0;
+  border-left: 1px solid var(--line);
+  color: var(--ink);
+}
+.search-box--panel .search-box-field:first-child {
+  flex-grow: 1.4;
+  border-left: 0;
+}
+.search-box--panel .search-box-where {
+  flex-grow: 1.3;
+}
+.search-box--panel .search-box-field > svg:first-child {
+  grid-row: span 2;
+  color: var(--ink);
+}
+.search-box-caption {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.search-box--panel .search-box-field input,
+.search-box--panel .search-box-field select,
+.search-box--panel .search-box-where > span:not(.search-box-caption) {
+  grid-column: 2;
+  min-width: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.search-box--panel .search-box-field select {
+  appearance: none;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.search-box-chevron {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  color: var(--muted);
+}
+.search-box-hint {
+  color: var(--faint);
+}
+.search-box--panel .search-box-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 58px;
+  margin-left: 6px;
+  padding: 0 22px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 15.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .section-search {
+    margin-top: -24px;
+  }
+  .search-box--panel {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .search-box--panel .search-box-field {
+    flex: 1 1 calc(50% - 4px);
+    border-left: 0;
+    border-radius: 10px;
+    background: var(--chip-bg);
+  }
+  .search-box--panel .search-box-field:first-child {
+    flex-basis: 100%;
+  }
+  .search-box--panel .search-box-submit {
+    flex: 1 1 100%;
+    justify-content: center;
+    margin-left: 0;
+  }
+}
+
+/* filters as folding blocks with icons */
+.filters--blocks {
+  gap: 0;
+}
+.filters-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+}
+.filters--blocks .filters-title {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 700;
+}
+.filters-clear {
+  white-space: nowrap;
+  color: var(--accent-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.filter-block {
+  border-top: 1px solid var(--line);
+}
+.filter-block > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 0;
+  font-size: 15px;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+.filter-block > summary::-webkit-details-marker {
+  display: none;
+}
+.filter-block > summary svg:first-child {
+  color: var(--navy);
+}
+.filter-block__chevron {
+  margin-left: auto;
+  color: var(--muted);
+  transition: transform 0.15s;
+}
+.filter-block[open] .filter-block__chevron {
+  transform: rotate(180deg);
+}
+.filter-block__body {
+  display: grid;
+  gap: 10px;
+  padding-bottom: 14px;
+}
+.filter-block__body .facet-group,
+.filter-block__body .facet-range {
+  margin: 0;
+}
+.place-filter {
+  position: relative;
+}
+.place-filter__field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.place-filter__hint {
+  color: var(--faint);
+}
+:root[data-theme="dark"] .filter-block > summary svg:first-child {
+  color: var(--ink);
+}
+
+/* "N properties all over Spain" is the page's heading; the sort is a drop-down on its right */
+.search-count--title {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.sort-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 14px;
+}
+.sort-select select {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* a home's card: the title on top, the place with the facts (icons) on its right, the price in orange
+   with a few features as chips on its right, an arrow in the corner */
+.ad-row--facts {
+  grid-template-columns: 180px minmax(0, 1fr);
+  border-radius: 14px;
+}
+.ad-row--featured {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.ad-row--facts .ad-row__photo {
+  position: relative;
+  align-self: start;
+}
+.ad-row--facts .ad-row__photo .favorite {
+  position: absolute;
+  z-index: 2;
+  top: 8px;
+  right: 8px;
+  background: var(--surface);
+  border-radius: 50%;
+}
+.ad-row__body {
+  display: grid;
+  /* the place and the price keep their full width; the facts and the chips take the rest and wrap */
+  grid-template-columns: max-content minmax(0, 1fr);
+  grid-template-areas:
+    "head head"
+    "place facts"
+    "price chips";
+  align-items: center;
+  gap: 8px 14px;
+  min-width: 0;
+  padding: 4px 4px 2px 0;
+}
+.ad-row__head {
+  grid-area: head;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+.featured-badge {
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+.ad-row__place {
+  grid-area: place;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.ad-row__place svg {
+  flex: none;
+  color: var(--navy);
+}
+.ad-row--facts .ad-row__price {
+  grid-area: price;
+  display: flex;
+  align-items: baseline;
+  align-self: end;
+  gap: 2px;
+  color: var(--accent);
+  font-size: 24px;
+  font-weight: 800;
+}
+.ad-facts,
+.ad-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ad-facts {
+  grid-area: facts;
+  gap: 6px 14px;
+}
+.ad-facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.ad-facts svg {
+  color: var(--navy);
+}
+.ad-chips {
+  grid-area: chips;
+  align-self: end;
+  gap: 6px;
+  margin-right: 46px; /* the arrow sits in the corner */
+}
+.ad-chips li {
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--chip-bg);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.ad-row--facts .listing-note {
+  grid-column: 1 / -1;
+}
+.ad-row__go {
+  position: absolute;
+  z-index: 2;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+}
+:root[data-theme="dark"] .ad-facts svg,
+:root[data-theme="dark"] .ad-row__place svg {
+  color: var(--ink);
+}
+@media (max-width: 640px) {
+  .ad-row--facts {
+    grid-template-columns: 116px minmax(0, 1fr);
+  }
+  .ad-row__body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "place" "facts" "price" "chips";
+    gap: 6px;
+  }
+  .ad-facts,
+  .ad-chips {
+    justify-content: flex-start;
+  }
+  .ad-row--facts .ad-row__price {
+    font-size: 20px;
+  }
+}
+
+/* the right column: a pitch to agencies and the agency's services */
+.section-rail {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.rail-card {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.rail-card__title {
+  margin: 0 0 6px;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+}
+.rail-card__question {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.rail-points {
+  display: grid;
+  gap: 7px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  font-size: 13.5px;
+}
+.rail-points li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rail-points svg {
+  flex: none;
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+}
+.rail-card__cta {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+.rail-services {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rail-services a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 14px;
+}
+.rail-services li:first-child a {
+  border-top: 0;
+}
+.rail-services svg:first-child {
+  color: var(--navy);
+}
+.rail-services svg:last-child {
+  margin-left: auto;
+  color: var(--muted);
+}
+:root[data-theme="dark"] .rail-services svg:first-child {
+  color: var(--ink);
+}
+@media (min-width: 1200px) {
+  .search-layout--rail {
+    grid-template-columns: 270px minmax(0, 1fr) 270px;
+  }
+  .search-layout--rail .search-filters {
+    padding: 16px;
+  }
+  .search-layout--rail .section-rail {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+}
+@media (min-width: 901px) and (max-width: 1199px) {
+  .search-layout--rail {
+    grid-template-columns: 270px minmax(0, 1fr);
+  }
+  .search-layout--rail .section-rail {
+    grid-column: 2;
+  }
+}

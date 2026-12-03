@@ -28,7 +28,31 @@ type SectionUi = {
   /** a row of icon tiles under the section's head: "all", every category, then these filters.
    * Icons are lucide names (lib/category-icons.ts); categories bring theirs from the taxonomy. */
   kindTiles?: { choice: FilterChoice; icon: string }[];
+  /** the search panel under the section's banner: its drop-downs after "what" and "where" */
+  headSearch?: { selects: HeadSelect[] };
+  /** the filters as folding blocks with icons, in this order: "place" (the town), "category", filter
+   * groups (a.<key>, price) and "more" (every group not listed). titleKey names the block when its
+   * own name would not fit (a message key); "pills" shows short values side by side */
+  filterBlocks?: FilterBlock[];
+  /** the sort options offered, in this order ("relevance" is added while there is a word searched for) */
+  sorts?: string[];
+  /** facts a card shows with an icon ("2 hab.", "75 m²") instead of as tags; the words are in messages
+   * listing.facts.<key> */
+  cardFacts?: { key: string; icon: string }[];
+  /** tags a card leaves out: the title and the price already say them ("for rent" -> "/month") */
+  cardHides?: string[];
+  /** the column on the right of the list: a pitch to businesses and the agency's services, words in
+   * messages rail.<section key> */
+  rail?: { services: { key: string; icon: string }[] };
 };
+
+export type FilterBlock = { key: string; icon: string; open?: boolean; titleKey?: string; look?: "pills" };
+
+/** A drop-down of the head search: the categories, a one-choice filter (a.<key>) or a price cap. */
+export type HeadSelect =
+  | { param: "category"; icon: string }
+  | { param: `a.${string}`; icon: string }
+  | { param: "price"; icon: string; upTo: number[] };
 
 /**
  * What each section offers on top of its plain filters. Data, not code: another section gets its own
@@ -61,6 +85,41 @@ export const SECTION_UI: Record<string, SectionUi> = {
       { choice: ["a.new_build", "1"], icon: "hard-hat" },
       { choice: ["a.operation", "holiday"], icon: "umbrella" },
     ],
+    headSearch: {
+      selects: [
+        { param: "category", icon: "house" },
+        { param: "a.operation", icon: "key-round" },
+        // monthly rents first, then sale prices: one list serves both
+        { param: "price", icon: "euro", upTo: [500, 1000, 1500, 100000, 200000, 300000, 500000] },
+      ],
+    },
+    filterBlocks: [
+      { key: "place", icon: "map-pin", open: true },
+      { key: "a.operation", icon: "key-round", open: true },
+      { key: "category", icon: "house", titleKey: "banners.inmobiliaria.kind" },
+      { key: "price", icon: "euro" },
+      { key: "a.area", icon: "ruler" },
+      { key: "a.rooms", icon: "bed-double", look: "pills" },
+      { key: "a.bathrooms", icon: "bath", look: "pills" },
+      { key: "a.features", icon: "sparkles" },
+      { key: "more", icon: "layout-grid" },
+    ],
+    sorts: ["new", "old", "price_asc", "price_desc", "area_desc", "area_asc"],
+    cardFacts: [
+      { key: "rooms", icon: "bed-double" },
+      { key: "bathrooms", icon: "bath" },
+      { key: "area", icon: "ruler" },
+    ],
+    cardHides: ["operation"],
+    rail: {
+      services: [
+        { key: "valuation", icon: "calculator" },
+        { key: "management", icon: "key-round" },
+        { key: "newBuild", icon: "hard-hat" },
+        { key: "mortgage", icon: "landmark" },
+        { key: "assets", icon: "briefcase" },
+      ],
+    },
   },
 };
 

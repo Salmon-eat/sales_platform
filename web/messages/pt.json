@@ -156,7 +156,14 @@
     "statusInactive": "Indisponível",
     "priceFree": "Grátis",
     "priceAsk": "A combinar",
-    "perMonth": "/mês"
+    "perMonth": "/mês",
+    "featured": "Destaque",
+    "openAd": "Ver anúncio",
+    "facts": {
+      "rooms": "{value, select, 0 {Estúdio} other {{value} quartos}}",
+      "bathrooms": "{n, plural, one {{value} WC} other {{value} WC}}",
+      "area": "{value} m²"
+    }
   },
   "apply": {
     "badge": "Grátis",
@@ -347,7 +354,20 @@
       "servicios-sec": "Remodelações, limpezas, advogado…"
     },
     "fieldLabel": "Pesquisar anúncios",
-    "allKinds": "Todos"
+    "allKinds": "Todos",
+    "sortBy": "Ordenar por:",
+    "sort_old": "Mais antigos",
+    "sort_area_desc": "Maior área",
+    "sort_area_asc": "Menor área",
+    "filtersTitle": "Filtrar resultados",
+    "clearFilters": "Limpar filtros",
+    "placeHint": "Província, cidade ou código postal",
+    "panelWhat": "O que procura?",
+    "panelWhere": "Localização",
+    "panelWhereHint": "Comunidade, província, cidade ou aldeia",
+    "anyKind": "Todos",
+    "anyValue": "Qualquer",
+    "priceUpTo": "Até {amount} €"
   },
   "seo": {
     "whereSpain": "Espanha",
@@ -904,7 +924,34 @@
   "banners": {
     "inmobiliaria": {
       "title": "Encontre a sua nova <accent>casa</accent>",
-      "lead": "Compre, venda ou arrende imóveis em toda a Espanha"
+      "lead": "Compre, venda ou arrende imóveis em toda a Espanha",
+      "kind": "Tipo de imóvel",
+      "submit": "Procurar imóveis",
+      "countSpain": "{count, plural, one {# imóvel} other {# imóveis}} em toda a Espanha",
+      "countIn": "{count, plural, one {# imóvel} other {# imóveis}} em {where}",
+      "countWhat": "{what}: {count, plural, one {# imóvel} other {# imóveis}}"
+    }
+  },
+  "rail": {
+    "inmobiliaria": {
+      "title": "Imobiliárias no Citobazar",
+      "question": "É uma imobiliária?",
+      "points": {
+        "publish": "Publique todos os seus imóveis",
+        "manage": "Gerencie os seus anúncios",
+        "leads": "Receba contactos de interessados",
+        "highlight": "Destaque os seus imóveis",
+        "profile": "Perfil de empresa profissional"
+      },
+      "cta": "Registar a minha imobiliária",
+      "servicesTitle": "Serviços imobiliários",
+      "services": {
+        "valuation": "Avaliação de imóveis",
+        "management": "Gestão de venda e arrendamento",
+        "newBuild": "Promoção de construção nova",
+        "mortgage": "Aconselhamento hipotecário",
+        "assets": "Gestão de património"
+      }
     }
   }
 }
