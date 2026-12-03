@@ -1,4 +1,4 @@
-import { Building2, CalendarDays, MapPin, Send } from "lucide-react";
+import { Building2, CalendarDays, MapPin } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -22,7 +22,6 @@ import { formatEuro } from "@/lib/listing-format";
 import { sellerKind } from "@/lib/sections";
 import { localizedPath, loginPath, prefixed, sellerPath } from "@/lib/routes";
 import { absoluteUrl, apiAlternates, jsonLd, localePathMeta } from "@/lib/seo";
-import { TELEGRAM_URL } from "@/lib/telegram";
 import type { ListingDetail, ResolveOut } from "@/lib/types";
 
 const UNIT: Record<string, string> = { hour: "HOUR", day: "DAY", week: "WEEK", month: "MONTH" };
@@ -334,9 +333,6 @@ export async function ListingPage({ locale, resolved }: { locale: Locale; resolv
                 questions={listing.questions ?? []}
                 title={t("applyTitle")}
               />
-              <a className="btn btn--telegram btn--lg btn--block" href={`${TELEGRAM_URL.replace(/\/$/, "")}?start=l_${listing.id}`} rel="noopener">
-                <Send size={16} aria-hidden /> {t("telegram")}
-              </a>
               <p className="muted small">{t("applyText")}</p>
             </>
           )}

@@ -5,7 +5,6 @@ import {
   MessageCircle,
   MessageSquareText,
   Phone,
-  Send,
   SendHorizontal,
   X,
 } from "lucide-react";
@@ -17,7 +16,6 @@ import { track } from "@/lib/analytics";
 import { SiteChat, useChatUnread } from "./SiteChat";
 
 type Props = {
-  telegram?: string;
   /** phone numbers in any format; the links are built from the digits */
   whatsapp?: string;
   viber?: string;
@@ -90,7 +88,6 @@ function CatHead() {
 }
 
 export function ContactWidget({
-  telegram,
   whatsapp,
   viber,
   hours,
@@ -126,12 +123,6 @@ export function ContactWidget({
 
   const hello = t("hello");
   const channels = [
-    telegram && {
-      key: "telegram",
-      href: telegram,
-      icon: Send,
-      label: t("telegram"),
-    },
     whatsapp && {
       key: "whatsapp",
       href: `https://wa.me/${digits(whatsapp)}?text=${encodeURIComponent(hello)}`,
@@ -147,7 +138,7 @@ export function ContactWidget({
   ].filter(Boolean) as {
     key: string;
     href: string;
-    icon: typeof Send;
+    icon: typeof Phone;
     label: string;
   }[];
 

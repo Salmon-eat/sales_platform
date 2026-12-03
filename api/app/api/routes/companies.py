@@ -50,6 +50,4 @@ async def contact(slug: str, session: SessionDep) -> CompanyContactOut:
     firm = await session.scalar(select(Company).where(Company.slug == slug, Company.status == "active"))
     if firm is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "not_found")
-    return CompanyContactOut(
-        phone=firm.phone, whatsapp=firm.whatsapp, telegram=firm.telegram, email=firm.email
-    )
+    return CompanyContactOut(phone=firm.phone, whatsapp=firm.whatsapp, email=firm.email)

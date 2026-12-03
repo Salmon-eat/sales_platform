@@ -22,7 +22,6 @@ SOURCE_WEIGHTS = {
     "google": 28,
     "instagram": 12,
     "facebook": 9,
-    "telegram": 8,
     "tiktok": 5,
     "bing": 2,
 }
@@ -32,7 +31,6 @@ DEMO_LINKS = [
     ("olena-insta-sep", "Olena Travel · Instagram", "blogger", "empleo", 150, 0.06, 1.4),
     ("tiktok-camioneros", "TikTok: vídeo camioneros", "tiktok", "empleo", 90, 0.05, 0.5),
     ("fb-grupa-valencia", "Facebook: група «Українці у Валенсії»", "facebook", None, 0, 0.04, 1.1),
-    ("tg-kanal-ispania", "Telegram: канал «Іспанія для своїх»", "telegram", None, 60, 0.03, 0.9),
 ]
 SEARCHES = [
     "водій CE",

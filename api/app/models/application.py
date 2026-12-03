@@ -8,7 +8,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 from app.models.base import Base, TimestampMixin
 
 APPLICATION_STATUSES = ("new", "in_progress", "done", "rejected")
-MESSENGERS = ("phone", "telegram", "whatsapp", "viber")
+MESSENGERS = ("phone", "whatsapp", "viber")
 
 
 class Application(TimestampMixin, Base):

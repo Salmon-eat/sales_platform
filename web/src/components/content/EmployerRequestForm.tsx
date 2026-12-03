@@ -12,7 +12,6 @@ import { localizedPath } from "@/lib/routes";
 
 const MESSENGERS = [
   ["phone", "messengerPhone"],
-  ["telegram", "messengerTelegram"],
   ["whatsapp", "messengerWhatsapp"],
   ["viber", "messengerViber"],
 ] as const;

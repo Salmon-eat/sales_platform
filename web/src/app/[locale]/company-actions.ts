@@ -16,7 +16,6 @@ export type CompanyInput = {
   category_ids: number[];
   phone: string | null;
   whatsapp: string | null;
-  telegram: string | null;
   email: string | null;
   site: string | null;
 };

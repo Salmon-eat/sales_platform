@@ -96,7 +96,6 @@ export function ListingForm({ sections, presets, listing, readOnly = false }: Pr
     name: listing?.contact.name ?? "",
     phone: listing?.contact.phone ?? "",
     whatsapp: listing?.contact.whatsapp ?? "",
-    telegram: listing?.contact.telegram ?? "",
     email: listing?.contact.email ?? "",
   });
 
@@ -492,7 +491,6 @@ export function ListingForm({ sections, presets, listing, readOnly = false }: Pr
                 ["name", t("form.contactName")],
                 ["phone", t("form.contactPhone")],
                 ["whatsapp", t("form.contactWhatsapp")],
-                ["telegram", t("form.contactTelegram")],
                 ["email", t("form.contactEmail")],
               ] as const
             ).map(([key, label]) => (

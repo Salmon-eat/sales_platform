@@ -1,10 +1,8 @@
-import { Send } from "lucide-react";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { asLocale } from "@/i18n/routing";
 import { type AppRoute, localizedPath } from "@/lib/routes";
-import { TELEGRAM_URL } from "@/lib/telegram";
 
 import { Logo } from "./Logo";
 
@@ -60,12 +58,6 @@ export async function Footer() {
             </ul>
           </nav>
         ))}
-        <div className="footer-col">
-          <h2>{t("footer.follow")}</h2>
-          <a href={TELEGRAM_URL} className="footer-social" aria-label={t("header.telegram")} rel="noopener">
-            <Send size={20} aria-hidden />
-          </a>
-        </div>
       </div>
       <div className="container footer-bottom muted">{t("footer.rights", { year: new Date().getFullYear() })}</div>
     </footer>

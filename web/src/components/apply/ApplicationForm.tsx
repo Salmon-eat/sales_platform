@@ -15,7 +15,6 @@ import type { ApplicationOptions, ListingQuestion } from "@/lib/types";
 
 const MESSENGERS = [
   ["phone", "messengerPhone"],
-  ["telegram", "messengerTelegram"],
   ["whatsapp", "messengerWhatsapp"],
   ["viber", "messengerViber"],
 ] as const;

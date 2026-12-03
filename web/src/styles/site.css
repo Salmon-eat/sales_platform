@@ -2933,7 +2933,7 @@
 /* brand + link columns, like the big classifieds sites: one row on a computer, a grid on a phone */
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.3fr repeat(5, minmax(0, 1fr));
+  grid-template-columns: 1.3fr repeat(4, minmax(0, 1fr));
   gap: 28px 32px;
   align-items: start;
 }
@@ -2961,19 +2961,6 @@
 }
 .footer-col a:hover {
   color: var(--accent-ink);
-}
-.footer-social {
-  display: inline-grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  color: var(--ink) !important;
-}
-.footer-social:hover {
-  border-color: var(--accent);
-  color: var(--accent) !important;
 }
 .footer-bottom {
   margin-top: 32px;
@@ -3374,9 +3361,6 @@
   height: 34px;
   border-radius: 10px;
   color: #fff;
-}
-.contact-channel--telegram .contact-channel__icon {
-  background: #229ed9;
 }
 .contact-channel--whatsapp .contact-channel__icon {
   background: #25d366;

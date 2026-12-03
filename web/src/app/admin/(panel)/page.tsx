@@ -17,7 +17,6 @@ const KNOWN_SOURCES = new Set([
   "duckduckgo",
   "instagram",
   "facebook",
-  "telegram",
   "tiktok",
   "youtube",
   "whatsapp",

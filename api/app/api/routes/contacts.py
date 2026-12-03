@@ -30,7 +30,6 @@ async def contact(listing_id: int, session: SessionDep) -> ContactOut:
         name=given.get("name") or (owner.name if owner else None),
         phone=given.get("phone"),
         whatsapp=given.get("whatsapp"),
-        telegram=given.get("telegram"),
         email=given.get("email"),
         can_chat=can_chat(owner),
     )

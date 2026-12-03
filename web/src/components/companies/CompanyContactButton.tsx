@@ -1,6 +1,6 @@
 "use client";
 
-import { Mail, Phone, Send } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -46,17 +46,12 @@ export function CompanyContactButton({ slug }: { slug: string }) {
           WhatsApp
         </a>
       )}
-      {contact.telegram && (
-        <a className="btn btn--outline btn--block" href={`https://t.me/${contact.telegram.replace(/^@/, "")}`} rel="noopener">
-          <Send size={14} aria-hidden /> Telegram
-        </a>
-      )}
       {contact.email && (
         <a className="btn btn--outline btn--block" href={`mailto:${contact.email}`}>
           <Mail size={14} aria-hidden /> {contact.email}
         </a>
       )}
-      {!contact.phone && !contact.whatsapp && !contact.telegram && !contact.email && (
+      {!contact.phone && !contact.whatsapp && !contact.email && (
         <p className="muted small">{t("noContacts")}</p>
       )}
     </div>

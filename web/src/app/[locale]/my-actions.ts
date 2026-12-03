@@ -17,7 +17,7 @@ export type AdInput = {
   price_period: string | null;
   price_kind: "fixed" | "negotiable" | "free" | "from";
   attributes: Record<string, unknown>;
-  contact: { name?: string; phone?: string; email?: string; telegram?: string; whatsapp?: string };
+  contact: { name?: string; phone?: string; email?: string; whatsapp?: string };
 };
 
 export type AdResult = { ok: true; listing: MyListingDetail } | { ok: false; error: string };

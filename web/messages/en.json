@@ -7,7 +7,6 @@
   "header": {
     "location": "Madrid",
     "favorites": "Favorites",
-    "telegram": "Telegram bot",
     "post": "Post",
     "language": "Language",
     "themeDark": "Dark theme",
@@ -179,7 +178,6 @@
     "phonePlaceholder": "+34 612 345 678",
     "messenger": "Preferred contact",
     "messengerPhone": "Call",
-    "messengerTelegram": "Telegram",
     "messengerWhatsapp": "WhatsApp",
     "messengerViber": "Viber",
     "sector": "Field",
@@ -200,7 +198,7 @@
     "again": "Send another",
     "errorPhone": "Please check the phone number",
     "errorLimit": "Too many requests from this device. Try again in an hour.",
-    "errorGeneric": "Could not send. Try again or message us on Telegram.",
+    "errorGeneric": "Could not send. Try again or write to us by email.",
     "savedFrom": "The request will be sent from",
     "savedChange": "Change",
     "savedNotMe": "Not me",
@@ -249,8 +247,7 @@
     "agency": "Our services",
     "service": "Service",
     "help": "Help",
-    "legal": "Legal",
-    "follow": "Follow us"
+    "legal": "Legal"
   },
   "search": {
     "found": "{count, plural, one {# job} other {# jobs}}",
@@ -374,7 +371,6 @@
     "conditions": "Conditions",
     "applyTitle": "Apply for this job",
     "applyText": "No sign-up: leave your phone and a manager will call you with the details.",
-    "telegram": "Apply via Telegram",
     "similar": "Similar jobs",
     "published": "Posted {date}",
     "goneTitle": "This job is no longer available",
@@ -405,14 +401,12 @@
     "successTitle": "Thank you, we got your request!",
     "successText": "A manager will contact you to clarify the details and publish the job.",
     "errorPhone": "Please check the phone number",
-    "errorGeneric": "Could not send. Try again or message us on Telegram."
+    "errorGeneric": "Could not send. Try again or write to us by email."
   },
   "contactPage": {
-    "telegram": "Telegram",
     "email": "Email",
     "phone": "Phone",
-    "hours": "Hours",
-    "write": "Message us on Telegram"
+    "hours": "Hours"
   },
   "nav": {
     "home": "Home",
@@ -460,7 +454,6 @@
     "title": "Message a manager",
     "subtitle": "We'll reply as soon as we can.",
     "subtitleHours": "We reply every day, {hours} Madrid time.",
-    "telegram": "Telegram",
     "whatsapp": "WhatsApp",
     "viber": "Viber",
     "site": "Leave a request on the site",

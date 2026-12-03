@@ -7,7 +7,6 @@
   "header": {
     "location": "Madrid",
     "favorites": "Favoriten",
-    "telegram": "Telegram-Bot",
     "post": "Inserieren",
     "language": "Sprache",
     "themeDark": "Dunkles Design",
@@ -179,7 +178,6 @@
     "phonePlaceholder": "+34 612 345 678",
     "messenger": "Wie sollen wir Sie kontaktieren?",
     "messengerPhone": "Anruf",
-    "messengerTelegram": "Telegram",
     "messengerWhatsapp": "WhatsApp",
     "messengerViber": "Viber",
     "sector": "Branche",
@@ -200,7 +198,7 @@
     "again": "Weitere senden",
     "errorPhone": "Bitte prüfen Sie die Telefonnummer",
     "errorLimit": "Zu viele Anfragen von diesem Gerät. Versuchen Sie es in einer Stunde erneut.",
-    "errorGeneric": "Senden fehlgeschlagen. Versuchen Sie es erneut oder schreiben Sie uns auf Telegram.",
+    "errorGeneric": "Senden fehlgeschlagen. Versuchen Sie es erneut oder schreiben Sie uns eine E-Mail.",
     "savedFrom": "Die Anfrage wird gesendet im Namen von",
     "savedChange": "Ändern",
     "savedNotMe": "Das bin ich nicht",
@@ -249,8 +247,7 @@
     "agency": "Unsere Leistungen",
     "service": "Service",
     "help": "Hilfe",
-    "legal": "Rechtliches",
-    "follow": "Folgen Sie uns"
+    "legal": "Rechtliches"
   },
   "search": {
     "found": "{count, plural, one {# Stelle} other {# Stellen}}",
@@ -374,7 +371,6 @@
     "conditions": "Bedingungen",
     "applyTitle": "Auf die Stelle bewerben",
     "applyText": "Ohne Registrierung: Hinterlassen Sie Ihre Nummer, ein Berater ruft Sie mit den Details an.",
-    "telegram": "Per Telegram bewerben",
     "similar": "Ähnliche Stellen",
     "published": "Veröffentlicht am {date}",
     "goneTitle": "Die Stelle ist nicht mehr verfügbar",
@@ -405,14 +401,12 @@
     "successTitle": "Danke, wir haben Ihre Anfrage erhalten!",
     "successText": "Ein Berater meldet sich, um die Details zu klären und die Stelle zu veröffentlichen.",
     "errorPhone": "Bitte prüfen Sie die Telefonnummer",
-    "errorGeneric": "Senden fehlgeschlagen. Versuchen Sie es erneut oder schreiben Sie uns auf Telegram."
+    "errorGeneric": "Senden fehlgeschlagen. Versuchen Sie es erneut oder schreiben Sie uns eine E-Mail."
   },
   "contactPage": {
-    "telegram": "Telegram",
     "email": "E-Mail",
     "phone": "Telefon",
-    "hours": "Öffnungszeiten",
-    "write": "Auf Telegram schreiben"
+    "hours": "Öffnungszeiten"
   },
   "nav": {
     "home": "Start",
@@ -460,7 +454,6 @@
     "title": "Schreiben Sie einem Berater",
     "subtitle": "Wir antworten so schnell wie möglich.",
     "subtitleHours": "Wir antworten täglich, {hours} (Madrider Zeit).",
-    "telegram": "Telegram",
     "whatsapp": "WhatsApp",
     "viber": "Viber",
     "site": "Anfrage auf der Website senden",

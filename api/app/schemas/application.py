@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 
 from app.schemas.common import Lang
 
-Messenger = Literal["phone", "telegram", "whatsapp", "viber"]
+Messenger = Literal["phone", "whatsapp", "viber"]
 ApplicationStatus = Literal["new", "in_progress", "done", "rejected"]
 
 

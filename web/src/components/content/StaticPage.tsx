@@ -1,4 +1,4 @@
-import { Clock, Mail, Phone, Send } from "lucide-react";
+import { Clock, Mail, Phone } from "lucide-react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
@@ -145,20 +145,13 @@ export async function StaticPage({ locale, page, title, tab, edit, next }: Props
   }
 
   if (page === "contact") {
-    const data = content.data as { telegram?: string; email?: string; phone?: string; hours?: string };
+    const data = content.data as { email?: string; phone?: string; hours?: string };
     return (
       <>
         <PageHero crumbs={crumbs} title={content.title} />
         <div className="container static-page">
           <RichText text={content.body} />
           <div className="contact-cards">
-            {data.telegram && (
-              <a className="contact-card contact-card--accent" href={data.telegram} rel="noopener">
-                <Send size={22} aria-hidden />
-                <span>{t("telegram")}</span>
-                <strong>{t("write")}</strong>
-              </a>
-            )}
             {data.email && (
               <a className="contact-card" href={`mailto:${data.email}`}>
                 <Mail size={22} aria-hidden />

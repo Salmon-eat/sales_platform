@@ -74,7 +74,7 @@ class SellerBrief(BaseModel):
 
 # what the listing page offers (app.services.listing_contact decides)
 Action = Literal["apply", "contact"]
-Way = Literal["phone", "whatsapp", "telegram", "email", "chat", "agency"]
+Way = Literal["phone", "whatsapp", "email", "chat", "agency"]
 
 
 class ListingDetail(ListingCard):

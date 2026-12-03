@@ -7,7 +7,6 @@
   "header": {
     "location": "Мадрид",
     "favorites": "Избранное",
-    "telegram": "Telegram-бот",
     "post": "Объявление",
     "language": "Язык",
     "themeDark": "Тёмная тема",
@@ -179,7 +178,6 @@
     "phonePlaceholder": "+34 612 345 678",
     "messenger": "Как удобнее связаться",
     "messengerPhone": "Звонок",
-    "messengerTelegram": "Telegram",
     "messengerWhatsapp": "WhatsApp",
     "messengerViber": "Viber",
     "sector": "Сфера работы",
@@ -200,7 +198,7 @@
     "again": "Отправить ещё одну",
     "errorPhone": "Проверьте номер телефона",
     "errorLimit": "Слишком много заявок с этого устройства. Попробуйте через час.",
-    "errorGeneric": "Не удалось отправить. Попробуйте ещё раз или напишите нам в Telegram.",
+    "errorGeneric": "Не удалось отправить. Попробуйте ещё раз или напишите нам на почту.",
     "savedFrom": "Заявка будет отправлена от",
     "savedChange": "Изменить",
     "savedNotMe": "Это не я",
@@ -249,8 +247,7 @@
     "agency": "Наши услуги",
     "service": "Сервис",
     "help": "Помощь",
-    "legal": "Правила",
-    "follow": "Подписывайтесь"
+    "legal": "Правила"
   },
   "search": {
     "found": "{count, plural, one {# вакансия} few {# вакансии} many {# вакансий} other {# вакансии}}",
@@ -374,7 +371,6 @@
     "conditions": "Условия",
     "applyTitle": "Откликнуться на вакансию",
     "applyText": "Без регистрации: оставьте телефон — менеджер перезвонит и расскажет детали.",
-    "telegram": "Откликнуться в Telegram",
     "similar": "Похожие вакансии",
     "published": "Опубликовано {date}",
     "goneTitle": "Вакансия больше не доступна",
@@ -405,14 +401,12 @@
     "successTitle": "Спасибо, заявка получена!",
     "successText": "Менеджер свяжется с вами, уточнит детали и опубликует вакансию.",
     "errorPhone": "Проверьте номер телефона",
-    "errorGeneric": "Не удалось отправить. Попробуйте ещё раз или напишите нам в Telegram."
+    "errorGeneric": "Не удалось отправить. Попробуйте ещё раз или напишите нам на почту."
   },
   "contactPage": {
-    "telegram": "Telegram",
     "email": "Email",
     "phone": "Телефон",
-    "hours": "Часы работы",
-    "write": "Написать в Telegram"
+    "hours": "Часы работы"
   },
   "nav": {
     "home": "Главная",
@@ -460,7 +454,6 @@
     "title": "Напишите менеджеру",
     "subtitle": "Ответим как можно быстрее.",
     "subtitleHours": "Отвечаем каждый день, {hours} по мадридскому времени.",
-    "telegram": "Telegram",
     "whatsapp": "WhatsApp",
     "viber": "Viber",
     "site": "Оставить заявку на сайте",

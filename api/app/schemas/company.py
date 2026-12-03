@@ -22,7 +22,6 @@ class CompanyIn(BaseModel):
     category_ids: list[int] = Field(default_factory=list, max_length=MAX_CATEGORIES)
     phone: str | None = Field(None, max_length=30)
     whatsapp: str | None = Field(None, max_length=30)
-    telegram: str | None = Field(None, max_length=64, pattern=r"^@?[A-Za-z0-9_]{3,64}$")
     email: EmailStr | None = None
     site: str | None = Field(None, max_length=200)
 
@@ -89,7 +88,6 @@ class MyCompanyOut(CompanyOut):
     city_id: int | None
     phone: str | None
     whatsapp: str | None
-    telegram: str | None
     email: str | None
     updated_at: datetime
 
@@ -97,7 +95,6 @@ class MyCompanyOut(CompanyOut):
 class CompanyContactOut(BaseModel):
     phone: str | None
     whatsapp: str | None
-    telegram: str | None
     email: str | None
 
 

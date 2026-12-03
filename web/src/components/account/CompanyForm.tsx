@@ -71,7 +71,6 @@ export function CompanyForm({ initial, cities, taxonomy }: Props) {
         category_ids: chosen,
         phone: text("phone"),
         whatsapp: text("whatsapp"),
-        telegram: text("telegram"),
         email: text("email"),
         site: text("site"),
       },
@@ -197,10 +196,6 @@ export function CompanyForm({ initial, cities, taxonomy }: Props) {
           <label className="field">
             <span>WhatsApp</span>
             <input name="whatsapp" type="tel" defaultValue={company?.whatsapp ?? ""} />
-          </label>
-          <label className="field">
-            <span>Telegram</span>
-            <input name="telegram" defaultValue={company?.telegram ?? ""} placeholder="@firma" />
           </label>
         </div>
         <div className="field-row">

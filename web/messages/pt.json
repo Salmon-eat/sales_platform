@@ -7,7 +7,6 @@
   "header": {
     "location": "Madrid",
     "favorites": "Favoritos",
-    "telegram": "Bot do Telegram",
     "post": "Anúncio",
     "language": "Idioma",
     "themeDark": "Tema escuro",
@@ -179,7 +178,6 @@
     "phonePlaceholder": "+34 612 345 678",
     "messenger": "Como prefere ser contactado?",
     "messengerPhone": "Chamada",
-    "messengerTelegram": "Telegram",
     "messengerWhatsapp": "WhatsApp",
     "messengerViber": "Viber",
     "sector": "Setor",
@@ -200,7 +198,7 @@
     "again": "Enviar outro",
     "errorPhone": "Verifique o número de telefone",
     "errorLimit": "Demasiados pedidos a partir deste dispositivo. Tente daqui a uma hora.",
-    "errorGeneric": "Não foi possível enviar. Tente novamente ou escreva-nos pelo Telegram.",
+    "errorGeneric": "Não foi possível enviar. Tente novamente ou escreva-nos por e-mail.",
     "savedFrom": "O pedido será enviado em nome de",
     "savedChange": "Alterar",
     "savedNotMe": "Não sou eu",
@@ -249,8 +247,7 @@
     "agency": "Os nossos serviços",
     "service": "Serviço",
     "help": "Ajuda",
-    "legal": "Legal",
-    "follow": "Siga-nos"
+    "legal": "Legal"
   },
   "search": {
     "found": "{count, plural, one {# oferta} other {# ofertas}}",
@@ -374,7 +371,6 @@
     "conditions": "Condições",
     "applyTitle": "Candidatar-me à oferta",
     "applyText": "Sem registo: deixe o seu telefone e um gestor liga-lhe com os detalhes.",
-    "telegram": "Candidatar-me pelo Telegram",
     "similar": "Ofertas parecidas",
     "published": "Publicada a {date}",
     "goneTitle": "A oferta já não está disponível",
@@ -405,14 +401,12 @@
     "successTitle": "Obrigado, recebemos o seu pedido!",
     "successText": "Um gestor vai contactá-lo para esclarecer os detalhes e publicar a oferta.",
     "errorPhone": "Verifique o número de telefone",
-    "errorGeneric": "Não foi possível enviar. Tente novamente ou escreva-nos pelo Telegram."
+    "errorGeneric": "Não foi possível enviar. Tente novamente ou escreva-nos por e-mail."
   },
   "contactPage": {
-    "telegram": "Telegram",
     "email": "Email",
     "phone": "Telefone",
-    "hours": "Horário",
-    "write": "Escrever pelo Telegram"
+    "hours": "Horário"
   },
   "nav": {
     "home": "Início",
@@ -460,7 +454,6 @@
     "title": "Escreva a um gestor",
     "subtitle": "Respondemos o mais depressa possível.",
     "subtitleHours": "Respondemos todos os dias, {hours} (hora de Madrid).",
-    "telegram": "Telegram",
     "whatsapp": "WhatsApp",
     "viber": "Viber",
     "site": "Deixar um pedido no site",

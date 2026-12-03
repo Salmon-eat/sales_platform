@@ -1,4 +1,4 @@
-import { Heart, MessageSquare, Plus, Send, UserRound } from "lucide-react";
+import { Heart, MessageSquare, Plus, UserRound } from "lucide-react";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
@@ -7,7 +7,6 @@ import { asLocale } from "@/i18n/routing";
 import { accountFetch, getAccount } from "@/lib/account";
 import { getHome, orFallback } from "@/lib/api";
 import { localizedPath, prefixed } from "@/lib/routes";
-import { TELEGRAM_URL } from "@/lib/telegram";
 
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { SavedCount } from "./saved/SavedCount";
@@ -18,7 +17,7 @@ import { ThemeToggle } from "./ThemeToggle";
 /** The rest of the sections are one click away, in the grid on the home page. */
 const MAX_SECTION_TABS = 6;
 
-/** Light header (spec §11): logo, section links, language, saved, Telegram, "post a job". Search lives on the pages. */
+/** Light header (spec §11): logo, section links, language, saved, "post a job". Search lives on the pages. */
 export async function Header() {
   const locale = asLocale(await getLocale());
   const t = await getTranslations("header");
@@ -61,9 +60,6 @@ export async function Header() {
             <Heart size={20} />
             <SavedCount />
           </Link>
-          <a href={TELEGRAM_URL} className="icon-button header-extra" aria-label={t("telegram")} rel="noopener">
-            <Send size={18} />
-          </a>
           <Link
             href={localizedPath(locale, { type: "static", key: account ? "account" : "login" })}
             className="btn btn--outline header-account"

@@ -7,7 +7,6 @@
   "header": {
     "location": "Мадрид",
     "favorites": "Обране",
-    "telegram": "Telegram-бот",
     "post": "Оголошення",
     "language": "Мова",
     "themeDark": "Темна тема",
@@ -179,7 +178,6 @@
     "phonePlaceholder": "+34 612 345 678",
     "messenger": "Як зручніше зв'язатися",
     "messengerPhone": "Дзвінок",
-    "messengerTelegram": "Telegram",
     "messengerWhatsapp": "WhatsApp",
     "messengerViber": "Viber",
     "sector": "Сфера роботи",
@@ -200,7 +198,7 @@
     "again": "Надіслати ще одну",
     "errorPhone": "Перевірте номер телефону",
     "errorLimit": "Забагато заявок з цього пристрою. Спробуйте за годину.",
-    "errorGeneric": "Не вдалося надіслати. Спробуйте ще раз або напишіть нам у Telegram.",
+    "errorGeneric": "Не вдалося надіслати. Спробуйте ще раз або напишіть нам на пошту.",
     "savedFrom": "Заявку буде надіслано від",
     "savedChange": "Змінити",
     "savedNotMe": "Це не я",
@@ -249,8 +247,7 @@
     "agency": "Наші послуги",
     "service": "Сервіс",
     "help": "Допомога",
-    "legal": "Правила",
-    "follow": "Підписуйтесь"
+    "legal": "Правила"
   },
   "search": {
     "found": "{count, plural, one {# вакансія} few {# вакансії} many {# вакансій} other {# вакансії}}",
@@ -374,7 +371,6 @@
     "conditions": "Умови",
     "applyTitle": "Відгукнутися на вакансію",
     "applyText": "Без реєстрації: залиште телефон — менеджер передзвонить і розповість деталі.",
-    "telegram": "Відгукнутися в Telegram",
     "similar": "Схожі вакансії",
     "published": "Опубліковано {date}",
     "goneTitle": "Вакансія більше не доступна",
@@ -405,14 +401,12 @@
     "successTitle": "Дякуємо, заявку отримано!",
     "successText": "Менеджер зв'яжеться з вами, уточнить деталі й опублікує вакансію.",
     "errorPhone": "Перевірте номер телефону",
-    "errorGeneric": "Не вдалося надіслати. Спробуйте ще раз або напишіть нам у Telegram."
+    "errorGeneric": "Не вдалося надіслати. Спробуйте ще раз або напишіть нам на пошту."
   },
   "contactPage": {
-    "telegram": "Telegram",
     "email": "Email",
     "phone": "Телефон",
-    "hours": "Години роботи",
-    "write": "Написати в Telegram"
+    "hours": "Години роботи"
   },
   "nav": {
     "home": "Головна",
@@ -460,7 +454,6 @@
     "title": "Напишіть менеджеру",
     "subtitle": "Відповімо якнайшвидше.",
     "subtitleHours": "Відповідаємо щодня, {hours} за мадридським часом.",
-    "telegram": "Telegram",
     "whatsapp": "WhatsApp",
     "viber": "Viber",
     "site": "Залишити заявку на сайті",

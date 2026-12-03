@@ -148,12 +148,12 @@ export function clearSearches() {
 export type SavedContact = {
   name: string;
   phone: string;
-  messenger: "phone" | "telegram" | "whatsapp" | "viber";
+  messenger: "phone" | "whatsapp" | "viber";
   in_spain: boolean | null;
 };
 
 const CONTACT = "bazarcito:contact";
-const MESSENGERS = new Set(["phone", "telegram", "whatsapp", "viber"]);
+const MESSENGERS = new Set(["phone", "whatsapp", "viber"]);
 
 function subscribeContact(onChange: () => void) {
   const onStorage = (e: StorageEvent) => {

@@ -303,7 +303,6 @@ export type MyCompany = CompanyPageData & {
   city_id: number | null;
   phone: string | null;
   whatsapp: string | null;
-  telegram: string | null;
   email: string | null;
   updated_at: string;
 };
@@ -311,7 +310,6 @@ export type MyCompany = CompanyPageData & {
 export type CompanyContact = {
   phone: string | null;
   whatsapp: string | null;
-  telegram: string | null;
   email: string | null;
 };
 
@@ -481,7 +479,6 @@ export type SellerContact = {
   name: string | null;
   phone: string | null;
   whatsapp: string | null;
-  telegram: string | null;
   email: string | null;
   can_chat: boolean;
 };
@@ -522,7 +519,7 @@ export type ListingQuestion = { key: string; text: string; options: { value: str
 /** apply: the application form (a vacancy the agency handles); contact: the seller's contacts */
 export type VisitorAction = "apply" | "contact";
 /** a way to reach whoever is behind an ad; "agency" = the site's own contact page */
-export type ContactWay = "phone" | "whatsapp" | "telegram" | "email" | "chat" | "agency";
+export type ContactWay = "phone" | "whatsapp" | "email" | "chat" | "agency";
 
 export type ListingDetail = ListingCard & {
   action: VisitorAction;
@@ -634,7 +631,7 @@ export type AdminListingDetail = {
   is_urgent: boolean;
   duration_months: number | null;
   attributes: Record<string, unknown>;
-  contact: { name?: string; phone?: string; whatsapp?: string; telegram?: string; email?: string };
+  contact: { name?: string; phone?: string; whatsapp?: string; email?: string };
   /** optional questions to the candidate: a ready-made one by key, or an own one with its text per language */
   questions: ListingQuestionSetting[];
   source: "agency" | "partner" | "employer";
@@ -671,7 +668,7 @@ export type AdminApplication = {
   name: string;
   /** null: a site chat message without a phone (reply in the chat) */
   phone: string | null;
-  messenger: "phone" | "telegram" | "whatsapp" | "viber";
+  messenger: "phone" | "whatsapp" | "viber";
   status: ApplicationStatus;
   lang: string;
   source: string;
@@ -788,7 +785,6 @@ export type LinkChannel =
   | "instagram"
   | "tiktok"
   | "facebook"
-  | "telegram"
   | "youtube"
   | "google"
   | "partner"

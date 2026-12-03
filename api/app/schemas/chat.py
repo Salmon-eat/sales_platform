@@ -57,6 +57,5 @@ class ContactOut(BaseModel):
     name: str | None
     phone: str | None
     whatsapp: str | None
-    telegram: str | None
     email: str | None
     can_chat: bool = Field(description="the ad has an owner with an account, so a chat is possible")

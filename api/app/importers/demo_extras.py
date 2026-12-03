@@ -75,7 +75,7 @@ COMPANIES = [
         "Бригада з десятирічним досвідом: плитка, сантехніка, електрика, фарбування.\n"
         "Робимо ванні кімнати й кухні під ключ, кошторис безкоштовно, працюємо з рахунком.",
         "madrid", "Calle Bravo Murillo 120", "Пн–Пт 9:00–18:00, Сб до 14:00",
-        ("reformas", "mudanzas"), "+34600111004", "@remontmadrid", "remont-madrid.example.com",
+        ("reformas", "mudanzas"), "+34600111004", "remont-madrid.example.com",
         True, True,   # verified, promoted
     ),
     (
@@ -83,7 +83,7 @@ COMPANIES = [
         "Limpieza de pisos, oficinas y finales de obra. Productos incluidos, equipo propio.\n"
         "Trabajamos en Valencia capital y alrededores, con factura.",
         "valencia", "Carrer de Colón 24", "L–S 8:00–20:00",
-        ("limpieza",), "+34600111005", None, None,
+        ("limpieza",), "+34600111005", None,
         True, False,
     ),
     (
@@ -91,7 +91,7 @@ COMPANIES = [
         "NIE, empadronamiento, alta de autónomo, declaraciones y canje del permiso de conducir.\n"
         "Atendemos en español, ucraniano y ruso.",
         "barcelona", "Gran Via 455", "L–V 9:00–17:00",
-        ("juridico", "traducciones"), "+34600111006", "@gestoriaduero", None,
+        ("juridico", "traducciones"), "+34600111006", None,
         False, False,
     ),
 ]
@@ -308,7 +308,7 @@ async def seed_demo_extras(session: AsyncSession) -> dict[str, int]:
 
     firms = 0
     for (
-        key, name, lang, about, town_slug, address, hours, category_slugs, phone, telegram, site,
+        key, name, lang, about, town_slug, address, hours, category_slugs, phone, site,
         verified, promoted,
     ) in COMPANIES:
         town_id = await session.scalar(
@@ -340,7 +340,6 @@ async def seed_demo_extras(session: AsyncSession) -> dict[str, int]:
                 hours=hours,
                 category_ids=category_ids,
                 phone=phone,
-                telegram=telegram,
                 site=site,
             ),
         )

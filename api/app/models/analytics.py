@@ -24,7 +24,6 @@ LINK_CHANNELS = (
     "instagram",
     "tiktok",
     "facebook",
-    "telegram",
     "youtube",
     "google",
     "partner",

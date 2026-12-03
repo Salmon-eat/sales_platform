@@ -33,7 +33,6 @@ class ContactIn(BaseModel):
     name: str | None = Field(None, max_length=200)
     phone: str | None = None
     whatsapp: str | None = None
-    telegram: str | None = Field(None, max_length=64, pattern=r"^@?[A-Za-z0-9_]{3,64}$")
     email: EmailStr | None = None
 
     @field_validator("phone", "whatsapp")

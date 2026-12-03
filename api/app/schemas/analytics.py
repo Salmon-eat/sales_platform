@@ -11,7 +11,7 @@ EventType = Literal[
     "page_view", "page_leave", "listing_view", "apply_open", "apply_sent", "search", "contact_click"
 ]
 Channel = Literal[
-    "blogger", "instagram", "tiktok", "facebook", "telegram", "youtube", "google", "partner", "other"
+    "blogger", "instagram", "tiktok", "facebook", "youtube", "google", "partner", "other"
 ]
 
 _ID = r"^[A-Za-z0-9_-]{8,32}$"

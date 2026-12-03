@@ -32,7 +32,6 @@ class Company(TimestampMixin, Base):
 
     phone: Mapped[str | None] = mapped_column(String(20))
     whatsapp: Mapped[str | None] = mapped_column(String(20))
-    telegram: Mapped[str | None] = mapped_column(String(64))
     email: Mapped[str | None] = mapped_column(String(320))
     site: Mapped[str | None] = mapped_column(String(200))
     logo: Mapped[str | None] = mapped_column(String(200))

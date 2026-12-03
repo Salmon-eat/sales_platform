@@ -9,7 +9,7 @@ import { closeLink, saveLink } from "../../links-actions";
 import { ConfirmButton } from "./ConfirmButton";
 import { CopyButton } from "./CopyButton";
 
-const CHANNELS: LinkChannel[] = ["blogger", "instagram", "tiktok", "facebook", "telegram", "youtube", "google", "partner", "other"];
+const CHANNELS: LinkChannel[] = ["blogger", "instagram", "tiktok", "facebook", "youtube", "google", "partner", "other"];
 const ERRORS = ["link_code_taken", "link_code_fixed", "link_code_format", "link_bad_target", "link_closed"] as const;
 
 type Props = { searchParams: Promise<{ tab?: string; error?: string; ok?: string; code?: string }> };

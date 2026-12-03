@@ -80,7 +80,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   const { admin: _admin, ...messages } = await getMessages();
   // messengers for the floating "write to a manager" button; the contact page data is the single source
   const contact = await getContent("contact", locale)
-    .then((c) => c.data as { telegram?: string; whatsapp?: string; viber?: string; hours?: string })
+    .then((c) => c.data as { whatsapp?: string; viber?: string; hours?: string })
     .catch(() => ({}) as Record<string, undefined>);
 
   return (
@@ -97,7 +97,6 @@ export default async function LocaleLayout({ children, params }: Props) {
           <Footer />
           <BottomNav />
           <ContactWidget
-            telegram={contact.telegram}
             whatsapp={contact.whatsapp}
             viber={contact.viber}
             hours={contact.hours}

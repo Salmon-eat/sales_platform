@@ -25,7 +25,6 @@ const SOURCES: [RegExp, string][] = [
   [/(^|\.)duckduckgo\.com$/, "duckduckgo"],
   [/(^|\.)instagram\.com$/, "instagram"],
   [/(^|\.)(facebook\.com|fb\.com|fb\.me)$/, "facebook"],
-  [/(^|\.)(t\.me|telegram\.org|telegram\.me)$/, "telegram"],
   [/(^|\.)tiktok\.com$/, "tiktok"],
   [/(^|\.)(youtube\.com|youtu\.be)$/, "youtube"],
   [/(^|\.)(whatsapp\.com|wa\.me)$/, "whatsapp"],

@@ -1,6 +1,6 @@
 "use client";
 
-import { Mail, MessageSquare, Phone, Send } from "lucide-react";
+import { Mail, MessageSquare, Phone } from "lucide-react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, useState } from "react";
@@ -11,7 +11,7 @@ import { track } from "@/lib/analytics";
 import type { ContactWay, SellerContact as Contact } from "@/lib/types";
 
 /** ways that are handed over by "show the contacts" (the chat and the agency page need no reveal) */
-const REVEALED: ContactWay[] = ["phone", "whatsapp", "telegram", "email"];
+const REVEALED: ContactWay[] = ["phone", "whatsapp", "email"];
 
 type Props = {
   listingId: number;
@@ -106,15 +106,6 @@ export function SellerContact({ listingId, ways, agencyHref, signedIn, loginHref
               rel="noopener"
             >
               WhatsApp
-            </a>
-          )}
-          {contact?.telegram && (
-            <a
-              className="btn btn--outline btn--block"
-              href={`https://t.me/${contact.telegram.replace(/^@/, "")}`}
-              rel="noopener"
-            >
-              <Send size={15} aria-hidden /> Telegram
             </a>
           )}
           {contact.email && (

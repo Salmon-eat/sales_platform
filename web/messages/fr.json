@@ -7,7 +7,6 @@
   "header": {
     "location": "Madrid",
     "favorites": "Favoris",
-    "telegram": "Bot Telegram",
     "post": "Annonce",
     "language": "Langue",
     "themeDark": "Thème sombre",
@@ -179,7 +178,6 @@
     "phonePlaceholder": "+34 612 345 678",
     "messenger": "Comment préférez-vous être contacté ?",
     "messengerPhone": "Appel",
-    "messengerTelegram": "Telegram",
     "messengerWhatsapp": "WhatsApp",
     "messengerViber": "Viber",
     "sector": "Secteur",
@@ -200,7 +198,7 @@
     "again": "Envoyer une autre",
     "errorPhone": "Vérifiez le numéro de téléphone",
     "errorLimit": "Trop de demandes depuis cet appareil. Réessayez dans une heure.",
-    "errorGeneric": "L'envoi a échoué. Réessayez ou écrivez-nous sur Telegram.",
+    "errorGeneric": "L'envoi a échoué. Réessayez ou écrivez-nous par e-mail.",
     "savedFrom": "La demande sera envoyée au nom de",
     "savedChange": "Modifier",
     "savedNotMe": "Ce n'est pas moi",
@@ -249,8 +247,7 @@
     "agency": "Nos services",
     "service": "Service",
     "help": "Aide",
-    "legal": "Légal",
-    "follow": "Suivez-nous"
+    "legal": "Légal"
   },
   "search": {
     "found": "{count, plural, one {# offre} other {# offres}}",
@@ -374,7 +371,6 @@
     "conditions": "Conditions",
     "applyTitle": "Postuler à l'offre",
     "applyText": "Sans inscription : laissez votre téléphone, un conseiller vous rappellera avec les détails.",
-    "telegram": "Postuler via Telegram",
     "similar": "Offres similaires",
     "published": "Publiée le {date}",
     "goneTitle": "L'offre n'est plus disponible",
@@ -405,14 +401,12 @@
     "successTitle": "Merci, nous avons bien reçu votre demande !",
     "successText": "Un conseiller vous contactera pour préciser les détails et publier l'offre.",
     "errorPhone": "Vérifiez le numéro de téléphone",
-    "errorGeneric": "L'envoi a échoué. Réessayez ou écrivez-nous sur Telegram."
+    "errorGeneric": "L'envoi a échoué. Réessayez ou écrivez-nous par e-mail."
   },
   "contactPage": {
-    "telegram": "Telegram",
     "email": "E-mail",
     "phone": "Téléphone",
-    "hours": "Horaires",
-    "write": "Écrire sur Telegram"
+    "hours": "Horaires"
   },
   "nav": {
     "home": "Accueil",
@@ -460,7 +454,6 @@
     "title": "Écrivez à un conseiller",
     "subtitle": "Nous vous répondrons au plus vite.",
     "subtitleHours": "Nous répondons tous les jours, {hours} (heure de Madrid).",
-    "telegram": "Telegram",
     "whatsapp": "WhatsApp",
     "viber": "Viber",
     "site": "Faire une demande sur le site",

@@ -219,7 +219,6 @@ async def mine_out(session: AsyncSession, company: Company, lang: str) -> MyComp
         city_id=company.city_id,
         phone=company.phone,
         whatsapp=company.whatsapp,
-        telegram=company.telegram,
         email=company.email,
         updated_at=company.updated_at,
     )

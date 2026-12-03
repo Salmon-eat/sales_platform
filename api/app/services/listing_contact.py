@@ -12,7 +12,7 @@ from app.models import Listing, User
 from app.schemas.pages import Action, Way
 from app.search.params import JOBS_SECTION
 
-CONTACT_FIELDS: tuple[Way, ...] = ("phone", "whatsapp", "telegram", "email")
+CONTACT_FIELDS: tuple[Way, ...] = ("phone", "whatsapp", "email")
 # an ad that is sold, expired or taken down hands out no contacts any more
 CONTACT_STATUSES = ("active", "paused")
 

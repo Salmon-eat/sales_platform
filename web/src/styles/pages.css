@@ -687,14 +687,6 @@
   color: var(--muted);
   font-size: 14px;
 }
-.contact-card--accent {
-  background: var(--dark-block);
-  border-color: var(--dark-block);
-  color: var(--ink-text);
-}
-.contact-card--accent svg {
-  color: var(--accent);
-}
 
 .listing-apply-jump {
   display: none;
