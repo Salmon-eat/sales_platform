@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from "react";
 
-import { announceHeroSection } from "@/components/home/heroEvents";
 import { PlaceMenu, takesRadius, useInitialPlace } from "@/components/search/PlaceMenu";
 import { RecentSearches } from "@/components/search/RecentSearches";
 import { useSearchHint } from "@/components/search/useSearchHint";
@@ -156,10 +155,7 @@ export function AdSearch({ sections, initialQuery = "", initialCity = null, init
       <label className="ad-search__field ad-search__section">
         <select
           value={section}
-          onChange={(e) => {
-            setSection(e.target.value);
-            announceHeroSection(sections.find((s) => s.slug === e.target.value)?.key ?? null);
-          }}
+          onChange={(e) => setSection(e.target.value)}
           aria-label={t("allSectionsOption")}
         >
           <option value="">{t("allSectionsOption")}</option>

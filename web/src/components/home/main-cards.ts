@@ -20,9 +20,9 @@ export const MAIN_CARDS: MainCard[] = [
   // the drivers card always comes first: the agency's main business (owner, 2026-12-03)
   { key: "choferes", to: { type: "agency", key: "drivers" }, icon: Truck, tone: "orange" },
   { key: "empleo", to: { section: "empleo" }, icon: Briefcase, tone: "navy" },
+  { key: "inmobiliaria", to: { section: "inmobiliaria" }, icon: House, tone: "orange" },
+  { key: "motor", to: { section: "motor" }, icon: Car, tone: "navy" },
   { key: "legal", to: { type: "list", key: "documents" }, icon: Scale, tone: "orange" },
-  { key: "inmobiliaria", to: { section: "inmobiliaria" }, icon: House, tone: "navy" },
-  { key: "motor", to: { section: "motor" }, icon: Car, tone: "orange" },
   { key: "servicios", to: { section: "servicios-sec" }, icon: Wrench, tone: "navy" },
 ];
 

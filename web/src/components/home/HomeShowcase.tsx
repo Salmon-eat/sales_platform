@@ -3,7 +3,6 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
 import { AdSearch } from "@/components/home/AdSearch";
-import { HeroScene } from "@/components/home/HeroScene";
 import { HomeAds } from "@/components/home/HomeAds";
 import { HomeCompanies } from "@/components/home/HomeCompanies";
 import { MainCategories } from "@/components/home/MainCategories";
@@ -22,7 +21,6 @@ export async function HomeShowcase({ locale, home }: { locale: Locale; home: Hom
   return (
     <>
       <section className="home-search">
-        <HeroScene />
         <div className="container">
           <h1>{t("searchTitle")}</h1>
           <AdSearch sections={home.sections} />
