@@ -89,27 +89,33 @@
     "cards": {
       "empleo": {
         "text": "Arbeit und berufliche Chancen",
-        "title": "Jobs und Talente"
+        "title": "Jobs und Talente",
+        "tab": "Jobs"
       },
       "choferes": {
         "title": "Logistik und Berufskraftfahrer",
-        "text": "Arbeit für Lkw- und Sattelzugfahrer"
+        "text": "Arbeit für Lkw- und Sattelzugfahrer",
+        "tab": "Fahrer"
       },
       "legal": {
         "title": "Anwälte, Steuern und Aufenthaltsrecht",
-        "text": "NIE, TIE, Padrón, Genehmigungen und Behördengänge in Spanien"
+        "text": "NIE, TIE, Padrón, Genehmigungen und Behördengänge in Spanien",
+        "tab": "Recht"
       },
       "inmobiliaria": {
         "text": "Kauf, Verkauf und Miete",
-        "title": "Immobilien"
+        "title": "Immobilien",
+        "tab": "Immobilien"
       },
       "motor": {
         "text": "Neu- und Gebrauchtfahrzeuge",
-        "title": "Auto und Motor"
+        "title": "Auto und Motor",
+        "tab": "Fahrzeuge"
       },
       "servicios": {
         "text": "Fachleute und Spezialisten",
-        "title": "Fachdienstleistungen"
+        "title": "Fachdienstleistungen",
+        "tab": "Dienste"
       }
     },
     "seeAll": "Alle ansehen",

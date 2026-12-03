@@ -89,27 +89,33 @@
     "cards": {
       "empleo": {
         "text": "Trabalho e oportunidades profissionais",
-        "title": "Emprego e Talento"
+        "title": "Emprego e Talento",
+        "tab": "Emprego"
       },
       "choferes": {
         "title": "Logística e motoristas profissionais",
-        "text": "Trabalho para motoristas de camião e TIR"
+        "text": "Trabalho para motoristas de camião e TIR",
+        "tab": "Motoristas"
       },
       "legal": {
         "title": "Advogados, impostos e legalização",
-        "text": "NIE, TIE, padrón, autorizações e trâmites em Espanha"
+        "text": "NIE, TIE, padrón, autorizações e trâmites em Espanha",
+        "tab": "Jurídico"
       },
       "inmobiliaria": {
         "text": "Compra, venda e arrendamento",
-        "title": "Imobiliário"
+        "title": "Imobiliário",
+        "tab": "Imobiliário"
       },
       "motor": {
         "text": "Veículos novos e usados",
-        "title": "Motor e Automóvel"
+        "title": "Motor e Automóvel",
+        "tab": "Motor"
       },
       "servicios": {
         "text": "Profissionais e especialistas",
-        "title": "Serviços Profissionais"
+        "title": "Serviços Profissionais",
+        "tab": "Serviços"
       }
     },
     "seeAll": "Ver tudo",

@@ -2,10 +2,9 @@ import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@/i18n/routing";
-import { localizedPath, prefixed } from "@/lib/routes";
 import type { HomeSection } from "@/lib/types";
 
-import { MAIN_CARDS, type MainCard, PHOTO_WIDTHS } from "./main-cards";
+import { cardTarget, MAIN_CARDS, type MainCard, PHOTO_WIDTHS } from "./main-cards";
 import { SectionGridList } from "./SectionPicker";
 
 type Resolved = { card: MainCard; href: string; name: string; panelKey: string };
@@ -13,12 +12,8 @@ type Resolved = { card: MainCard; href: string; name: string; panelKey: string }
 /** Where a card leads and what it is called: the card has its own name (the client's wording, not the
  * section's menu name). A card of a section the board no longer has is dropped. */
 function resolve(card: MainCard, locale: Locale, sections: HomeSection[], title: (key: string) => string): Resolved | null {
-  if ("section" in card.to) {
-    const key = card.to.section;
-    const section = sections.find((s) => s.key === key);
-    return section ? { card, href: prefixed(locale, section.slug), name: title(card.key), panelKey: section.key } : null;
-  }
-  return { card, href: localizedPath(locale, card.to), name: title(card.key), panelKey: card.key };
+  const target = cardTarget(card, locale, sections);
+  return target ? { card, ...target, name: title(card.key) } : null;
 }
 
 /** "Main categories": a photo card per direction of the site, in the client's order. */

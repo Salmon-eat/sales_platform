@@ -89,27 +89,33 @@
     "cards": {
       "empleo": {
         "text": "Trabajo y oportunidades profesionales",
-        "title": "Empleo y Talento"
+        "title": "Empleo y Talento",
+        "tab": "Empleo"
       },
       "choferes": {
         "title": "Logística y conductores profesionales",
-        "text": "Trabajo para conductores de camión y tráiler"
+        "text": "Trabajo para conductores de camión y tráiler",
+        "tab": "Conductores"
       },
       "legal": {
         "title": "Abogados, impuestos y legalización",
-        "text": "NIE, TIE, padrón, permisos y trámites en España"
+        "text": "NIE, TIE, padrón, permisos y trámites en España",
+        "tab": "Legal"
       },
       "inmobiliaria": {
         "text": "Compra, venta y alquiler",
-        "title": "Inmobiliaria"
+        "title": "Inmobiliaria",
+        "tab": "Inmobiliaria"
       },
       "motor": {
         "text": "Vehículos nuevos y usados",
-        "title": "Motor y Automoción"
+        "title": "Motor y Automoción",
+        "tab": "Motor"
       },
       "servicios": {
         "text": "Profesionales y especialistas",
-        "title": "Servicios Profesionales"
+        "title": "Servicios Profesionales",
+        "tab": "Servicios"
       }
     },
     "seeAll": "Ver todo",

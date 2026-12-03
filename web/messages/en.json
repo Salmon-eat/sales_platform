@@ -89,27 +89,33 @@
     "cards": {
       "empleo": {
         "text": "Work and career opportunities",
-        "title": "Jobs and Talent"
+        "title": "Jobs and Talent",
+        "tab": "Jobs"
       },
       "choferes": {
         "title": "Logistics and professional drivers",
-        "text": "Work for lorry and articulated truck drivers"
+        "text": "Work for lorry and articulated truck drivers",
+        "tab": "Drivers"
       },
       "legal": {
         "title": "Lawyers, taxes and legal status",
-        "text": "NIE, TIE, padrón, permits and paperwork in Spain"
+        "text": "NIE, TIE, padrón, permits and paperwork in Spain",
+        "tab": "Legal"
       },
       "inmobiliaria": {
         "text": "Buy, sell and rent",
-        "title": "Real Estate"
+        "title": "Real Estate",
+        "tab": "Real estate"
       },
       "motor": {
         "text": "New and used vehicles",
-        "title": "Motor and Automotive"
+        "title": "Motor and Automotive",
+        "tab": "Motor"
       },
       "servicios": {
         "text": "Professionals and specialists",
-        "title": "Professional Services"
+        "title": "Professional Services",
+        "tab": "Services"
       }
     },
     "seeAll": "See all",

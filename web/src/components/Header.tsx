@@ -6,34 +6,33 @@ import { Suspense } from "react";
 import { asLocale } from "@/i18n/routing";
 import { accountFetch, getAccount } from "@/lib/account";
 import { getHome, orFallback } from "@/lib/api";
-import { localizedPath, prefixed } from "@/lib/routes";
+import { localizedPath } from "@/lib/routes";
 
+import { cardTarget, MAIN_CARDS } from "./home/main-cards";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { SavedCount } from "./saved/SavedCount";
 import { Logo } from "./Logo";
 import { SectionTabs, type Tab } from "./SectionTabs";
 import { ThemeToggle } from "./ThemeToggle";
 
-/** The rest of the sections are one click away, in the grid on the home page. */
-const MAX_SECTION_TABS = 6;
-
 /** Light header (spec §11): logo, section links, language, saved, "post a job". Search lives on the pages. */
 export async function Header() {
   const locale = asLocale(await getLocale());
   const t = await getTranslations("header");
+  const tCards = await getTranslations("home.cards");
   const account = await getAccount();
   // the badge next to the messages icon; a guest has no conversations to count
   const unread = account
     ? ((await accountFetch<{ messages: number }>("/my/unread").catch(() => null))?.messages ?? 0)
     : 0;
-  // the sections come from the taxonomy, so a new one shows up in the header without code changes
+  // the same directions as the photo cards on the home page, in their order (the client's six);
+  // the sections' addresses come from the taxonomy
   const home = await orFallback(getHome(locale), null);
   // no "everything" tab: the logo leads home, and the search there already covers the whole board
-  const tabs: Tab[] = (home?.sections ?? []).slice(0, MAX_SECTION_TABS).map((section) => ({
-    key: section.key,
-    href: prefixed(locale, section.slug),
-    label: section.name,
-  }));
+  const tabs: Tab[] = MAIN_CARDS.flatMap((card) => {
+    const target = cardTarget(card, locale, home?.sections ?? []);
+    return target ? [{ key: card.key, href: target.href, label: tCards(`${card.key}.tab` as "choferes.tab") }] : [];
+  });
 
   return (
     <header className="site-header">

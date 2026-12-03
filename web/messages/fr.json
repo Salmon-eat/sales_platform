@@ -89,27 +89,33 @@
     "cards": {
       "empleo": {
         "text": "Travail et opportunités professionnelles",
-        "title": "Emploi et Talents"
+        "title": "Emploi et Talents",
+        "tab": "Emploi"
       },
       "choferes": {
         "title": "Logistique et chauffeurs professionnels",
-        "text": "Du travail pour les chauffeurs poids lourd et semi-remorque"
+        "text": "Du travail pour les chauffeurs poids lourd et semi-remorque",
+        "tab": "Chauffeurs"
       },
       "legal": {
         "title": "Avocats, impôts et régularisation",
-        "text": "NIE, TIE, padrón, permis et démarches en Espagne"
+        "text": "NIE, TIE, padrón, permis et démarches en Espagne",
+        "tab": "Juridique"
       },
       "inmobiliaria": {
         "text": "Achat, vente et location",
-        "title": "Immobilier"
+        "title": "Immobilier",
+        "tab": "Immobilier"
       },
       "motor": {
         "text": "Véhicules neufs et d'occasion",
-        "title": "Auto et Moto"
+        "title": "Auto et Moto",
+        "tab": "Véhicules"
       },
       "servicios": {
         "text": "Professionnels et spécialistes",
-        "title": "Services professionnels"
+        "title": "Services professionnels",
+        "tab": "Services"
       }
     },
     "seeAll": "Tout voir",
