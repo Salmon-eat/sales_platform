@@ -1,7 +1,7 @@
 import { X } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { permanentRedirect, redirect, unstable_rethrow } from "next/navigation";
+import { notFound, permanentRedirect, redirect, unstable_rethrow } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
@@ -12,7 +12,7 @@ import { ListingCard } from "@/components/home/ListingCard";
 import type { Locale } from "@/i18n/routing";
 import { SaveSearchButton } from "@/components/search/SaveSearchButton";
 import { getAccount } from "@/lib/account";
-import { getTaxonomy, orFallback, resolvePath, searchListings } from "@/lib/api";
+import { ApiError, getTaxonomy, orFallback, resolvePath, searchListings } from "@/lib/api";
 import { getApplicationOptions } from "@/lib/application-options";
 import { FEATURE_SLUGS, type Linker, type ListState, listPath, makeLinker } from "@/lib/list-url";
 import { LIST_PAGES, localizedPath, loginPath, prefixed } from "@/lib/routes";
@@ -59,7 +59,11 @@ async function load(locale: Locale, resolved: ResolveOut, searchParams: RawSearc
   const location = resolved.location?.slug ?? get(current, "location");
   if (location) api.push(["location", location]);
   if (resolved.feature === "housing") api.push(["housing", "1"]);
-  const data = await searchListings(locale, resolved.section!.key, api, revalidate);
+  const data = await searchListings(locale, resolved.section!.key, api, revalidate).catch((error: unknown) => {
+    // a cached address may still name a section the board has since removed: that page is gone, not broken
+    if (error instanceof ApiError && error.status === 404) notFound();
+    throw error;
+  });
   // housing is expressed by the path segment, not the query
   const canonical = sortPairs(parsePairs(data.canonical_query).filter(([k]) => !(resolved.feature && k === "housing")));
   return { state, current, data, canonical };
