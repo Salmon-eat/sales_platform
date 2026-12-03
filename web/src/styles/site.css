@@ -4845,13 +4845,9 @@ button.contact-channel {
   color: #fff;
 }
 @media (max-width: 900px) {
+  /* two short fields side by side even on a phone: nine stacked ones make a very long form */
   .head-form__fields {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 420px) {
-  .head-form__fields {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 
