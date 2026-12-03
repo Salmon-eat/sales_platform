@@ -11,7 +11,6 @@ const C = {
   orangeDeep: 0xe0560f,
   graphite: 0x2a2d35,
   sand: 0xe9ddc8,
-  sandDeep: 0xd9cab0,
   brass: 0xf2b72e,
   glass: 0x33404f,
   cream: 0xfff8ee,
@@ -150,77 +149,6 @@ function wrench(m: Material, hue: Hue) {
   return g;
 }
 
-function sofa(m: Material, hue: Hue) {
-  const g = new THREE.Group();
-  g.add(mesh(box(2.6, 0.55, 1.1, 0.2), m(C.sand), 0, -0.2));
-  g.add(mesh(box(2.4, 0.85, 0.36, 0.16), m(C.sandDeep), 0, 0.35, -0.4));
-  for (const x of [-1.25, 1.25]) g.add(mesh(box(0.38, 0.8, 1.12, 0.16), m(C.sandDeep), x, 0.05));
-  g.add(mesh(box(1.02, 0.26, 0.82, 0.12), m(hue.main), -0.53, 0.18, 0.08));
-  g.add(mesh(box(1.02, 0.26, 0.82, 0.12), m(hue.light), 0.53, 0.18, 0.08));
-  const leg = new THREE.CylinderGeometry(0.07, 0.05, 0.22, 10);
-  for (const x of [-1.15, 1.15]) for (const z of [-0.4, 0.4]) g.add(mesh(leg, m(C.graphite), x, -0.57, z));
-  return g;
-}
-
-function shop(m: Material, hue: Hue) {
-  const g = new THREE.Group();
-  g.add(mesh(box(2.2, 1.45, 1.2, 0.14), m(C.cream), 0, -0.25));
-  g.add(mesh(box(2.34, 0.16, 1.34, 0.06), m(C.sandDeep), 0, 0.55));
-  g.add(mesh(box(0.8, 0.56, 0.06, 0.03), m(C.sand), -0.45, -0.2, 0.61));
-  g.add(mesh(box(0.5, 0.92, 0.06, 0.03), m(C.graphite), 0.5, -0.5, 0.61));
-  // the striped awning over the front, as on a Spanish street
-  for (let i = 0; i < 5; i++) {
-    const stripe = mesh(box(0.46, 0.12, 0.72, 0.05), m(i % 2 ? C.cream : hue.main), -0.96 + i * 0.48, 0.4, 0.72);
-    stripe.rotation.x = 0.45;
-    g.add(stripe);
-  }
-  return g;
-}
-
-function paw(m: Material, hue: Hue) {
-  const g = new THREE.Group();
-  const pad = mesh(new THREE.SphereGeometry(0.75, 28, 20), m(hue.main), 0, -0.35);
-  pad.scale.set(1, 0.8, 0.45);
-  g.add(pad);
-  const toe = new THREE.SphereGeometry(0.3, 20, 14);
-  for (const [x, y] of [[-0.8, 0.3], [-0.3, 0.7], [0.3, 0.7], [0.8, 0.3]]) {
-    const t = mesh(toe, m(hue.main), x, y);
-    t.scale.set(1, 1.2, 0.55);
-    g.add(t);
-  }
-  return g;
-}
-
-function gradCap(m: Material, hue: Hue) {
-  const g = new THREE.Group();
-  g.add(mesh(new THREE.CylinderGeometry(0.62, 0.55, 0.55, 28), m(hue.main), 0, -0.25));
-  const board = mesh(box(1.9, 0.1, 1.9, 0.04), m(hue.deep), 0, 0.06);
-  board.rotation.y = Math.PI / 4;
-  g.add(board);
-  g.add(mesh(new THREE.SphereGeometry(0.09, 12, 10), m(C.orange), 0, 0.14));
-  const cord = mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.05, 8), m(C.orange), 0.52, 0.13);
-  cord.rotation.z = Math.PI / 2;
-  g.add(cord);
-  g.add(mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.55, 8), m(C.orange), 1.04, -0.14));
-  g.add(mesh(new THREE.ConeGeometry(0.1, 0.3, 12), m(C.orange), 1.04, -0.5));
-  return g;
-}
-
-function megaphone(m: Material, hue: Hue) {
-  const g = new THREE.Group();
-  const cone = mesh(new THREE.CylinderGeometry(0.75, 0.28, 1.6, 28), m(hue.main), 0.1);
-  cone.rotation.z = -Math.PI / 2; // the wide end looks to the right
-  g.add(cone);
-  const rim = mesh(new THREE.TorusGeometry(0.75, 0.08, 10, 32), m(hue.light), 0.9);
-  rim.rotation.y = Math.PI / 2;
-  g.add(rim);
-  const back = mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.35, 20), m(C.graphite), -0.85);
-  back.rotation.z = Math.PI / 2;
-  g.add(back);
-  g.add(mesh(box(0.22, 0.62, 0.22, 0.08), m(C.graphite), -0.35, -0.55));
-  return g;
-}
-
 type Spec = {
   key: string;
   /** draws the object; its main parts take the colour of its section, as on the section cards */
@@ -243,12 +171,7 @@ const SPECS: Spec[] = [
   // scattered over the whole hero: the free sides, beside the title, under the search
   { key: "empleo", build: briefcase, side: -1, across: 0.22, up: 0.32, depth: 0, scale: 0.9, turn: [0.2, 0.5, 0.05] },
   { key: "inmobiliaria", build: houseKey, side: -1, across: 0.62, up: -0.42, depth: 0.6, scale: 0.8, turn: [0.15, 0.3, -0.35] },
-  { key: "negocios", build: shop, side: -1, across: 0.92, up: 0.5, depth: -2, scale: 0.6, turn: [0.2, 0.5, 0] },
-  { key: "animales", build: paw, side: -1, inner: 410, up: 0.6, depth: -1.5, scale: 0.45, turn: [0.1, 0.3, 0.3] },
-  { key: "formacion-sec", build: gradCap, side: -1, inner: 330, up: -0.72, depth: -1.5, scale: 0.5, turn: [0.35, 0.4, 0.1] },
   { key: "motor", build: car, side: 1, across: 0.3, up: 0.02, depth: 0.5, scale: 1, turn: [0.18, -0.6, 0] },
-  { key: "articulos", build: sofa, side: 1, across: 0.84, up: -0.42, depth: 0.2, scale: 0.75, turn: [0.3, -0.45, 0] },
-  { key: "comunidad", build: megaphone, side: 1, inner: 420, up: 0.62, depth: -1.5, scale: 0.45, turn: [0.1, -0.5, 0.25] },
   { key: "servicios-sec", build: wrench, side: 1, inner: 360, up: -0.72, depth: -1, scale: 0.45, turn: [0.1, 0.3, -1.25] },
 ];
 

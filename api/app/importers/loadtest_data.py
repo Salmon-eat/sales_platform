@@ -54,14 +54,9 @@ def is_fake():  # noqa: ANN201
 # how the ads are spread; anything not named here gets the leftover weight
 SECTION_WEIGHTS = {
     "empleo": 32,
-    "articulos": 22,
     "inmobiliaria": 15,
     "motor": 14,
     "servicios-sec": 7,
-    "animales": 3,
-    "negocios": 3,
-    "formacion-sec": 2,
-    "comunidad": 2,
 }
 OTHER_WEIGHT = 2
 
@@ -69,12 +64,7 @@ OTHER_WEIGHT = 2
 PRICES = {
     "inmobiliaria": (320, 2400, 0.75, 0.02),
     "motor": (600, 24000, 0.0, 0.05),
-    "articulos": (5, 900, 0.0, 0.12),
-    "animales": (0, 500, 0.0, 0.45),
-    "negocios": (400, 45000, 0.15, 0.10),
     "servicios-sec": (15, 1500, 0.0, 0.25),
-    "formacion-sec": (20, 600, 0.35, 0.15),
-    "comunidad": (0, 60, 0.0, 0.80),
 }
 
 # short additions that make two ads in the same category look like two ads, and give the search
@@ -123,8 +113,6 @@ KIND_OF_SECTION = {
     "empleo": "jobs",
     "inmobiliaria": "home",
     "servicios-sec": "services",
-    "formacion-sec": "services",
-    "comunidad": "goods",
 }
 
 BODIES = {

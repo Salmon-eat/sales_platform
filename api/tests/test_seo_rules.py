@@ -55,8 +55,8 @@ def test_paths() -> None:
     assert feature_by_slug("z-zhytlom") == ("housing", "uk")
     assert offer_word_lang("vakansiia") == "uk"
     # outside jobs a card is an "ad", not a vacancy
-    expected = "rechi/oholoshennia/dyvan-madrid-42"
-    assert listing_path("rechi", "uk", "dyvan-madrid", 42, "articulos") == expected
+    expected = "neruhomist/oholoshennia/kvartyra-madrid-42"
+    assert listing_path("neruhomist", "uk", "kvartyra-madrid", 42, "inmobiliaria") == expected
     assert listing_path("motor", "es", "ford-transit", 7, "motor") == "motor/anuncio/ford-transit-7"
     assert offer_word_lang("anuncio") == "es"
     assert offer_word_lang("oholoshennia") == "uk"

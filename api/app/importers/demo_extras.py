@@ -46,18 +46,19 @@ PEOPLE = {
 # (category slug, section key, title, description, price, kind, attributes)
 ADS = [
     (
-        "electronica", "articulos",
-        "Ноутбук Lenovo ThinkPad, 16 ГБ",
-        "Робочий ноутбук, 16 ГБ памʼяті, SSD 512 ГБ. Тримає батарею близько пʼяти годин. "
-        "Є сумка і зарядка, подряпин немає.",
-        320, "negotiable", {"condition": "used", "delivery": ["pickup", "shipping"]},
+        "coches", "motor",
+        "Seat Ibiza 1.0 TSI, 2019, 68 000 км",
+        "Один власник, сервісна книжка, ITV до наступного року. Нова гума і акумулятор. "
+        "Можна подивитися у вихідні.",
+        9800, "negotiable",
+        {"brand": "seat", "year": 2019, "km": 68000, "fuel": "gasolina", "gearbox": "manual"},
     ),
     (
-        "casa-y-jardin", "articulos",
-        "Диван розкладний, тканина сіра",
-        "Розкладається в повноцінне ліжко 140×200. Купували два роки тому, переїжджаємо. "
-        "Самовивіз, допоможу винести.",
-        180, "fixed", {"condition": "used", "delivery": ["pickup"]},
+        "pisos", "inmobiliaria",
+        "Квартира 2 кімнати біля метро, продаж",
+        "Світла квартира після ремонту, кухня з технікою, балкон. Пʼять хвилин до метро. "
+        "Є гараж у будинку.",
+        165000, "negotiable", {"operation": "sale", "rooms": "2", "furnished": True, "empadronamiento": True},
     ),
     (
         "motos", "motor",
@@ -260,15 +261,15 @@ async def seed_demo_extras(session: AsyncSession) -> dict[str, int]:
     made["orders"] = 3
 
     # ---- somebody writes about an ad, then leaves a review
-    chat = await chats.start(session, people["iryna"], ads[0].id, "Доброго дня! Ноутбук ще актуальний?")
-    await chats.add_message(session, chat, people["oleg"], "Так, актуальний. Можу показати сьогодні ввечері.")
+    chat = await chats.start(session, people["iryna"], ads[0].id, "Доброго дня! Ibiza ще продається?")
+    await chats.add_message(session, chat, people["oleg"], "Так, продається. Можу показати сьогодні ввечері.")
     await chats.add_message(session, chat, people["iryna"], "Чудово, напишу ближче до шостої.")
     await reviews.leave(
         session,
         people["iryna"],
         people["oleg"].id,
         5,
-        "Усе як в описі, зустрілися вчасно. Ноутбук справді в доброму стані.",
+        "Усе як в описі, зустрілися вчасно. Машина справді в доброму стані.",
         ads[0].id,
     )
     mine = await session.scalar(
@@ -281,9 +282,9 @@ async def seed_demo_extras(session: AsyncSession) -> dict[str, int]:
     session.add(
         SavedSearch(
             user_id=people["iryna"].id,
-            title="Речі у Валенсії",
+            title="Авто у Валенсії",
             lang="uk",
-            section_key="articulos",
+            section_key="motor",
             params={"sort": "new"},
             last_seen_id=max(ad.id for ad in ads),
         )
@@ -378,7 +379,7 @@ async def seed_demo_extras(session: AsyncSession) -> dict[str, int]:
     category_id = await session.scalar(
         select(Category.id)
         .join(Section, Section.id == Category.section_id)
-        .where(Section.key == "articulos", Category.slug["es"].astext == "moda")
+        .where(Section.key == "motor", Category.slug["es"].astext == "coches")
     )
     town_id = await session.scalar(
         select(Location.id).where(Location.slug == "madrid", Location.level == "municipio")
@@ -390,11 +391,13 @@ async def seed_demo_extras(session: AsyncSession) -> dict[str, int]:
             category_id=category_id,
             location_id=town_id,
             lang="uk",
-            title="Куртка зимова, розмір М",
-            description="Тепла куртка, носили один сезон. Колір темно-синій, капюшон знімається.",
-            price=45,
-            price_kind="fixed",
-            attributes={"condition": "like_new", "delivery": ["pickup"]},
+            title="Renault Clio 1.5 dCi, 2017",
+            description="Економний дизель, 4,5 л на сотню. Обслуговування у дилера, дві пари ключів.",
+            price=7200,
+            price_kind="negotiable",
+            attributes={
+                "brand": "renault", "year": 2017, "km": 112000, "fuel": "diesel", "gearbox": "manual"
+            },
             contact={"name": "Ірина", "phone": PEOPLE["iryna"][1]},
         ),
     )

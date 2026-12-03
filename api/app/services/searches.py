@@ -138,7 +138,7 @@ async def _matches(session: AsyncSession, redis: Redis, search: SavedSearch):
 
 async def _url(session: AsyncSession, search: SavedSearch, site: str) -> str:
     """The address as the owner would see it: the section is stored by key, the page shows its slug
-    in their language ("articulos" is the key, "rechi" is what a Ukrainian reader sees)."""
+    in their language ("inmobiliaria" is the key, "neruhomist" is what a Ukrainian reader sees)."""
     code = search.lang if search.lang in LANGS else DEFAULT_LANG
     section_slug = None
     if search.section_key:

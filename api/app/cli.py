@@ -4,6 +4,7 @@ python -m app.cli create-staff --email admin@example.com [--role manager]
 python -m app.cli seed-taxonomy
 python -m app.cli import-locations [--download]
 python -m app.cli import-postal-codes [--download]
+python -m app.cli drop-sections articulos negocios [--yes]
 """
 
 import argparse
@@ -29,6 +30,7 @@ from app.search.spelling import refresh as refresh_search_words
 from app.seo.counts import recount_seo_pages
 from app.services.cache import bump_cache_version
 from app.services.listings import expire_listings
+from app.services.section_removal import remove_sections
 from app.services.synonyms import collect as collect_synonyms
 
 
@@ -204,6 +206,23 @@ async def delete_demo_analytics_cmd() -> None:
     print(f"deleted {count} demo events and links")
 
 
+async def drop_sections_cmd(keys: list[str], apply: bool) -> None:
+    async with SessionLocal() as session:
+        removal = await remove_sections(session, keys, apply=apply)
+    missing = sorted(set(keys) - set(removal.sections))
+    print(
+        f"sections {removal.sections}: {removal.categories} categories, {removal.listings} ads, "
+        f"{removal.photos} photos, {removal.saved_searches} saved searches, {removal.seo_pages} seo pages"
+    )
+    if missing:
+        print(f"not found: {missing}")
+    if not apply:
+        print("nothing deleted; run again with --yes to delete")
+        return
+    await bump_cache_version(redis, taxonomy=True)
+    print("deleted")
+
+
 async def run(args: argparse.Namespace) -> None:
     try:
         match args.command:
@@ -245,6 +264,8 @@ async def run(args: argparse.Namespace) -> None:
                 await seed_demo_analytics_cmd()
             case "delete-demo-analytics":
                 await delete_demo_analytics_cmd()
+            case "drop-sections":
+                await drop_sections_cmd(args.keys, args.yes)
     finally:
         await redis.aclose()
         await engine.dispose()
@@ -287,6 +308,9 @@ def main() -> None:
     sub.add_parser("seed-content", help="static page texts from seeds/content.json")
     sub.add_parser("seed-demo-analytics", help="60 days of demo traffic for the dashboard (local only)")
     sub.add_parser("delete-demo-analytics", help="remove the demo traffic and demo ad links")
+    drop = sub.add_parser("drop-sections", help="delete sections and their ads; without --yes only count")
+    drop.add_argument("keys", nargs="+", help="section keys, e.g. articulos negocios")
+    drop.add_argument("--yes", action="store_true", help="really delete")
 
     asyncio.run(run(parser.parse_args()))
 

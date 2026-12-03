@@ -110,3 +110,19 @@ def test_every_page_text_exists_in_every_language() -> None:
         assert set(langs) == set(LANGS), f"{key}: missing {sorted(set(LANGS) - set(langs))}"
         shapes = {lang: sorted(value.get("data", {})) for lang, value in langs.items()}
         assert len({tuple(s) for s in shapes.values()}) == 1, f"{key}: data fields differ {shapes}"
+
+
+def test_other_seeds_name_only_sections_and_categories_that_exist() -> None:
+    """A removed section must leave no words or demo ads behind (five sections went on 2026-12-03)."""
+    from app.importers.ads_demo import SEED_FILE as ADS_FILE
+    from app.importers.taxonomy import SLANG_FILE
+
+    known = {
+        (section["key"], category["slug"]["es"])
+        for section in load_seed()["sections"]
+        for category, _ in _walk(section["categories"])
+    }
+    slang = json.loads(SLANG_FILE.read_text(encoding="utf-8"))["categories"]
+    assert not [key for key in slang if tuple(key.split("/", 1)) not in known]
+    ads = json.loads(ADS_FILE.read_text(encoding="utf-8"))["ads"]
+    assert not [(ad["section"], ad["category"]) for ad in ads if (ad["section"], ad["category"]) not in known]

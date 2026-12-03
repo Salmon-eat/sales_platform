@@ -29,7 +29,7 @@ def test_things_and_services_get_contacts_whoever_posted_them() -> None:
     assert listing_action(team, "motor") == "contact"
     assert contact_ways(team, "motor", None) == ["phone", "email"]
     person = Listing(owner_id=7, source="private", status="active", contact={})
-    assert contact_ways(person, "articulos", _owner()) == ["chat"]
+    assert contact_ways(person, "motor", _owner()) == ["chat"]
 
 
 def test_a_team_ad_without_contacts_points_to_the_team() -> None:
@@ -45,5 +45,5 @@ def test_a_closed_ad_hands_out_no_contacts() -> None:
 
 def test_a_gone_owner_without_contacts_offers_nothing() -> None:
     listing = Listing(owner_id=7, source="private", status="active", contact={})
-    assert contact_ways(listing, "articulos", _owner(deleted=True)) == []
-    assert contact_ways(listing, "articulos", _owner(active=False)) == []
+    assert contact_ways(listing, "motor", _owner(deleted=True)) == []
+    assert contact_ways(listing, "motor", _owner(active=False)) == []
