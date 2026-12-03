@@ -88,10 +88,11 @@
     "mainLead": "Trouvez exactement ce que vous cherchez sur Citobazar",
     "cards": {
       "empleo": {
-        "text": "Offres et demandes d'emploi"
+        "text": "Travail et opportunités professionnelles",
+        "title": "Emploi et Talents"
       },
       "choferes": {
-        "title": "Chauffeurs professionnels C, C+E",
+        "title": "Logistique et chauffeurs professionnels",
         "text": "Du travail pour les chauffeurs poids lourd et semi-remorque"
       },
       "legal": {
@@ -99,13 +100,16 @@
         "text": "NIE, TIE, padrón, permis et démarches en Espagne"
       },
       "inmobiliaria": {
-        "text": "Achat, vente et location de biens immobiliers"
+        "text": "Achat, vente et location",
+        "title": "Immobilier"
       },
       "motor": {
-        "text": "Voitures, motos et véhicules de tout type"
+        "text": "Véhicules neufs et d'occasion",
+        "title": "Auto et Moto"
       },
       "servicios": {
-        "text": "Des professionnels et des services pour le quotidien"
+        "text": "Professionnels et spécialistes",
+        "title": "Services professionnels"
       }
     },
     "seeAll": "Tout voir",

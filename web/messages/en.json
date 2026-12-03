@@ -88,10 +88,11 @@
     "mainLead": "Find exactly what you are looking for on Citobazar",
     "cards": {
       "empleo": {
-        "text": "Job offers and people looking for work"
+        "text": "Work and career opportunities",
+        "title": "Jobs and Talent"
       },
       "choferes": {
-        "title": "Professional drivers C, C+E",
+        "title": "Logistics and professional drivers",
         "text": "Work for lorry and articulated truck drivers"
       },
       "legal": {
@@ -99,13 +100,16 @@
         "text": "NIE, TIE, padrón, permits and paperwork in Spain"
       },
       "inmobiliaria": {
-        "text": "Buying, selling and renting property"
+        "text": "Buy, sell and rent",
+        "title": "Real Estate"
       },
       "motor": {
-        "text": "Cars, motorbikes and vehicles of every kind"
+        "text": "New and used vehicles",
+        "title": "Motor and Automotive"
       },
       "servicios": {
-        "text": "Professionals and services for everyday life"
+        "text": "Professionals and specialists",
+        "title": "Professional Services"
       }
     },
     "seeAll": "See all",

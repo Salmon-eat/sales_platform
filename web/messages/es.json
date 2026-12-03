@@ -88,10 +88,11 @@
     "mainLead": "Encuentra exactamente lo que buscas en Citobazar",
     "cards": {
       "empleo": {
-        "text": "Ofertas y demandas de trabajo"
+        "text": "Trabajo y oportunidades profesionales",
+        "title": "Empleo y Talento"
       },
       "choferes": {
-        "title": "Choferes profesionales C, C+E",
+        "title": "Logística y conductores profesionales",
         "text": "Trabajo para conductores de camión y tráiler"
       },
       "legal": {
@@ -99,13 +100,16 @@
         "text": "NIE, TIE, padrón, permisos y trámites en España"
       },
       "inmobiliaria": {
-        "text": "Compra, venta y alquiler de inmuebles"
+        "text": "Compra, venta y alquiler",
+        "title": "Inmobiliaria"
       },
       "motor": {
-        "text": "Coches, motos y vehículos de todo tipo"
+        "text": "Vehículos nuevos y usados",
+        "title": "Motor y Automoción"
       },
       "servicios": {
-        "text": "Profesionales y servicios para tu día a día"
+        "text": "Profesionales y especialistas",
+        "title": "Servicios Profesionales"
       }
     },
     "seeAll": "Ver todo",

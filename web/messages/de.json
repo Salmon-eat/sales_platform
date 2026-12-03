@@ -88,10 +88,11 @@
     "mainLead": "Finden Sie auf Citobazar genau das, was Sie suchen",
     "cards": {
       "empleo": {
-        "text": "Stellenangebote und Stellengesuche"
+        "text": "Arbeit und berufliche Chancen",
+        "title": "Jobs und Talente"
       },
       "choferes": {
-        "title": "Berufskraftfahrer C, C+E",
+        "title": "Logistik und Berufskraftfahrer",
         "text": "Arbeit für Lkw- und Sattelzugfahrer"
       },
       "legal": {
@@ -99,13 +100,16 @@
         "text": "NIE, TIE, Padrón, Genehmigungen und Behördengänge in Spanien"
       },
       "inmobiliaria": {
-        "text": "Kauf, Verkauf und Vermietung von Immobilien"
+        "text": "Kauf, Verkauf und Miete",
+        "title": "Immobilien"
       },
       "motor": {
-        "text": "Autos, Motorräder und Fahrzeuge aller Art"
+        "text": "Neu- und Gebrauchtfahrzeuge",
+        "title": "Auto und Motor"
       },
       "servicios": {
-        "text": "Fachleute und Dienstleistungen für den Alltag"
+        "text": "Fachleute und Spezialisten",
+        "title": "Fachdienstleistungen"
       }
     },
     "seeAll": "Alle ansehen",

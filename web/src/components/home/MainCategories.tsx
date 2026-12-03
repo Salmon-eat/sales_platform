@@ -10,12 +10,13 @@ import { SectionGridList } from "./SectionPicker";
 
 type Resolved = { card: MainCard; href: string; name: string; panelKey: string };
 
-/** Where a card leads and what it is called. A card of a section the board no longer has is dropped. */
+/** Where a card leads and what it is called: the card has its own name (the client's wording, not the
+ * section's menu name). A card of a section the board no longer has is dropped. */
 function resolve(card: MainCard, locale: Locale, sections: HomeSection[], title: (key: string) => string): Resolved | null {
   if ("section" in card.to) {
     const key = card.to.section;
     const section = sections.find((s) => s.key === key);
-    return section ? { card, href: prefixed(locale, section.slug), name: section.name, panelKey: section.key } : null;
+    return section ? { card, href: prefixed(locale, section.slug), name: title(card.key), panelKey: section.key } : null;
   }
   return { card, href: localizedPath(locale, card.to), name: title(card.key), panelKey: card.key };
 }
