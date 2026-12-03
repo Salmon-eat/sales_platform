@@ -223,7 +223,26 @@
   },
   "drivers": {
     "title": "Empleo de conductor CE en España",
-    "subtitle": "Ofertas para conductores CE, cursos CAP 95 y canje del permiso. Colocación gratuita.",
+    "badge": "Empleo",
+    "heroTitle": "Chóferes <accent>Profesionales</accent>",
+    "heroLead": "Ofertas de trabajo en transporte y logística en España y Europa",
+    "tickContracts": "Contratos estables",
+    "tickSalaries": "Salarios competitivos",
+    "tickRoutes": "Rutas nacionales e internacionales",
+    "tickStart": "Incorporación inmediata",
+    "cta": "Ver ofertas de chóferes",
+    "specialtiesTitle": "Especialidades",
+    "searchWhat": "Oferta",
+    "searchWhere": "Dónde",
+    "searchWhereHint": "Provincia o ciudad",
+    "searchTransport": "Tipo de transporte",
+    "searchTransportAny": "Todos los tipos",
+    "searchSubmit": "Buscar ofertas",
+    "tilesLabel": "Ofertas para chóferes por tipo",
+    "allOffers": "Todas las ofertas",
+    "featuredTitle": "Ofertas destacadas para chóferes",
+    "featuredAll": "Ver todas las ofertas",
+    "featuredBadge": "Destacada",
     "directionsTitle": "Elige una opción",
     "directionsCount": "{count, plural, one {# servicio} other {# servicios}}",
     "d1Title": "Empleo de conductor",
@@ -240,7 +259,8 @@
     "step4Title": "Primer viaje",
     "step4Text": "en España",
     "applyTitle": "Solicitud para conductores CE",
-    "applySubtitle": "Cuéntanos tu experiencia: un gestor te llamará y te propondrá rutas y alojamiento."
+    "applySubtitle": "Cuéntanos tu experiencia: un gestor te llamará y te propondrá rutas y alojamiento.",
+    "searchWhatHint": "Buscar oferta (p. ej. Conductor C+E)…"
   },
   "placeholder": {
     "home": "Inicio"

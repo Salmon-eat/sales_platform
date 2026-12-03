@@ -223,7 +223,26 @@
   },
   "drivers": {
     "title": "Работа водителем CE в Испании",
-    "subtitle": "Вакансии для водителей CE, курсы кода 95 и обмен прав на испанские. Трудоустройство бесплатное.",
+    "badge": "Работа",
+    "heroTitle": "Профессиональные <accent>водители</accent>",
+    "heroLead": "Вакансии в транспорте и логистике в Испании и Европе",
+    "tickContracts": "Стабильные контракты",
+    "tickSalaries": "Достойная оплата",
+    "tickRoutes": "Рейсы по Испании и за границу",
+    "tickStart": "Выход сразу",
+    "cta": "Вакансии для водителей",
+    "specialtiesTitle": "Специализации",
+    "searchWhat": "Вакансия",
+    "searchWhere": "Где",
+    "searchWhereHint": "Провинция или город",
+    "searchTransport": "Тип перевозок",
+    "searchTransportAny": "Все типы",
+    "searchSubmit": "Найти вакансии",
+    "tilesLabel": "Вакансии для водителей по типу",
+    "allOffers": "Все вакансии",
+    "featuredTitle": "Лучшие вакансии для водителей",
+    "featuredAll": "Все вакансии",
+    "featuredBadge": "Топ",
     "directionsTitle": "Выберите направление",
     "directionsCount": "{count, plural, one {# услуга} few {# услуги} many {# услуг} other {# услуги}}",
     "d1Title": "Работа водителем",
@@ -240,7 +259,8 @@
     "step4Title": "Первый рейс",
     "step4Text": "в Испании",
     "applyTitle": "Заявка для водителей CE",
-    "applySubtitle": "Расскажите об опыте — менеджер перезвонит и предложит рейсы и жильё."
+    "applySubtitle": "Расскажите об опыте — менеджер перезвонит и предложит рейсы и жильё.",
+    "searchWhatHint": "Искать вакансию (напр. водитель C+E)…"
   },
   "placeholder": {
     "home": "Главная"

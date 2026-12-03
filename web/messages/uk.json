@@ -223,7 +223,26 @@
   },
   "drivers": {
     "title": "Робота водієм CE в Іспанії",
-    "subtitle": "Вакансії для водіїв CE, курси коду 95 і обмін прав на іспанські. Працевлаштування безкоштовне.",
+    "badge": "Робота",
+    "heroTitle": "Професійні <accent>водії</accent>",
+    "heroLead": "Вакансії в транспорті й логістиці в Іспанії та Європі",
+    "tickContracts": "Стабільні контракти",
+    "tickSalaries": "Гідна оплата",
+    "tickRoutes": "Рейси по Іспанії та за кордон",
+    "tickStart": "Вихід одразу",
+    "cta": "Вакансії для водіїв",
+    "specialtiesTitle": "Спеціалізації",
+    "searchWhat": "Вакансія",
+    "searchWhere": "Де",
+    "searchWhereHint": "Провінція або місто",
+    "searchTransport": "Тип перевезень",
+    "searchTransportAny": "Усі типи",
+    "searchSubmit": "Знайти вакансії",
+    "tilesLabel": "Вакансії для водіїв за типом",
+    "allOffers": "Усі вакансії",
+    "featuredTitle": "Найкращі вакансії для водіїв",
+    "featuredAll": "Усі вакансії",
+    "featuredBadge": "Топ",
     "directionsTitle": "Оберіть напрямок",
     "directionsCount": "{count, plural, one {# послуга} few {# послуги} many {# послуг} other {# послуги}}",
     "d1Title": "Робота водієм",
@@ -240,7 +259,8 @@
     "step4Title": "Перший рейс",
     "step4Text": "в Іспанії",
     "applyTitle": "Заявка для водіїв CE",
-    "applySubtitle": "Розкажіть про досвід — менеджер передзвонить і запропонує рейси та житло."
+    "applySubtitle": "Розкажіть про досвід — менеджер передзвонить і запропонує рейси та житло.",
+    "searchWhatHint": "Шукати вакансію (напр. водій C+E)…"
   },
   "placeholder": {
     "home": "Головна"

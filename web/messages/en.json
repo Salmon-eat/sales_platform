@@ -223,7 +223,26 @@
   },
   "drivers": {
     "title": "CE driver jobs in Spain",
-    "subtitle": "Jobs for CE drivers, Code 95 courses and licence exchange. Free job placement.",
+    "badge": "Jobs",
+    "heroTitle": "Professional <accent>Drivers</accent>",
+    "heroLead": "Transport and logistics jobs in Spain and across Europe",
+    "tickContracts": "Stable contracts",
+    "tickSalaries": "Competitive pay",
+    "tickRoutes": "Domestic and international routes",
+    "tickStart": "Immediate start",
+    "cta": "See driver jobs",
+    "specialtiesTitle": "Specialities",
+    "searchWhat": "Job",
+    "searchWhere": "Where",
+    "searchWhereHint": "Province or city",
+    "searchTransport": "Type of transport",
+    "searchTransportAny": "All types",
+    "searchSubmit": "Search jobs",
+    "tilesLabel": "Driver jobs by type",
+    "allOffers": "All jobs",
+    "featuredTitle": "Featured jobs for drivers",
+    "featuredAll": "See all jobs",
+    "featuredBadge": "Featured",
     "directionsTitle": "Choose a direction",
     "directionsCount": "{count, plural, one {# service} other {# services}}",
     "d1Title": "Driver jobs",
@@ -240,7 +259,8 @@
     "step4Title": "First trip",
     "step4Text": "in Spain",
     "applyTitle": "Request for CE drivers",
-    "applySubtitle": "Tell us about your experience: a manager will call and offer routes and housing."
+    "applySubtitle": "Tell us about your experience: a manager will call and offer routes and housing.",
+    "searchWhatHint": "Search jobs (e.g. C+E driver)…"
   },
   "placeholder": {
     "home": "Home"

@@ -223,7 +223,26 @@
   },
   "drivers": {
     "title": "Emprego de motorista CE em Espanha",
-    "subtitle": "Ofertas para motoristas CE, cursos CAP 95 e troca da carta. Colocação gratuita.",
+    "badge": "Emprego",
+    "heroTitle": "Motoristas <accent>Profissionais</accent>",
+    "heroLead": "Ofertas de emprego em transportes e logística em Espanha e na Europa",
+    "tickContracts": "Contratos estáveis",
+    "tickSalaries": "Salários competitivos",
+    "tickRoutes": "Rotas nacionais e internacionais",
+    "tickStart": "Início imediato",
+    "cta": "Ver ofertas para motoristas",
+    "specialtiesTitle": "Especialidades",
+    "searchWhat": "Oferta",
+    "searchWhere": "Onde",
+    "searchWhereHint": "Província ou cidade",
+    "searchTransport": "Tipo de transporte",
+    "searchTransportAny": "Todos os tipos",
+    "searchSubmit": "Procurar ofertas",
+    "tilesLabel": "Ofertas para motoristas por tipo",
+    "allOffers": "Todas as ofertas",
+    "featuredTitle": "Ofertas em destaque para motoristas",
+    "featuredAll": "Ver todas as ofertas",
+    "featuredBadge": "Destaque",
     "directionsTitle": "Escolha uma opção",
     "directionsCount": "{count, plural, one {# serviço} other {# serviços}}",
     "d1Title": "Emprego de motorista",
@@ -240,7 +259,8 @@
     "step4Title": "Primeira viagem",
     "step4Text": "em Espanha",
     "applyTitle": "Pedido para motoristas CE",
-    "applySubtitle": "Conte-nos a sua experiência: um gestor liga-lhe e propõe-lhe rotas e alojamento."
+    "applySubtitle": "Conte-nos a sua experiência: um gestor liga-lhe e propõe-lhe rotas e alojamento.",
+    "searchWhatHint": "Procurar oferta (ex. Motorista C+E)…"
   },
   "placeholder": {
     "home": "Início"

@@ -223,7 +223,26 @@
   },
   "drivers": {
     "title": "Jobs als CE-Fahrer in Spanien",
-    "subtitle": "Stellen für CE-Fahrer, CAP-95-Kurse und Umschreibung des Führerscheins. Kostenlose Vermittlung.",
+    "badge": "Jobs",
+    "heroTitle": "Professionelle <accent>Fahrer</accent>",
+    "heroLead": "Stellenangebote in Transport und Logistik in Spanien und Europa",
+    "tickContracts": "Feste Verträge",
+    "tickSalaries": "Gute Bezahlung",
+    "tickRoutes": "Nationale und internationale Touren",
+    "tickStart": "Sofortiger Start",
+    "cta": "Fahrerjobs ansehen",
+    "specialtiesTitle": "Fachgebiete",
+    "searchWhat": "Stelle",
+    "searchWhere": "Wo",
+    "searchWhereHint": "Provinz oder Stadt",
+    "searchTransport": "Transportart",
+    "searchTransportAny": "Alle Arten",
+    "searchSubmit": "Stellen suchen",
+    "tilesLabel": "Fahrerjobs nach Art",
+    "allOffers": "Alle Stellen",
+    "featuredTitle": "Top-Stellen für Fahrer",
+    "featuredAll": "Alle Stellen ansehen",
+    "featuredBadge": "Top",
     "directionsTitle": "Wählen Sie eine Option",
     "directionsCount": "{count, plural, one {# Leistung} other {# Leistungen}}",
     "d1Title": "Jobs als Fahrer",
@@ -240,7 +259,8 @@
     "step4Title": "Erste Fahrt",
     "step4Text": "in Spanien",
     "applyTitle": "Anfrage für CE-Fahrer",
-    "applySubtitle": "Erzählen Sie uns von Ihrer Erfahrung: Ein Berater ruft Sie an und schlägt Touren und Unterkunft vor."
+    "applySubtitle": "Erzählen Sie uns von Ihrer Erfahrung: Ein Berater ruft Sie an und schlägt Touren und Unterkunft vor.",
+    "searchWhatHint": "Jobs suchen (z. B. C+E-Fahrer)…"
   },
   "placeholder": {
     "home": "Startseite"

@@ -1,8 +1,75 @@
 import { Check } from "lucide-react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import type { ReactNode } from "react";
 
 import { BANNER_PHONE_MAX, BANNER_WIDTHS, SECTION_BANNERS } from "./section-banners";
+
+/** One tick of a banner: a plain promise, or a link when it names something to open. */
+export type BannerTick = { key: string; label: string; href?: string };
+
+type PhotoBannerProps = {
+  /** the photos /banners/<photo>-wide-<w>.webp and /banners/<photo>-phone-<w>.webp */
+  photo: string;
+  /** what sits above the title: the section's name, a badge */
+  head: ReactNode;
+  title: ReactNode;
+  /** the page heading when the banner is the page's own head; a promise (p) under a list's h1 */
+  titleAs?: "h1" | "p";
+  lead: string;
+  ticks?: BannerTick[];
+  /** a button under the ticks */
+  action?: ReactNode;
+  /** a card on the right of the words (under them on phones) */
+  aside?: ReactNode;
+  /** a modifier class for the page's own look */
+  className?: string;
+};
+
+const srcSet = (photo: string, kind: keyof typeof BANNER_WIDTHS) =>
+  BANNER_WIDTHS[kind].map((w) => `/banners/${photo}-${kind}-${w}.webp ${w}w`).join(", ");
+
+/** A wide photo with a navy veil on the left and words over it; phones get a taller photo of their own. */
+export function PhotoBanner({ photo, head, title, titleAs = "p", lead, ticks = [], action, aside, className }: PhotoBannerProps) {
+  const wide = BANNER_WIDTHS.wide;
+  const Title = titleAs;
+
+  return (
+    <section className={className ? `section-banner ${className}` : "section-banner"}>
+      <picture>
+        <source media={`(max-width: ${BANNER_PHONE_MAX}px)`} srcSet={srcSet(photo, "phone")} sizes="100vw" />
+        <img
+          className="section-banner__photo"
+          src={`/banners/${photo}-wide-${wide[wide.length - 1]}.webp`}
+          srcSet={srcSet(photo, "wide")}
+          sizes="100vw"
+          alt=""
+          fetchPriority="high"
+        />
+      </picture>
+      <div className="section-banner__body">
+        {head}
+        <Title className="section-banner__title">{title}</Title>
+        <p className="section-banner__lead">{lead}</p>
+        {ticks.length > 0 && (
+          <ul className="section-banner__kinds">
+            {ticks.map((tick) => {
+              const content = (
+                <>
+                  <Check size={14} strokeWidth={3} aria-hidden />
+                  {tick.label}
+                </>
+              );
+              return <li key={tick.key}>{tick.href ? <Link href={tick.href}>{content}</Link> : <span>{content}</span>}</li>;
+            })}
+          </ul>
+        )}
+        {action}
+      </div>
+      {aside}
+    </section>
+  );
+}
 
 type Props = {
   sectionKey: string;
@@ -11,54 +78,29 @@ type Props = {
   kinds: { key: string; name: string; href: string }[];
 };
 
-const srcSet = (key: string, kind: keyof typeof BANNER_WIDTHS) =>
-  BANNER_WIDTHS[kind].map((w) => `/banners/${key}-${kind}-${w}.webp ${w}w`).join(", ");
-
 /** The photo head of a section: its name, a promise and its main kinds over a photo of the section. */
 export async function SectionBanner({ sectionKey, sectionName, kinds }: Props) {
   const banner = SECTION_BANNERS[sectionKey];
   if (!banner) return null;
   const t = await getTranslations(`banners.${sectionKey}` as "banners.inmobiliaria");
   const Icon = banner.icon;
-  const wide = BANNER_WIDTHS.wide;
   const ticked = banner.kinds.flatMap((key) => kinds.filter((kind) => kind.key === key));
 
   return (
     <div className="container">
-      <section className="section-banner">
-        <picture>
-          <source media={`(max-width: ${BANNER_PHONE_MAX}px)`} srcSet={srcSet(sectionKey, "phone")} sizes="100vw" />
-          <img
-            className="section-banner__photo"
-            src={`/banners/${sectionKey}-wide-${wide[wide.length - 1]}.webp`}
-            srcSet={srcSet(sectionKey, "wide")}
-            sizes="100vw"
-            alt=""
-            fetchPriority="high"
-          />
-        </picture>
-        <div className="section-banner__body">
+      <PhotoBanner
+        photo={sectionKey}
+        head={
           <p className="section-banner__name">
             <Icon size={26} strokeWidth={2.2} aria-hidden />
             {sectionName}
           </p>
-          {/* a promise, not the page heading: the h1 names what the list holds */}
-          <p className="section-banner__title">{t.rich("title", { accent: (part) => <em>{part}</em> })}</p>
-          <p className="section-banner__lead">{t("lead")}</p>
-          {ticked.length > 0 && (
-            <ul className="section-banner__kinds">
-              {ticked.map((kind) => (
-                <li key={kind.key}>
-                  <Link href={kind.href}>
-                    <Check size={14} strokeWidth={3} aria-hidden />
-                    {kind.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </section>
+        }
+        // a promise, not the page heading: the h1 names what the list holds
+        title={t.rich("title", { accent: (part) => <em>{part}</em> })}
+        lead={t("lead")}
+        ticks={ticked.map((kind) => ({ key: kind.key, label: kind.name, href: kind.href }))}
+      />
     </div>
   );
 }

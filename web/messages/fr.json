@@ -223,7 +223,26 @@
   },
   "drivers": {
     "title": "Emploi de chauffeur CE en Espagne",
-    "subtitle": "Offres pour chauffeurs CE, formations CAP 95 et échange du permis. Placement gratuit.",
+    "badge": "Emploi",
+    "heroTitle": "Chauffeurs <accent>Professionnels</accent>",
+    "heroLead": "Offres d'emploi dans le transport et la logistique en Espagne et en Europe",
+    "tickContracts": "Contrats stables",
+    "tickSalaries": "Salaires compétitifs",
+    "tickRoutes": "Trajets nationaux et internationaux",
+    "tickStart": "Embauche immédiate",
+    "cta": "Voir les offres pour chauffeurs",
+    "specialtiesTitle": "Spécialités",
+    "searchWhat": "Offre",
+    "searchWhere": "Où",
+    "searchWhereHint": "Province ou ville",
+    "searchTransport": "Type de transport",
+    "searchTransportAny": "Tous les types",
+    "searchSubmit": "Chercher des offres",
+    "tilesLabel": "Offres pour chauffeurs par type",
+    "allOffers": "Toutes les offres",
+    "featuredTitle": "Offres à la une pour chauffeurs",
+    "featuredAll": "Voir toutes les offres",
+    "featuredBadge": "À la une",
     "directionsTitle": "Choisissez une option",
     "directionsCount": "{count, plural, one {# service} other {# services}}",
     "d1Title": "Emploi de chauffeur",
@@ -240,7 +259,8 @@
     "step4Title": "Premier trajet",
     "step4Text": "en Espagne",
     "applyTitle": "Demande pour chauffeurs CE",
-    "applySubtitle": "Parlez-nous de votre expérience : un conseiller vous appellera et vous proposera des trajets et un logement."
+    "applySubtitle": "Parlez-nous de votre expérience : un conseiller vous appellera et vous proposera des trajets et un logement.",
+    "searchWhatHint": "Chercher une offre (ex. chauffeur C+E)…"
   },
   "placeholder": {
     "home": "Accueil"
