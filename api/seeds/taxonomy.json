@@ -4840,7 +4840,7 @@
                 "en": "Holiday rental",
                 "pt": "Arrendamento de férias",
                 "fr": "Location saisonnière",
-                "de": "Ferienvermietung",
+                "de": "Ferienmiete",
                 "uk": "Подобова оренда",
                 "ru": "Посуточная аренда"
               }
@@ -5841,7 +5841,7 @@
             "uk": "Земля",
             "ru": "Земля"
           },
-          "icon": "map",
+          "icon": "land-plot",
           "synonyms": {
             "uk": [
               "земля",
@@ -5961,7 +5961,7 @@
             "fr": "Débarras",
             "de": "Abstellräume",
             "uk": "Комори",
-            "ru": "Кладові"
+            "ru": "Кладовые"
           },
           "icon": "archive",
           "synonyms": {
