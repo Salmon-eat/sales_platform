@@ -8,7 +8,7 @@
 .header-row {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 20px;
   min-height: 68px;
 }
 /* wide screens: the logo stands out into the side margin (up to 60px), never closer than ~24px to the edge */
@@ -19,7 +19,7 @@
 }
 .section-tabs {
   display: flex;
-  gap: 22px;
+  gap: 16px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -27,7 +27,7 @@
   padding: 22px 0 20px;
   border-bottom: 2px solid transparent;
   color: var(--chip-ink);
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 500;
   white-space: nowrap;
   transition:
@@ -3214,7 +3214,9 @@
 }
 
 /* ---------- header and home, narrow screens ---------- */
-@media (max-width: 1000px) {
+/* the six tabs need about 1280px next to the logo and the actions (in Russian and Ukrainian, the
+ * longest); below that they get a row of their own under the logo */
+@media (max-width: 1279px) {
   .header-row {
     flex-wrap: wrap;
     row-gap: 8px;
@@ -3232,6 +3234,8 @@
     padding: 12px 0 10px;
     font-size: 14px;
   }
+}
+@media (max-width: 1000px) {
   .section-tabs {
     gap: 16px;
     /* tabs scroll sideways on narrow phones; the fading edge shows there is more */
