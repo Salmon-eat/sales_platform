@@ -899,5 +899,11 @@
     "title": "Blog",
     "subtitle": "Como funcionam o emprego, a habitação e a burocracia em Espanha, em palavras simples.",
     "empty": "Ainda não há artigos."
+  },
+  "banners": {
+    "inmobiliaria": {
+      "title": "Encontre a sua nova <accent>casa</accent>",
+      "lead": "Compre, venda ou arrende imóveis em toda a Espanha"
+    }
   }
 }

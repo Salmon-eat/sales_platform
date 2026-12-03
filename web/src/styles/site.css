@@ -2206,6 +2206,132 @@
   padding-top: 4px;
   padding-bottom: 64px;
 }
+/* the photo head of a section: the words sit on a navy veil on the left, the photo shows on the right */
+.section-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 300px;
+  margin-bottom: 8px;
+  border-radius: 18px;
+  background: var(--navy);
+  color: #fff;
+}
+.section-banner__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+.section-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--navy) 94%, transparent) 0%,
+    color-mix(in srgb, var(--navy) 78%, transparent) 34%,
+    color-mix(in srgb, var(--navy) 0%, transparent) 62%
+  );
+}
+.section-banner__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 560px;
+  padding: 34px 40px;
+}
+.section-banner__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+.section-banner__name svg {
+  color: var(--accent);
+}
+.section-banner__title {
+  margin: 0;
+  font-size: clamp(28px, 3.4vw, 42px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.section-banner__title em {
+  color: var(--accent);
+  font-style: normal;
+}
+.section-banner__lead {
+  margin: 0;
+  font-size: 16px;
+  opacity: 0.92;
+}
+.section-banner__kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.section-banner__kinds a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.section-banner__kinds a:hover {
+  color: var(--accent);
+}
+.section-banner__kinds svg {
+  display: grid;
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+}
+/* phones: a taller photo with the sky on top; the words sit over a veil from the top down */
+@media (max-width: 640px) {
+  .section-banner {
+    min-height: 0;
+    border-radius: 14px;
+  }
+  .section-banner__photo {
+    object-position: center bottom;
+  }
+  .section-banner::before {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--navy) 88%, transparent) 0%,
+      color-mix(in srgb, var(--navy) 60%, transparent) 55%,
+      color-mix(in srgb, var(--navy) 10%, transparent) 100%
+    );
+  }
+  .section-banner__body {
+    gap: 8px;
+    padding: 20px 18px 120px;
+  }
+  .section-banner__name {
+    font-size: 16px;
+  }
+  .section-banner__lead {
+    font-size: 14.5px;
+  }
+  .section-banner__kinds {
+    gap: 6px 12px;
+  }
+  .section-banner__kinds a {
+    font-size: 13.5px;
+  }
+}
 /* list pages: the search and the heading sit in the results column, level with the filters panel */
 .search-head h1 {
   margin: 22px 0 4px;

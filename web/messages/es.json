@@ -899,5 +899,11 @@
     "title": "Blog",
     "subtitle": "Cómo funcionan el empleo, la vivienda y los trámites en España, en palabras claras.",
     "empty": "Todavía no hay artículos."
+  },
+  "banners": {
+    "inmobiliaria": {
+      "title": "Encuentra tu nuevo <accent>hogar</accent>",
+      "lead": "Compra, vende o alquila propiedades en toda España"
+    }
   }
 }

@@ -899,5 +899,11 @@
     "title": "Blog",
     "subtitle": "Wie Arbeit, Wohnen und Behördengänge in Spanien funktionieren, in klaren Worten.",
     "empty": "Noch keine Artikel."
+  },
+  "banners": {
+    "inmobiliaria": {
+      "title": "Finden Sie Ihr neues <accent>Zuhause</accent>",
+      "lead": "Immobilien in ganz Spanien kaufen, verkaufen oder mieten"
+    }
   }
 }

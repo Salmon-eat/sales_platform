@@ -1,0 +1,17 @@
+import { House, type LucideIcon } from "lucide-react";
+
+/**
+ * Sections that open with a photo banner on their list pages. A section is added here with its icon and
+ * its two photos (/banners/<key>-wide-<w>.webp for wide screens, /banners/<key>-phone-<w>.webp for
+ * phones); the words live in messages under banners.<key>. Sections without an entry keep the plain head.
+ */
+export type SectionBanner = { icon: LucideIcon };
+
+export const SECTION_BANNERS: Record<string, SectionBanner> = {
+  inmobiliaria: { icon: House },
+};
+
+export const BANNER_WIDTHS = { wide: [1200, 2400], phone: [720, 1440] } as const;
+
+/** The phone photo is used up to this width; above it, the wide one. Matches the phone layout in CSS. */
+export const BANNER_PHONE_MAX = 640;

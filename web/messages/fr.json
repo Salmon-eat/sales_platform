@@ -899,5 +899,11 @@
     "title": "Blog",
     "subtitle": "Emploi, logement et démarches en Espagne, expliqués simplement.",
     "empty": "Pas encore d'articles."
+  },
+  "banners": {
+    "inmobiliaria": {
+      "title": "Trouvez votre nouveau <accent>chez-vous</accent>",
+      "lead": "Achetez, vendez ou louez un bien partout en Espagne"
+    }
   }
 }
