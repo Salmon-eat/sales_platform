@@ -85,7 +85,30 @@
     "statsListings": "Anzeigen",
     "statsToday": "neu heute",
     "statsSections": "Rubriken",
-    "allSections": "Alle Rubriken",
+    "mainTitle": "Hauptkategorien",
+    "mainLead": "Finden Sie auf Citobazar genau das, was Sie suchen",
+    "cards": {
+      "empleo": {
+        "text": "Stellenangebote und Stellengesuche"
+      },
+      "choferes": {
+        "title": "Berufskraftfahrer C, C+E",
+        "text": "Arbeit für Lkw- und Sattelzugfahrer"
+      },
+      "legal": {
+        "title": "Anwälte, Steuern und Aufenthaltsrecht",
+        "text": "NIE, TIE, Padrón, Genehmigungen und Behördengänge in Spanien"
+      },
+      "inmobiliaria": {
+        "text": "Kauf, Verkauf und Vermietung von Immobilien"
+      },
+      "motor": {
+        "text": "Autos, Motorräder und Fahrzeuge aller Art"
+      },
+      "servicios": {
+        "text": "Fachleute und Dienstleistungen für den Alltag"
+      }
+    },
     "seeAll": "Alle ansehen",
     "freshAds": "Neue Anzeigen",
     "topTitle": "TOP-Anzeigen",
@@ -324,12 +347,7 @@
       "inmobiliaria": "Wohnung, Zimmer, Gewerbefläche…",
       "motor": "Auto, Motorrad, Transporter…",
       "servicios": "Dokumente, Renovierung, Umzug…",
-      "servicios-sec": "Renovierung, Reinigung, Anwalt…",
-      "articulos": "Handy, Sofa, Fahrrad…",
-      "animales": "Hund, Katze, Tierarzt…",
-      "negocios": "Geschäftsübergabe, Maschinen, Firma…",
-      "formacion-sec": "Englisch, Fahrschule, Kurs…",
-      "comunidad": "Veranstaltung, zu verschenken, verloren…"
+      "servicios-sec": "Renovierung, Reinigung, Anwalt…"
     },
     "fieldLabel": "Anzeigen suchen"
   },

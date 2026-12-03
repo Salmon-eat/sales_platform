@@ -85,7 +85,30 @@
     "statsListings": "annonces",
     "statsToday": "nouvelles aujourd'hui",
     "statsSections": "rubriques",
-    "allSections": "Toutes les rubriques",
+    "mainTitle": "Catégories principales",
+    "mainLead": "Trouvez exactement ce que vous cherchez sur Citobazar",
+    "cards": {
+      "empleo": {
+        "text": "Offres et demandes d'emploi"
+      },
+      "choferes": {
+        "title": "Chauffeurs professionnels C, C+E",
+        "text": "Du travail pour les chauffeurs poids lourd et semi-remorque"
+      },
+      "legal": {
+        "title": "Avocats, impôts et régularisation",
+        "text": "NIE, TIE, padrón, permis et démarches en Espagne"
+      },
+      "inmobiliaria": {
+        "text": "Achat, vente et location de biens immobiliers"
+      },
+      "motor": {
+        "text": "Voitures, motos et véhicules de tout type"
+      },
+      "servicios": {
+        "text": "Des professionnels et des services pour le quotidien"
+      }
+    },
     "seeAll": "Tout voir",
     "freshAds": "Annonces récentes",
     "topTitle": "Annonces TOP",
@@ -324,12 +347,7 @@
       "inmobiliaria": "Appartement, chambre, local…",
       "motor": "Voiture, moto, utilitaire…",
       "servicios": "Papiers, travaux, déménagement…",
-      "servicios-sec": "Travaux, ménage, avocat…",
-      "articulos": "Téléphone, canapé, vélo…",
-      "animales": "Chien, chat, vétérinaire…",
-      "negocios": "Cession, machines, entreprise…",
-      "formacion-sec": "Anglais, auto-école, cours…",
-      "comunidad": "Événement, à donner, perdu…"
+      "servicios-sec": "Travaux, ménage, avocat…"
     },
     "fieldLabel": "Rechercher des annonces"
   },

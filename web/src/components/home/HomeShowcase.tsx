@@ -6,7 +6,7 @@ import { AdSearch } from "@/components/home/AdSearch";
 import { HeroScene } from "@/components/home/HeroScene";
 import { HomeAds } from "@/components/home/HomeAds";
 import { HomeCompanies } from "@/components/home/HomeCompanies";
-import { SectionGrid } from "@/components/home/SectionGrid";
+import { MainCategories } from "@/components/home/MainCategories";
 import { ViewedHistory } from "@/components/home/ViewedHistory";
 import type { Locale } from "@/i18n/routing";
 import { localizedPath, prefixed } from "@/lib/routes";
@@ -44,7 +44,7 @@ export async function HomeShowcase({ locale, home }: { locale: Locale; home: Hom
       </section>
 
       <div className="container home-content">
-        <SectionGrid locale={locale} sections={home.sections} />
+        <MainCategories locale={locale} sections={home.sections} />
 
         <HomeAds title={t("topTitle")} label={t("topLabel")} listings={home.top ?? []} locale={locale} />
 

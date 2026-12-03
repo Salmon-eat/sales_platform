@@ -1615,74 +1615,125 @@
   font-size: 14.5px;
   font-weight: 600;
 }
-/* three across on a computer (nine sections make an even 3 × 3), wide enough for the category hints */
+/* "Main categories": three photo cards across on a computer, two on a phone */
+.main-categories__head {
+  display: grid;
+  gap: 4px;
+}
+.main-categories__head p {
+  margin: 0;
+  color: var(--muted);
+}
 .section-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(max(340px, calc((100% - 32px) / 3)), 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(max(300px, calc((100% - 36px) / 3)), 1fr));
+  gap: 18px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-/* a white card: the section's picture on a pad tinted with the section's own hue (--hue, set inline) */
+/* the words sit on the left over a light veil; the photo fills the right; the corner takes the card's tone */
 .section-card {
+  --tone: var(--accent);
+  position: relative;
+  isolation: isolate;
   display: flex;
-  align-items: center;
-  gap: 18px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
   height: 100%;
-  padding: 16px 18px 16px 16px;
+  min-height: 228px;
+  padding: 20px 22px;
+  overflow: hidden;
   border-radius: 18px;
   border: 1px solid var(--line);
   background: var(--surface);
-  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+  color: var(--ink);
+  box-shadow: 0 6px 18px rgba(22, 24, 29, 0.06);
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+.section-card--navy {
+  --tone: var(--navy);
 }
 .section-card:hover {
-  border-color: color-mix(in srgb, var(--hue) 45%, var(--line));
-  box-shadow: 0 10px 24px rgba(22, 24, 29, 0.07);
+  box-shadow: 0 14px 30px rgba(22, 24, 29, 0.12);
   transform: translateY(-2px);
 }
-.section-card__art {
+.section-card__photo {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -2;
+  width: 68%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  transition: transform 0.3s;
+}
+.section-card:hover .section-card__photo {
+  transform: scale(1.04);
+}
+.section-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    var(--surface) 34%,
+    color-mix(in srgb, var(--surface) 80%, transparent) 46%,
+    color-mix(in srgb, var(--surface) 0%, transparent) 72%
+  );
+}
+.section-card::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 96px;
+  height: 52px;
+  background: var(--tone);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+.section-card__icon {
   display: grid;
   place-items: center;
-  flex: none;
-  width: 84px;
-  height: 84px;
-  border-radius: 16px;
-  background: color-mix(in srgb, var(--hue) 14%, var(--surface));
-}
-.section-card__art svg {
-  transition: transform 0.2s;
-}
-.section-card:hover .section-card__art svg {
-  transform: scale(1.08) rotate(-3deg);
-}
-.section-card__body {
-  display: grid;
-  gap: 3px;
-  min-width: 0;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: var(--tone);
+  color: #fff;
 }
 .section-card__title {
-  font-size: 18px;
-  font-weight: 600;
+  max-width: 62%;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
 }
-.section-card__count {
+.section-card__text {
+  max-width: 52%;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 14.5px;
+  line-height: 1.35;
 }
-/* the categories may take two lines, so "Renovation & Construction · Moving" is read whole */
-.section-card__hints {
-  display: -webkit-box;
-  overflow: hidden;
-  color: var(--faint);
-  font-size: 13px;
-  line-height: 1.45;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
+.section-card__go {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-top: auto;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  transition: transform 0.2s;
+}
+.section-card:hover .section-card__go {
+  transform: translateX(3px);
 }
 @media (prefers-reduced-motion: reduce) {
   .section-card,
-  .section-card__art svg {
+  .section-card__photo,
+  .section-card__go {
     transition: none;
   }
 }
@@ -2473,22 +2524,14 @@
     transform: translateY(-12px);
   }
 }
-.section-card {
-  position: relative;
-}
-.section-card__chevron {
-  flex: none;
-  margin-left: auto;
-  color: var(--faint);
-  transition: transform 0.2s;
-}
 .section-card--open {
   border-color: var(--accent);
   box-shadow: 0 0 0 1px var(--accent) inset;
 }
-.section-card--open .section-card__chevron {
-  transform: rotate(180deg);
-  color: var(--accent);
+/* the arrow turns down while the card's panel is open under it */
+.section-card--open .section-card__go,
+.section-card--open:hover .section-card__go {
+  transform: rotate(90deg);
 }
 /* the "what are you looking for?" panel itself */
 .picker {
@@ -3998,38 +4041,55 @@ button.contact-channel {
   .home-block__head h2 {
     font-size: 17px;
   }
-  /* sections: compact 3 × 3 tiles, picture and name; counts and hints stay on wider screens */
+  /* main categories: two across, the photo behind, the name over a veil at the bottom */
   .section-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
   .section-card {
-    flex-direction: column;
-    justify-content: center;
-    gap: 6px;
-    min-height: 76px;
-    padding: 8px 4px;
+    justify-content: flex-end;
+    gap: 0;
+    min-height: 118px;
+    padding: 10px 12px;
     border-radius: 14px;
-    text-align: center;
   }
-  .section-card__art {
-    width: 38px;
-    height: 38px;
-    border-radius: 11px;
+  .section-card__photo {
+    width: 100%;
+    object-position: 70% center;
   }
-  .section-card__art svg {
-    width: 24px;
+  .section-card::before {
+    background: linear-gradient(
+      0deg,
+      var(--surface) 22%,
+      color-mix(in srgb, var(--surface) 70%, transparent) 48%,
+      color-mix(in srgb, var(--surface) 0%, transparent) 78%
+    );
+  }
+  .section-card::after {
+    width: 44px;
     height: 24px;
   }
+  .section-card__icon {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    width: 34px;
+    height: 34px;
+    margin: 0;
+  }
+  .section-card__icon svg {
+    width: 18px;
+    height: 18px;
+  }
   .section-card__title {
-    font-size: 13px;
-    line-height: 1.15;
+    max-width: 100%;
+    font-size: 14px;
+    line-height: 1.2;
     overflow-wrap: anywhere;
     hyphens: auto;
   }
-  .section-card__count,
-  .section-card__hints,
-  .section-card__chevron {
+  .section-card__text,
+  .section-card__go {
     display: none;
   }
   /* ads on the home page scroll sideways, so the next block is still in sight */
@@ -4057,29 +4117,18 @@ button.contact-channel {
   }
 }
 
-/* "Недвижимость", the longest section name, still fits a third of a 360px phone whole */
-@media (max-width: 379px) {
-  .section-card__title {
-    font-size: 12px;
-  }
-}
 
 /* narrower than common phones (a folded screen, a split window): everything still fits the width */
 @media (max-width: 359px) {
   .header-row > a.logo {
     font-size: 18px;
   }
-  /* "Недвижимость" has to fit a third of a 320px screen whole: Chrome on Windows does not hyphenate Russian */
-  .section-grid {
-    gap: 6px;
-  }
+  /* "Профессиональные" has to fit half of a 320px screen whole: Chrome on Windows does not hyphenate Russian */
   .section-card {
-    padding-inline: 2px;
+    padding-inline: 8px;
   }
   .section-card__title {
-    font-size: 11px;
-    letter-spacing: -0.01em;
-    overflow-wrap: anywhere;
+    font-size: 12px;
   }
   .bottom-nav-item {
     font-size: 10.5px;
@@ -4108,10 +4157,6 @@ button.contact-channel {
   /* the flag alone names the language, so the header stays one row */
   .locale-switcher__current {
     display: none;
-  }
-  /* three tiles in a row would cut the longest section names */
-  .section-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 299px) {

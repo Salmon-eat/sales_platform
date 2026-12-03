@@ -85,7 +85,30 @@
     "statsListings": "anuncios",
     "statsToday": "nuevos hoy",
     "statsSections": "secciones",
-    "allSections": "Todas las secciones",
+    "mainTitle": "Categorías principales",
+    "mainLead": "Encuentra exactamente lo que buscas en Citobazar",
+    "cards": {
+      "empleo": {
+        "text": "Ofertas y demandas de trabajo"
+      },
+      "choferes": {
+        "title": "Choferes profesionales C, C+E",
+        "text": "Trabajo para conductores de camión y tráiler"
+      },
+      "legal": {
+        "title": "Abogados, impuestos y legalización",
+        "text": "NIE, TIE, padrón, permisos y trámites en España"
+      },
+      "inmobiliaria": {
+        "text": "Compra, venta y alquiler de inmuebles"
+      },
+      "motor": {
+        "text": "Coches, motos y vehículos de todo tipo"
+      },
+      "servicios": {
+        "text": "Profesionales y servicios para tu día a día"
+      }
+    },
     "seeAll": "Ver todo",
     "freshAds": "Anuncios recientes",
     "topTitle": "Anuncios TOP",
@@ -324,12 +347,7 @@
       "inmobiliaria": "Piso, habitación, local…",
       "motor": "Coche, moto, furgoneta…",
       "servicios": "Documentos, reformas, mudanzas…",
-      "servicios-sec": "Reformas, limpieza, abogado…",
-      "articulos": "Móvil, sofá, bicicleta…",
-      "animales": "Perro, gato, veterinario…",
-      "negocios": "Traspaso, maquinaria, empresa…",
-      "formacion-sec": "Inglés, autoescuela, curso…",
-      "comunidad": "Evento, se regala, perdido…"
+      "servicios-sec": "Reformas, limpieza, abogado…"
     },
     "fieldLabel": "Buscar anuncios"
   },

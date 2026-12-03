@@ -85,7 +85,30 @@
     "statsListings": "anúncios",
     "statsToday": "novos hoje",
     "statsSections": "secções",
-    "allSections": "Todas as secções",
+    "mainTitle": "Categorias principais",
+    "mainLead": "Encontre exatamente o que procura no Citobazar",
+    "cards": {
+      "empleo": {
+        "text": "Ofertas e procura de emprego"
+      },
+      "choferes": {
+        "title": "Motoristas profissionais C, C+E",
+        "text": "Trabalho para motoristas de camião e TIR"
+      },
+      "legal": {
+        "title": "Advogados, impostos e legalização",
+        "text": "NIE, TIE, padrón, autorizações e trâmites em Espanha"
+      },
+      "inmobiliaria": {
+        "text": "Compra, venda e arrendamento de imóveis"
+      },
+      "motor": {
+        "text": "Carros, motas e veículos de todo o tipo"
+      },
+      "servicios": {
+        "text": "Profissionais e serviços para o dia a dia"
+      }
+    },
     "seeAll": "Ver tudo",
     "freshAds": "Anúncios recentes",
     "topTitle": "Anúncios TOP",
@@ -324,12 +347,7 @@
       "inmobiliaria": "Apartamento, quarto, loja…",
       "motor": "Carro, mota, carrinha…",
       "servicios": "Documentos, remodelações, mudanças…",
-      "servicios-sec": "Remodelações, limpezas, advogado…",
-      "articulos": "Telemóvel, sofá, bicicleta…",
-      "animales": "Cão, gato, veterinário…",
-      "negocios": "Trespasse, maquinaria, empresa…",
-      "formacion-sec": "Inglês, escola de condução, curso…",
-      "comunidad": "Evento, oferece-se, perdido…"
+      "servicios-sec": "Remodelações, limpezas, advogado…"
     },
     "fieldLabel": "Pesquisar anúncios"
   },

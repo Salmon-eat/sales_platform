@@ -85,7 +85,30 @@
     "statsListings": "listings",
     "statsToday": "new today",
     "statsSections": "sections",
-    "allSections": "All sections",
+    "mainTitle": "Main categories",
+    "mainLead": "Find exactly what you are looking for on Citobazar",
+    "cards": {
+      "empleo": {
+        "text": "Job offers and people looking for work"
+      },
+      "choferes": {
+        "title": "Professional drivers C, C+E",
+        "text": "Work for lorry and articulated truck drivers"
+      },
+      "legal": {
+        "title": "Lawyers, taxes and legal status",
+        "text": "NIE, TIE, padrón, permits and paperwork in Spain"
+      },
+      "inmobiliaria": {
+        "text": "Buying, selling and renting property"
+      },
+      "motor": {
+        "text": "Cars, motorbikes and vehicles of every kind"
+      },
+      "servicios": {
+        "text": "Professionals and services for everyday life"
+      }
+    },
     "seeAll": "See all",
     "freshAds": "Newest listings",
     "topTitle": "TOP ads",
@@ -324,12 +347,7 @@
       "inmobiliaria": "Flat, room, premises…",
       "motor": "Car, motorbike, van…",
       "servicios": "Documents, renovation, moving…",
-      "servicios-sec": "Renovation, cleaning, lawyer…",
-      "articulos": "Phone, sofa, bike…",
-      "animales": "Dog, cat, vet…",
-      "negocios": "Business for sale, machinery, company…",
-      "formacion-sec": "English, driving school, course…",
-      "comunidad": "Event, free stuff, lost…"
+      "servicios-sec": "Renovation, cleaning, lawyer…"
     },
     "fieldLabel": "Search ads"
   },

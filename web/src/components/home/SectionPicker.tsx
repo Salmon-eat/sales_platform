@@ -1,23 +1,24 @@
 "use client";
 
-import { ChevronDown, X } from "lucide-react";
+import { X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { type CSSProperties, Fragment, type MouseEvent, type ReactNode, useEffect, useRef, useState } from "react";
+import { Fragment, type MouseEvent, type ReactNode, useEffect, useRef, useState } from "react";
 
 import { asLocale } from "@/i18n/routing";
 import { facetTitle, facetValueLabel } from "@/lib/facets";
-import { prefixed } from "@/lib/routes";
 import { isActive, type Pairs, toggleValue } from "@/lib/search-url";
 import { isJobsSection, sectionUi } from "@/lib/sections";
 import type { CategoryFacet, FacetGroup, SearchResponse } from "@/lib/types";
 
-type Section = { key: string; slug: string; name: string };
+/** A card of the grid: a section key (its panel, if it has one) and where the card leads. */
+type Section = { key: string; href: string; name: string };
 
 export type SectionCard = {
   section: Section;
-  style?: CSSProperties;
+  /** the card's own look; "--open" is added while its panel is open */
+  className: string;
   /** the card's picture and words, drawn on the server */
   inside: ReactNode;
 };
@@ -26,7 +27,7 @@ export type SectionCard = {
 const DEBOUNCE_MS = 200;
 
 /**
- * "All sections" on the home page. A section that has a "what are you looking for?" panel (SECTION_UI)
+ * "Main categories" on the home page. A section that has a "what are you looking for?" panel (SECTION_UI)
  * slides it open right under its own row, the way OLX does: the other cards stay where they are.
  * Every card stays a real link: a middle click, or a browser without scripts, opens the section.
  */
@@ -43,15 +44,14 @@ export function SectionGridList({ cards }: { cards: SectionCard[] }) {
 
   return (
     <ul className="section-grid">
-      {cards.map(({ section, style, inside }) => {
+      {cards.map(({ section, className, inside }) => {
         const isOpen = open === section.key;
         return (
           <Fragment key={section.key}>
             <li>
               <Link
-                href={prefixed(locale, section.slug)}
-                className={isOpen ? "section-card section-card--open" : "section-card"}
-                style={style}
+                href={section.href}
+                className={isOpen ? `${className} section-card--open` : className}
                 onClick={(e) => onClick(e, section.key)}
                 // pointed at or tabbed to: fetch the panel's numbers now, so the click opens it full
                 onPointerEnter={() => sectionUi(section.key).picker && void warmUp(section.key, locale)}
@@ -59,7 +59,6 @@ export function SectionGridList({ cards }: { cards: SectionCard[] }) {
                 aria-expanded={sectionUi(section.key).picker ? isOpen : undefined}
               >
                 {inside}
-                {sectionUi(section.key).picker && <ChevronDown className="section-card__chevron" size={20} aria-hidden />}
               </Link>
             </li>
             {/* a full-width row placed after the card; the grid packs the rest of the card's row back in
@@ -174,7 +173,7 @@ function SectionPickerPanel({ section, onClose }: { section: Section; onClose: (
 
   const target = (() => {
     const qs = new URLSearchParams(queryOf(category, place, pairs)).toString().replace(/%2C/gi, ",");
-    return `${prefixed(locale, section.slug)}${qs ? `?${qs}` : ""}`;
+    return `${section.href}${qs ? `?${qs}` : ""}`;
   })();
 
   // once it is on screen, bring it into view if it opened under a row low on the screen
