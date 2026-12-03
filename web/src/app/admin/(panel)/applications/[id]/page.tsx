@@ -43,9 +43,7 @@ export default async function ApplicationPage({ params, searchParams }: Props) {
   return (
     <>
       <nav className="breadcrumbs">
-        <Link href={a.bot ? "/admin/applications?from=bot" : "/admin/applications"}>
-          {t("title")} · {t(a.bot ? "tabs.bot" : "tabs.site")}
-        </Link>
+        <Link href="/admin/applications">{t("title")}</Link>
         <span aria-hidden>›</span>
         <span>#{a.id}</span>
       </nav>
@@ -72,22 +70,6 @@ export default async function ApplicationPage({ params, searchParams }: Props) {
                   №{a.listing.id} · {a.listing.location_name ?? t("row.noCity")}
                 </span>
               </div>
-            </>
-          ) : a.bot ? (
-            <>
-              <span className="badge badge--tg">{t("kind.telegram")}</span>
-              <p className="app-detail__job">{a.bot.title ?? a.category_name}</p>
-              {a.bot.card && (
-                <>
-                  <h3>{t("bot.card")}</h3>
-                  <pre className="app-detail__card">{a.bot.card}</pre>
-                </>
-              )}
-              {a.bot.topic_url && (
-                <a href={a.bot.topic_url} target="_blank" rel="noopener noreferrer" className="btn btn--ghost-dark btn--sm">
-                  {t("bot.topic")}
-                </a>
-              )}
             </>
           ) : (
             <>
@@ -141,41 +123,16 @@ export default async function ApplicationPage({ params, searchParams }: Props) {
           <dl className="app-detail__dl">
             <dt>{t("detail.phone")}</dt>
             <dd>{a.phone ? <a href={`tel:${a.phone}`}>{a.phone}</a> : <span className="muted">{t("row.noPhone")}</span>}</dd>
-            {a.bot ? (
-              <>
-                <dt>{t("bot.username")}</dt>
-                <dd>
-                  {a.bot.username ? (
-                    <a href={`https://t.me/${a.bot.username}`} target="_blank" rel="noopener noreferrer">
-                      @{a.bot.username}
-                    </a>
-                  ) : (
-                    "—"
-                  )}
-                </dd>
-                <dt>{t("bot.number")}</dt>
-                <dd>№{a.bot.app_id}</dd>
-                <dt>{t("bot.manager")}</dt>
-                <dd>{a.bot.manager_name ?? <span className="muted">{t("bot.noManager")}</span>}</dd>
-              </>
-            ) : (
-              <>
-                <dt>{t("table.contact")}</dt>
-                <dd>{a.source === "chat" && !a.phone ? t("kind.message") : t(`messenger.${a.messenger}`)}</dd>
-                <dt>{t("table.inSpain")}</dt>
-                <dd>{a.in_spain === null ? "—" : a.in_spain ? tc("yes") : tc("no")}</dd>
-              </>
-            )}
-            <dt>{t(a.bot ? "detail.lang" : "detail.siteLang")}</dt>
+            <dt>{t("table.contact")}</dt>
+            <dd>{a.source === "chat" && !a.phone ? t("kind.message") : t(`messenger.${a.messenger}`)}</dd>
+            <dt>{t("table.inSpain")}</dt>
+            <dd>{a.in_spain === null ? "—" : a.in_spain ? tc("yes") : tc("no")}</dd>
+            <dt>{t("detail.siteLang")}</dt>
             <dd>{a.lang.toUpperCase()}</dd>
             <dt>{t("table.date")}</dt>
             <dd>{fmt(a.created_at)}</dd>
-            {!a.bot && (
-              <>
-                <dt>{t("gdpr.consent")}</dt>
-                <dd>{t("gdpr.consentValue", { date: fmt(a.consent_at), version: a.consent_version })}</dd>
-              </>
-            )}
+            <dt>{t("gdpr.consent")}</dt>
+            <dd>{t("gdpr.consentValue", { date: fmt(a.consent_at), version: a.consent_version })}</dd>
             {utm.length > 0 && (
               <>
                 <dt>{t("detail.utm")}</dt>
@@ -192,30 +149,16 @@ export default async function ApplicationPage({ params, searchParams }: Props) {
         </section>
       </div>
 
-      {(a.source === "chat" || a.bot) && (
+      {a.source === "chat" && (
         <section className="admin-section">
-          <h2>{t(a.bot ? "chat.titleBot" : "chat.title")}</h2>
-          <p className="muted small">{t(a.bot ? "chat.hintBot" : "chat.hint")}</p>
+          <h2>{t("chat.title")}</h2>
+          <p className="muted small">{t("chat.hint")}</p>
           <ol className="chat-thread">
             {a.messages.map((m) => (
               <li key={m.id} className={`chat-msg chat-msg--${m.author}`}>
                 <span className="chat-msg__who">
-                  {m.author === "visitor"
-                    ? a.name
-                    : m.author === "note"
-                      ? `${t("chat.note")}${m.author_name ? ` · ${m.author_name}` : ""}`
-                      : (m.author_name ?? t("chat.manager"))}{" "}
-                  · {fmt(m.created_at)}
-                  {m.delivery && m.delivery !== "delivered" && (
-                    <span className={`chat-msg__delivery chat-msg__delivery--${m.delivery}`}>
-                      {" "}
-                      · {t(`chat.delivery.${m.delivery}`)}
-                    </span>
-                  )}
+                  {m.author === "visitor" ? a.name : (m.author_name ?? t("chat.manager"))} · {fmt(m.created_at)}
                 </span>
-                {m.content_type && m.content_type !== "text" && (
-                  <span className="chat-msg__attachment">{t("chat.attachment", { type: m.content_type })}</span>
-                )}
                 {m.text && <p>{m.text}</p>}
               </li>
             ))}
@@ -262,8 +205,7 @@ export default async function ApplicationPage({ params, searchParams }: Props) {
           </ul>
         )}
       </section>
-      {/* the bot's records follow the bot's own rules: no erasure or export from the site */}
-      {isAdmin && !a.anonymized_at && !a.bot && (
+      {isAdmin && !a.anonymized_at && (
         <section className="admin-section gdpr-box">
           <h2>{t("gdpr.title")}</h2>
           <p className="muted small">{t("gdpr.hint", { count: a.person_applications })}</p>

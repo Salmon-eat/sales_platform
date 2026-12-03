@@ -686,7 +686,7 @@ export type AdminApplication = {
   updated_at: string;
   /** new/in progress without changes for 48 h */
   stale: boolean;
-  /** site chat / Telegram messages staff has not read yet */
+  /** site chat messages staff has not read yet */
   unread: number;
   /** the candidate attached a CV */
   has_cv: boolean;
@@ -696,27 +696,11 @@ export type ChatMessage = { id: number; author: "visitor" | "staff"; text: strin
 
 export type AdminChatMessage = {
   id: number;
-  /** note: the team's note in the Telegram topic */
-  author: "visitor" | "staff" | "note";
-  /** a manager who wrote in Telegram, or the admin user */
+  author: "visitor" | "staff";
+  /** the team member who answered */
   author_name: string | null;
   text: string;
-  /** Telegram: text, photo, voice, document... */
-  content_type: string | null;
-  /** Telegram: did the reply reach the client */
-  delivery: "pending" | "delivered" | "failed" | null;
   created_at: string;
-};
-
-export type BotInfo = {
-  app_id: number;
-  title: string | null;
-  /** the questionnaire card as plain text */
-  card: string | null;
-  username: string | null;
-  topic_url: string | null;
-  manager_name: string | null;
-  status: string | null;
 };
 
 export type AppliedListing = {
@@ -833,10 +817,8 @@ export type AdminApplicationDetail =AdminApplication & {
   /** other applications from the same phone */
   history: AdminApplication[];
   notes: { id: number; text: string; created_at: string }[];
-  /** the conversation: site chat (the orange window) or the Telegram bot */
+  /** the conversation in the site chat (the orange window) */
   messages: AdminChatMessage[];
-  /** an application from the Telegram bot */
-  bot: BotInfo | null;
   /** answers to the listing's questions, in the admin language */
   answers: { question: string; answer: string }[];
   /** the candidate's CV */

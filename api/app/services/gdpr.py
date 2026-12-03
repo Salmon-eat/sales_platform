@@ -16,17 +16,12 @@ FINAL_STATUSES = ("done", "rejected")
 
 
 async def person_applications(session: AsyncSession, application: Application) -> list[Application]:
-    """A person is their normalised phone (admin spec §5); without a phone, just this application.
-
-    Only the site's applications: the Telegram bot's are a mirror of the bot's own records, which follow the
-    bot's rules, so the site never erases or exports them."""
-    if application.source == "bot":
-        return []
+    """A person is their normalised phone (admin spec §5); without a phone, just this application."""
     if not application.phone:
         return [application]
     rows = await session.scalars(
         select(Application)
-        .where(Application.phone == application.phone, Application.source != "bot")
+        .where(Application.phone == application.phone)
         .order_by(Application.created_at)
     )
     return list(rows.all())
@@ -104,7 +99,6 @@ async def anonymize_expired(session: AsyncSession) -> int:
     rows = await session.scalars(
         select(Application).where(
             Application.status.in_(FINAL_STATUSES),
-            Application.source != "bot",  # the bot keeps its own records by its own rules
             Application.updated_at < before,
             Application.anonymized_at.is_(None),
         )

@@ -36,8 +36,7 @@
   "kind": {
     "response": "Candidatura a oferta",
     "callback": "Petición de llamada",
-    "message": "Mensaje desde la web",
-    "telegram": "Solicitud del bot de Telegram"
+    "message": "Mensaje desde la web"
   },
   "detail": {
     "request": "Solicitud",
@@ -48,7 +47,6 @@
     "notes": "Solicitudes repetidas",
     "history": "Otras solicitudes de este número",
     "noHistory": "No hay otras solicitudes.",
-    "lang": "Idioma",
     "answers": "Respuestas del candidato",
     "cv": "Currículum",
     "cvDownload": "Descargar currículum"
@@ -60,16 +58,7 @@
     "hint": "La persona ve la respuesta en la ventana del chat de la web, aunque no haya dejado teléfono.",
     "manager": "Gestor",
     "placeholder": "Respuesta…",
-    "send": "Enviar",
-    "titleBot": "Conversación en Telegram",
-    "hintBot": "La respuesta llega a la persona por Telegram desde el bot, con una copia en su tema del grupo de gestores.",
-    "note": "Nota del equipo",
-    "attachment": "Adjunto: {type}",
-    "delivery": {
-      "pending": "enviando…",
-      "delivered": "entregado",
-      "failed": "no entregado"
-    }
+    "send": "Enviar"
   },
   "gdpr": {
     "title": "Datos personales (RGPD)",
@@ -81,18 +70,5 @@
     "anonymizedAt": "Los datos personales de esta solicitud se borraron el {date}.",
     "consent": "Consentimiento",
     "consentValue": "{date}, política de {version}"
-  },
-  "bot": {
-    "card": "Cuestionario del bot",
-    "username": "Usuario de Telegram",
-    "topic": "Abrir el tema en el grupo",
-    "manager": "Gestor en el bot",
-    "number": "Número en el bot",
-    "noManager": "sin asignar"
-  },
-  "botIntro": "Copia de las solicitudes y conversaciones del bot de Telegram. Aquí puedes leer y responder; los registros pertenecen al bot y el sitio no los borra.",
-  "tabs": {
-    "site": "Del sitio",
-    "bot": "Del bot de Telegram"
   }
 }

@@ -1065,7 +1065,7 @@ a.admin-nav-item:hover {
   background: #e6f0fb;
   color: #1d4f86;
 }
-/* applications: the site's own and the Telegram bot's, in separate tabs */
+/* tabs above a list (search words) */
 .admin-tabs {
   display: flex;
   gap: 4px;
@@ -1157,21 +1157,6 @@ a.admin-nav-item:hover {
 .app-detail__file {
   margin: 6px 0 0;
 }
-.badge--tg {
-  background: #e3f3fc;
-  color: #0b6a9c;
-}
-.app-detail__card {
-  margin: 0 0 12px;
-  padding: 12px 14px;
-  border-radius: 10px;
-  background: #f7f5f0;
-  font: inherit;
-  font-size: 14px;
-  line-height: 1.5;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
 
 /* site chat thread in the application card */
 .chat-thread {
@@ -1198,24 +1183,9 @@ a.admin-nav-item:hover {
   background: #fff1e6;
   border-color: #f6c6a6;
 }
-.chat-msg--note {
-  justify-self: center;
-  background: #fbf6dc;
-  border-color: #ecdf9c;
-  border-style: dashed;
-}
 .chat-msg__who {
   color: var(--muted);
   font-size: 12px;
-}
-.chat-msg__delivery--failed {
-  color: #b42318;
-  font-weight: 600;
-}
-.chat-msg__attachment {
-  display: block;
-  font-size: 13px;
-  color: var(--muted);
 }
 .chat-reply {
   display: grid;

@@ -7,19 +7,17 @@ import type { AdminApplication, Page } from "@/lib/types";
 import { StatusSelect } from "./StatusSelect";
 import { STATUSES } from "./statuses";
 
-type Props = { searchParams: Promise<{ from?: string; status?: string; stale?: string; page?: string }> };
+type Props = { searchParams: Promise<{ status?: string; stale?: string; page?: string }> };
 
-/** Where a request without a listing came from: the site chat, the Telegram bot, else "call me". */
-const KIND: Record<string, "message" | "telegram"> = { chat: "message", bot: "telegram" };
-const KIND_BADGE: Record<string, string> = { chat: "badge--chat", bot: "badge--tg" };
+/** Where a request without a listing came from: the site chat, else "call me". */
+const KIND: Record<string, "message"> = { chat: "message" };
+const KIND_BADGE: Record<string, string> = { chat: "badge--chat" };
 
 export default async function ApplicationsPage({ searchParams }: Props) {
-  const { from, status, stale, page = "1" } = await searchParams;
-  // two separate tabs: the site's own applications and the Telegram bot's (a mirror of the bot)
-  const fromBot = from === "bot";
-  const base = fromBot ? "/admin/applications?from=bot" : "/admin/applications";
-  const withBase = (params: string) => `${base}${fromBot ? "&" : "?"}${params}`;
-  const query = new URLSearchParams({ page, origin: fromBot ? "bot" : "site" });
+  const { status, stale, page = "1" } = await searchParams;
+  const base = "/admin/applications";
+  const withBase = (params: string) => `${base}?${params}`;
+  const query = new URLSearchParams({ page });
   if (status && status in STATUSES) query.set("status", status);
   if (stale === "1") query.set("stale", "true");
   const data = await adminFetch<Page<AdminApplication>>(`/admin/applications?${query}`);
@@ -36,15 +34,7 @@ export default async function ApplicationsPage({ searchParams }: Props) {
   return (
     <>
       <h1>{t("title")}</h1>
-      <nav className="admin-tabs" aria-label={t("title")}>
-        <Link href="/admin/applications" className={fromBot ? "admin-tab" : "admin-tab admin-tab--active"}>
-          {t("tabs.site")}
-        </Link>
-        <Link href="/admin/applications?from=bot" className={fromBot ? "admin-tab admin-tab--active" : "admin-tab"}>
-          {t("tabs.bot")}
-        </Link>
-      </nav>
-      <p className="muted">{t(fromBot ? "botIntro" : "intro")}</p>
+      <p className="muted">{t("intro")}</p>
 
       <div className="admin-presets">
         <Link href={base} className={!status && !stale ? "pill pill--active" : "pill"}>

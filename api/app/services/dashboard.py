@@ -216,7 +216,7 @@ async def build_dashboard(session: AsyncSession, days: int, lang: str) -> dict[s
         start=start,
     )
 
-    # ---------- the managers' queue (real applications from the site; the bot's live in Telegram) ----------
+    # ---------- the managers' queue (applications from the site) ----------
     work = await _one(
         session,
         """

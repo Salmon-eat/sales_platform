@@ -36,25 +36,19 @@ class Application(TimestampMixin, Base):
     ip: Mapped[str | None] = mapped_column(String(45))
     # personal data erased (on request or after the retention period); the statistics stay
     anonymized_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
-    # source = 'bot': the application number in the Telegram bot and what the bot knows about it
-    bot_app_id: Mapped[int | None] = mapped_column(unique=True)
-    bot: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict, server_default="{}")
 
 
 class ApplicationMessage(Base):
-    """A conversation: the site chat (orange window) or the Telegram bot; staff reply from the card."""
+    """A conversation in the site chat (orange window); staff reply from the card."""
 
     __tablename__ = "application_messages"
 
     id: Mapped[int] = mapped_column(primary_key=True)
     application_id: Mapped[int] = mapped_column(ForeignKey("applications.id", ondelete="CASCADE"), index=True)
-    author: Mapped[str] = mapped_column(String(10))  # visitor | staff | note (the team's note in Telegram)
+    author: Mapped[str] = mapped_column(String(10))  # visitor | staff
     author_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
-    author_name: Mapped[str | None] = mapped_column(String(120))  # a manager who wrote in Telegram
+    author_name: Mapped[str | None] = mapped_column(String(120))  # the team member who answered
     text: Mapped[str] = mapped_column(Text)
-    content_type: Mapped[str | None] = mapped_column(String(20))  # Telegram: text, photo, voice...
-    bot_message_id: Mapped[int | None] = mapped_column(unique=True)
-    delivery: Mapped[str | None] = mapped_column(String(10))  # Telegram: pending | delivered | failed
     read_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
@@ -70,19 +64,6 @@ class ApplicationFile(Base):
     content_type: Mapped[str] = mapped_column(String(100))
     size: Mapped[int]
     data: Mapped[bytes] = mapped_column(LargeBinary, deferred=True)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
-
-
-class BotOutgoing(Base):
-    """Replies and status changes made in the admin for bot applications; the bot takes them in id order."""
-
-    __tablename__ = "bot_outgoing"
-
-    id: Mapped[int] = mapped_column(primary_key=True)
-    application_id: Mapped[int] = mapped_column(ForeignKey("applications.id", ondelete="CASCADE"))
-    kind: Mapped[str] = mapped_column(String(10))  # message | status
-    message_id: Mapped[int | None] = mapped_column(ForeignKey("application_messages.id", ondelete="CASCADE"))
-    status: Mapped[str | None] = mapped_column(String(20))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 

@@ -97,29 +97,13 @@ class ChatMessageOut(BaseModel):
 
 
 class AdminChatMessage(BaseModel):
-    """A message as the team sees it: the site chat or the Telegram bot conversation."""
+    """A message of the site chat as the team sees it."""
 
     id: int
-    author: Literal["visitor", "staff", "note"]
-    author_name: str | None = Field(None, description="a manager who wrote in Telegram, or the admin user")
+    author: Literal["visitor", "staff"]
+    author_name: str | None = Field(None, description="the team member who answered")
     text: str
-    content_type: str | None = Field(None, description="Telegram: text, photo, voice, document...")
-    delivery: Literal["pending", "delivered", "failed"] | None = Field(
-        None, description="Telegram: did the reply reach the client"
-    )
     created_at: datetime
-
-
-class BotInfo(BaseModel):
-    """What the Telegram bot knows about its application."""
-
-    app_id: int
-    title: str | None = None
-    card: str | None = None
-    username: str | None = None
-    topic_url: str | None = None
-    manager_name: str | None = None
-    status: str | None = None
 
 
 class ChatMessageIn(BaseModel):
@@ -158,7 +142,7 @@ class AdminApplication(BaseModel):
     created_at: datetime
     updated_at: datetime
     stale: bool = Field(False, description="new/in progress without changes for 48 h")
-    unread: int = Field(0, description="site chat / bot messages staff has not read yet")
+    unread: int = Field(0, description="site chat messages staff has not read yet")
     has_cv: bool = Field(False, description="the candidate attached a CV")
 
 
@@ -180,9 +164,8 @@ class AdminApplicationDetail(AdminApplication):
     history: list[AdminApplication] = Field(description="other applications from the same phone")
     notes: list[ApplicationNoteOut]
     messages: list[AdminChatMessage] = Field(
-        default_factory=list, description="site chat or Telegram bot conversation"
+        default_factory=list, description="the site chat conversation"
     )
-    bot: BotInfo | None = Field(None, description="an application from the Telegram bot")
     answers: list[dict[str, str]] = Field(
         default_factory=list,
         description="answers to the listing's questions: question, answer (admin language)",

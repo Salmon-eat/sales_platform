@@ -36,8 +36,7 @@
   "kind": {
     "response": "Job response",
     "callback": "Callback request",
-    "message": "Message from the site",
-    "telegram": "Telegram bot application"
+    "message": "Message from the site"
   },
   "detail": {
     "request": "Request",
@@ -48,7 +47,6 @@
     "notes": "Repeat requests",
     "history": "Other requests from this number",
     "noHistory": "No other requests.",
-    "lang": "Language",
     "answers": "Candidate's answers",
     "cv": "CV",
     "cvDownload": "Download CV"
@@ -60,16 +58,7 @@
     "hint": "The person sees the reply in the chat window on the site, even without a phone.",
     "manager": "Manager",
     "placeholder": "Reply…",
-    "send": "Send",
-    "titleBot": "Telegram conversation",
-    "hintBot": "The reply goes to the person in Telegram from the bot, with a copy in their topic in the managers' group.",
-    "note": "Team note",
-    "attachment": "Attachment: {type}",
-    "delivery": {
-      "pending": "sending…",
-      "delivered": "delivered",
-      "failed": "not delivered"
-    }
+    "send": "Send"
   },
   "gdpr": {
     "title": "Personal data (GDPR)",
@@ -81,18 +70,5 @@
     "anonymizedAt": "Personal data of this request was erased on {date}.",
     "consent": "Consent",
     "consentValue": "{date}, policy of {version}"
-  },
-  "bot": {
-    "card": "Bot questionnaire",
-    "username": "Telegram username",
-    "topic": "Open the topic in the group",
-    "manager": "Manager in the bot",
-    "number": "Number in the bot",
-    "noManager": "not assigned yet"
-  },
-  "botIntro": "A copy of the Telegram bot's applications and conversations. You can read and reply here; the records belong to the bot and the site never deletes them.",
-  "tabs": {
-    "site": "From the site",
-    "bot": "From the Telegram bot"
   }
 }

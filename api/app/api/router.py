@@ -15,7 +15,6 @@ from app.api.routes import (
     analytics,
     applications,
     auth,
-    bot_sync,
     companies,
     contacts,
     health,
@@ -50,7 +49,6 @@ api_router.include_router(companies.router)
 api_router.include_router(payments.router)
 api_router.include_router(posts.router)
 api_router.include_router(analytics.router)
-api_router.include_router(bot_sync.router)
 
 # /admin/*: staff only at the router level as well, so a new endpoint without its own check is still
 # closed; admin-only endpoints add require_admin on top (admin spec §1, §9).
