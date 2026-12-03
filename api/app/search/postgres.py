@@ -15,12 +15,13 @@ from app.search.backend import Bucket, FacetResult, Hit, PlaceRef, SearchPage, S
 from app.search.params import (
     BOOL_KEYS,
     CONTRACTS,
-    EXPLICIT_SORTS,
     POSTED_DAYS,
     RADII,
     SCHEDULES,
     Filters,
     Range,
+    attr_sort,
+    is_explicit_sort,
 )
 from app.search.text import latin_lookalike, meaningful, one_alphabet, tokens
 
@@ -208,7 +209,8 @@ class PostgresSearchBackend:
         if place:
             order.append((Listing.location_scope == "spain_wide").asc())  # local first
         sort = f.effective_sort
-        if sort not in EXPLICIT_SORTS:
+        by_attr = attr_sort(sort)
+        if not is_explicit_sort(sort):
             # paid ads come first (the card carries a "top" mark), unless the visitor sorted by salary
             # or price
             order.append(func.coalesce(Listing.promoted_until > func.now(), False).desc())
@@ -227,6 +229,12 @@ class PostgresSearchBackend:
                 order.append(distance.asc())
         elif sort == "salary":
             order.append(Listing.salary_monthly_min.desc().nulls_last())
+        elif by_attr:
+            # a number attribute ("area"); ads without it go to the end either way
+            value = range_value(f"a.{by_attr[0]}")
+            order.append(value.desc().nulls_last() if by_attr[1] else value.asc().nulls_last())
+        elif sort == "old":
+            order += [Listing.published_at.asc(), Listing.id.asc()]
         elif sort in {"price_asc", "price_desc"}:
             # "free" costs nothing; an ad without a price ("negotiable") goes to the end either way
             price = case((Listing.price_kind == "free", 0), else_=Listing.price)

@@ -72,12 +72,12 @@ def card_tags(listing: Listing, definitions: list[AttributeDefinition], lang: st
             # "189 000 km" says what it is by its unit; a bare year says it by itself
             unit = tr(defn.unit, lang) if defn.unit else None
             text = f"{format_number(value, lang)} {unit}" if unit else format_number(value, lang)
-            tags.append(CardTag(key=key, label=text, kind=kind))
+            tags.append(CardTag(key=key, label=text, kind=kind, value=str(value)))
         elif defn.type == "enum" and (name := _option(defn, value, lang)):
             # "3/1" alone says nothing: short values get the field name; a make ("Ford", "MG") is
             # recognised by itself
             text = f"{_short(label)}: {name}" if len(name) <= 4 and key != "brand" else name
-            tags.append(CardTag(key=key, label=text, kind=kind))
+            tags.append(CardTag(key=key, label=text, kind=kind, value=str(value)))
     housing_cost = by_key.get("housing_cost")
     if listing.housing and housing_cost and (name := _option(housing_cost, attrs.get("housing_cost"), lang)):
         tags.insert(0, CardTag(key="housing_cost", label=name, kind="ok"))

@@ -17,9 +17,22 @@ SCHEDULES = ("full", "part", "weekends", "shifts")
 CONTRACTS = ("fijo_discontinuo", "indefinido", "temporal")
 POSTED_DAYS = {"3d": 3}  # one "new" switch instead of day / week / month
 RADII = (10, 25, 50, 100)
-SORTS = ("new", "relevance", "salary", "price_asc", "price_desc")
-# an explicit sort order: paid ads are not pushed on top of it
-EXPLICIT_SORTS = ("salary", "price_asc", "price_desc")
+SORTS = ("new", "old", "relevance", "salary", "price_asc", "price_desc")
+# an explicit sort order: paid ads are not pushed on top of it; so is any "<number attribute>_asc|_desc"
+EXPLICIT_SORTS = ("old", "salary", "price_asc", "price_desc")
+SORT_DIRECTIONS = ("_asc", "_desc")
+
+
+def attr_sort(sort: str | None) -> tuple[str, bool] | None:
+    """'area_desc' -> ('area', descending=True): sorting by a number attribute of the section."""
+    for direction in SORT_DIRECTIONS:
+        if sort and sort.endswith(direction) and sort[: -len(direction)] != "price":
+            return sort[: -len(direction)], direction == "_desc"
+    return None
+
+
+def is_explicit_sort(sort: str) -> bool:
+    return sort in EXPLICIT_SORTS or attr_sort(sort) is not None
 MAX_PAGE = 100
 MAX_Q = 200
 
@@ -160,7 +173,8 @@ def parse_filters(
         and int(vals[0]) in RADII
     ):
         f.radius = int(vals[0])
-    if (vals := _values(raw.get("sort"))) and vals[0] in SORTS:
+    by_attr = attr_sort(vals[0]) if (vals := _values(raw.get("sort"))) else None
+    if vals and (vals[0] in SORTS or (by_attr and getattr(specs.get(by_attr[0]), "type", None) == "int")):
         default = "relevance" if f.q else "new"
         f.sort = None if vals[0] == default else vals[0]
     if (vals := _values(raw.get("page"))) and vals[0].isdigit():

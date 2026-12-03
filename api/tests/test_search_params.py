@@ -73,6 +73,16 @@ def test_price_sorts() -> None:
     assert canonical_query(parse_filters({"sort": ["price_desc"]})) == "sort=price_desc"
 
 
+def test_oldest_first_and_number_attribute_sorts() -> None:
+    area = {"area": AttrSpec("area", "int", ()), "rooms": AttrSpec("rooms", "enum", ("1", "2"))}
+    assert canonical_query(parse_filters({"sort": ["old"]})) == "sort=old"
+    assert canonical_query(parse_filters({"sort": ["area_desc"]}, area)) == "sort=area_desc"
+    assert canonical_query(parse_filters({"sort": ["area_asc"]}, area)) == "sort=area_asc"
+    # only a number attribute of the section sorts; anything else is dropped
+    assert canonical_query(parse_filters({"sort": ["rooms_asc"]}, area)) == ""
+    assert canonical_query(parse_filters({"sort": ["area_desc"]})) == ""
+
+
 def test_defaults_are_omitted() -> None:
     assert canonical_query(parse_filters({"sort": ["new"], "page": ["1"]})) == ""
     # with a text query the default sort is relevance

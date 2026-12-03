@@ -217,6 +217,10 @@ class CardTag(BaseModel):
     kind: Literal["lang", "doc", "ok", "perk", "info"] = Field(
         description="colour group: languages, documents, official/good, employer perks, other"
     )
+    value: str | None = Field(
+        None, description="the raw value of a number or one-choice attribute ('3', '4+'), for cards that "
+        "show it their own way ('3 bedrooms' with an icon)"
+    )
 
 
 class ListingCard(BaseModel):
