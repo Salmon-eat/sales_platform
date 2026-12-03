@@ -1455,7 +1455,8 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: url("/decor/hero-1200.webp") center bottom / cover no-repeat;
+  /* the towns sit in the middle band of the picture: keep it in view on a wide, short strip */
+  background: url("/decor/hero-1200.webp") center 42% / cover no-repeat;
 }
 @media (min-width: 1200px) {
   :root:not([data-theme="dark"]) .home-search::before {
