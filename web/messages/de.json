@@ -444,10 +444,7 @@
     "delete": "Konto löschen",
     "deleteConfirm": "Konto löschen? Ihre Daten werden gelöscht, das lässt sich nicht rückgängig machen.",
     "notifyTitle": "Benachrichtigung bei neuen Nachrichten",
-    "notifyEmail": "Per E-Mail",
-    "notifyTelegram": "Per Telegram",
-    "notifyTelegramHint": "Öffnen Sie unseren Anmelde-Bot und tippen Sie auf „Start“: Sonst darf er Ihnen nicht zuerst schreiben.",
-    "notifyTelegramOff": "Verfügbar, wenn Sie sich mit Telegram anmelden."
+    "notifyEmail": "Per E-Mail"
   },
   "services": {
     "catalogTitle": "Leistungen der Agentur",

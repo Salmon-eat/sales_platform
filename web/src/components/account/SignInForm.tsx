@@ -5,27 +5,14 @@ import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 
-import {
-  requestCode,
-  signInWithCode,
-  signInWithGoogle,
-  signInWithTelegram,
-} from "@/app/[locale]/account-actions";
+import { requestCode, signInWithCode, signInWithGoogle } from "@/app/[locale]/account-actions";
 import { asLocale } from "@/i18n/routing";
 import { localizedPath } from "@/lib/routes";
 import { useFavorites } from "@/lib/saved";
 
 const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? "";
-/** Username of the bot that only signs people in (never the working bot). */
-const TELEGRAM_BOT = process.env.NEXT_PUBLIC_TELEGRAM_LOGIN_BOT ?? "";
 
 type Step = "email" | "code";
-
-declare global {
-  interface Window {
-    onTelegramAuth?: (user: Record<string, string | number>) => void;
-  }
-}
 
 /** Sign in without a password: a code by email, or the Google button. */
 export function SignInForm({ next }: { next?: string }) {
@@ -37,12 +24,10 @@ export function SignInForm({ next }: { next?: string }) {
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  // a widget can be switched on and still not appear (Google offline, a bot without its domain set):
-  // we only show the button's place, and the "or" line, once it is really there
+  // the Google button can be switched on and still not appear (Google offline):
+  // we only show its place, and the "or" line, once it is really there
   const [googleShown, setGoogleShown] = useState(false);
-  const [telegramShown, setTelegramShown] = useState(false);
   const googleBox = useRef<HTMLDivElement>(null);
-  const telegramBox = useRef<HTMLDivElement>(null);
 
   const done = () => router.replace(next || localizedPath(locale, { type: "static", key: "account" }));
 
@@ -73,37 +58,6 @@ export function SignInForm({ next }: { next?: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [locale]);
 
-  // Telegram's own widget: it signs the person's data with our login bot's token
-  useEffect(() => {
-    if (!TELEGRAM_BOT || !telegramBox.current) return;
-    const box = telegramBox.current;
-    window.onTelegramAuth = async (user: Record<string, string | number>) => {
-      setBusy(true);
-      const result = await signInWithTelegram(user, locale, favorites.ids);
-      setBusy(false);
-      if (result.ok) done();
-      else setError(result.error ?? "generic");
-    };
-    const script = document.createElement("script");
-    script.src = "https://telegram.org/js/telegram-widget.js?22";
-    script.async = true;
-    script.setAttribute("data-telegram-login", TELEGRAM_BOT);
-    script.setAttribute("data-size", "large");
-    script.setAttribute("data-radius", "10");
-    script.setAttribute("data-userpic", "false");
-    script.setAttribute("data-onauth", "onTelegramAuth(user)");
-    box.appendChild(script);
-    // Telegram replaces the script with an iframe; if the bot has no domain set, nothing ever appears
-    const watch = new MutationObserver(() => setTelegramShown(box.querySelector("iframe") !== null));
-    watch.observe(box, { childList: true });
-    return () => {
-      watch.disconnect();
-      box.innerHTML = "";
-      setTelegramShown(false);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [locale]);
-
   async function askCode(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true);
@@ -131,8 +85,7 @@ export function SignInForm({ next }: { next?: string }) {
       <p className="muted">{t("subtitle")}</p>
 
       {GOOGLE_CLIENT_ID && <div ref={googleBox} className="sign-in__google" hidden={!googleShown} />}
-      {TELEGRAM_BOT && <div ref={telegramBox} className="sign-in__telegram" hidden={!telegramShown} />}
-      {(googleShown || telegramShown) && <div className="sign-in__or">{t("or")}</div>}
+      {googleShown && <div className="sign-in__or">{t("or")}</div>}
 
       {step === "email" ? (
         <form className="sign-in__form" onSubmit={askCode}>

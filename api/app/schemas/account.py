@@ -20,19 +20,6 @@ class GoogleLoginIn(BaseModel):
     lang: Lang = "es"
 
 
-class TelegramLoginIn(BaseModel):
-    """Exactly what Telegram's login widget sends, plus the page language."""
-
-    id: int
-    first_name: str | None = Field(None, max_length=200)
-    last_name: str | None = Field(None, max_length=200)
-    username: str | None = Field(None, max_length=64)
-    photo_url: str | None = Field(None, max_length=500)
-    auth_date: int
-    hash: str = Field(min_length=64, max_length=64)
-    lang: Lang = "es"
-
-
 class AccountOut(BaseModel):
     id: int
     email: str | None
@@ -43,9 +30,6 @@ class AccountOut(BaseModel):
     role: str
     created_at: datetime
     notify_email: bool = True
-    notify_telegram: bool = True
-    # the account is linked to Telegram, so notifications there are possible at all
-    has_telegram: bool = False
 
 
 class AccountSession(BaseModel):
@@ -59,7 +43,6 @@ class AccountUpdate(BaseModel):
     phone: str | None = Field(None, max_length=30)
     lang: Lang | None = None
     notify_email: bool | None = None
-    notify_telegram: bool | None = None
 
     @field_validator("name")
     @classmethod

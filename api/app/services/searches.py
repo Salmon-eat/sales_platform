@@ -16,8 +16,8 @@ from app.models import SavedSearch, Section, User
 from app.models.i18n import DEFAULT_LANG, LANGS, url_prefix
 from app.models.saved_search import MAX_SEARCHES
 from app.search.service import search_listings
-from app.services import mail, telegram_send
 from app.services.chat_notify import _short
+from app.services.notify import deliver
 
 log = logging.getLogger("bazarcito.searches")
 
@@ -176,11 +176,7 @@ async def notify_new(session: AsyncSession, redis: Redis, site: str) -> int:
         subject = SUBJECT[lang].format(title=_short(search.title, 60))
         body = BODY[lang].format(count=len(fresh), lines=lines, url=await _url(session, search, site))
 
-        delivered = False
-        if user.notify_telegram and user.telegram_id:
-            delivered = await telegram_send.send(user.telegram_id, f"{subject}\n\n{body}")
-        if not delivered and user.notify_email and user.email:
-            delivered = await mail.send(user.email, subject, body)
+        delivered = await deliver(user, subject, body)
 
         search.last_seen_id = highest
         search.last_notified_at = datetime.now(UTC)

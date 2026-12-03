@@ -6,7 +6,6 @@ server-side session the team uses, only under a different cookie on the site.
 """
 
 import hashlib
-import hmac
 import logging
 import secrets
 from datetime import UTC, datetime
@@ -17,7 +16,6 @@ from redis.exceptions import RedisError
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.config import settings
 from app.models import User
 from app.models.enums import UserRole
 from app.services import mail
@@ -142,60 +140,6 @@ async def get_or_create(
     return user
 
 
-TELEGRAM_MAX_AGE = 86400  # Telegram signs the moment of the sign-in; a day-old signature is refused
-
-
-def check_telegram(data: dict[str, str]) -> None:
-    """Telegram signs the sign-in data with our bot's token; without the signature anyone could claim
-    to be anyone. The token is only a key here: no request is ever made to Telegram with it."""
-    if not settings.telegram_login_token:
-        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "telegram_not_configured")
-    given = data.get("hash", "")
-    pairs = sorted(f"{k}={v}" for k, v in data.items() if k != "hash" and v not in (None, ""))
-    secret = hashlib.sha256(settings.telegram_login_token.encode()).digest()
-    expected = hmac.new(secret, "\n".join(pairs).encode(), hashlib.sha256).hexdigest()
-    if not hmac.compare_digest(expected, given):
-        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "invalid_token")
-    age = datetime.now(UTC).timestamp() - float(data.get("auth_date", 0))
-    if age > TELEGRAM_MAX_AGE or age < -300:
-        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "expired_token")
-
-
-async def from_telegram(
-    session: AsyncSession,
-    *,
-    telegram_id: int,
-    name: str | None,
-    username: str | None,
-    avatar: str | None,
-    lang: str,
-) -> User:
-    """The account behind a Telegram sign-in. There is no email in Telegram: the id is the key."""
-    user = await session.scalar(select(User).where(User.telegram_id == telegram_id))
-    if user is None:
-        user = User(
-            telegram_id=telegram_id,
-            telegram_username=username,
-            name=name,
-            avatar=avatar,
-            lang=lang,
-            role=UserRole.USER,
-            is_active=True,
-        )
-        session.add(user)
-    else:
-        if user.deleted_at is not None:
-            user.deleted_at = None
-            user.is_active = True
-        user.telegram_username = username or user.telegram_username
-        user.name = user.name or name
-        user.avatar = avatar or user.avatar
-    if not user.is_active:
-        raise HTTPException(status.HTTP_403_FORBIDDEN, "not_allowed")
-    await session.flush()
-    return user
-
-
 async def delete_account(session: AsyncSession, user: User) -> None:
     """GDPR: the person's data goes, the row stays so the statistics do not break."""
     user.email = f"deleted-{user.id}@citobazar.invalid"
@@ -203,8 +147,6 @@ async def delete_account(session: AsyncSession, user: User) -> None:
     user.phone = None
     user.avatar = None
     user.google_sub = None
-    user.telegram_id = None
-    user.telegram_username = None
     user.is_active = False
     user.deleted_at = datetime.now(UTC)
     await session.commit()

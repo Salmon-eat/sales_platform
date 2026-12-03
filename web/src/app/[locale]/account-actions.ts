@@ -87,24 +87,6 @@ export async function signInWithGoogle(
   }
 }
 
-/** Telegram's widget hands over the person's data signed by the login bot; the API checks the signature. */
-export async function signInWithTelegram(
-  data: Record<string, string | number>,
-  lang: string,
-  favorites: number[] = [],
-): Promise<SignInState> {
-  try {
-    const session = await apiFetch<SessionOut>("/account/telegram", {
-      method: "POST",
-      body: { ...data, lang },
-    });
-    await keepSession(session, favorites);
-    return { ok: true };
-  } catch (error) {
-    return { error: reason(error) };
-  }
-}
-
 export async function signOut(): Promise<void> {
   const token = await accountToken();
   if (token) await apiFetch("/account/logout", { method: "POST", token }).catch(() => undefined);
@@ -121,7 +103,6 @@ export async function updateProfile(formData: FormData): Promise<void> {
     phone: String(formData.get("phone") ?? "").trim() || null,
     // an unticked box sends nothing at all, so absence means "off"
     notify_email: formData.get("notify_email") !== null,
-    notify_telegram: formData.get("notify_telegram") !== null,
   };
   await apiFetch("/account/me", { method: "PATCH", body, token }).catch(() => undefined);
   revalidatePath("/", "layout");

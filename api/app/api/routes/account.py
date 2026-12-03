@@ -23,7 +23,6 @@ from app.schemas.account import (
     EmailIn,
     FavoritesIn,
     GoogleLoginIn,
-    TelegramLoginIn,
 )
 from app.services import accounts
 from app.services.auth import open_session, revoke_all
@@ -77,23 +76,6 @@ async def sign_in_with_google(body: GoogleLoginIn, request: Request, session: Se
     return await _sign_in(session, request, user)
 
 
-@router.post("/telegram", response_model=AccountSession)
-async def sign_in_with_telegram(
-    body: TelegramLoginIn, request: Request, session: SessionDep
-) -> AccountSession:
-    """The Telegram widget hands over the person's data signed with our login bot's token."""
-    accounts.check_telegram(body.model_dump(exclude={"lang"}, exclude_none=True))
-    user = await accounts.from_telegram(
-        session,
-        telegram_id=body.id,
-        name=" ".join(filter(None, [body.first_name, body.last_name])) or None,
-        username=body.username,
-        avatar=body.photo_url,
-        lang=body.lang,
-    )
-    return await _sign_in(session, request, user)
-
-
 @router.get("/me", response_model=AccountOut)
 async def me(user: CurrentUser) -> AccountOut:
     return AccountOut.model_validate(user, from_attributes=True)
@@ -109,8 +91,6 @@ async def update_me(body: AccountUpdate, user: CurrentUser, session: SessionDep)
         user.lang = body.lang
     if body.notify_email is not None:
         user.notify_email = body.notify_email
-    if body.notify_telegram is not None:
-        user.notify_telegram = body.notify_telegram
     await session.commit()
     return AccountOut.model_validate(user, from_attributes=True)
 

@@ -444,10 +444,7 @@
     "delete": "Видалити акаунт",
     "deleteConfirm": "Видалити акаунт? Ваші дані буде стерто, це не можна скасувати.",
     "notifyTitle": "Сповіщення про нові повідомлення",
-    "notifyEmail": "На пошту",
-    "notifyTelegram": "У Telegram",
-    "notifyTelegramHint": "Щоб отримувати, відкрийте нашого бота входу і натисніть «Старт» — інакше Telegram не дозволить йому писати першим.",
-    "notifyTelegramOff": "Доступно, якщо увійти через Telegram."
+    "notifyEmail": "На пошту"
   },
   "services": {
     "catalogTitle": "Послуги агенції",

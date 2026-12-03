@@ -1,4 +1,4 @@
-"""Writing to a person about their account: the channel and the link back to the site.
+"""Writing to a person about their account: the letter and the link back to the site.
 
 Shared by the notices (unread messages, ads about to expire), so each one only decides what to say.
 """
@@ -6,7 +6,7 @@ Shared by the notices (unread messages, ads about to expire), so each one only d
 from app.core.config import settings
 from app.models import User
 from app.models.i18n import LANGS, url_prefix
-from app.services import mail, telegram_send
+from app.services import mail
 
 ACCOUNT_SLUG = {
     "es": "cuenta",
@@ -30,20 +30,12 @@ def account_url(lang: str, tab: str) -> str:
 
 
 def reachable(user: User | None) -> bool:
-    """Active, and asked to be told by at least one channel we have an address for."""
-    return (
-        user is not None
-        and user.is_active
-        and bool((user.notify_email and user.email) or (user.notify_telegram and user.telegram_id))
-    )
+    """Active, with an email address, and has not switched the letters off."""
+    return user is not None and user.is_active and user.notify_email and bool(user.email)
 
 
 async def deliver(user: User, subject: str, body: str) -> bool:
-    """Telegram first when they signed in with it: it arrives in seconds and costs nothing. If the bot
-    may not write to them (they never opened it), the letter goes instead."""
-    sent = False
-    if user.notify_telegram and user.telegram_id:
-        sent = await telegram_send.send(user.telegram_id, f"{subject}\n\n{body}")
-    if not sent and user.notify_email and user.email:
-        sent = await mail.send(user.email, subject, body)
-    return sent
+    """True if the letter went out; False when the person cannot be reached by email."""
+    if not reachable(user):
+        return False
+    return await mail.send(user.email, subject, body)

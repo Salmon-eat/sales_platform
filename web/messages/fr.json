@@ -444,10 +444,7 @@
     "delete": "Supprimer le compte",
     "deleteConfirm": "Supprimer le compte ? Vos données seront effacées, c'est irréversible.",
     "notifyTitle": "Alertes de nouveaux messages",
-    "notifyEmail": "Par e-mail",
-    "notifyTelegram": "Par Telegram",
-    "notifyTelegramHint": "Ouvrez notre bot de connexion et appuyez sur « Start » : sinon Telegram ne lui permet pas de vous écrire en premier.",
-    "notifyTelegramOff": "Disponible si vous vous connectez avec Telegram."
+    "notifyEmail": "Par e-mail"
   },
   "services": {
     "catalogTitle": "Services de l'agence",

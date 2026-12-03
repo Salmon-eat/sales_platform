@@ -1,7 +1,3 @@
-import hashlib
-import hmac
-import time
-
 import pytest
 from fastapi import HTTPException
 
@@ -87,35 +83,6 @@ async def test_a_new_code_cannot_be_asked_for_every_second(letters):
     with pytest.raises(HTTPException) as error:
         await accounts.send_code(redis, "olena@example.com", "es")
     assert error.value.detail == "wait_before_resend"
-
-
-def sign(data: dict, token: str) -> str:
-    check = "\n".join(f"{k}={v}" for k, v in sorted(data.items()))
-    secret = hashlib.sha256(token.encode()).digest()
-    return hmac.new(secret, check.encode(), hashlib.sha256).hexdigest()
-
-
-def test_only_telegram_can_sign_the_sign_in(monkeypatch):
-    monkeypatch.setattr(accounts.settings, "telegram_login_token", "12345:test-token")
-    user = {"id": 7, "first_name": "Olena", "auth_date": int(time.time())}
-    accounts.check_telegram({**user, "hash": sign(user, "12345:test-token")})
-
-    for bad in ({**user, "hash": "0" * 64}, {**user, "hash": sign(user, "another-token")}):
-        with pytest.raises(HTTPException) as error:
-            accounts.check_telegram(bad)
-        assert error.value.detail == "invalid_token"
-
-    old = {**user, "auth_date": int(time.time()) - accounts.TELEGRAM_MAX_AGE - 60}
-    with pytest.raises(HTTPException) as error:
-        accounts.check_telegram({**old, "hash": sign(old, "12345:test-token")})
-    assert error.value.detail == "expired_token"
-
-
-def test_telegram_sign_in_is_off_without_a_bot(monkeypatch):
-    monkeypatch.setattr(accounts.settings, "telegram_login_token", "")
-    with pytest.raises(HTTPException) as error:
-        accounts.check_telegram({"id": 1, "auth_date": 1, "hash": "x" * 64})
-    assert error.value.status_code == 503
 
 
 async def test_the_letter_is_written_in_the_visitors_language(letters):

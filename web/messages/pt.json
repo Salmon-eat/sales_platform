@@ -444,10 +444,7 @@
     "delete": "Eliminar a conta",
     "deleteConfirm": "Eliminar a conta? Os seus dados serão apagados e não é possível anular.",
     "notifyTitle": "Avisos de novas mensagens",
-    "notifyEmail": "Por email",
-    "notifyTelegram": "Pelo Telegram",
-    "notifyTelegramHint": "Abra o nosso bot de acesso e toque em «Start»: caso contrário, o Telegram não o deixa escrever primeiro.",
-    "notifyTelegramOff": "Disponível se entrar com o Telegram."
+    "notifyEmail": "Por email"
   },
   "services": {
     "catalogTitle": "Serviços da agência",
