@@ -34,10 +34,6 @@ class Settings(BaseSettings):
     listings_per_user: int = 30
     listing_days: int = 30
 
-    # Telegram bot sync: the bot pushes its applications and conversations and picks up replies written
-    # in the admin. A shared secret of at least 32 chars; empty = the bot endpoints are closed.
-    bot_sync_token: str = ""
-
     # IndexNow (Bing, Yandex and others): a random key, also served at /{key}.txt; empty = off
     indexnow_key: str = ""
 
@@ -45,12 +41,6 @@ class Settings(BaseSettings):
     # button says "not available yet"; the team can still mark a transfer as received by hand.
     stripe_secret_key: str = ""
     stripe_webhook_secret: str = ""
-
-    # "Sign in with Telegram": a bot of its own, so the working bot's token never leaves its server.
-    # Used to check Telegram's signature at sign-in and to send notices about waiting messages to
-    # people who opened that bot themselves (app.services.telegram_send). Never the agency's bot.
-    telegram_login_bot: str = ""  # bot username without @
-    telegram_login_token: str = ""
 
     # Email: sign-in codes and notifications. Resend (an API key) or a plain SMTP server;
     # with neither, letters are written to the log (local development).
@@ -80,8 +70,6 @@ class Settings(BaseSettings):
             raise ValueError("SECRET_KEY must be a random string of at least 32 chars in production")
         if self.is_production and self.admin_dev_login:
             raise ValueError("ADMIN_DEV_LOGIN signs in without Google and must stay off in production")
-        if self.is_production and self.bot_sync_token and len(self.bot_sync_token) < 32:
-            raise ValueError("BOT_SYNC_TOKEN must be a random string of at least 32 chars")
         return self
 
 

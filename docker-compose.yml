@@ -45,11 +45,7 @@ services:
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       # admin sign-in by a whitelisted email without Google; refused when ENV=production
       ADMIN_DEV_LOGIN: ${ADMIN_DEV_LOGIN:-true}
-      # shared secret for the Telegram bot sync (empty = off)
-      BOT_SYNC_TOKEN: ${BOT_SYNC_TOKEN:-}
-      # sign-in with Telegram (a bot used only for that), search engines, email
-      TELEGRAM_LOGIN_BOT: ${TELEGRAM_LOGIN_BOT:-}
-      TELEGRAM_LOGIN_TOKEN: ${TELEGRAM_LOGIN_TOKEN:-}
+      # search engines, email
       INDEXNOW_KEY: ${INDEXNOW_KEY:-}
       RESEND_API_KEY: ${RESEND_API_KEY:-}
       STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}

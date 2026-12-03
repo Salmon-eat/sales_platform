@@ -55,7 +55,6 @@ def test_rules_pick_the_strictest_matching_bucket():
     assert ratelimit.rule_for("/v1/applications", "GET") == ("/v1/:a", 240)
     assert ratelimit.rule_for("/v1/chat/abc", "GET") == ("/v1/chat/:a", 30)
     assert ratelimit.rule_for("/v1/health", "GET") is None
-    assert ratelimit.rule_for("/v1/internal/bot/sync", "POST") is None
 
 
 async def test_a_flood_from_one_address_gets_429(monkeypatch):
