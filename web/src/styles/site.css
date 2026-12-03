@@ -4848,11 +4848,16 @@ button.contact-channel {
   /* two short fields side by side even on a phone: nine stacked ones make a very long form */
   .head-form__fields {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row dense;
+  }
+  /* the town's hint is long: it gets a row of its own, the next field fills the gap it leaves */
+  .head-form__field:has(.place-filter) {
+    grid-column: 1 / -1;
   }
 }
 
 /* "Used cars in Spain [72 450 ads]" */
-.count-badge {
+.search-count__badge {
   display: inline-block;
   margin-left: 10px;
   padding: 3px 12px;
@@ -4952,6 +4957,8 @@ button.contact-channel {
   font-weight: 800;
 }
 .ad-tile .ad-facts {
+  /* the real estate card places its facts in a named area; here they simply follow the price */
+  grid-area: auto;
   justify-content: flex-start;
   gap: 6px 12px;
 }

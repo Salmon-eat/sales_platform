@@ -188,7 +188,8 @@ export async function ListPage({
     const tAll = await getTranslations();
     headSearch = target && (
       <HeadForm
-        key={path}
+        // the filters live in the query: a new query ("clear filters") starts the form afresh
+        key={withQueryString(path, canonical)}
         fields={headFormFields(fields, {
           attributes: [...(section?.attributes ?? []), ...(target.attributes ?? [])],
           pairs: canonical,
@@ -373,7 +374,7 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
           {countTitle ? (
             <h1 className="search-count search-count--title">
               {countTitle}
-              {countBadge && <span className="count-badge">{t(foundKey, { count: data.total })}</span>}
+              {countBadge && <span className="search-count__badge">{t(foundKey, { count: data.total })}</span>}
             </h1>
           ) : (
             <p className="search-count">{t(foundKey, { count: data.total })}</p>
