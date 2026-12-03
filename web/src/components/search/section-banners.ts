@@ -5,10 +5,14 @@ import { House, type LucideIcon } from "lucide-react";
  * its two photos (/banners/<key>-wide-<w>.webp for wide screens, /banners/<key>-phone-<w>.webp for
  * phones); the words live in messages under banners.<key>. Sections without an entry keep the plain head.
  */
-export type SectionBanner = { icon: LucideIcon };
+export type SectionBanner = {
+  icon: LucideIcon;
+  /** the categories ticked on the banner, by their Spanish slug, in this order */
+  kinds: string[];
+};
 
 export const SECTION_BANNERS: Record<string, SectionBanner> = {
-  inmobiliaria: { icon: House },
+  inmobiliaria: { icon: House, kinds: ["casas", "pisos", "chalets", "locales", "terrenos", "oficinas"] },
 };
 
 export const BANNER_WIDTHS = { wide: [1200, 2400], phone: [720, 1440] } as const;

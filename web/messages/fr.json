@@ -346,7 +346,8 @@
       "servicios": "Papiers, travaux, déménagement…",
       "servicios-sec": "Travaux, ménage, avocat…"
     },
-    "fieldLabel": "Rechercher des annonces"
+    "fieldLabel": "Rechercher des annonces",
+    "allKinds": "Tous"
   },
   "seo": {
     "whereSpain": "Espagne",

@@ -346,7 +346,8 @@
       "servicios": "Documents, renovation, moving…",
       "servicios-sec": "Renovation, cleaning, lawyer…"
     },
-    "fieldLabel": "Search ads"
+    "fieldLabel": "Search ads",
+    "allKinds": "All"
   },
   "seo": {
     "whereSpain": "Spain",

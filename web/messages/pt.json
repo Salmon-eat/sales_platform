@@ -346,7 +346,8 @@
       "servicios": "Documentos, remodelações, mudanças…",
       "servicios-sec": "Remodelações, limpezas, advogado…"
     },
-    "fieldLabel": "Pesquisar anúncios"
+    "fieldLabel": "Pesquisar anúncios",
+    "allKinds": "Todos"
   },
   "seo": {
     "whereSpain": "Espanha",

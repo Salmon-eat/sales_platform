@@ -11,6 +11,7 @@ import { AdRow } from "@/components/home/AdRow";
 import { ListingCard } from "@/components/home/ListingCard";
 import type { Locale } from "@/i18n/routing";
 import { SaveSearchButton } from "@/components/search/SaveSearchButton";
+import { KindTiles } from "@/components/search/KindTiles";
 import { SectionBanner } from "@/components/search/SectionBanner";
 import { getAccount } from "@/lib/account";
 import { ApiError, getTaxonomy, orFallback, resolvePath, searchListings } from "@/lib/api";
@@ -147,7 +148,9 @@ export async function ListPage({
   const q = get(canonical, "q");
   const taxonomy = await orFallback(getTaxonomy(locale), { sections: [] });
   const sectionPaths = Object.fromEntries(taxonomy.sections.map((s) => [s.key, prefixed(locale, s.slug)]));
-  const kinds = (taxonomy.sections.find((s) => s.key === state.section.key)?.categories ?? []).map((c) => ({
+  const categories = taxonomy.sections.find((s) => s.key === state.section.key)?.categories ?? [];
+  const kinds = categories.map((c) => ({
+    key: c.slugs.es ?? c.slug,
     name: c.name,
     href: prefixed(locale, `${state.section.slug}/${c.slug}`),
   }));
@@ -197,6 +200,7 @@ export async function ListPage({
         </div>
       </section>
       <SectionBanner sectionKey={state.section.key} sectionName={state.section.name} kinds={kinds} />
+      <KindTiles categories={categories} data={data} pairs={canonical} state={state} link={link} />
 
       <Catalog
         locale={locale}

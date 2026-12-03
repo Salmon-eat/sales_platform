@@ -2243,7 +2243,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 10px;
-  max-width: 560px;
+  max-width: 660px;
   padding: 34px 40px;
 }
 .section-banner__name {
@@ -2259,7 +2259,7 @@
 }
 .section-banner__title {
   margin: 0;
-  font-size: clamp(28px, 3.4vw, 42px);
+  font-size: clamp(28px, 3.5vw, 46px);
   font-weight: 800;
   line-height: 1.1;
 }
@@ -2330,6 +2330,70 @@
   }
   .section-banner__kinds a {
     font-size: 13.5px;
+  }
+}
+/* icon tiles under a section's head: one per kind, the current one filled in orange. A tile is never
+   narrower than its longest word ("Abstellräume"); when a language's words do not fit one row, the
+   tiles wrap and stretch rather than hide the last ones. Phones scroll one row sideways. */
+.kind-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 14px 0 4px;
+}
+.kind-tile {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: min-content;
+  min-width: 62px;
+  /* a tile left alone on a second row stays a tile, not a bar */
+  max-width: 150px;
+  min-height: 76px;
+  padding: 10px 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.kind-tile svg {
+  flex: none;
+  color: var(--accent);
+}
+.kind-tile:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(22, 24, 29, 0.08);
+}
+.kind-tile--on {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+.kind-tile--on svg {
+  color: #fff;
+}
+@media (max-width: 640px) {
+  .kind-tiles {
+    flex-wrap: nowrap;
+    margin-top: 10px;
+    padding-bottom: 4px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .kind-tile {
+    flex: none;
+    max-width: none;
+    min-width: 76px;
+    min-height: 70px;
+    font-size: 11.5px;
   }
 }
 /* list pages: the search and the heading sit in the results column, level with the filters panel */

@@ -25,6 +25,9 @@ type SectionUi = {
   quick?: FilterChoice[];
   /** one more button that follows the language the site is read in: the team speaks it too */
   quickInOwnLanguage?: (locale: string) => FilterChoice | null;
+  /** a row of icon tiles under the section's head: "all", every category, then these filters.
+   * Icons are lucide names (lib/category-icons.ts); categories bring theirs from the taxonomy. */
+  kindTiles?: { choice: FilterChoice; icon: string }[];
 };
 
 /**
@@ -51,6 +54,13 @@ export const SECTION_UI: Record<string, SectionUi> = {
     // the interface language says nothing about papers, but a team that speaks it is worth a quick
     // filter; Spanish is assumed on a Spanish site
     quickInOwnLanguage: (locale) => (locale === "es" ? null : ["a.team_language", locale]),
+  },
+  inmobiliaria: {
+    // the client's page: the kinds of home first, then new builds and holiday lets (owner, 2026-12-03)
+    kindTiles: [
+      { choice: ["a.new_build", "1"], icon: "hard-hat" },
+      { choice: ["a.operation", "holiday"], icon: "umbrella" },
+    ],
   },
 };
 
