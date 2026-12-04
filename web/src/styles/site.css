@@ -5052,12 +5052,15 @@ button.contact-channel {
   color: var(--muted);
   transition: transform 0.15s;
 }
+/* an open field is marked by the orange ring; the focus outline on top of it would be a second frame */
 .choice--open > button {
+  outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(255, 98, 0, 0.14);
 }
 .search-box--panel .choice--open > button {
-  box-shadow: none;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 2px var(--accent);
 }
 .choice--open > button .search-box-chevron,
 .choice--open > button > svg:last-child {
