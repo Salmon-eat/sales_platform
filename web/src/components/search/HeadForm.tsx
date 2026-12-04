@@ -1,11 +1,13 @@
 "use client";
 
+import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
 
 import type { LocationRef } from "@/lib/types";
 
+import { ChoiceMenu } from "./ChoiceMenu";
 import { PlacePicker } from "./PlaceFilter";
 
 /** A field of the head form as the page shows it (built on the server by headFormFields). */
@@ -58,20 +60,13 @@ export function HeadForm({ fields, action, anyLabel, submit, clear }: Props) {
     <form className="head-form" onSubmit={onSubmit}>
       <div className="head-form__fields">
         {fields.map((field) => {
-          // the town picker holds a button and a box of its own, so it is not wrapped in a label
-          const Wrap = field.look === "place" ? "div" : "label";
+          // the town picker and the drop-downs hold a button and a box of their own: no label around them
+          const Wrap = field.look === "place" || field.look === "select" ? "div" : "label";
           return (
             <Wrap key={field.param} className="head-form__field">
               <span>{field.label}</span>
               {field.look === "select" ? (
-                <select value={values[field.param]} onChange={(e) => set(field.param, e.target.value)}>
-                  <option value="">{anyLabel}</option>
-                  {field.options.map((o) => (
-                    <option key={o.value} value={o.value}>
-                      {o.label}
-                    </option>
-                  ))}
-                </select>
+                <FormChoice field={field} anyLabel={anyLabel} value={values[field.param]} onChange={(v) => set(field.param, v)} />
               ) : field.look === "place" ? (
                 <PlacePicker hint={field.hint} current={place?.name ?? null} onPick={setPlace} />
               ) : (
@@ -97,5 +92,27 @@ export function HeadForm({ fields, action, anyLabel, submit, clear }: Props) {
         </Link>
       </div>
     </form>
+  );
+}
+
+type SelectField = Extract<FormFieldView, { look: "select" }>;
+
+/** A drop-down of the form: "any" first, then the field's values. */
+function FormChoice({ field, anyLabel, value, onChange }: { field: SelectField; anyLabel: string; value: string; onChange: (value: string) => void }) {
+  const options = [{ value: "", label: anyLabel }, ...field.options];
+  return (
+    <ChoiceMenu
+      className="head-form__select"
+      label={field.label}
+      value={value}
+      options={options}
+      onChange={onChange}
+      trigger={
+        <>
+          <span>{options.find((o) => o.value === value)?.label ?? anyLabel}</span>
+          <ChevronDown size={16} aria-hidden />
+        </>
+      }
+    />
   );
 }

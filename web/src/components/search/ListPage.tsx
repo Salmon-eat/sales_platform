@@ -394,6 +394,7 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
           {sorts ? (
             <LinkSelect
               className="sort-select"
+              align="end"
               label={t("sortBy")}
               value={data.sort}
               options={sortOptions.map((s) => ({ value: s, label: sortLabel(s), href: sortHref(s) }))}

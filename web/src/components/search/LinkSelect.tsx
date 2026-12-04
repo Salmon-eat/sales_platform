@@ -1,35 +1,46 @@
 "use client";
 
+import { ChevronDown } from "lucide-react";
 import { useRouter } from "next/navigation";
+
+import { ChoiceMenu } from "./ChoiceMenu";
 
 type Props = {
   /** words before the drop-down ("Sort by:"); a filter block names it with its own heading */
   label?: string;
+  /** the field's name for screen readers when there are no words before it */
+  name?: string;
   value: string;
   options: { value: string; label: string; href: string }[];
   className: string;
+  align?: "start" | "end";
 };
 
 /** A drop-down whose every option is a link: picking one opens its page ("Sort by: [newest ▾]", a car
  * make). The links are the same ones a list of buttons would have. */
-export function LinkSelect({ label, value, options, className }: Props) {
+export function LinkSelect({ label, name, value, options, className, align }: Props) {
   const router = useRouter();
+  const current = options.find((o) => o.value === value) ?? options[0];
   return (
-    <label className={className}>
+    <div className={className}>
       {label && <span>{label}</span>}
-      <select
-        value={value}
-        onChange={(e) => {
-          const chosen = options.find((o) => o.value === e.target.value);
+      <ChoiceMenu
+        className={`${className}__field`}
+        label={label ?? name ?? ""}
+        value={current?.value ?? ""}
+        options={options}
+        align={align}
+        onChange={(next) => {
+          const chosen = options.find((o) => o.value === next);
           if (chosen) router.push(chosen.href, { scroll: false });
         }}
-      >
-        {options.map((o) => (
-          <option key={o.value} value={o.value}>
-            {o.label}
-          </option>
-        ))}
-      </select>
-    </label>
+        trigger={
+          <>
+            <span>{current?.label}</span>
+            <ChevronDown size={16} aria-hidden />
+          </>
+        }
+      />
+    </div>
   );
 }

@@ -9,6 +9,7 @@ import { track } from "@/lib/analytics";
 import { iconByName } from "@/lib/category-icons";
 import type { LocationRef, SuggestResponse } from "@/lib/types";
 
+import { ChoiceMenu } from "./ChoiceMenu";
 import { PlaceMenu, takesRadius } from "./PlaceMenu";
 import { RecentSearches } from "./RecentSearches";
 import { useSearchHint } from "./useSearchHint";
@@ -178,23 +179,25 @@ export function SearchBox({
       </button>
       {selects.map((select) => {
         const Icon = iconByName(select.icon);
+        const value = chosen[select.param] ?? "";
+        const options = [{ value: "", label: select.anyLabel }, ...select.options];
         return (
-          <label key={select.param} className="search-box-field search-box-select">
-            <Icon size={18} aria-hidden />
-            <span className="search-box-caption">{select.label}</span>
-            <select
-              value={chosen[select.param] ?? ""}
-              onChange={(e) => setChosen((c) => ({ ...c, [select.param]: e.target.value }))}
-            >
-              <option value="">{select.anyLabel}</option>
-              {select.options.map((o) => (
-                <option key={o.value} value={o.value}>
-                  {o.label}
-                </option>
-              ))}
-            </select>
-            <ChevronDown size={16} className="search-box-chevron" aria-hidden />
-          </label>
+          <ChoiceMenu
+            key={select.param}
+            className="search-box-field search-box-select"
+            label={select.label}
+            value={value}
+            options={options}
+            onChange={(next) => setChosen((c) => ({ ...c, [select.param]: next }))}
+            trigger={
+              <>
+                <Icon size={18} aria-hidden />
+                <span className="search-box-caption">{select.label}</span>
+                <span className="search-box-value">{options.find((o) => o.value === value)?.label ?? select.anyLabel}</span>
+                <ChevronDown size={16} className="search-box-chevron" aria-hidden />
+              </>
+            }
+          />
         );
       })}
       <button type="submit" className="btn btn--primary search-box-submit">

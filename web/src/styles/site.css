@@ -4376,20 +4376,30 @@ button.contact-channel {
   color: var(--ink);
 }
 .search-box--panel .search-box-field input,
-.search-box--panel .search-box-field select,
+.search-box--panel .search-box-value,
 .search-box--panel .search-box-where > span:not(.search-box-caption) {
   grid-column: 2;
   min-width: 0;
   font-size: 14px;
   color: var(--muted);
 }
-.search-box--panel .search-box-field select {
-  appearance: none;
+/* a drop-down of the panel: the .choice box takes the field's place in the row, the field fills it */
+.search-box--panel .choice {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.search-box--panel .choice > .search-box-field {
   width: 100%;
-  padding: 0;
-  border: 0;
   background: transparent;
+  font: inherit;
+  text-align: left;
   cursor: pointer;
+}
+.search-box-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .search-box-chevron {
   grid-column: 3;
@@ -4429,6 +4439,12 @@ button.contact-channel {
   }
   .search-box--panel .search-box-field:first-child {
     flex-basis: 100%;
+  }
+  .search-box--panel .choice {
+    flex: 1 1 calc(50% - 4px);
+  }
+  .search-box--panel .choice > .search-box-field {
+    background: var(--chip-bg);
   }
   .search-box--panel .search-box-submit {
     flex: 1 1 100%;
@@ -4536,9 +4552,12 @@ button.contact-channel {
   color: var(--muted);
   font-size: 14px;
 }
-.sort-select select {
+.sort-select__field {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   min-height: 36px;
-  padding: 0 10px;
+  padding: 0 10px 0 12px;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--surface);
@@ -4815,7 +4834,7 @@ button.contact-channel {
   font-size: 13px;
   font-weight: 600;
 }
-.head-form__field select,
+.head-form__select,
 .head-form__field input,
 .head-form__field .place-filter__field {
   width: 100%;
@@ -4871,10 +4890,9 @@ button.contact-channel {
 }
 
 /* a long list of values (car makes) as one drop-down in a filter block */
-.facet-select select {
-  width: 100%;
+.facet-select__field {
   min-height: 42px;
-  padding: 0 10px;
+  padding: 0 10px 0 12px;
   border: 1px solid var(--line-strong);
   border-radius: 10px;
   background: var(--surface);
@@ -5003,4 +5021,100 @@ button.contact-channel {
   color: rgba(255, 255, 255, 0.72);
   font-size: 13px;
   text-align: center;
+}
+
+/* ---------- the site's own drop-down (ChoiceMenu) ---------- */
+.choice {
+  position: relative;
+}
+/* the bordered fields: the chosen value on the left, the chevron on the right */
+.head-form__select,
+.facet-select__field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+.head-form__select span,
+.facet-select__field span,
+.sort-select__field span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.head-form__select svg,
+.facet-select__field svg,
+.sort-select__field svg {
+  flex: none;
+  color: var(--muted);
+  transition: transform 0.15s;
+}
+.choice--open > button {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255, 98, 0, 0.14);
+}
+.search-box--panel .choice--open > button {
+  box-shadow: none;
+}
+.choice--open > button .search-box-chevron,
+.choice--open > button > svg:last-child {
+  transform: rotate(180deg);
+}
+.choice-menu {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 100%;
+  max-height: 320px;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 18px 40px rgba(16, 43, 70, 0.18);
+  list-style: none;
+  animation: choice-in 0.12s ease-out;
+}
+.choice-menu--end {
+  right: 0;
+  left: auto;
+}
+@keyframes choice-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+.choice-menu__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: var(--ink);
+  font-size: 14.5px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.choice-menu__item--active {
+  background: var(--chip-bg);
+}
+.choice-menu__item--chosen {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.choice-menu__item svg {
+  flex: none;
+  color: var(--accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .choice-menu {
+    animation: none;
+  }
 }

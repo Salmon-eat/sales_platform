@@ -139,6 +139,7 @@ export async function FiltersPanel({ data, pairs, state, link }: Props) {
       return (
         <LinkSelect
           className="facet-select"
+          name={facetTitle(group, t)}
           value={get(pairs, group.key) ?? ""}
           options={[
             { value: "", label: t("anyValue"), href: link({}, setParam(pairs, group.key, null)) },
