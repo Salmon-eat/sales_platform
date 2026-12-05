@@ -22,16 +22,17 @@ async function visitorIp(): Promise<string | undefined> {
   return ip && /^[0-9a-fA-F:.]{3,45}$/.test(ip) ? ip : undefined;
 }
 
-async function startSession(path: string, body: unknown): Promise<LoginState> {
+type LoginErrors = Partial<Record<number, string>>;
+
+async function startSession(path: string, body: unknown, errors: LoginErrors = LOGIN_ERRORS): Promise<LoginState> {
   const t = await adminT("login");
   let session: SessionOut;
   try {
     // sign-in attempts are limited per visitor IP, not per our server
     session = await apiFetch<SessionOut>(path, { method: "POST", body, clientIp: await visitorIp() });
   } catch (error) {
-    if (error instanceof ApiError && error.status in LOGIN_ERRORS) {
-      return { error: t(LOGIN_ERRORS[error.status as keyof typeof LOGIN_ERRORS]) };
-    }
+    const key = error instanceof ApiError ? errors[error.status] : undefined;
+    if (key) return { error: t(key as (typeof LOGIN_ERRORS)[keyof typeof LOGIN_ERRORS]) };
     console.error(error);
     return { error: t("error_other") };
   }
@@ -54,6 +55,12 @@ export async function googleLogin(credential: string): Promise<LoginState> {
 /** Local development without a Google client (ADMIN_DEV_LOGIN, refused by the API in production). */
 export async function devLogin(_: LoginState, formData: FormData): Promise<LoginState> {
   return startSession("/auth/dev-login", { email: String(formData.get("email") ?? "") });
+}
+
+/** The shared admin name and password while the site is being built (ADMIN_PASSWORD on the server). */
+export async function passwordLogin(_: LoginState, formData: FormData): Promise<LoginState> {
+  const body = { login: String(formData.get("login") ?? ""), password: String(formData.get("password") ?? "") };
+  return startSession("/auth/password", body, { ...LOGIN_ERRORS, 401: "error_password", 403: "error_banned" });
 }
 
 const APPLICATION_STATUSES = ["new", "in_progress", "done", "rejected"];

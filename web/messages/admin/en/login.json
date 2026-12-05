@@ -9,5 +9,10 @@
   "error_403": "This email is not on the access list. Ask an administrator to add it.",
   "error_429": "Too many sign-in attempts. Try again in 10 minutes.",
   "error_503": "Google sign-in is unavailable right now.",
-  "error_other": "The service is temporarily unavailable"
+  "error_other": "The service is temporarily unavailable",
+  "login": "Login",
+  "password": "Password",
+  "byPassword": "Sign in",
+  "error_password": "Wrong login or password. After 10 mistakes sign-in from this address closes for a day.",
+  "error_banned": "Sign-in from your address is closed for a day after too many mistakes."
 }

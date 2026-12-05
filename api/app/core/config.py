@@ -3,6 +3,9 @@ from typing import Literal
 from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+# a password bots cannot guess in the attempts the ban leaves them
+ADMIN_PASSWORD_MIN = 16
+
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
@@ -20,6 +23,10 @@ class Settings(BaseSettings):
     login_attempts_per_ip: int = 20  # per 10 minutes
     # Local development without a Google client: sign in by a whitelisted email. Never in production.
     admin_dev_login: bool = False
+    # While the site is being built (owner, 2026-12-05): /admin by a name and a long password from the
+    # server's .env, signed in as the first active admin. Empty password = off.
+    admin_login: str = "admin"
+    admin_password: str = ""
 
     # Applications (spec §9, §10)
     privacy_policy_version: str = "2026-09-19"
@@ -70,6 +77,8 @@ class Settings(BaseSettings):
             raise ValueError("SECRET_KEY must be a random string of at least 32 chars in production")
         if self.is_production and self.admin_dev_login:
             raise ValueError("ADMIN_DEV_LOGIN signs in without Google and must stay off in production")
+        if self.is_production and self.admin_password and len(self.admin_password) < ADMIN_PASSWORD_MIN:
+            raise ValueError(f"ADMIN_PASSWORD must be at least {ADMIN_PASSWORD_MIN} chars in production")
         return self
 
 

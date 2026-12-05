@@ -13,6 +13,11 @@ class DevLoginIn(BaseModel):
     email: EmailStr
 
 
+class PasswordLoginIn(BaseModel):
+    login: str = Field(max_length=100)
+    password: str = Field(max_length=200)
+
+
 class UserOut(BaseModel):
     id: int
     email: str | None
@@ -31,3 +36,4 @@ class SessionOut(BaseModel):
 class AuthConfig(BaseModel):
     google_client_id: str | None
     dev_login: bool
+    password_login: bool = False

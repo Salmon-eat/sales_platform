@@ -17,6 +17,11 @@ from redis.exceptions import RedisError
 log = logging.getLogger("bazarcito.ratelimit")
 
 WINDOW = 60  # seconds
+# An address that keeps hitting the limits or guessing the admin password is shut out for a day:
+# STRIKES strikes within STRIKE_WINDOW seconds -> BAN_SECONDS of 403 on every request.
+STRIKES = 10
+STRIKE_WINDOW = 3600
+BAN_SECONDS = 24 * 3600
 
 # (path prefix, methods or None for all, requests per minute per IP); the first match wins
 RULES: tuple[tuple[str, frozenset[str] | None, int], ...] = (
@@ -81,3 +86,31 @@ def too_many() -> Response:
         status_code=429,
         headers={"Retry-After": str(WINDOW)},
     )
+
+
+async def is_banned(redis: Redis, ip: str) -> bool:
+    try:
+        return bool(await redis.exists(f"ban:ip:{ip}"))
+    except RedisError:
+        return False
+
+
+async def strike(redis: Redis, ip: str, why: str) -> None:
+    """One bad act of an address (a limit hit, a wrong admin password); enough of them ban it."""
+    if is_internal(ip):
+        return
+    key = f"ban:strikes:{ip}"
+    try:
+        async with redis.pipeline(transaction=False) as pipe:
+            pipe.incr(key)
+            pipe.expire(key, STRIKE_WINDOW, nx=True)
+            count, _ = await pipe.execute()
+        if count >= STRIKES:
+            await redis.set(f"ban:ip:{ip}", why, ex=BAN_SECONDS)
+            log.warning("banned %s for %s h after %s strikes (last: %s)", ip, BAN_SECONDS // 3600, count, why)
+    except RedisError:
+        return
+
+
+def banned() -> Response:
+    return JSONResponse({"detail": "banned"}, status_code=403)

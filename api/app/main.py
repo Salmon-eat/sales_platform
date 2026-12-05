@@ -50,9 +50,13 @@ async def protect(request: Request, call_next: CallNext) -> Response:
     """Per-IP limits before any work is done; private answers are never cached on the way."""
     path = request.url.path
     ip = ratelimit.client_ip(request)
-    rule = None if ratelimit.is_internal(ip) else ratelimit.rule_for(path, request.method)
-    if rule and ip and await ratelimit.over_limit(redis, ip, *rule):
+    outside = ip is not None and not ratelimit.is_internal(ip)
+    if outside and await ratelimit.is_banned(redis, ip):
+        return ratelimit.banned()
+    rule = ratelimit.rule_for(path, request.method) if outside else None
+    if rule and await ratelimit.over_limit(redis, ip, *rule):
         ratelimit.log.warning("rate limit %s %s %s", ip, request.method, path)
+        await ratelimit.strike(redis, ip, f"limit {path}")
         return ratelimit.too_many()
     response = await call_next(request)
     if path.startswith(NO_STORE):

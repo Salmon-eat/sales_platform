@@ -45,6 +45,8 @@ services:
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       # admin sign-in by a whitelisted email without Google; refused when ENV=production
       ADMIN_DEV_LOGIN: ${ADMIN_DEV_LOGIN:-true}
+      ADMIN_LOGIN: ${ADMIN_LOGIN:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
       # search engines, email
       INDEXNOW_KEY: ${INDEXNOW_KEY:-}
       RESEND_API_KEY: ${RESEND_API_KEY:-}

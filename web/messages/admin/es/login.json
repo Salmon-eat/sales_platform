@@ -9,5 +9,10 @@
   "error_403": "Este correo no está en la lista de acceso. Pide a un administrador que lo añada.",
   "error_429": "Demasiados intentos. Inténtalo dentro de 10 minutos.",
   "error_503": "El acceso con Google no está disponible ahora.",
-  "error_other": "El servicio no está disponible temporalmente"
+  "error_other": "El servicio no está disponible temporalmente",
+  "login": "Usuario",
+  "password": "Contraseña",
+  "byPassword": "Entrar",
+  "error_password": "Usuario o contraseña incorrectos. Tras 10 errores el acceso desde esta dirección se cierra un día.",
+  "error_banned": "El acceso desde tu dirección está cerrado un día por demasiados errores."
 }

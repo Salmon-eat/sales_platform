@@ -67,6 +67,9 @@ services:
       SECRET_KEY: ${SECRET_KEY:?SECRET_KEY is required}
       # empty until the client's Google OAuth client exists: the site works, /admin sign-in is closed
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      # while the site is being built: /admin by ADMIN_LOGIN + this password (16+ chars); empty = off
+      ADMIN_LOGIN: ${ADMIN_LOGIN:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
       TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
       INDEXNOW_KEY: ${INDEXNOW_KEY:-}
       RESEND_API_KEY: ${RESEND_API_KEY:-}

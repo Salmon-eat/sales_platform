@@ -37,6 +37,12 @@ class FakeRedis:
     def pipeline(self, transaction=False):
         return FakePipeline(self.store)
 
+    async def exists(self, key):
+        return int(key in self.store)
+
+    async def set(self, key, value, ex=None):
+        self.store[key] = value
+
 
 def client(ip: str) -> httpx.AsyncClient:
     transport = httpx.ASGITransport(app=main.app, client=(ip, 5000))
@@ -67,6 +73,28 @@ async def test_a_flood_from_one_address_gets_429(monkeypatch):
         assert (await someone_else.get("/v1/auth/config")).status_code == 200
     async with client("172.18.0.5") as our_web_server:
         assert all([(await our_web_server.get("/v1/auth/config")).status_code == 200 for _ in range(5)])
+
+
+async def test_an_address_that_keeps_hitting_the_limits_is_banned(monkeypatch):
+    monkeypatch.setattr(main, "redis", FakeRedis())
+    monkeypatch.setattr(ratelimit, "RULES", (("/v1/", None, 1),))
+    monkeypatch.setattr(ratelimit, "STRIKES", 2)
+    async with client("88.12.34.56") as outside:
+        codes = [(await outside.get("/v1/auth/config")).status_code for _ in range(5)]
+    # one allowed, two strikes over the limit, then shut out
+    assert codes == [200, 429, 429, 403, 403]
+    async with client("91.1.1.1") as someone_else:
+        assert (await someone_else.get("/v1/auth/config")).status_code == 200
+
+
+async def test_our_own_servers_are_never_banned(monkeypatch):
+    redis = FakeRedis()
+    for _ in range(ratelimit.STRIKES + 1):
+        await ratelimit.strike(redis, "172.18.0.5", "admin password")
+    assert not await ratelimit.is_banned(redis, "172.18.0.5")
+    for _ in range(ratelimit.STRIKES):
+        await ratelimit.strike(redis, "88.12.34.56", "admin password")
+    assert await ratelimit.is_banned(redis, "88.12.34.56")
 
 
 async def test_private_answers_are_not_cached(monkeypatch):

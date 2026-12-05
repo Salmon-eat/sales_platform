@@ -7,7 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
 from app.core.security import new_session_token
-from app.models import User, UserSession
+from app.models import User, UserRole, UserSession
 
 
 class NotAllowed(Exception):
@@ -19,6 +19,19 @@ async def allowed_staff(session: AsyncSession, email: str) -> User:
     user = await session.scalar(select(User).where(User.email == email.lower()))
     if user is None or not user.is_active or not user.is_staff:
         raise NotAllowed(email)
+    return user
+
+
+async def first_admin(session: AsyncSession) -> User:
+    """Who the shared admin password signs in as: the oldest active admin."""
+    user = await session.scalar(
+        select(User)
+        .where(User.role == UserRole.ADMIN, User.is_active, User.deleted_at.is_(None))
+        .order_by(User.id)
+        .limit(1)
+    )
+    if user is None:
+        raise NotAllowed("admin")
     return user
 
 
