@@ -1,7 +1,9 @@
 """Idempotent taxonomy seed from seeds/taxonomy.json.
 
-Identity: section.key, category (section, parent, slug.es), attribute (category, key).
-Existing rows are updated in place, so ids stay stable and slug changes land in slug_history.
+Identity: section.key, sector (section, slug.es), profession (section, slug.es, under any sector),
+attribute (category, key). Existing rows are updated in place, so ids stay stable and slug changes land in
+slug_history. A profession written under another sector moves there with its ads; a category whose Spanish
+slug changes says so with "renamed_from" (the old slug.es), so it is renamed instead of created anew.
 """
 
 import asyncio
@@ -133,6 +135,32 @@ async def _prune(
         report.warnings.append(f"{where}: attribute {key!r} removed (no longer in the seed)")
 
 
+async def _find_category(
+    session: AsyncSession, section: Section, slug_es: str, *, profession: bool
+) -> Category | None:
+    """Sectors and professions are looked up apart: the same word may name both (ganaderia)."""
+    level = Category.parent_id.is_not(None) if profession else Category.parent_id.is_(None)
+    return await session.scalar(
+        select(Category).where(
+            Category.section_id == section.id, level, Category.slug["es"].astext == slug_es
+        )
+    )
+
+
+async def _apply_renames(session: AsyncSession, section: Section, categories: list[dict[str, Any]]) -> None:
+    """Runs before any upsert of the section: a new category may take a slug an old one is giving up."""
+    for sector in categories:
+        for data, profession in [(sector, False), *((child, True) for child in sector.get("children", []))]:
+            old = data.get("renamed_from")
+            if not old:
+                continue
+            category = await _find_category(session, section, old, profession=profession)
+            done = await _find_category(session, section, data["slug"]["es"], profession=profession)
+            if category is not None and done is None:
+                category.slug = data["slug"]
+    await session.flush()
+
+
 async def _upsert_category(
     session: AsyncSession,
     report: SeedReport,
@@ -146,16 +174,11 @@ async def _upsert_category(
     slug = _require_langs(data.get("slug"), f"category in {section.key}")
     where = f"category {slug['es']}"
 
-    category = await session.scalar(
-        select(Category).where(
-            Category.section_id == section.id,
-            Category.parent_id.is_(None) if parent is None else Category.parent_id == parent.id,
-            Category.slug["es"].astext == slug["es"],
-        )
-    )
+    category = await _find_category(session, section, slug["es"], profession=parent is not None)
     if category is None:
-        category = Category(section_id=section.id, parent_id=parent.id if parent else None)
+        category = Category(section_id=section.id)
         session.add(category)
+    category.parent_id = parent.id if parent else None
     category.slug = slug
     category.name = _require_langs(data.get("name"), where)
     # taken out as it is used, so a key that matches no category is reported instead of silently lost
@@ -244,6 +267,7 @@ async def seed_taxonomy(session: AsyncSession, path: Path = SEED_FILE) -> SeedRe
             f"section {section.key}",
         )
 
+        await _apply_renames(session, section, item.get("categories", []))
         for j, category in enumerate(item.get("categories", []), start=1):
             await _upsert_category(session, report, section, None, category, j, section_keys, slang)
 

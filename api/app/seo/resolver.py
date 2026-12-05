@@ -92,23 +92,28 @@ async def _section(session: AsyncSession, lang: str, slug: str) -> tuple[Section
 
 
 async def _category(
-    session: AsyncSession, section: Section, lang: str, slug: str
+    session: AsyncSession, section: Section, lang: str, slug: str, *, profession: bool = False
 ) -> tuple[Category | None, bool]:
-    categories = (
-        await session.scalars(select(Category).where(Category.section_id == section.id, Category.is_enabled))
-    ).all()
+    """profession=True after a sector in the path: the same word may name a sector now and a profession
+    before (ganaderia), and an old link to the profession has to find the profession."""
+    query = select(Category).where(Category.section_id == section.id, Category.is_enabled)
+    if profession:
+        query = query.where(Category.parent_id.is_not(None))
+    categories = (await session.scalars(query)).all()
     for c in categories:
         if c.slug[lang] == slug:
             return c, False
     for c in categories:
         if slug in c.slug.values():
             return c, True
-    old = await session.scalar(
-        select(SlugHistory.entity_id).where(
-            SlugHistory.entity_type == "category", SlugHistory.old_slug == slug
+    old = (
+        await session.scalars(
+            select(SlugHistory.entity_id).where(
+                SlugHistory.entity_type == "category", SlugHistory.old_slug == slug
+            )
         )
-    )
-    category = next((c for c in categories if c.id == old), None)
+    ).all()
+    category = next((c for c in categories if c.id in old), None)
     return category, category is not None
 
 
@@ -189,7 +194,7 @@ async def resolve_path(session: AsyncSession, lang: str, path: str) -> Resolved:
     if len(rest) > 2:
         return Resolved(type="not_found")
     for slug in rest:
-        category, moved = await _category(session, section, lang, slug)
+        category, moved = await _category(session, section, lang, slug, profession=sector is not None)
         if category is None:
             return Resolved(type="not_found")
         redirect = redirect or moved
