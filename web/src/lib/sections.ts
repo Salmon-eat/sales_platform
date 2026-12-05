@@ -92,15 +92,22 @@ export type HeadSelect =
  */
 export const SECTION_UI: Record<string, SectionUi> = {
   [JOBS_SECTION]: {
-    picker: ["housing", "no_experience", "a.official", "schedule", "contract", "a.suitable_for", "a.benefits", "salary_min"],
+    picker: ["housing", "no_experience", "a.official", "schedule", "contract", "a.work_mode", "a.suitable_for", "a.benefits", "salary_min"],
     pickerMore: ["no_language", "a.team_language", "a.documents"],
+    // the client's twelve "modalidades de empleo", in their order (2026-12-05)
     quick: [
-      ["housing", "1"],
-      ["no_experience", "1"],
-      ["schedule", "part"],
-      ["schedule", "weekends"],
       ["contract", "indefinido"],
-      ["a.suitable_for", "students"],
+      ["contract", "temporal"],
+      ["schedule", "part"],
+      ["a.work_mode", "seasonal"],
+      ["a.work_mode", "freelance"],
+      ["no_experience", "1"],
+      ["housing", "1"],
+      ["a.work_mode", "remote"],
+      ["a.work_mode", "internship"],
+      ["a.work_mode", "first_job"],
+      ["a.work_mode", "public_sector"],
+      ["a.suitable_for", "disability"],
     ],
     // the interface language says nothing about papers, but a team that speaks it is worth a quick
     // filter; Spanish is assumed on a Spanish site
