@@ -30,6 +30,8 @@ TEAM_TZ = ZoneInfo("Europe/Madrid")
 RETRY_FOR = timedelta(days=1)
 # a letter not sent after this long counts as failed in the admin (the worker runs every few minutes)
 NOTICE_GRACE = timedelta(minutes=15)
+# one run of the worker handles at most this many requests, so a slow mail server cannot stall it
+BATCH_LIMIT = 20
 
 
 def team_today() -> date:
@@ -164,19 +166,19 @@ async def update_request(
 # The admin speaks es, en, uk and ru; a team member with another site language gets Spanish.
 NOTICE = {
     "es": (
-        "Nueva solicitud de empresa: {company}",
+        "Nueva solicitud de empresa: {company} (#{number})",
         "Una empresa ha pedido personal: {company}.\n\nÁbrela en el panel: {url}",
     ),
     "en": (
-        "New employer request: {company}",
+        "New employer request: {company} (#{number})",
         "A company has asked for staff: {company}.\n\nOpen it in the admin: {url}",
     ),
     "uk": (
-        "Нова заявка роботодавця: {company}",
+        "Нова заявка роботодавця: {company} (#{number})",
         "Компанія шукає працівників: {company}.\n\nВідкрити в адмінці: {url}",
     ),
     "ru": (
-        "Новая заявка работодателя: {company}",
+        "Новая заявка работодателя: {company} (#{number})",
         "Компания ищет сотрудников: {company}.\n\nОткрыть в админке: {url}",
     ),
 }
@@ -187,7 +189,7 @@ def notice_letter(lang: str, company: str, request_id: int) -> tuple[str, str]:
     subject, body = NOTICE.get(lang, NOTICE["es"])
     company = " ".join(company.split())  # a line break in the name would break the email header
     url = f"{settings.public_site_url.rstrip('/')}/admin/employer-requests/{request_id}"
-    return subject.format(company=company), body.format(company=company, url=url)
+    return subject.format(company=company, number=request_id), body.format(company=company, url=url)
 
 
 async def notify_staff(session: AsyncSession) -> int:
@@ -199,6 +201,7 @@ async def notify_staff(session: AsyncSession) -> int:
             select(EmployerRequest)
             .where(EmployerRequest.staff_notified_at.is_(None), EmployerRequest.created_at > now - RETRY_FOR)
             .order_by(EmployerRequest.id)
+            .limit(BATCH_LIMIT)
         )
     )
     if not pending:

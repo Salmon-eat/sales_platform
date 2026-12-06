@@ -108,6 +108,10 @@ export default async function EmployerRequestPage({ params, searchParams }: Prop
                 <span>{t("detail.assignee")}</span>
                 <select name="assignee_id" defaultValue={r.assignee?.id ?? ""}>
                   <option value="">{t("detail.unassigned")}</option>
+                  {/* someone switched off since still shows as the handler, so saving a note keeps them */}
+                  {r.assignee && !staff.some((s) => s.id === r.assignee?.id) && (
+                    <option value={r.assignee.id}>{r.assignee.name ?? r.assignee.email}</option>
+                  )}
                   {staff.map((s) => (
                     <option key={s.id} value={s.id}>
                       {s.name ?? s.email}
