@@ -78,3 +78,17 @@ async def test_only_staff_and_only_existing_texts(api, db, login):
     manager = await login.headers(await login.user(UserRole.MANAGER))
     assert (await api.put("/v1/admin/content/no-such-page/es", json=body, headers=manager)).status_code == 404
     assert (await api.put("/v1/admin/content/test-terms/xx", json=body, headers=manager)).status_code == 404
+
+
+async def test_an_emptied_list_still_takes_only_proper_entries(api, db, login, monkeypatch):
+    pattern = {"title": "FAQ", "body": "", "data": {"items": [{"q": "¿?", "a": "Sí"}]}}
+    monkeypatch.setattr(admin_content, "original_text", lambda key, lang: pattern)
+    db.add(ContentBlock(key="test-help", lang="es", title="FAQ", data={"items": []}))
+    await db.flush()
+    manager = await login.headers(await login.user(UserRole.MANAGER))
+    url = "/v1/admin/content/test-help/es"
+    assert (
+        await api.put(url, json={"title": "FAQ", "data": {"items": [None]}}, headers=manager)
+    ).status_code == 422
+    good = {"items": [{"q": "¿Precio?", "a": "Gratis"}]}
+    assert (await api.put(url, json={"title": "FAQ", "data": good}, headers=manager)).status_code == 200

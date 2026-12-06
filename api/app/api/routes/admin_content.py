@@ -95,8 +95,10 @@ async def save(key: str, lang: str, body: ContentIn, staff: Staff, session: Sess
     if not rows:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Content not found")
     row = rows.get(lang)
-    model = row or rows.get("es") or next(iter(rows.values()))
-    if not same_shape(model.data, body.data):
+    # the seed's text is the pattern: a list emptied in an earlier edit must not open the door to anything
+    seed = original_text(key, "es") or original_text(key, lang)
+    model = seed["data"] if seed else (row or rows.get("es") or next(iter(rows.values()))).data
+    if not same_shape(model, body.data):
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "data_shape")
     if row is None:
         row = ContentBlock(key=key, lang=lang)
