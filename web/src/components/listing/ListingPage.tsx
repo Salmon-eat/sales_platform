@@ -18,13 +18,13 @@ import { getResume } from "@/app/[locale]/resume-actions";
 import { getAccount } from "@/lib/account";
 import { ApiError, getListingDetail } from "@/lib/api";
 import { getApplicationOptions } from "@/lib/application-options";
+import { listingJsonLd } from "@/lib/listing-jsonld";
 import { formatEuro } from "@/lib/listing-format";
 import { sellerKind } from "@/lib/sections";
 import { localizedPath, loginPath, prefixed, sellerPath } from "@/lib/routes";
 import { absoluteUrl, apiAlternates, jsonLd, localePathMeta } from "@/lib/seo";
 import type { ListingDetail, ResolveOut } from "@/lib/types";
 
-const UNIT: Record<string, string> = { hour: "HOUR", day: "DAY", week: "WEEK", month: "MONTH" };
 const PRICE_PERIOD = { month: "perMonth", week: "perWeek", day: "perDay", hour: "perHour" } as const;
 
 async function load(id: number, locale: Locale): Promise<ListingDetail> {
@@ -115,62 +115,12 @@ export async function ListingPage({ locale, resolved }: { locale: Locale; resolv
   ];
   const url = absoluteUrl(prefixed(locale, listing.path));
 
-  const jobPosting = {
-    "@context": "https://schema.org",
-    "@type": "JobPosting",
-    title: listing.title,
-    description: [listing.description, listing.requirements, listing.conditions]
-      .filter(Boolean)
-      .map((p) => `<p>${String(p).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</p>`)
-      .join(""),
-    identifier: { "@type": "PropertyValue", name: "Citobazar", value: String(listing.id) },
-    datePosted: listing.published_at,
-    validThrough: listing.expires_at,
-    employmentType: [
-      ...(listing.schedule.includes("full") ? ["FULL_TIME"] : []),
-      ...(listing.schedule.includes("part") || listing.schedule.includes("weekends") ? ["PART_TIME"] : []),
-      ...(listing.contract === "temporal" || listing.contract === "fijo_discontinuo" ? ["TEMPORARY"] : []),
-    ],
-    hiringOrganization: {
-      "@type": "Organization",
-      name: listing.source === "agency" ? "Citobazar" : (listing.employer_name ?? "Citobazar"),
-      sameAs: absoluteUrl("/"),
-    },
-    jobLocation: {
-      "@type": "Place",
-      address: {
-        "@type": "PostalAddress",
-        addressCountry: "ES",
-        ...(listing.location ? { addressLocality: listing.location.name } : {}),
-        ...(listing.province ? { addressRegion: listing.province.name } : {}),
-      },
-      ...(listing.lat !== null ? { geo: { "@type": "GeoCoordinates", latitude: listing.lat, longitude: listing.lon } } : {}),
-    },
-    ...(listing.location_scope === "spain_wide" ? { applicantLocationRequirements: { "@type": "Country", name: "ES" } } : {}),
-    ...(listing.salary_period && (listing.salary_min ?? listing.salary_max) !== null
-      ? {
-          baseSalary: {
-            "@type": "MonetaryAmount",
-            currency: "EUR",
-            value: {
-              "@type": "QuantitativeValue",
-              ...(listing.salary_min !== null ? { minValue: listing.salary_min } : {}),
-              ...(listing.salary_max !== null ? { maxValue: listing.salary_max } : {}),
-              unitText: UNIT[listing.salary_period],
-            },
-          },
-        }
-      : {}),
-    directApply: true,
-    url,
-  };
-
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLd([
-          ...(closed ? [] : [jobPosting]),
+          ...(closed ? [] : [listingJsonLd(listing, url)].filter((item) => item !== null)),
           {
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
