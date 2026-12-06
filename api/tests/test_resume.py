@@ -38,3 +38,19 @@ def test_experience_stays_within_a_working_life() -> None:
     assert ResumeIn(title="Кухар", experience_years=0).experience_years == 0
     with pytest.raises(ValidationError):
         ResumeIn(title="Кухар", experience_years=61)
+
+
+async def test_a_save_without_the_visibility_switch_keeps_the_candidates_choice(api, db, login):
+    from sqlalchemy import select
+
+    from app.models import Resume
+
+    person = await login.user()
+    headers = await login.headers(person)
+    hidden = await api.put("/v1/my/resume", json={"title": "Водій", "is_public": False}, headers=headers)
+    assert hidden.status_code == 200
+    # an older client or a direct call that does not send the switch
+    assert (await api.put("/v1/my/resume", json={"title": "Водій CE"}, headers=headers)).status_code == 200
+    resume = await db.scalar(select(Resume).where(Resume.user_id == person.id))
+    await db.refresh(resume)
+    assert (resume.title, resume.is_public) == ("Водій CE", False)

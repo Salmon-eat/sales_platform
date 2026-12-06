@@ -45,7 +45,9 @@ async def save(session: AsyncSession, user: User, data: ResumeIn) -> Resume:
         resume = Resume(user_id=user.id, title=data.title)
         session.add(resume)
 
-    for field, value in data.model_dump().items():
+    # the visibility switch changes only when it was sent: a save that leaves it out keeps the choice
+    keep = None if "is_public" in data.model_fields_set else {"is_public"}
+    for field, value in data.model_dump(exclude=keep).items():
         setattr(resume, field, value)
     await session.commit()
     await session.refresh(resume)
