@@ -37,6 +37,14 @@
     "note": "Nota interna",
     "notePlaceholder": "Qué se acordó, qué sigue…",
     "save": "Guardar",
-    "saved": "Guardado."
-  }
+    "saved": "Guardado.",
+    "headcount": "Cuántas personas",
+    "province": "Provincia",
+    "salary": "Salario bruto",
+    "contract": "Contrato",
+    "startOn": "Inicio",
+    "requirements": "Requisitos"
+  },
+  "profession": "Profesión",
+  "anyProfession": "Cualquier profesión"
 }

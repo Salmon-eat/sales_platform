@@ -83,6 +83,12 @@ export type Taxonomy = {
 
 export type LocationRef = { level: string; slug: string; name: string; id?: number | null };
 
+/** Option lists for an employer's request for staff, prepared on the server. */
+export type EmployerRequestOptions = {
+  professions: { id: number; name: string }[];
+  provinces: { id: number; name: string }[];
+};
+
 /** Option lists for the application form, prepared on the server. */
 export type ApplicationOptions = {
   sectors: { id: number; name: string }[];
@@ -94,6 +100,7 @@ export type ApplicationOptions = {
 export type Lang = Locale;
 export type ListingStatus = "draft" | "pending" | "active" | "paused" | "expired" | "closed" | "rejected";
 export type SalaryPeriod = "hour" | "day" | "week" | "month";
+export type Contract = "indefinido" | "temporal" | "fijo_discontinuo";
 export type ListingAction = "publish" | "pause" | "resume" | "close" | "extend";
 
 export type LocationBrief = { id: number; level: string; slug: string; name: string; parent_name: string | null };
@@ -715,6 +722,17 @@ export type AdminEmployerRequest = {
   phone: string;
   email: string | null;
   messenger: "phone" | "whatsapp" | "viber";
+  /** what the company needs; empty on requests sent before the form asked for it */
+  category_id: number | null;
+  profession: string | null;
+  headcount: number | null;
+  province: string | null;
+  salary_amount: number | null;
+  salary_period: SalaryPeriod | null;
+  contract: Contract | null;
+  /** YYYY-MM-DD */
+  start_on: string | null;
+  requirements: string;
   text: string;
   lang: string;
   status: ApplicationStatus;

@@ -24,7 +24,7 @@ import { AccountTabs } from "@/components/saved/AccountTabs";
 import type { Locale } from "@/i18n/routing";
 import { getAccount } from "@/lib/account";
 import { getContent, getPopularLocations, getTaxonomy, orFallback } from "@/lib/api";
-import { getApplicationOptions } from "@/lib/application-options";
+import { getApplicationOptions, getEmployerRequestOptions } from "@/lib/application-options";
 import { localizedPath, type StaticKey } from "@/lib/routes";
 import { jsonLd } from "@/lib/seo";
 
@@ -138,7 +138,7 @@ export async function StaticPage({ locale, page, title, tab, edit, next }: Props
       <>
         <PostPage locale={locale} title={content.title} editId={/^\d+$/.test(edit ?? "") ? Number(edit) : undefined} />
         <div className="container static-page static-page--narrow">
-          <EmployerRequestForm />
+          <EmployerRequestForm options={await getEmployerRequestOptions(locale)} />
         </div>
       </>
     );

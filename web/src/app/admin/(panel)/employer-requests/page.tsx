@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { adminT, getAdminLocale } from "@/lib/admin-locale";
+import { getEmployerRequestOptions } from "@/lib/application-options";
 import { adminFetch } from "@/lib/auth";
 import type { AdminEmployerRequest, Page } from "@/lib/types";
 
@@ -8,8 +9,11 @@ import { setEmployerRequestStatus } from "../../actions";
 import { AdminPager } from "../AdminPager";
 import { StatusSelect } from "../applications/StatusSelect";
 import { STATUSES } from "../applications/statuses";
+import { needsLine } from "./needs";
 
-type Props = { searchParams: Promise<{ status?: string; due?: string; mine?: string; page?: string }> };
+type Props = {
+  searchParams: Promise<{ status?: string; due?: string; mine?: string; profession?: string; page?: string }>;
+};
 
 const EXCERPT = 140;
 
@@ -20,25 +24,31 @@ function excerpt(text: string): string {
 
 /** Employers asking for staff: the team's queue with statuses, who handles each one and when. */
 export default async function EmployerRequestsPage({ searchParams }: Props) {
-  const { status, due, mine, page = "1" } = await searchParams;
+  const { status, due, mine, profession, page = "1" } = await searchParams;
   const base = "/admin/employer-requests";
   const query = new URLSearchParams({ page });
   if (status && status in STATUSES) query.set("status", status);
   if (due === "1") query.set("due", "true");
   if (mine === "1") query.set("mine", "true");
-  const data = await adminFetch<Page<AdminEmployerRequest>>(`/admin/employer-requests?${query}`);
+  if (profession && /^\d+$/.test(profession)) query.set("category_id", profession);
+  const locale = await getAdminLocale();
+  const [data, { professions }] = await Promise.all([
+    adminFetch<Page<AdminEmployerRequest>>(`/admin/employer-requests?${query}`),
+    getEmployerRequestOptions(locale),
+  ]);
 
   const t = await adminT("employerRequests");
   const ta = await adminT("applications");
   const tc = await adminT("common");
-  const locale = await getAdminLocale();
   const dateTime = new Intl.DateTimeFormat(locale, { dateStyle: "short", timeStyle: "short", timeZone: "Europe/Madrid" });
   const day = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" });
   const statuses = Object.entries(STATUSES).map(([value, key]) => [value, ta(`status.${key}`)] as const);
-  const noFilter = !status && due !== "1" && mine !== "1";
+  const noFilter = !status && due !== "1" && mine !== "1" && !profession;
   // another page of the same list: the filters in the address stay
   const pageLink = (p: number) => {
-    const qs = new URLSearchParams(Object.entries({ status, due, mine }).filter((e): e is [string, string] => !!e[1]));
+    const qs = new URLSearchParams(
+      Object.entries({ status, due, mine, profession }).filter((e): e is [string, string] => !!e[1]),
+    );
     qs.set("page", String(p));
     return `${base}?${qs}`;
   };
@@ -64,6 +74,23 @@ export default async function EmployerRequestsPage({ searchParams }: Props) {
           {t("mine")}
         </Link>
       </div>
+
+      <form className="admin-filters" action={base}>
+        {status && <input type="hidden" name="status" value={status} />}
+        {due === "1" && <input type="hidden" name="due" value="1" />}
+        {mine === "1" && <input type="hidden" name="mine" value="1" />}
+        <select name="profession" defaultValue={profession ?? ""} aria-label={t("profession")}>
+          <option value="">{t("anyProfession")}</option>
+          {professions.map((p) => (
+            <option key={p.id} value={p.id}>
+              {p.name}
+            </option>
+          ))}
+        </select>
+        <button type="submit" className="btn btn--outline">
+          {tc("find")}
+        </button>
+      </form>
 
       {data.items.length === 0 ? (
         <p className="muted">{t("empty")}</p>
@@ -106,7 +133,10 @@ export default async function EmployerRequestsPage({ searchParams }: Props) {
                       </div>
                     )}
                   </td>
-                  <td className="small aliases">{excerpt(r.text)}</td>
+                  <td className="small aliases">
+                    {needsLine(r) && <strong>{needsLine(r)}</strong>}
+                    {r.text && <div>{excerpt(r.text)}</div>}
+                  </td>
                   <td className="small">
                     {r.assignee ? (r.assignee.name ?? r.assignee.email) : <span className="muted">{t("row.unassigned")}</span>}
                     <div className={r.due ? "stale-mark" : "muted"}>

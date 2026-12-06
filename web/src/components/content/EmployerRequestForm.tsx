@@ -9,6 +9,7 @@ import { Honeypot, honeypotValue, useHumanCheck } from "@/components/antibot";
 import { PhoneInput } from "@/components/PhoneInput";
 import { asLocale } from "@/i18n/routing";
 import { localizedPath } from "@/lib/routes";
+import type { EmployerRequestOptions } from "@/lib/types";
 
 const MESSENGERS = [
   ["phone", "messengerPhone"],
@@ -16,10 +17,16 @@ const MESSENGERS = [
   ["viber", "messengerViber"],
 ] as const;
 
-/** "Publish a job" request (spec §1: employers send requests; managers publish the listing). */
-export function EmployerRequestForm() {
+const CONTRACTS = ["indefinido", "temporal", "fijo_discontinuo"] as const;
+const PERIODS = ["month", "week", "day", "hour"] as const;
+
+/** A company's request for staff (spec §1, PRO-004): what it needs in fields the team can sort by;
+ * a manager then finds people or publishes the job. */
+export function EmployerRequestForm({ options }: { options: EmployerRequestOptions }) {
   const t = useTranslations("publishForm");
   const tApply = useTranslations("apply");
+  const tSearch = useTranslations("search");
+  const tPost = useTranslations("post");
   const locale = asLocale(useLocale());
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState<"phone" | "captcha" | "generic" | null>(null);
@@ -30,6 +37,8 @@ export function EmployerRequestForm() {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     const value = (k: string) => String(form.get(k) ?? "").trim();
+    const number = (k: string) => (value(k) ? Number(value(k)) : null);
+    const salary = number("salary_amount");
     setStatus("sending");
     setError(null);
     try {
@@ -42,6 +51,14 @@ export function EmployerRequestForm() {
           phone: value("phone"),
           email: value("email") || null,
           messenger,
+          category_id: number("category_id"),
+          headcount: number("headcount"),
+          province_id: number("province_id"),
+          salary_amount: salary,
+          salary_period: salary === null ? null : value("salary_period"),
+          contract: value("contract") || null,
+          start_on: value("start_on") || null,
+          requirements: value("requirements"),
           text: value("text"),
           lang: locale,
           consent: form.get("consent") === "on",
@@ -111,9 +128,88 @@ export function EmployerRequestForm() {
           ))}
         </div>
       </fieldset>
+      <div className="field-row">
+        <label className="field">
+          <span>{t("profession")}</span>
+          <select name="category_id" required defaultValue="">
+            <option value="" disabled>
+              {t("pick")}
+            </option>
+            {options.professions.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="field">
+          <span>{t("headcount")}</span>
+          <input name="headcount" type="number" required min={1} max={500} defaultValue={1} inputMode="numeric" />
+        </label>
+      </div>
+      <div className="field-row">
+        <label className="field">
+          <span>{t("province")}</span>
+          <select name="province_id" required defaultValue="">
+            <option value="" disabled>
+              {t("pick")}
+            </option>
+            {options.provinces.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="field">
+          <span>
+            {t("startOn")} <small className="muted">({t("optional")})</small>
+          </span>
+          <input name="start_on" type="date" />
+        </label>
+      </div>
+      <div className="field-row">
+        <label className="field">
+          <span>
+            {t("salary")} <small className="muted">({t("optional")})</small>
+          </span>
+          <input name="salary_amount" type="number" min={0} max={1000000} inputMode="numeric" />
+        </label>
+        <label className="field">
+          <span>{t("salaryPeriod")}</span>
+          <select name="salary_period" defaultValue="month">
+            {PERIODS.map((period) => (
+              <option key={period} value={period}>
+                {tPost(`period_${period}`)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="field">
+          <span>
+            {tSearch("contract")} <small className="muted">({t("optional")})</small>
+          </span>
+          <select name="contract" defaultValue="">
+            <option value="">—</option>
+            {CONTRACTS.map((contract) => (
+              <option key={contract} value={contract}>
+                {tSearch(`contract_${contract}`)}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
       <label className="field">
-        <span>{t("text")}</span>
-        <textarea name="text" rows={5} required minLength={10} maxLength={3000} placeholder={t("textPlaceholder")} />
+        <span>
+          {t("requirements")} <small className="muted">({t("optional")})</small>
+        </span>
+        <textarea name="requirements" rows={3} maxLength={2000} placeholder={t("requirementsPlaceholder")} />
+      </label>
+      <label className="field">
+        <span>
+          {t("text")} <small className="muted">({t("optional")})</small>
+        </span>
+        <textarea name="text" rows={3} maxLength={3000} placeholder={t("textPlaceholder")} />
       </label>
       <label className="consent">
         <input type="checkbox" name="consent" required />

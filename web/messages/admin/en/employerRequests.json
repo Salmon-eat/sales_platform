@@ -37,6 +37,14 @@
     "note": "Working note",
     "notePlaceholder": "What was agreed, what comes next…",
     "save": "Save",
-    "saved": "Saved."
-  }
+    "saved": "Saved.",
+    "headcount": "How many people",
+    "province": "Province",
+    "salary": "Gross salary",
+    "contract": "Contract",
+    "startOn": "Start",
+    "requirements": "Requirements"
+  },
+  "profession": "Profession",
+  "anyProfession": "Any profession"
 }

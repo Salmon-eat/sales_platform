@@ -125,6 +125,10 @@ export function getTaxonomy(lang: string) {
   return apiFetch<Taxonomy>(`/taxonomy?lang=${lang}`, { revalidate: 300 });
 }
 
+export function getProvinces(lang: string) {
+  return apiFetch<LocationRef[]>(`/locations/provinces?lang=${lang}`, { revalidate: 3600 });
+}
+
 export function getPopularLocations(lang: string, limit = 50) {
   return apiFetch<LocationRef[]>(`/locations/popular?lang=${lang}&limit=${limit}`, { revalidate: 3600 });
 }

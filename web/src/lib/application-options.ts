@@ -2,11 +2,17 @@ import "server-only";
 
 import type { Locale } from "@/i18n/routing";
 
-import { getPopularLocations, getTaxonomy, orFallback } from "./api";
+import { getPopularLocations, getProvinces, getTaxonomy, orFallback } from "./api";
 import { isJobsSection } from "./sections";
-import type { ApplicationOptions, CategoryNode, Taxonomy } from "./types";
+import type { ApplicationOptions, CategoryNode, EmployerRequestOptions, Taxonomy } from "./types";
 
 const EMPTY: Taxonomy = { sections: [] };
+
+/** The jobs section's sectors: one list for candidates' applications and employers' requests. */
+function jobSectors(taxonomy: Taxonomy): { id: number; name: string }[] {
+  const jobs = taxonomy.sections.find((s) => isJobsSection(s.key));
+  return (jobs?.categories ?? []).map((c) => ({ id: c.id, name: c.name }));
+}
 
 /** Sectors of the jobs section and popular cities for the application form. */
 export async function getApplicationOptions(lang: string): Promise<ApplicationOptions & { taxonomy: Taxonomy }> {
@@ -14,11 +20,22 @@ export async function getApplicationOptions(lang: string): Promise<ApplicationOp
     orFallback(getTaxonomy(lang), EMPTY),
     orFallback(getPopularLocations(lang, 50), []),
   ]);
-  const jobs = taxonomy.sections.find((s) => isJobsSection(s.key));
   return {
     taxonomy,
-    sectors: (jobs?.categories ?? []).map((c) => ({ id: c.id, name: c.name })),
+    sectors: jobSectors(taxonomy),
     cities: cities.map((c) => ({ slug: c.slug, name: c.name })),
+  };
+}
+
+/** Professions and provinces for an employer's request for staff. */
+export async function getEmployerRequestOptions(lang: string): Promise<EmployerRequestOptions> {
+  const [taxonomy, provinces] = await Promise.all([
+    orFallback(getTaxonomy(lang), EMPTY),
+    orFallback(getProvinces(lang), []),
+  ]);
+  return {
+    professions: jobSectors(taxonomy),
+    provinces: provinces.flatMap((p) => (p.id ? [{ id: p.id, name: p.name }] : [])),
   };
 }
 

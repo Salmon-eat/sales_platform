@@ -30,13 +30,18 @@ export default async function EmployerRequestPage({ params, searchParams }: Prop
   }
 
   const t = await adminT("employerRequests");
+  const tl = await adminT("listings");
   const ta = await adminT("applications");
-  const dateTime = new Intl.DateTimeFormat(await getAdminLocale(), {
+  const locale = await getAdminLocale();
+  const dateTime = new Intl.DateTimeFormat(locale, {
     dateStyle: "medium",
     timeStyle: "short",
     timeZone: "Europe/Madrid",
   });
   const fmt = (iso: string) => dateTime.format(new Date(iso));
+  // a plain calendar date (YYYY-MM-DD): read as UTC so it never shifts by a day
+  const startDay = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" });
+  const money = new Intl.NumberFormat(locale, { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
   const statuses = Object.entries(STATUSES).map(([value, key]) => [value, ta(`status.${key}`)] as const);
   const { saved } = await searchParams;
 
@@ -65,7 +70,33 @@ export default async function EmployerRequestPage({ params, searchParams }: Prop
       <div className="app-detail">
         <section className="admin-card">
           <h2>{t("detail.request")}</h2>
-          <p className="app-detail__comment">{r.text}</p>
+          {r.profession && (
+            <dl className="app-detail__dl">
+              <dt>{t("profession")}</dt>
+              <dd>{r.profession}</dd>
+              <dt>{t("detail.headcount")}</dt>
+              <dd>{r.headcount ?? "—"}</dd>
+              <dt>{t("detail.province")}</dt>
+              <dd>{r.province ?? "—"}</dd>
+              <dt>{t("detail.salary")}</dt>
+              <dd>
+                {r.salary_amount !== null && r.salary_period
+                  ? `${money.format(r.salary_amount)} ${tl(`period.${r.salary_period}`)}`
+                  : "—"}
+              </dd>
+              <dt>{t("detail.contract")}</dt>
+              <dd>{r.contract ? tl(`contract.${r.contract}`) : "—"}</dd>
+              <dt>{t("detail.startOn")}</dt>
+              <dd>{r.start_on ? startDay.format(new Date(r.start_on)) : "—"}</dd>
+            </dl>
+          )}
+          {r.requirements && (
+            <>
+              <h3>{t("detail.requirements")}</h3>
+              <p className="app-detail__comment">{r.requirements}</p>
+            </>
+          )}
+          {r.text && <p className="app-detail__comment">{r.text}</p>}
         </section>
 
         <section className="admin-card">

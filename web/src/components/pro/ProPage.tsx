@@ -13,6 +13,7 @@ import { getTranslations } from "next-intl/server";
 
 import { EmployerRequestForm } from "@/components/content/EmployerRequestForm";
 import type { Locale } from "@/i18n/routing";
+import { getEmployerRequestOptions } from "@/lib/application-options";
 import { localizedPath } from "@/lib/routes";
 
 // the form at the bottom of this page; the companies' button scrolls to it
@@ -55,7 +56,10 @@ function Wordmark() {
 
 /** The Citobazar PRO landing page: recruitment for companies, and the way in for people looking for work. */
 export async function ProPage({ locale }: { locale: Locale }) {
-  const t = await getTranslations("proPage");
+  const [t, requestOptions] = await Promise.all([
+    getTranslations("proPage"),
+    getEmployerRequestOptions(locale),
+  ]);
   const candidateForm = localizedPath(locale, { type: "static", key: "request" });
 
   return (
@@ -141,7 +145,7 @@ export async function ProPage({ locale }: { locale: Locale }) {
 
         <section id={PRO_REQUEST_ANCHOR} className="pro-request" aria-labelledby="pro-request-title">
           <h2 id="pro-request-title">{t("requestTitle")}</h2>
-          <EmployerRequestForm />
+          <EmployerRequestForm options={requestOptions} />
         </section>
       </div>
     </div>
