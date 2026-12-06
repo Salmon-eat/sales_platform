@@ -2,6 +2,7 @@
 
 from app.api.routes.listings import parse_ids
 from app.models import AttributeDefinition
+from tests.factories import everywhere
 
 
 async def test_two_ads_come_with_their_characteristics_in_order(api, db, login, make):
@@ -9,7 +10,7 @@ async def test_two_ads_come_with_their_characteristics_in_order(api, db, login, 
     category = await make.category()
     db.add(
         AttributeDefinition(
-            category_id=category.id, key="year", type="int", label={"es": "Año", "en": "Year"}, options=[]
+            category_id=category.id, key="year", type="int", label=everywhere("Year"), options=[]
         )
     )
     first = await make.listing(owner, attributes={"year": 2019})
