@@ -9,6 +9,7 @@ import { getHome, orFallback } from "@/lib/api";
 import { localizedPath } from "@/lib/routes";
 
 import { cardTarget, MAIN_CARDS } from "./home/main-cards";
+import { HeaderScroll } from "./HeaderScroll";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { SavedCount } from "./saved/SavedCount";
 import { Logo } from "./Logo";
@@ -36,6 +37,7 @@ export async function Header() {
 
   return (
     <header className="site-header">
+      <HeaderScroll />
       <div className="container header-row">
         <Logo href={localizedPath(locale, { type: "home" })} />
         <SectionTabs tabs={tabs} />

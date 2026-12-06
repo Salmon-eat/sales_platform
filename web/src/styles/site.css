@@ -2,8 +2,43 @@
 
 /* ---------- header ---------- */
 .site-header {
+  position: relative;
+  z-index: 30;
   background: var(--surface);
   border-bottom: 1px solid var(--line);
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+/* the header stays at hand while the page scrolls; on a phone only the short one-row home header does,
+ * the two-row header of the other pages would take too much of a small screen */
+@media (min-width: 1001px) {
+  .site-header {
+    position: sticky;
+    top: 0;
+  }
+  :root {
+    --header-sticky: var(--header-h, 0px);
+  }
+}
+body:has(.home-search) .site-header {
+  position: sticky;
+  top: 0;
+}
+html {
+  scroll-padding-top: var(--header-sticky, 0px);
+}
+/* off the top of the page the header is set apart from what scrolls under it */
+.site-header[data-scrolled] {
+  box-shadow: 0 8px 24px -16px rgb(0 0 0 / 0.35);
+}
+/* at the top of the home page the hero picture runs on under the header, seen through frosted glass */
+body:has(.home-search) .site-header:not([data-scrolled]) {
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+  border-bottom-color: transparent;
 }
 .header-row {
   display: flex;
@@ -1453,7 +1488,8 @@
 :root:not([data-theme="dark"]) .home-search::before {
   content: "";
   position: absolute;
-  inset: 0;
+  /* up behind the header too: its frosted glass shows the picture, not a blank strip */
+  inset: calc(-1 * var(--header-h, 0px)) 0 0;
   pointer-events: none;
   /* the towns sit in the middle band of the picture: keep it in view on a wide, short strip */
   background: url("/decor/hero-1200.webp") center 42% / cover no-repeat;
@@ -2429,8 +2465,8 @@
 }
 .search-filters {
   position: sticky;
-  top: 16px;
-  max-height: calc(100vh - 32px);
+  top: calc(var(--header-sticky, 0px) + 16px);
+  max-height: calc(100vh - 32px - var(--header-sticky, 0px));
   overflow: auto;
   padding: 20px;
   border-radius: var(--radius);
