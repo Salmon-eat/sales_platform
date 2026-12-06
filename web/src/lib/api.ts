@@ -90,6 +90,16 @@ export const searchCompanies = cache((lang: string, q: string, limit = 3) => {
   return apiFetch<{ items: CompanyCard[]; total: number }>(`/companies?${qs}`, { revalidate: 60 });
 });
 
+/** Working firms with a category in the section ("inmobiliaria": the estate agents on the site). An
+ * empty list when the API cannot be reached: the block is a bonus, never a reason to break the page. */
+export const sectionFirms = cache((lang: string, sectionKey: string, limit = 5) => {
+  const qs = new URLSearchParams({ lang, section: sectionKey, per_page: String(limit) });
+  return apiFetch<{ items: CompanyCard[]; total: number }>(`/companies?${qs}`, { revalidate: 300 }).catch(() => ({
+    items: [] as CompanyCard[],
+    total: 0,
+  }));
+});
+
 /** Path without the language prefix -> what the page is. Memoized per request (metadata + page). */
 export const resolvePath = cache((lang: string, path: string) =>
   apiFetch<ResolveOut>(`/resolve?lang=${lang}&path=${encodeURIComponent(path)}`, { revalidate: 60 }),

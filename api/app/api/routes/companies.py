@@ -20,10 +20,13 @@ async def catalogue(
     q: Annotated[str | None, Query(max_length=100)] = None,
     category_id: int | None = None,
     city: Annotated[str | None, Query(max_length=120, pattern=r"^[a-z0-9-]+$")] = None,
+    section: Annotated[str | None, Query(max_length=50, pattern=r"^[a-z0-9-]+$")] = None,
     page: Annotated[int, Query(ge=1)] = 1,
     per_page: Annotated[int, Query(ge=1, le=50)] = 20,
 ) -> dict[str, Any]:
-    return await companies.catalogue(session, lang, q, category_id, city, page, per_page, redis=redis)
+    return await companies.catalogue(
+        session, lang, q, category_id, city, page, per_page, redis=redis, section_key=section
+    )
 
 
 @router.get("/{slug}")

@@ -12,7 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.slug import slugify
-from app.models import Category, Company, Listing, Location, User
+from app.models import Category, Company, Listing, Location, Section, User
 from app.models.company import MAX_CATEGORIES, shown_publicly
 from app.models.i18n import tr
 from app.schemas.company import CompanyCard, CompanyIn, CompanyOut, MyCompanyOut
@@ -239,6 +239,7 @@ async def catalogue(
     page: int = 1,
     per_page: int = 20,
     redis=None,
+    section_key: str | None = None,
 ) -> dict:
     # "юридичні послуги в Малазі" ("legal services in Malaga"): the trade and the town are extracted from
     # the query, because a firm writes its page in its own words, rarely the ones people search with
@@ -258,6 +259,11 @@ async def catalogue(
         children = select(Category.id).where(Category.parent_id == category_id)
         ids = [category_id, *(await session.scalars(children)).all()]
         conds.append(Company.category_ids.overlap(ids))
+    if section_key:
+        # firms of a trade: any of their categories in the section ("inmobiliaria" -> estate agents)
+        in_section = select(Category.id).join(Section, Section.id == Category.section_id)
+        ids = (await session.scalars(in_section.where(Section.key == section_key))).all()
+        conds.append(Company.category_ids.overlap(list(ids) or [0]))
     if city_slug:
         city = await session.scalar(select(Location).where(Location.slug == city_slug))
         conds.append(Company.city_id == (city.id if city else 0))

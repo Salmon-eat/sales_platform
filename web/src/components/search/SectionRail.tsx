@@ -1,8 +1,9 @@
-import { ArrowRight, Check, ChevronRight } from "lucide-react";
+import { ArrowRight, Building2, Check, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@/i18n/routing";
+import { sectionFirms } from "@/lib/api";
 import { iconByName } from "@/lib/category-icons";
 import { localizedPath } from "@/lib/routes";
 import { sectionUi } from "@/lib/sections";
@@ -44,11 +45,26 @@ export async function SectionRail({ sectionKey, locale }: { sectionKey: string; 
   // the company form is in the account; a visitor who is not signed in is asked to sign in first
   const register = localizedPath(locale, { type: "static", key: "account" });
   const contact = localizedPath(locale, { type: "static", key: "contact" });
+  // real firms of the trade only; with none yet, the card is just the invitation
+  const { items: firms } = await sectionFirms(locale, sectionKey);
 
   return (
     <aside className="section-rail">
       <section className="rail-card">
         <h2 className="rail-card__title">{t("title")}</h2>
+        {firms.length > 0 && (
+          <ul className="rail-services rail-firms">
+            {firms.map((firm) => (
+              <li key={firm.id}>
+                <Link href={localizedPath(locale, { type: "company", slug: firm.slug })}>
+                  {firm.logo ? <img src={firm.logo} alt="" loading="lazy" /> : <Building2 size={18} aria-hidden />}
+                  <span>{firm.name}</span>
+                  <ChevronRight size={16} aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
         <p className="rail-card__question">{t("question")}</p>
         <ul className="rail-points">
           {POINTS.map((key) => (

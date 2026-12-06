@@ -5307,6 +5307,21 @@ button.contact-channel {
 :root[data-theme="dark"] .rail-services svg:first-child {
   color: var(--ink);
 }
+/* the estate agents on the site, above the invitation to join them */
+.rail-firms {
+  margin-bottom: 12px;
+}
+.rail-firms img {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  object-fit: contain;
+}
+.rail-firms span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 @media (min-width: 1200px) {
   .search-layout--rail {
     grid-template-columns: 270px minmax(0, 1fr) 270px;
