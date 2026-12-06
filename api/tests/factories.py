@@ -2,11 +2,19 @@
 
 Each helper fills only what the schema requires, so a test states exactly what it cares about."""
 
+from datetime import UTC, datetime
 from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import Category, Company, Listing, Section, User
+
+# the database insists on a name and a slug in every language of the original four
+LANGS = ("es", "en", "uk", "ru")
+
+
+def everywhere(text: str) -> dict[str, str]:
+    return dict.fromkeys(LANGS, text)
 
 
 class Make:
@@ -29,16 +37,20 @@ class Make:
         if self._category is None:
             n = self._next()
             section = await self._add(
-                Section(key=f"test-goods-{n}", slug={"es": f"test-goods-{n}"}, name={"es": "Goods"})
+                Section(key=f"test-goods-{n}", slug=everywhere(f"test-goods-{n}"), name=everywhere("Goods"))
             )
             self._category = await self._add(
-                Category(section_id=section.id, slug={"es": f"test-thing-{n}"}, name={"es": "Thing"})
+                Category(
+                    section_id=section.id, slug=everywhere(f"test-thing-{n}"), name=everywhere("Thing")
+                )
             )
         return self._category
 
     async def listing(self, owner: User | None, status: str = "active", **fields: Any) -> Listing:
         category = await self.category()
         fields.setdefault("contact", {"phone": "+34600000000"})
+        if status == "active":
+            fields.setdefault("published_at", datetime.now(UTC))
         return await self._add(
             Listing(
                 section_id=category.section_id,
