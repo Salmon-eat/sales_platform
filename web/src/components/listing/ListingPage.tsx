@@ -20,7 +20,7 @@ import { getAccount } from "@/lib/account";
 import { ApiError, getListingDetail } from "@/lib/api";
 import { getApplicationOptions } from "@/lib/application-options";
 import { listingJsonLd } from "@/lib/listing-jsonld";
-import { formatEuro } from "@/lib/listing-format";
+import { formatEuro, formatPerMetre } from "@/lib/listing-format";
 import { sellerKind } from "@/lib/sections";
 import { localizedPath, loginPath, prefixed, sellerPath } from "@/lib/routes";
 import { absoluteUrl, apiAlternates, jsonLd, localePathMeta } from "@/lib/seo";
@@ -184,6 +184,7 @@ export async function ListingPage({ locale, resolved }: { locale: Locale; resolv
               {listing.salary_period && listing.salary_period !== "month" && listing.salary_monthly_min && (
                 <small>{t("perMonth", { amount: formatEuro(listing.salary_monthly_min, locale) })}</small>
               )}
+              {listing.price_per_m2 ? <small>{formatPerMetre(listing.price_per_m2, locale)}</small> : null}
             </div>
             <ul className="tag-list">
               {listing.is_urgent && <li className="tag-pill tag-pill--accent">{tl("urgent")}</li>}

@@ -127,6 +127,8 @@ export type ListingCard = {
   price?: number | null;
   price_period?: SalaryPeriod | null;
   price_kind?: "fixed" | "negotiable" | "free" | "from";
+  /** euros per m² of a sale price with an area; null otherwise */
+  price_per_m2?: number | null;
   /** path of the first photo, e.g. /media/2026/09/ab12.jpg */
   photo?: string | null;
   /** still on offer; false only in histories (paused, expired, sold) */

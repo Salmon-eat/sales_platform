@@ -139,7 +139,7 @@ function FactList({ facts }: { facts: ReturnType<typeof useCardFacts>["facts"] }
 function FactsRow({ listing, locale, note }: { listing: Card; locale: Locale; note?: string }) {
   const t = useTranslations("listing");
   const { href, place, viewed } = useCardBasics(listing, locale);
-  const { money, per } = useAdPrice(listing, locale);
+  const { money, per, perMetre } = useAdPrice(listing, locale);
   const { facts, chips: allChips } = useCardFacts(listing);
   const chips = allChips.slice(0, MAX_CHIPS);
   const featured = listing.promoted || listing.highlighted;
@@ -170,6 +170,7 @@ function FactsRow({ listing, locale, note }: { listing: Card; locale: Locale; no
         <p className="ad-row__price">
           {money}
           {per && <small>{per}</small>}
+          {perMetre && <small>{perMetre}</small>}
         </p>
         {chips.length > 0 && (
           <ul className="ad-chips">

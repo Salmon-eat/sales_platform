@@ -425,6 +425,7 @@ async def public_cards(session: AsyncSession, listings: list[Listing], lang: str
                 price=item.price,
                 price_period=item.price_period,
                 price_kind=item.price_kind,
+                price_per_m2=item.price_per_square_metre,
                 photo=photos.get(item.id),
                 active=item.status == "active",
                 promoted=bool(item.promoted_until and item.promoted_until > now),

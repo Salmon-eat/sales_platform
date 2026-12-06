@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 
 import type { Locale } from "@/i18n/routing";
-import { formatEuro, formatSalaryRange } from "@/lib/listing-format";
+import { formatEuro, formatPerMetre, formatSalaryRange } from "@/lib/listing-format";
 import { prefixed } from "@/lib/routes";
 import { useViewed } from "@/lib/saved";
 import type { ListingCard } from "@/lib/types";
@@ -21,8 +21,11 @@ export function useCardBasics(listing: ListingCard, locale: Locale) {
 }
 
 /** What an ad costs, as the cards show it: the price (or a job's salary), "free", "negotiable"; and
- * "/month" when it is paid by the period. */
-export function useAdPrice(listing: ListingCard, locale: Locale): { money: string; per: string | null } {
+ * "/month" when it is paid by the period; for a sale with an area, also "€2 400/m²". */
+export function useAdPrice(
+  listing: ListingCard,
+  locale: Locale,
+): { money: string; per: string | null; perMetre: string | null } {
   const t = useTranslations("listing");
   const salary = formatSalaryRange(listing.salary_min, listing.salary_max, locale);
   const price = listing.price !== null && listing.price !== undefined ? formatEuro(listing.price, locale) : null;
@@ -31,5 +34,9 @@ export function useAdPrice(listing: ListingCard, locale: Locale): { money: strin
     listing.price_kind === "free"
       ? t("priceFree")
       : (salary ?? price ?? (listing.price_kind === "negotiable" ? t("priceAsk") : t("salaryNone")));
-  return { money, per: period && (salary || price) ? t(PERIOD[period]) : null };
+  return {
+    money,
+    per: period && (salary || price) ? t(PERIOD[period]) : null,
+    perMetre: listing.price_per_m2 ? formatPerMetre(listing.price_per_m2, locale) : null,
+  };
 }

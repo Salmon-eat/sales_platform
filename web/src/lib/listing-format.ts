@@ -6,6 +6,11 @@ export function formatEuro(value: number, locale: string): string {
   return `€${new Intl.NumberFormat(locale === "es" ? "es" : "uk", { useGrouping: true }).format(value)}`;
 }
 
+/** "€2 400/m²": the price of a sale per square metre, as the API worked it out. */
+export function formatPerMetre(value: number, locale: string): string {
+  return `${formatEuro(value, locale)}/m²`;
+}
+
 /** "2 h ago", "yesterday": kept coarse so server and client render the same text. */
 export function ago(iso: string | null, locale: string): string {
   if (!iso) return "";

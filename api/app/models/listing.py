@@ -111,6 +111,17 @@ class Listing(TimestampMixin, Base):
         lazy="raise", cascade="all, delete-orphan", order_by="ListingTranslation.lang"
     )
 
+    @property
+    def price_per_square_metre(self) -> int | None:
+        """Euros per m² of a one-off price (a sale), from the "area" attribute; None when it does not
+        apply: a rent per month, "negotiable", or no area given."""
+        area = (self.attributes or {}).get("area")
+        if self.price is None or self.price_kind != "fixed" or self.price_period is not None:
+            return None
+        if not isinstance(area, int) or isinstance(area, bool) or area <= 0:
+            return None
+        return round(self.price / area)
+
 
 class ListingPhoto(Base):
     """A photo of the ad. The file lives on the server; the row keeps its place in the gallery."""
