@@ -77,6 +77,7 @@ async def search(session: AsyncSession, q: str | None, state: str, page: int) ->
         "total": total,
         "page": page,
         "per_page": PER_PAGE,
+        "pages": -(-total // PER_PAGE),
     }
 
 

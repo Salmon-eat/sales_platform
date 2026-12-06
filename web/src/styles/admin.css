@@ -1353,3 +1353,12 @@ a.admin-nav-item:hover {
 .stop-word form {
   display: contents;
 }
+
+/* a visitor's card: ads and reports as short lines */
+.person-list {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
