@@ -5297,14 +5297,15 @@ button.contact-channel {
 .rail-services li:first-child a {
   border-top: 0;
 }
-.rail-services svg:first-child {
+.rail-services a > svg:first-child {
   color: var(--navy);
 }
-.rail-services svg:last-child {
+.rail-services a > svg:last-child {
   margin-left: auto;
   color: var(--muted);
 }
-:root[data-theme="dark"] .rail-services svg:first-child {
+:root[data-theme="dark"] .rail-services a > svg:first-child,
+:root[data-theme="dark"] .rail-firm__logo svg {
   color: var(--ink);
 }
 /* the estate agents on the site, above the invitation to join them */
@@ -5313,6 +5314,7 @@ button.contact-channel {
 }
 .rail-firm__logo {
   display: inline-flex;
+  flex-shrink: 0;
 }
 .rail-firm__logo img {
   width: 28px;
@@ -5320,12 +5322,11 @@ button.contact-channel {
   border-radius: 6px;
   object-fit: contain;
 }
-/* the stand-in icon sits on the left, not pushed right like the arrow */
 .rail-firm__logo svg {
-  margin-left: 0;
   color: var(--navy);
 }
-.rail-firms span {
+.rail-firm__name {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

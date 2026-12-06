@@ -59,7 +59,7 @@ export async function SectionRail({ sectionKey, locale }: { sectionKey: string; 
               <li key={firm.id}>
                 <Link href={localizedPath(locale, { type: "company", slug: firm.slug })}>
                   <CompanyLogo logo={firm.logo} className="rail-firm__logo" size={18} />
-                  <span>{firm.name}</span>
+                  <span className="rail-firm__name">{firm.name}</span>
                   <ChevronRight size={16} aria-hidden />
                 </Link>
               </li>
