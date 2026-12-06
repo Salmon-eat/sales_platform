@@ -1,13 +1,23 @@
 """Demo listings for development. Uses save_listing(), so the seed is validated like the admin form."""
 
 import json
+from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from sqlalchemy import func, select
+from sqlalchemy import delete, exists, func, select, tuple_
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import Category, Listing, Location, User, UserRole
+from app.models import (
+    Application,
+    Category,
+    Conversation,
+    Listing,
+    ListingTranslation,
+    Location,
+    User,
+    UserRole,
+)
 from app.schemas.listing import ListingIn
 from app.services.listings import save_listing
 
@@ -70,3 +80,50 @@ async def seed_demo_listings(session: AsyncSession) -> int:
             await session.commit()
         created += 1
     return created
+
+
+@dataclass(frozen=True)
+class DemoRemoval:
+    found: int  # seeded vacancies still on the board
+    kept: int  # of those, the ones real people already answered: left in place
+    deleted: int
+
+
+def _seeded() -> set[tuple[str, str]]:
+    """(category slug, title) for every vacancy in the seed, in each language it was written in.
+    The seed left no mark on the rows, so its own texts are what tells a demo vacancy apart."""
+    data = json.loads(SEED_FILE.read_text(encoding="utf-8"))
+    return {
+        (item["category"], text["title"])
+        for item in data["listings"]
+        for text in item["translations"].values()
+    }
+
+
+async def delete_demo_listings(session: AsyncSession, *, apply: bool) -> DemoRemoval:
+    """The seeded vacancies, posted by staff, with the seed's exact title in the seed's category.
+    One that has an application or a conversation is kept: deleting it would take real people's
+    messages with it. Without apply, only counts."""
+    pairs = list(_seeded())
+    demo = (
+        select(Listing.id)
+        .join(User, User.id == Listing.owner_id)
+        .join(Category, Category.id == Listing.category_id)
+        .join(ListingTranslation, ListingTranslation.listing_id == Listing.id)
+        .where(
+            User.role == UserRole.ADMIN,
+            tuple_(Category.slug["es"].astext, ListingTranslation.title).in_(pairs),
+        )
+        .distinct()
+    )
+    found = list(await session.scalars(demo))
+    answered = exists().where(Application.listing_id == Listing.id) | exists().where(
+        Conversation.listing_id == Listing.id
+    )
+    removable = list(await session.scalars(select(Listing.id).where(Listing.id.in_(found), ~answered)))
+    if apply and removable:
+        await session.execute(delete(Listing).where(Listing.id.in_(removable)))
+        await session.commit()
+    return DemoRemoval(
+        found=len(found), kept=len(found) - len(removable), deleted=len(removable) if apply else 0
+    )
