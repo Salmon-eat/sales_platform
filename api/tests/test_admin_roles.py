@@ -1,0 +1,84 @@
+"""Who may use the admin API: nobody signed out, no ordinary user, managers for daily work, and only
+admins for people, money, blocking and personal data.
+
+Every admin endpoint is taken from the API's own description, so a new one is covered the day it is
+added: if it forgets its guard, the first two tests fail."""
+
+import re
+
+import pytest
+
+from app.main import app
+from app.models import UserRole
+
+FAKE_ID = "999999"
+
+
+def admin_endpoints() -> list[tuple[str, str]]:
+    paths = app.openapi()["paths"]
+    return sorted(
+        (method.upper(), re.sub(r"\{[^}]+\}", FAKE_ID, path))
+        for path, methods in paths.items()
+        if path.startswith("/v1/admin/") or path == "/v1/admin"
+        for method in methods
+    )
+
+
+ENDPOINTS = admin_endpoints()
+
+# what only an admin may do; a manager must be refused every one of them
+ADMIN_ONLY = {
+    ("GET", f"/v1/admin/applications/{FAKE_ID}/person-data"),
+    ("POST", f"/v1/admin/applications/{FAKE_ID}/erase"),
+    ("GET", "/v1/admin/audit"),
+    ("POST", f"/v1/admin/orders/{FAKE_ID}/paid"),
+    ("POST", f"/v1/admin/orders/{FAKE_ID}/cancel"),
+    ("POST", f"/v1/admin/reports/users/{FAKE_ID}/block"),
+    ("POST", f"/v1/admin/reports/users/{FAKE_ID}/unblock"),
+    ("GET", "/v1/admin/users"),
+    ("POST", "/v1/admin/users"),
+    ("PATCH", f"/v1/admin/users/{FAKE_ID}"),
+    ("POST", f"/v1/admin/users/{FAKE_ID}/logout-all"),
+}
+
+
+BY_ADMIN_ONLY = sorted(ADMIN_ONLY)
+
+
+def test_the_admin_api_is_found_and_the_list_of_admin_only_endpoints_is_current():
+    assert len(ENDPOINTS) > 40
+    assert ADMIN_ONLY <= set(ENDPOINTS)
+
+
+@pytest.mark.parametrize(("method", "path"), ENDPOINTS, ids=[f"{m} {p}" for m, p in ENDPOINTS])
+async def test_nobody_signed_out_gets_in(api, method, path):
+    assert (await api.request(method, path)).status_code == 401
+
+
+@pytest.mark.parametrize(("method", "path"), ENDPOINTS, ids=[f"{m} {p}" for m, p in ENDPOINTS])
+async def test_an_ordinary_user_is_refused_everywhere(api, login, method, path):
+    headers = await login.headers(await login.user(UserRole.USER))
+    assert (await api.request(method, path, headers=headers)).status_code == 403
+
+
+@pytest.mark.parametrize(("method", "path"), BY_ADMIN_ONLY, ids=[f"{m} {p}" for m, p in BY_ADMIN_ONLY])
+async def test_a_manager_is_refused_what_only_an_admin_may_do(api, login, method, path):
+    headers = await login.headers(await login.user(UserRole.MANAGER))
+    response = await api.request(method, path, headers=headers)
+    assert (response.status_code, response.json()["detail"]) == (403, "Admin only")
+
+
+@pytest.mark.parametrize(("method", "path"), BY_ADMIN_ONLY, ids=[f"{m} {p}" for m, p in BY_ADMIN_ONLY])
+async def test_an_admin_gets_past_the_guard(api, login, method, path):
+    # the made-up id or the missing body then gives "not found" or "invalid", never "refused"
+    headers = await login.headers(await login.user(UserRole.ADMIN))
+    assert (await api.request(method, path, headers=headers)).status_code not in (401, 403)
+
+
+MANAGER_READS = [(m, p) for m, p in ENDPOINTS if m == "GET" and (m, p) not in ADMIN_ONLY]
+
+
+@pytest.mark.parametrize(("method", "path"), MANAGER_READS, ids=[f"{m} {p}" for m, p in MANAGER_READS])
+async def test_a_manager_reads_everything_else(api, login, method, path):
+    headers = await login.headers(await login.user(UserRole.MANAGER))
+    assert (await api.request(method, path, headers=headers)).status_code not in (401, 403)
