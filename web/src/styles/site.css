@@ -5662,6 +5662,9 @@ button.contact-channel {
 
 /* comparing cars: the toggle on a card, the bar at the bottom, the table in a dialog */
 .compare-toggle {
+  /* above the card-wide link, like the heart */
+  position: relative;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -5699,22 +5702,18 @@ button.contact-channel {
   box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);
   transform: translateX(-50%);
 }
+/* a native modal <dialog>: focus stays inside, Escape closes it */
 .compare-dialog {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  display: grid;
-  place-items: center;
-  padding: 16px;
-  background: rgb(0 0 0 / 0.45);
-}
-.compare-dialog__box {
-  width: min(1000px, 100%);
+  width: min(1000px, calc(100% - 32px));
   max-height: 90vh;
-  overflow: auto;
   padding: 18px;
+  border: 0;
   border-radius: 14px;
-  background: var(--surface, #fff);
+  background: var(--surface);
+  color: var(--ink);
+}
+.compare-dialog::backdrop {
+  background: rgb(0 0 0 / 0.45);
 }
 .compare-dialog__head {
   display: flex;

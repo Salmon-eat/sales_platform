@@ -3,7 +3,7 @@
 import { X } from "lucide-react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { useAdPrice } from "@/components/home/card-basics";
 import { asLocale } from "@/i18n/routing";
@@ -20,6 +20,7 @@ export function CompareBar() {
   const { ids, toggle, clear } = useCompare();
   const [open, setOpen] = useState(false);
   const [loaded, setLoaded] = useState<Loaded | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
   const key = ids.join(",");
 
   useEffect(() => {
@@ -34,12 +35,11 @@ export function CompareBar() {
     return () => controller.abort();
   }, [open, key, locale, ids.length]);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [open]);
+  function show() {
+    setOpen(true);
+    // the browser's own modal: focus moves in and stays there, Escape closes, focus comes back after
+    dialog.current?.showModal();
+  }
 
   if (ids.length === 0) return null;
   // a result for another set of ads (one was just removed) is never shown
@@ -49,19 +49,19 @@ export function CompareBar() {
   return (
     <>
       <div className="compare-bar" role="region" aria-label={t("title")}>
-        <button type="button" className="btn btn--primary btn--sm" onClick={() => setOpen(true)}>
+        <button type="button" className="btn btn--primary btn--sm" onClick={show}>
           {t("open", { count: ids.length })}
         </button>
         <button type="button" className="link-button" onClick={clear}>
           {t("clear")}
         </button>
       </div>
-      {open && (
-        <div className="compare-dialog" role="dialog" aria-modal="true" aria-label={t("title")}>
-          <div className="compare-dialog__box">
+      <dialog ref={dialog} className="compare-dialog" aria-label={t("title")} onClose={() => setOpen(false)}>
+        {open && (
+          <>
             <header className="compare-dialog__head">
               <h2>{t("title")}</h2>
-              <button type="button" className="link-button" onClick={() => setOpen(false)} aria-label={t("close")}>
+              <button type="button" className="link-button" onClick={() => dialog.current?.close()} aria-label={t("close")}>
                 <X size={20} aria-hidden />
               </button>
             </header>
@@ -81,9 +81,9 @@ export function CompareBar() {
                 <CompareTable items={items} locale={locale} onRemove={(id) => toggle(id)} />
               </>
             )}
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </dialog>
     </>
   );
 }
@@ -111,7 +111,7 @@ function CompareTable({
             {items.map((item) => (
               <th key={item.card.id} scope="col">
                 {item.card.photo && <img src={item.card.photo} alt="" loading="lazy" />}
-                <Link href={prefixed(locale, item.card.path)} className="listing-link">
+                <Link href={prefixed(locale, item.card.path)} className="text-link">
                   {item.card.title}
                 </Link>
                 <button type="button" className="link-button small" onClick={() => onRemove(item.card.id)}>

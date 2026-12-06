@@ -1,5 +1,6 @@
 """Cars side by side: the cards and their characteristics, only ads on show (CORE-053)."""
 
+from app.api.routes.listings import parse_ids
 from app.models import AttributeDefinition
 
 
@@ -27,3 +28,8 @@ async def test_no_more_than_four(api, login, make):
     ids = [(await make.listing(owner)).id for _ in range(5)]
     got = (await api.get(f"/v1/listings/compare?ids={','.join(map(str, ids))}")).json()
     assert len(got) == 4
+
+
+def test_only_plain_ids_in_range_are_read():
+    assert parse_ids("12, 7,31,7,²,٣,99999999999,-1,0", 10) == [12, 7, 31]
+    assert parse_ids("1,2,3,4,5", 4) == [1, 2, 3, 4]

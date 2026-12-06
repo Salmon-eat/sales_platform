@@ -85,6 +85,17 @@ async def stats(
 MAX_CARD_IDS = 100
 # a table wider than four cars is not read on a phone
 MAX_COMPARE = 4
+# the largest value of an integer column: a longer number is no id of ours
+MAX_ID = 2**31 - 1
+
+
+def parse_ids(ids: str, limit: int) -> list[int]:
+    """ "12,7,31" -> [12, 7, 31]: plain digits only (not "²" or "٣", which isdigit() lets through),
+    within the column's range, each once, in the order given."""
+    wanted = [int(part) for part in ids.split(",") if part.strip().isascii() and part.strip().isdecimal()]
+    return list(dict.fromkeys(i for i in wanted if 0 < i <= MAX_ID))[:limit]
+
+
 # statuses a visitor may have seen the ad in: it was on the site, and now it is paused, over or sold
 WAS_PUBLIC = ("active", "paused", "expired", "closed")
 
@@ -104,7 +115,7 @@ async def cards(
     no longer available. With with_closed the ones that were once public come back too, marked inactive.
     Drafts, ads waiting for moderation and rejected ones never do.
     """
-    wanted = [int(part) for part in ids.split(",") if part.strip().isdigit()][:MAX_CARD_IDS]
+    wanted = parse_ids(ids, MAX_CARD_IDS)
     if not wanted:
         return []
     statuses = WAS_PUBLIC if with_closed else ("active",)
@@ -127,7 +138,7 @@ async def compare(
 ) -> list[CompareItem]:
     """Ads side by side (cars first of all): the cards and their characteristics, in the order given.
     Only ads on show now; the rest are left out, as in /listings/cards."""
-    wanted = list(dict.fromkeys(int(part) for part in ids.split(",") if part.strip().isdigit()))[:MAX_COMPARE]
+    wanted = parse_ids(ids, MAX_COMPARE)
     if not wanted:
         return []
     rows = (
