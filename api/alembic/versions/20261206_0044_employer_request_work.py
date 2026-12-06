@@ -17,9 +17,10 @@ depends_on: str | Sequence[str] | None = None
 
 
 def upgrade() -> None:
-    op.add_column(
-        "employer_requests",
-        sa.Column("assignee_id", sa.Integer(), sa.ForeignKey("users.id", ondelete="SET NULL"), nullable=True),
+    # named as the models' naming convention would name it
+    op.execute(
+        "ALTER TABLE employer_requests ADD COLUMN assignee_id INTEGER "
+        "CONSTRAINT fk_employer_requests_assignee_id_users REFERENCES users (id) ON DELETE SET NULL"
     )
     op.add_column("employer_requests", sa.Column("next_action_on", sa.Date(), nullable=True))
     op.add_column("employer_requests", sa.Column("staff_note", sa.Text(), nullable=True))
@@ -28,13 +29,11 @@ def upgrade() -> None:
     )
     # requests that came in before the notice existed are not announced now, months late
     op.execute("UPDATE employer_requests SET staff_notified_at = now()")
-    op.create_index("ix_employer_requests_status", "employer_requests", ["status"])
     op.create_index("ix_employer_requests_assignee_id", "employer_requests", ["assignee_id"])
 
 
 def downgrade() -> None:
     op.drop_index("ix_employer_requests_assignee_id", table_name="employer_requests")
-    op.drop_index("ix_employer_requests_status", table_name="employer_requests")
     op.drop_column("employer_requests", "staff_notified_at")
     op.drop_column("employer_requests", "staff_note")
     op.drop_column("employer_requests", "next_action_on")

@@ -7,6 +7,7 @@ import { formatSalaryRange } from "@/lib/listing-format";
 import type { AdminListingItem, ListingStatus, Page } from "@/lib/types";
 
 import { runListingAction } from "../../listing-actions";
+import { AdminPager } from "../AdminPager";
 
 type Search = { status?: string; q?: string; mine?: string; page?: string; error?: string };
 type Props = { searchParams: Promise<Search> };
@@ -137,13 +138,7 @@ export default async function ListingsPage({ searchParams }: Props) {
         </table>
       </div>
 
-      {data.pages > 1 && (
-        <nav className="admin-pagination">
-          {page > 1 ? <Link href={href({ ...params, page: String(page - 1) })}>{tc("prev")}</Link> : <span />}
-          <span className="muted">{tc("pageOf", { page, pages: data.pages })}</span>
-          {page < data.pages ? <Link href={href({ ...params, page: String(page + 1) })}>{tc("next")}</Link> : <span />}
-        </nav>
-      )}
+      <AdminPager page={page} pages={data.pages} link={(p) => href({ ...params, page: String(p) })} />
     </>
   );
 }

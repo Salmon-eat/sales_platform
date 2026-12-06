@@ -5,6 +5,7 @@ import { adminFetch } from "@/lib/auth";
 import type { AdminEmployerRequest, Page } from "@/lib/types";
 
 import { setEmployerRequestStatus } from "../../actions";
+import { AdminPager } from "../AdminPager";
 import { StatusSelect } from "../applications/StatusSelect";
 import { STATUSES } from "../applications/statuses";
 
@@ -35,6 +36,12 @@ export default async function EmployerRequestsPage({ searchParams }: Props) {
   const day = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" });
   const statuses = Object.entries(STATUSES).map(([value, key]) => [value, ta(`status.${key}`)] as const);
   const noFilter = !status && due !== "1" && mine !== "1";
+  // another page of the same list: the filters in the address stay
+  const pageLink = (p: number) => {
+    const qs = new URLSearchParams(Object.entries({ status, due, mine }).filter((e): e is [string, string] => !!e[1]));
+    qs.set("page", String(p));
+    return `${base}?${qs}`;
+  };
 
   return (
     <>
@@ -123,6 +130,7 @@ export default async function EmployerRequestsPage({ searchParams }: Props) {
           </table>
         </div>
       )}
+      <AdminPager page={data.page} pages={data.pages} link={pageLink} />
     </>
   );
 }

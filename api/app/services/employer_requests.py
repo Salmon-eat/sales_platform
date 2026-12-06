@@ -185,6 +185,7 @@ NOTICE = {
 def notice_letter(lang: str, company: str, request_id: int) -> tuple[str, str]:
     """Subject and text. Only the company's name: contacts and the request itself stay in the admin."""
     subject, body = NOTICE.get(lang, NOTICE["es"])
+    company = " ".join(company.split())  # a line break in the name would break the email header
     url = f"{settings.public_site_url.rstrip('/')}/admin/employer-requests/{request_id}"
     return subject.format(company=company), body.format(company=company, url=url)
 
@@ -211,8 +212,9 @@ async def notify_staff(session: AsyncSession) -> int:
             sent = await deliver(member, subject, body) or sent
         if sent:
             row.staff_notified_at = datetime.now(UTC)
+            # saved at once: if a later request fails, this one is not announced twice
+            await session.commit()
             announced += 1
         else:
             log.warning("employer request #%s: no team member could be told by email", row.id)
-    await session.commit()
     return announced

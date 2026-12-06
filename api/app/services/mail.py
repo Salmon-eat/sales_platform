@@ -60,6 +60,7 @@ async def send(to: str, subject: str, text: str) -> bool:
     try:
         await asyncio.to_thread(sender, to, subject, text)
         return True
-    except (OSError, urllib.error.HTTPError, smtplib.SMTPException) as error:
+    # ValueError: a header the email library refuses (e.g. a line break in the subject)
+    except (OSError, urllib.error.HTTPError, smtplib.SMTPException, ValueError) as error:
         log.error("could not send email to %s: %r", to, error)
         return False

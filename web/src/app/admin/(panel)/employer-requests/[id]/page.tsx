@@ -100,6 +100,9 @@ export default async function EmployerRequestPage({ params, searchParams }: Prop
           <h2>{t("detail.work")}</h2>
           <form action={saveEmployerRequest} className="listing-form">
             <input type="hidden" name="id" value={r.id} />
+            <input type="hidden" name="was_assignee_id" value={r.assignee?.id ?? ""} />
+            <input type="hidden" name="was_next_action_on" value={r.next_action_on ?? ""} />
+            <input type="hidden" name="was_staff_note" value={r.staff_note ?? ""} />
             <div className="field-row">
               <label className="field">
                 <span>{t("detail.assignee")}</span>

@@ -53,6 +53,11 @@ def test_the_letter_names_the_company_and_links_to_the_admin_only() -> None:
     assert body.endswith("/admin/employer-requests/42")
 
 
+def test_a_line_break_in_the_company_name_stays_out_of_the_subject() -> None:
+    subject, _ = notice_letter("en", "Acme\r\nBcc: x@y.z", 7)
+    assert "\n" not in subject and "\r" not in subject
+
+
 def test_a_team_member_in_a_language_the_admin_lacks_gets_spanish() -> None:
     subject, _ = notice_letter("de", "Acme", 1)
     assert subject.startswith("Nueva solicitud")

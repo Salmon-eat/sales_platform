@@ -83,19 +83,28 @@ export async function setEmployerRequestStatus(formData: FormData) {
 }
 
 /** The team's side of an employer's request: who handles it, when the next step is due, a note.
- * An empty field clears the value. */
+ * Only the fields this person changed are sent (the form carries the values it was opened with), so
+ * saving a note from an old tab does not undo someone else's new assignee. An empty field clears it. */
 export async function saveEmployerRequest(formData: FormData) {
   const id = Number(formData.get("id"));
   if (!Number.isInteger(id)) return;
-  const assignee = String(formData.get("assignee_id") ?? "");
-  const date = String(formData.get("next_action_on") ?? "");
-  const body = {
-    assignee_id: /^\d+$/.test(assignee) ? Number(assignee) : null,
-    next_action_on: /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : null,
-    staff_note: String(formData.get("staff_note") ?? "").slice(0, 5000),
-  };
-  await adminFetch(`/admin/employer-requests/${id}`, { method: "PATCH", body });
-  revalidatePath("/admin/employer-requests", "layout");
+  // a textarea sends CRLF line breaks; compare the text, not the line endings
+  const value = (name: string) => String(formData.get(name) ?? "").replace(/\r\n/g, "\n").trim();
+  const changed = (name: string) => value(name) !== value(`was_${name}`);
+  const body: Record<string, number | string | null> = {};
+  if (changed("assignee_id")) {
+    const assignee = value("assignee_id");
+    body.assignee_id = /^\d+$/.test(assignee) ? Number(assignee) : null;
+  }
+  if (changed("next_action_on")) {
+    const date = value("next_action_on");
+    body.next_action_on = /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : null;
+  }
+  if (changed("staff_note")) body.staff_note = value("staff_note").slice(0, 5000);
+  if (Object.keys(body).length > 0) {
+    await adminFetch(`/admin/employer-requests/${id}`, { method: "PATCH", body });
+    revalidatePath("/admin/employer-requests", "layout");
+  }
   redirect(`/admin/employer-requests/${id}?saved=1`);
 }
 
