@@ -50,28 +50,42 @@ export function Chats({ initial }: { initial: Chat[] }) {
     const form = event.currentTarget;
     const text = String(new FormData(form).get("text") ?? "").trim();
     if (!text) return;
+    const chatId = open.id;
+    setFailed(false);
     setBusy(true);
-    const result = await replyInChat(open.id, text, locale);
+    const result = await replyInChat(chatId, text, locale);
     setBusy(false);
     if (result.ok) {
-      setOpen(result.chat);
+      showIfStillOpen(chatId, () => result.chat);
       form.reset();
     } else if (result.error === "blocked") {
       // blocked from the other side meanwhile: show the conversation as it is now
-      setOpen({ ...open, can_write: false });
+      showIfStillOpen(chatId, (chat) => ({ ...chat, can_write: false }));
     } else {
       setFailed(true);
     }
   }
 
+  /** An answer may come after the person moved to another chat; it only updates the one it is about. */
+  function showIfStillOpen(chatId: number, next: (chat: ChatDetail) => ChatDetail) {
+    setOpen((current) => (current?.id === chatId ? next(current) : current));
+  }
+
   async function toggleBlock() {
     if (!open) return;
     if (!open.i_blocked && !window.confirm(t("blockConfirm"))) return;
+    const chatId = open.id;
+    const block = !open.i_blocked;
+    setFailed(false);
     setBusy(true);
-    const result = await setChatBlock(open.id, !open.i_blocked, locale);
+    const result = await setChatBlock(chatId, block, locale);
     setBusy(false);
-    if (result.ok) setOpen(result.chat);
-    else setFailed(true);
+    if (!result.ok) {
+      setFailed(true);
+      return;
+    }
+    // without a fresh copy, assume the worst about writing until the chat is reopened
+    showIfStillOpen(chatId, (chat) => result.chat ?? { ...chat, i_blocked: block, can_write: false });
   }
 
   async function remove(id: number) {

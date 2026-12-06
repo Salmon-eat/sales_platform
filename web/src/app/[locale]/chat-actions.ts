@@ -76,17 +76,21 @@ export async function hideChat(chatId: number): Promise<void> {
   revalidatePath("/", "layout");
 }
 
-/** Block the other side (neither can write to the other) or lift my block; answers with the chat as now. */
-export async function setChatBlock(chatId: number, block: boolean, lang: string): Promise<ChatResult> {
+/** Set when the block changed; `chat` is the conversation as now, or null if reloading it failed. */
+export type BlockResult = { ok: true; chat: ChatDetail | null } | { ok: false; error: string };
+
+/** Block the other side (neither can write to the other) or lift my block. */
+export async function setChatBlock(chatId: number, block: boolean, lang: string): Promise<BlockResult> {
   const token = await accountToken();
   if (!token) return { ok: false, error: "signed_out" };
   try {
     await apiFetch(`/my/chats/${chatId}/block`, { method: block ? "POST" : "DELETE", token });
-    const chat = await apiFetch<ChatDetail>(`/my/chats/${chatId}?lang=${lang}`, { token });
-    return { ok: true, chat };
   } catch (error) {
     return { ok: false, error: reason(error) };
   }
+  // the block is already done; a failed reload must not report it as failed
+  const chat = await apiFetch<ChatDetail>(`/my/chats/${chatId}?lang=${lang}`, { token }).catch(() => null);
+  return { ok: true, chat };
 }
 
 /** A message the other side wrote goes to the team for review. */
