@@ -4,12 +4,15 @@ Every change made through the admin is recorded, and so is opening a candidate's
 file: in PRO, who looked at a CV matters as much as who changed something. Only signed-in staff are
 recorded; anonymous noise against /admin stays in the plain server log."""
 
+import asyncio
 import json
 import logging
 import re
 from collections.abc import Callable
 from contextlib import AbstractAsyncContextManager
 
+from fastapi import Request
+from pydantic import BaseModel
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -33,10 +36,13 @@ SENSITIVE_READS = frozenset(
 )
 
 MAX_FIELDS = 40
-MAX_BODY = 64 * 1024  # admin forms are small; a bigger body is not parsed just to list its keys
-FIELD_NAME = re.compile(r"[a-z][a-z0-9_]{0,59}")
+MAX_BODY = 64 * 1024  # admin forms are small; bigger or unsized bodies are not read for the journal
+PATH_ID = re.compile(r"[0-9]{1,18}")
 
 SessionFactory = Callable[[], AbstractAsyncContextManager[AsyncSession]]
+
+# entries being written; kept so the tasks are not garbage-collected and can be awaited on shutdown
+_pending: set[asyncio.Task[None]] = set()
 
 
 def is_audited(method: str, route: str) -> bool:
@@ -50,31 +56,83 @@ def area_of(route: str) -> str:
     return route.removeprefix(ADMIN_PREFIX).split("/", 1)[0][:40]
 
 
-def field_names(body: bytes) -> list[str]:
-    """The top-level keys of a JSON object body, never the values. Anything else gives no names."""
-    if not body or len(body) > MAX_BODY:
+def schema_fields(route: object) -> frozenset[str]:
+    """The body fields the endpoint declares (names and aliases). Only these can reach the journal:
+    a key the endpoint does not know could itself be data (an email, a phone)."""
+    body_field = getattr(route, "body_field", None)
+    model = getattr(getattr(body_field, "field_info", None), "annotation", None)
+    if not (isinstance(model, type) and issubclass(model, BaseModel)):
+        return frozenset()
+    names = set(model.model_fields)
+    names.update(f.alias for f in model.model_fields.values() if f.alias)
+    return frozenset(names)
+
+
+def field_names(body: bytes, allowed: frozenset[str]) -> list[str]:
+    """Which declared fields the JSON body sent, never their values. Anything else gives no names."""
+    if not body or not allowed or len(body) > MAX_BODY:
         return []
     try:
         data = json.loads(body)
-    except ValueError:
+    except (ValueError, RecursionError):
         return []
     if not isinstance(data, dict):
         return []
-    return sorted(k for k in data if isinstance(k, str) and FIELD_NAME.fullmatch(k))[:MAX_FIELDS]
+    return sorted(k for k in data if k in allowed)[:MAX_FIELDS]
 
 
-def target_of(path_params: dict[str, object]) -> dict[str, int | str]:
-    """Path ids as they were in the URL, numbers kept as numbers."""
-    target: dict[str, int | str] = {}
-    for name, value in path_params.items():
-        text = str(value)[:60]
-        target[name] = int(text) if text.isdigit() else text
-    return target
+def target_of(path_params: dict[str, object]) -> dict[str, int]:
+    """The numeric ids from the path; anything that is not a plain id is left out."""
+    return {name: int(value) for name, value in path_params.items() if PATH_ID.fullmatch(str(value))}
+
+
+async def readable_body(request: Request) -> bytes:
+    """The body for the journal, read only when it is a small JSON body of known size: nothing big
+    is buffered before the request is even routed or checked."""
+    if request.method == "GET" or not request.headers.get("content-type", "").startswith("application/json"):
+        return b""
+    size = request.headers.get("content-length", "")
+    if not size.isascii() or not size.isdigit() or int(size) > MAX_BODY:
+        return b""
+    return await request.body()
+
+
+def journal(request: Request, status: int, body: bytes, sessions: SessionFactory | None = None) -> None:
+    """Queues the entry for a request that is done. Never raises: a journal problem is logged and the
+    staff member still gets the answer their request produced."""
+    try:
+        actor_id = getattr(request.state, "user_id", None)
+        route = request.scope.get("route")
+        path = getattr(route, "path", "")
+        if actor_id is None or not is_audited(request.method, path):
+            return
+        entry = AuditEntry(
+            actor_id=actor_id,
+            method=request.method,
+            route=path[:200],
+            area=area_of(path),
+            target=target_of(request.path_params),
+            fields=field_names(body, schema_fields(route)),
+            status=status,
+        )
+    except Exception:
+        log.exception("audit entry not prepared: %s %s", request.method, request.url.path)
+        return
+    # written after the response, so a request never waits for a second database connection
+    task = asyncio.create_task(record(entry, sessions or SessionLocal))
+    _pending.add(task)
+    task.add_done_callback(_pending.discard)
+
+
+async def drain() -> None:
+    """Waits for the entries still being written (shutdown, tests)."""
+    while _pending:
+        await asyncio.gather(*list(_pending))
 
 
 async def record(entry: AuditEntry, sessions: SessionFactory = SessionLocal) -> None:
-    """Writes one row in a session of its own, after the request is done. A journal failure is logged
-    loudly but does not turn a change that already happened into an error for the staff member."""
+    """Writes one row in a session of its own. A failure is logged loudly; the change it describes
+    has already happened and stays."""
     try:
         async with sessions() as session:
             session.add(entry)

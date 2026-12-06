@@ -16,23 +16,32 @@ SECRET_NOTE = "Call Ana on +34 600 111 222, CV attached"
 # ---------- without a database ----------
 
 
+ALLOWED = frozenset({"staff_note", "status", "note"})
+
+
 def test_only_field_names_are_kept_never_values():
     body = b'{"staff_note": "Call Ana on +34 600 111 222", "status": "in_progress"}'
-    assert audit.field_names(body) == ["staff_note", "status"]
+    assert audit.field_names(body, ALLOWED) == ["staff_note", "status"]
 
 
-@pytest.mark.parametrize("body", [b"", b"[1, 2]", b"not json", b'"text"'])
+@pytest.mark.parametrize("body", [b"", b"[1, 2]", b"not json", b'"text"', b"[" * 5000 + b"]" * 5000])
 def test_bodies_that_are_not_a_small_json_object_give_no_names(body):
-    assert audit.field_names(body) == []
+    assert audit.field_names(body, ALLOWED) == []
 
 
 def test_a_big_body_is_not_parsed():
-    assert audit.field_names(b'{"note": "' + b"x" * audit.MAX_BODY + b'"}') == []
+    assert audit.field_names(b'{"note": "' + b"x" * audit.MAX_BODY + b'"}', ALLOWED) == []
 
 
-def test_odd_keys_are_dropped_rather_than_stored():
-    # a key could itself carry data (an email, a phone): only plain field names pass
-    assert audit.field_names(b'{"ana@example.com": 1, "Status": 2, "note": 3}') == ["note"]
+def test_keys_the_endpoint_does_not_declare_are_dropped():
+    # a key could itself carry data (an email, a phone): only the endpoint's own field names pass
+    assert audit.field_names(b'{"ana@example.com": 1, "email": 2, "note": 3}', ALLOWED) == ["note"]
+
+
+def test_only_plain_numeric_path_ids_are_kept():
+    # an Arabic-Indic three passes str.isdigit(), yet it is no id we ever issue
+    params = {"request_id": "12", "slug": "ana-garcia", "file_id": "\u0663", "big": "9" * 40}
+    assert audit.target_of(params) == {"request_id": 12}
 
 
 def test_changes_and_sensitive_reads_are_journalled_ordinary_reads_are_not():
@@ -42,9 +51,8 @@ def test_changes_and_sensitive_reads_are_journalled_ordinary_reads_are_not():
     assert not audit.is_audited("POST", "/v1/account/me")
 
 
-def test_area_and_target():
+def test_area_of_a_route():
     assert audit.area_of("/v1/admin/employer-requests/{request_id}") == "employer-requests"
-    assert audit.target_of({"request_id": "12", "slug": "abc"}) == {"request_id": 12, "slug": "abc"}
 
 
 # ---------- against the test database ----------
@@ -87,7 +95,7 @@ async def test_a_change_is_journalled_without_what_was_written(api, db, login):
     assert entry.fields == ["staff_note", "status"]
     assert entry.status == 200
     row = (await db.execute(text("SELECT row_to_json(a)::text FROM audit_log a"))).scalar_one()
-    assert "Ana" not in row and "600" not in row and "in_progress" not in row
+    assert SECRET_NOTE not in row and "Ana" not in row and "in_progress" not in row
 
 
 async def test_a_refused_attempt_is_journalled_too(api, db, login):
@@ -98,6 +106,18 @@ async def test_a_refused_attempt_is_journalled_too(api, db, login):
     assert response.status_code == 403
     [entry] = await journal(db)
     assert (entry.actor_id, entry.status) == (user.id, 403)
+
+
+async def test_a_refused_attempt_keeps_no_unknown_keys_or_odd_ids(api, db, login):
+    user = await login.user(UserRole.USER)
+    response = await api.patch(
+        "/v1/admin/employer-requests/\u0663",
+        json={"status": "done", "ana@example.com": "+34 600 111 222"},
+        headers=await login.headers(user),
+    )
+    assert response.status_code == 403
+    [entry] = await journal(db)
+    assert (entry.target, entry.fields) == ({}, ["status"])
 
 
 async def test_opening_a_candidate_is_journalled_ordinary_lists_are_not(api, db, login):

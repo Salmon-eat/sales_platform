@@ -19,6 +19,7 @@ from app.core.db import get_session
 from app.core.redis import get_redis
 from app.main import app
 from app.models import User, UserRole
+from app.services import audit
 from app.services.auth import open_session
 
 TEST_DATABASE_URL = os.environ.get("TEST_DATABASE_URL", "")
@@ -94,7 +95,12 @@ async def api(db: AsyncSession) -> AsyncIterator[httpx.AsyncClient]:
     app.state.audit_sessions = journal_session
     transport = httpx.ASGITransport(app=app, client=("127.0.0.1", 5000))
     try:
-        async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        # the journal is written after each response; wait for it so the test sees it and no two
+        # writers share the session at once
+        hooks = {"response": [lambda _: audit.drain()]}
+        async with httpx.AsyncClient(
+            transport=transport, base_url="http://test", event_hooks=hooks
+        ) as client:
             yield client
     finally:
         app.dependency_overrides.clear()

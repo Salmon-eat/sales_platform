@@ -9,9 +9,8 @@ from fastapi.staticfiles import StaticFiles
 from app.api.router import api_router
 from app.core import ratelimit
 from app.core.config import settings
-from app.core.db import SessionLocal, engine
+from app.core.db import engine
 from app.core.redis import redis
-from app.models.audit import AuditEntry
 from app.services import audit
 
 API_PREFIX = "/v1"
@@ -23,6 +22,7 @@ action_log = logging.getLogger("bazarcito.actions")
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     yield
+    await audit.drain()
     await redis.aclose()
     await engine.dispose()
 
@@ -34,29 +34,21 @@ async def log_admin_actions(request: Request, call_next: CallNext) -> Response:
     """Every change in /admin goes to the server log, and, when a signed-in staff member made it, to
     the action journal in the database (app.services.audit), together with opening candidates' data."""
     admin = request.url.path.startswith(f"{API_PREFIX}/admin")
-    # read before the handler: Starlette keeps the body for it; only the field names are kept
-    body = await request.body() if admin and request.method != "GET" else b""
+    # read before the handler (Starlette keeps it for the handler); only field names are kept
+    body = await audit.readable_body(request) if admin else b""
     response = await call_next(request)
     if not admin:
         return response
-    actor_id = getattr(request.state, "user_id", None)
     if request.method != "GET":
         action_log.info(
-            "user_id=%s %s %s -> %s", actor_id, request.method, request.url.path, response.status_code
+            "user_id=%s %s %s -> %s",
+            getattr(request.state, "user_id", None),
+            request.method,
+            request.url.path,
+            response.status_code,
         )
-    route = getattr(request.scope.get("route"), "path", "")
-    if actor_id is not None and audit.is_audited(request.method, route):
-        entry = AuditEntry(
-            actor_id=actor_id,
-            method=request.method,
-            route=route,
-            area=audit.area_of(route),
-            target=audit.target_of(request.path_params),
-            fields=audit.field_names(body),
-            status=response.status_code,
-        )
-        # tests point the journal at their own session; the app uses a fresh one per entry
-        await audit.record(entry, getattr(request.app.state, "audit_sessions", None) or SessionLocal)
+    # tests point the journal at their own session; the app opens a fresh one per entry
+    audit.journal(request, response.status_code, body, getattr(request.app.state, "audit_sessions", None))
     return response
 
 

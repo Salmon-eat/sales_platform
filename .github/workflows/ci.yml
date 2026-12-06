@@ -35,6 +35,8 @@ jobs:
         with:
           python-version: "3.13"
       - run: uv pip install --system -r pyproject.toml --extra dev
+      # each failing test shows up as an annotation, readable without opening the log
+      - run: uv pip install --system pytest-github-actions-annotate-failures
       - run: ruff check .
       # every migration on an empty database, then all the way down and up again
       - run: alembic upgrade head
