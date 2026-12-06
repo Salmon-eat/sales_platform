@@ -17487,6 +17487,340 @@
                   }
                 }
               ]
+            },
+            {
+              "key": "power_cv",
+              "type": "int",
+              "facet_order": 10,
+              "label": {
+                "es": "Potencia",
+                "en": "Power",
+                "pt": "Potência",
+                "fr": "Puissance",
+                "de": "Leistung",
+                "uk": "Потужність",
+                "ru": "Мощность"
+              },
+              "unit": {
+                "es": "CV",
+                "en": "hp",
+                "pt": "cv",
+                "fr": "ch",
+                "de": "PS",
+                "uk": "к.с.",
+                "ru": "л.с."
+              }
+            },
+            {
+              "key": "engine_cc",
+              "type": "int",
+              "facet_order": 11,
+              "label": {
+                "es": "Cilindrada",
+                "en": "Engine size",
+                "pt": "Cilindrada",
+                "fr": "Cylindrée",
+                "de": "Hubraum",
+                "uk": "Обʼєм двигуна",
+                "ru": "Объём двигателя"
+              },
+              "unit": {
+                "es": "cm³",
+                "en": "cm³",
+                "pt": "cm³",
+                "fr": "cm³",
+                "de": "cm³",
+                "uk": "cm³",
+                "ru": "cm³"
+              }
+            },
+            {
+              "key": "doors",
+              "type": "enum",
+              "facet_order": 12,
+              "label": {
+                "es": "Puertas",
+                "en": "Doors",
+                "pt": "Portas",
+                "fr": "Portes",
+                "de": "Türen",
+                "uk": "Двері",
+                "ru": "Двери"
+              },
+              "options": [
+                {
+                  "value": "2",
+                  "label": {
+                    "es": "2",
+                    "en": "2",
+                    "pt": "2",
+                    "fr": "2",
+                    "de": "2",
+                    "uk": "2",
+                    "ru": "2"
+                  }
+                },
+                {
+                  "value": "3",
+                  "label": {
+                    "es": "3",
+                    "en": "3",
+                    "pt": "3",
+                    "fr": "3",
+                    "de": "3",
+                    "uk": "3",
+                    "ru": "3"
+                  }
+                },
+                {
+                  "value": "4",
+                  "label": {
+                    "es": "4",
+                    "en": "4",
+                    "pt": "4",
+                    "fr": "4",
+                    "de": "4",
+                    "uk": "4",
+                    "ru": "4"
+                  }
+                },
+                {
+                  "value": "5",
+                  "label": {
+                    "es": "5",
+                    "en": "5",
+                    "pt": "5",
+                    "fr": "5",
+                    "de": "5",
+                    "uk": "5",
+                    "ru": "5"
+                  }
+                }
+              ]
+            },
+            {
+              "key": "seats",
+              "type": "enum",
+              "facet_order": 13,
+              "label": {
+                "es": "Plazas",
+                "en": "Seats",
+                "pt": "Lugares",
+                "fr": "Places",
+                "de": "Sitze",
+                "uk": "Місця",
+                "ru": "Места"
+              },
+              "options": [
+                {
+                  "value": "2",
+                  "label": {
+                    "es": "2",
+                    "en": "2",
+                    "pt": "2",
+                    "fr": "2",
+                    "de": "2",
+                    "uk": "2",
+                    "ru": "2"
+                  }
+                },
+                {
+                  "value": "4",
+                  "label": {
+                    "es": "4",
+                    "en": "4",
+                    "pt": "4",
+                    "fr": "4",
+                    "de": "4",
+                    "uk": "4",
+                    "ru": "4"
+                  }
+                },
+                {
+                  "value": "5",
+                  "label": {
+                    "es": "5",
+                    "en": "5",
+                    "pt": "5",
+                    "fr": "5",
+                    "de": "5",
+                    "uk": "5",
+                    "ru": "5"
+                  }
+                },
+                {
+                  "value": "7",
+                  "label": {
+                    "es": "7",
+                    "en": "7",
+                    "pt": "7",
+                    "fr": "7",
+                    "de": "7",
+                    "uk": "7",
+                    "ru": "7"
+                  }
+                },
+                {
+                  "value": "9+",
+                  "label": {
+                    "es": "9+",
+                    "en": "9+",
+                    "pt": "9+",
+                    "fr": "9+",
+                    "de": "9+",
+                    "uk": "9+",
+                    "ru": "9+"
+                  }
+                }
+              ]
+            },
+            {
+              "key": "colour",
+              "type": "enum",
+              "facet_order": 14,
+              "label": {
+                "es": "Color",
+                "en": "Colour",
+                "pt": "Cor",
+                "fr": "Couleur",
+                "de": "Farbe",
+                "uk": "Колір",
+                "ru": "Цвет"
+              },
+              "options": [
+                {
+                  "value": "white",
+                  "label": {
+                    "es": "Blanco",
+                    "en": "White",
+                    "pt": "Branco",
+                    "fr": "Blanc",
+                    "de": "Weiß",
+                    "uk": "Білий",
+                    "ru": "Белый"
+                  }
+                },
+                {
+                  "value": "black",
+                  "label": {
+                    "es": "Negro",
+                    "en": "Black",
+                    "pt": "Preto",
+                    "fr": "Noir",
+                    "de": "Schwarz",
+                    "uk": "Чорний",
+                    "ru": "Чёрный"
+                  }
+                },
+                {
+                  "value": "grey",
+                  "label": {
+                    "es": "Gris",
+                    "en": "Grey",
+                    "pt": "Cinzento",
+                    "fr": "Gris",
+                    "de": "Grau",
+                    "uk": "Сірий",
+                    "ru": "Серый"
+                  }
+                },
+                {
+                  "value": "silver",
+                  "label": {
+                    "es": "Plata",
+                    "en": "Silver",
+                    "pt": "Prateado",
+                    "fr": "Argent",
+                    "de": "Silber",
+                    "uk": "Сріблястий",
+                    "ru": "Серебристый"
+                  }
+                },
+                {
+                  "value": "blue",
+                  "label": {
+                    "es": "Azul",
+                    "en": "Blue",
+                    "pt": "Azul",
+                    "fr": "Bleu",
+                    "de": "Blau",
+                    "uk": "Синій",
+                    "ru": "Синий"
+                  }
+                },
+                {
+                  "value": "red",
+                  "label": {
+                    "es": "Rojo",
+                    "en": "Red",
+                    "pt": "Vermelho",
+                    "fr": "Rouge",
+                    "de": "Rot",
+                    "uk": "Червоний",
+                    "ru": "Красный"
+                  }
+                },
+                {
+                  "value": "green",
+                  "label": {
+                    "es": "Verde",
+                    "en": "Green",
+                    "pt": "Verde",
+                    "fr": "Vert",
+                    "de": "Grün",
+                    "uk": "Зелений",
+                    "ru": "Зелёный"
+                  }
+                },
+                {
+                  "value": "yellow",
+                  "label": {
+                    "es": "Amarillo",
+                    "en": "Yellow",
+                    "pt": "Amarelo",
+                    "fr": "Jaune",
+                    "de": "Gelb",
+                    "uk": "Жовтий",
+                    "ru": "Жёлтый"
+                  }
+                },
+                {
+                  "value": "orange",
+                  "label": {
+                    "es": "Naranja",
+                    "en": "Orange",
+                    "pt": "Laranja",
+                    "fr": "Orange",
+                    "de": "Orange",
+                    "uk": "Помаранчевий",
+                    "ru": "Оранжевый"
+                  }
+                },
+                {
+                  "value": "brown",
+                  "label": {
+                    "es": "Marrón o beige",
+                    "en": "Brown or beige",
+                    "pt": "Castanho ou bege",
+                    "fr": "Marron ou beige",
+                    "de": "Braun oder Beige",
+                    "uk": "Коричневий або бежевий",
+                    "ru": "Коричневый или бежевый"
+                  }
+                },
+                {
+                  "value": "other",
+                  "label": {
+                    "es": "Otro",
+                    "en": "Other",
+                    "pt": "Outra",
+                    "fr": "Autre",
+                    "de": "Andere",
+                    "uk": "Інший",
+                    "ru": "Другой"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -17718,6 +18052,376 @@
                   }
                 }
               ]
+            },
+            {
+              "key": "van_body",
+              "type": "enum",
+              "facet_order": 2,
+              "label": {
+                "es": "Carrocería",
+                "en": "Body",
+                "pt": "Carroçaria",
+                "fr": "Carrosserie",
+                "de": "Aufbau",
+                "uk": "Тип кузова",
+                "ru": "Тип кузова"
+              },
+              "options": [
+                {
+                  "value": "panel",
+                  "label": {
+                    "es": "Furgón cerrado",
+                    "en": "Panel van",
+                    "pt": "Furgão fechado",
+                    "fr": "Fourgon tôlé",
+                    "de": "Kastenwagen",
+                    "uk": "Суцільнометалевий фургон",
+                    "ru": "Цельнометаллический фургон"
+                  }
+                },
+                {
+                  "value": "combi",
+                  "label": {
+                    "es": "Combi (mixto)",
+                    "en": "Crew van (combi)",
+                    "pt": "Misto (combi)",
+                    "fr": "Combi (mixte)",
+                    "de": "Kombi (gemischt)",
+                    "uk": "Вантажопасажирський (комбі)",
+                    "ru": "Грузопассажирский (комби)"
+                  }
+                },
+                {
+                  "value": "dropside",
+                  "label": {
+                    "es": "Caja abierta",
+                    "en": "Dropside",
+                    "pt": "Caixa aberta",
+                    "fr": "Plateau ridelles",
+                    "de": "Pritsche",
+                    "uk": "Бортовий",
+                    "ru": "Бортовой"
+                  }
+                },
+                {
+                  "value": "box",
+                  "label": {
+                    "es": "Caja cerrada",
+                    "en": "Box van",
+                    "pt": "Caixa fechada",
+                    "fr": "Caisse fermée",
+                    "de": "Kofferaufbau",
+                    "uk": "Будка",
+                    "ru": "Будка"
+                  }
+                },
+                {
+                  "value": "refrigerated",
+                  "label": {
+                    "es": "Isotermo o frigorífico",
+                    "en": "Refrigerated",
+                    "pt": "Isotérmico ou frigorífico",
+                    "fr": "Isotherme ou frigorifique",
+                    "de": "Kühlfahrzeug",
+                    "uk": "Ізотермічний або рефрижератор",
+                    "ru": "Изотермический или рефрижератор"
+                  }
+                },
+                {
+                  "value": "chassis",
+                  "label": {
+                    "es": "Chasis cabina",
+                    "en": "Chassis cab",
+                    "pt": "Chassis cabine",
+                    "fr": "Châssis-cabine",
+                    "de": "Fahrgestell",
+                    "uk": "Шасі з кабіною",
+                    "ru": "Шасси с кабиной"
+                  }
+                },
+                {
+                  "value": "tipper",
+                  "label": {
+                    "es": "Volquete",
+                    "en": "Tipper",
+                    "pt": "Basculante",
+                    "fr": "Benne",
+                    "de": "Kipper",
+                    "uk": "Самоскид",
+                    "ru": "Самосвал"
+                  }
+                }
+              ]
+            },
+            {
+              "key": "power_cv",
+              "type": "int",
+              "facet_order": 10,
+              "label": {
+                "es": "Potencia",
+                "en": "Power",
+                "pt": "Potência",
+                "fr": "Puissance",
+                "de": "Leistung",
+                "uk": "Потужність",
+                "ru": "Мощность"
+              },
+              "unit": {
+                "es": "CV",
+                "en": "hp",
+                "pt": "cv",
+                "fr": "ch",
+                "de": "PS",
+                "uk": "к.с.",
+                "ru": "л.с."
+              }
+            },
+            {
+              "key": "engine_cc",
+              "type": "int",
+              "facet_order": 11,
+              "label": {
+                "es": "Cilindrada",
+                "en": "Engine size",
+                "pt": "Cilindrada",
+                "fr": "Cylindrée",
+                "de": "Hubraum",
+                "uk": "Обʼєм двигуна",
+                "ru": "Объём двигателя"
+              },
+              "unit": {
+                "es": "cm³",
+                "en": "cm³",
+                "pt": "cm³",
+                "fr": "cm³",
+                "de": "cm³",
+                "uk": "cm³",
+                "ru": "cm³"
+              }
+            },
+            {
+              "key": "seats",
+              "type": "enum",
+              "facet_order": 13,
+              "label": {
+                "es": "Plazas",
+                "en": "Seats",
+                "pt": "Lugares",
+                "fr": "Places",
+                "de": "Sitze",
+                "uk": "Місця",
+                "ru": "Места"
+              },
+              "options": [
+                {
+                  "value": "2",
+                  "label": {
+                    "es": "2",
+                    "en": "2",
+                    "pt": "2",
+                    "fr": "2",
+                    "de": "2",
+                    "uk": "2",
+                    "ru": "2"
+                  }
+                },
+                {
+                  "value": "3",
+                  "label": {
+                    "es": "3",
+                    "en": "3",
+                    "pt": "3",
+                    "fr": "3",
+                    "de": "3",
+                    "uk": "3",
+                    "ru": "3"
+                  }
+                },
+                {
+                  "value": "5",
+                  "label": {
+                    "es": "5",
+                    "en": "5",
+                    "pt": "5",
+                    "fr": "5",
+                    "de": "5",
+                    "uk": "5",
+                    "ru": "5"
+                  }
+                },
+                {
+                  "value": "6",
+                  "label": {
+                    "es": "6",
+                    "en": "6",
+                    "pt": "6",
+                    "fr": "6",
+                    "de": "6",
+                    "uk": "6",
+                    "ru": "6"
+                  }
+                },
+                {
+                  "value": "9+",
+                  "label": {
+                    "es": "9+",
+                    "en": "9+",
+                    "pt": "9+",
+                    "fr": "9+",
+                    "de": "9+",
+                    "uk": "9+",
+                    "ru": "9+"
+                  }
+                }
+              ]
+            },
+            {
+              "key": "colour",
+              "type": "enum",
+              "facet_order": 14,
+              "label": {
+                "es": "Color",
+                "en": "Colour",
+                "pt": "Cor",
+                "fr": "Couleur",
+                "de": "Farbe",
+                "uk": "Колір",
+                "ru": "Цвет"
+              },
+              "options": [
+                {
+                  "value": "white",
+                  "label": {
+                    "es": "Blanco",
+                    "en": "White",
+                    "pt": "Branco",
+                    "fr": "Blanc",
+                    "de": "Weiß",
+                    "uk": "Білий",
+                    "ru": "Белый"
+                  }
+                },
+                {
+                  "value": "black",
+                  "label": {
+                    "es": "Negro",
+                    "en": "Black",
+                    "pt": "Preto",
+                    "fr": "Noir",
+                    "de": "Schwarz",
+                    "uk": "Чорний",
+                    "ru": "Чёрный"
+                  }
+                },
+                {
+                  "value": "grey",
+                  "label": {
+                    "es": "Gris",
+                    "en": "Grey",
+                    "pt": "Cinzento",
+                    "fr": "Gris",
+                    "de": "Grau",
+                    "uk": "Сірий",
+                    "ru": "Серый"
+                  }
+                },
+                {
+                  "value": "silver",
+                  "label": {
+                    "es": "Plata",
+                    "en": "Silver",
+                    "pt": "Prateado",
+                    "fr": "Argent",
+                    "de": "Silber",
+                    "uk": "Сріблястий",
+                    "ru": "Серебристый"
+                  }
+                },
+                {
+                  "value": "blue",
+                  "label": {
+                    "es": "Azul",
+                    "en": "Blue",
+                    "pt": "Azul",
+                    "fr": "Bleu",
+                    "de": "Blau",
+                    "uk": "Синій",
+                    "ru": "Синий"
+                  }
+                },
+                {
+                  "value": "red",
+                  "label": {
+                    "es": "Rojo",
+                    "en": "Red",
+                    "pt": "Vermelho",
+                    "fr": "Rouge",
+                    "de": "Rot",
+                    "uk": "Червоний",
+                    "ru": "Красный"
+                  }
+                },
+                {
+                  "value": "green",
+                  "label": {
+                    "es": "Verde",
+                    "en": "Green",
+                    "pt": "Verde",
+                    "fr": "Vert",
+                    "de": "Grün",
+                    "uk": "Зелений",
+                    "ru": "Зелёный"
+                  }
+                },
+                {
+                  "value": "yellow",
+                  "label": {
+                    "es": "Amarillo",
+                    "en": "Yellow",
+                    "pt": "Amarelo",
+                    "fr": "Jaune",
+                    "de": "Gelb",
+                    "uk": "Жовтий",
+                    "ru": "Жёлтый"
+                  }
+                },
+                {
+                  "value": "orange",
+                  "label": {
+                    "es": "Naranja",
+                    "en": "Orange",
+                    "pt": "Laranja",
+                    "fr": "Orange",
+                    "de": "Orange",
+                    "uk": "Помаранчевий",
+                    "ru": "Оранжевый"
+                  }
+                },
+                {
+                  "value": "brown",
+                  "label": {
+                    "es": "Marrón o beige",
+                    "en": "Brown or beige",
+                    "pt": "Castanho ou bege",
+                    "fr": "Marron ou beige",
+                    "de": "Braun oder Beige",
+                    "uk": "Коричневий або бежевий",
+                    "ru": "Коричневый или бежевый"
+                  }
+                },
+                {
+                  "value": "other",
+                  "label": {
+                    "es": "Otro",
+                    "en": "Other",
+                    "pt": "Outra",
+                    "fr": "Autre",
+                    "de": "Andere",
+                    "uk": "Інший",
+                    "ru": "Другой"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -17908,6 +18612,29 @@
                   }
                 }
               ]
+            },
+            {
+              "key": "power_cv",
+              "type": "int",
+              "facet_order": 10,
+              "label": {
+                "es": "Potencia",
+                "en": "Power",
+                "pt": "Potência",
+                "fr": "Puissance",
+                "de": "Leistung",
+                "uk": "Потужність",
+                "ru": "Мощность"
+              },
+              "unit": {
+                "es": "CV",
+                "en": "hp",
+                "pt": "cv",
+                "fr": "ch",
+                "de": "PS",
+                "uk": "к.с.",
+                "ru": "л.с."
+              }
             }
           ]
         },
@@ -18194,6 +18921,200 @@
                     "de": "Andere Marke",
                     "uk": "Інша марка",
                     "ru": "Другая марка"
+                  }
+                }
+              ]
+            },
+            {
+              "key": "power_cv",
+              "type": "int",
+              "facet_order": 10,
+              "label": {
+                "es": "Potencia",
+                "en": "Power",
+                "pt": "Potência",
+                "fr": "Puissance",
+                "de": "Leistung",
+                "uk": "Потужність",
+                "ru": "Мощность"
+              },
+              "unit": {
+                "es": "CV",
+                "en": "hp",
+                "pt": "cv",
+                "fr": "ch",
+                "de": "PS",
+                "uk": "к.с.",
+                "ru": "л.с."
+              }
+            },
+            {
+              "key": "engine_cc",
+              "type": "int",
+              "facet_order": 11,
+              "label": {
+                "es": "Cilindrada",
+                "en": "Engine size",
+                "pt": "Cilindrada",
+                "fr": "Cylindrée",
+                "de": "Hubraum",
+                "uk": "Обʼєм двигуна",
+                "ru": "Объём двигателя"
+              },
+              "unit": {
+                "es": "cm³",
+                "en": "cm³",
+                "pt": "cm³",
+                "fr": "cm³",
+                "de": "cm³",
+                "uk": "cm³",
+                "ru": "cm³"
+              }
+            },
+            {
+              "key": "colour",
+              "type": "enum",
+              "facet_order": 14,
+              "label": {
+                "es": "Color",
+                "en": "Colour",
+                "pt": "Cor",
+                "fr": "Couleur",
+                "de": "Farbe",
+                "uk": "Колір",
+                "ru": "Цвет"
+              },
+              "options": [
+                {
+                  "value": "white",
+                  "label": {
+                    "es": "Blanco",
+                    "en": "White",
+                    "pt": "Branco",
+                    "fr": "Blanc",
+                    "de": "Weiß",
+                    "uk": "Білий",
+                    "ru": "Белый"
+                  }
+                },
+                {
+                  "value": "black",
+                  "label": {
+                    "es": "Negro",
+                    "en": "Black",
+                    "pt": "Preto",
+                    "fr": "Noir",
+                    "de": "Schwarz",
+                    "uk": "Чорний",
+                    "ru": "Чёрный"
+                  }
+                },
+                {
+                  "value": "grey",
+                  "label": {
+                    "es": "Gris",
+                    "en": "Grey",
+                    "pt": "Cinzento",
+                    "fr": "Gris",
+                    "de": "Grau",
+                    "uk": "Сірий",
+                    "ru": "Серый"
+                  }
+                },
+                {
+                  "value": "silver",
+                  "label": {
+                    "es": "Plata",
+                    "en": "Silver",
+                    "pt": "Prateado",
+                    "fr": "Argent",
+                    "de": "Silber",
+                    "uk": "Сріблястий",
+                    "ru": "Серебристый"
+                  }
+                },
+                {
+                  "value": "blue",
+                  "label": {
+                    "es": "Azul",
+                    "en": "Blue",
+                    "pt": "Azul",
+                    "fr": "Bleu",
+                    "de": "Blau",
+                    "uk": "Синій",
+                    "ru": "Синий"
+                  }
+                },
+                {
+                  "value": "red",
+                  "label": {
+                    "es": "Rojo",
+                    "en": "Red",
+                    "pt": "Vermelho",
+                    "fr": "Rouge",
+                    "de": "Rot",
+                    "uk": "Червоний",
+                    "ru": "Красный"
+                  }
+                },
+                {
+                  "value": "green",
+                  "label": {
+                    "es": "Verde",
+                    "en": "Green",
+                    "pt": "Verde",
+                    "fr": "Vert",
+                    "de": "Grün",
+                    "uk": "Зелений",
+                    "ru": "Зелёный"
+                  }
+                },
+                {
+                  "value": "yellow",
+                  "label": {
+                    "es": "Amarillo",
+                    "en": "Yellow",
+                    "pt": "Amarelo",
+                    "fr": "Jaune",
+                    "de": "Gelb",
+                    "uk": "Жовтий",
+                    "ru": "Жёлтый"
+                  }
+                },
+                {
+                  "value": "orange",
+                  "label": {
+                    "es": "Naranja",
+                    "en": "Orange",
+                    "pt": "Laranja",
+                    "fr": "Orange",
+                    "de": "Orange",
+                    "uk": "Помаранчевий",
+                    "ru": "Оранжевый"
+                  }
+                },
+                {
+                  "value": "brown",
+                  "label": {
+                    "es": "Marrón o beige",
+                    "en": "Brown or beige",
+                    "pt": "Castanho ou bege",
+                    "fr": "Marron ou beige",
+                    "de": "Braun oder Beige",
+                    "uk": "Коричневий або бежевий",
+                    "ru": "Коричневый или бежевый"
+                  }
+                },
+                {
+                  "value": "other",
+                  "label": {
+                    "es": "Otro",
+                    "en": "Other",
+                    "pt": "Outra",
+                    "fr": "Autre",
+                    "de": "Andere",
+                    "uk": "Інший",
+                    "ru": "Другой"
                   }
                 }
               ]

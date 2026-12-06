@@ -135,3 +135,13 @@ def test_transport_vacancies_say_which_licence_they_need() -> None:
     licence = next(a for a in transport["attributes"] if a["key"] == "licence_class")
     assert [o["value"] for o in licence["options"]] == ["b", "c", "ce", "d"]
     assert licence["type"] == "multi_enum"
+
+
+def test_vehicles_carry_their_specs() -> None:
+    """Power, engine size, doors, seats and colour where they mean something (CORE-050)."""
+    motor = next(s for s in load_seed()["sections"] if s["key"] == "motor")
+    keys = {c["slug"]["es"]: {a["key"] for a in c.get("attributes", [])} for c in motor["categories"]}
+    assert {"power_cv", "engine_cc", "doors", "seats", "colour"} <= keys["coches"]
+    assert {"van_body", "power_cv", "seats"} <= keys["furgonetas"]
+    assert "power_cv" in keys["motos"] and "doors" not in keys["motos"]
+    assert not keys["recambios"], "a spare part has no engine"
