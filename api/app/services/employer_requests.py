@@ -170,8 +170,10 @@ async def list_requests(
     return Page(items=items, total=total, page=page, per_page=per_page)
 
 
-async def _get(session: AsyncSession, request_id: int) -> EmployerRequest:
-    row = await session.get(EmployerRequest, request_id)
+async def _get(session: AsyncSession, request_id: int, lock: bool = False) -> EmployerRequest:
+    # lock: a change holds the row until it commits, so two people editing at once take turns and
+    # the history records each real "from → to"
+    row = await session.get(EmployerRequest, request_id, with_for_update=lock, populate_existing=lock)
     if row is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "not_found")
     return row
@@ -198,7 +200,7 @@ def _code(value: object) -> str | None:
 async def update_request(
     session: AsyncSession, request_id: int, body: AdminEmployerRequestUpdate, lang: str, actor: User
 ) -> AdminEmployerRequest:
-    row = await _get(session, request_id)
+    row = await _get(session, request_id, lock=True)
     before = {
         "status": row.status,
         "assignee": row.assignee_id,

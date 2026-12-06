@@ -37,11 +37,19 @@ def upgrade() -> None:
         ),
     )
     op.create_index("ix_employer_request_events_request_id", "employer_request_events", ["request_id"])
-    # the history is a record: rows are added, never changed
+    # the history is a record: rows are added, never changed. The one change allowed is the author
+    # becoming empty when their account is deleted (the foreign key's ON DELETE SET NULL).
     op.execute(
         """
         CREATE FUNCTION employer_request_events_frozen() RETURNS trigger AS $$
         BEGIN
+            IF NEW.actor_id IS NULL
+               AND (NEW.id, NEW.request_id, NEW.field, NEW.old_value, NEW.new_value, NEW.created_at)
+                   IS NOT DISTINCT FROM
+                   (OLD.id, OLD.request_id, OLD.field, OLD.old_value, OLD.new_value, OLD.created_at)
+            THEN
+                RETURN NEW;
+            END IF;
             RAISE EXCEPTION 'employer request history is append-only';
         END;
         $$ LANGUAGE plpgsql

@@ -124,3 +124,28 @@ async def test_each_change_is_written_down_with_who_made_it_and_the_note_text_st
         assert "append-only" in str(error)
     else:
         raise AssertionError("an event row was updated")
+
+
+async def test_deleting_the_account_of_who_made_a_change_keeps_the_history(api, db, login, make):
+    from sqlalchemy import select
+
+    from app.models import EmployerRequestEvent, User
+
+    driver, province = await make.profession(), await make.province()
+    sent = await api.post(
+        "/v1/employer-requests", json=request(category_id=driver.id, province_id=province.id)
+    )
+    gone = await login.user(UserRole.MANAGER)
+    await api.patch(
+        f"/v1/admin/employer-requests/{sent.json()['id']}",
+        json={"status": "done"},
+        headers=await login.headers(gone),
+    )
+    await db.delete(await db.get(User, gone.id))
+    await db.flush()
+
+    event = await db.scalar(
+        select(EmployerRequestEvent).where(EmployerRequestEvent.request_id == sent.json()["id"])
+    )
+    await db.refresh(event)
+    assert (event.actor_id, event.old_value, event.new_value) == (None, "new", "done")
