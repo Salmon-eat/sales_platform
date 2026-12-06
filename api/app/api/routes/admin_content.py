@@ -1,7 +1,7 @@
 """Page texts (FAQ, about, contact, legal...) edited by the team, without a deploy.
 
 The seed (seeds/content.json) gives the first version; once a text is saved here it is marked as edited
-and seed-content leaves it alone. "Back to the original" removes the mark: the next seed run restores it.
+and seed-content leaves it alone. "Back to the original" puts the seed's text back at once.
 """
 
 from datetime import UTC, datetime
@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 
 from app.api.deps import SessionDep, require_staff
+from app.importers.content import original_text
 from app.models import User
 from app.models.i18n import LANGS
 from app.models.pages import ContentBlock
@@ -42,6 +43,24 @@ class ContentIn(BaseModel):
     data: dict[str, Any] = Field(default_factory=dict)
 
 
+def same_shape(old: Any, new: Any) -> bool:
+    """The page reads the structured part in a fixed shape (FAQ "items" as a list of {q, a}...): an
+    edit may change the words, add or drop list entries, but not turn a list into text or rename keys."""
+    if isinstance(old, dict):
+        return (
+            isinstance(new, dict)
+            and old.keys() == new.keys()
+            and all(same_shape(old[k], new[k]) for k in old)
+        )
+    if isinstance(old, list):
+        return isinstance(new, list) and (not old or all(same_shape(old[0], item) for item in new))
+    if isinstance(old, bool) or isinstance(new, bool):
+        return isinstance(old, bool) and isinstance(new, bool)
+    if isinstance(old, int | float):
+        return isinstance(new, int | float)
+    return type(old) is type(new) or old is None
+
+
 def _lang(lang: str) -> str:
     if lang not in LANGS:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Unknown language")
@@ -70,9 +89,15 @@ async def texts(key: str, _: Staff, session: SessionDep) -> list[ContentTextOut]
 async def save(key: str, lang: str, body: ContentIn, staff: Staff, session: SessionDep) -> ContentTextOut:
     """Only an existing text can be edited (new pages come with code); a missing language is added."""
     _lang(lang)
-    if not await session.scalar(select(ContentBlock.id).where(ContentBlock.key == key).limit(1)):
+    rows = {
+        r.lang: r for r in (await session.scalars(select(ContentBlock).where(ContentBlock.key == key))).all()
+    }
+    if not rows:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Content not found")
-    row = await session.scalar(select(ContentBlock).where(ContentBlock.key == key, ContentBlock.lang == lang))
+    row = rows.get(lang)
+    model = row or rows.get("es") or next(iter(rows.values()))
+    if not same_shape(model.data, body.data):
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "data_shape")
     if row is None:
         row = ContentBlock(key=key, lang=lang)
         session.add(row)
@@ -85,11 +110,17 @@ async def save(key: str, lang: str, body: ContentIn, staff: Staff, session: Sess
 
 @router.post("/{key}/{lang}/original", status_code=status.HTTP_204_NO_CONTENT)
 async def back_to_original(key: str, lang: str, _: Staff, session: SessionDep) -> None:
-    """Drop the "edited" mark: the next seed-content (every deploy) brings the original text back."""
+    """The seed's text again, right away. A language the team added (the seed has none) is removed,
+    so the page falls back to Spanish as before."""
     row = await session.scalar(
         select(ContentBlock).where(ContentBlock.key == key, ContentBlock.lang == _lang(lang))
     )
     if row is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Content not found")
-    row.edited_at, row.edited_by_id = None, None
+    original = original_text(key, lang)
+    if original is None:
+        await session.delete(row)
+    else:
+        row.title, row.body, row.data = original["title"], original["body"], original["data"]
+        row.edited_at, row.edited_by_id = None, None
     await session.commit()

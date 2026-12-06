@@ -5,6 +5,7 @@ import { adminT } from "@/lib/admin-locale";
 import { adminFetch } from "@/lib/auth";
 
 import { restoreContent, saveContent } from "../../../content-actions";
+import { ContentForm } from "./ContentForm";
 
 type ContentText = { lang: string; title: string; body: string; data: Record<string, unknown>; edited_at: string | null };
 
@@ -51,10 +52,11 @@ export default async function ContentEditPage({
       </nav>
 
       {ok && <p className="notice notice--ok">{t(ok === "original" ? "originalDone" : "saved")}</p>}
-      {error && <p className="notice notice--error">{t(error === "badJson" ? "badJson" : "failed")}</p>}
+      {error && <p className="notice notice--error">{t(error === "shape" ? "badShape" : "failed")}</p>}
       {!text && <p className="muted">{t("newLang")}</p>}
 
-      <form action={saveContent} className="panel">
+      {/* a new form per language: what was typed in one tab never rides into another */}
+      <ContentForm key={lang} action={saveContent} badJson={t("badJson")}>
         <input type="hidden" name="key" value={key} />
         <input type="hidden" name="lang" value={lang} />
         <label className="field">
@@ -73,7 +75,7 @@ export default async function ContentEditPage({
         <button type="submit" className="btn btn--primary">
           {t("save")}
         </button>
-      </form>
+      </ContentForm>
 
       {text?.edited_at && (
         <form action={restoreContent} className="panel">

@@ -15,7 +15,8 @@
   "failed": "No ha funcionado. Inténtalo de nuevo.",
   "badJson": "La parte estructurada no es un JSON válido: no se ha guardado nada.",
   "original": "Volver al original",
-  "originalHint": "Quita la marca de «editado»: el próximo despliegue recupera el texto del código.",
-  "originalDone": "Marcado: el original vuelve con el próximo despliegue.",
-  "newLang": "Este idioma aún no tiene texto: se muestra el español como punto de partida."
+  "originalHint": "Quita el cambio: el texto del código vuelve al momento. Un idioma añadido aquí se elimina y la página vuelve a mostrar el español.",
+  "originalDone": "Hecho: ha vuelto el texto original.",
+  "newLang": "Este idioma aún no tiene texto: se muestra el español como punto de partida.",
+  "badShape": "La parte estructurada debe mantener su forma (mismas claves, las listas siguen siendo listas): no se ha guardado nada."
 }

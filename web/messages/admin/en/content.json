@@ -15,7 +15,8 @@
   "failed": "That did not work. Try again.",
   "badJson": "The structured part is not valid JSON: nothing was saved.",
   "original": "Back to the original",
-  "originalHint": "Removes the “edited” mark: the next deploy restores the text from the code.",
-  "originalDone": "Marked: the original comes back with the next deploy.",
-  "newLang": "This language has no text yet: the Spanish one is shown to start from."
+  "originalHint": "Removes the edit: the text from the code comes back right away. A language added here is removed and the page shows Spanish again.",
+  "originalDone": "Done: the original text is back.",
+  "newLang": "This language has no text yet: the Spanish one is shown to start from.",
+  "badShape": "The structured part must keep its shape (same keys, lists stay lists): nothing was saved."
 }
