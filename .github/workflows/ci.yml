@@ -40,16 +40,7 @@ jobs:
       - run: alembic upgrade head
       - run: alembic downgrade base
       - run: alembic upgrade head
-      # TEMP: the log tail as an annotation, readable without signing in to GitHub
-      - run: |
-          set +e
-          pytest -rfE > pytest.log 2>&1; code=$?
-          cat pytest.log
-          if [ $code -ne 0 ]; then
-            msg=$(tail -c 3500 pytest.log | python -c "import sys; print(sys.stdin.read().replace(chr(37), chr(37)+chr(50)+chr(53)).replace(chr(13), str()).replace(chr(10), chr(37)+chr(48)+chr(65)))")
-            echo "::error title=pytest::$msg"
-          fi
-          exit $code
+      - run: pytest
       # known vulnerabilities in the exact versions the server installs
       - run: uvx pip-audit --strict -r requirements.lock
 
