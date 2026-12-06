@@ -7,7 +7,18 @@ from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import Category, Company, Listing, Section, User
+from app.models import (
+    Application,
+    Category,
+    Company,
+    Conversation,
+    ConversationMessage,
+    Listing,
+    Order,
+    SavedSearch,
+    Section,
+    User,
+)
 
 # the database insists on a name and a slug in every language of the original four
 LANGS = ("es", "en", "uk", "ru")
@@ -40,9 +51,7 @@ class Make:
                 Section(key=f"test-goods-{n}", slug=everywhere(f"test-goods-{n}"), name=everywhere("Goods"))
             )
             self._category = await self._add(
-                Category(
-                    section_id=section.id, slug=everywhere(f"test-thing-{n}"), name=everywhere("Thing")
-                )
+                Category(section_id=section.id, slug=everywhere(f"test-thing-{n}"), name=everywhere("Thing"))
             )
         return self._category
 
@@ -70,3 +79,31 @@ class Make:
         return await self._add(
             Company(owner_id=owner.id, name=f"Firm {n}", slug=f"firm-{n}", status=status, **fields)
         )
+
+    async def chat(self, buyer: User, listing: Listing, text: str = "Is it still for sale?") -> Conversation:
+        chat = await self._add(
+            Conversation(listing_id=listing.id, buyer_id=buyer.id, seller_id=listing.owner_id)
+        )
+        await self._add(ConversationMessage(conversation_id=chat.id, sender_id=buyer.id, text=text))
+        return chat
+
+    async def application(self, listing: Listing, candidate: User | None = None) -> Application:
+        """Somebody answered the ad (a vacancy the owner posted)."""
+        return await self._add(
+            Application(
+                listing_id=listing.id,
+                user_id=candidate.id if candidate else None,
+                name="Ana Candidate",
+                phone="+34600000002",
+                messenger="phone",
+                lang="es",
+                consent_at=datetime.now(UTC),
+                consent_version="test",
+            )
+        )
+
+    async def order(self, buyer: User, listing: Listing) -> Order:
+        return await self._add(Order(user_id=buyer.id, listing_id=listing.id, product="bump", amount=199))
+
+    async def search(self, owner: User) -> SavedSearch:
+        return await self._add(SavedSearch(user_id=owner.id, title="Vans in Madrid"))
