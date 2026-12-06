@@ -69,15 +69,13 @@ async def test_finished_ads_of_a_gone_owner_are_not_shown_by_link_either(api, lo
 
 
 async def test_the_address_of_a_gone_owners_ad_no_longer_resolves(api, db, login, make):
-    from app.models import ListingTranslation, Section
+    from app.models import Section
     from app.seo.paths import listing_path
 
     user = await login.user()
     sold = await make.listing(user, status="closed")
-    db.add(ListingTranslation(listing_id=sold.id, lang="es", title="Van", description="A van", slug="van"))
-    await db.flush()
     section = await db.get(Section, sold.section_id)
-    path = listing_path(section.slug["es"], "es", "van", sold.id, section.key)
+    path = listing_path(section.slug["es"], "es", "test-ad", sold.id, section.key)
 
     def resolved():
         return api.get("/v1/resolve", params={"lang": "es", "path": path})

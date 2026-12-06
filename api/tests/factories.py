@@ -14,6 +14,7 @@ from app.models import (
     Conversation,
     ConversationMessage,
     Listing,
+    ListingTranslation,
     Order,
     SavedSearch,
     Section,
@@ -59,7 +60,7 @@ class Make:
         fields.setdefault("contact", {"phone": "+34600000000"})
         if status == "active":
             fields.setdefault("published_at", datetime.now(UTC))
-        return await self._add(
+        listing = await self._add(
             Listing(
                 section_id=category.section_id,
                 category_id=category.id,
@@ -71,6 +72,13 @@ class Make:
                 **fields,
             )
         )
+        # every ad has its text in the language it was written in; cards and pages read it
+        await self._add(
+            ListingTranslation(
+                listing_id=listing.id, lang="es", title="Test ad", description="A test ad", slug="test-ad"
+            )
+        )
+        return listing
 
     async def company(self, owner: User, status: str = "active", **fields: Any) -> Company:
         n = self._next()
