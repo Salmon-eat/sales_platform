@@ -107,5 +107,5 @@ class ListingStatsOut(BaseModel):
     visitors: int  # different browsers that opened the ad
     contacts: int  # presses on "show the phone" and the like
     applications: int
-    favorites: int  # added to favourites by signed-in visitors
+    favorites: int  # saved to favourites in the period and still kept there
     by_day: list[DayViews]  # every day of the period, oldest first

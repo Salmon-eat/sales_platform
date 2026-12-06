@@ -712,7 +712,7 @@
     "statsVisitors": "Посетители",
     "statsContacts": "Контакты",
     "statsApplications": "Отклики",
-    "statsFavorites": "В избранном",
+    "statsFavorites": "Добавили в избранное (и не убрали)",
     "statsFailed": "Не удалось загрузить статистику.",
     "statsNone": "За этот период просмотров ещё нет.",
     "tab": "Мои объявления",

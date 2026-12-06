@@ -84,8 +84,8 @@ export async function MyAds({ locale }: { locale: Locale }) {
                   </Link>
                   <MyAdActions id={ad.id} status={ad.status} />
                 </div>
-                {/* numbers exist once the ad has been public */}
-                {ad.status !== "draft" && <AdStats id={ad.id} />}
+                {/* numbers exist once the ad has been public, and stay after it is paused or closed */}
+                {ad.published_at && <AdStats id={ad.id} />}
                 {/* extras only make sense for an ad people can actually see */}
                 {ad.status === "active" && <PromoteButtons listingId={ad.id} products={prices.products} />}
               </div>

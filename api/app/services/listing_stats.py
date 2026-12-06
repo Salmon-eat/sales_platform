@@ -10,6 +10,8 @@ from app.models import AnalyticsEvent, Application, Favorite, Listing
 from app.schemas.my import DayViews, ListingStatsOut
 
 SPAIN = ZoneInfo("Europe/Madrid")
+# the periods the cabinet offers, in days
+PERIODS = (7, 30, 90)
 
 
 async def listing_stats(session: AsyncSession, listing: Listing, days: int) -> ListingStatsOut:
@@ -44,11 +46,12 @@ async def listing_stats(session: AsyncSession, listing: Listing, days: int) -> L
         contacts=totals[2],
         applications=applications or 0,
         favorites=favorites or 0,
-        by_day=[DayViews(day=d, views=counted.get(d, 0)) for d in _days(since, days)],
+        by_day=[DayViews(day=d, views=counted.get(d, 0)) for d in _days(since)],
     )
 
 
-def _days(since: datetime, days: int) -> list[date]:
-    """Every day of the period in Spain, quiet ones too, so the bars keep their place in time."""
-    first = since.astimezone(SPAIN).date()
-    return [first + timedelta(days=n) for n in range(days + 1)]
+def _days(since: datetime) -> list[date]:
+    """Every day of the period in Spain up to today there, quiet ones too, so the bars keep their
+    place in time (counted from both ends, as a clock change can add or drop a calendar day)."""
+    first, today = since.astimezone(SPAIN).date(), datetime.now(SPAIN).date()
+    return [first + timedelta(days=n) for n in range((today - first).days + 1)]

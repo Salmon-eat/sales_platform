@@ -2,7 +2,7 @@
 
 import { BarChart3 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { getAdStats } from "@/app/[locale]/my-actions";
 import type { AdStatsData } from "@/lib/types";
@@ -17,11 +17,18 @@ export function AdStats({ id }: { id: number }) {
   const [stats, setStats] = useState<AdStatsData | null>(null);
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
+  // the latest request: an answer to an older one (another period) is dropped
+  const asked = useRef(0);
 
   async function load(period: AdStatsData["days"]) {
+    const ticket = ++asked.current;
     setDays(period);
+    // never the numbers of the previous period under the new one
+    setStats(null);
+    setFailed(false);
     setBusy(true);
     const got = await getAdStats(id, period);
+    if (ticket !== asked.current) return;
     setStats(got);
     setFailed(got === null);
     setBusy(false);
@@ -30,7 +37,7 @@ export function AdStats({ id }: { id: number }) {
   function toggle() {
     const next = !open;
     setOpen(next);
-    if (next && !stats) void load(days);
+    if (next && !stats && !busy) void load(days);
   }
 
   const numbers = stats && [

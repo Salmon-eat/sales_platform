@@ -71,9 +71,12 @@ async def one(
 
 @router.get("/listings/{listing_id}/stats", response_model=ListingStatsOut)
 async def my_listing_stats(
-    listing_id: int, user: CurrentUser, session: SessionDep, days: Literal[7, 30, 90] = 30
+    listing_id: int, user: CurrentUser, session: SessionDep, days: int = 30
 ) -> ListingStatsOut:
     """Views, contacts, applications and favourites of one of my ads over the last days."""
+    # a plain int first: a Literal of numbers would refuse "30" as the query string brings it
+    if days not in listing_stats.PERIODS:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "days")
     listing = await my_listings.get_own(session, user, listing_id)
     return await listing_stats.listing_stats(session, listing, days)
 
