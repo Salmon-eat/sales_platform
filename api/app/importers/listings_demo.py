@@ -22,6 +22,8 @@ from app.schemas.listing import ListingIn
 from app.services.listings import save_listing
 
 SEED_FILE = Path(__file__).resolve().parents[2] / "seeds" / "listings_demo.json"
+# set on every seeded vacancy, as the demo ads do, so the cleanup never has to guess
+MARK = {"_demo_listing": True}
 
 
 async def seed_demo_listings(session: AsyncSession) -> int:
@@ -71,27 +73,30 @@ async def seed_demo_listings(session: AsyncSession) -> int:
             },  # fmt: skip
         )
         listing = await save_listing(session, author, payload)
+        listing.contact = {**(listing.contact or {}), **MARK}
 
         if item["status"] != "draft":
             published = now - timedelta(hours=item.get("hours_ago", 1))
             listing.published_at = published
             listing.expires_at = now + timedelta(days=item.get("expires_in_days", 30))
             listing.status = item["status"]
-            await session.commit()
+        await session.commit()
         created += 1
     return created
 
 
 @dataclass(frozen=True)
 class DemoRemoval:
-    found: int  # seeded vacancies still on the board
-    kept: int  # of those, the ones real people already answered: left in place
+    marked: int  # seeded vacancies carrying the mark, still on the board
+    kept: int  # of those (and of the confirmed ids), the ones real people answered: left in place
     deleted: int
+    # vacancies from before the mark that only look like the seed (team post, seed title and
+    # category): a real one could match too, so they go only when their ids are named
+    unmarked: list[int]
 
 
 def _seeded() -> set[tuple[str, str]]:
-    """(category slug, title) for every vacancy in the seed, in each language it was written in.
-    The seed left no mark on the rows, so its own texts are what tells a demo vacancy apart."""
+    """(category slug, title) for every vacancy in the seed, in each language it was written in."""
     data = json.loads(SEED_FILE.read_text(encoding="utf-8"))
     return {
         (item["category"], text["title"])
@@ -100,31 +105,36 @@ def _seeded() -> set[tuple[str, str]]:
     }
 
 
-async def delete_demo_listings(session: AsyncSession, *, apply: bool) -> DemoRemoval:
-    """The seeded vacancies: posted by the team (no owning account, as save_listing leaves a staff
-    post) with the seed's exact title in the seed's category. One that has an application or a
-    conversation is kept: deleting it would take real people's messages with it. Without apply,
-    only counts."""
-    pairs = list(_seeded())
-    demo = (
+async def delete_demo_listings(
+    session: AsyncSession, *, apply: bool, confirmed: frozenset[int] = frozenset()
+) -> DemoRemoval:
+    """Seeded vacancies: the marked ones, plus older look-alikes whose ids were confirmed by hand.
+    One that has an application or a conversation is kept: deleting it would take real people's
+    messages with it. Without apply, only counts."""
+    marked = list(await session.scalars(select(Listing.id).where(Listing.contact.contains(MARK))))
+    look_alike = (
         select(Listing.id)
         .join(Category, Category.id == Listing.category_id)
         .join(ListingTranslation, ListingTranslation.listing_id == Listing.id)
         .where(
             Listing.owner_id.is_(None),
-            tuple_(Category.slug["es"].astext, ListingTranslation.title).in_(pairs),
+            ~Listing.contact.contains(MARK),
+            tuple_(Category.slug["es"].astext, ListingTranslation.title).in_(list(_seeded())),
         )
         .distinct()
     )
-    found = list(await session.scalars(demo))
+    unmarked = sorted(await session.scalars(look_alike))
+    # only a confirmed id that really is a look-alike: a typo never reaches an unrelated ad
+    targets = marked + [i for i in unmarked if i in confirmed]
+
     unanswered = ~(
         exists().where(Application.listing_id == Listing.id)
         | exists().where(Conversation.listing_id == Listing.id)
     )
-    if apply and found:
+    if apply and targets:
         # a new chat needs the ad row, so it waits for this lock; the answers are read after it
-        await session.execute(select(Listing.id).where(Listing.id.in_(found)).with_for_update())
-    removable = list(await session.scalars(select(Listing.id).where(Listing.id.in_(found), unanswered)))
+        await session.execute(select(Listing.id).where(Listing.id.in_(targets)).with_for_update())
+    removable = list(await session.scalars(select(Listing.id).where(Listing.id.in_(targets), unanswered)))
     deleted = 0
     if apply and removable:
         # the same check once more inside the delete, for an application sent in the meantime
@@ -133,5 +143,8 @@ async def delete_demo_listings(session: AsyncSession, *, apply: bool) -> DemoRem
     if apply:
         await session.commit()
     return DemoRemoval(
-        found=len(found), kept=len(found) - (deleted if apply else len(removable)), deleted=deleted
+        marked=len(marked),
+        kept=len(targets) - (deleted if apply else len(removable)),
+        deleted=deleted,
+        unmarked=[i for i in unmarked if i not in confirmed],
     )

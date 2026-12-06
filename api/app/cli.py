@@ -108,10 +108,13 @@ async def seed_listings_cmd() -> None:
     print(f"demo listings: {created} created" if created else "listings already exist, skipping")
 
 
-async def delete_listings_cmd(apply: bool) -> None:
+async def delete_listings_cmd(apply: bool, ids: list[int]) -> None:
     async with SessionLocal() as session:
-        removal = await delete_demo_listings(session, apply=apply)
-    print(f"demo vacancies: {removal.found} found, {removal.kept} kept (people answered them)")
+        removal = await delete_demo_listings(session, apply=apply, confirmed=frozenset(ids))
+    print(f"demo vacancies: {removal.marked} marked, {removal.kept} kept (people answered them)")
+    if removal.unmarked:
+        # from before the seed marked its rows; a real vacancy could share a title, so a person decides
+        print(f"look like the seed but carry no mark (pass with --ids to delete): {removal.unmarked}")
     if not apply:
         print("nothing deleted; run again with --yes to delete")
         return
@@ -248,7 +251,7 @@ async def run(args: argparse.Namespace) -> None:
             case "seed-listings":
                 await seed_listings_cmd()
             case "delete-demo-listings":
-                await delete_listings_cmd(args.yes)
+                await delete_listings_cmd(args.yes, args.ids)
             case "seed-demo-ads":
                 await seed_ads_cmd()
             case "delete-demo-ads":
@@ -304,6 +307,7 @@ def main() -> None:
         "delete-demo-listings", help="remove the seeded vacancies; without --yes only count"
     )
     demo.add_argument("--yes", action="store_true", help="really delete")
+    demo.add_argument("--ids", type=int, nargs="*", default=[], help="unmarked look-alikes to delete as well")
     sub.add_parser("seed-demo-ads", help="demo ads for the classifieds sections (flats, cars, items...)")
     sub.add_parser("delete-demo-ads", help="remove those demo ads")
     sub.add_parser("seed-demo-extras", help="firms, CVs, reviews, chats, orders and articles (local only)")
