@@ -73,7 +73,12 @@ class Make:
     async def province(self) -> Location:
         n = self._next()
         return await self._add(
-            Location(level="provincia", slug=f"test-province-{n}", names=everywhere(f"Province {n}"))
+            Location(
+                level="provincia",
+                slug=f"provincia-test-{n}",
+                ine_code=f"9{n % 10}",  # province codes are two digits; 9x is unused in Spain
+                names=everywhere(f"Province {n}"),
+            )
         )
 
     async def listing(self, owner: User | None, status: str = "active", **fields: Any) -> Listing:
