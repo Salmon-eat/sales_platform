@@ -2,7 +2,7 @@ from datetime import datetime
 from decimal import Decimal
 from typing import Any
 
-from sqlalchemy import BigInteger, DateTime, ForeignKey, Index, Numeric, String, Text, func
+from sqlalchemy import BigInteger, DateTime, ForeignKey, Index, Numeric, String, Text, func, text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -42,6 +42,13 @@ class AnalyticsEvent(Base):
     __table_args__ = (
         Index("ix_analytics_events_type_created", "type", "created_at"),
         Index("ix_analytics_events_session", "session"),
+        # an author's statistics of one ad (most events have no ad and stay out)
+        Index(
+            "ix_analytics_events_listing_created",
+            "listing_id",
+            "created_at",
+            postgresql_where=text("listing_id IS NOT NULL"),
+        ),
     )
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True)

@@ -20,7 +20,15 @@ from app.schemas.chat import ChatItem, ChatOut, MessageIn, MessageReportIn, Star
 from app.schemas.common import Lang
 from app.schemas.company import CompanyActionIn, CompanyIn, MyCompanyOut
 from app.schemas.employer import CandidateOut, NoteIn, StatusIn
-from app.schemas.my import MyActionIn, MyListingIn, MyListingItem, MyListingOut, PhotoOrderIn, PhotoOut
+from app.schemas.my import (
+    ListingStatsOut,
+    MyActionIn,
+    MyListingIn,
+    MyListingItem,
+    MyListingOut,
+    PhotoOrderIn,
+    PhotoOut,
+)
 from app.schemas.resume import ApplyIn, ApplyOut, ResumeIn, ResumeOut
 from app.services import (
     chat_safety,
@@ -28,6 +36,7 @@ from app.services import (
     companies,
     cv,
     employer,
+    listing_stats,
     my_listings,
     payments,
     photos,
@@ -58,6 +67,15 @@ async def one(
 ) -> MyListingOut:
     listing = await my_listings.get_own(session, user, listing_id)
     return await my_listings.detail_out(session, listing, lang)
+
+
+@router.get("/listings/{listing_id}/stats", response_model=ListingStatsOut)
+async def my_listing_stats(
+    listing_id: int, user: CurrentUser, session: SessionDep, days: Literal[7, 30, 90] = 30
+) -> ListingStatsOut:
+    """Views, contacts, applications and favourites of one of my ads over the last days."""
+    listing = await my_listings.get_own(session, user, listing_id)
+    return await listing_stats.listing_stats(session, listing, days)
 
 
 @router.put("/listings/{listing_id}", response_model=MyListingOut)

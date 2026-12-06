@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 
 import { accountToken } from "@/lib/account";
 import { ApiError, apiFetch } from "@/lib/api";
-import type { MyListing, MyListingDetail } from "@/lib/types";
+import type { AdStatsData, MyListing, MyListingDetail } from "@/lib/types";
 
 /** What the form sends; the API checks it again, this is only the shape. */
 export type AdInput = {
@@ -120,4 +120,11 @@ export async function myAds(lang: string): Promise<MyListing[]> {
   const token = await accountToken();
   if (!token) return [];
   return apiFetch<MyListing[]>(`/my/listings?lang=${lang}`, { token }).catch(() => []);
+}
+
+/** Numbers of one of my ads; null when they could not be read (signed out, not mine, API down). */
+export async function getAdStats(id: number, days: AdStatsData["days"]): Promise<AdStatsData | null> {
+  const token = await accountToken();
+  if (!token) return null;
+  return apiFetch<AdStatsData>(`/my/listings/${id}/stats?days=${days}`, { token }).catch(() => null);
 }

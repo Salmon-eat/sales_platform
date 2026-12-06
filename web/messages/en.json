@@ -705,6 +705,16 @@
     "savedText": "The ad already shows the changes."
   },
   "myAds": {
+    "stats": "Statistics",
+    "statsPeriod": "Period",
+    "statsDays": "{count} days",
+    "statsViews": "Views",
+    "statsVisitors": "Visitors",
+    "statsContacts": "Contacts",
+    "statsApplications": "Applications",
+    "statsFavorites": "Saved to favourites",
+    "statsFailed": "The statistics could not be loaded.",
+    "statsNone": "No views in this period yet.",
     "tab": "My ads",
     "empty": "You have not posted any ads yet.",
     "post": "Post an ad",

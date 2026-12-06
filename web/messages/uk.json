@@ -705,6 +705,16 @@
     "savedText": "Оголошення вже показує зміни."
   },
   "myAds": {
+    "stats": "Статистика",
+    "statsPeriod": "Період",
+    "statsDays": "{count} днів",
+    "statsViews": "Перегляди",
+    "statsVisitors": "Відвідувачі",
+    "statsContacts": "Контакти",
+    "statsApplications": "Відгуки",
+    "statsFavorites": "В обраному",
+    "statsFailed": "Не вдалося завантажити статистику.",
+    "statsNone": "За цей період переглядів ще немає.",
     "tab": "Мої оголошення",
     "empty": "Ви ще не подавали оголошень.",
     "post": "Подати оголошення",

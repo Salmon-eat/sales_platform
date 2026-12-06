@@ -10,6 +10,7 @@ import type { MyListing } from "@/lib/types";
 
 import { getPrices } from "@/app/[locale]/order-actions";
 
+import { AdStats } from "./AdStats";
 import { MyAdActions } from "./MyAdActions";
 import { PromoteButtons } from "./PromoteButtons";
 
@@ -83,6 +84,8 @@ export async function MyAds({ locale }: { locale: Locale }) {
                   </Link>
                   <MyAdActions id={ad.id} status={ad.status} />
                 </div>
+                {/* numbers exist once the ad has been public */}
+                {ad.status !== "draft" && <AdStats id={ad.id} />}
                 {/* extras only make sense for an ad people can actually see */}
                 {ad.status === "active" && <PromoteButtons listingId={ad.id} products={prices.products} />}
               </div>

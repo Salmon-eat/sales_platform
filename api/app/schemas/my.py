@@ -5,7 +5,7 @@ and writes a title and a text in their own language. Everything about hiring (co
 salary ranges) belongs to the jobs form, not here.
 """
 
-from datetime import datetime
+from datetime import date, datetime
 from typing import Any, Literal
 
 from pydantic import BaseModel, Field, field_validator, model_validator
@@ -94,3 +94,18 @@ class MyListingOut(MyListingItem):
 
 class MyActionIn(BaseModel):
     action: MyAction
+
+
+class DayViews(BaseModel):
+    day: date
+    views: int
+
+
+class ListingStatsOut(BaseModel):
+    days: int
+    views: int
+    visitors: int  # different browsers that opened the ad
+    contacts: int  # presses on "show the phone" and the like
+    applications: int
+    favorites: int  # added to favourites by signed-in visitors
+    by_day: list[DayViews]  # every day of the period, oldest first

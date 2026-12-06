@@ -378,6 +378,17 @@ export type MyListing = {
   updated_at: string;
 };
 
+/** How one of my ads did over the last days (views and contacts from the site's own analytics). */
+export type AdStatsData = {
+  days: 7 | 30 | 90;
+  views: number;
+  visitors: number;
+  contacts: number;
+  applications: number;
+  favorites: number;
+  by_day: { day: string; views: number }[];
+};
+
 export type MyListingDetail = MyListing & {
   category_id: number;
   location_id: number | null;

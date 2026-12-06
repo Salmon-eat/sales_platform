@@ -705,6 +705,16 @@
     "savedText": "L'annonce affiche déjà les modifications."
   },
   "myAds": {
+    "stats": "Statistiques",
+    "statsPeriod": "Période",
+    "statsDays": "{count} jours",
+    "statsViews": "Vues",
+    "statsVisitors": "Visiteurs",
+    "statsContacts": "Contacts",
+    "statsApplications": "Candidatures",
+    "statsFavorites": "En favoris",
+    "statsFailed": "Impossible de charger les statistiques.",
+    "statsNone": "Aucune vue sur cette période pour l’instant.",
     "tab": "Mes annonces",
     "empty": "Vous n'avez encore publié aucune annonce.",
     "post": "Publier une annonce",

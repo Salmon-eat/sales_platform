@@ -705,6 +705,16 @@
     "savedText": "Объявление уже показывает изменения."
   },
   "myAds": {
+    "stats": "Статистика",
+    "statsPeriod": "Период",
+    "statsDays": "{count} дней",
+    "statsViews": "Просмотры",
+    "statsVisitors": "Посетители",
+    "statsContacts": "Контакты",
+    "statsApplications": "Отклики",
+    "statsFavorites": "В избранном",
+    "statsFailed": "Не удалось загрузить статистику.",
+    "statsNone": "За этот период просмотров ещё нет.",
     "tab": "Мои объявления",
     "empty": "Вы ещё не подавали объявлений.",
     "post": "Подать объявление",

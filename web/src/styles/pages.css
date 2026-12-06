@@ -1164,6 +1164,52 @@
   flex-wrap: wrap;
   margin-top: 4px;
 }
+/* "Statistics" under one of my ads: five numbers and the views per day as small bars */
+.ad-stats {
+  margin-top: 8px;
+}
+.ad-stats__body {
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+  justify-items: start;
+}
+.ad-stats__numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0;
+}
+.ad-stats__numbers dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+.ad-stats__numbers dd {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.ad-stats__days {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  width: 100%;
+  max-width: 420px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ad-stats__days li {
+  flex: 1;
+  min-height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--navy);
+}
+:root[data-theme="dark"] .ad-stats__days li {
+  background: var(--ink);
+}
 .badge {
   display: inline-flex;
   align-items: center;
