@@ -5,21 +5,14 @@ import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { localizedPath } from "@/lib/routes";
 
-/** The client's headline figures for the PRO service (marketing numbers, not counted from the board). */
-const STATS = [
-  { key: "companies", value: 100 },
-  { key: "candidates", value: 5000 },
-  { key: "hires", value: 300 },
-  { key: "satisfaction", value: 0.9, percent: true },
-] as const;
+import { CountUp } from "./CountUp";
+import { PRO_STATS } from "./pro-stats";
 
 const PHOTO_WIDTHS = [640, 1200] as const;
 
 /** The home page invitation for companies: what Citobazar PRO promises, its figures and a way to post a job. */
 export async function ProBanner({ locale }: { locale: Locale }) {
   const t = await getTranslations("home.pro");
-  const count = new Intl.NumberFormat(locale, { useGrouping: "always" });
-  const percent = new Intl.NumberFormat(locale, { style: "percent" });
 
   return (
     <section className="pro-banner" aria-labelledby="pro-banner-title">
@@ -28,11 +21,11 @@ export async function ProBanner({ locale }: { locale: Locale }) {
         <h2 id="pro-banner-title">{t("title")}</h2>
         <p className="pro-banner__lead">{t("lead")}</p>
         <dl className="pro-banner__stats">
-          {STATS.map((stat) => (
+          {PRO_STATS.map((stat) => (
             <div key={stat.key}>
               <dt>{t(stat.key)}</dt>
               <dd>
-                {"percent" in stat ? percent.format(stat.value) : `+${count.format(stat.value)}`}
+                <CountUp locale={locale} statKey={stat.key} />
               </dd>
             </div>
           ))}

@@ -2224,6 +2224,8 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
   font-size: 26px;
   font-weight: 700;
   line-height: 1;
+  /* equal-width digits: the counting number does not wobble */
+  font-variant-numeric: tabular-nums;
 }
 .pro-banner__stats dt {
   color: rgb(255 255 255 / 0.7);
