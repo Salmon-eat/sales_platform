@@ -14845,7 +14845,8 @@
             "uk": "Інше",
             "ru": "Другое"
           },
-          "icon": "ellipsis"
+          "icon": "ellipsis",
+          "asks_name": true
         }
       ]
     },

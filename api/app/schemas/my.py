@@ -27,6 +27,7 @@ class MyListingIn(BaseModel):
     price_kind: PriceKind = "fixed"
     attributes: dict[str, Any] = Field(default_factory=dict)
     contact: ContactIn = Field(default_factory=ContactIn)
+    other_profession: str | None = Field(None, max_length=80, description="only where the category asks_name")
 
     @field_validator("title", "description")
     @classmethod
@@ -89,6 +90,7 @@ class MyListingOut(MyListingItem):
     description: str
     attributes: dict[str, Any]
     contact: dict[str, Any]
+    other_profession: str | None = None
     photos: list[PhotoOut]
 
 

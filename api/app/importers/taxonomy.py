@@ -188,6 +188,7 @@ async def _upsert_category(
     category.icon = data.get("icon")
     category.sort = data.get("sort", sort)
     category.is_enabled = data.get("is_enabled", True)
+    category.asks_name = data.get("asks_name", False)
     category.seo_text = data.get("seo_text", {})
     await session.flush()
     report.categories += 1

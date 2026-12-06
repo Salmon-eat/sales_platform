@@ -45,6 +45,17 @@ from app.services.listing_rules import (
 ADMIN_LANG = "uk"  # default language of admin lists; the admin UI sends its own (AdminLang)
 
 
+def own_profession(category: Category, name: str | None) -> str | None:
+    """The trade an ad names in its own words: required where the category asks for it ("Other"),
+    dropped everywhere else, so a stale value never follows an ad into a proper category."""
+    if not category.asks_name:
+        return None
+    cleaned = " ".join((name or "").split())
+    if len(cleaned) < 2:
+        raise unprocessable("other_profession", "other_profession_required")
+    return cleaned
+
+
 def unprocessable(field: str, *messages: str) -> HTTPException:
     return HTTPException(
         status.HTTP_422_UNPROCESSABLE_ENTITY,
@@ -104,6 +115,7 @@ async def save_listing(
     attributes, errors = validate_attributes(await attribute_specs(session, category), data.attributes)
     if errors:
         raise unprocessable("attributes", *errors)
+    profession = own_profession(category, data.other_profession)
 
     if listing is None:
         listing = Listing(created_by=user.id, status="draft", translations=[])
@@ -138,6 +150,7 @@ async def save_listing(
     listing.questions = questions.clean([q.model_dump() for q in data.questions])
     listing.source = data.source
     listing.employer_name = data.employer_name if data.source != "agency" else None
+    listing.other_profession = profession
     listing.is_pinned = data.is_pinned
     if data.expires_at is not None:
         listing.expires_at = data.expires_at
@@ -330,6 +343,7 @@ async def admin_detail(
                 "price_kind",
                 "source",
                 "employer_name",
+                "other_profession",
                 "is_pinned",
                 "published_at",
                 "expires_at",

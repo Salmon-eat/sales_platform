@@ -76,6 +76,7 @@ async def build_taxonomy(session: AsyncSession, lang: str) -> TaxonomyOut:
             synonyms=category.synonyms.get(lang, []),
             attributes=effective,
             required=sorted(flagged | required_keys(category, parent)),
+            asks_name=category.asks_name,
             children=[node(child, effective, category) for child in children[category.id]],
         )
 
@@ -110,6 +111,7 @@ async def build_admin_taxonomy(session: AsyncSession) -> list[AdminSection]:
             icon=category.icon,
             sort=category.sort,
             is_enabled=category.is_enabled,
+            asks_name=category.asks_name,
             attributes=[AdminAttribute.model_validate(a, from_attributes=True) for a in attrs[category.id]],
             children=[node(child) for child in children[category.id]],
         )

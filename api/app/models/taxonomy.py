@@ -56,6 +56,8 @@ class Category(Base):
     required_attributes: Mapped[list[str]] = mapped_column(
         ARRAY(String(50)), default=list, server_default="{}"
     )
+    # "Other": the ad names its own trade, and the team sees those names to grow the catalogue
+    asks_name: Mapped[bool] = mapped_column(default=False, server_default="false")
 
     section: Mapped[Section] = relationship(back_populates="categories", lazy="raise")
     attributes: Mapped[list["AttributeDefinition"]] = relationship(lazy="raise")

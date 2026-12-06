@@ -81,6 +81,8 @@ class Listing(TimestampMixin, Base):
 
     source: Mapped[str] = mapped_column(String(20), default="agency", server_default="agency")
     employer_name: Mapped[str | None] = mapped_column(String(200))
+    # the trade in the author's words, in a category that asks for it ("Other")
+    other_profession: Mapped[str | None] = mapped_column(String(80))
     is_pinned: Mapped[bool] = mapped_column(default=False, server_default="false")
 
     published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

@@ -81,6 +81,7 @@ class ListingIn(BaseModel):
     )
     source: Source = "agency"
     employer_name: str | None = Field(None, max_length=200)
+    other_profession: str | None = Field(None, max_length=80, description="only where the category asks_name")
     is_pinned: bool = False
     expires_at: datetime | None = None
     translations: list[TranslationIn] = Field(min_length=1, max_length=4)
@@ -188,6 +189,7 @@ class AdminListingDetail(BaseModel):
     questions: list[dict[str, Any]] = Field(default_factory=list)
     source: Source
     employer_name: str | None
+    other_profession: str | None = None
     is_pinned: bool
     published_at: datetime | None
     expires_at: datetime | None

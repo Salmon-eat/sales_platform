@@ -29,7 +29,7 @@ from app.services import photos as photo_files
 from app.services import screening
 from app.services.attributes import attribute_specs
 from app.services.listing_rules import listing_slug, validate_attributes
-from app.services.listings import point_of, unprocessable
+from app.services.listings import own_profession, point_of, unprocessable
 
 # statuses the author may still change the text of; a published ad goes back for checking after an edit
 EDITABLE = ("draft", "pending", "rejected", "active", "paused", "expired")
@@ -104,6 +104,7 @@ async def save(
 
     # every query has to happen before the row exists: an unfinished row would be flushed into it
     point = await _point(session, town)
+    profession = own_profession(category, data.other_profession)
 
     if listing is None:
         listing = Listing(owner_id=user.id, created_by=user.id, status="draft", translations=[])
@@ -120,6 +121,7 @@ async def save(
     listing.contact = _contact(user, data)
     listing.source = "private"
     listing.employer_name = user.name or None
+    listing.other_profession = profession
 
     text = listing.translations[0] if listing.translations else None
     if text is None:
@@ -310,6 +312,7 @@ async def detail_out(session: AsyncSession, listing: Listing, lang: str) -> MyLi
         description=text.description if text else "",
         attributes=listing.attributes or {},
         contact=listing.contact or {},
+        other_profession=listing.other_profession,
         photos=[_photo_out(photo) for photo in listing.photos],
     )
 
