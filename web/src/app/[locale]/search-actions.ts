@@ -54,14 +54,16 @@ export async function mySearches(): Promise<SavedSearch[]> {
   return apiFetch<SavedSearch[]>("/my/searches", { token }).catch(() => []);
 }
 
-/** Alerts on or off; with a frequency, also how often they come (left out: it stays as it was). */
-export async function setSearchNotify(id: number, notify: boolean, frequency?: SearchFrequency): Promise<void> {
+/** Alerts on or off; with a frequency, also how often they come (left out: it stays as it was).
+ * False when the change did not reach the server, so the page can put the old choice back. */
+export async function setSearchNotify(id: number, notify: boolean, frequency?: SearchFrequency): Promise<boolean> {
   const token = await accountToken();
-  if (!token) return;
-  await apiFetch(`/my/searches/${id}/notify`, { method: "POST", body: { notify, frequency }, token }).catch(
-    () => undefined,
-  );
+  if (!token) return false;
+  const saved = await apiFetch(`/my/searches/${id}/notify`, { method: "POST", body: { notify, frequency }, token })
+    .then(() => true)
+    .catch(() => false);
   revalidatePath("/", "layout");
+  return saved;
 }
 
 export async function deleteSearch(id: number): Promise<void> {

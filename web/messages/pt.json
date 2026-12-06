@@ -1002,6 +1002,7 @@
     }
   },
   "savedSearch": {
+    "notSaved": "Não foi guardado. Tente novamente.",
     "title": "Pesquisas guardadas",
     "save": "Avisar-me dos novos",
     "saving": "A guardar…",

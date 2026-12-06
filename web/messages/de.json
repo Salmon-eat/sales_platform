@@ -1002,6 +1002,7 @@
     }
   },
   "savedSearch": {
+    "notSaved": "Nicht gespeichert. Bitte erneut versuchen.",
     "title": "Gespeicherte Suchen",
     "save": "Bei Neuem benachrichtigen",
     "saving": "Wird gespeichert…",

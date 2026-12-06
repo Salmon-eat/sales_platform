@@ -1002,6 +1002,7 @@
     }
   },
   "savedSearch": {
+    "notSaved": "Not saved. Please try again.",
     "title": "Saved searches",
     "save": "Tell me about new ones",
     "saving": "Saving…",

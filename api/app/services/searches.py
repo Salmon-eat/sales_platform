@@ -17,7 +17,7 @@ from app.models.i18n import DEFAULT_LANG, LANGS, url_prefix
 from app.models.saved_search import FREQUENCY_GAP, MAX_SEARCHES
 from app.search.service import search_listings
 from app.services.chat_notify import _short
-from app.services.notify import deliver
+from app.services.notify import deliver, reachable
 
 log = logging.getLogger("bazarcito.searches")
 
@@ -25,6 +25,8 @@ log = logging.getLogger("bazarcito.searches")
 IN_LETTER = 5
 # never write about the same search more often than this
 PER_RUN = 100
+# how many of the newest matches one check looks at: a daily or weekly letter gathers many
+SCAN = 100
 
 SUBJECT = {
     "es": "Novedades para tu búsqueda «{title}»",
@@ -121,7 +123,8 @@ async def set_notify(
 async def _matches(session: AsyncSession, redis: Redis, search: SavedSearch):
     """The newest ads this search finds, through the same code the page uses."""
     raw = {key: [value] for key, value in (search.params or {}).items() if value}
-    raw.setdefault("sort", ["new"])
+    # always newest first, whatever order the owner looked at: "new" means a higher id
+    raw["sort"] = ["new"]
     try:
         found = await search_listings(
             session,
@@ -131,7 +134,7 @@ async def _matches(session: AsyncSession, redis: Redis, search: SavedSearch):
             category_slug=search.category_slug,
             location_slug=search.location_slug,
             raw=raw,
-            per_page=20,
+            per_page=SCAN,
         )
     except HTTPException:
         # the section or category was renamed away under it; the owner will see nothing new
@@ -193,9 +196,15 @@ async def notify_new(session: AsyncSession, redis: Redis, site: str) -> int:
         lang = search.lang if search.lang in SUBJECT else "es"
         lines = "\n".join(f"· {_short(item.title, 80)}" for item in fresh[:IN_LETTER])
         subject = SUBJECT[lang].format(title=_short(search.title, 60))
-        body = BODY[lang].format(count=len(fresh), lines=lines, url=await _url(session, search, site))
+        # a full scan means there may be more than were counted: "100+"
+        count = f"{len(fresh)}+" if len(fresh) >= SCAN else str(len(fresh))
+        body = BODY[lang].format(count=count, lines=lines, url=await _url(session, search, site))
 
         delivered = await deliver(user, subject, body)
+        if not delivered and reachable(user):
+            # the person can get letters but this one did not go (mail down or not set up yet):
+            # leave the search as it was, so the next run tries again with the same new ads
+            continue
 
         search.last_seen_id = highest
         search.last_notified_at = datetime.now(UTC)

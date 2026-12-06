@@ -16,16 +16,23 @@ export function SavedSearches({ initial }: { initial: SavedSearch[] }) {
   const router = useRouter();
   const [searches, setSearches] = useState(initial);
   const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "Europe/Madrid" });
 
   if (searches.length === 0) return null;
 
   async function toggle(id: number, notify: boolean, frequency?: SearchFrequency) {
+    const before = searches.find((s) => s.id === id);
     setBusy(true);
+    setFailed(false);
     setSearches((current) =>
       current.map((s) => (s.id === id ? { ...s, notify, frequency: frequency ?? s.frequency } : s)),
     );
-    await setSearchNotify(id, notify, frequency);
+    if (!(await setSearchNotify(id, notify, frequency)) && before) {
+      // the server kept the old choice, so the page shows it again rather than a promise it won't keep
+      setSearches((current) => current.map((s) => (s.id === id ? before : s)));
+      setFailed(true);
+    }
     setBusy(false);
     router.refresh();
   }
@@ -84,6 +91,11 @@ export function SavedSearches({ initial }: { initial: SavedSearch[] }) {
           </li>
         ))}
       </ul>
+      {failed && (
+        <p className="form-error" role="alert">
+          {t("notSaved")}
+        </p>
+      )}
       <p className="muted small">{t("hint")}</p>
     </section>
   );

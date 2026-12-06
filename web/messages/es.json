@@ -1002,6 +1002,7 @@
     }
   },
   "savedSearch": {
+    "notSaved": "No se ha guardado. Inténtalo de nuevo.",
     "title": "Búsquedas guardadas",
     "save": "Avisarme de los nuevos",
     "saving": "Guardando…",

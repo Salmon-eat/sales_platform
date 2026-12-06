@@ -1,11 +1,14 @@
 """A saved search tells its owner as soon as something is new, once a day or once a week (CORE-035)."""
 
 from datetime import UTC, datetime, timedelta
+from types import SimpleNamespace
 
 from sqlalchemy import select
 
 from app.models import SavedSearch
+from app.services import searches
 from app.services.searches import due
+from tests.conftest import MemoryRedis
 
 
 async def test_each_frequency_waits_its_own_time_after_the_last_letter(db, login, make):
@@ -50,3 +53,43 @@ async def test_the_owner_picks_the_frequency_and_switching_off_keeps_it(api, log
         f"/v1/my/searches/{search.id}/notify", json={"notify": True, "frequency": "hourly"}, headers=headers
     )
     assert wrong.status_code == 422
+
+
+async def test_a_letter_that_did_not_go_is_tried_again_next_run(db, login, make, monkeypatch):
+    owner = await login.user()
+    search = await make.search(owner)
+    search.notify, search.frequency = True, "daily"
+    await db.flush()
+
+    async def two_new_ads(*_):
+        return [SimpleNamespace(id=10, title="Van"), SimpleNamespace(id=11, title="Van 2")]
+
+    sent_ok = False
+
+    async def deliver(*_):
+        return sent_ok
+
+    monkeypatch.setattr(searches, "_matches", two_new_ads)
+    monkeypatch.setattr(searches, "deliver", deliver)
+
+    # mail is down: nothing moves, so the same ads are still new for the next run
+    assert await searches.notify_new(db, MemoryRedis(), "https://site.test") == 0
+    assert (search.last_seen_id, search.last_notified_at) == (0, None)
+
+    sent_ok = True
+    assert await searches.notify_new(db, MemoryRedis(), "https://site.test") == 1
+    assert search.last_seen_id == 11 and search.last_notified_at is not None
+
+
+async def test_someone_who_switched_letters_off_does_not_hold_the_search_back(db, login, make, monkeypatch):
+    owner = await login.user(notify_email=False)
+    search = await make.search(owner)
+    search.notify = True
+    await db.flush()
+
+    async def one_new_ad(*_):
+        return [SimpleNamespace(id=7, title="Van")]
+
+    monkeypatch.setattr(searches, "_matches", one_new_ad)
+    assert await searches.notify_new(db, MemoryRedis(), "https://site.test") == 0
+    assert search.last_seen_id == 7
