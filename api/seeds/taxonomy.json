@@ -15378,6 +15378,365 @@
             "uk": "З пропискою",
             "ru": "С пропиской"
           }
+        },
+        {
+          "key": "useful_area",
+          "type": "int",
+          "facet_order": 11,
+          "label": {
+            "es": "Superficie útil",
+            "en": "Usable area",
+            "pt": "Área útil",
+            "fr": "Surface habitable",
+            "de": "Wohnfläche",
+            "uk": "Корисна площа",
+            "ru": "Полезная площадь"
+          },
+          "unit": {
+            "es": "m²",
+            "en": "m²",
+            "pt": "m²",
+            "fr": "m²",
+            "de": "m²",
+            "uk": "m²",
+            "ru": "m²"
+          }
+        },
+        {
+          "key": "floor",
+          "type": "enum",
+          "facet_order": 12,
+          "label": {
+            "es": "Planta",
+            "en": "Floor",
+            "pt": "Andar",
+            "fr": "Étage",
+            "de": "Etage",
+            "uk": "Поверх",
+            "ru": "Этаж"
+          },
+          "options": [
+            {
+              "value": "basement",
+              "label": {
+                "es": "Sótano",
+                "en": "Basement",
+                "pt": "Cave",
+                "fr": "Sous-sol",
+                "de": "Untergeschoss",
+                "uk": "Цокольний",
+                "ru": "Цокольный"
+              }
+            },
+            {
+              "value": "ground",
+              "label": {
+                "es": "Bajo",
+                "en": "Ground floor",
+                "pt": "Rés-do-chão",
+                "fr": "Rez-de-chaussée",
+                "de": "Erdgeschoss",
+                "uk": "Перший (bajo)",
+                "ru": "Первый (bajo)"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "es": "1",
+                "en": "1",
+                "pt": "1",
+                "fr": "1",
+                "de": "1",
+                "uk": "1",
+                "ru": "1"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "es": "2",
+                "en": "2",
+                "pt": "2",
+                "fr": "2",
+                "de": "2",
+                "uk": "2",
+                "ru": "2"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "es": "3",
+                "en": "3",
+                "pt": "3",
+                "fr": "3",
+                "de": "3",
+                "uk": "3",
+                "ru": "3"
+              }
+            },
+            {
+              "value": "4",
+              "label": {
+                "es": "4",
+                "en": "4",
+                "pt": "4",
+                "fr": "4",
+                "de": "4",
+                "uk": "4",
+                "ru": "4"
+              }
+            },
+            {
+              "value": "5",
+              "label": {
+                "es": "5",
+                "en": "5",
+                "pt": "5",
+                "fr": "5",
+                "de": "5",
+                "uk": "5",
+                "ru": "5"
+              }
+            },
+            {
+              "value": "6",
+              "label": {
+                "es": "6",
+                "en": "6",
+                "pt": "6",
+                "fr": "6",
+                "de": "6",
+                "uk": "6",
+                "ru": "6"
+              }
+            },
+            {
+              "value": "7",
+              "label": {
+                "es": "7",
+                "en": "7",
+                "pt": "7",
+                "fr": "7",
+                "de": "7",
+                "uk": "7",
+                "ru": "7"
+              }
+            },
+            {
+              "value": "8",
+              "label": {
+                "es": "8",
+                "en": "8",
+                "pt": "8",
+                "fr": "8",
+                "de": "8",
+                "uk": "8",
+                "ru": "8"
+              }
+            },
+            {
+              "value": "9",
+              "label": {
+                "es": "9",
+                "en": "9",
+                "pt": "9",
+                "fr": "9",
+                "de": "9",
+                "uk": "9",
+                "ru": "9"
+              }
+            },
+            {
+              "value": "10+",
+              "label": {
+                "es": "10+",
+                "en": "10+",
+                "pt": "10+",
+                "fr": "10+",
+                "de": "10+",
+                "uk": "10+",
+                "ru": "10+"
+              }
+            }
+          ]
+        },
+        {
+          "key": "condition",
+          "type": "enum",
+          "facet_order": 13,
+          "label": {
+            "es": "Estado",
+            "en": "Condition",
+            "pt": "Estado",
+            "fr": "État",
+            "de": "Zustand",
+            "uk": "Стан",
+            "ru": "Состояние"
+          },
+          "options": [
+            {
+              "value": "good",
+              "label": {
+                "es": "Buen estado",
+                "en": "Good condition",
+                "pt": "Bom estado",
+                "fr": "Bon état",
+                "de": "Guter Zustand",
+                "uk": "Добрий стан",
+                "ru": "Хорошее состояние"
+              }
+            },
+            {
+              "value": "renovated",
+              "label": {
+                "es": "Reformado",
+                "en": "Renovated",
+                "pt": "Renovado",
+                "fr": "Rénové",
+                "de": "Renoviert",
+                "uk": "Після ремонту",
+                "ru": "После ремонта"
+              }
+            },
+            {
+              "value": "to_renovate",
+              "label": {
+                "es": "A reformar",
+                "en": "Needs renovation",
+                "pt": "Para remodelar",
+                "fr": "À rénover",
+                "de": "Renovierungsbedürftig",
+                "uk": "Потребує ремонту",
+                "ru": "Требует ремонта"
+              }
+            }
+          ]
+        },
+        {
+          "key": "energy_class",
+          "type": "enum",
+          "facet_order": 14,
+          "label": {
+            "es": "Certificado energético",
+            "en": "Energy rating",
+            "pt": "Certificado energético",
+            "fr": "Classe énergétique",
+            "de": "Energieklasse",
+            "uk": "Енергоклас",
+            "ru": "Энергокласс"
+          },
+          "options": [
+            {
+              "value": "a",
+              "label": {
+                "es": "A",
+                "en": "A",
+                "pt": "A",
+                "fr": "A",
+                "de": "A",
+                "uk": "A",
+                "ru": "A"
+              }
+            },
+            {
+              "value": "b",
+              "label": {
+                "es": "B",
+                "en": "B",
+                "pt": "B",
+                "fr": "B",
+                "de": "B",
+                "uk": "B",
+                "ru": "B"
+              }
+            },
+            {
+              "value": "c",
+              "label": {
+                "es": "C",
+                "en": "C",
+                "pt": "C",
+                "fr": "C",
+                "de": "C",
+                "uk": "C",
+                "ru": "C"
+              }
+            },
+            {
+              "value": "d",
+              "label": {
+                "es": "D",
+                "en": "D",
+                "pt": "D",
+                "fr": "D",
+                "de": "D",
+                "uk": "D",
+                "ru": "D"
+              }
+            },
+            {
+              "value": "e",
+              "label": {
+                "es": "E",
+                "en": "E",
+                "pt": "E",
+                "fr": "E",
+                "de": "E",
+                "uk": "E",
+                "ru": "E"
+              }
+            },
+            {
+              "value": "f",
+              "label": {
+                "es": "F",
+                "en": "F",
+                "pt": "F",
+                "fr": "F",
+                "de": "F",
+                "uk": "F",
+                "ru": "F"
+              }
+            },
+            {
+              "value": "g",
+              "label": {
+                "es": "G",
+                "en": "G",
+                "pt": "G",
+                "fr": "G",
+                "de": "G",
+                "uk": "G",
+                "ru": "G"
+              }
+            },
+            {
+              "value": "in_progress",
+              "label": {
+                "es": "En trámite",
+                "en": "Pending",
+                "pt": "Em curso",
+                "fr": "En cours",
+                "de": "In Bearbeitung",
+                "uk": "Оформлюється",
+                "ru": "Оформляется"
+              }
+            },
+            {
+              "value": "exempt",
+              "label": {
+                "es": "Exento",
+                "en": "Exempt",
+                "pt": "Isento",
+                "fr": "Exempté",
+                "de": "Befreit",
+                "uk": "Не потрібен",
+                "ru": "Не требуется"
+              }
+            }
+          ]
         }
       ],
       "categories": [
