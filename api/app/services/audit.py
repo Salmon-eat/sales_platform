@@ -18,7 +18,7 @@ from pydantic import BaseModel
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.db import SessionLocal
+from app.core.db import AuditSessionLocal
 from app.models.audit import AuditEntry
 from app.models.user import User
 from app.schemas.audit import AuditEntryOut
@@ -143,7 +143,7 @@ async def journal(request: Request, status: int, body: bytes, sessions: SessionF
     if entry is None:
         return True
     try:
-        async with (sessions or SessionLocal)() as session:
+        async with (sessions or AuditSessionLocal)() as session:
             session.add(entry)
             await session.commit()
     except Exception:

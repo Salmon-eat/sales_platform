@@ -10,7 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from app.api.router import api_router
 from app.core import ratelimit
 from app.core.config import settings
-from app.core.db import engine
+from app.core.db import audit_engine, engine
 from app.core.redis import redis
 from app.services import audit
 
@@ -25,6 +25,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     yield
     await redis.aclose()
     await engine.dispose()
+    await audit_engine.dispose()
 
 
 CallNext = Callable[[Request], Awaitable[Response]]
