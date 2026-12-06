@@ -46,6 +46,10 @@ export async function adminFetch<T>(
     if (error instanceof ApiError && error.status === 401) {
       redirect("/admin/login");
     }
+    // a moderator opened a screen of the wider team: back to the start, which knows where they belong
+    if (error instanceof ApiError && error.status === 403 && error.detail === "Staff only") {
+      redirect("/admin");
+    }
     throw error;
   }
 }

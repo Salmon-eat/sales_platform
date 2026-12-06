@@ -4,6 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 
+import { type AdminArea, canOpen } from "@/lib/admin-roles";
+import type { UserRole } from "@/lib/types";
+
 type Key =
   | "dashboard"
   | "applications"
@@ -17,28 +20,25 @@ type Key =
   | "links"
   | "searchWords"
   | "users";
-type Item = { href: string; label: Key; also?: string[] };
+type Item = { href: string; label: Key; area: AdminArea; also?: string[] };
 
-// admin spec §2: admin-only items go at the bottom and are hidden from managers.
-// Candidates, employers and content are added here together with their screens.
-const STAFF: Item[] = [
-  { href: "/admin", label: "dashboard" },
-  { href: "/admin/applications", label: "applications" },
-  { href: "/admin/employer-requests", label: "employerRequests" },
-  { href: "/admin/moderation", label: "moderation" },
-  { href: "/admin/reports", label: "reports" },
-  { href: "/admin/reviews", label: "reviews" },
-  { href: "/admin/listings", label: "listings" },
-  { href: "/admin/orders", label: "orders" },
-  { href: "/admin/posts", label: "posts" },
-  { href: "/admin/links", label: "links" },
-  { href: "/admin/search-words", label: "searchWords" },
-];
-const ADMIN: Item[] = [
-  { href: "/admin/users", label: "users" },
+// admin spec §2: admin-only items go at the bottom; each role sees only what it can open.
+const ITEMS: Item[] = [
+  { href: "/admin", label: "dashboard", area: "staff" },
+  { href: "/admin/applications", label: "applications", area: "staff" },
+  { href: "/admin/employer-requests", label: "employerRequests", area: "staff" },
+  { href: "/admin/moderation", label: "moderation", area: "team" },
+  { href: "/admin/reports", label: "reports", area: "team" },
+  { href: "/admin/reviews", label: "reviews", area: "team" },
+  { href: "/admin/listings", label: "listings", area: "staff" },
+  { href: "/admin/orders", label: "orders", area: "staff" },
+  { href: "/admin/posts", label: "posts", area: "staff" },
+  { href: "/admin/links", label: "links", area: "staff" },
+  { href: "/admin/search-words", label: "searchWords", area: "staff" },
+  { href: "/admin/users", label: "users", area: "admin" },
 ];
 
-export function AdminNav({ isAdmin }: { isAdmin: boolean }) {
+export function AdminNav({ role }: { role: UserRole }) {
   const t = useTranslations("admin.shell");
   const pathname = usePathname();
   const active = (item: Item) =>
@@ -57,8 +57,7 @@ export function AdminNav({ isAdmin }: { isAdmin: boolean }) {
 
   return (
     <nav className="admin-nav" aria-label={t("nav")}>
-      {STAFF.map(render)}
-      {isAdmin && ADMIN.map(render)}
+      {ITEMS.filter((item) => canOpen(role, item.area)).map(render)}
     </nav>
   );
 }

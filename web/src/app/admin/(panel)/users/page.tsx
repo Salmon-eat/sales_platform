@@ -21,7 +21,7 @@ export default async function UsersPage({ searchParams }: Props) {
     timeZone: "Europe/Madrid",
   });
   const errorText = ERRORS.find((e) => e === error);
-  const roles = ["manager", "admin"] as const;
+  const roles = ["moderator", "manager", "admin"] as const;
 
   return (
     <>

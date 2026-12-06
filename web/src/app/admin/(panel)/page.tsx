@@ -1,7 +1,9 @@
-﻿import { AlertTriangle, Lightbulb, TrendingUp } from "lucide-react";
+import { AlertTriangle, Lightbulb, TrendingUp } from "lucide-react";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
 import { adminT, getAdminLocale } from "@/lib/admin-locale";
+import { canOpen, MODERATOR_HOME } from "@/lib/admin-roles";
 import { adminFetch, getCurrentUser } from "@/lib/auth";
 import type { AdminDashboard } from "@/lib/types";
 
@@ -32,7 +34,9 @@ type Insight = { tone: "warn" | "tip" | "good"; text: string; href?: string };
 export default async function AdminDashboardPage({ searchParams }: Props) {
   const { days: raw } = await searchParams;
   const days = PERIODS.find((p) => String(p) === raw) ?? 7;
-  const [d, user] = await Promise.all([adminFetch<AdminDashboard>(`/admin/dashboard?days=${days}`), getCurrentUser()]);
+  const user = await getCurrentUser();
+  if (user && !canOpen(user.role, "staff")) redirect(MODERATOR_HOME);
+  const d = await adminFetch<AdminDashboard>(`/admin/dashboard?days=${days}`);
   const isAdmin = user?.role === "admin";
 
   const t = await adminT("dashboard");

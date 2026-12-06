@@ -2,7 +2,7 @@
 
 import type { Locale } from "@/i18n/routing";
 
-export type UserRole = "user" | "manager" | "admin";
+export type UserRole = "user" | "moderator" | "manager" | "admin";
 
 export type User = {
   id: number;

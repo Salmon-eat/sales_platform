@@ -20,7 +20,7 @@ export default async function AdminPanelLayout({ children }: { children: ReactNo
         <span className="logo logo--dark">
           bazar<span>cito</span>
         </span>
-        <AdminNav isAdmin={user.role === "admin"} />
+        <AdminNav role={user.role} />
         <AdminLocaleSwitch />
         <div className="admin-user">
           {user.avatar && <img src={user.avatar} alt="" width={32} height={32} referrerPolicy="no-referrer" />}
