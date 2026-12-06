@@ -7,6 +7,7 @@ from app.models.base import Base
 
 # what a stop word points at; the admin shows each group under its own name in the moderation queue
 STOP_WORD_GROUPS = ("papers", "drugs", "weapons", "adult", "money")
+MAX_WORD = 80
 
 
 class StopWord(Base):
@@ -24,6 +25,6 @@ class StopWord(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     group: Mapped[str] = mapped_column("word_group", String(20))
-    word: Mapped[str] = mapped_column(String(80), unique=True)
+    word: Mapped[str] = mapped_column(String(MAX_WORD), unique=True)
     added_by: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

@@ -6,9 +6,8 @@ import { adminFetch } from "@/lib/auth";
 import { addStopWord, removeStopWord } from "../../stop-words-actions";
 
 type StopWord = { id: number; group: string; word: string; created_at: string };
-
-// the same groups as the API's STOP_WORD_GROUPS; their names are the moderation queue's flag names
-const GROUPS = ["papers", "drugs", "weapons", "adult", "money"] as const;
+// the API sends every group, empty ones included; their names are the moderation queue's flag names
+type StopWords = { groups: string[]; words: StopWord[] };
 
 /** Words that put an ad in front of a moderator with a warning. They never reject an ad by themselves. */
 export default async function StopWordsPage({
@@ -19,7 +18,7 @@ export default async function StopWordsPage({
   const { ok, error } = await searchParams;
   const t = await adminT("stopWords");
   const tm = await adminT("moderation");
-  const words = await adminFetch<StopWord[]>("/admin/stop-words");
+  const { groups, words } = await adminFetch<StopWords>("/admin/stop-words");
   const groupName = (group: string) => tm(`flag_stop_${group}` as "flag_stop_money");
 
   return (
@@ -38,8 +37,8 @@ export default async function StopWordsPage({
       <form action={addStopWord} className="panel field-row">
         <label className="field">
           <span>{t("group")}</span>
-          <select name="group" defaultValue="money">
-            {GROUPS.map((group) => (
+          <select name="group">
+            {groups.map((group) => (
               <option key={group} value={group}>
                 {groupName(group)}
               </option>
@@ -57,7 +56,7 @@ export default async function StopWordsPage({
         </div>
       </form>
 
-      {GROUPS.map((group) => {
+      {groups.map((group) => {
         const inGroup = words.filter((word) => word.group === group);
         return (
           <div key={group}>

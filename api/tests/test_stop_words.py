@@ -35,5 +35,10 @@ async def test_the_starting_list_came_over_from_the_code(db):
 
 async def test_an_unknown_group_or_an_empty_word_is_refused(api, login):
     manager = await login.headers(await login.user(UserRole.MANAGER))
-    for body in ({"group": "politics", "word": "algo"}, {"group": "money", "word": "!!"}):
+    # "İ" grows to two characters when lowercased, so 41 of them no longer fit once normalized
+    for body in (
+        {"group": "politics", "word": "algo"},
+        {"group": "money", "word": "!!"},
+        {"group": "money", "word": "İ" * 41},
+    ):
         assert (await api.post("/v1/admin/stop-words", json=body, headers=manager)).status_code == 422

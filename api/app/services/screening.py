@@ -59,10 +59,11 @@ def check_text(title: str, description: str, words_by_group: Mapping[str, Iterab
         flags.append("contact_in_text")
     if LINK.search(title):
         flags.append("link_in_title")
-    haystack = f" {normalize_word(body)} "
+    # each field on its own, so a phrase never matches across the end of the title and the description
+    fields = [f" {normalize_word(field)} " for field in (title, description)]
     for group, words in words_by_group.items():
         # stems: "предоплат" (prepayment) catches both "предоплата" and "предоплату"
-        if any(word in haystack for word in words):
+        if any(word in field for field in fields for word in words):
             flags.append(f"stop_word:{group}")
     return flags
 

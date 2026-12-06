@@ -13,6 +13,7 @@ from sqlalchemy.dialects.postgresql import insert
 
 from app.api.deps import SessionDep, require_staff
 from app.models import STOP_WORD_GROUPS, StopWord, User
+from app.models.screening import MAX_WORD
 from app.services.screening import normalize_word
 
 router = APIRouter(prefix="/admin/stop-words", tags=["admin: stop words"])
@@ -23,7 +24,7 @@ StopWordGroup = Literal[STOP_WORD_GROUPS]  # type: ignore[valid-type]
 
 class StopWordIn(BaseModel):
     group: StopWordGroup
-    word: str = Field(min_length=2, max_length=80)
+    word: str = Field(min_length=2, max_length=MAX_WORD)
 
 
 class StopWordOut(BaseModel):
@@ -33,16 +34,24 @@ class StopWordOut(BaseModel):
     created_at: datetime
 
 
-@router.get("", response_model=list[StopWordOut])
-async def list_words(session: SessionDep, user: Staff) -> list[StopWord]:
-    return list(await session.scalars(select(StopWord).order_by(StopWord.group, StopWord.word)))
+class StopWordsOut(BaseModel):
+    # every group, so the admin shows empty ones too and never keeps its own copy of the list
+    groups: list[str]
+    words: list[StopWordOut]
+
+
+@router.get("", response_model=StopWordsOut)
+async def list_words(session: SessionDep, user: Staff) -> dict:
+    words = await session.scalars(select(StopWord).order_by(StopWord.group, StopWord.word))
+    return {"groups": list(STOP_WORD_GROUPS), "words": list(words)}
 
 
 @router.post("", response_model=StopWordOut, status_code=status.HTTP_201_CREATED)
 async def add_word(body: StopWordIn, session: SessionDep, user: Staff) -> StopWord:
+    # normalizing can shorten a word (punctuation) or lengthen it (lowercase of some letters)
     word = normalize_word(body.word)
-    if len(word) < 2:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "too_short")
+    if not 2 <= len(word) <= MAX_WORD:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "length")
     added = await session.scalar(
         insert(StopWord)
         .values(group=body.group, word=word, added_by=user.id)

@@ -43,3 +43,7 @@ def test_punctuation_does_not_hide_a_stop_word() -> None:
 
 def test_a_price_is_not_a_phone_number() -> None:
     assert check_text("Велосипед", "Продам за 250 євро, стан гарний, зимою не користувався") == []
+
+
+def test_a_phrase_does_not_match_across_the_title_and_the_description() -> None:
+    assert check_text("Juego de cartas de dinero", "Rápido de aprender, para toda la familia") == []
