@@ -1,11 +1,11 @@
 from datetime import date, datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, EmailStr, Field, field_validator
+from pydantic import BaseModel, EmailStr, Field, field_validator, model_validator
 
 from app.schemas.application import Messenger, normalize_phone
 from app.schemas.common import Lang
-from app.schemas.listing import ListingCard, LocationBrief
+from app.schemas.listing import Contract, ListingCard, LocationBrief, SalaryPeriod
 
 
 class NamedSlug(BaseModel):
@@ -140,7 +140,16 @@ class EmployerRequestIn(BaseModel):
     phone: str = Field(min_length=6, max_length=30)
     email: EmailStr | None = None
     messenger: Messenger = "phone"
-    text: str = Field(min_length=10, max_length=3000)
+    # what the company needs (PRO-004): profession from the Empleo catalogue, how many, where
+    category_id: int
+    headcount: int = Field(ge=1, le=500)
+    province_id: int
+    salary_amount: int | None = Field(None, ge=0, le=1_000_000, description="gross")
+    salary_period: SalaryPeriod | None = None
+    contract: Contract | None = None
+    start_on: date | None = None
+    requirements: str = Field("", max_length=2000, description="experience, skills, languages, licences")
+    text: str = Field("", max_length=3000, description="anything else")
     lang: Lang
     consent: bool
     website: str | None = Field(
@@ -159,3 +168,15 @@ class EmployerRequestIn(BaseModel):
         if not value:
             raise ValueError("consent is required")
         return value
+
+    @field_validator("requirements", "text")
+    @classmethod
+    def _strip(cls, value: str) -> str:
+        return value.strip()
+
+    @model_validator(mode="after")
+    def _salary_has_a_period(self) -> "EmployerRequestIn":
+        # "1 800" means nothing without "a month" or "an hour"
+        if self.salary_amount is not None and self.salary_period is None:
+            raise ValueError("salary_period is required with salary_amount")
+        return self

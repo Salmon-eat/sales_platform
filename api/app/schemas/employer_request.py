@@ -23,6 +23,15 @@ class AdminEmployerRequest(BaseModel):
     phone: str
     email: str | None
     messenger: Messenger
+    category_id: int | None
+    profession: str | None
+    headcount: int | None
+    province: str | None
+    salary_amount: int | None
+    salary_period: str | None
+    contract: str | None
+    start_on: date | None
+    requirements: str
     text: str
     lang: str
     status: RequestStatus

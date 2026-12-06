@@ -33,6 +33,14 @@ async def popular(
     return [LocationRef(id=r.id, level=r.level, slug=r.slug, name=tr(r.names, lang)) for r in rows]
 
 
+@router.get("/provinces", response_model=list[LocationRef])
+async def provinces(session: SessionDep, lang: Lang = "es") -> list[LocationRef]:
+    """All provinces, by name in the visitor's language: forms that ask "where" at province level."""
+    rows = await session.scalars(select(Location).where(Location.level == "provincia"))
+    found = [LocationRef(id=r.id, level=r.level, slug=r.slug, name=tr(r.names, lang)) for r in rows]
+    return sorted(found, key=lambda place: place.name)
+
+
 @router.get("/postal/{code}", response_model=list[PostalPlace])
 async def by_postal_code(
     code: Annotated[str, Path(pattern=r"^[0-9]{5}$")],

@@ -1,7 +1,7 @@
 from datetime import date, datetime
 from typing import Any
 
-from sqlalchemy import Date, DateTime, ForeignKey, String, Text, func
+from sqlalchemy import CheckConstraint, Date, DateTime, ForeignKey, SmallInteger, String, Text, func
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -47,6 +47,7 @@ class ContentBlock(Base):
 
 class EmployerRequest(TimestampMixin, Base):
     __tablename__ = "employer_requests"
+    __table_args__ = (CheckConstraint("headcount BETWEEN 1 AND 500", name="headcount_range"),)
 
     id: Mapped[int] = mapped_column(primary_key=True)
     company: Mapped[str] = mapped_column(String(200))
@@ -67,3 +68,16 @@ class EmployerRequest(TimestampMixin, Base):
     staff_note: Mapped[str | None] = mapped_column(Text)
     # set once the team has been told by email; empty means the letter has not gone out yet
     staff_notified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+    # what the company needs, in fields the team can sort by (PRO-004). Empty on requests sent before
+    # the form had them. The profession comes from the Empleo catalogue, the same list vacancies use.
+    category_id: Mapped[int | None] = mapped_column(
+        ForeignKey("categories.id", ondelete="SET NULL"), index=True
+    )
+    headcount: Mapped[int | None] = mapped_column(SmallInteger)
+    province_id: Mapped[int | None] = mapped_column(ForeignKey("locations.id", ondelete="SET NULL"))
+    salary_amount: Mapped[int | None]
+    salary_period: Mapped[str | None] = mapped_column(String(10))
+    contract: Mapped[str | None] = mapped_column(String(20))
+    start_on: Mapped[date | None] = mapped_column(Date)
+    requirements: Mapped[str] = mapped_column(Text, default="", server_default="")

@@ -15,12 +15,15 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
-from app.models import User
+from app.models import Category, Location, Section, User
 from app.models.application import OPEN_STATUSES
 from app.models.enums import STAFF_ROLES
+from app.models.i18n import tr
 from app.models.pages import EmployerRequest
 from app.schemas.common import Page
 from app.schemas.employer_request import AdminEmployerRequest, AdminEmployerRequestUpdate, StaffMember
+from app.schemas.pages import EmployerRequestIn
+from app.search.params import JOBS_SECTION
 from app.services.notify import deliver
 
 log = logging.getLogger("bazarcito.employer_requests")
@@ -46,11 +49,47 @@ def notice_failed(row: EmployerRequest, now: datetime) -> bool:
     return row.staff_notified_at is None and row.created_at < now - NOTICE_GRACE
 
 
+async def check_needs(session: AsyncSession, body: EmployerRequestIn) -> None:
+    """The profession must be one of the Empleo catalogue, the province a real one: the team sorts and
+    matches requests by them, so free values are refused."""
+    section_key = await session.scalar(
+        select(Section.key)
+        .join(Category, Category.section_id == Section.id)
+        .where(Category.id == body.category_id, Category.is_enabled)
+    )
+    if section_key != JOBS_SECTION:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "category")
+    province = await session.get(Location, body.province_id)
+    if province is None or province.level != "provincia":
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "province")
+
+
+class _Names:
+    """Profession and province names for a page of requests, in the admin's language, in two queries."""
+
+    def __init__(self, professions: dict[int, str], provinces: dict[int, str]) -> None:
+        self.professions = professions
+        self.provinces = provinces
+
+    @classmethod
+    async def load(cls, session: AsyncSession, rows: list[EmployerRequest], lang: str) -> "_Names":
+        category_ids = {r.category_id for r in rows if r.category_id}
+        province_ids = {r.province_id for r in rows if r.province_id}
+        categories = await session.scalars(select(Category).where(Category.id.in_(category_ids)))
+        provinces = await session.scalars(select(Location).where(Location.id.in_(province_ids)))
+        return cls(
+            {c.id: tr(c.name, lang) for c in categories},
+            {p.id: tr(p.names, lang) for p in provinces},
+        )
+
+
 def _member(user: User | None) -> StaffMember | None:
     return StaffMember(id=user.id, name=user.name, email=user.email) if user else None
 
 
-def _out(row: EmployerRequest, assignee: User | None, today: date, now: datetime) -> AdminEmployerRequest:
+def _out(
+    row: EmployerRequest, assignee: User | None, names: _Names, today: date, now: datetime
+) -> AdminEmployerRequest:
     return AdminEmployerRequest(
         id=row.id,
         company=row.company,
@@ -58,6 +97,15 @@ def _out(row: EmployerRequest, assignee: User | None, today: date, now: datetime
         phone=row.phone,
         email=row.email,
         messenger=row.messenger,
+        category_id=row.category_id,
+        profession=names.professions.get(row.category_id) if row.category_id else None,
+        headcount=row.headcount,
+        province=names.provinces.get(row.province_id) if row.province_id else None,
+        salary_amount=row.salary_amount,
+        salary_period=row.salary_period,
+        contract=row.contract,
+        start_on=row.start_on,
+        requirements=row.requirements,
         text=row.text,
         lang=row.lang,
         status=row.status,
@@ -86,6 +134,8 @@ async def list_requests(
     status_: str | None,
     due: bool,
     assignee_id: int | None,
+    category_id: int | None,
+    lang: str,
     page: int,
     per_page: int,
 ) -> Page[AdminEmployerRequest]:
@@ -101,6 +151,8 @@ async def list_requests(
         ]
     if assignee_id is not None:
         conds.append(EmployerRequest.assignee_id == assignee_id)
+    if category_id is not None:
+        conds.append(EmployerRequest.category_id == category_id)
     total = await session.scalar(select(func.count()).select_from(EmployerRequest).where(*conds)) or 0
     rows = list(
         await session.scalars(
@@ -113,7 +165,8 @@ async def list_requests(
     )
     staff = await _staff_by_id(session, {r.assignee_id for r in rows if r.assignee_id})
     now = datetime.now(UTC)
-    items = [_out(r, staff.get(r.assignee_id) if r.assignee_id else None, today, now) for r in rows]
+    names = await _Names.load(session, rows, lang)
+    items = [_out(r, staff.get(r.assignee_id) if r.assignee_id else None, names, today, now) for r in rows]
     return Page(items=items, total=total, page=page, per_page=per_page)
 
 
@@ -124,10 +177,10 @@ async def _get(session: AsyncSession, request_id: int) -> EmployerRequest:
     return row
 
 
-async def get_request(session: AsyncSession, request_id: int) -> AdminEmployerRequest:
+async def get_request(session: AsyncSession, request_id: int, lang: str) -> AdminEmployerRequest:
     row = await _get(session, request_id)
     assignee = await session.get(User, row.assignee_id) if row.assignee_id else None
-    return _out(row, assignee, team_today(), datetime.now(UTC))
+    return _out(row, assignee, await _Names.load(session, [row], lang), team_today(), datetime.now(UTC))
 
 
 async def staff_members(session: AsyncSession) -> list[StaffMember]:
@@ -139,7 +192,7 @@ async def staff_members(session: AsyncSession) -> list[StaffMember]:
 
 
 async def update_request(
-    session: AsyncSession, request_id: int, body: AdminEmployerRequestUpdate
+    session: AsyncSession, request_id: int, body: AdminEmployerRequestUpdate, lang: str
 ) -> AdminEmployerRequest:
     row = await _get(session, request_id)
     sent = body.model_fields_set
@@ -158,7 +211,7 @@ async def update_request(
         row.staff_note = note or None
     await session.commit()
     await session.refresh(row)
-    return await get_request(session, request_id)
+    return await get_request(session, request_id, lang)
 
 
 # ---------- telling the team ----------

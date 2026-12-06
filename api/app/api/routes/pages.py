@@ -28,7 +28,7 @@ from app.schemas.pages import (
 from app.seo.listing_page import build_listing_detail, get_public_listing, listing_state
 from app.seo.paths import FEATURES, LANGS, list_path, listing_path
 from app.seo.resolver import resolve_path
-from app.services import antibot
+from app.services import antibot, employer_requests
 
 router = APIRouter(tags=["pages"])
 
@@ -230,6 +230,7 @@ async def employer_request(
         antibot.log.info("honeypot: employer request from %s dropped", ip)
         return {"id": 0}
     await antibot.require_human(body.captcha, ip)
+    await employer_requests.check_needs(session, body)
     if ip:
         try:
             key = f"rl:employer:{ip}"

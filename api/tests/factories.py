@@ -5,6 +5,7 @@ Each helper fills only what the schema requires, so a test states exactly what i
 from datetime import UTC, datetime
 from typing import Any
 
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import (
@@ -15,12 +16,14 @@ from app.models import (
     ConversationMessage,
     Listing,
     ListingTranslation,
+    Location,
     Order,
     SavedSearch,
     Section,
     User,
 )
 from app.models.i18n import LANGS
+from app.search.params import JOBS_SECTION
 
 
 def everywhere(text: str) -> dict[str, str]:
@@ -54,6 +57,24 @@ class Make:
                 Category(section_id=section.id, slug=everywhere(f"test-thing-{n}"), name=everywhere("Thing"))
             )
         return self._category
+
+    async def profession(self) -> Category:
+        """A profession in the jobs section (the section itself is made if the database has none)."""
+        n = self._next()
+        section = await self.db.scalar(select(Section).where(Section.key == JOBS_SECTION))
+        if section is None:
+            section = await self._add(
+                Section(key=JOBS_SECTION, slug=everywhere(JOBS_SECTION), name=everywhere("Empleo"))
+            )
+        return await self._add(
+            Category(section_id=section.id, slug=everywhere(f"test-job-{n}"), name=everywhere(f"Driver {n}"))
+        )
+
+    async def province(self) -> Location:
+        n = self._next()
+        return await self._add(
+            Location(level="provincia", slug=f"test-province-{n}", names=everywhere(f"Province {n}"))
+        )
 
     async def listing(self, owner: User | None, status: str = "active", **fields: Any) -> Listing:
         category = await self.category()
