@@ -19,12 +19,11 @@ from app.models import (
     Section,
     User,
 )
-
-# the database insists on a name and a slug in every language of the original four
-LANGS = ("es", "en", "uk", "ru")
+from app.models.i18n import LANGS
 
 
 def everywhere(text: str) -> dict[str, str]:
+    """The same text in every site language: the database and the address builder need them all."""
     return dict.fromkeys(LANGS, text)
 
 
