@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, Request, Response
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.api.router import api_router
@@ -22,7 +23,6 @@ action_log = logging.getLogger("bazarcito.actions")
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     yield
-    await audit.drain()
     await redis.aclose()
     await engine.dispose()
 
@@ -48,7 +48,12 @@ async def log_admin_actions(request: Request, call_next: CallNext) -> Response:
             response.status_code,
         )
     # tests point the journal at their own session; the app opens a fresh one per entry
-    audit.journal(request, response.status_code, body, getattr(request.app.state, "audit_sessions", None))
+    sessions = getattr(request.app.state, "audit_sessions", None)
+    written = await audit.journal(request, response.status_code, body, sessions)
+    if not written and request.method == "GET" and response.status_code < 400:
+        # a candidate's data is not shown unless the look is on record; a change cannot be taken
+        # back here, so for those the loud server log is what is left
+        return JSONResponse({"detail": "audit_unavailable"}, status_code=503)
     return response
 
 

@@ -1,12 +1,15 @@
 """The staff action journal: what is recorded, what is never recorded, who may read it, and that the
 database refuses to rewrite it."""
 
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy import delete, select, text, update
 from sqlalchemy.exc import DBAPIError
 
+from app.main import app as api_app
 from app.models import AuditEntry, EmployerRequest, UserRole
 from app.services import audit
 
@@ -153,6 +156,28 @@ async def test_looking_at_candidates_is_journalled_other_lists_are_not(api, db, 
         ("GET", "/admin/applications", {}),
         ("GET", "/admin/applications/{application_id}", {"application_id": 999999}),
     ]
+
+
+@asynccontextmanager
+async def broken_journal() -> AsyncIterator[None]:
+    raise ConnectionError("journal database is down")
+    yield
+
+
+async def test_candidates_are_not_shown_when_the_look_cannot_be_journalled(api, db, login):
+    manager = await login.user(UserRole.MANAGER)
+    headers = await login.headers(manager)
+    request = await make_request(db)
+    api_app.state.audit_sessions = broken_journal
+
+    assert (await api.get("/v1/admin/applications", headers=headers)).status_code == 503
+    # a change has already happened by then; its answer is kept and the failure goes to the log
+    response = await api.patch(
+        f"/v1/admin/employer-requests/{request.id}", json={"status": "in_progress"}, headers=headers
+    )
+    assert response.status_code == 200
+    # lists outside the journal are not affected
+    assert (await api.get("/v1/admin/employer-requests", headers=headers)).status_code == 200
 
 
 async def test_nobody_signed_in_leaves_no_entry(api, db):

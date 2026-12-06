@@ -2,9 +2,11 @@
 
 Every change made through the admin is recorded, and so is opening a candidate's personal data or CV
 file: in PRO, who looked at a CV matters as much as who changed something. Only signed-in staff are
-recorded; anonymous noise against /admin stays in the plain server log."""
+recorded; anonymous noise against /admin stays in the plain server log.
 
-import asyncio
+The row is written before the answer is sent, so a look at a candidate's data is never shown without
+being on record (app.main turns that answer into a 503 instead)."""
+
 import json
 import logging
 import re
@@ -45,15 +47,8 @@ SENSITIVE_READS = frozenset(
 MAX_FIELDS = 40
 MAX_BODY = 64 * 1024  # admin forms are small; bigger or unsized bodies are not read for the journal
 PATH_ID = re.compile(r"[0-9]{1,18}")
-# staff traffic is small; these only matter when the database is slow or down
-WRITERS = 2
-MAX_PENDING = 500
 
 SessionFactory = Callable[[], AbstractAsyncContextManager[AsyncSession]]
-
-# entries being written; kept so the tasks are not garbage-collected and can be awaited on shutdown
-_pending: set[asyncio.Task[None]] = set()
-_writers = asyncio.Semaphore(WRITERS)
 
 
 def is_audited(method: str, route: str) -> bool:
@@ -119,31 +114,41 @@ async def readable_body(request: Request) -> bytes:
     return await request.body()
 
 
-def journal(request: Request, status: int, body: bytes, sessions: SessionFactory | None = None) -> None:
-    """Queues the entry for a request that is done. Never raises: a journal problem is logged and the
-    staff member still gets the answer their request produced."""
+def entry_for(request: Request, status: int, body: bytes) -> AuditEntry | None:
+    """The journal row for a finished request, or None when the request is not journalled."""
+    actor_id = getattr(request.state, "user_id", None)
+    route = request.scope.get("route")
+    path = declared_route(route)
+    if actor_id is None or not is_audited(request.method, path):
+        return None
+    return AuditEntry(
+        actor_id=actor_id,
+        method=request.method,
+        route=path[:200],
+        area=area_of(path),
+        target=target_of(request.path_params),
+        fields=field_names(body, schema_fields(route)),
+        status=status,
+    )
+
+
+async def journal(request: Request, status: int, body: bytes, sessions: SessionFactory | None = None) -> bool:
+    """Writes the entry before the answer leaves, in a session of its own. Returns False when a
+    journalled request could not be written; the caller decides what the staff member gets then."""
     try:
-        actor_id = getattr(request.state, "user_id", None)
-        route = request.scope.get("route")
-        path = declared_route(route)
-        if actor_id is None or not is_audited(request.method, path):
-            return
-        entry = AuditEntry(
-            actor_id=actor_id,
-            method=request.method,
-            route=path[:200],
-            area=area_of(path),
-            target=target_of(request.path_params),
-            fields=field_names(body, schema_fields(route)),
-            status=status,
-        )
+        entry = entry_for(request, status, body)
     except Exception:
         log.exception("audit entry not prepared: %s %s", request.method, request.url.path)
-        return
-    if len(_pending) >= MAX_PENDING:
-        # the database is not keeping up: the entry goes to the server log instead of being dropped
-        log.error(
-            "audit backlog full, entry logged only: actor=%s %s %s target=%s fields=%s status=%s",
+        return False
+    if entry is None:
+        return True
+    try:
+        async with (sessions or SessionLocal)() as session:
+            session.add(entry)
+            await session.commit()
+    except Exception:
+        log.exception(
+            "audit entry not written: actor=%s %s %s target=%s fields=%s status=%s",
             entry.actor_id,
             entry.method,
             entry.route,
@@ -151,28 +156,8 @@ def journal(request: Request, status: int, body: bytes, sessions: SessionFactory
             entry.fields,
             entry.status,
         )
-        return
-    # written after the response, so a request never waits for a second database connection
-    task = asyncio.create_task(record(entry, sessions or SessionLocal))
-    _pending.add(task)
-    task.add_done_callback(_pending.discard)
-
-
-async def drain() -> None:
-    """Waits for the entries still being written (shutdown, tests)."""
-    while _pending:
-        await asyncio.gather(*list(_pending))
-
-
-async def record(entry: AuditEntry, sessions: SessionFactory = SessionLocal) -> None:
-    """Writes one row in a session of its own. A failure is logged loudly; the change it describes
-    has already happened and stays."""
-    try:
-        async with _writers, sessions() as session:
-            session.add(entry)
-            await session.commit()
-    except Exception:
-        log.exception("audit entry not written: actor=%s %s %s", entry.actor_id, entry.method, entry.route)
+        return False
+    return True
 
 
 async def entries(
