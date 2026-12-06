@@ -23,7 +23,8 @@ export default async function PeoplePage({ searchParams }: { searchParams: Promi
   const locale = await getAdminLocale();
   const state = STATES.find((s) => s === params.state) ?? "all";
   const page = Math.min(MAX_PAGE, Math.max(1, Math.floor(Number(params.page)) || 1));
-  const q = (params.q ?? "").slice(0, MAX_QUERY);
+  // by characters, as the API counts them, so an emoji is never cut in half
+  const q = Array.from(params.q ?? "").slice(0, MAX_QUERY).join("");
   const query = (extra: Record<string, string | undefined>) => {
     const qs = new URLSearchParams();
     for (const [key, value] of Object.entries({ q, state, ...extra })) {
