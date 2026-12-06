@@ -1,0 +1,14 @@
+{
+  "title": "Palabras de alerta",
+  "subtitle": "Palabras que envían un anuncio al moderador con un aviso. Por sí solas no rechazan nada. Los cambios se aplican al siguiente anuncio guardado.",
+  "total": "{count} palabras",
+  "group": "Grupo",
+  "word": "Palabra o raíz",
+  "wordHint": "p. ej. adelantad",
+  "add": "Añadir",
+  "remove": "Quitar «{word}»",
+  "empty": "No hay palabras en este grupo.",
+  "done": "Guardado",
+  "failed": "No se pudo. Inténtalo de nuevo.",
+  "exists": "Esa palabra ya está en la lista."
+}

@@ -20,6 +20,7 @@ import type reportsMessages from "./uk/reports.json";
 import type reviewsMessages from "./uk/reviews.json";
 import type searchWords from "./uk/searchWords.json";
 import type shell from "./uk/shell.json";
+import type stopWords from "./uk/stopWords.json";
 import type users from "./uk/users.json";
 
 export const ADMIN_NAMESPACES = [
@@ -39,6 +40,7 @@ export const ADMIN_NAMESPACES = [
   "dashboard",
   "links",
   "searchWords",
+  "stopWords",
 ] as const;
 
 export type AdminMessages = {
@@ -58,6 +60,7 @@ export type AdminMessages = {
   dashboard: typeof dashboard;
   links: typeof links;
   searchWords: typeof searchWords;
+  stopWords: typeof stopWords;
 };
 
 /** A site language the admin has no texts for (the site layout loads these too) gets the Spanish ones. */

@@ -1,0 +1,14 @@
+{
+  "title": "Stop words",
+  "subtitle": "Words that send an ad to the moderator with a warning. They never reject anything by themselves. Changes apply to the next ad saved.",
+  "total": "{count} words",
+  "group": "Group",
+  "word": "Word or stem",
+  "wordHint": "e.g. prepay",
+  "add": "Add",
+  "remove": "Remove “{word}”",
+  "empty": "No words in this group.",
+  "done": "Saved",
+  "failed": "That did not work. Try again.",
+  "exists": "That word is already on the list."
+}

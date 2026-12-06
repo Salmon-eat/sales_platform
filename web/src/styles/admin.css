@@ -1331,3 +1331,25 @@ a.admin-nav-item:hover {
   color: var(--text);
   font: inherit;
 }
+
+/* stop words: one small pill per word, with a remove cross */
+.stop-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+.stop-word {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 4px 3px 10px;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  font-size: 13px;
+}
+.stop-word form {
+  display: contents;
+}

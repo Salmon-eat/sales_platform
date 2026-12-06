@@ -18,5 +18,6 @@
   "reviews": "Reviews",
   "orders": "Orders",
   "posts": "Blog",
+  "stopWords": "Stop words",
   "searchWords": "Search words"
 }
