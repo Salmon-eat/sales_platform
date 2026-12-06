@@ -7,6 +7,7 @@ recorded; anonymous noise against /admin stays in the plain server log.
 The row is written before the answer is sent, so a look at a candidate's data is never shown without
 being on record (app.main turns that answer into a 503 instead)."""
 
+import asyncio
 import json
 import logging
 import re
@@ -47,6 +48,7 @@ SENSITIVE_READS = frozenset(
 MAX_FIELDS = 40
 MAX_BODY = 64 * 1024  # admin forms are small; bigger or unsized bodies are not read for the journal
 PATH_ID = re.compile(r"[0-9]{1,18}")
+WRITE_DEADLINE = 5  # seconds for taking a connection and committing one journal row
 
 SessionFactory = Callable[[], AbstractAsyncContextManager[AsyncSession]]
 
@@ -143,7 +145,8 @@ async def journal(request: Request, status: int, body: bytes, sessions: SessionF
     if entry is None:
         return True
     try:
-        async with (sessions or AuditSessionLocal)() as session:
+        # a stuck write must end in the error path below, not hold the answer for the proxy to drop
+        async with asyncio.timeout(WRITE_DEADLINE), (sessions or AuditSessionLocal)() as session:
             session.add(entry)
             await session.commit()
     except Exception:
