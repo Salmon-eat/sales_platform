@@ -1,10 +1,13 @@
 """What the two sides of a conversation send and see."""
 
 from datetime import datetime
+from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
 
-from app.models.chat import MAX_MESSAGE
+from app.models.chat import MAX_MESSAGE, MESSAGE_REPORT_REASONS
+
+MessageReportReason = Literal[MESSAGE_REPORT_REASONS]  # type: ignore[valid-type]
 
 
 class MessageIn(BaseModel):
@@ -48,7 +51,13 @@ class ChatItem(BaseModel):
 
 
 class ChatOut(ChatItem):
+    i_blocked: bool = Field(False, description="I blocked the other side; only I can lift it")
+    can_write: bool = Field(True, description="false while either side has blocked the other")
     messages: list[MessageOut]
+
+
+class MessageReportIn(BaseModel):
+    reason: MessageReportReason
 
 
 class ContactOut(BaseModel):

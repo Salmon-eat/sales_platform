@@ -15,13 +15,14 @@ from app.core.config import settings
 from app.models import Order, Resume
 from app.models.listing import MAX_PHOTOS
 from app.models.review import MAX_REPLY, MAX_REVIEW
-from app.schemas.chat import ChatItem, ChatOut, MessageIn, StartChatIn
+from app.schemas.chat import ChatItem, ChatOut, MessageIn, MessageReportIn, StartChatIn
 from app.schemas.common import Lang
 from app.schemas.company import CompanyActionIn, CompanyIn, MyCompanyOut
 from app.schemas.employer import CandidateOut, NoteIn, StatusIn
 from app.schemas.my import MyActionIn, MyListingIn, MyListingItem, MyListingOut, PhotoOrderIn, PhotoOut
 from app.schemas.resume import ApplyIn, ApplyOut, ResumeIn, ResumeOut
 from app.services import (
+    chat_safety,
     chats,
     companies,
     cv,
@@ -155,6 +156,26 @@ async def reply(
 async def hide_chat(chat_id: int, user: CurrentUser, session: SessionDep) -> None:
     """Out of my list; the other side keeps the conversation and can write again."""
     await chats.hide(session, await chats.get_own(session, user, chat_id), user)
+
+
+@router.post("/chats/{chat_id}/block", status_code=status.HTTP_204_NO_CONTENT)
+async def block_other_side(chat_id: int, user: CurrentUser, session: SessionDep) -> None:
+    """Neither side can write to the other any more, in this or any other conversation."""
+    await chat_safety.block(session, await chats.get_own(session, user, chat_id), user)
+
+
+@router.delete("/chats/{chat_id}/block", status_code=status.HTTP_204_NO_CONTENT)
+async def unblock_other_side(chat_id: int, user: CurrentUser, session: SessionDep) -> None:
+    await chat_safety.unblock(session, await chats.get_own(session, user, chat_id), user)
+
+
+@router.post("/chats/{chat_id}/messages/{message_id}/report", status_code=status.HTTP_202_ACCEPTED)
+async def report_message(
+    chat_id: int, message_id: int, body: MessageReportIn, user: CurrentUser, session: SessionDep
+) -> dict[str, bool]:
+    chat = await chats.get_own(session, user, chat_id)
+    await chat_safety.report_message(session, chat, user, message_id, body.reason)
+    return {"received": True}
 
 
 @router.get("/unread")

@@ -9,7 +9,7 @@ from app.models.application import (
 )
 from app.models.audit import AuditEntry
 from app.models.base import Base
-from app.models.chat import MAX_MESSAGE, Conversation, ConversationMessage
+from app.models.chat import MAX_MESSAGE, Conversation, ConversationMessage, MessageReport, UserBlock
 from app.models.company import COMPANY_STATUSES, MAX_CATEGORIES, Company
 from app.models.enums import UserRole
 from app.models.listing import (
@@ -66,6 +66,7 @@ __all__ = [
     "Conversation",
     "MAX_CATEGORIES",
     "ConversationMessage",
+    "MessageReport",
     "MAX_MESSAGE",
     "EmployerRequest",
     "Favorite",
@@ -105,6 +106,7 @@ __all__ = [
     "SlugHistory",
     "TrackedLink",
     "User",
+    "UserBlock",
     "UserRole",
     "UserSession",
 ]

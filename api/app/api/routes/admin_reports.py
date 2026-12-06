@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 
 from app.api.deps import AdminLang, RedisDep, SessionDep, require_admin, require_staff
 from app.models import User
-from app.services import reports
+from app.services import chat_safety, reports
 from app.services.cache import bump_cache_version
 
 router = APIRouter(prefix="/admin/reports", tags=["admin: reports"])
@@ -42,7 +42,20 @@ async def queue(
 
 @router.get("/count")
 async def count(session: SessionDep, user: Staff) -> dict[str, int]:
-    return {"reports": await reports.waiting(session)}
+    return {"reports": await reports.waiting(session) + await chat_safety.waiting(session)}
+
+
+@router.get("/messages")
+async def message_queue(
+    session: SessionDep, user: Staff, limit: Annotated[int, Query(ge=1, le=100)] = 50
+) -> list[dict]:
+    """Reported chat messages, oldest first, with the text and who wrote it."""
+    return await chat_safety.queue(session, limit)
+
+
+@router.post("/messages/{report_id}/resolve", status_code=204)
+async def resolve_message(report_id: int, body: ResolveIn, session: SessionDep, user: Staff) -> None:
+    await chat_safety.resolve(session, report_id, body.action, user, body.block_reason)
 
 
 @router.post("/{report_id}/resolve", status_code=204)

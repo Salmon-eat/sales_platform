@@ -17,6 +17,7 @@ from sqlalchemy.orm import selectinload
 from app.models import Conversation, ConversationMessage, Listing, Section, User
 from app.schemas.chat import ChatItem, ChatOut, MessageOut
 from app.seo.paths import listing_path
+from app.services import chat_safety
 from app.services import photos as photo_files
 from app.services.listing_contact import can_chat
 
@@ -65,6 +66,7 @@ async def add_message(
 ) -> ConversationMessage:
     if user.id not in (chat.buyer_id, chat.seller_id):
         raise _not_found()
+    await chat_safety.ensure_can_write(session, user.id, chat.other_side(user.id))
     message = ConversationMessage(conversation_id=chat.id, sender_id=user.id, text=text)
     session.add(message)
     chat.last_message_at = datetime.now(UTC)
@@ -184,8 +186,11 @@ async def detail_out(session: AsyncSession, chat: Conversation, user: User, lang
             .order_by(ConversationMessage.id)
         )
     ).all()
+    other = chat.other_side(user.id)
     return ChatOut(
         **base.model_dump(),
+        i_blocked=await chat_safety.i_blocked(session, user.id, other),
+        can_write=not await chat_safety.blocked_between(session, user.id, other),
         messages=[
             MessageOut(
                 id=row.id,

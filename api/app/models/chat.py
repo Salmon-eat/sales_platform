@@ -6,12 +6,14 @@ the list cost one query, not one per thread.
 
 from datetime import datetime
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, Text, UniqueConstraint, func
+from sqlalchemy import Boolean, DateTime, ForeignKey, String, Text, UniqueConstraint, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base
 
 MAX_MESSAGE = 2000
+# why a message is reported; the admin shows these as words in the staff member's language
+MESSAGE_REPORT_REASONS = ("spam", "fraud", "offensive", "other")
 
 
 class Conversation(Base):
@@ -56,3 +58,36 @@ class ConversationMessage(Base):
     notified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     conversation: Mapped["Conversation"] = relationship(back_populates="messages")
+
+
+class UserBlock(Base):
+    """One person stopped another from writing to them. It works both ways: neither can write to the
+    other in any conversation while the block stands, so a blocked person cannot keep replying."""
+
+    __tablename__ = "user_blocks"
+
+    blocker_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    blocked_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True, index=True
+    )
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class MessageReport(Base):
+    """A complaint about one message, sent by the person it was written to; the team reviews it."""
+
+    __tablename__ = "message_reports"
+    __table_args__ = (
+        UniqueConstraint("message_id", "reporter_id", name="uq_message_reports_message_reporter"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    message_id: Mapped[int] = mapped_column(
+        ForeignKey("conversation_messages.id", ondelete="CASCADE"), index=True
+    )
+    reporter_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    reason: Mapped[str] = mapped_column(String(30))
+    status: Mapped[str] = mapped_column(String(20), default="new", server_default="new", index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    reviewed_by: Mapped[int | None]
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
