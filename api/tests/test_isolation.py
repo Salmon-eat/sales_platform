@@ -7,22 +7,39 @@ change."""
 import pytest
 from sqlalchemy import func, select
 
-from app.models import ConversationMessage, ListingPhoto
+from app.models import ApplicationNote, ConversationMessage, ListingPhoto, Resume
+from app.services import payments
+
+
+@pytest.fixture(autouse=True)
+def no_payment_provider(monkeypatch):
+    """Should an ownership check ever slip, the checkout must not reach the real payment provider."""
+
+    async def refuse(*_args, **_kwargs):
+        raise AssertionError("an outsider reached the payment provider")
+
+    monkeypatch.setattr(payments, "checkout_url", refuse)
 
 
 @pytest.fixture
 async def world(db, login, make):
-    """An owner with an ad, a photo, a chat with a buyer, an applicant, an order and a saved search,
-    and an outsider signed in as somebody else entirely."""
+    """An owner with an ad and two photos, a chat with a buyer, an applicant, an order, a saved search,
+    a firm and a CV, and an outsider signed in as somebody else entirely."""
     owner, buyer, outsider = await login.user(), await login.user(), await login.user()
     listing = await make.listing(owner)
-    photo = ListingPhoto(listing_id=listing.id, path="test/photo.webp", width=10, height=10, size=10)
-    db.add(photo)
+    photos = [
+        ListingPhoto(listing_id=listing.id, path=f"test/{n}.webp", width=10, height=10, size=10, sort=n)
+        for n in (0, 1)
+    ]
+    db.add_all(photos)
+    db.add(Resume(user_id=owner.id, title="Driver CE"))
     await db.flush()
+    await make.company(owner)
     return {
         "owner": owner,
         "listing": listing,
-        "photo": photo,
+        "photo": photos[0],
+        "photos": photos,
         "chat": await make.chat(buyer, listing),
         "application": await make.application(listing, candidate=buyer),
         "order": await make.order(owner, listing),
@@ -36,7 +53,7 @@ FOREIGN_REQUESTS = [
     ("GET", "/v1/my/listings/{listing}", None),
     ("POST", "/v1/my/listings/{listing}/actions", {"action": "close"}),
     ("DELETE", "/v1/my/listings/{listing}", None),
-    ("PUT", "/v1/my/listings/{listing}/photos/order", {"ids": ["{photo}"]}),
+    ("PUT", "/v1/my/listings/{listing}/photos/order", {"ids": "{photos reversed}"}),
     ("DELETE", "/v1/my/listings/{listing}/photos/{photo}", None),
     ("GET", "/v1/my/chats/{chat}", None),
     ("POST", "/v1/my/chats/{chat}/messages", {"text": "hello from outside"}),
@@ -55,12 +72,12 @@ def fill(template, world):
         name: getattr(world[name], "id", None)
         for name in ("listing", "photo", "chat", "application", "order", "search")
     }
+    if template == "{photos reversed}":
+        return [photo.id for photo in reversed(world["photos"])]
     if isinstance(template, str):
         return template.format(**ids)
     if isinstance(template, dict):
         return {key: fill(value, world) for key, value in template.items()}
-    if isinstance(template, list):
-        return [int(fill(item, world)) if item == "{photo}" else fill(item, world) for item in template]
     return template
 
 
@@ -85,7 +102,13 @@ async def test_nothing_changed_after_all_the_foreign_attempts(api, db, world):
         select(func.count()).where(ConversationMessage.conversation_id == world["chat"].id)
     )
     assert messages == 1
-    assert await db.get(ListingPhoto, world["photo"].id) is not None
+    for photo in world["photos"]:
+        await db.refresh(photo)
+    assert [photo.sort for photo in world["photos"]] == [0, 1]
+    notes = await db.scalar(
+        select(func.count()).where(ApplicationNote.application_id == world["application"].id)
+    )
+    assert notes == 0
 
 
 async def test_lists_show_only_ones_own(api, world):
@@ -94,5 +117,7 @@ async def test_lists_show_only_ones_own(api, world):
         response = await api.get(path, headers=headers)
         assert response.status_code == 200
         assert response.json() == [], path
-    assert (await api.get("/v1/my/company", headers=headers)).json() is None
-    assert (await api.get("/v1/my/resume", headers=headers)).json() is None
+    # the owner has a firm and a CV: the outsider must get an empty answer, not theirs
+    for path in ("/v1/my/company", "/v1/my/resume"):
+        response = await api.get(path, headers=headers)
+        assert (response.status_code, response.json()) == (200, None), path
