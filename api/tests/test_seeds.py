@@ -126,3 +126,12 @@ def test_other_seeds_name_only_sections_and_categories_that_exist() -> None:
     assert not [key for key in slang if tuple(key.split("/", 1)) not in known]
     ads = json.loads(ADS_FILE.read_text(encoding="utf-8"))["ads"]
     assert not [(ad["section"], ad["category"]) for ad in ads if (ad["section"], ad["category"]) not in known]
+
+
+def test_transport_vacancies_say_which_licence_they_need() -> None:
+    """Every profession of the transport sector inherits the licence class (EMP-003)."""
+    jobs = next(s for s in load_seed()["sections"] if s["key"] == "empleo")
+    transport = next(c for c in jobs["categories"] if c["slug"]["es"] == "transporte")
+    licence = next(a for a in transport["attributes"] if a["key"] == "licence_class")
+    assert [o["value"] for o in licence["options"]] == ["b", "c", "ce", "d"]
+    assert licence["type"] == "multi_enum"

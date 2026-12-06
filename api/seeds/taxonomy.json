@@ -693,6 +693,72 @@
             "ru": "Транспорт и логистика"
           },
           "icon": "truck",
+          "attributes": [
+            {
+              "key": "licence_class",
+              "type": "multi_enum",
+              "facet_order": 0,
+              "label": {
+                "es": "Carné de conducir",
+                "en": "Driving licence",
+                "pt": "Carta de condução",
+                "fr": "Permis de conduire",
+                "de": "Führerschein",
+                "uk": "Категорія прав",
+                "ru": "Категория прав"
+              },
+              "options": [
+                {
+                  "value": "b",
+                  "label": {
+                    "es": "B",
+                    "en": "B",
+                    "pt": "B",
+                    "fr": "B",
+                    "de": "B",
+                    "uk": "B",
+                    "ru": "B"
+                  }
+                },
+                {
+                  "value": "c",
+                  "label": {
+                    "es": "C",
+                    "en": "C",
+                    "pt": "C",
+                    "fr": "C",
+                    "de": "C",
+                    "uk": "C",
+                    "ru": "C"
+                  }
+                },
+                {
+                  "value": "ce",
+                  "label": {
+                    "es": "C+E",
+                    "en": "C+E",
+                    "pt": "C+E",
+                    "fr": "C+E",
+                    "de": "C+E",
+                    "uk": "C+E",
+                    "ru": "C+E"
+                  }
+                },
+                {
+                  "value": "d",
+                  "label": {
+                    "es": "D",
+                    "en": "D",
+                    "pt": "D",
+                    "fr": "D",
+                    "de": "D",
+                    "uk": "D",
+                    "ru": "D"
+                  }
+                }
+              ]
+            }
+          ],
           "children": [
             {
               "slug": {
