@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
 
 jobs:
@@ -11,6 +11,21 @@ jobs:
     defaults:
       run:
         working-directory: api
+    # a throwaway database that lives only for this job; tests never see any other
+    services:
+      postgres:
+        image: postgis/postgis:16-3.5
+        env:
+          POSTGRES_USER: citobazar
+          POSTGRES_PASSWORD: citobazar
+          POSTGRES_DB: citobazar_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U citobazar -d citobazar_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql+asyncpg://citobazar:citobazar@localhost:5432/citobazar_test
+      TEST_DATABASE_URL: postgresql+asyncpg://citobazar:citobazar@localhost:5432/citobazar_test
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
@@ -19,6 +34,10 @@ jobs:
           python-version: "3.13"
       - run: uv pip install --system -r pyproject.toml --extra dev
       - run: ruff check .
+      # every migration on an empty database, then all the way down and up again
+      - run: alembic upgrade head
+      - run: alembic downgrade base
+      - run: alembic upgrade head
       - run: pytest
       # known vulnerabilities in the exact versions the server installs
       - run: uvx pip-audit --strict -r requirements.lock
