@@ -5311,11 +5311,19 @@ button.contact-channel {
 .rail-firms {
   margin-bottom: 12px;
 }
-.rail-firms img {
+.rail-firm__logo {
+  display: inline-flex;
+}
+.rail-firm__logo img {
   width: 28px;
   height: 28px;
   border-radius: 6px;
   object-fit: contain;
+}
+/* the stand-in icon sits on the left, not pushed right like the arrow */
+.rail-firm__logo svg {
+  margin-left: 0;
+  color: var(--navy);
 }
 .rail-firms span {
   overflow: hidden;

@@ -90,11 +90,12 @@ export const searchCompanies = cache((lang: string, q: string, limit = 3) => {
   return apiFetch<{ items: CompanyCard[]; total: number }>(`/companies?${qs}`, { revalidate: 60 });
 });
 
-/** Working firms with a category in the section ("inmobiliaria": the estate agents on the site). An
- * empty list when the API cannot be reached: the block is a bonus, never a reason to break the page. */
+/** Working firms with a category in the section ("inmobiliaria": the estate agents on the site). Not
+ * cached, so a firm taken down disappears at once. An empty list when the API cannot be reached: the
+ * block is a bonus, never a reason to break the page. */
 export const sectionFirms = cache((lang: string, sectionKey: string, limit = 5) => {
   const qs = new URLSearchParams({ lang, section: sectionKey, per_page: String(limit) });
-  return apiFetch<{ items: CompanyCard[]; total: number }>(`/companies?${qs}`, { revalidate: 300 }).catch(() => ({
+  return apiFetch<{ items: CompanyCard[]; total: number }>(`/companies?${qs}`).catch(() => ({
     items: [] as CompanyCard[],
     total: 0,
   }));

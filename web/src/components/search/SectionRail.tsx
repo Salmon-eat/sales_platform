@@ -1,7 +1,8 @@
-import { ArrowRight, Building2, Check, ChevronRight } from "lucide-react";
+import { ArrowRight, Check, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
+import { CompanyLogo } from "@/components/companies/CompanyBits";
 import type { Locale } from "@/i18n/routing";
 import { sectionFirms } from "@/lib/api";
 import { iconByName } from "@/lib/category-icons";
@@ -57,7 +58,7 @@ export async function SectionRail({ sectionKey, locale }: { sectionKey: string; 
             {firms.map((firm) => (
               <li key={firm.id}>
                 <Link href={localizedPath(locale, { type: "company", slug: firm.slug })}>
-                  {firm.logo ? <img src={firm.logo} alt="" loading="lazy" /> : <Building2 size={18} aria-hidden />}
+                  <CompanyLogo logo={firm.logo} className="rail-firm__logo" size={18} />
                   <span>{firm.name}</span>
                   <ChevronRight size={16} aria-hidden />
                 </Link>
