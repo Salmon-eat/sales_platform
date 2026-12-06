@@ -2,11 +2,12 @@
 
 from datetime import datetime
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy import Boolean, ColumnElement, DateTime, ForeignKey, Integer, String, Text, and_, select
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.models.base import Base, TimestampMixin
+from app.models.user import User
 
 COMPANY_STATUSES = ("draft", "pending", "active", "rejected", "hidden")
 MAX_ABOUT = 4000
@@ -45,3 +46,10 @@ class Company(TimestampMixin, Base):
     moderated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     # paid placement: the firm sits at the top of the directory until this moment
     promoted_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+def shown_publicly() -> ColumnElement[bool]:
+    """The one rule for a firm anybody can see: approved, and its owner's account still works. A blocked
+    or deleted owner takes the page, its contacts and its "business" badge down with them."""
+    working_owners = select(User.id).where(User.is_active, User.deleted_at.is_(None))
+    return and_(Company.status == "active", Company.owner_id.in_(working_owners))

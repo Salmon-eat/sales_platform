@@ -21,6 +21,7 @@ from app.main import app
 from app.models import User, UserRole
 from app.services import audit
 from app.services.auth import open_session
+from tests.factories import Make
 
 TEST_DATABASE_URL = os.environ.get("TEST_DATABASE_URL", "")
 
@@ -130,3 +131,8 @@ class Login:
 @pytest.fixture
 def login(db: AsyncSession) -> Login:
     return Login(db)
+
+
+@pytest.fixture
+def make(db: AsyncSession) -> Make:
+    return Make(db)

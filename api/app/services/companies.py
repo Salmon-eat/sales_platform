@@ -13,12 +13,11 @@ from sqlalchemy.orm import selectinload
 
 from app.core.slug import slugify
 from app.models import Category, Company, Listing, Location, User
-from app.models.company import MAX_CATEGORIES
+from app.models.company import MAX_CATEGORIES, shown_publicly
 from app.models.i18n import tr
 from app.schemas.company import CompanyCard, CompanyIn, CompanyOut, MyCompanyOut
 from app.services import reviews
 
-PUBLIC = ("active",)
 EDITABLE = ("draft", "pending", "active", "rejected", "hidden")
 
 
@@ -225,9 +224,7 @@ async def mine_out(session: AsyncSession, company: Company, lang: str) -> MyComp
 
 
 async def by_slug(session: AsyncSession, slug: str) -> Company:
-    company = await session.scalar(
-        select(Company).where(Company.slug == slug, Company.status.in_(PUBLIC))
-    )
+    company = await session.scalar(select(Company).where(Company.slug == slug, shown_publicly()))
     if company is None:
         raise _not_found()
     return company
@@ -255,7 +252,7 @@ async def catalogue(
             city_slug = guess.place.slug
         q = guess.rest or None
 
-    conds = [Company.status.in_(PUBLIC)]
+    conds = [shown_publicly()]
     if category_id:
         # the chosen category or any of its children
         children = select(Category.id).where(Category.parent_id == category_id)

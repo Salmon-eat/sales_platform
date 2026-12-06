@@ -2,11 +2,9 @@
 
 from typing import Annotated, Any
 
-from fastapi import APIRouter, HTTPException, Query, status
-from sqlalchemy import select
+from fastapi import APIRouter, Query
 
 from app.api.deps import RedisDep, SessionDep
-from app.models import Company
 from app.schemas.common import Lang
 from app.schemas.company import CompanyContactOut
 from app.services import companies
@@ -47,7 +45,5 @@ async def _reviews(session: SessionDep, owner_id: int) -> list[dict]:
 @router.get("/{slug}/contact", response_model=CompanyContactOut)
 async def contact(slug: str, session: SessionDep) -> CompanyContactOut:
     """Returned only when the visitor presses the button, like a seller's phone; never in the page itself."""
-    firm = await session.scalar(select(Company).where(Company.slug == slug, Company.status == "active"))
-    if firm is None:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "not_found")
+    firm = await companies.by_slug(session, slug)
     return CompanyContactOut(phone=firm.phone, whatsapp=firm.whatsapp, email=firm.email)

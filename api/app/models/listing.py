@@ -18,7 +18,7 @@ from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base, TimestampMixin
-from app.models.company import Company
+from app.models.company import Company, shown_publicly
 
 # a visitor's ad goes draft -> pending (waiting for a manager) -> active or rejected
 LISTING_STATUSES = ("draft", "pending", "active", "paused", "expired", "closed", "rejected")
@@ -146,5 +146,5 @@ def professional_seller() -> ColumnElement[bool]:
     """The one rule for "sold by a business": the team, a partner or an employer posted it, or the
     visitor who posted it runs a firm in our directory. Cards, the listing page and the search filter
     all use this, so the badge and the filter can never disagree."""
-    firms = select(Company.owner_id).where(Company.status == "active")
+    firms = select(Company.owner_id).where(shown_publicly())
     return or_(Listing.source != "private", Listing.owner_id.in_(firms))
