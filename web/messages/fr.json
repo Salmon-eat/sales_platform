@@ -508,7 +508,9 @@
     "successTitle": "Merci, nous avons bien reçu votre demande !",
     "successText": "Un conseiller vous contactera pour préciser les détails et publier l'offre.",
     "errorPhone": "Vérifiez le numéro de téléphone",
-    "errorGeneric": "L'envoi a échoué. Réessayez ou écrivez-nous par e-mail."
+    "errorGeneric": "L'envoi a échoué. Réessayez ou écrivez-nous par e-mail.",
+    "unavailable": "Le formulaire n’a pas pu charger ses listes. Rechargez la page dans une minute.",
+    "reload": "Recharger"
   },
   "contactPage": {
     "email": "E-mail",

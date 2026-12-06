@@ -508,7 +508,9 @@
     "successTitle": "Danke, wir haben Ihre Anfrage erhalten!",
     "successText": "Ein Berater meldet sich, um die Details zu klären und die Stelle zu veröffentlichen.",
     "errorPhone": "Bitte prüfen Sie die Telefonnummer",
-    "errorGeneric": "Senden fehlgeschlagen. Versuchen Sie es erneut oder schreiben Sie uns eine E-Mail."
+    "errorGeneric": "Senden fehlgeschlagen. Versuchen Sie es erneut oder schreiben Sie uns eine E-Mail.",
+    "unavailable": "Das Formular konnte seine Listen nicht laden. Bitte laden Sie die Seite in einer Minute neu.",
+    "reload": "Neu laden"
   },
   "contactPage": {
     "email": "E-Mail",

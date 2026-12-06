@@ -77,6 +77,18 @@ export function EmployerRequestForm({ options }: { options: EmployerRequestOptio
     setStatus("idle");
   }
 
+  // without the lists the required choices cannot be made: say so instead of a form that cannot be sent
+  if (options.professions.length === 0 || options.provinces.length === 0) {
+    return (
+      <div className="apply-card" role="alert">
+        <p>{t("unavailable")}</p>
+        <a href="" className="btn btn--outline">
+          {t("reload")}
+        </a>
+      </div>
+    );
+  }
+
   if (status === "sent") {
     return (
       <div className="apply-card apply-success" role="status">

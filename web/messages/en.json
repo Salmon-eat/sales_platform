@@ -508,7 +508,9 @@
     "successTitle": "Thank you, we got your request!",
     "successText": "A manager will contact you to clarify the details and publish the job.",
     "errorPhone": "Please check the phone number",
-    "errorGeneric": "Could not send. Try again or write to us by email."
+    "errorGeneric": "Could not send. Try again or write to us by email.",
+    "unavailable": "The form could not load its lists. Please reload the page in a minute.",
+    "reload": "Reload"
   },
   "contactPage": {
     "email": "Email",

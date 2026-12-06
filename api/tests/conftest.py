@@ -61,6 +61,10 @@ class MemoryRedis:
         self.store[key] = str(value)
         return value
 
+    async def expire(self, key: str, seconds: int) -> bool:
+        # a test is over long before any key would expire
+        return key in self.store
+
 
 @pytest.fixture
 async def db() -> AsyncIterator[AsyncSession]:

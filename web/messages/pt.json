@@ -508,7 +508,9 @@
     "successTitle": "Obrigado, recebemos o seu pedido!",
     "successText": "Um gestor vai contactá-lo para esclarecer os detalhes e publicar a oferta.",
     "errorPhone": "Verifique o número de telefone",
-    "errorGeneric": "Não foi possível enviar. Tente novamente ou escreva-nos por e-mail."
+    "errorGeneric": "Não foi possível enviar. Tente novamente ou escreva-nos por e-mail.",
+    "unavailable": "O formulário não conseguiu carregar as listas. Recarregue a página dentro de um minuto.",
+    "reload": "Recarregar"
   },
   "contactPage": {
     "email": "Email",

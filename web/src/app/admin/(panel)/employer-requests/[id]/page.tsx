@@ -9,6 +9,7 @@ import type { AdminEmployerRequest, StaffMember } from "@/lib/types";
 import { saveEmployerRequest, setEmployerRequestStatus } from "../../../actions";
 import { StatusSelect } from "../../applications/StatusSelect";
 import { STATUSES } from "../../applications/statuses";
+import { hasNeeds } from "../needs";
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string }> };
 
@@ -70,10 +71,10 @@ export default async function EmployerRequestPage({ params, searchParams }: Prop
       <div className="app-detail">
         <section className="admin-card">
           <h2>{t("detail.request")}</h2>
-          {r.profession && (
+          {hasNeeds(r) && (
             <dl className="app-detail__dl">
               <dt>{t("profession")}</dt>
-              <dd>{r.profession}</dd>
+              <dd>{r.profession ?? "—"}</dd>
               <dt>{t("detail.headcount")}</dt>
               <dd>{r.headcount ?? "—"}</dd>
               <dt>{t("detail.province")}</dt>
