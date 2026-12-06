@@ -2,7 +2,7 @@
 
 from sqlalchemy import select
 
-from app.models import ConversationMessage, UserRole
+from app.models import ConversationMessage, Listing, UserRole
 
 
 async def conversation(login, make):
@@ -103,3 +103,23 @@ async def test_a_reported_message_reaches_the_team_with_its_text_and_can_get_the
     await db.refresh(buyer)
     assert buyer.is_active is False
     assert (await api.get("/v1/admin/reports/messages", headers=manager)).json() == []
+
+
+async def test_the_report_keeps_its_copy_when_the_ad_and_its_chat_are_deleted(api, db, login, make):
+    seller, buyer, chat = await conversation(login, make)
+    reply = await write(api, login, seller, chat, text="(threats)")
+    message_id = reply.json()["messages"][-1]["id"]
+    report = await api.post(
+        f"/v1/my/chats/{chat.id}/messages/{message_id}/report",
+        json={"reason": "offensive"},
+        headers=await login.headers(buyer),
+    )
+    assert report.status_code == 202
+
+    # the seller deletes the ad, and the conversation with its messages goes with it
+    await db.delete(await db.get(Listing, chat.listing_id))
+    await db.flush()
+
+    manager = await login.headers(await login.user(UserRole.MANAGER))
+    [queued] = (await api.get("/v1/admin/reports/messages", headers=manager)).json()
+    assert (queued["message_text"], queued["sender_id"]) == ("(threats)", seller.id)

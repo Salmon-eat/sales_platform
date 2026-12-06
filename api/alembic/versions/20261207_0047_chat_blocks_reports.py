@@ -29,12 +29,15 @@ def upgrade() -> None:
     op.create_table(
         "message_reports",
         sa.Column("id", sa.Integer(), primary_key=True),
+        # the message may be deleted with its ad before anybody reviews the report: the report keeps a copy
         sa.Column(
             "message_id",
             sa.Integer(),
-            sa.ForeignKey("conversation_messages.id", ondelete="CASCADE"),
-            nullable=False,
+            sa.ForeignKey("conversation_messages.id", ondelete="SET NULL"),
         ),
+        sa.Column("message_text", sa.Text(), nullable=False),
+        sa.Column("message_at", sa.DateTime(timezone=True), nullable=False),
+        sa.Column("sender_id", sa.Integer(), sa.ForeignKey("users.id", ondelete="SET NULL")),
         sa.Column("reporter_id", sa.Integer(), sa.ForeignKey("users.id", ondelete="SET NULL")),
         sa.Column("reason", sa.String(30), nullable=False),
         sa.Column("status", sa.String(20), server_default="new", nullable=False),

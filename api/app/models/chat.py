@@ -82,9 +82,13 @@ class MessageReport(Base):
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    message_id: Mapped[int] = mapped_column(
-        ForeignKey("conversation_messages.id", ondelete="CASCADE"), index=True
+    # null once the message is gone (deleted with its ad); the copy below is what the team reviews
+    message_id: Mapped[int | None] = mapped_column(
+        ForeignKey("conversation_messages.id", ondelete="SET NULL"), index=True
     )
+    message_text: Mapped[str] = mapped_column(Text)
+    message_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    sender_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     reporter_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     reason: Mapped[str] = mapped_column(String(30))
     status: Mapped[str] = mapped_column(String(20), default="new", server_default="new", index=True)

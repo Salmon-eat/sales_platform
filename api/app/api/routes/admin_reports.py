@@ -54,8 +54,11 @@ async def message_queue(
 
 
 @router.post("/messages/{report_id}/resolve", status_code=204)
-async def resolve_message(report_id: int, body: ResolveIn, session: SessionDep, user: Staff) -> None:
-    await chat_safety.resolve(session, report_id, body.action, user, body.block_reason)
+async def resolve_message(
+    report_id: int, body: ResolveIn, session: SessionDep, redis: RedisDep, user: Staff
+) -> None:
+    if await chat_safety.resolve(session, report_id, body.action, user, body.block_reason):
+        await bump_cache_version(redis)  # the blocked sender's ads just went down
 
 
 @router.post("/{report_id}/resolve", status_code=204)
