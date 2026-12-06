@@ -15,8 +15,8 @@ const asParagraphs = (parts: (string | null | undefined)[]) =>
     .join("");
 
 /** What search engines read about an open ad: a JobPosting for a vacancy, a Product with its Offer for
- * anything sold or let at a stated price, and nothing for an ad without one (a Product with no price is
- * not valid structured data). */
+ * anything sold at a stated one-off price, and nothing otherwise (a Product with no price is not valid,
+ * and a price per month would be shown without its period). */
 export function listingJsonLd(listing: ListingDetail, url: string): Record<string, unknown> | null {
   return isJobsSection(listing.section_key) ? jobPosting(listing, url) : product(listing, url);
 }
@@ -73,7 +73,9 @@ function jobPosting(listing: ListingDetail, url: string): Record<string, unknown
 
 function product(listing: ListingDetail, url: string): Record<string, unknown> | null {
   const free = listing.price_kind === "free";
-  if (listing.price == null && !free) return null;
+  // a rent or a rate per month is not a price search engines can show on a product: they would drop
+  // the period and show "800 €" for "800 € a month", so such ads get no Product at all
+  if ((listing.price == null && !free) || listing.price_period) return null;
   const price = free ? 0 : listing.price;
   return {
     "@context": "https://schema.org",
@@ -88,16 +90,6 @@ function product(listing: ListingDetail, url: string): Record<string, unknown> |
       price,
       priceCurrency: "EUR",
       availability: "https://schema.org/InStock",
-      ...(listing.price_period
-        ? {
-            priceSpecification: {
-              "@type": "UnitPriceSpecification",
-              price,
-              priceCurrency: "EUR",
-              unitText: UNIT[listing.price_period],
-            },
-          }
-        : {}),
     },
   };
 }
