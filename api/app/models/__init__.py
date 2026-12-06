@@ -34,11 +34,13 @@ from app.models.report import MAX_NOTE, REPORT_REASONS, REPORT_STATUSES, Listing
 from app.models.resume import LANGUAGE_LEVELS, LICENCES, MAX_ABOUT, Resume
 from app.models.review import MAX_REPLY, MAX_REVIEW, SellerReview
 from app.models.saved_search import MAX_SEARCHES, SavedSearch
+from app.models.screening import STOP_WORD_GROUPS, StopWord
 from app.models.search import ListingSearch, SearchMiss, SearchWord, SynonymProposal
 from app.models.taxonomy import AttributeDefinition, Category, Section
 from app.models.user import Favorite, User, UserSession
 
 __all__ = [
+    "STOP_WORD_GROUPS",
     "APPLICATION_STATUSES",
     "CONTRACTS",
     "DEVICES",
@@ -99,6 +101,7 @@ __all__ = [
     "SavedSearch",
     "SearchMiss",
     "SearchWord",
+    "StopWord",
     "SynonymProposal",
     "SellerReview",
     "SeoPage",

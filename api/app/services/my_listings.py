@@ -129,7 +129,7 @@ async def save(
     text.slug = listing_slug(data.title, data.lang, municipality.slug if municipality else None)
     text.is_machine = False
 
-    listing.flags = screening.check_text(data.title, data.description)
+    listing.flags = await screening.check(session, data.title, data.description)
     await session.commit()
     return await get_own(session, user, listing.id)
 

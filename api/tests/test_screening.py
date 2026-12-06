@@ -1,6 +1,16 @@
 """Automatic ad screening only flags issues; the decision stays with a moderator."""
 
-from app.services.screening import check_text
+from app.services.screening import check_text as check_with_words
+
+# a small list in the shape the team keeps in the admin
+WORDS = {
+    "papers": ("купить права", "carnet sin examen"),
+    "money": ("предоплат", "передоплат", "швидкий заробіток", "dinero rápido"),
+}
+
+
+def check_text(title: str, description: str) -> list[str]:
+    return check_with_words(title, description, WORDS)
 
 
 def test_a_normal_ad_is_clean() -> None:

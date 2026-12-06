@@ -6,12 +6,13 @@ usually a scam". The moderator decides; screening only points at what to check f
 """
 
 import re
+from collections.abc import Iterable, Mapping
 from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import Listing, ListingTranslation
+from app.models import Listing, ListingTranslation, StopWord
 
 DUPLICATE_WINDOW = timedelta(days=30)
 
@@ -20,22 +21,6 @@ PHONE = re.compile(r"(?:\+?\d[\s().-]?){9,}")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]{2,}")
 LINK = re.compile(r"(?:https?://|www\.)\S+|\b[\w-]+\.(?:com|es|net|org|ru|ua|info|biz)\b", re.I)
 HANDLE = re.compile(r"(?:^|\s)@[A-Za-z][\w]{4,}")
-
-# words that, in a classified ad, almost always mean a scam or something we may not publish.
-# Four languages, lowercase, matched as whole words.
-STOP_WORDS: dict[str, tuple[str, ...]] = {
-    "papers": (
-        "поддельные", "підроблені", "fake documents", "documentos falsos", "falsificad",
-        "липовые", "липові", "купить права", "купити права", "carnet sin examen",
-    ),
-    "drugs": ("кокаин", "кокаїн", "марихуан", "cocaina", "cocaína", "marihuana", "hachís", "mdma"),
-    "weapons": ("оружие", "зброя", "pistola", "munición", "глушитель"),
-    "adult": ("эскорт", "ескорт", "escort", "intim", "интим", "інтим"),
-    "money": (
-        "быстрый заработок", "швидкий заробіток", "dinero rápido", "easy money",
-        "предоплат", "передоплат", "western union", "вложите", "вкладіть",
-    ),
-}
 
 FLAG_LABELS = {
     "contact_in_text": "a phone, email or link inside the text",
@@ -51,7 +36,25 @@ def _words(text: str) -> str:
     return f" {PUNCTUATION.sub(' ', text.lower())} "
 
 
-def check_text(title: str, description: str) -> list[str]:
+def normalize_word(word: str) -> str:
+    """A stop word as the text is compared: lowercase, punctuation as spaces, single spaces."""
+    return " ".join(_words(word).split())
+
+
+async def stop_words(session: AsyncSession) -> dict[str, list[str]]:
+    """The team's current list, by group (edited in the admin)."""
+    grouped: dict[str, list[str]] = {}
+    for row in await session.scalars(select(StopWord).order_by(StopWord.group, StopWord.word)):
+        grouped.setdefault(row.group, []).append(row.word)
+    return grouped
+
+
+async def check(session: AsyncSession, title: str, description: str) -> list[str]:
+    """Flags for one ad's text against the stop words as they are right now."""
+    return check_text(title, description, await stop_words(session))
+
+
+def check_text(title: str, description: str, words_by_group: Mapping[str, Iterable[str]]) -> list[str]:
     """Flags for one ad's text, in the order a moderator would want to see them."""
     flags: list[str] = []
     body = f"{title}\n{description}"
@@ -61,7 +64,7 @@ def check_text(title: str, description: str) -> list[str]:
     if LINK.search(title):
         flags.append("link_in_title")
     haystack = _words(body)
-    for group, words in STOP_WORDS.items():
+    for group, words in words_by_group.items():
         # stems: "предоплат" (prepayment) catches both "предоплата" and "предоплату"
         if any(word in haystack for word in words):
             flags.append(f"stop_word:{group}")
