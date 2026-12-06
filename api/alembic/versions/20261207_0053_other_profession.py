@@ -22,6 +22,13 @@ def upgrade() -> None:
         "categories", sa.Column("asks_name", sa.Boolean(), server_default="false", nullable=False)
     )
     op.add_column("listings", sa.Column("other_profession", sa.String(80), nullable=True))
+    # the seed is the source (asks_name on "otros"); this only spares a running site the wait for
+    # the next seed-taxonomy, so the field shows from the first start after the update
+    op.execute(
+        "UPDATE categories SET asks_name = true"
+        " WHERE slug->>'es' = 'otros'"
+        " AND section_id = (SELECT id FROM sections WHERE key = 'empleo')"
+    )
 
 
 def downgrade() -> None:
