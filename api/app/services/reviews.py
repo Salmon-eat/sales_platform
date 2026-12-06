@@ -71,10 +71,11 @@ async def leave(
 
 
 async def remove(session: AsyncSession, author: User, seller_id: int) -> None:
+    # locked like set_hidden(): withdrawing and showing the same review never interleave
     review = await session.scalar(
-        select(SellerReview).where(
-            SellerReview.seller_id == seller_id, SellerReview.author_id == author.id
-        )
+        select(SellerReview)
+        .where(SellerReview.seller_id == seller_id, SellerReview.author_id == author.id)
+        .with_for_update()
     )
     if review is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "not_found")
@@ -202,7 +203,8 @@ async def for_staff(session: AsyncSession, *, hidden: bool, page: int, per_page:
 async def set_hidden(session: AsyncSession, review_id: int, hidden: bool) -> None:
     """A hidden review leaves the seller's page and their rating; it is kept, so it can come back.
     Who did it and when is in the staff journal."""
-    review = await session.get(SellerReview, review_id)
+    # the row is locked until the commit, so a withdrawal arriving at the same moment waits and is seen
+    review = await session.get(SellerReview, review_id, with_for_update=True, populate_existing=True)
     if review is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "not_found")
     if not hidden and review.withdrawn_at is not None:
