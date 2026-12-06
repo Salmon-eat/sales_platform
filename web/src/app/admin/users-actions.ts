@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
+import { asTeamRole } from "@/lib/admin-roles";
 import { ApiError } from "@/lib/api";
 import { adminFetch } from "@/lib/auth";
 
@@ -28,7 +29,8 @@ async function call(path: string, init: Parameters<typeof adminFetch>[1]) {
 export async function addUser(formData: FormData) {
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const name = String(formData.get("name") ?? "").trim() || null;
-  const role = formData.get("role") === "admin" ? "admin" : "manager";
+  const role = asTeamRole(formData.get("role"));
+  if (!role) back({ error: "failed" });
   await call("/admin/users", { method: "POST", body: { email, name, role } });
   back({ ok: "added", email });
 }
@@ -36,8 +38,8 @@ export async function addUser(formData: FormData) {
 export async function updateUser(formData: FormData) {
   const id = Number(formData.get("id"));
   const body: Record<string, unknown> = {};
-  const role = formData.get("role");
-  if (role === "admin" || role === "manager") body.role = role;
+  const role = asTeamRole(formData.get("role"));
+  if (role) body.role = role;
   const active = formData.get("is_active");
   if (active === "true" || active === "false") body.is_active = active === "true";
   await call(`/admin/users/${id}`, { method: "PATCH", body });

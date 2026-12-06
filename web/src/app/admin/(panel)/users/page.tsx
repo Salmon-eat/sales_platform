@@ -1,4 +1,5 @@
 import { adminT, getAdminLocale } from "@/lib/admin-locale";
+import { TEAM_ROLES } from "@/lib/admin-roles";
 import { adminFetch, requireAdminPage } from "@/lib/auth";
 import type { AdminUser } from "@/lib/types";
 
@@ -21,7 +22,6 @@ export default async function UsersPage({ searchParams }: Props) {
     timeZone: "Europe/Madrid",
   });
   const errorText = ERRORS.find((e) => e === error);
-  const roles = ["moderator", "manager", "admin"] as const;
 
   return (
     <>
@@ -45,7 +45,7 @@ export default async function UsersPage({ searchParams }: Props) {
           <label className="field">
             <span>{t("role")}</span>
             <select name="role" defaultValue="manager">
-              {roles.map((role) => (
+              {TEAM_ROLES.map((role) => (
                 <option key={role} value={role}>
                   {tc(`role_${role}`)}
                 </option>
@@ -89,7 +89,7 @@ export default async function UsersPage({ searchParams }: Props) {
                       <form action={updateUser} className="inline-form">
                         <input type="hidden" name="id" value={user.id} />
                         <select name="role" defaultValue={user.role} aria-label={t("role")}>
-                          {roles.map((role) => (
+                          {TEAM_ROLES.map((role) => (
                             <option key={role} value={role}>
                               {tc(`role_${role}`)}
                             </option>
