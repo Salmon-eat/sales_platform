@@ -10,14 +10,14 @@ from sqlalchemy import func, select
 
 from app.api.deps import SessionDep, require_admin
 from app.models import User, UserRole, UserSession
-from app.models.enums import STAFF_ROLES
+from app.models.enums import TEAM_ROLES
 from app.services.auth import revoke_all
 
 router = APIRouter(prefix="/admin/users", tags=["admin: users"])
 log = logging.getLogger("bazarcito.admin")
 
 Admin = Annotated[User, Depends(require_admin)]
-StaffRole = Literal["manager", "admin"]
+StaffRole = Literal["moderator", "manager", "admin"]
 
 
 class AdminUser(BaseModel):
@@ -77,7 +77,7 @@ async def _out(session: SessionDep, users: list[User]) -> list[AdminUser]:
 
 async def _staff(session: SessionDep, user_id: int) -> User:
     user = await session.get(User, user_id)
-    if user is None or user.role not in STAFF_ROLES:
+    if user is None or user.role not in TEAM_ROLES:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "User not found")
     return user
 
@@ -86,7 +86,7 @@ async def _staff(session: SessionDep, user_id: int) -> User:
 async def list_users(_: Admin, session: SessionDep) -> list[AdminUser]:
     users = (
         await session.scalars(
-            select(User).where(User.role.in_(STAFF_ROLES)).order_by(User.is_active.desc(), User.email)
+            select(User).where(User.role.in_(TEAM_ROLES)).order_by(User.is_active.desc(), User.email)
         )
     ).all()
     return await _out(session, list(users))

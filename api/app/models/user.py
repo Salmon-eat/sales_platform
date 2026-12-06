@@ -4,7 +4,7 @@ from sqlalchemy import DateTime, ForeignKey, Select, String, func, select
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.models.base import Base, TimestampMixin, str_enum
-from app.models.enums import STAFF_ROLES, UserRole
+from app.models.enums import STAFF_ROLES, TEAM_ROLES, UserRole
 
 
 class User(TimestampMixin, Base):
@@ -36,6 +36,11 @@ class User(TimestampMixin, Base):
     @property
     def is_staff(self) -> bool:
         return self.role in STAFF_ROLES
+
+    @property
+    def is_team(self) -> bool:
+        """Anyone who works in the admin, moderators included."""
+        return self.role in TEAM_ROLES
 
 
 class Favorite(Base):

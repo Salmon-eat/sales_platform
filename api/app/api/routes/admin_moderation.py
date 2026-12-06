@@ -12,7 +12,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.orm import selectinload
 
-from app.api.deps import AdminLang, RedisDep, SessionDep, require_staff
+from app.api.deps import AdminLang, RedisDep, SessionDep, require_team
 from app.core.config import settings
 from app.models import Category, Listing, Location, Section, User
 from app.models.i18n import tr
@@ -22,7 +22,7 @@ from app.services.cache import bump_cache_version
 
 router = APIRouter(prefix="/admin/moderation", tags=["admin: moderation"])
 
-Staff = Annotated[User, Depends(require_staff)]
+Team = Annotated[User, Depends(require_team)]
 
 # why an ad can be refused; the admin shows these as buttons, the person gets the text in their language
 REJECT_REASONS = (
@@ -107,7 +107,7 @@ async def _queue_item(session: SessionDep, listing: Listing, lang: str) -> Queue
 @router.get("/queue", response_model=Page[QueueItem])
 async def queue(
     session: SessionDep,
-    user: Staff,
+    user: Team,
     lang: AdminLang,
     page: Annotated[int, Query(ge=1)] = 1,
     per_page: Annotated[int, Query(ge=1, le=50)] = 20,
@@ -133,7 +133,7 @@ async def queue(
 
 
 @router.get("/count")
-async def pending_count(session: SessionDep, user: Staff) -> dict[str, int]:
+async def pending_count(session: SessionDep, user: Team) -> dict[str, int]:
     """For the badge on the admin menu."""
     return {
         "pending": await session.scalar(
@@ -164,7 +164,7 @@ async def _pending(session: SessionDep, listing_id: int) -> Listing:
 
 @router.post("/{listing_id}/approve", response_model=QueueItem)
 async def approve(
-    listing_id: int, session: SessionDep, redis: RedisDep, user: Staff, lang: AdminLang
+    listing_id: int, session: SessionDep, redis: RedisDep, user: Team, lang: AdminLang
 ) -> QueueItem:
     listing = await _pending(session, listing_id)
     now = datetime.now(UTC)
@@ -180,7 +180,7 @@ async def approve(
 
 @router.post("/{listing_id}/reject", response_model=QueueItem)
 async def reject(
-    listing_id: int, body: RejectIn, session: SessionDep, user: Staff, lang: AdminLang
+    listing_id: int, body: RejectIn, session: SessionDep, user: Team, lang: AdminLang
 ) -> QueueItem:
     """The author sees the reason in their own area and can fix the ad and send it again."""
     listing = await _pending(session, listing_id)

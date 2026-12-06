@@ -86,3 +86,28 @@ STAFF_WORK = [(m, p) for m, p in ENDPOINTS if (m, p) not in ADMIN_ONLY]
 async def test_a_manager_does_everything_else_reads_and_changes_alike(api, login, method, path):
     headers = await login.headers(await login.user(UserRole.MANAGER))
     assert (await api.request(method, path, headers=headers)).status_code in PAST_THE_GUARD
+
+
+# a moderator only looks after what readers see: the moderation queue, reports and reviews
+MODERATOR_AREAS = ("/v1/admin/moderation", "/v1/admin/reports", "/v1/admin/reviews")
+MODERATOR_WORK = [(m, p) for m, p in STAFF_WORK if p.startswith(MODERATOR_AREAS)]
+NOT_FOR_MODERATORS = [(m, p) for m, p in ENDPOINTS if (m, p) not in MODERATOR_WORK]
+
+
+def test_moderators_have_work_and_it_is_only_moderation():
+    assert len(MODERATOR_WORK) >= 8
+    assert not any("/applications" in p or "/employer-requests" in p for _, p in MODERATOR_WORK)
+
+
+@pytest.mark.parametrize(("method", "path"), MODERATOR_WORK, ids=[f"{m} {p}" for m, p in MODERATOR_WORK])
+async def test_a_moderator_does_moderation_reports_and_reviews(api, login, method, path):
+    headers = await login.headers(await login.user(UserRole.MODERATOR))
+    assert (await api.request(method, path, headers=headers)).status_code in PAST_THE_GUARD
+
+
+@pytest.mark.parametrize(
+    ("method", "path"), NOT_FOR_MODERATORS, ids=[f"{m} {p}" for m, p in NOT_FOR_MODERATORS]
+)
+async def test_a_moderator_is_refused_candidates_cvs_money_and_the_rest(api, login, method, path):
+    headers = await login.headers(await login.user(UserRole.MODERATOR))
+    assert (await api.request(method, path, headers=headers)).status_code == 403

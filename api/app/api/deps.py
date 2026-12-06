@@ -95,6 +95,13 @@ async def get_optional_user(
 OptionalUser = Annotated[User | None, Depends(get_optional_user)]
 
 
+async def require_team(user: CurrentUser) -> User:
+    """Moderators, managers and admins: the moderation queue, reports and reviews, nothing else."""
+    if not user.is_team:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Staff only")
+    return user
+
+
 async def require_staff(user: CurrentUser) -> User:
     """Managers and admins: applications, candidates, listings, employer requests, export."""
     if not user.is_staff:

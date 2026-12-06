@@ -156,7 +156,7 @@ async def resolve(
 async def block_user(session: AsyncSession, user_id: int, reason: str) -> None:
     """The account stops working and everything it has on the site goes down with it."""
     person = await session.get(User, user_id)
-    if person is None or person.is_staff:
+    if person is None or person.is_team:
         raise HTTPException(status.HTTP_409_CONFLICT, "cannot_block")
     person.is_active = False
     person.blocked_reason = reason[:200]

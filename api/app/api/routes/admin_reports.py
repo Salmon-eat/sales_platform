@@ -9,14 +9,14 @@ from typing import Annotated, Literal
 from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel, Field
 
-from app.api.deps import AdminLang, RedisDep, SessionDep, require_admin, require_staff
+from app.api.deps import AdminLang, RedisDep, SessionDep, require_admin, require_team
 from app.models import User
 from app.services import chat_safety, reports
 from app.services.cache import bump_cache_version
 
 router = APIRouter(prefix="/admin/reports", tags=["admin: reports"])
 
-Staff = Annotated[User, Depends(require_staff)]
+Team = Annotated[User, Depends(require_team)]
 Admin = Annotated[User, Depends(require_admin)]
 
 
@@ -33,7 +33,7 @@ class BlockIn(BaseModel):
 @router.get("/queue")
 async def queue(
     session: SessionDep,
-    user: Staff,
+    user: Team,
     lang: AdminLang,
     limit: Annotated[int, Query(ge=1, le=100)] = 50,
 ) -> list[dict]:
@@ -41,13 +41,13 @@ async def queue(
 
 
 @router.get("/count")
-async def count(session: SessionDep, user: Staff) -> dict[str, int]:
+async def count(session: SessionDep, user: Team) -> dict[str, int]:
     return {"reports": await reports.waiting(session) + await chat_safety.waiting(session)}
 
 
 @router.get("/messages")
 async def message_queue(
-    session: SessionDep, user: Staff, limit: Annotated[int, Query(ge=1, le=100)] = 50
+    session: SessionDep, user: Team, limit: Annotated[int, Query(ge=1, le=100)] = 50
 ) -> list[dict]:
     """Reported chat messages, oldest first, with the text and who wrote it."""
     return await chat_safety.queue(session, limit)
@@ -55,7 +55,7 @@ async def message_queue(
 
 @router.post("/messages/{report_id}/resolve", status_code=204)
 async def resolve_message(
-    report_id: int, body: ResolveIn, session: SessionDep, redis: RedisDep, user: Staff
+    report_id: int, body: ResolveIn, session: SessionDep, redis: RedisDep, user: Team
 ) -> None:
     if await chat_safety.resolve(session, report_id, body.action, user, body.block_reason):
         await bump_cache_version(redis)  # the blocked sender's ads just went down
@@ -63,7 +63,7 @@ async def resolve_message(
 
 @router.post("/{report_id}/resolve", status_code=204)
 async def resolve(
-    report_id: int, body: ResolveIn, session: SessionDep, redis: RedisDep, user: Staff
+    report_id: int, body: ResolveIn, session: SessionDep, redis: RedisDep, user: Team
 ) -> None:
     await reports.resolve(session, report_id, body.action, user, body.block_reason)
     await bump_cache_version(redis)

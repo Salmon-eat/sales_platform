@@ -17,7 +17,7 @@ class NotAllowed(Exception):
 async def allowed_staff(session: AsyncSession, email: str) -> User:
     """A signed-in Google account is not enough: the email must be an active manager/admin row."""
     user = await session.scalar(select(User).where(User.email == email.lower()))
-    if user is None or not user.is_active or not user.is_staff:
+    if user is None or not user.is_active or not user.is_team:
         raise NotAllowed(email)
     return user
 

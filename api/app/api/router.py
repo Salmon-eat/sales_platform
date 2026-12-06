@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends
 
-from app.api.deps import require_staff
+from app.api.deps import require_staff, require_team
 from app.api.routes import (
     account,
     admin,
@@ -55,16 +55,20 @@ api_router.include_router(analytics.router)
 
 # /admin/*: staff only at the router level as well, so a new endpoint without its own check is still
 # closed; admin-only endpoints add require_admin on top (admin spec §1, §9).
+# Moderators get in only through the team router: moderation, reports and reviews.
+team_router = APIRouter(dependencies=[Depends(require_team)])
+team_router.include_router(admin_moderation.router)
+team_router.include_router(admin_reports.router)
+team_router.include_router(admin_reviews.router)
+api_router.include_router(team_router)
+
 admin_router = APIRouter(dependencies=[Depends(require_staff)])
 admin_router.include_router(admin.router)
 admin_router.include_router(admin_listings.router)
-admin_router.include_router(admin_moderation.router)
-admin_router.include_router(admin_reports.router)
 admin_router.include_router(admin_companies.router)
 admin_router.include_router(admin_employer_requests.router)
 admin_router.include_router(admin_audit.router)
 admin_router.include_router(admin_orders.router)
-admin_router.include_router(admin_reviews.router)
 admin_router.include_router(posts.admin_router)
 admin_router.include_router(admin_analytics.router)
 admin_router.include_router(admin_users.router)

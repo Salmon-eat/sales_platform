@@ -99,7 +99,7 @@ async def update_me(body: AccountUpdate, user: CurrentUser, session: SessionDep)
 @router.delete("/me", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_me(user: CurrentUser, session: SessionDep) -> None:
     """The visitor deletes their account: contacts are wiped and every session is closed."""
-    if user.is_staff:
+    if user.is_team:
         raise HTTPException(status.HTTP_403_FORBIDDEN, "staff_account")
     await revoke_all(session, user.id)
     await accounts.delete_account(session, user)

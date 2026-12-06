@@ -7,11 +7,11 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query
 
-from app.api.deps import RedisDep, SessionDep, require_staff
+from app.api.deps import RedisDep, SessionDep, require_team
 from app.services import reviews
 from app.services.cache import bump_cache_version
 
-router = APIRouter(prefix="/admin/reviews", tags=["admin: reviews"], dependencies=[Depends(require_staff)])
+router = APIRouter(prefix="/admin/reviews", tags=["admin: reviews"], dependencies=[Depends(require_team)])
 
 
 @router.get("")
