@@ -72,6 +72,9 @@ services:
       DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-bazarcito}:${POSTGRES_PASSWORD:-bazarcito}@db:5432/${POSTGRES_DB:-bazarcito}
       REDIS_URL: redis://redis:6379/0
       SECRET_KEY: ${SECRET_KEY:-dev-secret}
+      # the worker sends the notices; without a key the letters go to its log
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      PUBLIC_SITE_URL: http://localhost:3000
     volumes:
       - ./api:/app
       - /app/.venv
