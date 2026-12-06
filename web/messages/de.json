@@ -773,7 +773,22 @@
     "asSeller": "ich verkaufe",
     "asBuyer": "ich kaufe",
     "placeholder": "Nachricht schreiben…",
-    "send": "Senden"
+    "send": "Senden",
+    "block": "Blockieren",
+    "unblock": "Blockierung aufheben",
+    "blockConfirm": "Diese Person blockieren? Keiner von Ihnen kann dem anderen dann noch schreiben.",
+    "blockedByMe": "Sie haben diese Person blockiert. Keiner von Ihnen kann schreiben, bis Sie die Blockierung aufheben.",
+    "cannotWrite": "Sie können in diesem Gespräch nicht mehr schreiben.",
+    "report": "Melden",
+    "reportWhy": "Was stimmt mit dieser Nachricht nicht?",
+    "reportSend": "Meldung senden",
+    "reportCancel": "Abbrechen",
+    "reported": "Meldung gesendet; das Team sieht sie sich an.",
+    "reason_spam": "Spam oder Werbung",
+    "reason_fraud": "Betrug",
+    "reason_offensive": "Beleidigungen oder Drohungen",
+    "reason_other": "Sonstiges",
+    "failed": "Das hat nicht geklappt. Bitte erneut versuchen."
   },
   "resume": {
     "title": "Mein Lebenslauf",

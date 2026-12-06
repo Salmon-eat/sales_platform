@@ -21,5 +21,12 @@
   "reason_duplicate": "Duplicate",
   "reason_offensive": "Offensive",
   "reason_sold": "Already sold",
-  "reason_other": "Other"
+  "reason_other": "Other",
+  "messagesTitle": "Reported chat messages",
+  "messagesEmpty": "No reported messages.",
+  "messageFrom": "Written by",
+  "messageAccept": "The report is right",
+  "messageSent": "Sent",
+  "messageKeep": "It is fine, close the report",
+  "blockSender": "Block the sender"
 }

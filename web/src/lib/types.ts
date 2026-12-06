@@ -513,7 +513,16 @@ export type Chat = {
   unread: number;
 };
 
-export type ChatDetail = Chat & { messages: DirectMessage[] };
+export type ChatDetail = Chat & {
+  /** I blocked the other side; only I can lift it */
+  i_blocked: boolean;
+  /** false while either side has blocked the other */
+  can_write: boolean;
+  messages: DirectMessage[];
+};
+
+/** why a chat message is reported (api: app.models.chat.MESSAGE_REPORT_REASONS) */
+export type MessageReportReason = "spam" | "fraud" | "offensive" | "other";
 
 export type ListingQuestionSetting = { key: string; text?: Partial<Record<Lang, string>> };
 

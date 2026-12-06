@@ -773,7 +773,22 @@
     "asSeller": "yo vendo",
     "asBuyer": "yo compro",
     "placeholder": "Escribe un mensaje…",
-    "send": "Enviar"
+    "send": "Enviar",
+    "block": "Bloquear",
+    "unblock": "Desbloquear",
+    "blockConfirm": "¿Bloquear a esta persona? Ninguno de los dos podrá escribir al otro.",
+    "blockedByMe": "Has bloqueado a esta persona. Ninguno de los dos puede escribir hasta que la desbloquees.",
+    "cannotWrite": "Ya no puedes escribir en esta conversación.",
+    "report": "Denunciar",
+    "reportWhy": "¿Qué tiene de malo este mensaje?",
+    "reportSend": "Enviar denuncia",
+    "reportCancel": "Cancelar",
+    "reported": "Denuncia enviada; el equipo la revisará.",
+    "reason_spam": "Spam o publicidad",
+    "reason_fraud": "Fraude",
+    "reason_offensive": "Insultos o amenazas",
+    "reason_other": "Otro",
+    "failed": "No se pudo. Inténtalo de nuevo."
   },
   "resume": {
     "title": "Mi currículum",

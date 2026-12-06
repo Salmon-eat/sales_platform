@@ -773,7 +773,22 @@
     "asSeller": "je vends",
     "asBuyer": "j'achète",
     "placeholder": "Écrivez un message…",
-    "send": "Envoyer"
+    "send": "Envoyer",
+    "block": "Bloquer",
+    "unblock": "Débloquer",
+    "blockConfirm": "Bloquer cette personne ? Aucun de vous deux ne pourra plus écrire à l'autre.",
+    "blockedByMe": "Vous avez bloqué cette personne. Aucun de vous deux ne peut écrire tant que vous ne la débloquez pas.",
+    "cannotWrite": "Vous ne pouvez plus écrire dans cette conversation.",
+    "report": "Signaler",
+    "reportWhy": "Quel est le problème avec ce message ?",
+    "reportSend": "Envoyer le signalement",
+    "reportCancel": "Annuler",
+    "reported": "Signalement envoyé ; l'équipe va l'examiner.",
+    "reason_spam": "Spam ou publicité",
+    "reason_fraud": "Fraude",
+    "reason_offensive": "Insultes ou menaces",
+    "reason_other": "Autre",
+    "failed": "Cela n'a pas fonctionné. Réessayez."
   },
   "resume": {
     "title": "Mon CV",

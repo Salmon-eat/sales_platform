@@ -21,5 +21,12 @@
   "reason_duplicate": "Duplicado",
   "reason_offensive": "Ofensivo",
   "reason_sold": "Ya vendido",
-  "reason_other": "Otro"
+  "reason_other": "Otro",
+  "messagesTitle": "Mensajes de chat denunciados",
+  "messagesEmpty": "No hay mensajes denunciados.",
+  "messageFrom": "Escrito por",
+  "messageAccept": "La denuncia es correcta",
+  "messageSent": "Enviado",
+  "messageKeep": "Está bien, cerrar la denuncia",
+  "blockSender": "Bloquear al remitente"
 }

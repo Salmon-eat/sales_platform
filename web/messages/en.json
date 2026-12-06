@@ -773,7 +773,22 @@
     "asSeller": "I am selling",
     "asBuyer": "I am buying",
     "placeholder": "Write a message…",
-    "send": "Send"
+    "send": "Send",
+    "block": "Block",
+    "unblock": "Unblock",
+    "blockConfirm": "Block this person? Neither of you will be able to write to the other.",
+    "blockedByMe": "You blocked this person. Neither of you can write until you unblock them.",
+    "cannotWrite": "You can no longer write in this conversation.",
+    "report": "Report",
+    "reportWhy": "What is wrong with this message?",
+    "reportSend": "Send report",
+    "reportCancel": "Cancel",
+    "reported": "Report sent; the team will look at it.",
+    "reason_spam": "Spam or advertising",
+    "reason_fraud": "Fraud",
+    "reason_offensive": "Insults or threats",
+    "reason_other": "Other",
+    "failed": "That did not work. Please try again."
   },
   "resume": {
     "title": "My CV",

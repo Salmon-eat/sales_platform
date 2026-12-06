@@ -21,5 +21,12 @@
   "reason_duplicate": "Дублікат",
   "reason_offensive": "Образливе",
   "reason_sold": "Уже продано",
-  "reason_other": "Інше"
+  "reason_other": "Інше",
+  "messagesTitle": "Скарги на повідомлення в чатах",
+  "messagesEmpty": "Скарг на повідомлення немає.",
+  "messageFrom": "Автор повідомлення",
+  "messageAccept": "Скарга слушна",
+  "messageSent": "Надіслано",
+  "messageKeep": "Усе гаразд, закрити скаргу",
+  "blockSender": "Заблокувати відправника"
 }

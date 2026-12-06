@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 
 import { accountToken } from "@/lib/account";
 import { ApiError, apiFetch } from "@/lib/api";
-import type { Chat, ChatDetail } from "@/lib/types";
+import type { Chat, ChatDetail, MessageReportReason } from "@/lib/types";
 
 export type ChatResult = { ok: true; chat: ChatDetail } | { ok: false; error: string };
 
@@ -74,4 +74,37 @@ export async function hideChat(chatId: number): Promise<void> {
   if (!token) return;
   await apiFetch(`/my/chats/${chatId}/hide`, { method: "POST", token }).catch(() => undefined);
   revalidatePath("/", "layout");
+}
+
+/** Block the other side (neither can write to the other) or lift my block; answers with the chat as now. */
+export async function setChatBlock(chatId: number, block: boolean, lang: string): Promise<ChatResult> {
+  const token = await accountToken();
+  if (!token) return { ok: false, error: "signed_out" };
+  try {
+    await apiFetch(`/my/chats/${chatId}/block`, { method: block ? "POST" : "DELETE", token });
+    const chat = await apiFetch<ChatDetail>(`/my/chats/${chatId}?lang=${lang}`, { token });
+    return { ok: true, chat };
+  } catch (error) {
+    return { ok: false, error: reason(error) };
+  }
+}
+
+/** A message the other side wrote goes to the team for review. */
+export async function reportChatMessage(
+  chatId: number,
+  messageId: number,
+  why: MessageReportReason,
+): Promise<{ ok: boolean }> {
+  const token = await accountToken();
+  if (!token) return { ok: false };
+  try {
+    await apiFetch(`/my/chats/${chatId}/messages/${messageId}/report`, {
+      method: "POST",
+      body: { reason: why },
+      token,
+    });
+    return { ok: true };
+  } catch {
+    return { ok: false };
+  }
 }

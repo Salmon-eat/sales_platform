@@ -1,11 +1,12 @@
 "use client";
 
-import { ArrowLeft, Camera, Send } from "lucide-react";
+import { ArrowLeft, Ban, Camera, Send } from "lucide-react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 
-import { hideChat, openChat, replyInChat } from "@/app/[locale]/chat-actions";
+import { hideChat, openChat, replyInChat, setChatBlock } from "@/app/[locale]/chat-actions";
+import { ReportMessage } from "@/components/account/ReportMessage";
 import { asLocale } from "@/i18n/routing";
 import { prefixed } from "@/lib/routes";
 import type { Chat, ChatDetail } from "@/lib/types";
@@ -17,6 +18,7 @@ export function Chats({ initial }: { initial: Chat[] }) {
   const [list, setList] = useState(initial);
   const [open, setOpen] = useState<ChatDetail | null>(null);
   const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
   const bottom = useRef<HTMLDivElement>(null);
   const time = new Intl.DateTimeFormat(locale, {
     dateStyle: "short",
@@ -34,6 +36,7 @@ export function Chats({ initial }: { initial: Chat[] }) {
 
   async function select(id: number) {
     setBusy(true);
+    setFailed(false);
     const chat = await openChat(id, locale);
     setBusy(false);
     if (!chat) return;
@@ -53,7 +56,22 @@ export function Chats({ initial }: { initial: Chat[] }) {
     if (result.ok) {
       setOpen(result.chat);
       form.reset();
+    } else if (result.error === "blocked") {
+      // blocked from the other side meanwhile: show the conversation as it is now
+      setOpen({ ...open, can_write: false });
+    } else {
+      setFailed(true);
     }
+  }
+
+  async function toggleBlock() {
+    if (!open) return;
+    if (!open.i_blocked && !window.confirm(t("blockConfirm"))) return;
+    setBusy(true);
+    const result = await setChatBlock(open.id, !open.i_blocked, locale);
+    setBusy(false);
+    if (result.ok) setOpen(result.chat);
+    else setFailed(true);
   }
 
   async function remove(id: number) {
@@ -120,9 +138,14 @@ export function Chats({ initial }: { initial: Chat[] }) {
                     {t(open.selling ? "asSeller" : "asBuyer")}
                   </div>
                 </div>
-                <button type="button" className="link-button" onClick={() => remove(open.id)}>
-                  {t("hide")}
-                </button>
+                <div className="chat-thread__tools">
+                  <button type="button" className="link-button" onClick={toggleBlock} disabled={busy}>
+                    <Ban size={14} aria-hidden /> {open.i_blocked ? t("unblock") : t("block")}
+                  </button>
+                  <button type="button" className="link-button" onClick={() => remove(open.id)}>
+                    {t("hide")}
+                  </button>
+                </div>
               </header>
 
               <ol className="chat-messages">
@@ -130,17 +153,27 @@ export function Chats({ initial }: { initial: Chat[] }) {
                   <li key={message.id} className={message.mine ? "bubble bubble--mine" : "bubble"}>
                     <p>{message.text}</p>
                     <time dateTime={message.created_at}>{time.format(new Date(message.created_at))}</time>
+                    {!message.mine && <ReportMessage chatId={open.id} messageId={message.id} />}
                   </li>
                 ))}
                 <div ref={bottom} />
               </ol>
 
-              <form className="chat-send" onSubmit={send}>
-                <textarea name="text" rows={2} maxLength={2000} required placeholder={t("placeholder")} />
-                <button type="submit" className="btn btn--primary" disabled={busy} aria-label={t("send")}>
-                  <Send size={16} aria-hidden />
-                </button>
-              </form>
+              {failed && (
+                <p className="form-error" role="alert">
+                  {t("failed")}
+                </p>
+              )}
+              {open.can_write ? (
+                <form className="chat-send" onSubmit={send}>
+                  <textarea name="text" rows={2} maxLength={2000} required placeholder={t("placeholder")} />
+                  <button type="submit" className="btn btn--primary" disabled={busy} aria-label={t("send")}>
+                    <Send size={16} aria-hidden />
+                  </button>
+                </form>
+              ) : (
+                <p className="chat-closed muted">{open.i_blocked ? t("blockedByMe") : t("cannotWrite")}</p>
+              )}
             </>
           )}
         </div>

@@ -21,5 +21,12 @@
   "reason_duplicate": "Дубликат",
   "reason_offensive": "Оскорбительное",
   "reason_sold": "Уже продано",
-  "reason_other": "Другое"
+  "reason_other": "Другое",
+  "messagesTitle": "Жалобы на сообщения в чатах",
+  "messagesEmpty": "Жалоб на сообщения нет.",
+  "messageFrom": "Автор сообщения",
+  "messageAccept": "Жалоба обоснованна",
+  "messageSent": "Отправлено",
+  "messageKeep": "Всё в порядке, закрыть жалобу",
+  "blockSender": "Заблокировать отправителя"
 }
