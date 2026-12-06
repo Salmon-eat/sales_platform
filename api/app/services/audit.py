@@ -29,9 +29,11 @@ log = logging.getLogger("bazarcito.audit")
 API_VERSION_PREFIX = "/v1"
 ADMIN_PREFIX = "/admin/"
 
-# reads that show a candidate's personal data; every other read in the admin is not journalled
+# reads that show a candidate's personal data, the list included (it shows names and phones);
+# every other read in the admin is not journalled
 SENSITIVE_READS = frozenset(
     {
+        "/admin/applications",
         "/admin/applications/{application_id}",
         "/admin/applications/{application_id}/files/{file_id}",
         "/admin/applications/{application_id}/person-data",

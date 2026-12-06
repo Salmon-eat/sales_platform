@@ -47,6 +47,7 @@ def test_only_plain_numeric_path_ids_are_kept():
 def test_changes_and_sensitive_reads_are_journalled_ordinary_reads_are_not():
     assert audit.is_audited("PATCH", "/admin/employer-requests/{request_id}")
     assert audit.is_audited("GET", "/admin/applications/{application_id}/files/{file_id}")
+    assert audit.is_audited("GET", "/admin/applications")
     assert not audit.is_audited("GET", "/admin/employer-requests")
     assert not audit.is_audited("POST", "/account/me")
 
@@ -142,17 +143,16 @@ async def test_a_refused_attempt_keeps_no_unknown_keys_or_odd_ids(api, db, login
     assert (entry.target, entry.fields) == ({}, ["status"])
 
 
-async def test_opening_a_candidate_is_journalled_ordinary_lists_are_not(api, db, login):
+async def test_looking_at_candidates_is_journalled_other_lists_are_not(api, db, login):
     manager = await login.user(UserRole.MANAGER)
     headers = await login.headers(manager)
     await api.get("/v1/admin/employer-requests", headers=headers)
+    await api.get("/v1/admin/applications", headers=headers)
     await api.get("/v1/admin/applications/999999", headers=headers)
-    [entry] = await journal(db)
-    assert (entry.method, entry.route, entry.target) == (
-        "GET",
-        "/admin/applications/{application_id}",
-        {"application_id": 999999},
-    )
+    assert [(e.method, e.route, e.target) for e in await journal(db)] == [
+        ("GET", "/admin/applications", {}),
+        ("GET", "/admin/applications/{application_id}", {"application_id": 999999}),
+    ]
 
 
 async def test_nobody_signed_in_leaves_no_entry(api, db):
