@@ -5,9 +5,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 export type Tab = { key: string; href: string; label: string };
+/** The button for companies at the end of the row: not a section, so it is never "open". */
+export type ProLink = { href: string; label: string };
 
 /** The header tabs: the board's sections, in the order the API gives them. */
-export function SectionTabs({ tabs }: { tabs: Tab[] }) {
+export function SectionTabs({ tabs, pro }: { tabs: Tab[]; pro: ProLink }) {
   const pathname = decodeURIComponent(usePathname());
   const matches = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   // the longest match wins, should one tab's address ever start with another's
@@ -37,6 +39,9 @@ export function SectionTabs({ tabs }: { tabs: Tab[] }) {
           </Link>
         );
       })}
+      <Link href={pro.href} className="tab tab--pro">
+        {pro.label}
+      </Link>
     </nav>
   );
 }

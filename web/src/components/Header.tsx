@@ -35,12 +35,15 @@ export async function Header() {
     return target ? [{ key: card.key, href: target.href, label: tCards(`${card.key}.tab` as "choferes.tab") }] : [];
   });
 
+  // the companies' service; until it has its own page the button leads to its banner on the home page
+  const pro = { href: `${localizedPath(locale, { type: "home" })}#pro`, label: t("pro") };
+
   return (
     <header className="site-header">
       <HeaderScroll />
       <div className="container header-row">
         <Logo href={localizedPath(locale, { type: "home" })} />
-        <SectionTabs tabs={tabs} />
+        <SectionTabs tabs={tabs} pro={pro} />
         <div className="header-actions">
           <Suspense fallback={null}>
             <LocaleSwitcher />

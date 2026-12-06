@@ -69,10 +69,60 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
     color 0.15s,
     border-color 0.15s;
 }
-/* pointing at a section shows the same orange line the open one has */
-.tab:hover {
-  border-bottom-color: var(--accent);
-  color: var(--ink);
+/* pointing at a section raises a button under its name; the orange line stays the mark of the open one.
+   The button is a layer behind the text, so the row does not move when it appears. */
+.tab {
+  position: relative;
+  z-index: 0;
+}
+.tab::before {
+  content: "";
+  position: absolute;
+  inset: 13px -11px;
+  z-index: -1;
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 2px 6px rgb(0 0 0 / 0.08);
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity 0.15s,
+    transform 0.15s;
+}
+@media (hover: hover) {
+  .tab:hover {
+    color: var(--ink);
+  }
+  .tab:hover::before {
+    opacity: 1;
+    transform: none;
+  }
+}
+.tab:focus-visible::before {
+  opacity: 1;
+  transform: none;
+}
+/* Citobazar PRO: the service for companies is always a button, in the navy of its banner */
+.tab--pro {
+  margin-left: 14px;
+  color: #fff;
+  font-weight: 700;
+}
+.tab--pro::before {
+  background: var(--pro-navy);
+  box-shadow: none;
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) {
+  .tab--pro:hover {
+    color: #fff;
+  }
+  .tab--pro:hover::before {
+    background: var(--navy);
+  }
 }
 .tab-short {
   display: none;
@@ -2164,7 +2214,6 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
 
 /* ---------- Citobazar PRO banner on the home page ---------- */
 .pro-banner {
-  --pro-navy: #0e1a30;
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
@@ -3379,15 +3428,15 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
     padding: 12px 0 10px;
     font-size: 14px;
   }
+  .tab::before {
+    inset: 5px -10px 3px;
+  }
 }
 @media (max-width: 1000px) {
   .section-tabs {
     gap: 16px;
     /* tabs scroll sideways on narrow phones; the fading edge shows there is more */
     mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
-  }
-  .section-tabs:has(.tab:last-child[aria-current]) {
-    mask-image: none;
   }
   .tab-long {
     display: none;

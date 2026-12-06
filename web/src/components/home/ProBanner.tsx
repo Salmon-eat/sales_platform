@@ -15,7 +15,7 @@ export async function ProBanner({ locale }: { locale: Locale }) {
   const t = await getTranslations("home.pro");
 
   return (
-    <section className="pro-banner" aria-labelledby="pro-banner-title">
+    <section id="pro" className="pro-banner" aria-labelledby="pro-banner-title">
       <div className="pro-banner__body">
         <span className="pro-banner__badge">{t("badge")}</span>
         <h2 id="pro-banner-title">{t("title")}</h2>

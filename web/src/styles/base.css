@@ -15,6 +15,8 @@
   --accent-ink: #c2521a;
   /* the second brand colour, beside orange: icons and corners that are not actions */
   --navy: #102b46;
+  /* Citobazar PRO, the service for companies: its banner and its header button */
+  --pro-navy: #0e1a30;
 
   --ok-bg: #eaf3de;
   --ok-ink: #27500a;
