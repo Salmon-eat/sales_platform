@@ -105,12 +105,16 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
   transform: none;
 }
 /* Citobazar PRO: the service for companies is always a button, in the navy of its banner */
+/* its padding is inside the row, so the navy does not stick out of it and make the row scroll */
 .tab--pro {
-  margin-left: 14px;
+  margin-left: 4px;
+  padding-left: 14px;
+  padding-right: 14px;
   color: #fff;
   font-weight: 700;
 }
 .tab--pro::before {
+  inset-inline: 0;
   background: var(--pro-navy);
   box-shadow: none;
   opacity: 1;
@@ -3408,9 +3412,9 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
 }
 
 /* ---------- header and home, narrow screens ---------- */
-/* the six tabs need about 1280px next to the logo and the actions (in Russian and Ukrainian, the
- * longest); below that they get a row of their own under the logo */
-@media (max-width: 1279px) {
+/* the six tabs and the PRO button need about 1500px next to the logo and the actions (measured in all
+ * seven languages; Russian is the longest); below that they get a row of their own under the logo */
+@media (max-width: 1499px) {
   .header-row {
     flex-wrap: wrap;
     row-gap: 8px;
@@ -3424,12 +3428,13 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
     padding: 0 16px;
     border-top: 1px solid var(--line);
   }
+  /* only the height changes here: the sides keep their spacing (the PRO button needs its own) */
   .tab {
-    padding: 12px 0 10px;
+    padding-block: 12px 10px;
     font-size: 14px;
   }
   .tab::before {
-    inset: 5px -10px 3px;
+    inset-block: 5px 3px;
   }
 }
 @media (max-width: 1000px) {
