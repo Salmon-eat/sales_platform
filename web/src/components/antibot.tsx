@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 /** Cloudflare Turnstile site key; empty = the check is off (the API has the matching secret). */
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
@@ -56,13 +56,15 @@ export const honeypotValue = (form: FormData) => String(form.get("website") ?? "
  * (a token works once).
  */
 export function useHumanCheck(lang: string) {
-  const box = useRef<HTMLDivElement>(null);
+  // the slot may appear later than the hook (a form opened on click, a step shown again), so the widget
+  // is drawn whenever its box mounts, not only when the component does
+  const [box, setBox] = useState<HTMLDivElement | null>(null);
   const widget = useRef<string | null>(null);
   const value = useRef<string | null>(null);
 
   useEffect(() => {
-    if (!SITE_KEY || !box.current) return;
-    const el = box.current;
+    if (!SITE_KEY || !box) return;
+    const el = box;
     let cancelled = false;
     loadScript()
       .then(() => {
@@ -81,8 +83,9 @@ export function useHumanCheck(lang: string) {
       cancelled = true;
       if (widget.current) window.turnstile?.remove(widget.current);
       widget.current = null;
+      value.current = null;
     };
-  }, [lang]);
+  }, [lang, box]);
 
   const reset = useCallback(() => {
     value.current = null;
@@ -90,7 +93,7 @@ export function useHumanCheck(lang: string) {
   }, []);
 
   return {
-    slot: SITE_KEY ? <div ref={box} className="human-check" /> : null,
+    slot: SITE_KEY ? <div ref={setBox} className="human-check" /> : null,
     token: () => value.current,
     reset,
   };

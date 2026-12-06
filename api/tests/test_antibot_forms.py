@@ -16,7 +16,7 @@ def check_on(monkeypatch):
 
 @pytest.mark.parametrize("captcha", [None, "bot"])
 async def test_no_code_is_sent_without_a_valid_check(api, check_on, captcha):
-    response = await api.post("/v1/account/code", json={"email": "ana@example.test", "captcha": captcha})
+    response = await api.post("/v1/account/code", json={"email": "ana@example.com", "captcha": captcha})
     assert (response.status_code, response.json()["detail"]) == (400, "captcha")
 
 
@@ -34,7 +34,8 @@ async def test_a_report_with_a_valid_check_is_taken(api, login, make, check_on):
     assert (await api.post("/v1/reports", json=body)).status_code == 202
 
 
-async def test_with_the_check_off_nothing_changes(api, login, make):
+async def test_with_the_check_off_nothing_changes(api, login, make, monkeypatch):
+    monkeypatch.setattr(settings, "turnstile_secret_key", "")
     listing = await make.listing(await login.user())
     body = {"listing_id": listing.id, "reason": "spam"}
     assert (await api.post("/v1/reports", json=body)).status_code == 202
