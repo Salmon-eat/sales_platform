@@ -101,29 +101,37 @@ def _seeded() -> set[tuple[str, str]]:
 
 
 async def delete_demo_listings(session: AsyncSession, *, apply: bool) -> DemoRemoval:
-    """The seeded vacancies, posted by staff, with the seed's exact title in the seed's category.
-    One that has an application or a conversation is kept: deleting it would take real people's
-    messages with it. Without apply, only counts."""
+    """The seeded vacancies: posted by the team (no owning account, as save_listing leaves a staff
+    post) with the seed's exact title in the seed's category. One that has an application or a
+    conversation is kept: deleting it would take real people's messages with it. Without apply,
+    only counts."""
     pairs = list(_seeded())
     demo = (
         select(Listing.id)
-        .join(User, User.id == Listing.owner_id)
         .join(Category, Category.id == Listing.category_id)
         .join(ListingTranslation, ListingTranslation.listing_id == Listing.id)
         .where(
-            User.role == UserRole.ADMIN,
+            Listing.owner_id.is_(None),
             tuple_(Category.slug["es"].astext, ListingTranslation.title).in_(pairs),
         )
         .distinct()
     )
     found = list(await session.scalars(demo))
-    answered = exists().where(Application.listing_id == Listing.id) | exists().where(
-        Conversation.listing_id == Listing.id
+    unanswered = ~(
+        exists().where(Application.listing_id == Listing.id)
+        | exists().where(Conversation.listing_id == Listing.id)
     )
-    removable = list(await session.scalars(select(Listing.id).where(Listing.id.in_(found), ~answered)))
+    if apply and found:
+        # a new chat needs the ad row, so it waits for this lock; the answers are read after it
+        await session.execute(select(Listing.id).where(Listing.id.in_(found)).with_for_update())
+    removable = list(await session.scalars(select(Listing.id).where(Listing.id.in_(found), unanswered)))
+    deleted = 0
     if apply and removable:
-        await session.execute(delete(Listing).where(Listing.id.in_(removable)))
+        # the same check once more inside the delete, for an application sent in the meantime
+        result = await session.execute(delete(Listing).where(Listing.id.in_(removable), unanswered))
+        deleted = result.rowcount or 0
+    if apply:
         await session.commit()
     return DemoRemoval(
-        found=len(found), kept=len(found) - len(removable), deleted=len(removable) if apply else 0
+        found=len(found), kept=len(found) - (deleted if apply else len(removable)), deleted=deleted
     )
