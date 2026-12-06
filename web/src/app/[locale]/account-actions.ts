@@ -41,10 +41,10 @@ async function keepSession(session: SessionOut, ids: number[]): Promise<void> {
   }
 }
 
-/** Step one: email a sign-in code. */
-export async function requestCode(email: string, lang: string): Promise<SignInState> {
+/** Step one: email a sign-in code (behind the anti-bot check, since it sends an email). */
+export async function requestCode(email: string, lang: string, captcha: string | null): Promise<SignInState> {
   try {
-    await apiFetch("/account/code", { method: "POST", body: { email, lang } });
+    await apiFetch("/account/code", { method: "POST", body: { email, lang, captcha } });
     return { ok: true };
   } catch (error) {
     return { error: reason(error) };

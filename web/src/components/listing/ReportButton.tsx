@@ -1,10 +1,11 @@
 "use client";
 
 import { Flag } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, useState } from "react";
 
 import { type ReportReason, reportListing } from "@/app/[locale]/report-actions";
+import { useHumanCheck } from "@/components/antibot";
 
 const REASONS: ReportReason[] = [
   "fraud",
@@ -23,18 +24,24 @@ export function ReportButton({ listingId }: { listingId: number }) {
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState<"captcha" | "failed" | null>(null);
+  const human = useHumanCheck(useLocale());
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     setBusy(true);
-    await reportListing(
+    setError(null);
+    const result = await reportListing(
       listingId,
       String(form.get("reason") ?? "other") as ReportReason,
       String(form.get("note") ?? ""),
+      human.token(),
     );
+    human.reset();
     setBusy(false);
-    setSent(true);
+    if (result.ok) setSent(true);
+    else setError(result.error ?? "failed");
   }
 
   if (sent) {
@@ -63,6 +70,12 @@ export function ReportButton({ listingId }: { listingId: number }) {
             <span>{t("note")}</span>
             <textarea name="note" rows={2} maxLength={500} placeholder={t("notePlaceholder")} />
           </label>
+          {human.slot}
+          {error && (
+            <p className="form-error" role="alert">
+              {error === "captcha" ? t("errorCaptcha") : t("failed")}
+            </p>
+          )}
           <div className="report__actions">
             <button type="submit" className="btn btn--outline btn--sm" disabled={busy}>
               {busy ? t("sending") : t("send")}

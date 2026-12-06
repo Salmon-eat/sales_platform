@@ -20,11 +20,11 @@ from app.schemas.account import (
     AccountSession,
     AccountUpdate,
     CodeIn,
-    EmailIn,
+    CodeRequestIn,
     FavoritesIn,
     GoogleLoginIn,
 )
-from app.services import accounts
+from app.services import accounts, antibot
 from app.services.auth import open_session, revoke_all
 
 router = APIRouter(prefix="/account", tags=["account"])
@@ -42,8 +42,9 @@ async def _sign_in(session: AsyncSession, request: Request, user: User) -> Accou
 
 
 @router.post("/code", status_code=status.HTTP_202_ACCEPTED)
-async def request_code(body: EmailIn, redis: RedisDep) -> dict[str, bool]:
+async def request_code(body: CodeRequestIn, request: Request, redis: RedisDep) -> dict[str, bool]:
     """Send a sign-in code. The answer is the same whether or not the address has an account."""
+    await antibot.require_human(body.captcha, client_ip(request))
     await accounts.send_code(redis, body.email, body.lang)
     return {"sent": True}
 

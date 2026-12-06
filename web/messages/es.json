@@ -600,7 +600,8 @@
       "invalid_token": "No se ha podido entrar con Google. Inténtalo de nuevo.",
       "not_allowed": "Esta cuenta está bloqueada.",
       "signed_out": "La sesión ha terminado. Entra de nuevo.",
-      "generic": "Algo ha salido mal. Inténtalo de nuevo."
+      "generic": "Algo ha salido mal. Inténtalo de nuevo.",
+      "captcha": "No hemos podido confirmar que no eres un robot. Recarga la página e inténtalo de nuevo."
     }
   },
   "post": {
@@ -878,7 +879,9 @@
     "reason_duplicate": "Duplicado",
     "reason_offensive": "Contenido ofensivo",
     "reason_sold": "Ya vendido o no disponible",
-    "reason_other": "Otro"
+    "reason_other": "Otro",
+    "errorCaptcha": "No hemos podido confirmar que no eres un robot. Recarga la página e inténtalo de nuevo.",
+    "failed": "Algo ha salido mal. Inténtalo de nuevo."
   },
   "companies": {
     "title": "Empresas",

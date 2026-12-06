@@ -600,7 +600,8 @@
       "invalid_token": "Google sign-in failed. Try again.",
       "not_allowed": "This account is blocked.",
       "signed_out": "Your session ended. Sign in again.",
-      "generic": "Something went wrong. Try again."
+      "generic": "Something went wrong. Try again.",
+      "captcha": "We could not confirm you are not a robot. Reload the page and try again."
     }
   },
   "post": {
@@ -878,7 +879,9 @@
     "reason_duplicate": "Duplicate",
     "reason_offensive": "Offensive content",
     "reason_sold": "Already sold or gone",
-    "reason_other": "Something else"
+    "reason_other": "Something else",
+    "errorCaptcha": "We could not confirm you are not a robot. Reload the page and try again.",
+    "failed": "Something went wrong. Try again."
   },
   "companies": {
     "title": "Companies",

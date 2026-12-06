@@ -600,7 +600,8 @@
       "invalid_token": "La connexion avec Google a échoué. Réessayez.",
       "not_allowed": "Ce compte est bloqué.",
       "signed_out": "La session a pris fin. Reconnectez-vous.",
-      "generic": "Une erreur s'est produite. Réessayez."
+      "generic": "Une erreur s'est produite. Réessayez.",
+      "captcha": "Nous n'avons pas pu vérifier que vous n'êtes pas un robot. Rechargez la page et réessayez."
     }
   },
   "post": {
@@ -878,7 +879,9 @@
     "reason_duplicate": "Doublon",
     "reason_offensive": "Contenu offensant",
     "reason_sold": "Déjà vendu ou indisponible",
-    "reason_other": "Autre"
+    "reason_other": "Autre",
+    "errorCaptcha": "Nous n'avons pas pu vérifier que vous n'êtes pas un robot. Rechargez la page et réessayez.",
+    "failed": "Une erreur s'est produite. Réessayez."
   },
   "companies": {
     "title": "Entreprises",

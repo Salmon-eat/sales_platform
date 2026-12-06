@@ -11,6 +11,12 @@ class EmailIn(BaseModel):
     lang: Lang = "es"
 
 
+class CodeRequestIn(EmailIn):
+    """Asking for a code sends an email, so it is guarded like the public forms."""
+
+    captcha: str | None = Field(None, max_length=2048, description="Cloudflare Turnstile token")
+
+
 class CodeIn(EmailIn):
     code: str = Field(min_length=4, max_length=8, pattern=r"^\d+$")
 

@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field, field_validator
 from app.api.deps import OptionalUser, SessionDep
 from app.core.ratelimit import client_ip
 from app.models.report import MAX_NOTE, REPORT_REASONS
-from app.services import reports
+from app.services import antibot, reports
 
 router = APIRouter(prefix="/reports", tags=["reports"])
 
@@ -19,6 +19,7 @@ class ReportIn(BaseModel):
     listing_id: int
     reason: Reason
     note: str | None = Field(None, max_length=MAX_NOTE)
+    captcha: str | None = Field(None, max_length=2048, description="Cloudflare Turnstile token")
 
     @field_validator("note")
     @classmethod
@@ -31,5 +32,6 @@ async def report(
     body: ReportIn, request: Request, session: SessionDep, user: OptionalUser
 ) -> dict[str, bool]:
     """Always the same answer: nobody learns whether their complaint was the first or the tenth."""
+    await antibot.require_human(body.captcha, client_ip(request))
     await reports.create(session, body.listing_id, body.reason, body.note, user, client_ip(request))
     return {"received": True}

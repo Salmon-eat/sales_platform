@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 
 import { requestCode, signInWithCode, signInWithGoogle } from "@/app/[locale]/account-actions";
+import { useHumanCheck } from "@/components/antibot";
 import { asLocale } from "@/i18n/routing";
 import { localizedPath } from "@/lib/routes";
 import { useFavorites } from "@/lib/saved";
@@ -28,6 +29,7 @@ export function SignInForm({ next }: { next?: string }) {
   // we only show its place, and the "or" line, once it is really there
   const [googleShown, setGoogleShown] = useState(false);
   const googleBox = useRef<HTMLDivElement>(null);
+  const human = useHumanCheck(locale);
 
   const done = () => router.replace(next || localizedPath(locale, { type: "static", key: "account" }));
 
@@ -62,7 +64,8 @@ export function SignInForm({ next }: { next?: string }) {
     event.preventDefault();
     setBusy(true);
     setError(null);
-    const result = await requestCode(email.trim(), locale);
+    const result = await requestCode(email.trim(), locale, human.token());
+    human.reset();
     setBusy(false);
     if (result.ok) setStep("code");
     else setError(result.error ?? "generic");
@@ -102,6 +105,7 @@ export function SignInForm({ next }: { next?: string }) {
               placeholder={t("emailPlaceholder")}
             />
           </label>
+          {human.slot}
           <button type="submit" className="btn btn--primary btn--lg btn--block" disabled={busy}>
             <Mail size={16} aria-hidden /> {busy ? t("sending") : t("sendCode")}
           </button>

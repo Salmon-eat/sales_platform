@@ -600,7 +600,8 @@
       "invalid_token": "Anmeldung mit Google fehlgeschlagen. Versuchen Sie es erneut.",
       "not_allowed": "Dieses Konto ist gesperrt.",
       "signed_out": "Die Sitzung ist beendet. Melden Sie sich erneut an.",
-      "generic": "Etwas ist schiefgelaufen. Versuchen Sie es erneut."
+      "generic": "Etwas ist schiefgelaufen. Versuchen Sie es erneut.",
+      "captcha": "Wir konnten nicht bestätigen, dass Sie kein Roboter sind. Laden Sie die Seite neu und versuchen Sie es erneut."
     }
   },
   "post": {
@@ -878,7 +879,9 @@
     "reason_duplicate": "Duplikat",
     "reason_offensive": "Anstößiger Inhalt",
     "reason_sold": "Schon verkauft oder nicht verfügbar",
-    "reason_other": "Sonstiges"
+    "reason_other": "Sonstiges",
+    "errorCaptcha": "Wir konnten nicht bestätigen, dass Sie kein Roboter sind. Laden Sie die Seite neu und versuchen Sie es erneut.",
+    "failed": "Etwas ist schiefgelaufen. Versuchen Sie es erneut."
   },
   "companies": {
     "title": "Firmen",
