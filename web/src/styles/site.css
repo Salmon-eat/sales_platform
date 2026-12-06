@@ -1491,8 +1491,11 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
   /* up behind the header too: its frosted glass shows the picture, not a blank strip */
   inset: calc(-1 * var(--header-h, 0px)) 0 0;
   pointer-events: none;
-  /* the towns sit in the middle band of the picture: keep it in view on a wide, short strip */
-  background: url("/decor/hero-1200.webp") center 42% / cover no-repeat;
+  /* the picture ends just under the towns (its empty haze is cut off), so they reach down beside the
+     search box; on a wide screen the sky goes first */
+  background: url("/decor/hero-1200.webp") center 75% / cover no-repeat;
+  /* the towns melt into the page instead of ending at a hard line */
+  mask-image: linear-gradient(#000 78%, transparent);
 }
 @media (min-width: 1200px) {
   :root:not([data-theme="dark"]) .home-search::before {
