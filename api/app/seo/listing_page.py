@@ -9,7 +9,7 @@ from sqlalchemy.orm import selectinload
 
 from app.models import Category, Listing, Location, Section, User
 from app.models.i18n import format_number, tr
-from app.models.listing import owner_still_here
+from app.models.listing import has_public_page
 from app.schemas.pages import (
     AttributeValue,
     ListingDetail,
@@ -26,7 +26,6 @@ from app.services.listing_contact import can_chat, contact_ways, listing_action
 from app.services.listings import public_cards
 
 SIMILAR = 6
-PUBLIC_STATUSES = {"active", "expired", "closed"}
 
 
 def listing_state(listing: Listing, now: datetime) -> str:
@@ -38,10 +37,10 @@ def listing_state(listing: Listing, now: datetime) -> str:
 async def get_public_listing(session: AsyncSession, listing_id: int) -> Listing:
     listing = await session.scalar(
         select(Listing)
-        .where(Listing.id == listing_id, owner_still_here())
+        .where(Listing.id == listing_id, has_public_page())
         .options(selectinload(Listing.translations), selectinload(Listing.photos))
     )
-    if listing is None or listing.status not in PUBLIC_STATUSES:
+    if listing is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Listing not found")
     return listing
 

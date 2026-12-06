@@ -16,6 +16,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.models import Category, Listing, Location, Section, SlugHistory
+from app.models.listing import has_public_page
 from app.models.pages import SeoPage
 from app.seo.paths import (
     FEATURES,
@@ -278,9 +279,11 @@ async def _resolve_listing(
     if parsed is None:
         return Resolved(type="not_found")
     listing = await session.scalar(
-        select(Listing).where(Listing.id == parsed[1]).options(selectinload(Listing.translations))
+        select(Listing)
+        .where(Listing.id == parsed[1], has_public_page())
+        .options(selectinload(Listing.translations))
     )
-    if listing is None or listing.status not in {"active", "expired", "closed"}:
+    if listing is None:
         return Resolved(type="not_found")
 
     listing_section = (

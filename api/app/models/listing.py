@@ -10,6 +10,7 @@ from sqlalchemy import (
     SmallInteger,
     String,
     Text,
+    and_,
     func,
     or_,
     select,
@@ -155,3 +156,13 @@ def owner_still_here() -> ColumnElement[bool]:
     """An ad is shown to visitors only while whoever posted it is still here: the team's own ads have
     no owner; a blocked or deleted owner takes every ad down, closed and expired ones included."""
     return or_(Listing.owner_id.is_(None), Listing.owner_id.in_(working_accounts()))
+
+
+# an ad that is on, or that was on and finished (its page stays up marked as sold or expired)
+PAGE_STATUSES = ("active", "expired", "closed")
+
+
+def has_public_page() -> ColumnElement[bool]:
+    """The one rule for "a visitor can open this ad's page": the page itself, its address in other
+    languages and redirects (the resolver), and the cheap state check the web proxy makes."""
+    return and_(Listing.status.in_(PAGE_STATUSES), owner_still_here())
