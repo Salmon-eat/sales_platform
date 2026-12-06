@@ -16,7 +16,8 @@ import type { Locale } from "@/i18n/routing";
 import { localizedPath } from "@/lib/routes";
 
 // the form at the bottom of this page; the companies' button scrolls to it
-const REQUEST_ANCHOR = "solicitar";
+/** The staff request form on the PRO page; the home banner links straight to it. */
+export const PRO_REQUEST_ANCHOR = "solicitar";
 
 const FEATURES = [
   { key: "featureSelection", icon: Users },
@@ -89,7 +90,7 @@ export async function ProPage({ locale }: { locale: Locale }) {
                   <li key={key}>{t(key)}</li>
                 ))}
               </ul>
-              <a href={`#${REQUEST_ANCHOR}`} className="btn btn--primary btn--lg">
+              <a href={`#${PRO_REQUEST_ANCHOR}`} className="btn btn--primary btn--lg">
                 {t("companiesButton")}
                 <ArrowRight size={16} aria-hidden />
               </a>
@@ -138,7 +139,7 @@ export async function ProPage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        <section id={REQUEST_ANCHOR} className="pro-request" aria-labelledby="pro-request-title">
+        <section id={PRO_REQUEST_ANCHOR} className="pro-request" aria-labelledby="pro-request-title">
           <h2 id="pro-request-title">{t("requestTitle")}</h2>
           <EmployerRequestForm />
         </section>

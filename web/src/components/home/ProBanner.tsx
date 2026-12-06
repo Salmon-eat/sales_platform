@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@/i18n/routing";
+import { PRO_REQUEST_ANCHOR } from "@/components/pro/ProPage";
 import { localizedPath } from "@/lib/routes";
 
 import { CountUp } from "./CountUp";
@@ -10,9 +11,12 @@ import { PRO_STATS } from "./pro-stats";
 
 const PHOTO_WIDTHS = [640, 1200] as const;
 
-/** The home page invitation for companies: what Citobazar PRO promises, its figures and a way to post a job. */
+/** The home page invitation for companies: what Citobazar PRO promises, its figures and the way to ask
+ * PRO for staff (the request form on the PRO page, not self-service job posting). */
 export async function ProBanner({ locale }: { locale: Locale }) {
   const t = await getTranslations("home.pro");
+  const tPro = await getTranslations("proPage");
+  const request = `${localizedPath(locale, { type: "agency", key: "pro" })}#${PRO_REQUEST_ANCHOR}`;
 
   return (
     <section id="pro" className="pro-banner" aria-labelledby="pro-banner-title">
@@ -30,8 +34,8 @@ export async function ProBanner({ locale }: { locale: Locale }) {
             </div>
           ))}
         </dl>
-        <Link href={localizedPath(locale, { type: "static", key: "publish" })} className="btn btn--primary btn--lg">
-          {t("button")}
+        <Link href={request} className="btn btn--primary btn--lg">
+          {tPro("companiesButton")}
           <ArrowRight size={16} aria-hidden />
         </Link>
       </div>
