@@ -132,7 +132,17 @@
     "historyClear": "Borrar",
     "ctaTitle": "Publica tu anuncio gratis",
     "ctaText": "Entra con Google o con un código al correo · hasta 10 fotos · revisado por un moderador",
-    "ctaButton": "Publicar anuncio"
+    "ctaButton": "Publicar anuncio",
+    "pro": {
+      "badge": "Citobazar PRO · Empresas",
+      "title": "No buscamos simplemente trabajadores.",
+      "lead": "Construimos equipos que hacen crecer empresas.",
+      "companies": "Empresas colaboradoras",
+      "candidates": "Candidatos registrados",
+      "hires": "Incorporaciones profesionales",
+      "satisfaction": "Satisfacción empresarial",
+      "button": "Publicar una oferta"
+    }
   },
   "sectors": {
     "transport": "Transporte",

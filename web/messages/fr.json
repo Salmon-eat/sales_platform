@@ -132,7 +132,17 @@
     "historyClear": "Effacer",
     "ctaTitle": "Publiez votre annonce gratuitement",
     "ctaText": "Connexion avec Google ou par code e-mail · jusqu'à 10 photos · vérifiée par un modérateur",
-    "ctaButton": "Publier une annonce"
+    "ctaButton": "Publier une annonce",
+    "pro": {
+      "badge": "Citobazar PRO · Entreprises",
+      "title": "Nous ne cherchons pas simplement des travailleurs.",
+      "lead": "Nous bâtissons des équipes qui font grandir les entreprises.",
+      "companies": "Entreprises partenaires",
+      "candidates": "Candidats inscrits",
+      "hires": "Recrutements professionnels",
+      "satisfaction": "Satisfaction des entreprises",
+      "button": "Publier une offre"
+    }
   },
   "sectors": {
     "transport": "Transport",

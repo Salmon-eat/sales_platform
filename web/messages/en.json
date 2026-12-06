@@ -132,7 +132,17 @@
     "historyClear": "Clear",
     "ctaTitle": "Post your listing for free",
     "ctaText": "Sign in with Google or an email code · up to 10 photos · checked by a moderator",
-    "ctaButton": "Post a listing"
+    "ctaButton": "Post a listing",
+    "pro": {
+      "badge": "Citobazar PRO · Companies",
+      "title": "We don't just look for workers.",
+      "lead": "We build teams that help businesses grow.",
+      "companies": "Partner companies",
+      "candidates": "Registered candidates",
+      "hires": "Professional hires",
+      "satisfaction": "Client satisfaction",
+      "button": "Post a job"
+    }
   },
   "sectors": {
     "transport": "Transport",

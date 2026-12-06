@@ -132,7 +132,17 @@
     "historyClear": "Löschen",
     "ctaTitle": "Inserieren Sie kostenlos",
     "ctaText": "Anmeldung mit Google oder per E-Mail-Code · bis zu 10 Fotos · von einem Moderator geprüft",
-    "ctaButton": "Anzeige aufgeben"
+    "ctaButton": "Anzeige aufgeben",
+    "pro": {
+      "badge": "Citobazar PRO · Unternehmen",
+      "title": "Wir suchen nicht einfach Arbeitskräfte.",
+      "lead": "Wir bauen Teams, die Unternehmen wachsen lassen.",
+      "companies": "Partnerunternehmen",
+      "candidates": "Registrierte Bewerber",
+      "hires": "Professionelle Einstellungen",
+      "satisfaction": "Kundenzufriedenheit",
+      "button": "Stellenangebot aufgeben"
+    }
   },
   "sectors": {
     "transport": "Transport",
