@@ -58,6 +58,7 @@ export function ResumeForm({ initial, cities }: Props) {
         schedule,
         salary_min: number("salary_min"),
         salary_period: "month",
+        is_public: form.get("is_public") !== null,
       },
       locale,
     );
@@ -244,6 +245,10 @@ export function ResumeForm({ initial, cities }: Props) {
           <label className="check">
             <input type="checkbox" name="relocate" defaultChecked={resume?.relocate ?? false} />
             <span>{t("relocate")}</span>
+          </label>
+          <label className="check">
+            <input type="checkbox" name="is_public" defaultChecked={resume?.is_public ?? true} />
+            <span>{t("isPublic")}</span>
           </label>
         </div>
 

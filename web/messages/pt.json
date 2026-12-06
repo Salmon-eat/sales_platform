@@ -806,6 +806,7 @@
     "workPermit": "Tenho autorização de trabalho em Espanha",
     "hasCar": "Tenho carro",
     "relocate": "Posso mudar-me",
+    "isPublic": "Mostrar os dados do meu currículo às empresas a que me candidato",
     "create": "Criar currículo",
     "saveChanges": "Guardar",
     "saved": "Guardado",
