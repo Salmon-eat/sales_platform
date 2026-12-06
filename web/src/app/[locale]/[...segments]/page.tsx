@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { StaticPage } from "@/components/content/StaticPage";
 import { DriversPage } from "@/components/drivers/DriversPage";
 import { ListingPage, listingMetadata } from "@/components/listing/ListingPage";
+import { ProPage } from "@/components/pro/ProPage";
 import { ListPage, listMetadata } from "@/components/search/ListPage";
 import { SearchAll, searchAllMetadata } from "@/components/search/SearchAll";
 import { BlogList, blogMetadata, PostPage as BlogPost, postMetadata } from "@/components/blog/BlogPages";
@@ -14,7 +15,7 @@ import { SellerPage, sellerMetadata } from "@/components/seller/SellerPage";
 import { ServicePage, ServicesCatalog, servicesMetadata } from "@/components/services/ServicePages";
 import { asLocale, type Locale } from "@/i18n/routing";
 import { resolvePath } from "@/lib/api";
-import { type AppRoute, localizedPath, prefixed, resolveSegments, safeNext } from "@/lib/routes";
+import { type AgencyKey, type AppRoute, localizedPath, prefixed, resolveSegments, safeNext } from "@/lib/routes";
 import type { RawSearchParams } from "@/lib/search-url";
 import { routeAlternates, routeRobots } from "@/lib/seo";
 import type { ResolveOut } from "@/lib/types";
@@ -56,10 +57,12 @@ async function resolve({ params, searchParams }: Props): Promise<Target> {
   return { kind: "api", locale, resolved };
 }
 
+const AGENCY_TITLES = { drivers: "drivers.title", pro: "proPage.metaTitle" } as const satisfies Record<AgencyKey, string>;
+
 async function routeTitle(locale: Locale, route: AppRoute): Promise<string> {
   const t = await getTranslations({ locale });
   if (route.type === "static") return t(`static.${route.key}`);
-  if (route.type === "agency") return t("drivers.title");
+  if (route.type === "agency") return t(AGENCY_TITLES[route.key]);
   return t("meta.siteName");
 }
 
@@ -108,7 +111,9 @@ export default async function ResolvedPage(props: Props) {
     return <CompanyCatalogue locale={locale} searchParams={await props.searchParams} />;
   }
   if (route.type === "company") return <CompanyPage locale={locale} slug={route.slug} />;
-  if (route.type === "agency") return <DriversPage locale={locale} />;
+  if (route.type === "agency") {
+    return route.key === "pro" ? <ProPage locale={locale} /> : <DriversPage locale={locale} />;
+  }
   if (route.type === "static") {
     const { tab, edit, next } = await props.searchParams;
     return (

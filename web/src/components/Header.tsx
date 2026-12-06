@@ -36,7 +36,7 @@ export async function Header() {
   });
 
   // the companies' service; until it has its own page the button leads to its banner on the home page
-  const pro = { href: `${localizedPath(locale, { type: "home" })}#pro`, label: t("pro") };
+  const pro = { href: localizedPath(locale, { type: "agency", key: "pro" }), label: t("pro") };
 
   return (
     <header className="site-header">
