@@ -1,0 +1,14 @@
+{
+  "title": "Opiniones",
+  "subtitle": "Opiniones de compradores sobre vendedores. Una opinión ofensiva o falsa se puede ocultar: desaparece de la página del vendedor y de su valoración, pero no se borra.",
+  "tabShown": "En la web",
+  "tabHidden": "Ocultas",
+  "empty": "No hay opiniones.",
+  "seller": "Vendedor",
+  "author": "Autor",
+  "reply": "Respuesta del vendedor",
+  "hide": "Ocultar",
+  "show": "Volver a mostrar",
+  "done": "Hecho",
+  "failed": "No se pudo. Inténtalo de nuevo."
+}

@@ -163,3 +163,36 @@ async def seller_page(session: AsyncSession, seller_id: int, lang: str) -> dict:
         "reviews": await about(session, seller_id),
         "listings": await public_cards(session, list(rows), lang),
     }
+
+
+# ---------------------------------------------------------------------------- moderation
+
+
+async def for_staff(session: AsyncSession, *, hidden: bool, page: int, per_page: int) -> dict:
+    """Newest first: what readers see now (hidden=False), or what the team has taken down."""
+    cond = SellerReview.is_hidden.is_(hidden)
+    total = await session.scalar(select(func.count()).select_from(SellerReview).where(cond)) or 0
+    rows = (
+        await session.scalars(
+            select(SellerReview)
+            .where(cond)
+            .order_by(SellerReview.created_at.desc())
+            .offset((page - 1) * per_page)
+            .limit(per_page)
+        )
+    ).all()
+    items = [
+        {**await as_dict(session, row), "seller_id": row.seller_id, "is_hidden": row.is_hidden}
+        for row in rows
+    ]
+    return {"items": items, "total": total, "page": page, "per_page": per_page}
+
+
+async def set_hidden(session: AsyncSession, review_id: int, hidden: bool) -> None:
+    """A hidden review leaves the seller's page and their rating; it is kept, so it can come back.
+    Who did it and when is in the staff journal."""
+    review = await session.get(SellerReview, review_id)
+    if review is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "not_found")
+    review.is_hidden = hidden
+    await session.commit()

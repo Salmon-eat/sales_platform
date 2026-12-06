@@ -1,0 +1,14 @@
+{
+  "title": "Reviews",
+  "subtitle": "Buyers' reviews of sellers. An abusive or fake review can be hidden: it leaves the seller's page and the rating, but is not deleted.",
+  "tabShown": "On the site",
+  "tabHidden": "Hidden",
+  "empty": "No reviews.",
+  "seller": "Seller",
+  "author": "Author",
+  "reply": "Seller's reply",
+  "hide": "Hide",
+  "show": "Put back on the site",
+  "done": "Done",
+  "failed": "That did not work. Please try again."
+}

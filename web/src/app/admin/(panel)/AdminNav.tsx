@@ -10,6 +10,7 @@ type Key =
   | "employerRequests"
   | "moderation"
   | "reports"
+  | "reviews"
   | "orders"
   | "posts"
   | "listings"
@@ -26,6 +27,7 @@ const STAFF: Item[] = [
   { href: "/admin/employer-requests", label: "employerRequests" },
   { href: "/admin/moderation", label: "moderation" },
   { href: "/admin/reports", label: "reports" },
+  { href: "/admin/reviews", label: "reviews" },
   { href: "/admin/listings", label: "listings" },
   { href: "/admin/orders", label: "orders" },
   { href: "/admin/posts", label: "posts" },
