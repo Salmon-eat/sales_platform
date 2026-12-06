@@ -12,6 +12,7 @@ from app.api.deps import RedisDep, SessionDep
 from app.core.config import settings
 from app.models import Category, Listing, ListingTranslation, Location, Section
 from app.models.i18n import tr
+from app.models.listing import owner_still_here
 from app.models.pages import ContentBlock, EmployerRequest, SeoPage
 from app.schemas.common import Lang
 from app.schemas.pages import (
@@ -24,7 +25,7 @@ from app.schemas.pages import (
     SitemapEntry,
     SitemapPage,
 )
-from app.seo.listing_page import build_listing_detail, get_public_listing, listing_state
+from app.seo.listing_page import PUBLIC_STATUSES, build_listing_detail, get_public_listing, listing_state
 from app.seo.paths import FEATURES, LANGS, list_path, listing_path
 from app.seo.resolver import resolve_path
 from app.services import antibot
@@ -84,8 +85,8 @@ async def listing_card(listing_id: int, session: SessionDep, lang: Lang = "es") 
 @router.get("/listings/{listing_id}/state")
 async def listing_card_state(listing_id: int, session: SessionDep) -> dict[str, str]:
     """Cheap check for the web proxy: `gone` -> 410 (closed more than 90 days ago)."""
-    listing = await session.scalar(select(Listing).where(Listing.id == listing_id))
-    if listing is None or listing.status not in {"active", "expired", "closed"}:
+    listing = await session.scalar(select(Listing).where(Listing.id == listing_id, owner_still_here()))
+    if listing is None or listing.status not in PUBLIC_STATUSES:
         return {"state": "missing"}
     return {"state": listing_state(listing, datetime.now(UTC))}
 

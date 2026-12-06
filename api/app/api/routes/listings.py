@@ -10,6 +10,7 @@ from sqlalchemy.orm import selectinload
 
 from app.api.deps import RedisDep, SessionDep
 from app.models import Category, Listing
+from app.models.listing import owner_still_here
 from app.schemas.common import Lang
 from app.schemas.listing import ListingCard, ListingStats
 from app.schemas.search import SearchResponse, SuggestResponse
@@ -106,7 +107,7 @@ async def cards(
     rows = (
         await session.scalars(
             select(Listing)
-            .where(Listing.id.in_(wanted), Listing.status.in_(statuses))
+            .where(Listing.id.in_(wanted), Listing.status.in_(statuses), owner_still_here())
             .options(selectinload(Listing.translations))
         )
     ).all()

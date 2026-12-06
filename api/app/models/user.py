@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import DateTime, ForeignKey, String, func
+from sqlalchemy import DateTime, ForeignKey, Select, String, func, select
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.models.base import Base, TimestampMixin, str_enum
@@ -63,3 +63,9 @@ class UserSession(Base):
     revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     ip: Mapped[str | None] = mapped_column(String(45))
     user_agent: Mapped[str | None] = mapped_column(String(300))
+
+
+def working_accounts() -> Select[tuple[int]]:
+    """Ids of accounts that still work: not blocked, not deleted. Whatever such a person put on show
+    (ads, a firm page) is shown only while their account is in this set."""
+    return select(User.id).where(User.is_active, User.deleted_at.is_(None))

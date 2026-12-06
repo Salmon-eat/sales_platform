@@ -9,6 +9,7 @@ from sqlalchemy.orm import selectinload
 
 from app.models import Category, Listing, Location, Section, User
 from app.models.i18n import format_number, tr
+from app.models.listing import owner_still_here
 from app.schemas.pages import (
     AttributeValue,
     ListingDetail,
@@ -37,7 +38,7 @@ def listing_state(listing: Listing, now: datetime) -> str:
 async def get_public_listing(session: AsyncSession, listing_id: int) -> Listing:
     listing = await session.scalar(
         select(Listing)
-        .where(Listing.id == listing_id)
+        .where(Listing.id == listing_id, owner_still_here())
         .options(selectinload(Listing.translations), selectinload(Listing.photos))
     )
     if listing is None or listing.status not in PUBLIC_STATUSES:

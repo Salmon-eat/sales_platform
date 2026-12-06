@@ -19,6 +19,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base, TimestampMixin
 from app.models.company import Company, shown_publicly
+from app.models.user import working_accounts
 
 # a visitor's ad goes draft -> pending (waiting for a manager) -> active or rejected
 LISTING_STATUSES = ("draft", "pending", "active", "paused", "expired", "closed", "rejected")
@@ -148,3 +149,9 @@ def professional_seller() -> ColumnElement[bool]:
     all use this, so the badge and the filter can never disagree."""
     firms = select(Company.owner_id).where(shown_publicly())
     return or_(Listing.source != "private", Listing.owner_id.in_(firms))
+
+
+def owner_still_here() -> ColumnElement[bool]:
+    """An ad is shown to visitors only while whoever posted it is still here: the team's own ads have
+    no owner; a blocked or deleted owner takes every ad down, closed and expired ones included."""
+    return or_(Listing.owner_id.is_(None), Listing.owner_id.in_(working_accounts()))

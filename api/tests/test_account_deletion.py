@@ -56,3 +56,13 @@ async def test_staff_cannot_delete_their_account_here(api, login):
 
     manager = await login.user(UserRole.MANAGER)
     assert (await api.delete("/v1/account/me", headers=await login.headers(manager))).status_code == 403
+
+
+async def test_finished_ads_of_a_gone_owner_are_not_shown_by_link_either(api, login, make):
+    # the page of a sold or expired ad stays up for visitors normally; not once the owner left
+    user = await login.user()
+    sold = await make.listing(user, status="closed")
+    await delete(api, login, user)
+    assert (await api.get(f"/v1/listings/{sold.id}")).status_code == 404
+    assert (await api.get(f"/v1/listings/{sold.id}/state")).json() == {"state": "missing"}
+    assert (await api.get(f"/v1/listings/cards?ids={sold.id}&with_closed=true")).json() == []

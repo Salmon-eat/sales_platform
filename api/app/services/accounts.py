@@ -16,9 +16,10 @@ from redis.exceptions import RedisError
 from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import Company, Listing, Resume, SavedSearch, User
+from app.models import Company, Resume, SavedSearch, User
 from app.models.enums import UserRole
 from app.services import mail
+from app.services.listings import take_down_owned
 
 log = logging.getLogger("bazarcito.accounts")
 
@@ -144,11 +145,7 @@ async def delete_account(session: AsyncSession, user: User) -> None:
     employers and the saved-search emails. Rows are kept, not erased: how long each kind may be kept
     is the retention policy's decision, not this function's. The address is replaced, so signing in
     with the same email later starts a new, empty account."""
-    await session.execute(
-        update(Listing)
-        .where(Listing.owner_id == user.id, Listing.status.in_(("active", "pending", "paused")))
-        .values(status="paused")
-    )
+    await take_down_owned(session, user.id)
     await session.execute(
         update(Company).where(Company.owner_id == user.id, Company.status != "hidden").values(status="hidden")
     )

@@ -13,6 +13,7 @@ from sqlalchemy.orm import selectinload
 
 from app.models import Listing, ListingReport, Section, User
 from app.models.i18n import tr
+from app.services.listings import take_down_owned
 
 # the same ad reported again from the same place within this window is the same complaint
 SAME_WINDOW = timedelta(days=7)
@@ -159,11 +160,7 @@ async def block_user(session: AsyncSession, user_id: int, reason: str) -> None:
         raise HTTPException(status.HTTP_409_CONFLICT, "cannot_block")
     person.is_active = False
     person.blocked_reason = reason[:200]
-    await session.execute(
-        update(Listing)
-        .where(Listing.owner_id == user_id, Listing.status.in_(("active", "pending", "paused")))
-        .values(status="paused")
-    )
+    await take_down_owned(session, user_id)
 
 
 async def unblock_user(session: AsyncSession, user_id: int) -> None:

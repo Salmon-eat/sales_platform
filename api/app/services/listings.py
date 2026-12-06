@@ -442,3 +442,17 @@ async def public_cards(session: AsyncSession, listings: list[Listing], lang: str
             )
         )
     return cards
+
+
+# what a visitor could see or was about to see; drafts, rejected and finished ads stay as they are
+TAKEN_DOWN_WITH_THE_OWNER = ("active", "pending", "paused")
+
+
+async def take_down_owned(session: AsyncSession, owner_id: int) -> None:
+    """The owner was blocked or left: their live and waiting ads are paused. Finished ones keep their
+    status; owner_still_here() hides them from visitors."""
+    await session.execute(
+        update(Listing)
+        .where(Listing.owner_id == owner_id, Listing.status.in_(TAKEN_DOWN_WITH_THE_OWNER))
+        .values(status="paused")
+    )
