@@ -1,0 +1,10 @@
+{
+  "title": "Trades in “Other”",
+  "subtitle": "What people wrote as their trade when the list did not have it. A name that keeps coming is worth adding to the catalogue; the ads are then moved by hand.",
+  "total": "{count} names",
+  "name": "Trade as written",
+  "count": "Ads",
+  "last": "Latest",
+  "ads": "Ads to open",
+  "empty": "Nobody has written a trade of their own yet."
+}

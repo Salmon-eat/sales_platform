@@ -85,6 +85,8 @@
     "errPublishEs": "Para publicar hace falta la versión en español: rellena la pestaña ES. El borrador se puede guardar sin ella.",
     "placeTitle": "Categoría y lugar",
     "profession": "Profesión",
+    "otherProfession": "Profesión (no está en la lista)",
+    "errOtherProfession": "Escribe la profesión para «Otros».",
     "scopeLocal": "Ciudad / pueblo",
     "scopeSpain": "Toda España / varias ciudades",
     "spainHint": "Se muestra en los resultados de cualquier ciudad, después de las ofertas locales (trabajo con desplazamientos).",

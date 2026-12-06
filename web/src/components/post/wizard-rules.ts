@@ -16,6 +16,8 @@ export type Draft = {
   town: LocationRef | null;
   contactName: string;
   contactPhone: string;
+  /** the trade in the person's words, where the category asks for it ("Other") */
+  otherProfession: string;
 };
 
 /**
@@ -43,11 +45,21 @@ export function stepsFor(fields: AttributeDef[]): StepKey[] {
   return STEPS.filter((step) => step !== "details" || fields.length > 0);
 }
 
-export function gaps(step: StepKey, draft: Draft, fields: AttributeDef[], required: string[]): Gap[] {
+/** What the chosen category asks on top of its fields: today only whether it wants the trade named. */
+export type CategoryNeeds = { asksName: boolean };
+
+export function gaps(
+  step: StepKey,
+  draft: Draft,
+  fields: AttributeDef[],
+  required: string[],
+  needs: CategoryNeeds = { asksName: false },
+): Gap[] {
   switch (step) {
     case "what": {
       const out: Gap[] = [];
       if (!draft.categoryId) out.push({ key: "category" });
+      if (needs.asksName && draft.otherProfession.trim().length < 2) out.push({ key: "otherProfession" });
       if (draft.title.trim().length < TITLE_MIN) out.push({ key: "title", min: TITLE_MIN });
       if (draft.description.trim().length < DESCRIPTION_MIN) out.push({ key: "description", min: DESCRIPTION_MIN });
       return out;

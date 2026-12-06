@@ -1,0 +1,10 @@
+{
+  "title": "Profesiones en «Otros»",
+  "subtitle": "Lo que la gente escribió como profesión cuando no estaba en la lista. Si un nombre se repite, conviene añadirlo al catálogo; después los anuncios se mueven a mano.",
+  "total": "{count} nombres",
+  "name": "Profesión escrita",
+  "count": "Anuncios",
+  "last": "Último",
+  "ads": "Anuncios para abrir",
+  "empty": "Nadie ha escrito todavía una profesión propia."
+}

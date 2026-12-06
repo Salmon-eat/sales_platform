@@ -92,6 +92,7 @@ export function ListingForm({ sections, presets, listing, readOnly = false }: Pr
   const [questions, setQuestions] = useState<ListingQuestionSetting[]>(listing?.questions ?? []);
   const [source, setSource] = useState(listing?.source ?? "agency");
   const [employer, setEmployer] = useState(listing?.employer_name ?? "");
+  const [otherProfession, setOtherProfession] = useState(listing?.other_profession ?? "");
   const [contact, setContact] = useState({
     name: listing?.contact.name ?? "",
     phone: listing?.contact.phone ?? "",
@@ -171,6 +172,7 @@ export function ListingForm({ sections, presets, listing, readOnly = false }: Pr
     }));
     const clientErrors = [
       !categoryId && t("form.errCategory"),
+      category?.asks_name && otherProfession.trim().length < 2 && t("form.errOtherProfession"),
       scope === "local" && !location && t("form.errLocation"),
       !LANGS.some((l) => isFilled(texts[l])) && t("form.errText"),
       // a draft can be saved any time, publishing needs the Spanish version
@@ -202,6 +204,7 @@ export function ListingForm({ sections, presets, listing, readOnly = false }: Pr
       questions,
       source,
       employer_name: source === "agency" ? null : employer || null,
+      other_profession: category?.asks_name ? otherProfession.trim() : null,
       translations,
     };
 
@@ -252,6 +255,12 @@ export function ListingForm({ sections, presets, listing, readOnly = false }: Pr
             <span>{t("form.profession")}</span>
             <CategoryPicker sections={sections} value={categoryId} onChange={changeCategory} disabled={readOnly} />
           </div>
+          {category?.asks_name && (
+            <label className="field">
+              <span>{t("form.otherProfession")}</span>
+              <input value={otherProfession} maxLength={80} required onChange={(e) => setOtherProfession(e.target.value)} />
+            </label>
+          )}
 
           <div className="choice-pills">
             <button type="button" className={scope === "local" ? "pill pill--active" : "pill"} onClick={() => setScope("local")}>

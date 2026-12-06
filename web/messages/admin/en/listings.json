@@ -85,6 +85,8 @@
     "errPublishEs": "Publishing requires the Spanish version: fill in the ES tab. A draft can be saved without it.",
     "placeTitle": "Category and location",
     "profession": "Profession",
+    "otherProfession": "Trade (not in the list)",
+    "errOtherProfession": "Write the trade for “Other”.",
     "scopeLocal": "City / village",
     "scopeSpain": "All of Spain / several cities",
     "spainHint": "Shown in the results of any city after the local jobs (travelling work).",

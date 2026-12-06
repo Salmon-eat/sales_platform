@@ -18,6 +18,8 @@ export type AdInput = {
   price_kind: "fixed" | "negotiable" | "free" | "from";
   attributes: Record<string, unknown>;
   contact: { name?: string; phone?: string; email?: string; whatsapp?: string };
+  /** only where the category asks for it ("Other") */
+  other_profession?: string | null;
 };
 
 export type AdResult = { ok: true; listing: MyListingDetail } | { ok: false; error: string };

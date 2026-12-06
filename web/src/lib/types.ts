@@ -64,6 +64,8 @@ export type CategoryNode = {
   attributes?: AttributeDef[];
   /** attribute keys an ad here must fill (section tags included); may be missing from an older API */
   required?: string[];
+  /** "Other": the ad names its own trade in other_profession */
+  asks_name?: boolean;
   children: CategoryNode[];
 };
 
@@ -390,6 +392,7 @@ export type AdStatsData = {
 };
 
 export type MyListingDetail = MyListing & {
+  other_profession?: string | null;
   category_id: number;
   location_id: number | null;
   description: string;
@@ -650,6 +653,7 @@ export type AdminListingItem = {
 };
 
 export type AdminListingDetail = {
+  other_profession?: string | null;
   id: number;
   status: ListingStatus;
   section_id: number;
@@ -940,6 +944,8 @@ export type AdminCategory = {
   icon: string | null;
   sort: number;
   is_enabled: boolean;
+  /** "Other": the ad names its own trade */
+  asks_name?: boolean;
   attributes: AdminAttribute[];
   children: AdminCategory[];
 };

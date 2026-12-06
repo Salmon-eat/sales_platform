@@ -20,6 +20,7 @@ type Key =
   | "links"
   | "searchWords"
   | "stopWords"
+  | "otherProfessions"
   | "people"
   | "users";
 type Item = { href: string; label: Key; area: AdminArea; also?: string[] };
@@ -38,6 +39,7 @@ const ITEMS: Item[] = [
   { href: "/admin/links", label: "links", area: "staff" },
   { href: "/admin/search-words", label: "searchWords", area: "staff" },
   { href: "/admin/stop-words", label: "stopWords", area: "staff" },
+  { href: "/admin/other-professions", label: "otherProfessions", area: "staff" },
   { href: "/admin/people", label: "people", area: "admin" },
   { href: "/admin/users", label: "users", area: "admin" },
 ];

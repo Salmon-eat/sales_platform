@@ -81,6 +81,7 @@ function draftOf(initial: MyListingDetail | null | undefined, sectionKey: string
         : null,
     contactName: initial?.contact?.name ?? defaults.name,
     contactPhone: initial?.contact?.phone ?? defaults.phone,
+    otherProfession: initial?.other_profession ?? "",
   };
 }
 
@@ -134,7 +135,8 @@ export function PostWizard({ taxonomy, defaults, maxPhotos, days, initial }: Pro
   }
 
   function labelOf(key: string): string {
-    if (key === "category" || key === "title" || key === "description" || key === "town") return t(key);
+    if (key === "category" || key === "title" || key === "description" || key === "town" || key === "otherProfession")
+      return t(key);
     return fields.find((field) => field.key === key)?.label ?? key;
   }
 
@@ -173,6 +175,7 @@ export function PostWizard({ taxonomy, defaults, maxPhotos, days, initial }: Pro
       price_kind: draft.priceKind,
       attributes: draft.attributes,
       contact: { name: draft.contactName.trim(), phone: draft.contactPhone.trim() },
+      other_profession: category?.asks_name ? draft.otherProfession.trim() : null,
     };
     const result = await saveAd(input, locale, saved?.id);
     if (!result.ok) {
@@ -185,7 +188,7 @@ export function PostWizard({ taxonomy, defaults, maxPhotos, days, initial }: Pro
   }
 
   async function next() {
-    const found = gaps(step, draft, fields, required);
+    const found = gaps(step, draft, fields, required, { asksName: Boolean(category?.asks_name) });
     if (found.length) {
       setProblems(found);
       return;
@@ -312,6 +315,20 @@ export function PostWizard({ taxonomy, defaults, maxPhotos, days, initial }: Pro
                 </select>
               </label>
             </div>
+            {category?.asks_name && (
+              // the trade is not in the list yet: its name helps the team add it
+              <label className="field" data-field="otherProfession">
+                <FieldLabel text={t("otherProfession")} required />
+                <input
+                  value={draft.otherProfession}
+                  maxLength={80}
+                  aria-required
+                  aria-invalid={invalid("otherProfession") || undefined}
+                  placeholder={t("otherProfessionHint")}
+                  onChange={(e) => update({ otherProfession: e.target.value })}
+                />
+              </label>
+            )}
             <label className="field" data-field="title">
               <FieldLabel text={t("title")} required />
               <input
