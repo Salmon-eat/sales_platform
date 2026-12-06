@@ -479,7 +479,10 @@
     "vacancies": "Openings",
     "startDate": "Start date",
     "duration": "Duration",
-    "months": "{count, plural, one {# month} other {# months}}"
+    "months": "{count, plural, one {# month} other {# months}}",
+    "share": "Share",
+    "shareCopied": "Link copied",
+    "shareCopy": "Copy the link:"
   },
   "agency": {
     "pointsTitle": "What's included",

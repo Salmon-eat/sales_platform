@@ -479,7 +479,10 @@
     "vacancies": "Кількість місць",
     "startDate": "Старт роботи",
     "duration": "Тривалість",
-    "months": "{count, plural, one {# місяць} few {# місяці} many {# місяців} other {# місяця}}"
+    "months": "{count, plural, one {# місяць} few {# місяці} many {# місяців} other {# місяця}}",
+    "share": "Поділитися",
+    "shareCopied": "Посилання скопійовано",
+    "shareCopy": "Скопіюйте посилання:"
   },
   "agency": {
     "pointsTitle": "Що входить",

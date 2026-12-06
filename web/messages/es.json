@@ -479,7 +479,10 @@
     "vacancies": "Plazas",
     "startDate": "Incorporación",
     "duration": "Duración",
-    "months": "{count, plural, one {# mes} other {# meses}}"
+    "months": "{count, plural, one {# mes} other {# meses}}",
+    "share": "Compartir",
+    "shareCopied": "Enlace copiado",
+    "shareCopy": "Copia el enlace:"
   },
   "agency": {
     "pointsTitle": "Qué incluye",

@@ -479,7 +479,10 @@
     "vacancies": "Postes",
     "startDate": "Prise de poste",
     "duration": "Durée",
-    "months": "{count, plural, one {# mois} other {# mois}}"
+    "months": "{count, plural, one {# mois} other {# mois}}",
+    "share": "Partager",
+    "shareCopied": "Lien copié",
+    "shareCopy": "Copiez le lien :"
   },
   "agency": {
     "pointsTitle": "Ce qui est inclus",

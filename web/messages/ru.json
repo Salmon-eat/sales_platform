@@ -479,7 +479,10 @@
     "vacancies": "Количество мест",
     "startDate": "Начало работы",
     "duration": "Длительность",
-    "months": "{count, plural, one {# месяц} few {# месяца} many {# месяцев} other {# месяца}}"
+    "months": "{count, plural, one {# месяц} few {# месяца} many {# месяцев} other {# месяца}}",
+    "share": "Поделиться",
+    "shareCopied": "Ссылка скопирована",
+    "shareCopy": "Скопируйте ссылку:"
   },
   "agency": {
     "pointsTitle": "Что входит",

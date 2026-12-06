@@ -479,7 +479,10 @@
     "vacancies": "Vagas",
     "startDate": "Início",
     "duration": "Duração",
-    "months": "{count, plural, one {# mês} other {# meses}}"
+    "months": "{count, plural, one {# mês} other {# meses}}",
+    "share": "Partilhar",
+    "shareCopied": "Ligação copiada",
+    "shareCopy": "Copie a ligação:"
   },
   "agency": {
     "pointsTitle": "O que inclui",

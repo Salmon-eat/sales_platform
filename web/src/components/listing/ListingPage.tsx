@@ -10,6 +10,7 @@ import { ListingCard } from "@/components/home/ListingCard";
 import { PhotoGallery } from "@/components/listing/PhotoGallery";
 import { QuickApply } from "@/components/listing/QuickApply";
 import { ReportButton } from "@/components/listing/ReportButton";
+import { ShareButton } from "@/components/listing/ShareButton";
 import { SellerContact } from "@/components/listing/SellerContact";
 import { AppliedNotice } from "@/components/saved/AppliedNotice";
 import { FavoriteButton } from "@/components/saved/FavoriteButton";
@@ -153,6 +154,7 @@ export async function ListingPage({ locale, resolved }: { locale: Locale; resolv
               </span>
             )}
             <FavoriteButton id={listing.id} withLabel />
+            <ShareButton title={listing.title} />
           </div>
           {/* narrow screens: the form is below the description, this takes the person there */}
           {!closed && reachable && (
