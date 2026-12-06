@@ -28,7 +28,6 @@ class ResumeIn(BaseModel):
     schedule: list[Schedule] = Field(default_factory=list)
     salary_min: int | None = Field(None, ge=0, le=1_000_000)
     salary_period: SalaryPeriod | None = None
-    is_public: bool = True
 
     @field_validator("title", "about")
     @classmethod

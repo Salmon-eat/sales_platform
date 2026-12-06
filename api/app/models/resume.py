@@ -32,6 +32,8 @@ class Resume(TimestampMixin, Base):
     schedule: Mapped[list[str]] = mapped_column(ARRAY(Text), default=list, server_default="{}")
     salary_min: Mapped[int | None]
     salary_period: Mapped[str | None] = mapped_column(String(10))
+    # Not a consent switch and not in the form: there is no "show my CV to companies" feature yet.
+    # Deleting the account turns it off, and a choice made with the old form switch is kept.
     is_public: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
 
     # the attached file, kept here and never in the public media folder

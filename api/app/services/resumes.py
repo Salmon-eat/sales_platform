@@ -164,7 +164,6 @@ async def out(session: AsyncSession, resume: Resume, lang: str) -> ResumeOut:
         schedule=resume.schedule or [],
         salary_min=resume.salary_min,
         salary_period=resume.salary_period,
-        is_public=resume.is_public,
         file_name=resume.file_name,
         file_size=resume.file_size,
         updated_at=resume.updated_at,

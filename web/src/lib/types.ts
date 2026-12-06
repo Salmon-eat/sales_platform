@@ -453,7 +453,6 @@ export type Resume = {
   schedule: string[];
   salary_min: number | null;
   salary_period: SalaryPeriod | null;
-  is_public: boolean;
   file_name: string | null;
   file_size: number | null;
   updated_at: string;

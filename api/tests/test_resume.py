@@ -11,7 +11,12 @@ def test_the_shortest_useful_cv_is_a_headline() -> None:
     assert resume.title == "Водій категорії CE"
     assert resume.about == ""
     assert resume.licences == [] and resume.languages == {}
-    assert resume.is_public is True
+
+
+def test_the_form_cannot_switch_the_cv_visibility() -> None:
+    # no "show my CV to companies" feature or consent text yet, so saving never touches the flag
+    resume = ResumeIn(title="Водій", is_public=False)
+    assert "is_public" not in resume.model_dump()
 
 
 def test_repeated_licences_and_schedules_are_folded() -> None:
