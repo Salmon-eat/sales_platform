@@ -24,25 +24,32 @@ from app.schemas.common import Page
 
 log = logging.getLogger("bazarcito.audit")
 
-ADMIN_PREFIX = "/v1/admin/"
+# Routes are kept as declared inside the API, without the "/v1" mount prefix: depending on the
+# FastAPI version the matched route carries it or not, so it is stripped to one form.
+API_VERSION_PREFIX = "/v1"
+ADMIN_PREFIX = "/admin/"
 
 # reads that show a candidate's personal data; every other read in the admin is not journalled
 SENSITIVE_READS = frozenset(
     {
-        "/v1/admin/applications/{application_id}",
-        "/v1/admin/applications/{application_id}/files/{file_id}",
-        "/v1/admin/applications/{application_id}/person-data",
+        "/admin/applications/{application_id}",
+        "/admin/applications/{application_id}/files/{file_id}",
+        "/admin/applications/{application_id}/person-data",
     }
 )
 
 MAX_FIELDS = 40
 MAX_BODY = 64 * 1024  # admin forms are small; bigger or unsized bodies are not read for the journal
 PATH_ID = re.compile(r"[0-9]{1,18}")
+# staff traffic is small; these only matter when the database is slow or down
+WRITERS = 2
+MAX_PENDING = 500
 
 SessionFactory = Callable[[], AbstractAsyncContextManager[AsyncSession]]
 
 # entries being written; kept so the tasks are not garbage-collected and can be awaited on shutdown
 _pending: set[asyncio.Task[None]] = set()
+_writers = asyncio.Semaphore(WRITERS)
 
 
 def is_audited(method: str, route: str) -> bool:
@@ -51,8 +58,13 @@ def is_audited(method: str, route: str) -> bool:
     return method != "GET" or route in SENSITIVE_READS
 
 
+def declared_route(route: object) -> str:
+    """ "/admin/employer-requests/{request_id}", whether the matched route says "/v1/admin/..." or not."""
+    return str(getattr(route, "path", "")).removeprefix(API_VERSION_PREFIX)
+
+
 def area_of(route: str) -> str:
-    """ "/v1/admin/employer-requests/{request_id}" -> "employer-requests"."""
+    """ "/admin/employer-requests/{request_id}" -> "employer-requests"."""
     return route.removeprefix(ADMIN_PREFIX).split("/", 1)[0][:40]
 
 
@@ -86,10 +98,16 @@ def target_of(path_params: dict[str, object]) -> dict[str, int]:
     return {name: int(value) for name, value in path_params.items() if PATH_ID.fullmatch(str(value))}
 
 
+def is_json(content_type: str) -> bool:
+    """The media types FastAPI parses as JSON: application/json and application/*+json."""
+    media = content_type.split(";", 1)[0].strip().lower()
+    return media == "application/json" or (media.startswith("application/") and media.endswith("+json"))
+
+
 async def readable_body(request: Request) -> bytes:
     """The body for the journal, read only when it is a small JSON body of known size: nothing big
     is buffered before the request is even routed or checked."""
-    if request.method == "GET" or not request.headers.get("content-type", "").startswith("application/json"):
+    if request.method == "GET" or not is_json(request.headers.get("content-type", "")):
         return b""
     size = request.headers.get("content-length", "")
     if not size.isascii() or not size.isdigit() or int(size) > MAX_BODY:
@@ -103,7 +121,7 @@ def journal(request: Request, status: int, body: bytes, sessions: SessionFactory
     try:
         actor_id = getattr(request.state, "user_id", None)
         route = request.scope.get("route")
-        path = getattr(route, "path", "")
+        path = declared_route(route)
         if actor_id is None or not is_audited(request.method, path):
             return
         entry = AuditEntry(
@@ -117,6 +135,18 @@ def journal(request: Request, status: int, body: bytes, sessions: SessionFactory
         )
     except Exception:
         log.exception("audit entry not prepared: %s %s", request.method, request.url.path)
+        return
+    if len(_pending) >= MAX_PENDING:
+        # the database is not keeping up: the entry goes to the server log instead of being dropped
+        log.error(
+            "audit backlog full, entry logged only: actor=%s %s %s target=%s fields=%s status=%s",
+            entry.actor_id,
+            entry.method,
+            entry.route,
+            entry.target,
+            entry.fields,
+            entry.status,
+        )
         return
     # written after the response, so a request never waits for a second database connection
     task = asyncio.create_task(record(entry, sessions or SessionLocal))
@@ -134,7 +164,7 @@ async def record(entry: AuditEntry, sessions: SessionFactory = SessionLocal) -> 
     """Writes one row in a session of its own. A failure is logged loudly; the change it describes
     has already happened and stays."""
     try:
-        async with sessions() as session:
+        async with _writers, sessions() as session:
             session.add(entry)
             await session.commit()
     except Exception:

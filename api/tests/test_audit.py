@@ -45,14 +45,36 @@ def test_only_plain_numeric_path_ids_are_kept():
 
 
 def test_changes_and_sensitive_reads_are_journalled_ordinary_reads_are_not():
-    assert audit.is_audited("PATCH", "/v1/admin/employer-requests/{request_id}")
-    assert audit.is_audited("GET", "/v1/admin/applications/{application_id}/files/{file_id}")
-    assert not audit.is_audited("GET", "/v1/admin/employer-requests")
-    assert not audit.is_audited("POST", "/v1/account/me")
+    assert audit.is_audited("PATCH", "/admin/employer-requests/{request_id}")
+    assert audit.is_audited("GET", "/admin/applications/{application_id}/files/{file_id}")
+    assert not audit.is_audited("GET", "/admin/employer-requests")
+    assert not audit.is_audited("POST", "/account/me")
+
+
+@pytest.mark.parametrize("declared", ["/v1/admin/users/{user_id}", "/admin/users/{user_id}"])
+def test_the_route_has_one_form_whatever_fastapi_reports(declared):
+    class Route:
+        path = declared
+
+    assert audit.declared_route(Route()) == "/admin/users/{user_id}"
+
+
+@pytest.mark.parametrize(
+    ("content_type", "json"),
+    [
+        ("application/json", True),
+        ("application/json; charset=utf-8", True),
+        ("application/vnd.citobazar+json", True),
+        ("text/plain", False),
+        ("multipart/form-data; boundary=x", False),
+    ],
+)
+def test_json_media_types_match_what_fastapi_parses(content_type, json):
+    assert audit.is_json(content_type) is json
 
 
 def test_area_of_a_route():
-    assert audit.area_of("/v1/admin/employer-requests/{request_id}") == "employer-requests"
+    assert audit.area_of("/admin/employer-requests/{request_id}") == "employer-requests"
 
 
 # ---------- against the test database ----------
@@ -89,7 +111,7 @@ async def test_a_change_is_journalled_without_what_was_written(api, db, login):
 
     [entry] = await journal(db)
     assert entry.actor_id == manager.id
-    assert (entry.method, entry.route) == ("PATCH", "/v1/admin/employer-requests/{request_id}")
+    assert (entry.method, entry.route) == ("PATCH", "/admin/employer-requests/{request_id}")
     assert entry.area == "employer-requests"
     assert entry.target == {"request_id": request.id}
     assert entry.fields == ["staff_note", "status"]
@@ -128,7 +150,7 @@ async def test_opening_a_candidate_is_journalled_ordinary_lists_are_not(api, db,
     [entry] = await journal(db)
     assert (entry.method, entry.route, entry.target) == (
         "GET",
-        "/v1/admin/applications/{application_id}",
+        "/admin/applications/{application_id}",
         {"application_id": 999999},
     )
 
