@@ -43,6 +43,8 @@ type SectionUi = {
   cardFacts?: { key: string; icon: string }[];
   /** "tile": the ads stand in a grid of upright cards (photo on top), the way car sites show them */
   cardLook?: "tile";
+  /** the cards can be picked and compared side by side in a table (cars) */
+  compare?: boolean;
   /** the count of results as an orange badge next to the page's heading instead of inside it */
   countBadge?: boolean;
   /** tags a card leaves out: the title and the price already say them ("for rent" -> "/month") */
@@ -157,6 +159,7 @@ export const SECTION_UI: Record<string, SectionUi> = {
     },
   },
   motor: {
+    compare: true,
     // the client's page (2026-12-03): the kinds of vehicle as tiles, the cars as a grid of cards
     kindTiles: [],
     // the client's car search (2026-12-03): one field per thing a buyer asks; the model is looked for in

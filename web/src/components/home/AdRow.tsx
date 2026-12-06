@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 
 import { useAdPrice, useCardBasics } from "@/components/home/card-basics";
 import { SellerWord } from "@/components/home/SellerWord";
+import { CompareToggle } from "@/components/saved/CompareToggle";
 import { FavoriteButton } from "@/components/saved/FavoriteButton";
 import type { Locale } from "@/i18n/routing";
 import { iconByName } from "@/lib/category-icons";
@@ -229,6 +230,7 @@ function TileCard({ listing, locale, note }: { listing: Card; locale: Locale; no
           <span>{ago(listing.published_at, locale)}</span>
         </p>
         {note && <p className="listing-note">{note}</p>}
+        {sectionUi(listing.section_key).compare && <CompareToggle id={listing.id} />}
       </div>
     </article>
   );

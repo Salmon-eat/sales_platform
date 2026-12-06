@@ -9,6 +9,7 @@ import { TrackSearch } from "@/components/Analytics";
 import { ApplicationForm } from "@/components/apply/ApplicationForm";
 import { AdRow } from "@/components/home/AdRow";
 import { ListingCard } from "@/components/home/ListingCard";
+import { CompareBar } from "@/components/saved/CompareBar";
 import type { Locale } from "@/i18n/routing";
 import { SaveSearchButton } from "@/components/search/SaveSearchButton";
 import { KindTiles } from "@/components/search/KindTiles";
@@ -297,6 +298,7 @@ export async function ListPage({
           </>
         }
       />
+      {ui.compare && <CompareBar />}
     </>
   );
 }

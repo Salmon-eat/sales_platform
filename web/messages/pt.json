@@ -1014,6 +1014,20 @@
       "payment_failed": "O sistema de pagamento não responde. Tente mais tarde."
     }
   },
+  "compare": {
+    "add": "Comparar",
+    "added": "Em comparação",
+    "full": "Pode comparar até {count} anúncios.",
+    "open": "Comparar ({count})",
+    "title": "Comparação",
+    "clear": "Limpar",
+    "remove": "Retirar",
+    "close": "Fechar",
+    "pickMore": "Escolha pelo menos mais um anúncio para comparar.",
+    "failed": "Não foi possível carregar a comparação.",
+    "price": "Preço",
+    "gone": "Alguns anúncios já não estão publicados."
+  },
   "savedSearch": {
     "notSaved": "Não foi guardado. Tente novamente.",
     "title": "Pesquisas guardadas",

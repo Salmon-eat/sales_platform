@@ -1014,6 +1014,20 @@
       "payment_failed": "La passerelle de paiement ne répond pas. Réessayez plus tard."
     }
   },
+  "compare": {
+    "add": "Comparer",
+    "added": "Dans le comparateur",
+    "full": "Vous pouvez comparer jusqu’à {count} annonces.",
+    "open": "Comparer ({count})",
+    "title": "Comparaison",
+    "clear": "Vider",
+    "remove": "Retirer",
+    "close": "Fermer",
+    "pickMore": "Choisissez au moins une autre annonce à comparer.",
+    "failed": "Impossible de charger la comparaison.",
+    "price": "Prix",
+    "gone": "Certaines annonces ne sont plus en ligne."
+  },
   "savedSearch": {
     "notSaved": "Non enregistré. Réessayez.",
     "title": "Recherches enregistrées",

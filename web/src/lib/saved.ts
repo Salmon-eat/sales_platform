@@ -9,6 +9,9 @@ import { useCallback, useMemo, useSyncExternalStore } from "react";
 const PREFIX = "bazarcito:";
 const FAVORITES = `${PREFIX}favorites`;
 const APPLIED = `${PREFIX}applied`;
+const COMPARE = `${PREFIX}compare`;
+/** a table wider than four is not read on a phone; the API takes no more either */
+export const COMPARE_LIMIT = 4;
 const EVENT = "bazarcito:saved";
 const LIMIT = 100; // same as GET /v1/listings/cards
 
@@ -64,6 +67,24 @@ export function useFavorites() {
     write(FAVORITES, current.includes(id) ? current.filter((x) => x !== id) : [id, ...current].slice(0, LIMIT));
   }, []);
   return { ids, has: (id: number) => ids.includes(id), toggle };
+}
+
+/** Ads picked to compare side by side (cars), in the order they were picked. */
+export function useCompare() {
+  const raw = useSyncExternalStore(subscribe, () => read(COMPARE), serverSnapshot);
+  const ids = useMemo(() => parse<number[]>(raw, []).filter(Number.isInteger), [raw]);
+  const toggle = useCallback((id: number): boolean => {
+    const current = parse<number[]>(read(COMPARE), []);
+    if (current.includes(id)) {
+      write(COMPARE, current.filter((x) => x !== id));
+      return true;
+    }
+    if (current.length >= COMPARE_LIMIT) return false;
+    write(COMPARE, [...current, id]);
+    return true;
+  }, []);
+  const clear = useCallback(() => write(COMPARE, []), []);
+  return { ids, has: (id: number) => ids.includes(id), toggle, clear };
 }
 
 export function useApplied() {

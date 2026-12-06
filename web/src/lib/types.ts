@@ -391,6 +391,9 @@ export type AdStatsData = {
   by_day: { day: string; views: number }[];
 };
 
+/** One ad in a comparison: its card and its characteristics in words. */
+export type CompareItem = { card: ListingCard; attributes: ListingDetail["attributes"] };
+
 export type MyListingDetail = MyListing & {
   other_profession?: string | null;
   category_id: number;

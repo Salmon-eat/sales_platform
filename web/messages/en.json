@@ -1014,6 +1014,20 @@
       "payment_failed": "The payment service is not answering. Try again later."
     }
   },
+  "compare": {
+    "add": "Compare",
+    "added": "In comparison",
+    "full": "You can compare up to {count} ads.",
+    "open": "Compare ({count})",
+    "title": "Comparison",
+    "clear": "Clear",
+    "remove": "Remove",
+    "close": "Close",
+    "pickMore": "Pick at least one more ad to compare.",
+    "failed": "The comparison could not be loaded.",
+    "price": "Price",
+    "gone": "Some ads are no longer on show."
+  },
   "savedSearch": {
     "notSaved": "Not saved. Please try again.",
     "title": "Saved searches",

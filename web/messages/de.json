@@ -1014,6 +1014,20 @@
       "payment_failed": "Der Zahlungsdienst antwortet nicht. Versuchen Sie es später."
     }
   },
+  "compare": {
+    "add": "Vergleichen",
+    "added": "Im Vergleich",
+    "full": "Sie können bis zu {count} Anzeigen vergleichen.",
+    "open": "Vergleichen ({count})",
+    "title": "Vergleich",
+    "clear": "Leeren",
+    "remove": "Entfernen",
+    "close": "Schließen",
+    "pickMore": "Wählen Sie mindestens eine weitere Anzeige zum Vergleichen.",
+    "failed": "Der Vergleich konnte nicht geladen werden.",
+    "price": "Preis",
+    "gone": "Einige Anzeigen sind nicht mehr online."
+  },
   "savedSearch": {
     "notSaved": "Nicht gespeichert. Bitte erneut versuchen.",
     "title": "Gespeicherte Suchen",
