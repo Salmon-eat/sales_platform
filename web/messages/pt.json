@@ -1009,7 +1009,11 @@
     "remove": "Remover",
     "lastTold": "último aviso a {date}",
     "waitingForNew": "à espera de novos anúncios",
-    "hint": "Escrevemos no máximo uma vez por hora, e só sobre o que aparecer depois de guardar.",
+    "frequency": "Frequência",
+    "frequency_instant": "Assim que houver algo novo",
+    "frequency_daily": "Uma vez por dia",
+    "frequency_weekly": "Uma vez por semana",
+    "hint": "Só escrevemos sobre anúncios que aparecem depois de guardar: logo (no máximo de hora a hora), diariamente ou semanalmente, como escolher.",
     "errors": {
       "generic": "Não foi possível guardar a pesquisa.",
       "signed_out": "A sessão expirou. Entre novamente.",

@@ -1009,7 +1009,11 @@
     "remove": "Entfernen",
     "lastTold": "letzte Benachrichtigung am {date}",
     "waitingForNew": "wartet auf neue Anzeigen",
-    "hint": "Wir schreiben höchstens einmal pro Stunde und nur über das, was nach dem Speichern erscheint.",
+    "frequency": "Wie oft",
+    "frequency_instant": "Sobald es etwas Neues gibt",
+    "frequency_daily": "Einmal am Tag",
+    "frequency_weekly": "Einmal pro Woche",
+    "hint": "Wir schreiben nur über Anzeigen, die nach dem Speichern erscheinen: sofort (höchstens stündlich), täglich oder wöchentlich – wie Sie wählen.",
     "errors": {
       "generic": "Die Suche konnte nicht gespeichert werden.",
       "signed_out": "Die Sitzung ist abgelaufen. Melden Sie sich erneut an.",

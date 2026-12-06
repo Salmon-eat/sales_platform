@@ -1009,7 +1009,11 @@
     "remove": "Remove",
     "lastTold": "last letter {date}",
     "waitingForNew": "waiting for new ads",
-    "hint": "We write at most once an hour, and only about ads that appear after you save.",
+    "frequency": "How often",
+    "frequency_instant": "As soon as there is something new",
+    "frequency_daily": "Once a day",
+    "frequency_weekly": "Once a week",
+    "hint": "We write only about ads that appear after you save: at once (at most hourly), daily or weekly, as you choose.",
     "errors": {
       "generic": "Could not save the search.",
       "signed_out": "Your session has ended. Please sign in again.",

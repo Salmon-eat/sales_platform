@@ -412,9 +412,14 @@ export type SavedSearch = {
   location_slug: string | null;
   params: Record<string, string>;
   notify: boolean;
+  frequency: SearchFrequency;
   created_at: string;
   last_notified_at: string | null;
 };
+
+/** How often a saved search may write: as soon as there is something new, daily or weekly. */
+export const SEARCH_FREQUENCIES = ["instant", "daily", "weekly"] as const;
+export type SearchFrequency = (typeof SEARCH_FREQUENCIES)[number];
 
 /** Paid extras: raising an ad, colouring it, putting it on top. */
 export type Product = {

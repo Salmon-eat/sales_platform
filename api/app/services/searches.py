@@ -9,12 +9,12 @@ from datetime import UTC, datetime
 
 from fastapi import HTTPException, status
 from redis.asyncio import Redis
-from sqlalchemy import func, select
+from sqlalchemy import and_, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import SavedSearch, Section, User
 from app.models.i18n import DEFAULT_LANG, LANGS, url_prefix
-from app.models.saved_search import MAX_SEARCHES
+from app.models.saved_search import FREQUENCY_GAP, MAX_SEARCHES
 from app.search.service import search_listings
 from app.services.chat_notify import _short
 from app.services.notify import deliver
@@ -102,13 +102,17 @@ async def remove(session: AsyncSession, user: User, search_id: int) -> None:
     await session.commit()
 
 
-async def set_notify(session: AsyncSession, user: User, search_id: int, notify: bool) -> SavedSearch:
+async def set_notify(
+    session: AsyncSession, user: User, search_id: int, notify: bool, frequency: str | None = None
+) -> SavedSearch:
     search = await session.scalar(
         select(SavedSearch).where(SavedSearch.id == search_id, SavedSearch.user_id == user.id)
     )
     if search is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "not_found")
     search.notify = notify
+    if frequency is not None:
+        search.frequency = frequency
     await session.commit()
     await session.refresh(search)
     return search
@@ -150,11 +154,26 @@ async def _url(session: AsyncSession, search: SavedSearch, site: str) -> str:
     return f"{site}/{url_prefix(code)}/{path}{'?' + query if query else ''}"
 
 
+def due(now: datetime):
+    """Searches whose owner may get a letter now. One not yet due is left alone, not even checked:
+    its new ads wait and arrive together in the next daily or weekly letter."""
+    return or_(
+        SavedSearch.last_notified_at.is_(None),
+        *(
+            and_(SavedSearch.frequency == frequency, SavedSearch.last_notified_at <= now - gap)
+            for frequency, gap in FREQUENCY_GAP.items()
+        ),
+    )
+
+
 async def notify_new(session: AsyncSession, redis: Redis, site: str) -> int:
-    """Worker job: one letter per search that has something new. Returns how many were sent."""
+    """Worker job: one letter per search that has something new and is due. Returns how many went."""
     searches = (
         await session.scalars(
-            select(SavedSearch).where(SavedSearch.notify.is_(True)).order_by(SavedSearch.id).limit(PER_RUN)
+            select(SavedSearch)
+            .where(SavedSearch.notify.is_(True), due(datetime.now(UTC)))
+            .order_by(SavedSearch.id)
+            .limit(PER_RUN)
         )
     ).all()
 

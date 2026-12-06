@@ -5,6 +5,7 @@ so an id guessed from someone else's page leads nowhere.
 """
 
 from datetime import datetime
+from typing import Literal
 from urllib.parse import quote, unquote
 
 from fastapi import APIRouter, HTTPException, Request, Response, status
@@ -301,6 +302,9 @@ class SearchIn(BaseModel):
     params: dict[str, str] = Field(default_factory=dict, max_length=20)
 
 
+Frequency = Literal["instant", "daily", "weekly"]
+
+
 class SearchOut(BaseModel):
     id: int
     title: str
@@ -310,12 +314,15 @@ class SearchOut(BaseModel):
     location_slug: str | None
     params: dict[str, str]
     notify: bool
+    frequency: Frequency
     created_at: datetime
     last_notified_at: datetime | None
 
 
 class NotifyIn(BaseModel):
     notify: bool
+    # left out: the frequency stays as it was
+    frequency: Frequency | None = None
 
 
 @router.get("/searches", response_model=list[SearchOut])
@@ -347,7 +354,7 @@ async def save_search(
 async def toggle_notify(
     search_id: int, body: NotifyIn, user: CurrentUser, session: SessionDep
 ) -> SearchOut:
-    search = await searches.set_notify(session, user, search_id, body.notify)
+    search = await searches.set_notify(session, user, search_id, body.notify, body.frequency)
     return SearchOut.model_validate(search, from_attributes=True)
 
 

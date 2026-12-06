@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 
 import { accountToken } from "@/lib/account";
 import { ApiError, apiFetch } from "@/lib/api";
-import type { SavedSearch } from "@/lib/types";
+import type { SavedSearch, SearchFrequency } from "@/lib/types";
 
 function reason(error: unknown): string {
   if (error instanceof ApiError) {
@@ -54,10 +54,11 @@ export async function mySearches(): Promise<SavedSearch[]> {
   return apiFetch<SavedSearch[]>("/my/searches", { token }).catch(() => []);
 }
 
-export async function setSearchNotify(id: number, notify: boolean): Promise<void> {
+/** Alerts on or off; with a frequency, also how often they come (left out: it stays as it was). */
+export async function setSearchNotify(id: number, notify: boolean, frequency?: SearchFrequency): Promise<void> {
   const token = await accountToken();
   if (!token) return;
-  await apiFetch(`/my/searches/${id}/notify`, { method: "POST", body: { notify }, token }).catch(
+  await apiFetch(`/my/searches/${id}/notify`, { method: "POST", body: { notify, frequency }, token }).catch(
     () => undefined,
   );
   revalidatePath("/", "layout");

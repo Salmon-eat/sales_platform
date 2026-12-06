@@ -1009,7 +1009,11 @@
     "remove": "Retirer",
     "lastTold": "dernière alerte le {date}",
     "waitingForNew": "en attente de nouvelles annonces",
-    "hint": "Nous écrivons au maximum une fois par heure, et seulement pour ce qui paraît après l'enregistrement.",
+    "frequency": "Fréquence",
+    "frequency_instant": "Dès qu’il y a du nouveau",
+    "frequency_daily": "Une fois par jour",
+    "frequency_weekly": "Une fois par semaine",
+    "hint": "Nous écrivons seulement pour les annonces parues après l’enregistrement : tout de suite (au plus toutes les heures), chaque jour ou chaque semaine, à votre choix.",
     "errors": {
       "generic": "Impossible d'enregistrer la recherche.",
       "signed_out": "La session a expiré. Reconnectez-vous.",

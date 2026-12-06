@@ -7,7 +7,7 @@ import { useState } from "react";
 
 import { deleteSearch, setSearchNotify } from "@/app/[locale]/search-actions";
 import { asLocale } from "@/i18n/routing";
-import type { SavedSearch } from "@/lib/types";
+import { type SavedSearch, SEARCH_FREQUENCIES, type SearchFrequency } from "@/lib/types";
 
 /** Searches I subscribed to, and the switch that turns off the emails. */
 export function SavedSearches({ initial }: { initial: SavedSearch[] }) {
@@ -20,10 +20,12 @@ export function SavedSearches({ initial }: { initial: SavedSearch[] }) {
 
   if (searches.length === 0) return null;
 
-  async function toggle(id: number, notify: boolean) {
+  async function toggle(id: number, notify: boolean, frequency?: SearchFrequency) {
     setBusy(true);
-    setSearches((current) => current.map((s) => (s.id === id ? { ...s, notify } : s)));
-    await setSearchNotify(id, notify);
+    setSearches((current) =>
+      current.map((s) => (s.id === id ? { ...s, notify, frequency: frequency ?? s.frequency } : s)),
+    );
+    await setSearchNotify(id, notify, frequency);
     setBusy(false);
     router.refresh();
   }
@@ -61,6 +63,21 @@ export function SavedSearches({ initial }: { initial: SavedSearch[] }) {
               {search.notify ? <Bell size={14} aria-hidden /> : <BellOff size={14} aria-hidden />}
               {search.notify ? t("on") : t("off")}
             </button>
+            {search.notify && (
+              <select
+                className="saved-search__frequency"
+                value={search.frequency}
+                disabled={busy}
+                aria-label={t("frequency")}
+                onChange={(event) => toggle(search.id, true, event.target.value as SearchFrequency)}
+              >
+                {SEARCH_FREQUENCIES.map((frequency) => (
+                  <option key={frequency} value={frequency}>
+                    {t(`frequency_${frequency}`)}
+                  </option>
+                ))}
+              </select>
+            )}
             <button type="button" className="link-button" disabled={busy} onClick={() => remove(search.id)}>
               <Trash2 size={14} aria-hidden /> {t("remove")}
             </button>
