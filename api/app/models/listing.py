@@ -112,15 +112,20 @@ class Listing(TimestampMixin, Base):
     )
 
     @property
-    def price_per_square_metre(self) -> int | None:
-        """Euros per m² of a one-off price (a sale), from the "area" attribute; None when it does not
-        apply: a rent per month, "negotiable", or no area given."""
-        area = (self.attributes or {}).get("area")
-        if self.price is None or self.price_kind != "fixed" or self.price_period is not None:
+    def price_per_square_metre(self) -> float | None:
+        """Euros per m² of a sale, from the "area" attribute; None where it would mislead: a rent
+        (even one priced as a lump sum), "negotiable", or no area given. Cents are kept below €10,
+        so a big plot of cheap land shows €0.33 instead of nothing."""
+        attributes = self.attributes or {}
+        area = attributes.get("area")
+        if attributes.get("operation") != "sale" or self.price_period is not None:
+            return None
+        if self.price is None or self.price_kind != "fixed":
             return None
         if not isinstance(area, int) or isinstance(area, bool) or area <= 0:
             return None
-        return round(self.price / area)
+        value = self.price / area
+        return round(value, 2) if value < 10 else round(value)
 
 
 class ListingPhoto(Base):

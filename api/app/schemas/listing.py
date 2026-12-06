@@ -244,7 +244,7 @@ class ListingCard(BaseModel):
     price: int | None = None
     price_period: SalaryPeriod | None = Field(None, description="null = one-off, else per month/day/hour")
     price_kind: PriceKind = "fixed"
-    price_per_m2: int | None = Field(None, description="euros per m² of a sale price with an area, else null")
+    price_per_m2: float | None = Field(None, description="euros per m² of a sale price with an area, else null")
     photo: str | None = Field(None, description="path of the first photo, e.g. /media/2026/09/ab12.jpg")
     active: bool = Field(True, description="still on offer; false only in histories (paused, expired, sold)")
     promoted: bool = Field(False, description="paid placement: first in its section and in the search")

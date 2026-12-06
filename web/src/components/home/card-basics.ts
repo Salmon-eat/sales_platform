@@ -37,6 +37,6 @@ export function useAdPrice(
   return {
     money,
     per: period && (salary || price) ? t(PERIOD[period]) : null,
-    perMetre: listing.price_per_m2 ? formatPerMetre(listing.price_per_m2, locale) : null,
+    perMetre: listing.price_per_m2 != null ? formatPerMetre(listing.price_per_m2, locale) : null,
   };
 }
