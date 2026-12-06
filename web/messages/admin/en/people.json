@@ -24,5 +24,9 @@
   "firm": "Firm",
   "noFirm": "No firm.",
   "noAds": "No ads.",
-  "noReports": "No reports."
+  "noReports": "No reports.",
+  "latestOnly": "Showing the latest {shown} of {total}.",
+  "report_new": "new",
+  "report_accepted": "upheld",
+  "report_rejected": "dismissed"
 }

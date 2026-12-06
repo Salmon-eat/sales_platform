@@ -98,6 +98,9 @@ export default async function PersonPage({
       <h2 className="admin-subhead">
         {t("ads")} ({person.ads})
       </h2>
+      {person.listings.length < person.ads && (
+        <p className="muted small">{t("latestOnly", { shown: person.listings.length, total: person.ads })}</p>
+      )}
       {person.listings.length === 0 ? (
         <p className="muted">{t("noAds")}</p>
       ) : (
@@ -118,6 +121,11 @@ export default async function PersonPage({
       <h2 className="admin-subhead">
         {t("reports")} ({person.reports_against})
       </h2>
+      {person.reports.length < person.reports_against && (
+        <p className="muted small">
+          {t("latestOnly", { shown: person.reports.length, total: person.reports_against })}
+        </p>
+      )}
       {person.reports.length === 0 ? (
         <p className="muted">{t("noReports")}</p>
       ) : (
@@ -126,7 +134,7 @@ export default async function PersonPage({
             <li key={report.id}>
               {tr(`reason_${report.reason}` as "reason_other")} · №{report.listing_id}{" "}
               <span className="muted small">
-                · {report.status} · {day.format(new Date(report.created_at))}
+                · {t(`report_${report.status}` as "report_new")} · {day.format(new Date(report.created_at))}
               </span>
             </li>
           ))}

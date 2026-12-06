@@ -24,5 +24,9 @@
   "firm": "Empresa",
   "noFirm": "Sin empresa.",
   "noAds": "Sin anuncios.",
-  "noReports": "Sin denuncias."
+  "noReports": "Sin denuncias.",
+  "latestOnly": "Se muestran los {shown} más recientes de {total}.",
+  "report_new": "nueva",
+  "report_accepted": "aceptada",
+  "report_rejected": "desestimada"
 }

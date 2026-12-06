@@ -10,6 +10,9 @@ type Found = { items: PersonRow[]; total: number; page: number; pages: number };
 type Search = { q?: string; state?: string; page?: string };
 
 const STATES = ["all", "active", "blocked", "deleted"] as const;
+// the API's own limits for the search text and the page number
+const MAX_QUERY = 100;
+const MAX_PAGE = 1000;
 
 /** Site visitors: find a person by email, name or number. Admins only, every look is journaled. */
 export default async function PeoplePage({ searchParams }: { searchParams: Promise<Search> }) {
@@ -19,16 +22,17 @@ export default async function PeoplePage({ searchParams }: { searchParams: Promi
   const tc = await adminT("common");
   const locale = await getAdminLocale();
   const state = STATES.find((s) => s === params.state) ?? "all";
-  const page = Math.max(1, Math.floor(Number(params.page)) || 1);
+  const page = Math.min(MAX_PAGE, Math.max(1, Math.floor(Number(params.page)) || 1));
+  const q = (params.q ?? "").slice(0, MAX_QUERY);
   const query = (extra: Record<string, string | undefined>) => {
     const qs = new URLSearchParams();
-    for (const [key, value] of Object.entries({ q: params.q, state, ...extra })) {
+    for (const [key, value] of Object.entries({ q, state, ...extra })) {
       if (value && !(key === "state" && value === "all")) qs.set(key, value);
     }
     return `/admin/people${qs.size ? `?${qs}` : ""}`;
   };
   const data = await adminFetch<Found>(
-    `/admin/people?${new URLSearchParams({ q: params.q ?? "", state, page: String(page) })}`,
+    `/admin/people?${new URLSearchParams({ q, state, page: String(page) })}`,
   );
   const day = new Intl.DateTimeFormat(locale, { dateStyle: "short", timeZone: "Europe/Madrid" });
 
@@ -55,7 +59,7 @@ export default async function PeoplePage({ searchParams }: { searchParams: Promi
 
       <form className="admin-filters" action="/admin/people">
         {state !== "all" && <input type="hidden" name="state" value={state} />}
-        <input name="q" defaultValue={params.q} maxLength={100} placeholder={t("searchPlaceholder")} />
+        <input name="q" defaultValue={q} maxLength={MAX_QUERY} placeholder={t("searchPlaceholder")} />
         <button type="submit" className="btn btn--primary">
           {tc("find")}
         </button>
@@ -97,7 +101,7 @@ export default async function PeoplePage({ searchParams }: { searchParams: Promi
         </table>
       </div>
 
-      <AdminPager page={data.page} pages={data.pages} link={(p) => query({ page: String(p) })} />
+      <AdminPager page={data.page} pages={Math.min(data.pages, MAX_PAGE)} link={(p) => query({ page: String(p) })} />
     </section>
   );
 }
