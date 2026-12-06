@@ -29,12 +29,17 @@ export class ApiError extends Error {
   }
 }
 
+/** Pages that show reviews of sellers (a seller's page, a firm's page): hiding a review drops them. */
+export const REVIEWS_TAG = "reviews";
+
 type FetchOptions = {
   method?: "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
   body?: unknown;
   token?: string;
   /** Seconds for ISR data cache; `false` = always fresh (SSR). */
   revalidate?: number | false;
+  /** Cache tags, so an admin action can drop the cached answer at once (see REVIEWS_TAG). */
+  tags?: string[];
   /** Admin UI language: names of professions, cities etc. come back in it. */
   lang?: string;
   /** The visitor's IP (from Caddy), so per-IP limits such as sign-in attempts apply to them, not to us. */
@@ -44,7 +49,7 @@ type FetchOptions = {
 /** `path` is relative to the API version root, e.g. "/auth/me" -> /v1/auth/me. */
 export async function apiFetch<T>(
   path: string,
-  { method = "GET", body, token, revalidate = false, lang, clientIp }: FetchOptions = {},
+  { method = "GET", body, token, revalidate = false, tags, lang, clientIp }: FetchOptions = {},
 ): Promise<T> {
   const headers: Record<string, string> = { Accept: "application/json" };
   if (body !== undefined) headers["Content-Type"] = "application/json";
@@ -56,7 +61,7 @@ export async function apiFetch<T>(
     method,
     headers,
     body: body === undefined ? undefined : JSON.stringify(body),
-    ...(revalidate === false || token ? { cache: "no-store" } : { next: { revalidate } }),
+    ...(revalidate === false || token ? { cache: "no-store" } : { next: { revalidate, tags } }),
   });
 
   if (!res.ok) {

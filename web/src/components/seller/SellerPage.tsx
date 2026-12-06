@@ -7,12 +7,15 @@ import { AdCard } from "@/components/home/AdCard";
 import { ReviewForm } from "@/components/seller/ReviewForm";
 import type { Locale } from "@/i18n/routing";
 import { getAccount } from "@/lib/account";
-import { ApiError, apiFetch } from "@/lib/api";
+import { ApiError, REVIEWS_TAG, apiFetch } from "@/lib/api";
 import type { ListingCard, SellerPageData } from "@/lib/types";
 
 async function load(id: number, locale: Locale): Promise<SellerPageData> {
   try {
-    return await apiFetch<SellerPageData>(`/sellers/${id}?lang=${locale}`, { revalidate: 60 });
+    return await apiFetch<SellerPageData>(`/sellers/${id}?lang=${locale}`, {
+      revalidate: 60,
+      tags: [REVIEWS_TAG],
+    });
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) notFound();
     throw error;

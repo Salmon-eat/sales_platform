@@ -30,7 +30,8 @@ export default async function ReviewsPage({
 }) {
   const params = await searchParams;
   const hidden = params.hidden === "1";
-  const page = Math.max(1, Number(params.page) || 1);
+  const asked = Number(params.page);
+  const page = Number.isSafeInteger(asked) && asked > 0 ? asked : 1;
   const t = await adminT("reviews");
   const locale = await getAdminLocale();
   const data = await adminFetch<ReviewPage>(`/admin/reviews?hidden=${hidden}&page=${page}`);

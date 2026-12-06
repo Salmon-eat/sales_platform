@@ -8,7 +8,7 @@ import { AdCard } from "@/components/home/AdCard";
 import { CompanyLogo, VerifiedBadge } from "@/components/companies/CompanyBits";
 import { CompanyContactButton } from "@/components/companies/CompanyContactButton";
 import type { Locale } from "@/i18n/routing";
-import { ApiError, apiFetch } from "@/lib/api";
+import { ApiError, REVIEWS_TAG, apiFetch } from "@/lib/api";
 import { companyPath, sellerPath } from "@/lib/routes";
 import { absoluteUrl, jsonLd } from "@/lib/seo";
 import type { CompanyPageData } from "@/lib/types";
@@ -17,6 +17,7 @@ async function load(slug: string, locale: Locale): Promise<CompanyPageData> {
   try {
     return await apiFetch<CompanyPageData>(`/companies/${encodeURIComponent(slug)}?lang=${locale}`, {
       revalidate: 60,
+      tags: [REVIEWS_TAG],
     });
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) notFound();

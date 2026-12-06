@@ -46,3 +46,18 @@ async def test_hiding_is_journalled(api, db, login):
 async def test_an_unknown_review_is_not_found(api, login):
     manager = await login.headers(await login.user(UserRole.MANAGER))
     assert (await api.post("/v1/admin/reviews/999999/hide", headers=manager)).status_code == 404
+
+
+async def test_removing_a_hidden_review_and_writing_again_keeps_it_hidden(api, db, login, make):
+    from app.services import reviews
+
+    seller, author = await login.user(), await login.user()
+    await make.chat(author, await make.listing(seller))  # writing to the seller allows a review
+    review = await reviews.leave(db, author, seller.id, 1, "(insults)", None)
+    await reviews.set_hidden(db, review.id, True)
+
+    await reviews.remove(db, author, seller.id)
+    again = await reviews.leave(db, author, seller.id, 1, "(the same insults)", None)
+
+    assert again.id == review.id and again.is_hidden
+    assert (await api.get(f"/v1/sellers/{seller.id}")).json()["reviews_count"] == 0

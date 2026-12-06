@@ -77,7 +77,12 @@ async def remove(session: AsyncSession, author: User, seller_id: int) -> None:
     )
     if review is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "not_found")
-    await session.delete(review)
+    if review.is_hidden:
+        # the team's decision stays with this author and seller: the text goes, the hidden row is kept,
+        # so writing again updates it (still hidden) instead of starting a fresh, visible review
+        review.text, review.reply = "", None
+    else:
+        await session.delete(review)
     await session.commit()
 
 

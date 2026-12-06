@@ -56,6 +56,11 @@ class MemoryRedis:
     async def exists(self, key: str) -> int:
         return int(key in self.store)
 
+    async def incr(self, key: str) -> int:
+        value = int(self.store.get(key, "0")) + 1
+        self.store[key] = str(value)
+        return value
+
 
 @pytest.fixture
 async def db() -> AsyncIterator[AsyncSession]:
