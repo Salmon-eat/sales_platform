@@ -125,7 +125,9 @@ class Listing(TimestampMixin, Base):
         if not isinstance(area, int) or isinstance(area, bool) or area <= 0:
             return None
         value = self.price / area
-        return round(value, 2) if value < 10 else round(value)
+        shown = round(value, 2) if value < 10 else round(value)
+        # under half a cent it would read "€0/m²" for land that is not free: better no figure
+        return shown or None
 
 
 class ListingPhoto(Base):
