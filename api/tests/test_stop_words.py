@@ -6,7 +6,8 @@ from app.services import screening
 
 async def test_a_word_added_in_the_admin_flags_the_next_ad_and_removing_it_stops(api, db, login):
     manager = await login.headers(await login.user(UserRole.MANAGER))
-    text = ("Se vende moto", "Pago por adelantado vía Bizum Express")
+    # a double space and a line break inside the phrase still match
+    text = ("Se vende moto", "Pago por adelantado vía Bizum  \n Express")
     assert "stop_word:money" not in await screening.check(db, *text)
 
     added = await api.post(

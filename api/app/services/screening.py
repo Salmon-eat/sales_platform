@@ -31,14 +31,10 @@ FLAG_LABELS = {
 PUNCTUATION = re.compile(r"[^\w\s]+", re.UNICODE)
 
 
-def _words(text: str) -> str:
-    """Lowercase, punctuation out: "Купить-права!" ("buy a licence!") and "купить права" must match."""
-    return f" {PUNCTUATION.sub(' ', text.lower())} "
-
-
-def normalize_word(word: str) -> str:
-    """A stop word as the text is compared: lowercase, punctuation as spaces, single spaces."""
-    return " ".join(_words(word).split())
+def normalize_word(text: str) -> str:
+    """Lowercase, punctuation as spaces, single spaces: "Купить-права!" ("buy a licence!") and
+    "купить  права" across a line break become one form. Stop words and ad texts both go through it."""
+    return " ".join(PUNCTUATION.sub(" ", text.lower()).split())
 
 
 async def stop_words(session: AsyncSession) -> dict[str, list[str]]:
@@ -63,7 +59,7 @@ def check_text(title: str, description: str, words_by_group: Mapping[str, Iterab
         flags.append("contact_in_text")
     if LINK.search(title):
         flags.append("link_in_title")
-    haystack = _words(body)
+    haystack = f" {normalize_word(body)} "
     for group, words in words_by_group.items():
         # stems: "предоплат" (prepayment) catches both "предоплата" and "предоплату"
         if any(word in haystack for word in words):
