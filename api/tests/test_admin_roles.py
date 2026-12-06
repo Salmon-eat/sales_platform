@@ -68,17 +68,21 @@ async def test_a_manager_is_refused_what_only_an_admin_may_do(api, login, method
     assert (response.status_code, response.json()["detail"]) == (403, "Admin only")
 
 
+# FastAPI runs the role guards before it validates the query or the body, so "not found" (made-up id)
+# or "invalid" (no body sent) can only come back once the guard has let the request through
+PAST_THE_GUARD = {200, 201, 204, 404, 409, 422}
+
+
 @pytest.mark.parametrize(("method", "path"), BY_ADMIN_ONLY, ids=[f"{m} {p}" for m, p in BY_ADMIN_ONLY])
 async def test_an_admin_gets_past_the_guard(api, login, method, path):
-    # the made-up id or the missing body then gives "not found" or "invalid", never "refused"
     headers = await login.headers(await login.user(UserRole.ADMIN))
-    assert (await api.request(method, path, headers=headers)).status_code not in (401, 403)
+    assert (await api.request(method, path, headers=headers)).status_code in PAST_THE_GUARD
 
 
-MANAGER_READS = [(m, p) for m, p in ENDPOINTS if m == "GET" and (m, p) not in ADMIN_ONLY]
+STAFF_WORK = [(m, p) for m, p in ENDPOINTS if (m, p) not in ADMIN_ONLY]
 
 
-@pytest.mark.parametrize(("method", "path"), MANAGER_READS, ids=[f"{m} {p}" for m, p in MANAGER_READS])
-async def test_a_manager_reads_everything_else(api, login, method, path):
+@pytest.mark.parametrize(("method", "path"), STAFF_WORK, ids=[f"{m} {p}" for m, p in STAFF_WORK])
+async def test_a_manager_does_everything_else_reads_and_changes_alike(api, login, method, path):
     headers = await login.headers(await login.user(UserRole.MANAGER))
-    assert (await api.request(method, path, headers=headers)).status_code not in (401, 403)
+    assert (await api.request(method, path, headers=headers)).status_code in PAST_THE_GUARD
