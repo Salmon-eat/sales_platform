@@ -10,5 +10,6 @@
   "hide": "Hide",
   "show": "Put back on the site",
   "done": "Done",
-  "failed": "That did not work. Please try again."
+  "failed": "That did not work. Please try again.",
+  "withdrawn": "The author withdrew this review. It cannot go back on the site until the author writes a new one."
 }

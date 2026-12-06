@@ -18,15 +18,26 @@ type Review = {
   listing_id: number | null;
   created_at: string;
   is_hidden: boolean;
+  withdrawn: boolean;
 };
 
-type ReviewPage = { items: Review[]; total: number; page: number; per_page: number };
+type ReviewPage = {
+  items: Review[];
+  total: number;
+  page: number;
+  per_page: number;
+};
 
 /** Reviews of sellers. The team hides an abusive or fake one; it is kept and can be put back. */
 export default async function ReviewsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ hidden?: string; page?: string; ok?: string; error?: string }>;
+  searchParams: Promise<{
+    hidden?: string;
+    page?: string;
+    ok?: string;
+    error?: string;
+  }>;
 }) {
   const params = await searchParams;
   const hidden = params.hidden === "1";
@@ -34,10 +45,16 @@ export default async function ReviewsPage({
   const page = Number.isSafeInteger(asked) && asked > 0 ? asked : 1;
   const t = await adminT("reviews");
   const locale = await getAdminLocale();
-  const data = await adminFetch<ReviewPage>(`/admin/reviews?hidden=${hidden}&page=${page}`);
+  const data = await adminFetch<ReviewPage>(
+    `/admin/reviews?hidden=${hidden}&page=${page}`,
+  );
   const pages = Math.ceil(data.total / data.per_page);
-  const when = new Intl.DateTimeFormat(locale, { dateStyle: "short", timeZone: "Europe/Madrid" });
-  const link = (to: number) => `/admin/reviews?${hidden ? "hidden=1&" : ""}page=${to}`;
+  const when = new Intl.DateTimeFormat(locale, {
+    dateStyle: "short",
+    timeZone: "Europe/Madrid",
+  });
+  const link = (to: number) =>
+    `/admin/reviews?${hidden ? "hidden=1&" : ""}page=${to}`;
 
   return (
     <section className="admin-section">
@@ -103,16 +120,28 @@ export default async function ReviewsPage({
                 </dl>
               </div>
               <div className="mod-card__side">
-                <form action={setReviewHidden}>
-                  <input type="hidden" name="id" value={review.id} />
-                  <input type="hidden" name="hide" value={review.is_hidden ? "0" : "1"} />
-                  <button
-                    type="submit"
-                    className={review.is_hidden ? "btn btn--outline btn--block" : "btn btn--primary btn--block"}
-                  >
-                    {review.is_hidden ? t("show") : t("hide")}
-                  </button>
-                </form>
+                {review.withdrawn ? (
+                  <p className="muted small">{t("withdrawn")}</p>
+                ) : (
+                  <form action={setReviewHidden}>
+                    <input type="hidden" name="id" value={review.id} />
+                    <input
+                      type="hidden"
+                      name="hide"
+                      value={review.is_hidden ? "0" : "1"}
+                    />
+                    <button
+                      type="submit"
+                      className={
+                        review.is_hidden
+                          ? "btn btn--outline btn--block"
+                          : "btn btn--primary btn--block"
+                      }
+                    >
+                      {review.is_hidden ? t("show") : t("hide")}
+                    </button>
+                  </form>
+                )}
               </div>
             </li>
           ))}

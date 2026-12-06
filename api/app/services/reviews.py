@@ -63,7 +63,8 @@ async def leave(
     if review is None:
         review = SellerReview(seller_id=seller_id, author_id=author.id)
         session.add(review)
-    review.rating, review.text, review.listing_id = rating, text, listing_id
+    # writing again after withdrawing brings the review back, still under the team's decision
+    review.rating, review.text, review.listing_id, review.withdrawn_at = rating, text, listing_id, None
     await session.commit()
     await session.refresh(review)
     return review
@@ -80,7 +81,7 @@ async def remove(session: AsyncSession, author: User, seller_id: int) -> None:
     if review.is_hidden:
         # the team's decision stays with this author and seller: the text goes, the hidden row is kept,
         # so writing again updates it (still hidden) instead of starting a fresh, visible review
-        review.text, review.reply = "", None
+        review.text, review.reply, review.withdrawn_at = "", None, datetime.now(UTC)
     else:
         await session.delete(review)
     await session.commit()
@@ -136,7 +137,7 @@ async def written_by(session: AsyncSession, author: User) -> list[dict]:
     rows = (
         await session.scalars(
             select(SellerReview)
-            .where(SellerReview.author_id == author.id)
+            .where(SellerReview.author_id == author.id, SellerReview.withdrawn_at.is_(None))
             .order_by(SellerReview.created_at.desc())
         )
     ).all()
@@ -187,7 +188,12 @@ async def for_staff(session: AsyncSession, *, hidden: bool, page: int, per_page:
         )
     ).all()
     items = [
-        {**await as_dict(session, row), "seller_id": row.seller_id, "is_hidden": row.is_hidden}
+        {
+            **await as_dict(session, row),
+            "seller_id": row.seller_id,
+            "is_hidden": row.is_hidden,
+            "withdrawn": row.withdrawn_at is not None,
+        }
         for row in rows
     ]
     return {"items": items, "total": total, "page": page, "per_page": per_page}
@@ -199,5 +205,8 @@ async def set_hidden(session: AsyncSession, review_id: int, hidden: bool) -> Non
     review = await session.get(SellerReview, review_id)
     if review is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "not_found")
+    if not hidden and review.withdrawn_at is not None:
+        # its author took it back: showing it would publish a rating nobody stands behind any more
+        raise HTTPException(status.HTTP_409_CONFLICT, "withdrawn")
     review.is_hidden = hidden
     await session.commit()

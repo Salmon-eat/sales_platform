@@ -10,5 +10,6 @@
   "hide": "Ocultar",
   "show": "Volver a mostrar",
   "done": "Hecho",
-  "failed": "No se pudo. Inténtalo de nuevo."
+  "failed": "No se pudo. Inténtalo de nuevo.",
+  "withdrawn": "El autor retiró esta opinión. No puede volver a la web hasta que el autor escriba una nueva."
 }

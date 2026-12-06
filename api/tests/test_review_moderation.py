@@ -61,3 +61,25 @@ async def test_removing_a_hidden_review_and_writing_again_keeps_it_hidden(api, d
 
     assert again.id == review.id and again.is_hidden
     assert (await api.get(f"/v1/sellers/{seller.id}")).json()["reviews_count"] == 0
+
+
+async def test_a_withdrawn_hidden_review_cannot_be_shown_and_leaves_the_authors_list(api, db, login, make):
+    from app.services import reviews
+
+    seller, author = await login.user(), await login.user()
+    await make.chat(author, await make.listing(seller))
+    review = await reviews.leave(db, author, seller.id, 1, "", None)  # a rating without text is allowed
+    await reviews.set_hidden(db, review.id, True)
+    await reviews.remove(db, author, seller.id)
+
+    manager = await login.headers(await login.user(UserRole.MANAGER))
+    response = await api.post(f"/v1/admin/reviews/{review.id}/show", headers=manager)
+    assert (response.status_code, response.json()["detail"]) == (409, "withdrawn")
+    assert await reviews.written_by(db, author) == []
+    assert (await api.get(f"/v1/sellers/{seller.id}")).json()["reviews_count"] == 0
+
+    # writing again brings it back for the author, still hidden by the team
+    await reviews.leave(db, author, seller.id, 2, "Second try", None)
+    assert [r["id"] for r in await reviews.written_by(db, author)] == [review.id]
+    assert (await api.get(f"/v1/sellers/{seller.id}")).json()["reviews_count"] == 0
+

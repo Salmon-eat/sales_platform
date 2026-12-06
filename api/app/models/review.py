@@ -28,3 +28,6 @@ class SellerReview(TimestampMixin, Base):
     replied_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     # taken down by the team after a complaint; the row stays so the rating history is honest
     is_hidden: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    # the author removed a review the team had hidden: the row is kept so the team's decision still
+    # holds for this author and seller; it cannot be shown again until the author writes a new one
+    withdrawn_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
