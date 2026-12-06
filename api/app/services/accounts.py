@@ -13,10 +13,10 @@ from datetime import UTC, datetime
 from fastapi import HTTPException, status
 from redis.asyncio import Redis
 from redis.exceptions import RedisError
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import User
+from app.models import Company, Listing, Resume, SavedSearch, User
 from app.models.enums import UserRole
 from app.services import mail
 
@@ -125,9 +125,6 @@ async def get_or_create(
         )
         session.add(user)
     else:
-        if user.deleted_at is not None:  # signing in again brings a deleted account back
-            user.deleted_at = None
-            user.is_active = True
         if google_sub and user.google_sub and user.google_sub != google_sub:
             # the address now belongs to a different Google account
             raise HTTPException(status.HTTP_403_FORBIDDEN, "not_allowed")
@@ -141,7 +138,22 @@ async def get_or_create(
 
 
 async def delete_account(session: AsyncSession, user: User) -> None:
-    """GDPR: the person's data goes, the row stays so the statistics do not break."""
+    """GDPR: the person's data goes, the row stays so the statistics do not break.
+
+    Everything the person had on show goes down with the account: ads, the firm page, the CV for
+    employers and the saved-search emails. Rows are kept, not erased: how long each kind may be kept
+    is the retention policy's decision, not this function's. The address is replaced, so signing in
+    with the same email later starts a new, empty account."""
+    await session.execute(
+        update(Listing)
+        .where(Listing.owner_id == user.id, Listing.status.in_(("active", "pending", "paused")))
+        .values(status="paused")
+    )
+    await session.execute(
+        update(Company).where(Company.owner_id == user.id, Company.status != "hidden").values(status="hidden")
+    )
+    await session.execute(update(Resume).where(Resume.user_id == user.id).values(is_public=False))
+    await session.execute(update(SavedSearch).where(SavedSearch.user_id == user.id).values(notify=False))
     user.email = f"deleted-{user.id}@citobazar.invalid"
     user.name = None
     user.phone = None

@@ -130,8 +130,11 @@ async def _out(session: AsyncSession, application: Application, lang: str) -> Ca
         )
     )
 
+    # the profile summary only while the candidate shows it to companies; deleting the account hides it
     resume = (
-        await session.scalar(select(Resume).where(Resume.user_id == application.user_id))
+        await session.scalar(
+            select(Resume).where(Resume.user_id == application.user_id, Resume.is_public.is_(True))
+        )
         if application.user_id
         else None
     )
