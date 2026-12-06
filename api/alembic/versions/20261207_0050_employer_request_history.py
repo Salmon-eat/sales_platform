@@ -44,6 +44,8 @@ def upgrade() -> None:
         CREATE FUNCTION employer_request_events_frozen() RETURNS trigger AS $$
         BEGIN
             IF NEW.actor_id IS NULL
+               AND OLD.actor_id IS NOT NULL
+               AND NOT EXISTS (SELECT 1 FROM users WHERE id = OLD.actor_id)
                AND (NEW.id, NEW.request_id, NEW.field, NEW.old_value, NEW.new_value, NEW.created_at)
                    IS NOT DISTINCT FROM
                    (OLD.id, OLD.request_id, OLD.field, OLD.old_value, OLD.new_value, OLD.created_at)

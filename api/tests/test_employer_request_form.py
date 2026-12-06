@@ -127,7 +127,8 @@ async def test_each_change_is_written_down_with_who_made_it_and_the_note_text_st
 
 
 async def test_deleting_the_account_of_who_made_a_change_keeps_the_history(api, db, login, make):
-    from sqlalchemy import select
+    from sqlalchemy import select, update
+    from sqlalchemy.exc import DBAPIError
 
     from app.models import EmployerRequestEvent, User
 
@@ -141,6 +142,20 @@ async def test_deleting_the_account_of_who_made_a_change_keeps_the_history(api, 
         json={"status": "done"},
         headers=await login.headers(gone),
     )
+    event_id = await db.scalar(
+        select(EmployerRequestEvent.id).where(EmployerRequestEvent.request_id == sent.json()["id"])
+    )
+    # while the account exists, its name cannot be wiped from the record
+    try:
+        async with db.begin_nested():
+            await db.execute(
+                update(EmployerRequestEvent).where(EmployerRequestEvent.id == event_id).values(actor_id=None)
+            )
+    except DBAPIError as error:
+        assert "append-only" in str(error)
+    else:
+        raise AssertionError("the author was wiped while their account exists")
+
     await db.delete(await db.get(User, gone.id))
     await db.flush()
 
