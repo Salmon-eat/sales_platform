@@ -7,6 +7,7 @@ from app.models.application import (
     ApplicationMessage,
     ApplicationNote,
 )
+from app.models.audit import AuditEntry
 from app.models.base import Base
 from app.models.chat import MAX_MESSAGE, Conversation, ConversationMessage
 from app.models.company import COMPANY_STATUSES, MAX_CATEGORIES, Company
@@ -51,6 +52,7 @@ __all__ = [
     "SCHEDULES",
     "SOURCES",
     "AnalyticsEvent",
+    "AuditEntry",
     "Application",
     "ApplicationFile",
     "ApplicationMessage",

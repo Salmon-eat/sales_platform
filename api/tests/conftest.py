@@ -7,6 +7,7 @@ DATABASE_URL is never used here: a test must not be able to reach a live databas
 
 import os
 from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from urllib.parse import urlsplit
 
 import httpx
@@ -72,8 +73,9 @@ async def db() -> AsyncIterator[AsyncSession]:
 
 @pytest.fixture
 async def api(db: AsyncSession) -> AsyncIterator[httpx.AsyncClient]:
-    """The app over ASGI, sharing the test's session. Requests come from 127.0.0.1, an internal
-    address, so the per-IP limits (which use the real Redis) stay out of the way."""
+    """The app over ASGI, sharing the test's session (the action journal writes through it too).
+    Requests come from 127.0.0.1, an internal address, so the per-IP limits (which use the real
+    Redis) stay out of the way."""
 
     async def same_session() -> AsyncIterator[AsyncSession]:
         yield db
@@ -83,14 +85,20 @@ async def api(db: AsyncSession) -> AsyncIterator[httpx.AsyncClient]:
     async def memory_redis() -> MemoryRedis:
         return memory
 
+    @asynccontextmanager
+    async def journal_session() -> AsyncIterator[AsyncSession]:
+        yield db
+
     app.dependency_overrides[get_session] = same_session
     app.dependency_overrides[get_redis] = memory_redis
+    app.state.audit_sessions = journal_session
     transport = httpx.ASGITransport(app=app, client=("127.0.0.1", 5000))
     try:
         async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
             yield client
     finally:
         app.dependency_overrides.clear()
+        del app.state.audit_sessions
 
 
 class Login:
