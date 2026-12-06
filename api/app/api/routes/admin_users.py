@@ -10,6 +10,7 @@ from sqlalchemy import func, select
 
 from app.api.deps import SessionDep, require_admin
 from app.models import User, UserRole, UserSession
+from app.models.enums import STAFF_ROLES
 from app.services.auth import revoke_all
 
 router = APIRouter(prefix="/admin/users", tags=["admin: users"])
@@ -17,7 +18,6 @@ log = logging.getLogger("bazarcito.admin")
 
 Admin = Annotated[User, Depends(require_admin)]
 StaffRole = Literal["manager", "admin"]
-STAFF_ROLES = (UserRole.MANAGER, UserRole.ADMIN)
 
 
 class AdminUser(BaseModel):

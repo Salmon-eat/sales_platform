@@ -7,7 +7,10 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from app.models.base import Base, TimestampMixin
 
+# A request from the site (a candidate's, or an employer's) goes new → in_progress → done / rejected.
 APPLICATION_STATUSES = ("new", "in_progress", "done", "rejected")
+OPEN_STATUSES = ("new", "in_progress")
+FINAL_STATUSES = ("done", "rejected")
 MESSENGERS = ("phone", "whatsapp", "viber")
 
 

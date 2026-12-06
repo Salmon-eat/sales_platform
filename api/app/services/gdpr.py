@@ -10,9 +10,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
 from app.models import Application, ApplicationFile, ApplicationMessage, ApplicationNote
+from app.models.application import FINAL_STATUSES
 
 ERASED_NAME = "—"
-FINAL_STATUSES = ("done", "rejected")
 
 
 async def person_applications(session: AsyncSession, application: Application) -> list[Application]:

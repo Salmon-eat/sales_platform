@@ -19,6 +19,7 @@ from app.models import (
     Location,
     Section,
 )
+from app.models.application import OPEN_STATUSES
 from app.models.i18n import tr
 from app.schemas.application import (
     AdminApplication,
@@ -45,7 +46,6 @@ router = APIRouter(prefix="/admin", tags=["admin"])
 logger = logging.getLogger("admin")
 
 MAX_LIMIT = 100
-OPEN_STATUSES = ("new", "in_progress")
 
 
 @router.get("/stats", dependencies=[Depends(require_staff)])
