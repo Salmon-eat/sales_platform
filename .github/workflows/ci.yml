@@ -26,6 +26,8 @@ jobs:
     env:
       DATABASE_URL: postgresql+asyncpg://citobazar:citobazar@localhost:5432/citobazar_test
       TEST_DATABASE_URL: postgresql+asyncpg://citobazar:citobazar@localhost:5432/citobazar_test
+      # the app makes its photo folder on start; /app (the server's path) is not writable here
+      MEDIA_ROOT: /tmp/citobazar-media
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
