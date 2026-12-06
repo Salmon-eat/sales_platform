@@ -23,6 +23,8 @@ async def seed_content(session: AsyncSession, path: Path = SEED_FILE) -> int:
     stmt = stmt.on_conflict_do_update(
         constraint="uq_content_blocks_key_lang",
         set_={"title": stmt.excluded.title, "body": stmt.excluded.body, "data": stmt.excluded.data},
+        # a text the team edited in the admin wins over the seed, deploy after deploy
+        where=ContentBlock.edited_at.is_(None),
     )
     await session.execute(stmt, rows)
     await session.commit()

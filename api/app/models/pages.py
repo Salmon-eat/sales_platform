@@ -43,6 +43,9 @@ class ContentBlock(Base):
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )
+    # set when the team edits the text in the admin: from then on seed-content leaves it alone
+    edited_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    edited_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
 
 
 class EmployerRequest(TimestampMixin, Base):
