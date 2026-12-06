@@ -3,6 +3,7 @@
   "subtitle": "Palabras que envían un anuncio al moderador con un aviso. Por sí solas no rechazan nada. Los cambios se aplican al siguiente anuncio guardado.",
   "total": "{count} palabras",
   "group": "Grupo",
+  "pickGroup": "Elige un grupo",
   "word": "Palabra o raíz",
   "wordHint": "p. ej. adelantad",
   "add": "Añadir",

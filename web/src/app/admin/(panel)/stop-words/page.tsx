@@ -37,7 +37,10 @@ export default async function StopWordsPage({
       <form action={addStopWord} className="panel field-row">
         <label className="field">
           <span>{t("group")}</span>
-          <select name="group">
+          <select name="group" required defaultValue="">
+            <option value="" disabled>
+              {t("pickGroup")}
+            </option>
             {groups.map((group) => (
               <option key={group} value={group}>
                 {groupName(group)}

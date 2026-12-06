@@ -63,7 +63,7 @@ def check_text(title: str, description: str, words_by_group: Mapping[str, Iterab
     fields = [f" {normalize_word(field)} " for field in (title, description)]
     for group, words in words_by_group.items():
         # stems: "предоплат" (prepayment) catches both "предоплата" and "предоплату"
-        if any(word in field for field in fields for word in words):
+        if any(word in field for word in words for field in fields):
             flags.append(f"stop_word:{group}")
     return flags
 
