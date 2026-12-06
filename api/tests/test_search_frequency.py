@@ -72,13 +72,18 @@ async def test_a_letter_that_did_not_go_is_tried_again_next_run(db, login, make,
     monkeypatch.setattr(searches, "_matches", two_new_ads)
     monkeypatch.setattr(searches, "deliver", deliver)
 
-    # mail is down: nothing moves, so the same ads are still new for the next run
+    # mail is down: the cursor stays, so the same ads are still new later; the search steps aside
     assert await searches.notify_new(db, MemoryRedis(), "https://site.test") == 0
     assert (search.last_seen_id, search.last_notified_at) == (0, None)
+    assert search.retry_at is not None
+    assert await searches.notify_new(db, MemoryRedis(), "https://site.test") == 0  # not yet
 
+    search.retry_at = datetime.now(UTC) - timedelta(minutes=1)
+    await db.flush()
     sent_ok = True
     assert await searches.notify_new(db, MemoryRedis(), "https://site.test") == 1
     assert search.last_seen_id == 11 and search.last_notified_at is not None
+    assert search.retry_at is None
 
 
 async def test_someone_who_switched_letters_off_does_not_hold_the_search_back(db, login, make, monkeypatch):

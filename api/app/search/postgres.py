@@ -206,6 +206,8 @@ class PostgresSearchBackend:
             )
 
         order: list[Any] = []
+        if query.newest_id_first:
+            order.append(Listing.id.desc())
         if place:
             order.append((Listing.location_scope == "spain_wide").asc())  # local first
         sort = f.effective_sort

@@ -14,7 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import SavedSearch, Section, User
 from app.models.i18n import DEFAULT_LANG, LANGS, url_prefix
-from app.models.saved_search import FREQUENCY_GAP, MAX_SEARCHES
+from app.models.saved_search import FREQUENCY_GAP, MAX_SEARCHES, RETRY_GAP
 from app.search.service import search_listings
 from app.services.chat_notify import _short
 from app.services.notify import deliver, reachable
@@ -123,8 +123,6 @@ async def set_notify(
 async def _matches(session: AsyncSession, redis: Redis, search: SavedSearch):
     """The newest ads this search finds, through the same code the page uses."""
     raw = {key: [value] for key, value in (search.params or {}).items() if value}
-    # always newest first, whatever order the owner looked at: "new" means a higher id
-    raw["sort"] = ["new"]
     try:
         found = await search_listings(
             session,
@@ -135,6 +133,8 @@ async def _matches(session: AsyncSession, redis: Redis, search: SavedSearch):
             location_slug=search.location_slug,
             raw=raw,
             per_page=SCAN,
+            # "new" here means a higher id than the last letter saw, whatever order the owner chose
+            newest_id_first=True,
         )
     except HTTPException:
         # the section or category was renamed away under it; the owner will see nothing new
@@ -159,12 +159,16 @@ async def _url(session: AsyncSession, search: SavedSearch, site: str) -> str:
 
 def due(now: datetime):
     """Searches whose owner may get a letter now. One not yet due is left alone, not even checked:
-    its new ads wait and arrive together in the next daily or weekly letter."""
-    return or_(
-        SavedSearch.last_notified_at.is_(None),
-        *(
-            and_(SavedSearch.frequency == frequency, SavedSearch.last_notified_at <= now - gap)
-            for frequency, gap in FREQUENCY_GAP.items()
+    its new ads wait and arrive together in the next daily or weekly letter. One whose letter just
+    failed waits RETRY_GAP, so a few bad addresses never fill a whole run."""
+    return and_(
+        or_(SavedSearch.retry_at.is_(None), SavedSearch.retry_at <= now),
+        or_(
+            SavedSearch.last_notified_at.is_(None),
+            *(
+                and_(SavedSearch.frequency == frequency, SavedSearch.last_notified_at <= now - gap)
+                for frequency, gap in FREQUENCY_GAP.items()
+            ),
         ),
     )
 
@@ -203,11 +207,13 @@ async def notify_new(session: AsyncSession, redis: Redis, site: str) -> int:
         delivered = await deliver(user, subject, body)
         if not delivered and reachable(user):
             # the person can get letters but this one did not go (mail down or not set up yet):
-            # leave the search as it was, so the next run tries again with the same new ads
+            # leave the cursor as it was, so a later run tries again with the same new ads
+            search.retry_at = datetime.now(UTC) + RETRY_GAP
             continue
 
         search.last_seen_id = highest
         search.last_notified_at = datetime.now(UTC)
+        search.retry_at = None
         sent += 1 if delivered else 0
 
     await session.commit()

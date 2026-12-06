@@ -18,6 +18,8 @@ FREQUENCY_GAP = {
     "daily": timedelta(hours=23),
     "weekly": timedelta(days=7) - timedelta(hours=1),
 }
+# after a letter that did not go, the search sits out a couple of hourly runs, so others are not held up
+RETRY_GAP = timedelta(hours=3)
 
 
 class SavedSearch(Base):
@@ -43,3 +45,5 @@ class SavedSearch(Base):
     last_seen_id: Mapped[int] = mapped_column(default=0, server_default="0")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     last_notified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # set when a letter failed: not tried again before this
+    retry_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

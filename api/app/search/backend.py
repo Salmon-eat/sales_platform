@@ -32,6 +32,9 @@ class SearchQuery:
     # it off for the first attempt and enables it only when the plain search and the spelling correction
     # both return almost nothing.
     allow_fuzzy: bool = True
+    # Saved-search alerts read "what is new since id N": they need plain id order, without the pinned
+    # and paid ads first and without trusting the publication date to follow the id.
+    newest_id_first: bool = False
 
 
 @dataclass

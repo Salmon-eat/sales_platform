@@ -26,7 +26,9 @@ def upgrade() -> None:
         "ALTER TABLE saved_searches ADD CONSTRAINT ck_saved_searches_frequency"
         " CHECK (frequency IN ('instant', 'daily', 'weekly'))"
     )
+    op.add_column("saved_searches", sa.Column("retry_at", sa.DateTime(timezone=True), nullable=True))
 
 
 def downgrade() -> None:
+    op.drop_column("saved_searches", "retry_at")
     op.drop_column("saved_searches", "frequency")

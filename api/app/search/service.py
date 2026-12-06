@@ -278,6 +278,7 @@ async def search_listings(
     location_slug: str | None,
     raw: Mapping[str, list[str]],
     per_page: int,
+    newest_id_first: bool = False,
 ) -> SearchResponse:
     section = None
     if section_key:
@@ -326,6 +327,7 @@ async def search_listings(
         rules=rules,
         # cheapest attempt first: exact words only (see the third step below)
         allow_fuzzy=False,
+        newest_id_first=newest_id_first,
     )
     backend = get_backend(session)
     page = await backend.search(query)
