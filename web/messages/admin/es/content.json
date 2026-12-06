@@ -1,0 +1,21 @@
+{
+  "title": "Textos de páginas",
+  "subtitle": "Preguntas frecuentes, quiénes somos, contacto, páginas legales… Un cambio llega a la web en cinco minutos y se mantiene tras cada despliegue.",
+  "key": "Texto",
+  "langs": "Idiomas",
+  "edited": "Editado aquí",
+  "never": "Original",
+  "lang": "Idioma",
+  "titleField": "Título",
+  "body": "Texto",
+  "data": "Parte estructurada (JSON)",
+  "dataHint": "Listas como las preguntas frecuentes. Mantén la forma; si hay un error, no se guarda.",
+  "save": "Guardar",
+  "saved": "Guardado. La web lo muestra en cinco minutos.",
+  "failed": "No ha funcionado. Inténtalo de nuevo.",
+  "badJson": "La parte estructurada no es un JSON válido: no se ha guardado nada.",
+  "original": "Volver al original",
+  "originalHint": "Quita la marca de «editado»: el próximo despliegue recupera el texto del código.",
+  "originalDone": "Marcado: el original vuelve con el próximo despliegue.",
+  "newLang": "Este idioma aún no tiene texto: se muestra el español como punto de partida."
+}

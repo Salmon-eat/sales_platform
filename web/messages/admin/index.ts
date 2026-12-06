@@ -21,6 +21,7 @@ import type reportsMessages from "./uk/reports.json";
 import type reviewsMessages from "./uk/reviews.json";
 import type searchWords from "./uk/searchWords.json";
 import type shell from "./uk/shell.json";
+import type contentMessages from "./uk/content.json";
 import type otherProfessions from "./uk/otherProfessions.json";
 import type stopWords from "./uk/stopWords.json";
 import type users from "./uk/users.json";
@@ -44,6 +45,7 @@ export const ADMIN_NAMESPACES = [
   "searchWords",
   "stopWords",
   "otherProfessions",
+  "content",
   "people",
 ] as const;
 
@@ -66,6 +68,7 @@ export type AdminMessages = {
   searchWords: typeof searchWords;
   stopWords: typeof stopWords;
   otherProfessions: typeof otherProfessions;
+  content: typeof contentMessages;
   people: typeof people;
 };
 

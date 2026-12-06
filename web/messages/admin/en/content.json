@@ -1,0 +1,21 @@
+{
+  "title": "Page texts",
+  "subtitle": "FAQ, about us, contact, legal pages… An edit is on the site within five minutes and stays through deploys.",
+  "key": "Text",
+  "langs": "Languages",
+  "edited": "Edited here",
+  "never": "Original",
+  "lang": "Language",
+  "titleField": "Title",
+  "body": "Text",
+  "data": "Structured part (JSON)",
+  "dataHint": "Lists such as FAQ questions. Keep the shape; an error here is not saved.",
+  "save": "Save",
+  "saved": "Saved. The site shows it within five minutes.",
+  "failed": "That did not work. Try again.",
+  "badJson": "The structured part is not valid JSON: nothing was saved.",
+  "original": "Back to the original",
+  "originalHint": "Removes the “edited” mark: the next deploy restores the text from the code.",
+  "originalDone": "Marked: the original comes back with the next deploy.",
+  "newLang": "This language has no text yet: the Spanish one is shown to start from."
+}
