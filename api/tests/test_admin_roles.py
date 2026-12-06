@@ -35,6 +35,8 @@ ADMIN_ONLY = {
     ("POST", f"/v1/admin/orders/{FAKE_ID}/cancel"),
     ("POST", f"/v1/admin/reports/users/{FAKE_ID}/block"),
     ("POST", f"/v1/admin/reports/users/{FAKE_ID}/unblock"),
+    ("GET", "/v1/admin/people"),
+    ("GET", f"/v1/admin/people/{FAKE_ID}"),
     ("GET", "/v1/admin/users"),
     ("POST", "/v1/admin/users"),
     ("PATCH", f"/v1/admin/users/{FAKE_ID}"),

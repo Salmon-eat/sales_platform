@@ -11,6 +11,7 @@ from app.api.routes import (
     admin_listings,
     admin_moderation,
     admin_orders,
+    admin_people,
     admin_reports,
     admin_reviews,
     admin_stop_words,
@@ -73,6 +74,7 @@ admin_router.include_router(admin_orders.router)
 admin_router.include_router(posts.admin_router)
 admin_router.include_router(admin_analytics.router)
 admin_router.include_router(admin_users.router)
+admin_router.include_router(admin_people.router)
 admin_router.include_router(admin_synonyms.router)
 admin_router.include_router(admin_stop_words.router)
 api_router.include_router(admin_router)

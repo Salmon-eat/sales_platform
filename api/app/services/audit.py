@@ -37,6 +37,8 @@ SENSITIVE_READS = frozenset(
         "/admin/applications/{application_id}",
         "/admin/applications/{application_id}/files/{file_id}",
         "/admin/applications/{application_id}/person-data",
+        "/admin/people",
+        "/admin/people/{user_id}",
     }
 )
 

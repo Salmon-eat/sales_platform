@@ -123,7 +123,7 @@ class Login:
     async def user(self, role: UserRole = UserRole.USER, **fields: object) -> User:
         self.count += 1
         n = self.count
-        user = User(email=f"person{n}@example.test", name=f"Person {n}", role=role, **fields)
+        user = User(**{"email": f"person{n}@example.test", "name": f"Person {n}", "role": role, **fields})
         self.db.add(user)
         await self.db.flush()
         return user
