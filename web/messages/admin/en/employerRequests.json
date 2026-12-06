@@ -46,5 +46,13 @@
     "requirements": "Requirements"
   },
   "profession": "Profession",
-  "anyProfession": "Any profession"
+  "anyProfession": "Any profession",
+  "history": {
+    "title": "History",
+    "empty": "No changes yet.",
+    "status": "Status",
+    "assignee": "Handled by",
+    "next_action_on": "Next step by",
+    "staff_note": "Note changed"
+  }
 }

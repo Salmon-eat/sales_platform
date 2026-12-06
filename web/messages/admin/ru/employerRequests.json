@@ -46,5 +46,13 @@
     "requirements": "Требования"
   },
   "profession": "Профессия",
-  "anyProfession": "Любая профессия"
+  "anyProfession": "Любая профессия",
+  "history": {
+    "title": "История изменений",
+    "empty": "Изменений пока не было.",
+    "status": "Статус",
+    "assignee": "Ответственный",
+    "next_action_on": "Следующий шаг",
+    "staff_note": "Заметка изменена"
+  }
 }

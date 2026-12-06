@@ -46,5 +46,13 @@
     "requirements": "Вимоги"
   },
   "profession": "Професія",
-  "anyProfession": "Будь-яка професія"
+  "anyProfession": "Будь-яка професія",
+  "history": {
+    "title": "Історія змін",
+    "empty": "Змін ще не було.",
+    "status": "Статус",
+    "assignee": "Відповідальний",
+    "next_action_on": "Наступний крок",
+    "staff_note": "Нотатку змінено"
+  }
 }

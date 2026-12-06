@@ -73,3 +73,54 @@ async def test_the_form_gets_the_provinces_to_choose_from(api, make):
     province = await make.province()
     names = [place["name"] for place in (await api.get("/v1/locations/provinces")).json()]
     assert province.names["es"] in names
+
+
+async def test_each_change_is_written_down_with_who_made_it_and_the_note_text_stays_out(api, db, login, make):
+    from sqlalchemy import select, update
+    from sqlalchemy.exc import DBAPIError
+
+    from app.models import EmployerRequestEvent
+
+    driver, province = await make.profession(), await make.province()
+    sent = await api.post(
+        "/v1/employer-requests", json=request(category_id=driver.id, province_id=province.id)
+    )
+    request_id = sent.json()["id"]
+    lucia = await login.user(UserRole.MANAGER, name="Lucía")
+    manager = await login.headers(lucia)
+
+    changed = await api.patch(
+        f"/v1/admin/employer-requests/{request_id}",
+        json={"status": "in_progress", "assignee_id": lucia.id, "staff_note": "Call Ana Pérez +34 600"},
+        headers=manager,
+    )
+    assert changed.status_code == 200
+    # sending the same values again changes nothing and writes nothing
+    await api.patch(
+        f"/v1/admin/employer-requests/{request_id}", json={"status": "in_progress"}, headers=manager
+    )
+
+    history = (await api.get(f"/v1/admin/employer-requests/{request_id}/history", headers=manager)).json()
+    by_field = {row["field"]: row for row in history}
+    assert len(history) == 3
+    assert (by_field["status"]["old"], by_field["status"]["new"], by_field["status"]["by"]) == (
+        "new",
+        "in_progress",
+        "Lucía",
+    )
+    assert by_field["assignee"]["new"] == "Lucía"
+    assert (by_field["staff_note"]["old"], by_field["staff_note"]["new"]) == (None, None)
+
+    # the record cannot be rewritten afterwards
+    first = await db.scalar(
+        select(EmployerRequestEvent.id).where(EmployerRequestEvent.request_id == request_id)
+    )
+    try:
+        async with db.begin_nested():
+            await db.execute(
+                update(EmployerRequestEvent).where(EmployerRequestEvent.id == first).values(new_value="done")
+            )
+    except DBAPIError as error:
+        assert "append-only" in str(error)
+    else:
+        raise AssertionError("an event row was updated")

@@ -81,3 +81,30 @@ class EmployerRequest(TimestampMixin, Base):
     contract: Mapped[str | None] = mapped_column(String(20))
     start_on: Mapped[date | None] = mapped_column(Date)
     requirements: Mapped[str] = mapped_column(Text, default="", server_default="")
+
+
+# what a change to a request can touch; the note's text is never copied into the history
+REQUEST_EVENT_FIELDS = ("status", "assignee", "next_action_on", "staff_note")
+
+
+class EmployerRequestEvent(Base):
+    """One change to an employer's request: who, when, which field, from what to what. Rows are only
+    added (a database trigger refuses updates). Values are codes, ids and dates, never personal data:
+    the note is recorded as changed, without its text."""
+
+    __tablename__ = "employer_request_events"
+    __table_args__ = (
+        CheckConstraint(
+            "field IN ({})".format(", ".join(f"'{f}'" for f in REQUEST_EVENT_FIELDS)), name="field"
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    request_id: Mapped[int] = mapped_column(
+        ForeignKey("employer_requests.id", ondelete="CASCADE"), index=True
+    )
+    actor_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    field: Mapped[str] = mapped_column(String(20))
+    old_value: Mapped[str | None] = mapped_column(String(40))
+    new_value: Mapped[str | None] = mapped_column(String(40))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

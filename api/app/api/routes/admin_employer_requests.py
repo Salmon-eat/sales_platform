@@ -57,8 +57,14 @@ async def request_detail(
     return await employer_requests.get_request(session, request_id, lang)
 
 
+@router.get("/{request_id}/history")
+async def request_history(request_id: int, session: SessionDep, user: Staff) -> list[dict]:
+    """Who changed what and when; the note shows as changed, never its text."""
+    return await employer_requests.history(session, request_id)
+
+
 @router.patch("/{request_id}", response_model=AdminEmployerRequest)
 async def update_request(
     request_id: int, body: AdminEmployerRequestUpdate, session: SessionDep, user: Staff, lang: AdminLang
 ) -> AdminEmployerRequest:
-    return await employer_requests.update_request(session, request_id, body, lang)
+    return await employer_requests.update_request(session, request_id, body, lang, user)

@@ -19,7 +19,7 @@ from app.models import Category, Location, Section, User
 from app.models.application import OPEN_STATUSES
 from app.models.enums import STAFF_ROLES
 from app.models.i18n import tr
-from app.models.pages import EmployerRequest
+from app.models.pages import EmployerRequest, EmployerRequestEvent
 from app.schemas.common import Page
 from app.schemas.employer_request import AdminEmployerRequest, AdminEmployerRequestUpdate, StaffMember
 from app.schemas.pages import EmployerRequestIn
@@ -191,10 +191,20 @@ async def staff_members(session: AsyncSession) -> list[StaffMember]:
     return [StaffMember(id=u.id, name=u.name, email=u.email) for u in users]
 
 
+def _code(value: object) -> str | None:
+    return None if value is None else str(value)
+
+
 async def update_request(
-    session: AsyncSession, request_id: int, body: AdminEmployerRequestUpdate, lang: str
+    session: AsyncSession, request_id: int, body: AdminEmployerRequestUpdate, lang: str, actor: User
 ) -> AdminEmployerRequest:
     row = await _get(session, request_id)
+    before = {
+        "status": row.status,
+        "assignee": row.assignee_id,
+        "next_action_on": row.next_action_on,
+        "staff_note": row.staff_note,
+    }
     sent = body.model_fields_set
     if "assignee_id" in sent and body.assignee_id is not None:
         assignee = await session.get(User, body.assignee_id)
@@ -209,9 +219,59 @@ async def update_request(
     if "staff_note" in sent:
         note = (body.staff_note or "").strip()
         row.staff_note = note or None
+    after = {
+        "status": row.status,
+        "assignee": row.assignee_id,
+        "next_action_on": row.next_action_on,
+        "staff_note": row.staff_note,
+    }
+    for field, old in before.items():
+        new = after[field]
+        if old == new:
+            continue
+        # the note's words may name people: the history only says it changed
+        old_value, new_value = (None, None) if field == "staff_note" else (_code(old), _code(new))
+        session.add(
+            EmployerRequestEvent(
+                request_id=row.id, actor_id=actor.id, field=field, old_value=old_value, new_value=new_value
+            )
+        )
     await session.commit()
     await session.refresh(row)
     return await get_request(session, request_id, lang)
+
+
+async def history(session: AsyncSession, request_id: int) -> list[dict]:
+    """Oldest change first. A person shows by name (assignees and who made the change), the rest as
+    stored: status codes and dates the admin translates."""
+    await _get(session, request_id)
+    events = list(
+        await session.scalars(
+            select(EmployerRequestEvent)
+            .where(EmployerRequestEvent.request_id == request_id)
+            .order_by(EmployerRequestEvent.created_at, EmployerRequestEvent.id)
+        )
+    )
+    people = {e.actor_id for e in events if e.actor_id}
+    for e in events:
+        if e.field == "assignee":
+            people |= {int(v) for v in (e.old_value, e.new_value) if v}
+    staff = await _staff_by_id(session, people)
+
+    def person(user_id: int | str | None) -> str | None:
+        user = staff.get(int(user_id)) if user_id else None
+        return (user.name or user.email) if user else None
+
+    return [
+        {
+            "at": e.created_at,
+            "by": person(e.actor_id),
+            "field": e.field,
+            "old": person(e.old_value) if e.field == "assignee" else e.old_value,
+            "new": person(e.new_value) if e.field == "assignee" else e.new_value,
+        }
+        for e in events
+    ]
 
 
 # ---------- telling the team ----------

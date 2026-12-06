@@ -13,6 +13,15 @@ import { hasNeeds } from "../needs";
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string }> };
 
+/** One change to the request, as the API records it: codes and dates, people by name. */
+type RequestEvent = {
+  at: string;
+  by: string | null;
+  field: "status" | "assignee" | "next_action_on" | "staff_note";
+  old: string | null;
+  new: string | null;
+};
+
 /** One employer's request: what they asked for, how to reach them, and the team's work on it. */
 export default async function EmployerRequestPage({ params, searchParams }: Props) {
   const { id } = await params;
@@ -20,10 +29,12 @@ export default async function EmployerRequestPage({ params, searchParams }: Prop
 
   let r: AdminEmployerRequest;
   let staff: StaffMember[];
+  let history: RequestEvent[];
   try {
-    [r, staff] = await Promise.all([
+    [r, staff, history] = await Promise.all([
       adminFetch<AdminEmployerRequest>(`/admin/employer-requests/${id}`),
       adminFetch<StaffMember[]>("/admin/employer-requests/staff"),
+      adminFetch<RequestEvent[]>(`/admin/employer-requests/${id}/history`),
     ]);
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) notFound();
@@ -44,6 +55,13 @@ export default async function EmployerRequestPage({ params, searchParams }: Prop
   const startDay = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" });
   const money = new Intl.NumberFormat(locale, { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
   const statuses = Object.entries(STATUSES).map(([value, key]) => [value, ta(`status.${key}`)] as const);
+  // a history value in the admin language: a status name, a date, a person; "—" for none
+  const shown = (field: RequestEvent["field"], value: string | null) => {
+    if (value === null) return "—";
+    if (field === "status") return ta(`status.${STATUSES[value as keyof typeof STATUSES] ?? "new"}`);
+    if (field === "next_action_on") return startDay.format(new Date(value));
+    return value;
+  };
   const { saved } = await searchParams;
 
   return (
@@ -172,6 +190,31 @@ export default async function EmployerRequestPage({ params, searchParams }: Prop
               </button>
             </div>
           </form>
+        </section>
+
+        <section className="admin-card">
+          <h2>{t("history.title")}</h2>
+          {history.length === 0 ? (
+            <p className="muted">{t("history.empty")}</p>
+          ) : (
+            <ol className="person-list">
+              {history.map((event, i) => (
+                <li key={i}>
+                  <span className="muted small">
+                    {fmt(event.at)} · {event.by ?? "—"}
+                  </span>
+                  <div>
+                    {t(`history.${event.field}`)}
+                    {event.field !== "staff_note" && (
+                      <>
+                        : {shown(event.field, event.old)} → {shown(event.field, event.new)}
+                      </>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          )}
         </section>
       </div>
     </>
