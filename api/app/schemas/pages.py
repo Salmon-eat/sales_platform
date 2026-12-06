@@ -54,6 +54,13 @@ class AttributeValue(BaseModel):
     group: Literal["tags", "category"] = Field(description="section tags or category-specific attribute")
 
 
+class CompareItem(BaseModel):
+    """One ad in a side-by-side comparison: its card and every characteristic in words."""
+
+    card: ListingCard
+    attributes: list[AttributeValue]
+
+
 class ListingPhotoOut(BaseModel):
     """A photo of the ad: the big one and the card-sized copy next to it."""
 

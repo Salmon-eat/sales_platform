@@ -13,10 +13,12 @@ from app.models import Category, Listing
 from app.models.listing import owner_still_here
 from app.schemas.common import Lang
 from app.schemas.listing import ListingCard, ListingStats
+from app.schemas.pages import CompareItem
 from app.schemas.search import SearchResponse, SuggestResponse
 from app.search.service import raw_params, search_listings
 from app.search.suggest import suggest as build_suggest
 from app.search.understanding import get_dictionary, understand
+from app.seo.listing_page import attribute_values
 from app.services.listings import public_cards
 
 router = APIRouter(tags=["listings"])
@@ -81,6 +83,8 @@ async def stats(
 
 
 MAX_CARD_IDS = 100
+# a table wider than four cars is not read on a phone
+MAX_COMPARE = 4
 # statuses a visitor may have seen the ad in: it was on the site, and now it is paused, over or sold
 WAS_PUBLIC = ("active", "paused", "expired", "closed")
 
@@ -113,6 +117,37 @@ async def cards(
     ).all()
     order = {listing_id: i for i, listing_id in enumerate(wanted)}
     return await public_cards(session, sorted(rows, key=lambda row: order[row.id]), lang)
+
+
+@router.get("/listings/compare", response_model=list[CompareItem])
+async def compare(
+    session: SessionDep,
+    ids: Annotated[str, Query(max_length=100, description="comma-separated listing ids, at most 4")],
+    lang: Lang = "es",
+) -> list[CompareItem]:
+    """Ads side by side (cars first of all): the cards and their characteristics, in the order given.
+    Only ads on show now; the rest are left out, as in /listings/cards."""
+    wanted = list(dict.fromkeys(int(part) for part in ids.split(",") if part.strip().isdigit()))[:MAX_COMPARE]
+    if not wanted:
+        return []
+    rows = (
+        await session.scalars(
+            select(Listing)
+            .where(Listing.id.in_(wanted), Listing.status == "active", owner_still_here())
+            .options(selectinload(Listing.translations))
+        )
+    ).all()
+    rows = sorted(rows, key=lambda row: wanted.index(row.id))
+    cards = await public_cards(session, rows, lang)
+    return [
+        CompareItem(
+            card=card,
+            attributes=await attribute_values(
+                session, row, await session.get(Category, row.category_id), lang
+            ),
+        )
+        for row, card in zip(rows, cards, strict=True)
+    ]
 
 
 @router.get("/suggest", response_model=SuggestResponse)

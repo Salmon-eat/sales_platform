@@ -1,0 +1,29 @@
+"""Cars side by side: the cards and their characteristics, only ads on show (CORE-053)."""
+
+from app.models import AttributeDefinition
+
+
+async def test_two_ads_come_with_their_characteristics_in_order(api, db, login, make):
+    owner = await login.user()
+    category = await make.category()
+    db.add(
+        AttributeDefinition(
+            category_id=category.id, key="year", type="int", label={"es": "Año", "en": "Year"}, options=[]
+        )
+    )
+    first = await make.listing(owner, attributes={"year": 2019})
+    second = await make.listing(owner, attributes={"year": 2021})
+    hidden = await make.listing(owner, status="draft", attributes={"year": 2020})
+    await db.flush()
+
+    got = (await api.get(f"/v1/listings/compare?ids={second.id},{hidden.id},{first.id}&lang=en")).json()
+    assert [item["card"]["id"] for item in got] == [second.id, first.id]
+    assert got[0]["attributes"][0]["label"] == "Year"
+    assert got[0]["attributes"][0]["values"] == ["2021"]
+
+
+async def test_no_more_than_four(api, login, make):
+    owner = await login.user()
+    ids = [(await make.listing(owner)).id for _ in range(5)]
+    got = (await api.get(f"/v1/listings/compare?ids={','.join(map(str, ids))}")).json()
+    assert len(got) == 4

@@ -76,18 +76,11 @@ async def similar_listings(session: AsyncSession, listing: Listing, limit: int =
     return list(rows.all())
 
 
-async def build_listing_detail(session: AsyncSession, listing: Listing, lang: str) -> ListingDetail:
-    now = datetime.now(UTC)
-    [card] = await public_cards(session, [listing], lang)
-    by_lang = {t.lang: t for t in listing.translations}
-    text = by_lang.get(lang) or by_lang[listing.original_lang]
-    section = await session.get(Section, listing.section_id)
-
-    category = await session.get(Category, listing.category_id)
-    chain = [category]
-    if category.parent_id:
-        chain.insert(0, await session.get(Category, category.parent_id))
-
+async def attribute_values(
+    session: AsyncSession, listing: Listing, category: Category, lang: str
+) -> list[AttributeValue]:
+    """The ad's characteristics as people read them ("Year: 2019", "Area: 75 m²"): the ad page and
+    the comparison of several ads show the same words."""
     defs = await attribute_definitions(session, section_id=listing.section_id, category=category)
     attributes = []
     for d in defs:
@@ -112,6 +105,22 @@ async def build_listing_detail(session: AsyncSession, listing: Listing, lang: st
                 group="tags" if d.section_id is not None else "category",
             )
         )
+    return attributes
+
+
+async def build_listing_detail(session: AsyncSession, listing: Listing, lang: str) -> ListingDetail:
+    now = datetime.now(UTC)
+    [card] = await public_cards(session, [listing], lang)
+    by_lang = {t.lang: t for t in listing.translations}
+    text = by_lang.get(lang) or by_lang[listing.original_lang]
+    section = await session.get(Section, listing.section_id)
+
+    category = await session.get(Category, listing.category_id)
+    chain = [category]
+    if category.parent_id:
+        chain.insert(0, await session.get(Category, category.parent_id))
+
+    attributes = await attribute_values(session, listing, category, lang)
 
     province = None
     lat = lon = None
