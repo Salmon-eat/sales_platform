@@ -84,8 +84,15 @@ export function Chats({ initial }: { initial: Chat[] }) {
       setFailed(true);
       return;
     }
-    // without a fresh copy, assume the worst about writing until the chat is reopened
-    showIfStillOpen(chatId, (chat) => result.chat ?? { ...chat, i_blocked: block, can_write: false });
+    const fresh = result.chat;
+    if (fresh) {
+      showIfStillOpen(chatId, () => fresh);
+      return;
+    }
+    // the block changed but the fresh copy did not come: writing stays off and the person is told to
+    // reopen the chat, which loads it again
+    showIfStillOpen(chatId, (chat) => ({ ...chat, i_blocked: block, can_write: false }));
+    setFailed(true);
   }
 
   async function remove(id: number) {
