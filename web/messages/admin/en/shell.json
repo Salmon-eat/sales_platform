@@ -2,6 +2,7 @@
   "nav": "Admin sections",
   "dashboard": "Dashboard",
   "applications": "Applications",
+  "employerRequests": "Employer requests",
   "listings": "Jobs",
   "users": "Staff",
   "logout": "Sign out",

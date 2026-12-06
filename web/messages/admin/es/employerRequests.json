@@ -1,0 +1,42 @@
+{
+  "title": "Solicitudes de empresas",
+  "intro": "Empresas que buscan personal (el formulario de la página «Publicar anuncio»). Asigna un responsable y la fecha del próximo paso.",
+  "empty": "Todavía no hay solicitudes de empresas.",
+  "due": "Para hoy y vencidas",
+  "mine": "Mías",
+  "dueMark": "toca actuar",
+  "noticeFailed": "aviso al equipo no enviado",
+  "noticeFailedHint": "El equipo no recibió el correo sobre esta solicitud: el correo no está configurado o el envío falló. Revisa la configuración del correo.",
+  "table": {
+    "date": "Fecha",
+    "company": "Empresa",
+    "contact": "Contactos",
+    "request": "Solicitud",
+    "handling": "Responsable",
+    "status": "Estado"
+  },
+  "row": {
+    "unassigned": "sin asignar",
+    "noDate": "sin fecha"
+  },
+  "detail": {
+    "request": "Solicitud",
+    "contact": "Contactos",
+    "contactName": "Persona de contacto",
+    "phone": "Teléfono",
+    "email": "Email",
+    "messenger": "Contacto por",
+    "siteLang": "Idioma del sitio",
+    "date": "Recibida",
+    "consent": "Consentimiento",
+    "consentValue": "{date}, versión de la política {version}",
+    "work": "Gestión",
+    "assignee": "Responsable",
+    "unassigned": "Sin asignar",
+    "nextAction": "Próximo paso antes del",
+    "note": "Nota interna",
+    "notePlaceholder": "Qué se acordó, qué sigue…",
+    "save": "Guardar",
+    "saved": "Guardado."
+  }
+}

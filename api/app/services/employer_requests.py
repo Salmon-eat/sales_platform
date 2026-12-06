@@ -1,0 +1,218 @@
+"""Employers' requests for staff as the team's work: the list, one request, changing it, and telling the
+team by email that a new one came in.
+
+The letter goes from the worker, not from the visitor's request: a slow or failing mail server must not
+slow down or break the form. Until the letter has gone out, the worker keeps trying for a day; after that
+the request carries a visible "not announced" mark in the admin instead of retrying forever.
+"""
+
+import logging
+from datetime import UTC, date, datetime, timedelta
+from zoneinfo import ZoneInfo
+
+from fastapi import HTTPException, status
+from sqlalchemy import func, select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.core.config import settings
+from app.models import User
+from app.models.application import OPEN_STATUSES
+from app.models.enums import STAFF_ROLES
+from app.models.pages import EmployerRequest
+from app.schemas.common import Page
+from app.schemas.employer_request import AdminEmployerRequest, AdminEmployerRequestUpdate, StaffMember
+from app.services.notify import deliver
+
+log = logging.getLogger("bazarcito.employer_requests")
+
+TEAM_TZ = ZoneInfo("Europe/Madrid")
+# the worker gives the letter this long before it stops retrying and the admin shows the failure
+RETRY_FOR = timedelta(days=1)
+# a letter not sent after this long counts as failed in the admin (the worker runs every few minutes)
+NOTICE_GRACE = timedelta(minutes=15)
+
+
+def team_today() -> date:
+    return datetime.now(TEAM_TZ).date()
+
+
+def is_due(row: EmployerRequest, today: date) -> bool:
+    return row.status in OPEN_STATUSES and row.next_action_on is not None and row.next_action_on <= today
+
+
+def notice_failed(row: EmployerRequest, now: datetime) -> bool:
+    return row.staff_notified_at is None and row.created_at < now - NOTICE_GRACE
+
+
+def _member(user: User | None) -> StaffMember | None:
+    return StaffMember(id=user.id, name=user.name, email=user.email) if user else None
+
+
+def _out(row: EmployerRequest, assignee: User | None, today: date, now: datetime) -> AdminEmployerRequest:
+    return AdminEmployerRequest(
+        id=row.id,
+        company=row.company,
+        contact_name=row.contact_name,
+        phone=row.phone,
+        email=row.email,
+        messenger=row.messenger,
+        text=row.text,
+        lang=row.lang,
+        status=row.status,
+        assignee=_member(assignee),
+        next_action_on=row.next_action_on,
+        staff_note=row.staff_note,
+        consent_at=row.consent_at,
+        consent_version=row.consent_version,
+        created_at=row.created_at,
+        updated_at=row.updated_at,
+        due=is_due(row, today),
+        notice_failed=notice_failed(row, now),
+    )
+
+
+async def _staff_by_id(session: AsyncSession, ids: set[int]) -> dict[int, User]:
+    if not ids:
+        return {}
+    users = await session.scalars(select(User).where(User.id.in_(ids)))
+    return {u.id: u for u in users}
+
+
+async def list_requests(
+    session: AsyncSession,
+    *,
+    status_: str | None,
+    due: bool,
+    assignee_id: int | None,
+    page: int,
+    per_page: int,
+) -> Page[AdminEmployerRequest]:
+    today = team_today()
+    conds = []
+    if status_:
+        conds.append(EmployerRequest.status == status_)
+    if due:
+        conds += [
+            EmployerRequest.status.in_(OPEN_STATUSES),
+            EmployerRequest.next_action_on.is_not(None),
+            EmployerRequest.next_action_on <= today,
+        ]
+    if assignee_id is not None:
+        conds.append(EmployerRequest.assignee_id == assignee_id)
+    total = await session.scalar(select(func.count()).select_from(EmployerRequest).where(*conds)) or 0
+    rows = list(
+        await session.scalars(
+            select(EmployerRequest)
+            .where(*conds)
+            .order_by(EmployerRequest.created_at.desc(), EmployerRequest.id.desc())
+            .offset((page - 1) * per_page)
+            .limit(per_page)
+        )
+    )
+    staff = await _staff_by_id(session, {r.assignee_id for r in rows if r.assignee_id})
+    now = datetime.now(UTC)
+    items = [_out(r, staff.get(r.assignee_id) if r.assignee_id else None, today, now) for r in rows]
+    return Page(items=items, total=total, page=page, per_page=per_page)
+
+
+async def _get(session: AsyncSession, request_id: int) -> EmployerRequest:
+    row = await session.get(EmployerRequest, request_id)
+    if row is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "not_found")
+    return row
+
+
+async def get_request(session: AsyncSession, request_id: int) -> AdminEmployerRequest:
+    row = await _get(session, request_id)
+    assignee = await session.get(User, row.assignee_id) if row.assignee_id else None
+    return _out(row, assignee, team_today(), datetime.now(UTC))
+
+
+async def staff_members(session: AsyncSession) -> list[StaffMember]:
+    """Who a request can be given to: active team members."""
+    users = await session.scalars(
+        select(User).where(User.role.in_(STAFF_ROLES), User.is_active).order_by(User.name, User.email)
+    )
+    return [StaffMember(id=u.id, name=u.name, email=u.email) for u in users]
+
+
+async def update_request(
+    session: AsyncSession, request_id: int, body: AdminEmployerRequestUpdate
+) -> AdminEmployerRequest:
+    row = await _get(session, request_id)
+    sent = body.model_fields_set
+    if "assignee_id" in sent and body.assignee_id is not None:
+        assignee = await session.get(User, body.assignee_id)
+        if assignee is None or not assignee.is_active or assignee.role not in STAFF_ROLES:
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "assignee_not_staff")
+    if "status" in sent and body.status is not None:
+        row.status = body.status
+    if "assignee_id" in sent:
+        row.assignee_id = body.assignee_id
+    if "next_action_on" in sent:
+        row.next_action_on = body.next_action_on
+    if "staff_note" in sent:
+        note = (body.staff_note or "").strip()
+        row.staff_note = note or None
+    await session.commit()
+    await session.refresh(row)
+    return await get_request(session, request_id)
+
+
+# ---------- telling the team ----------
+
+# The admin speaks es, en, uk and ru; a team member with another site language gets Spanish.
+NOTICE = {
+    "es": (
+        "Nueva solicitud de empresa: {company}",
+        "Una empresa ha pedido personal: {company}.\n\nÁbrela en el panel: {url}",
+    ),
+    "en": (
+        "New employer request: {company}",
+        "A company has asked for staff: {company}.\n\nOpen it in the admin: {url}",
+    ),
+    "uk": (
+        "Нова заявка роботодавця: {company}",
+        "Компанія шукає працівників: {company}.\n\nВідкрити в адмінці: {url}",
+    ),
+    "ru": (
+        "Новая заявка работодателя: {company}",
+        "Компания ищет сотрудников: {company}.\n\nОткрыть в админке: {url}",
+    ),
+}
+
+
+def notice_letter(lang: str, company: str, request_id: int) -> tuple[str, str]:
+    """Subject and text. Only the company's name: contacts and the request itself stay in the admin."""
+    subject, body = NOTICE.get(lang, NOTICE["es"])
+    url = f"{settings.public_site_url.rstrip('/')}/admin/employer-requests/{request_id}"
+    return subject.format(company=company), body.format(company=company, url=url)
+
+
+async def notify_staff(session: AsyncSession) -> int:
+    """Worker job: one letter per new request to every reachable team member. A request counts as
+    announced once at least one letter has gone out, so nobody gets it twice."""
+    now = datetime.now(UTC)
+    pending = list(
+        await session.scalars(
+            select(EmployerRequest)
+            .where(EmployerRequest.staff_notified_at.is_(None), EmployerRequest.created_at > now - RETRY_FOR)
+            .order_by(EmployerRequest.id)
+        )
+    )
+    if not pending:
+        return 0
+    team = list(await session.scalars(select(User).where(User.role.in_(STAFF_ROLES), User.is_active)))
+    announced = 0
+    for row in pending:
+        sent = False
+        for member in team:
+            subject, body = notice_letter(member.lang, row.company, row.id)
+            sent = await deliver(member, subject, body) or sent
+        if sent:
+            row.staff_notified_at = datetime.now(UTC)
+            announced += 1
+        else:
+            log.warning("employer request #%s: no team member could be told by email", row.id)
+    await session.commit()
+    return announced

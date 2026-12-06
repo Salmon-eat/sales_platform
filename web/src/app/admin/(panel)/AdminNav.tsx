@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 type Key =
   | "dashboard"
   | "applications"
+  | "employerRequests"
   | "moderation"
   | "reports"
   | "orders"
@@ -22,6 +23,7 @@ type Item = { href: string; label: Key; also?: string[] };
 const STAFF: Item[] = [
   { href: "/admin", label: "dashboard" },
   { href: "/admin/applications", label: "applications" },
+  { href: "/admin/employer-requests", label: "employerRequests" },
   { href: "/admin/moderation", label: "moderation" },
   { href: "/admin/reports", label: "reports" },
   { href: "/admin/listings", label: "listings" },

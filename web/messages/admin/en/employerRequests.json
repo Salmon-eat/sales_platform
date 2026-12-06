@@ -1,0 +1,42 @@
+{
+  "title": "Employer requests",
+  "intro": "Companies looking for staff (the form on the “Post an ad” page). Give each one to a team member and set the date of the next step.",
+  "empty": "No employer requests yet.",
+  "due": "Due today and overdue",
+  "mine": "Mine",
+  "dueMark": "due",
+  "noticeFailed": "team not emailed",
+  "noticeFailedHint": "The team was not emailed about this request: email is not set up or the letter failed. Check the mail settings.",
+  "table": {
+    "date": "Date",
+    "company": "Company",
+    "contact": "Contacts",
+    "request": "Request",
+    "handling": "Handled by",
+    "status": "Status"
+  },
+  "row": {
+    "unassigned": "unassigned",
+    "noDate": "no date"
+  },
+  "detail": {
+    "request": "Request",
+    "contact": "Contacts",
+    "contactName": "Contact person",
+    "phone": "Phone",
+    "email": "Email",
+    "messenger": "Contact by",
+    "siteLang": "Site language",
+    "date": "Received",
+    "consent": "Consent",
+    "consentValue": "{date}, policy version {version}",
+    "work": "Working on it",
+    "assignee": "Handled by",
+    "unassigned": "Unassigned",
+    "nextAction": "Next step by",
+    "note": "Working note",
+    "notePlaceholder": "What was agreed, what comes next…",
+    "save": "Save",
+    "saved": "Saved."
+  }
+}

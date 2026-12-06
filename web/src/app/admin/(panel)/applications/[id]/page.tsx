@@ -7,7 +7,7 @@ import { ApiError } from "@/lib/api";
 import { adminFetch, getCurrentUser } from "@/lib/auth";
 import type { AdminApplicationDetail } from "@/lib/types";
 
-import { erasePerson, replyInChat } from "../../../actions";
+import { erasePerson, replyInChat, setApplicationStatus } from "../../../actions";
 import { ConfirmButton } from "../../links/ConfirmButton";
 import { StatusSelect } from "../StatusSelect";
 import { STATUSES } from "../statuses";
@@ -49,7 +49,7 @@ export default async function ApplicationPage({ params, searchParams }: Props) {
       </nav>
       <div className="admin-head">
         <h1>{a.name}</h1>
-        <StatusSelect key={a.status} id={a.id} value={a.status} options={statuses} label={t("table.status")} />
+        <StatusSelect key={a.status} id={a.id} value={a.status} options={statuses} label={t("table.status")} action={setApplicationStatus} />
       </div>
 
       {erased && <p className="notice notice--ok">{t("gdpr.erased", { count: Number(erased) || 1 })}</p>}

@@ -2,6 +2,7 @@
   "nav": "Разделы админки",
   "dashboard": "Дашборд",
   "applications": "Заявки",
+  "employerRequests": "Заявки работодателей",
   "listings": "Вакансии",
   "users": "Штат",
   "logout": "Выйти",

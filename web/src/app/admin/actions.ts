@@ -63,6 +63,7 @@ export async function passwordLogin(_: LoginState, formData: FormData): Promise<
   return startSession("/auth/password", body, { ...LOGIN_ERRORS, 401: "error_password", 403: "error_banned" });
 }
 
+// a candidate's request and an employer's go through the same steps
 const APPLICATION_STATUSES = ["new", "in_progress", "done", "rejected"];
 
 export async function setApplicationStatus(formData: FormData) {
@@ -71,6 +72,31 @@ export async function setApplicationStatus(formData: FormData) {
   if (!Number.isInteger(id) || !APPLICATION_STATUSES.includes(status)) return;
   await adminFetch(`/admin/applications/${id}`, { method: "PATCH", body: { status } });
   revalidatePath("/admin/applications", "layout");
+}
+
+export async function setEmployerRequestStatus(formData: FormData) {
+  const id = Number(formData.get("id"));
+  const status = String(formData.get("status"));
+  if (!Number.isInteger(id) || !APPLICATION_STATUSES.includes(status)) return;
+  await adminFetch(`/admin/employer-requests/${id}`, { method: "PATCH", body: { status } });
+  revalidatePath("/admin/employer-requests", "layout");
+}
+
+/** The team's side of an employer's request: who handles it, when the next step is due, a note.
+ * An empty field clears the value. */
+export async function saveEmployerRequest(formData: FormData) {
+  const id = Number(formData.get("id"));
+  if (!Number.isInteger(id)) return;
+  const assignee = String(formData.get("assignee_id") ?? "");
+  const date = String(formData.get("next_action_on") ?? "");
+  const body = {
+    assignee_id: /^\d+$/.test(assignee) ? Number(assignee) : null,
+    next_action_on: /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : null,
+    staff_note: String(formData.get("staff_note") ?? "").slice(0, 5000),
+  };
+  await adminFetch(`/admin/employer-requests/${id}`, { method: "PATCH", body });
+  revalidatePath("/admin/employer-requests", "layout");
+  redirect(`/admin/employer-requests/${id}?saved=1`);
 }
 
 /** A manager's reply in the site chat: the visitor sees it in the chat widget. */

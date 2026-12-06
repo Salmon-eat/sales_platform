@@ -4,6 +4,7 @@ import { adminT, getAdminLocale } from "@/lib/admin-locale";
 import { adminFetch } from "@/lib/auth";
 import type { AdminApplication, Page } from "@/lib/types";
 
+import { setApplicationStatus } from "../../actions";
 import { StatusSelect } from "./StatusSelect";
 import { STATUSES } from "./statuses";
 
@@ -113,7 +114,7 @@ export default async function ApplicationsPage({ searchParams }: Props) {
                   <td>{a.in_spain === null ? "—" : a.in_spain ? tc("yes") : tc("no")}</td>
                   <td className="small aliases">{a.comment ?? "—"}</td>
                   <td>
-                    <StatusSelect key={a.status} id={a.id} value={a.status} options={statuses} label={t("table.status")} />
+                    <StatusSelect key={a.status} id={a.id} value={a.status} options={statuses} label={t("table.status")} action={setApplicationStatus} />
                   </td>
                 </tr>
               ))}

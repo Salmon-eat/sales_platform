@@ -1,7 +1,7 @@
-from datetime import datetime
+from datetime import date, datetime
 from typing import Any
 
-from sqlalchemy import DateTime, String, Text, func
+from sqlalchemy import Date, DateTime, ForeignKey, String, Text, func
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -56,7 +56,14 @@ class EmployerRequest(TimestampMixin, Base):
     messenger: Mapped[str] = mapped_column(String(20), default="phone", server_default="phone")
     text: Mapped[str] = mapped_column(Text)
     lang: Mapped[str] = mapped_column(String(2))
-    status: Mapped[str] = mapped_column(String(20), default="new", server_default="new")
+    # the same life cycle as a candidate's request: new → in_progress → done / rejected
+    status: Mapped[str] = mapped_column(String(20), default="new", server_default="new", index=True)
     consent_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     consent_version: Mapped[str] = mapped_column(String(20))
     ip: Mapped[str | None] = mapped_column(String(45))
+    # the team's side: who handles the request, when the next step is due, a working note
+    assignee_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), index=True)
+    next_action_on: Mapped[date | None] = mapped_column(Date)
+    staff_note: Mapped[str | None] = mapped_column(Text)
+    # set once the team has been told by email; empty means the letter has not gone out yet
+    staff_notified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

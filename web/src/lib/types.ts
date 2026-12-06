@@ -696,6 +696,33 @@ export type AdminApplication = {
   has_cv: boolean;
 };
 
+export type StaffMember = { id: number; name: string | null; email: string | null };
+
+/** An employer's request for staff, as the team works on it. */
+export type AdminEmployerRequest = {
+  id: number;
+  company: string;
+  contact_name: string;
+  phone: string;
+  email: string | null;
+  messenger: "phone" | "whatsapp" | "viber";
+  text: string;
+  lang: string;
+  status: ApplicationStatus;
+  assignee: StaffMember | null;
+  /** YYYY-MM-DD */
+  next_action_on: string | null;
+  staff_note: string | null;
+  consent_at: string;
+  consent_version: string;
+  created_at: string;
+  updated_at: string;
+  /** still open and the next step is due today or earlier */
+  due: boolean;
+  /** the team has not been told by email yet, and should have been */
+  notice_failed: boolean;
+};
+
 export type ChatMessage = { id: number; author: "visitor" | "staff"; text: string; created_at: string };
 
 export type AdminChatMessage = {
