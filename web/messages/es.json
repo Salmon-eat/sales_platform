@@ -243,41 +243,8 @@
   },
   "drivers": {
     "title": "Empleo de conductor CE en España",
-    "heroTitle": "Empleo de <accent>Conductores Profesionales</accent><line>Transporte y Logística</line>",
-    "heroLead": "Encuentra tu oportunidad en toda España",
-    "tickChecked": "Ofertas revisadas",
-    "tickCompanies": "Empresas revisadas",
-    "tickContracts": "Contratos estables",
-    "tickStart": "Incorporación inmediata",
-    "searchWhat": "Oferta",
-    "searchWhere": "Dónde",
-    "searchWhereHint": "Provincia o ciudad",
-    "searchTransport": "Tipo de transporte",
-    "searchTransportAny": "Todos los tipos",
-    "searchSubmit": "Buscar ofertas",
-    "tilesLabel": "Ofertas para chóferes por tipo",
-    "allOffers": "Todas las ofertas",
-    "featuredTitle": "Ofertas destacadas para chóferes",
-    "featuredAll": "Ver todas las ofertas",
-    "featuredBadge": "Destacada",
-    "directionsTitle": "Elige una opción",
-    "directionsCount": "{count, plural, one {# servicio} other {# servicios}}",
-    "d1Title": "Empleo de conductor",
-    "d1Text": "Lona, frigorífico, portacoches, cisterna",
-    "d1Meta": "{count, plural, one {# oferta} other {# ofertas}}",
-    "d2Title": "CAP",
-    "d2Text": "Curso corto y largo",
-    "d2Meta": "Lituania",
-    "d3Title": "Canje de documentos",
-    "d3Text": "Permiso y CAP 95 españoles",
-    "d3Meta": "{count, plural, one {# opción} other {# opciones}}",
     "step3Title": "Documentos",
-    "step3Text": "te ayudamos",
-    "step4Title": "Primer viaje",
-    "step4Text": "en España",
-    "applyTitle": "Solicitud para conductores CE",
-    "applySubtitle": "Cuéntanos tu experiencia: un gestor te llamará y te propondrá rutas y alojamiento.",
-    "searchWhatHint": "Buscar oferta (p. ej. Conductor C+E)…"
+    "step3Text": "te ayudamos"
   },
   "proPage": {
     "metaTitle": "Citobazar PRO: selección de personal para empresas",
@@ -1113,6 +1080,22 @@
       "countWhat": "{name} de segunda mano en {where}",
       "model": "Modelo",
       "modelHint": "Serie 3, Golf, Corolla…"
+    },
+    "conductores": {
+      "title": "Empleo de <accent>Conductores Profesionales</accent><line>Transporte y Logística</line>",
+      "lead": "Encuentra tu oportunidad en toda España",
+      "kind": "Especialidad de transporte",
+      "submit": "Buscar ofertas",
+      "hint": "Puesto, especialidad o empresa",
+      "countSpain": "{count, plural, one {# oferta} other {# ofertas}} en toda España",
+      "countIn": "{count, plural, one {# oferta} other {# ofertas}} en {where}",
+      "countWhat": "{what}: {count, plural, one {# oferta} other {# ofertas}}",
+      "ticks": {
+        "checked": "Ofertas revisadas",
+        "companies": "Empresas revisadas",
+        "contracts": "Contratos estables",
+        "start": "Incorporación inmediata"
+      }
     }
   },
   "rail": {

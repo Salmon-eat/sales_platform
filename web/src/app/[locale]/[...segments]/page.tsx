@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound, permanentRedirect, redirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { StaticPage } from "@/components/content/StaticPage";
-import { DriversPage } from "@/components/drivers/DriversPage";
 import { ListingPage, listingMetadata } from "@/components/listing/ListingPage";
 import { ProPage } from "@/components/pro/ProPage";
 import { ListPage, listMetadata } from "@/components/search/ListPage";
@@ -14,9 +13,11 @@ import { CompanyPage, companyMetadata } from "@/components/companies/CompanyPage
 import { SellerPage, sellerMetadata } from "@/components/seller/SellerPage";
 import { ServicePage, ServicesCatalog, servicesMetadata } from "@/components/services/ServicePages";
 import { asLocale, type Locale } from "@/i18n/routing";
-import { resolvePath } from "@/lib/api";
+import { getTaxonomy, orFallback, resolvePath } from "@/lib/api";
+import { categoryPath } from "@/lib/application-options";
 import { type AgencyKey, type AppRoute, localizedPath, prefixed, resolveSegments, safeNext } from "@/lib/routes";
 import type { RawSearchParams } from "@/lib/search-url";
+import { DRIVERS_CATEGORY } from "@/lib/sections";
 import { routeAlternates, routeRobots } from "@/lib/seo";
 import type { ResolveOut } from "@/lib/types";
 
@@ -112,7 +113,12 @@ export default async function ResolvedPage(props: Props) {
   }
   if (route.type === "company") return <CompanyPage locale={locale} slug={route.slug} />;
   if (route.type === "agency") {
-    return route.key === "pro" ? <ProPage locale={locale} /> : <DriversPage locale={locale} />;
+    if (route.key === "pro") return <ProPage locale={locale} />;
+    // the drivers' landing became the drivers' job search: the transport jobs with their filters (client's
+    // spec, 2026-12-08); old links and the footer still lead here
+    const taxonomy = await orFallback(getTaxonomy(locale), { sections: [] });
+    const transport = categoryPath(taxonomy, locale, DRIVERS_CATEGORY);
+    redirect(transport ? prefixed(locale, transport) : localizedPath(locale, { type: "list", key: "work" }));
   }
   if (route.type === "static") {
     const { tab, edit, next } = await props.searchParams;

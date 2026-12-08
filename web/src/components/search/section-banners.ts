@@ -1,4 +1,4 @@
-import { BriefcaseBusiness, Car, House, type LucideIcon, Scale, Wrench } from "lucide-react";
+import { BriefcaseBusiness, Car, House, type LucideIcon, Scale, Truck, Wrench } from "lucide-react";
 
 /**
  * Sections that open with a photo banner on their list pages. A section is added here with its icon and
@@ -9,8 +9,11 @@ export type SectionBanner = {
   icon: LucideIcon;
   /** the categories ticked on the banner, by their Spanish slug, in this order */
   kinds?: string[];
-  /** or plain promises instead of categories: message keys banners.<key>.ticks.<tick> */
-  ticks?: string[];
+  /** or plain promises instead of categories: message keys banners.<key>.ticks.<tick>, each with its own
+   * icon (a lucide name) or the check mark */
+  ticks?: { key: string; icon?: string }[];
+  /** the photos' name when another page already uses them; else the key */
+  photo?: string;
   /** the tall head of the drivers' page: a bigger photo and title, the search panel set into its lower edge */
   big?: boolean;
 };
@@ -23,7 +26,20 @@ export const SECTION_BANNERS: Record<string, SectionBanner> = {
   asesoria: { icon: Scale, big: true },
   inmobiliaria: { icon: House, big: true, kinds: ["casas", "pisos", "chalets", "locales", "terrenos", "oficinas"] },
   // the kinds of vehicle are the tiles right under it, so the banner promises instead
-  motor: { icon: Car, big: true, ticks: ["many", "safe", "price"] },
+  motor: { icon: Car, big: true, ticks: [{ key: "many" }, { key: "safe" }, { key: "price" }] },
+  // a category page: the drivers' job search, with the drivers' photo; "checked" is the pre-moderation
+  // every offer and company goes through, not a verification badge
+  conductores: {
+    icon: Truck,
+    big: true,
+    photo: "drivers",
+    ticks: [
+      { key: "checked", icon: "shield-check" },
+      { key: "companies", icon: "building-2" },
+      { key: "contracts", icon: "handshake" },
+      { key: "start", icon: "zap" },
+    ],
+  },
 };
 
 export const BANNER_WIDTHS = { wide: [1200, 2400], phone: [720, 1440] } as const;

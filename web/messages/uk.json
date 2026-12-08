@@ -243,41 +243,8 @@
   },
   "drivers": {
     "title": "Робота водієм CE в Іспанії",
-    "heroTitle": "Робота для <accent>професійних водіїв</accent><line>Транспорт і логістика</line>",
-    "heroLead": "Знайдіть свою можливість по всій Іспанії",
-    "tickChecked": "Перевірені вакансії",
-    "tickCompanies": "Перевірені компанії",
-    "tickContracts": "Стабільні контракти",
-    "tickStart": "Вихід одразу",
-    "searchWhat": "Вакансія",
-    "searchWhere": "Де",
-    "searchWhereHint": "Провінція або місто",
-    "searchTransport": "Тип перевезень",
-    "searchTransportAny": "Усі типи",
-    "searchSubmit": "Знайти вакансії",
-    "tilesLabel": "Вакансії для водіїв за типом",
-    "allOffers": "Усі вакансії",
-    "featuredTitle": "Найкращі вакансії для водіїв",
-    "featuredAll": "Усі вакансії",
-    "featuredBadge": "Топ",
-    "directionsTitle": "Оберіть напрямок",
-    "directionsCount": "{count, plural, one {# послуга} few {# послуги} many {# послуг} other {# послуги}}",
-    "d1Title": "Робота водієм",
-    "d1Text": "Тент, реф, автовоз, цистерна",
-    "d1Meta": "{count, plural, one {# вакансія} few {# вакансії} many {# вакансій} other {# вакансії}}",
-    "d2Title": "Код",
-    "d2Text": "Короткий і довгий курс",
-    "d2Meta": "Литва",
-    "d3Title": "Обмін документів",
-    "d3Text": "Права та код 95 на іспанські",
-    "d3Meta": "{count, plural, one {# варіант} few {# варіанти} many {# варіантів} other {# варіанти}}",
     "step3Title": "Документи",
-    "step3Text": "допомагаємо",
-    "step4Title": "Перший рейс",
-    "step4Text": "в Іспанії",
-    "applyTitle": "Заявка для водіїв CE",
-    "applySubtitle": "Розкажіть про досвід — менеджер передзвонить і запропонує рейси та житло.",
-    "searchWhatHint": "Шукати вакансію (напр. водій C+E)…"
+    "step3Text": "допомагаємо"
   },
   "proPage": {
     "metaTitle": "Citobazar PRO: підбір персоналу для компаній",
@@ -1113,6 +1080,22 @@
       "countWhat": "{name} з пробігом: {where}",
       "model": "Модель",
       "modelHint": "Serie 3, Golf, Corolla…"
+    },
+    "conductores": {
+      "title": "Робота для <accent>професійних водіїв</accent><line>Транспорт і логістика</line>",
+      "lead": "Знайдіть свою можливість по всій Іспанії",
+      "kind": "Спеціальність",
+      "submit": "Шукати вакансії",
+      "hint": "Посада, спеціальність або компанія",
+      "countSpain": "{count, plural, one {# вакансія} few {# вакансії} many {# вакансій} other {# вакансії}} по всій Іспанії",
+      "countIn": "{count, plural, one {# вакансія} few {# вакансії} many {# вакансій} other {# вакансії}} — {where}",
+      "countWhat": "{what}: {count, plural, one {# вакансія} few {# вакансії} many {# вакансій} other {# вакансії}}",
+      "ticks": {
+        "checked": "Перевірені вакансії",
+        "companies": "Перевірені компанії",
+        "contracts": "Стабільні контракти",
+        "start": "Вихід одразу"
+      }
     }
   },
   "rail": {

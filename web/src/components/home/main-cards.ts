@@ -2,6 +2,7 @@ import { Briefcase, Car, House, type LucideIcon, Scale, Truck, Wrench } from "lu
 
 import type { Locale } from "@/i18n/routing";
 import { type AppRoute, localizedPath, prefixed } from "@/lib/routes";
+import { DRIVERS_CATEGORY, JOBS_SECTION } from "@/lib/sections";
 
 /**
  * The cards of "Main categories" on the home page, in the client's order. A card leads to a section
@@ -19,7 +20,7 @@ export type MainCard = {
 
 export const MAIN_CARDS: MainCard[] = [
   // the drivers card always comes first: the agency's main business (owner, 2026-12-03)
-  { key: "choferes", to: { type: "agency", key: "drivers" }, icon: Truck, tone: "orange" },
+  { key: "choferes", to: { section: JOBS_SECTION, category: DRIVERS_CATEGORY }, icon: Truck, tone: "orange" },
   { key: "empleo", to: { section: "empleo" }, icon: Briefcase, tone: "navy" },
   { key: "inmobiliaria", to: { section: "inmobiliaria" }, icon: House, tone: "orange" },
   { key: "motor", to: { section: "motor" }, icon: Car, tone: "navy" },

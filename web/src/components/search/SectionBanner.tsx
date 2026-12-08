@@ -93,13 +93,13 @@ export async function SectionBanner({ sectionKey, sectionName, kinds }: Props) {
   const t = await getTranslations(`banners.${sectionKey}` as "banners.inmobiliaria");
   const Icon = banner.icon;
   const ticks: BannerTick[] = banner.ticks
-    ? banner.ticks.map((key) => ({ key, label: t(`ticks.${key}` as "title") }))
+    ? banner.ticks.map(({ key, icon }) => ({ key, label: t(`ticks.${key}` as "title"), icon }))
     : (banner.kinds ?? []).flatMap((key) => kinds.filter((kind) => kind.key === key).map((kind) => ({ key, label: kind.name, href: kind.href })));
 
   return (
     <div className="container">
       <PhotoBanner
-        photo={sectionKey}
+        photo={banner.photo ?? sectionKey}
         className={`section-banner--${sectionKey}${banner.big ? " section-banner--big" : ""}`}
         head={
           <p className={banner.big ? "section-banner__name section-banner__name--badge" : "section-banner__name"}>
@@ -108,7 +108,10 @@ export async function SectionBanner({ sectionKey, sectionName, kinds }: Props) {
           </p>
         }
         // a promise, not the page heading: the h1 names what the list holds
-        title={t.rich("title", { accent: (part) => <em>{part}</em> })}
+        title={t.rich("title", {
+          accent: (part) => <em>{part}</em>,
+          line: (part) => <span className="section-banner__title-line">{part}</span>,
+        })}
         lead={t("lead")}
         ticks={ticks}
       />

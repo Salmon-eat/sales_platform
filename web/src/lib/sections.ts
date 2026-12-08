@@ -3,6 +3,10 @@
  * Everything that has to know asks here (the API has the same rule in SectionRules). */
 export const JOBS_SECTION = "empleo";
 
+/** The jobs category (Spanish slug) the drivers' page searches: the home card, the header tab and the old
+ * drivers' address lead to it. */
+export const DRIVERS_CATEGORY = "transporte";
+
 export const isJobsSection = (key: string | null | undefined): boolean => key === JOBS_SECTION;
 
 /** "Business" or "private person" for a thing on sale (the search filter of the same name); a job always
@@ -102,6 +106,17 @@ export const SECTION_UI: Record<string, SectionUi> = {
   // a category page of its own look (CATEGORY_PAGES): the advisers' catalogue of the client's mock-up
   // (2026-12-08); the kinds of paperwork are the tiles, so the search has no drop-down
   asesoria: { headSearch: { selects: [] }, kindTiles: [] },
+  // the drivers' job search (CATEGORY_PAGES): the search asks the speciality and the licence, the tiles
+  // are the specialities
+  conductores: {
+    headSearch: {
+      selects: [
+        { param: "category", icon: "truck" },
+        { param: "a.licence_class", icon: "id-card" },
+      ],
+    },
+    kindTiles: [],
+  },
   // the client's services page (2026-12-08): the search under the photo, then every kind of service
   "servicios-sec": {
     headSearch: { selects: [{ param: "category", icon: "layout-grid" }] },
@@ -258,6 +273,8 @@ export function quickFilters(sectionKey: string | null | undefined, locale: stri
  */
 const CATEGORY_PAGES: Record<string, string> = {
   "servicios-sec/juridico": "asesoria",
+  // the drivers' job search of the client's spec (2026-12-08): every transport job, filters on the left
+  [`${JOBS_SECTION}/${DRIVERS_CATEGORY}`]: "conductores",
 };
 
 export const categoryPageKey = (sectionKey: string, sectorKey: string | null | undefined): string | null =>

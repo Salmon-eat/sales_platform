@@ -214,10 +214,11 @@ export async function ListPage({
   } else if (headUi.headSearch) {
     headSearch = searchBox(
       headSelects(headUi.headSearch.selects, {
-        categories,
+        // a category page picks among its own kinds (the drivers' specialities)
+        categories: categoryPage ? tileCategories : categories,
         data,
         pairs: canonical,
-        sectorSlug: state.sector?.slug ?? null,
+        sectorSlug: (categoryPage ? state.profession?.slug : state.sector?.slug) ?? null,
         locale,
         words: { kind: tb("kind"), price: t("price"), anyKind: t("anyKind"), anyValue: t("anyValue"), upTo: (amount) => t("priceUpTo", { amount }) },
       }),

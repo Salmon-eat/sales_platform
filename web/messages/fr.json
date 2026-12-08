@@ -243,41 +243,8 @@
   },
   "drivers": {
     "title": "Emploi de chauffeur CE en Espagne",
-    "heroTitle": "Emploi de <accent>Chauffeurs Professionnels</accent><line>Transport et Logistique</line>",
-    "heroLead": "Trouvez votre opportunité partout en Espagne",
-    "tickChecked": "Offres vérifiées par l'équipe",
-    "tickCompanies": "Entreprises vérifiées par l'équipe",
-    "tickContracts": "Contrats stables",
-    "tickStart": "Embauche immédiate",
-    "searchWhat": "Offre",
-    "searchWhere": "Où",
-    "searchWhereHint": "Province ou ville",
-    "searchTransport": "Type de transport",
-    "searchTransportAny": "Tous les types",
-    "searchSubmit": "Chercher des offres",
-    "tilesLabel": "Offres pour chauffeurs par type",
-    "allOffers": "Toutes les offres",
-    "featuredTitle": "Offres à la une pour chauffeurs",
-    "featuredAll": "Voir toutes les offres",
-    "featuredBadge": "À la une",
-    "directionsTitle": "Choisissez une option",
-    "directionsCount": "{count, plural, one {# service} other {# services}}",
-    "d1Title": "Emploi de chauffeur",
-    "d1Text": "Bâché, frigorifique, porte-voitures, citerne",
-    "d1Meta": "{count, plural, one {# offre} other {# offres}}",
-    "d2Title": "CAP",
-    "d2Text": "Formation courte et longue",
-    "d2Meta": "Lituanie",
-    "d3Title": "Échange de documents",
-    "d3Text": "Permis et CAP 95 espagnols",
-    "d3Meta": "{count, plural, one {# option} other {# options}}",
     "step3Title": "Documents",
-    "step3Text": "nous vous aidons",
-    "step4Title": "Premier trajet",
-    "step4Text": "en Espagne",
-    "applyTitle": "Demande pour chauffeurs CE",
-    "applySubtitle": "Parlez-nous de votre expérience : un conseiller vous appellera et vous proposera des trajets et un logement.",
-    "searchWhatHint": "Chercher une offre (ex. chauffeur C+E)…"
+    "step3Text": "nous vous aidons"
   },
   "proPage": {
     "metaTitle": "Citobazar PRO : recrutement de personnel pour les entreprises",
@@ -1113,6 +1080,22 @@
       "countWhat": "{name} d'occasion à {where}",
       "model": "Modèle",
       "modelHint": "Série 3, Golf, Corolla…"
+    },
+    "conductores": {
+      "title": "Emploi de <accent>Chauffeurs Professionnels</accent><line>Transport et Logistique</line>",
+      "lead": "Trouvez votre opportunité partout en Espagne",
+      "kind": "Spécialité de transport",
+      "submit": "Chercher des offres",
+      "hint": "Poste, spécialité ou entreprise",
+      "countSpain": "{count, plural, one {# offre} other {# offres}} dans toute l’Espagne",
+      "countIn": "{count, plural, one {# offre} other {# offres}} à {where}",
+      "countWhat": "{what} : {count, plural, one {# offre} other {# offres}}",
+      "ticks": {
+        "checked": "Offres vérifiées par l'équipe",
+        "companies": "Entreprises vérifiées par l'équipe",
+        "contracts": "Contrats stables",
+        "start": "Embauche immédiate"
+      }
     }
   },
   "rail": {

@@ -243,41 +243,8 @@
   },
   "drivers": {
     "title": "Emprego de motorista CE em Espanha",
-    "heroTitle": "Emprego para <accent>Motoristas Profissionais</accent><line>Transporte e Logística</line>",
-    "heroLead": "Encontre a sua oportunidade em toda a Espanha",
-    "tickChecked": "Ofertas revistas",
-    "tickCompanies": "Empresas revistas",
-    "tickContracts": "Contratos estáveis",
-    "tickStart": "Início imediato",
-    "searchWhat": "Oferta",
-    "searchWhere": "Onde",
-    "searchWhereHint": "Província ou cidade",
-    "searchTransport": "Tipo de transporte",
-    "searchTransportAny": "Todos os tipos",
-    "searchSubmit": "Procurar ofertas",
-    "tilesLabel": "Ofertas para motoristas por tipo",
-    "allOffers": "Todas as ofertas",
-    "featuredTitle": "Ofertas em destaque para motoristas",
-    "featuredAll": "Ver todas as ofertas",
-    "featuredBadge": "Destaque",
-    "directionsTitle": "Escolha uma opção",
-    "directionsCount": "{count, plural, one {# serviço} other {# serviços}}",
-    "d1Title": "Emprego de motorista",
-    "d1Text": "Lona, frigorífico, porta-automóveis, cisterna",
-    "d1Meta": "{count, plural, one {# oferta} other {# ofertas}}",
-    "d2Title": "CAP",
-    "d2Text": "Curso curto e longo",
-    "d2Meta": "Lituânia",
-    "d3Title": "Troca de documentos",
-    "d3Text": "Carta e CAP 95 espanhóis",
-    "d3Meta": "{count, plural, one {# opção} other {# opções}}",
     "step3Title": "Documentos",
-    "step3Text": "nós ajudamos",
-    "step4Title": "Primeira viagem",
-    "step4Text": "em Espanha",
-    "applyTitle": "Pedido para motoristas CE",
-    "applySubtitle": "Conte-nos a sua experiência: um gestor liga-lhe e propõe-lhe rotas e alojamento.",
-    "searchWhatHint": "Procurar oferta (ex. Motorista C+E)…"
+    "step3Text": "nós ajudamos"
   },
   "proPage": {
     "metaTitle": "Citobazar PRO: seleção de pessoal para empresas",
@@ -1113,6 +1080,22 @@
       "countWhat": "{name} usados em {where}",
       "model": "Modelo",
       "modelHint": "Série 3, Golf, Corolla…"
+    },
+    "conductores": {
+      "title": "Emprego para <accent>Motoristas Profissionais</accent><line>Transporte e Logística</line>",
+      "lead": "Encontre a sua oportunidade em toda a Espanha",
+      "kind": "Especialidade de transporte",
+      "submit": "Procurar ofertas",
+      "hint": "Cargo, especialidade ou empresa",
+      "countSpain": "{count, plural, one {# oferta} other {# ofertas}} em toda a Espanha",
+      "countIn": "{count, plural, one {# oferta} other {# ofertas}} em {where}",
+      "countWhat": "{what}: {count, plural, one {# oferta} other {# ofertas}}",
+      "ticks": {
+        "checked": "Ofertas revistas",
+        "companies": "Empresas revistas",
+        "contracts": "Contratos estáveis",
+        "start": "Início imediato"
+      }
     }
   },
   "rail": {

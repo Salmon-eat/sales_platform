@@ -243,41 +243,8 @@
   },
   "drivers": {
     "title": "CE driver jobs in Spain",
-    "heroTitle": "Jobs for <accent>Professional Drivers</accent><line>Transport and Logistics</line>",
-    "heroLead": "Find your opportunity anywhere in Spain",
-    "tickChecked": "Checked offers",
-    "tickCompanies": "Checked companies",
-    "tickContracts": "Stable contracts",
-    "tickStart": "Immediate start",
-    "searchWhat": "Job",
-    "searchWhere": "Where",
-    "searchWhereHint": "Province or city",
-    "searchTransport": "Type of transport",
-    "searchTransportAny": "All types",
-    "searchSubmit": "Search jobs",
-    "tilesLabel": "Driver jobs by type",
-    "allOffers": "All jobs",
-    "featuredTitle": "Featured jobs for drivers",
-    "featuredAll": "See all jobs",
-    "featuredBadge": "Featured",
-    "directionsTitle": "Choose a direction",
-    "directionsCount": "{count, plural, one {# service} other {# services}}",
-    "d1Title": "Driver jobs",
-    "d1Text": "Curtainsider, reefer, car transporter, tanker",
-    "d1Meta": "{count, plural, one {# job} other {# jobs}}",
-    "d2Title": "Code",
-    "d2Text": "Short and long course",
-    "d2Meta": "Lithuania",
-    "d3Title": "Document exchange",
-    "d3Text": "Licence and Code 95 to Spanish",
-    "d3Meta": "{count, plural, one {# option} other {# options}}",
     "step3Title": "Documents",
-    "step3Text": "we help",
-    "step4Title": "First trip",
-    "step4Text": "in Spain",
-    "applyTitle": "Request for CE drivers",
-    "applySubtitle": "Tell us about your experience: a manager will call and offer routes and housing.",
-    "searchWhatHint": "Search jobs (e.g. C+E driver)…"
+    "step3Text": "we help"
   },
   "proPage": {
     "metaTitle": "Citobazar PRO: staff recruitment for companies",
@@ -1113,6 +1080,22 @@
       "countWhat": "Used {name} in {where}",
       "model": "Model",
       "modelHint": "3 Series, Golf, Corolla…"
+    },
+    "conductores": {
+      "title": "Jobs for <accent>Professional Drivers</accent><line>Transport and Logistics</line>",
+      "lead": "Find your opportunity anywhere in Spain",
+      "kind": "Transport speciality",
+      "submit": "Find offers",
+      "hint": "Job, speciality or company",
+      "countSpain": "{count, plural, one {# job} other {# jobs}} all over Spain",
+      "countIn": "{count, plural, one {# job} other {# jobs}} in {where}",
+      "countWhat": "{what}: {count, plural, one {# job} other {# jobs}}",
+      "ticks": {
+        "checked": "Checked offers",
+        "companies": "Checked companies",
+        "contracts": "Stable contracts",
+        "start": "Immediate start"
+      }
     }
   },
   "rail": {

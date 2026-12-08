@@ -243,41 +243,8 @@
   },
   "drivers": {
     "title": "Jobs als CE-Fahrer in Spanien",
-    "heroTitle": "Jobs für <accent>Berufskraftfahrer</accent><line>Transport und Logistik</line>",
-    "heroLead": "Finden Sie Ihre Chance in ganz Spanien",
-    "tickChecked": "Geprüfte Angebote",
-    "tickCompanies": "Geprüfte Firmen",
-    "tickContracts": "Feste Verträge",
-    "tickStart": "Sofortiger Start",
-    "searchWhat": "Stelle",
-    "searchWhere": "Wo",
-    "searchWhereHint": "Provinz oder Stadt",
-    "searchTransport": "Transportart",
-    "searchTransportAny": "Alle Arten",
-    "searchSubmit": "Stellen suchen",
-    "tilesLabel": "Fahrerjobs nach Art",
-    "allOffers": "Alle Stellen",
-    "featuredTitle": "Top-Stellen für Fahrer",
-    "featuredAll": "Alle Stellen ansehen",
-    "featuredBadge": "Top",
-    "directionsTitle": "Wählen Sie eine Option",
-    "directionsCount": "{count, plural, one {# Leistung} other {# Leistungen}}",
-    "d1Title": "Jobs als Fahrer",
-    "d1Text": "Plane, Kühler, Autotransporter, Tanker",
-    "d1Meta": "{count, plural, one {# Stelle} other {# Stellen}}",
-    "d2Title": "CAP",
-    "d2Text": "Kurz- und Langkurs",
-    "d2Meta": "Litauen",
-    "d3Title": "Umschreibung",
-    "d3Text": "Spanischer Führerschein und CAP 95",
-    "d3Meta": "{count, plural, one {# Option} other {# Optionen}}",
     "step3Title": "Dokumente",
-    "step3Text": "wir helfen",
-    "step4Title": "Erste Fahrt",
-    "step4Text": "in Spanien",
-    "applyTitle": "Anfrage für CE-Fahrer",
-    "applySubtitle": "Erzählen Sie uns von Ihrer Erfahrung: Ein Berater ruft Sie an und schlägt Touren und Unterkunft vor.",
-    "searchWhatHint": "Jobs suchen (z. B. C+E-Fahrer)…"
+    "step3Text": "wir helfen"
   },
   "proPage": {
     "metaTitle": "Citobazar PRO: Personalauswahl für Unternehmen",
@@ -1113,6 +1080,22 @@
       "countWhat": "{name} gebraucht in {where}",
       "model": "Modell",
       "modelHint": "3er, Golf, Corolla…"
+    },
+    "conductores": {
+      "title": "Jobs für <accent>Berufskraftfahrer</accent><line>Transport und Logistik</line>",
+      "lead": "Finden Sie Ihre Chance in ganz Spanien",
+      "kind": "Transportbereich",
+      "submit": "Angebote suchen",
+      "hint": "Stelle, Bereich oder Firma",
+      "countSpain": "{count, plural, one {# Stellenangebot} other {# Stellenangebote}} in ganz Spanien",
+      "countIn": "{count, plural, one {# Stellenangebot} other {# Stellenangebote}} in {where}",
+      "countWhat": "{what}: {count, plural, one {# Stellenangebot} other {# Stellenangebote}}",
+      "ticks": {
+        "checked": "Geprüfte Angebote",
+        "companies": "Geprüfte Firmen",
+        "contracts": "Feste Verträge",
+        "start": "Sofortiger Start"
+      }
     }
   },
   "rail": {
