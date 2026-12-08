@@ -1,6 +1,5 @@
-/* The drivers page (agency page for CE drivers): a photo banner with a badge, a button and a card of
-   specialities, a search panel over its lower edge, a row of filter tiles and the featured offers.
-   The banner itself and the tiles are the shared .section-banner and .kind-tile (site.css). */
+/* The drivers page (agency page for CE drivers): the head every section has (the shared tall
+   .section-banner, the search panel and .kind-tile in site.css), then the featured offers. */
 
 /* a tick of a banner that is a plain promise, not a link: the same look as a linked one */
 .section-banner__kinds > li > span {
@@ -10,129 +9,6 @@
   color: #fff;
   font-size: 14.5px;
   font-weight: 600;
-}
-
-.drivers-top {
-  padding-top: 18px;
-}
-
-.section-banner--drivers {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
-  gap: 24px;
-  min-height: 420px;
-  margin-bottom: 0;
-  /* room for the search panel that sits over the lower edge */
-  padding-bottom: 44px;
-}
-/* the photo and the veil lie under the whole banner; the words and the card take the two cells */
-.section-banner--drivers .section-banner__body {
-  grid-area: 1 / 1;
-}
-.section-banner--drivers .drivers-specialties {
-  grid-area: 1 / 2;
-}
-.section-banner--drivers .section-banner__body {
-  gap: 14px;
-  max-width: 600px;
-  padding: 36px 0 24px 44px;
-}
-.section-banner--drivers .section-banner__title {
-  font-size: clamp(34px, 4.4vw, 58px);
-  line-height: 1.05;
-}
-/* "Chóferes / Profesionales": the accent word goes on a line of its own */
-.section-banner--drivers .section-banner__title em {
-  display: block;
-}
-.section-banner--drivers .section-banner__lead {
-  max-width: 440px;
-  font-size: 17px;
-}
-.section-banner--drivers .section-banner__kinds {
-  flex-direction: column;
-  gap: 10px;
-}
-.section-banner--drivers .section-banner__kinds svg {
-  padding: 3px;
-}
-
-.drivers-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 700;
-}
-.drivers-cta {
-  margin-top: 6px;
-  border-radius: 10px;
-}
-
-/* the white card of specialities in the top right corner */
-.drivers-specialties {
-  width: 250px;
-  margin: 28px 28px 0 0;
-  padding: 0 14px 10px;
-  border-radius: 14px;
-  background: #fff;
-  color: #16181d;
-  box-shadow: 0 10px 30px rgba(10, 20, 40, 0.25);
-}
-.drivers-specialties h2 {
-  width: fit-content;
-  margin: -14px auto 6px;
-  padding: 6px 18px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #fff;
-  font-size: 15px;
-  font-weight: 700;
-}
-.drivers-specialties ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.drivers-specialties li + li {
-  border-top: 1px solid #ece8de;
-}
-.drivers-specialties a {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 4px;
-  color: inherit;
-  font-size: 14.5px;
-  font-weight: 600;
-}
-.drivers-specialties a:hover {
-  color: var(--accent);
-}
-.drivers-specialties svg {
-  flex: none;
-  color: #1f2a44;
-}
-
-/* the search panel over the banner's lower edge */
-.drivers-search {
-  position: relative;
-  z-index: 1;
-  margin: -34px 24px 0;
-}
-
-.drivers-tiles {
-  margin-top: 18px;
-}
-/* a short row of filters spans the whole width, like the client's page */
-.drivers-tiles .kind-tile {
-  max-width: none;
-  border-radius: 12px;
 }
 
 .drivers-featured {
@@ -274,83 +150,21 @@
   background: var(--accent);
   color: #fff;
 }
-
-/* the dark theme: the specialities card stays a card, in the theme's surface colour */
-:root[data-theme="dark"] .drivers-specialties {
-  background: var(--surface);
-  color: var(--ink);
-}
-:root[data-theme="dark"] .drivers-specialties li + li {
-  border-top-color: var(--line);
-}
-:root[data-theme="dark"] .drivers-specialties svg {
-  color: var(--muted);
-}
 :root[data-theme="dark"] .driver-job__photo .favorite {
   background: var(--surface);
   color: var(--ink);
 }
 
-/* tablets: the card of specialities goes under the words, its items in a row */
+/* tablets: two offers in a row */
 @media (max-width: 900px) {
-  .section-banner--drivers {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-  .section-banner--drivers .drivers-specialties {
-    grid-area: 2 / 1;
-    width: auto;
-    margin: 18px 24px 0;
-  }
-  .drivers-specialties ul {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-    column-gap: 14px;
-  }
-  .drivers-specialties li + li {
-    border-top: 0;
-  }
   .drivers-jobs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 640px) {
-  .drivers-top {
-    padding-top: 12px;
-  }
-  .section-banner--drivers {
-    min-height: 0;
-    padding-bottom: 40px;
-  }
-  .section-banner--drivers .section-banner__body {
-    gap: 10px;
-    padding: 20px 18px 8px;
-  }
-  .section-banner--drivers .section-banner__lead {
-    font-size: 15px;
-  }
-  .section-banner--drivers .section-banner__kinds {
-    gap: 7px;
-  }
   .section-banner__kinds > li > span {
     font-size: 13.5px;
-  }
-  .section-banner--drivers .drivers-specialties {
-    margin: 22px 14px 0;
-  }
-  .drivers-specialties ul {
-    /* two columns where the longest kind fits ("Planenauflieger"), one on the narrowest phones */
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    column-gap: 8px;
-  }
-  .drivers-specialties a {
-    gap: 7px;
-    padding: 7px 2px;
-    font-size: 13.5px;
-  }
-  .drivers-search {
-    margin: -26px 8px 0;
   }
   .drivers-jobs {
     grid-template-columns: minmax(0, 1fr);
