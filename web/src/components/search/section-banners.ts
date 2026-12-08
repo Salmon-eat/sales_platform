@@ -17,13 +17,13 @@ export type SectionBanner = {
 
 export const SECTION_BANNERS: Record<string, SectionBanner> = {
   // the fields of work are the tiles right under it, so the banner ticks nothing
-  empleo: { icon: BriefcaseBusiness },
+  empleo: { icon: BriefcaseBusiness, big: true },
   "servicios-sec": { icon: Wrench, big: true },
   // a category page (lib/sections CATEGORY_PAGES): the advisers' catalogue
-  asesoria: { icon: Scale },
-  inmobiliaria: { icon: House, kinds: ["casas", "pisos", "chalets", "locales", "terrenos", "oficinas"] },
+  asesoria: { icon: Scale, big: true },
+  inmobiliaria: { icon: House, big: true, kinds: ["casas", "pisos", "chalets", "locales", "terrenos", "oficinas"] },
   // the kinds of vehicle are the tiles right under it, so the banner promises instead
-  motor: { icon: Car, ticks: ["many", "safe", "price"] },
+  motor: { icon: Car, big: true, ticks: ["many", "safe", "price"] },
 };
 
 export const BANNER_WIDTHS = { wide: [1200, 2400], phone: [720, 1440] } as const;

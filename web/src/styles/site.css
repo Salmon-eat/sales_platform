@@ -4868,7 +4868,7 @@ button.contact-channel {
 }
 .container:has(+ .section-search) .section-banner--big .section-banner__body {
   gap: 14px;
-  max-width: 640px;
+  max-width: 700px;
   padding: 36px 44px 88px;
 }
 .section-banner--big .section-banner__title {
