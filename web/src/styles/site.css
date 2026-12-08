@@ -4861,6 +4861,60 @@ button.contact-channel {
 .container:has(+ .section-search) .section-banner__body {
   padding-bottom: 72px;
 }
+/* a tall head, like the drivers' page: a bigger photo and title, the name in an orange badge, and the
+   search panel set into the banner's lower edge, narrower than the banner */
+.section-banner--big {
+  min-height: 420px;
+}
+.container:has(+ .section-search) .section-banner--big .section-banner__body {
+  gap: 14px;
+  max-width: 640px;
+  padding: 36px 44px 88px;
+}
+.section-banner--big .section-banner__title {
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  font-size: clamp(34px, 4.4vw, 58px);
+  line-height: 1.05;
+}
+.section-banner--big .section-banner__lead {
+  font-size: 17px;
+}
+.section-banner__name--badge {
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  font-size: 14px;
+}
+.section-banner__name--badge svg {
+  width: 16px;
+  height: 16px;
+  color: #fff;
+}
+.container:has(.section-banner--big) + .section-search {
+  margin-top: -64px;
+}
+.container:has(.section-banner--big) + .section-search > * {
+  margin-inline: 24px;
+}
+.container:has(.section-banner--big) + .section-search {
+  margin-bottom: 14px;
+}
+@media (max-width: 640px) {
+  .section-banner--big {
+    min-height: 0;
+  }
+  .container:has(+ .section-search) .section-banner--big .section-banner__body {
+    gap: 10px;
+    padding: 20px 18px 120px;
+  }
+  .container:has(.section-banner--big) + .section-search {
+    margin-top: -24px;
+  }
+  .container:has(.section-banner--big) + .section-search > * {
+    margin-inline: 10px;
+  }
+}
 /* a page's word of caution under its tiles ("the decision is the authorities'") */
 .section-note {
   margin: 4px 0 12px;

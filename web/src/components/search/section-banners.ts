@@ -11,12 +11,14 @@ export type SectionBanner = {
   kinds?: string[];
   /** or plain promises instead of categories: message keys banners.<key>.ticks.<tick> */
   ticks?: string[];
+  /** the tall head of the drivers' page: a bigger photo and title, the search panel set into its lower edge */
+  big?: boolean;
 };
 
 export const SECTION_BANNERS: Record<string, SectionBanner> = {
   // the fields of work are the tiles right under it, so the banner ticks nothing
   empleo: { icon: BriefcaseBusiness },
-  "servicios-sec": { icon: Wrench },
+  "servicios-sec": { icon: Wrench, big: true },
   // a category page (lib/sections CATEGORY_PAGES): the advisers' catalogue
   asesoria: { icon: Scale },
   inmobiliaria: { icon: House, kinds: ["casas", "pisos", "chalets", "locales", "terrenos", "oficinas"] },
