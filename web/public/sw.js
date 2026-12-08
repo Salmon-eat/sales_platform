@@ -8,15 +8,19 @@
  *   - anything that is not a plain GET is never touched.
  */
 
-const VERSION = "v2";
+const VERSION = "v3";
 // local dev: /_next/static names don't change between edits, so caching them would freeze the site
 const DEV = ["localhost", "127.0.0.1"].includes(self.location.hostname);
 const STATIC = `citobazar-static-${VERSION}`;
 const PAGES = `citobazar-pages-${VERSION}`;
 const OFFLINE = "/offline.html";
+// offline.html picks one of these itself; both are cached up front, the server may be the thing down
+const OFFLINE_FILES = [OFFLINE, "/offline/offline.webp", "/offline/server.webp"];
+// what the proxy answers when the site behind it is down or restarting
+const SERVER_DOWN = [502, 503, 504];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(STATIC).then((cache) => cache.add(OFFLINE)));
+  event.waitUntil(caches.open(STATIC).then((cache) => cache.addAll(OFFLINE_FILES)));
   self.skipWaiting();
 });
 
@@ -68,10 +72,16 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     fetch(request)
       .then((response) => {
+        if (SERVER_DOWN.includes(response.status)) return fallback(request);
         const copy = response.clone();
         caches.open(PAGES).then((cache) => cache.put(request, copy));
         return response;
       })
-      .catch(() => caches.match(request).then((hit) => hit ?? caches.match(OFFLINE))),
+      .catch(() => fallback(request)),
   );
 });
+
+// the last copy of the page if there is one, otherwise the "no connection / server down" page
+function fallback(request) {
+  return caches.match(request).then((hit) => hit ?? caches.match(OFFLINE));
+}

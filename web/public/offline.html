@@ -4,73 +4,341 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0a0f1f" />
     <title>Citobazar</title>
+    <!--
+      Served by the service worker (sw.js) in place of a page it could not get. Two cases look the same
+      to the worker, so the page tells them apart itself: the device has no network ("offline"), or the
+      network is there but our server is not answering ("server"). Everything is inline: the server may
+      be the thing that is down, so nothing else can be loaded from it except the two cached pictures.
+    -->
     <style>
-      :root {
-        color-scheme: light dark;
+      * {
+        box-sizing: border-box;
       }
       body {
         margin: 0;
+        min-height: 100dvh;
         display: grid;
         place-items: center;
-        min-height: 100dvh;
-        padding: 24px;
-        background: #f6f2ea;
-        color: #16181d;
-        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        padding: 24px 20px 40px;
+        color: #f4f1ea;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
         text-align: center;
+        background:
+          radial-gradient(
+            60% 50% at 12% 0%,
+            rgba(30, 64, 175, 0.35),
+            transparent 70%
+          ),
+          radial-gradient(
+            55% 45% at 100% 100%,
+            rgba(30, 64, 175, 0.3),
+            transparent 70%
+          ),
+          #0a0f1f;
       }
-      .card {
-        max-width: 420px;
+      main {
+        width: 100%;
+        max-width: 560px;
         display: grid;
-        gap: 10px;
         justify-items: center;
+        gap: 14px;
       }
-      .dot {
-        width: 54px;
-        height: 54px;
-        border-radius: 16px;
-        background: #ff6a1a;
+      img {
+        width: min(100%, 440px);
+        aspect-ratio: 3 / 2;
+        height: auto;
+        object-fit: cover;
+        /* the pictures sit on black; fading their edges lets them melt into the page */
+        -webkit-mask-image: radial-gradient(
+          closest-side,
+          #000 72%,
+          transparent 100%
+        );
+        mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+      }
+      .badge {
+        margin-top: 4px;
+        padding: 6px 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 106, 26, 0.45);
+        background: rgba(255, 106, 26, 0.14);
+        color: #ffb27a;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
       }
       h1 {
-        margin: 6px 0 0;
-        font-size: 20px;
+        margin: 2px 0 0;
+        font-size: clamp(26px, 6vw, 38px);
+        line-height: 1.15;
       }
       p {
         margin: 0;
-        color: #5f5e5a;
+        max-width: 460px;
+        color: #b9bccb;
+        font-size: 17px;
+        line-height: 1.5;
       }
       button {
-        margin-top: 8px;
-        padding: 10px 18px;
+        margin-top: 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 15px 30px;
         border: 0;
-        border-radius: 12px;
-        background: #ff6a1a;
-        color: #16181d;
+        border-radius: 16px;
+        background: linear-gradient(180deg, #ff8a2a, #ff6a1a);
+        box-shadow: 0 10px 30px rgba(255, 106, 26, 0.35);
+        color: #fff;
         font: inherit;
-        font-weight: 600;
+        font-size: 17px;
+        font-weight: 700;
         cursor: pointer;
       }
-      @media (prefers-color-scheme: dark) {
-        body {
-          background: #121418;
-          color: #f3efe6;
+      button:focus-visible {
+        outline: 3px solid #ffb27a;
+        outline-offset: 3px;
+      }
+      button svg {
+        width: 22px;
+        height: 22px;
+      }
+      button.busy svg {
+        animation: spin 0.9s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
         }
-        p {
-          color: #a9a8a2;
-        }
+      }
+      .hint {
+        font-size: 14px;
+        color: #8a8ea3;
+      }
+      [hidden] {
+        display: none !important;
       }
     </style>
   </head>
   <body>
-    <div class="card">
-      <div class="dot"></div>
-      <h1>Sin conexión · Немає звʼязку</h1>
-      <p>
-        No hay internet ahora mismo. Lo que ya has abierto sigue disponible.<br />
-        Немає інтернету. Сторінки, які ви вже відкривали, лишаються доступними.
-      </p>
-      <button onclick="location.reload()">Reintentar · Спробувати ще</button>
-    </div>
+    <main>
+      <img
+        id="art"
+        src="/offline/offline.webp"
+        width="720"
+        height="480"
+        alt=""
+      />
+      <span class="badge" id="badge"></span>
+      <h1 id="title"></h1>
+      <p id="text"></p>
+      <button id="retry" type="button">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8" />
+          <path d="M18.5 2v3.8h-3.8M5.5 22v-3.8h3.8" />
+        </svg>
+        <span id="button"></span>
+      </button>
+      <p class="hint" id="hint"></p>
+    </main>
+    <script>
+      (function () {
+        // Same languages and URL prefixes as the site (src/i18n/routing.ts): Ukrainian is "uk", "/ua" in URLs.
+        var TEXTS = {
+          es: {
+            offline: [
+              "Sin conexión",
+              "Se ha perdido la conexión",
+              "No hay internet ahora mismo. Las páginas que ya abriste siguen disponibles.",
+              "Comprobar conexión",
+              "Revisa el wifi o los datos móviles",
+            ],
+            server: [
+              "Servidor no disponible",
+              "Citobazar no responde",
+              "Tu internet funciona, pero el sitio no responde ahora mismo. Vuelve a intentarlo en unos minutos.",
+              "Reintentar",
+              "Esta página lo vuelve a comprobar cada 30 segundos",
+            ],
+          },
+          en: {
+            offline: [
+              "Offline",
+              "Connection lost",
+              "There is no internet right now. Pages you have already opened are still available.",
+              "Check connection",
+              "Check your Wi-Fi or mobile data",
+            ],
+            server: [
+              "Server unavailable",
+              "Citobazar is not responding",
+              "Your internet works, but the site is not responding right now. Please try again in a few minutes.",
+              "Try again",
+              "This page checks again every 30 seconds",
+            ],
+          },
+          pt: {
+            offline: [
+              "Sem ligação",
+              "A ligação perdeu-se",
+              "Não há internet neste momento. As páginas que já abriu continuam disponíveis.",
+              "Verificar ligação",
+              "Verifique o Wi-Fi ou os dados móveis",
+            ],
+            server: [
+              "Servidor indisponível",
+              "O Citobazar não responde",
+              "A sua internet funciona, mas o site não responde neste momento. Tente novamente dentro de alguns minutos.",
+              "Tentar novamente",
+              "Esta página volta a verificar a cada 30 segundos",
+            ],
+          },
+          fr: {
+            offline: [
+              "Hors ligne",
+              "Connexion perdue",
+              "Pas d’internet pour le moment. Les pages déjà ouvertes restent disponibles.",
+              "Vérifier la connexion",
+              "Vérifiez le Wi-Fi ou les données mobiles",
+            ],
+            server: [
+              "Serveur indisponible",
+              "Citobazar ne répond pas",
+              "Votre internet fonctionne, mais le site ne répond pas pour le moment. Réessayez dans quelques minutes.",
+              "Réessayer",
+              "Cette page revérifie toutes les 30 secondes",
+            ],
+          },
+          de: {
+            offline: [
+              "Offline",
+              "Verbindung unterbrochen",
+              "Gerade gibt es kein Internet. Bereits geöffnete Seiten bleiben verfügbar.",
+              "Verbindung prüfen",
+              "Prüfen Sie WLAN oder mobile Daten",
+            ],
+            server: [
+              "Server nicht erreichbar",
+              "Citobazar antwortet nicht",
+              "Ihr Internet funktioniert, aber die Website antwortet gerade nicht. Bitte versuchen Sie es in ein paar Minuten erneut.",
+              "Erneut versuchen",
+              "Diese Seite prüft alle 30 Sekunden erneut",
+            ],
+          },
+          uk: {
+            offline: [
+              "Офлайн-режим",
+              "Зв’язок тимчасово зник",
+              "Немає інтернету. Сторінки, які ви вже відкривали, залишаються доступними.",
+              "Перевірити з’єднання",
+              "Перевірте Wi-Fi або мобільні дані",
+            ],
+            server: [
+              "Сервер недоступний",
+              "Citobazar не відповідає",
+              "Ваш інтернет працює, але сайт зараз не відповідає. Спробуйте ще раз за кілька хвилин.",
+              "Спробувати ще",
+              "Сторінка сама перевіряє кожні 30 секунд",
+            ],
+          },
+          ru: {
+            offline: [
+              "Офлайн-режим",
+              "Связь временно пропала",
+              "Нет интернета. Страницы, которые вы уже открывали, остаются доступными.",
+              "Проверить соединение",
+              "Проверьте Wi-Fi или мобильные данные",
+            ],
+            server: [
+              "Сервер недоступен",
+              "Citobazar не отвечает",
+              "Ваш интернет работает, но сайт сейчас не отвечает. Попробуйте ещё раз через несколько минут.",
+              "Повторить",
+              "Страница сама проверяет каждые 30 секунд",
+            ],
+          },
+        };
+        var PREFIX = { ua: "uk" };
+        var RECHECK_MS = 30000;
+
+        function pick(code) {
+          code = String(code || "")
+            .toLowerCase()
+            .split(/[-_]/)[0];
+          code = PREFIX[code] || code;
+          return TEXTS[code] ? code : null;
+        }
+
+        // the URL the visitor asked for first (this page stands in for it), then the site's language
+        // cookie, then the browser's languages
+        function language() {
+          var found = pick(location.pathname.split("/")[1]);
+          if (found) return found;
+          var cookie = document.cookie.match(/(?:^|;\s*)NEXT_LOCALE=([^;]+)/);
+          if (cookie && (found = pick(decodeURIComponent(cookie[1]))))
+            return found;
+          var wanted = navigator.languages || [navigator.language];
+          for (var i = 0; i < wanted.length; i++)
+            if ((found = pick(wanted[i]))) return found;
+          return "es";
+        }
+
+        var lang = language();
+        var button = document.getElementById("retry");
+
+        function show() {
+          // navigator.onLine is only trustworthy when it says "no network"; anything else means the
+          // device is connected and it is our server that did not answer
+          var mode = navigator.onLine === false ? "offline" : "server";
+          var t = TEXTS[lang][mode];
+          document.documentElement.lang = lang;
+          document.getElementById("art").src = "/offline/" + mode + ".webp";
+          ["badge", "title", "text", "button", "hint"].forEach(
+            function (id, i) {
+              document.getElementById(id).textContent = t[i];
+            },
+          );
+          return mode;
+        }
+
+        // reload only once the site answers again, so the visitor is not thrown back here by a reload
+        function check() {
+          button.classList.add("busy");
+          return fetch(location.href, { method: "HEAD", cache: "no-store" })
+            .then(function (res) {
+              if (res.status < 500) location.reload();
+            })
+            .catch(function () {})
+            .then(function () {
+              button.classList.remove("busy");
+              show();
+            });
+        }
+
+        show();
+        button.addEventListener("click", check);
+        window.addEventListener("online", check);
+        window.addEventListener("offline", show);
+        setInterval(function () {
+          if (navigator.onLine !== false) check();
+        }, RECHECK_MS);
+      })();
+    </script>
   </body>
 </html>
