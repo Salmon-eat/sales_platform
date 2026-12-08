@@ -30,7 +30,7 @@ import {
   sortPairs,
 } from "@/lib/search-url";
 import { formatFilterNumber } from "@/lib/listing-format";
-import { isJobsSection, sectionUi } from "@/lib/sections";
+import { categoryPageKey, isJobsSection, sectionUi } from "@/lib/sections";
 import { absoluteUrl, apiAlternates, jsonLd, localePathMeta } from "@/lib/seo";
 import type { ResolveOut, SearchResponse } from "@/lib/types";
 
@@ -163,13 +163,20 @@ export async function ListPage({
   // a section with its own head search (real estate): the search sits under the banner, the count of
   // results is the page's heading and the right column has the section's panels
   const ui = sectionUi(state.section.key);
+  // a category with a page of its own look (the advisers' catalogue) has its own banner, search and tiles
+  // (its kinds inside); the filters, cards and sorting below stay the section's
+  const categoryPage = categoryPageKey(state.section.key, state.sector?.key);
+  const pageKey = categoryPage ?? state.section.key;
+  const headUi = sectionUi(pageKey);
+  const tileCategories = categoryPage ? (categories.find((c) => c.slug === state.sector?.slug)?.children ?? []) : categories;
   const searchBox = (selects: Parameters<typeof SearchBox>[0]["selects"] = [], panel?: Parameters<typeof SearchBox>[0]["panel"]) => (
     <SearchBox
       key={path}
       sectionPaths={sectionPaths}
       sectionKey={state.section.key}
-      // the head search picks the category itself, so it starts from the section
-      action={link(panel ? { sector: null, location: null } : { location: null })}
+      // the head search picks the category itself, so it starts from the section; a category page
+      // searches inside its category
+      action={link(panel && !categoryPage ? { sector: null, location: null } : { location: null })}
       keep={canonical.filter(([k]) => k !== "q" && k !== "page")}
       initialQuery={q ?? ""}
       // a word recognised as a profession became a path: the box shows it again
@@ -181,9 +188,9 @@ export async function ListPage({
   );
   let headSearch: ReactNode = null;
   let countTitle: string | undefined;
-  const tb = await getTranslations(`banners.${state.section.key}` as "banners.inmobiliaria");
-  if (ui.headForm) {
-    const { category: formCategory, fields } = ui.headForm;
+  const tb = await getTranslations(`banners.${pageKey}` as "banners.asesoria");
+  if (headUi.headForm) {
+    const { category: formCategory, fields } = headUi.headForm;
     const target = categories.find((c) => (c.slugs.es ?? c.slug) === formCategory);
     const section = taxonomy.sections.find((s) => s.key === state.section.key);
     const tAll = await getTranslations();
@@ -204,9 +211,9 @@ export async function ListPage({
         clear={t("clearFilters")}
       />
     );
-  } else if (ui.headSearch) {
+  } else if (headUi.headSearch) {
     headSearch = searchBox(
-      headSelects(ui.headSearch.selects, {
+      headSelects(headUi.headSearch.selects, {
         categories,
         data,
         pairs: canonical,
@@ -214,7 +221,14 @@ export async function ListPage({
         locale,
         words: { kind: tb("kind"), price: t("price"), anyKind: t("anyKind"), anyValue: t("anyValue"), upTo: (amount) => t("priceUpTo", { amount }) },
       }),
-      { what: t("panelWhat"), where: t("panelWhere"), whereHint: t("panelWhereHint"), submit: tb("submit") },
+      {
+        what: t("panelWhat"),
+        // a page's own question ("What paperwork do you need?"), else the section's examples
+        ...(tb.has("hint") ? { whatHint: tb("hint") } : {}),
+        where: t("panelWhere"),
+        whereHint: t("panelWhereHint"),
+        submit: tb("submit"),
+      },
     );
   }
   if (headSearch) {
@@ -270,9 +284,23 @@ export async function ListPage({
           </nav>
         </div>
       </section>
-      <SectionBanner sectionKey={state.section.key} sectionName={state.section.name} kinds={kinds} />
+      <SectionBanner sectionKey={pageKey} sectionName={categoryPage ? state.sector!.name : state.section.name} kinds={kinds} />
       {headSearch && <div className="container section-search">{headSearch}</div>}
-      <KindTiles categories={categories} data={data} pairs={canonical} state={state} link={link} />
+      <KindTiles
+        uiKey={pageKey}
+        categories={tileCategories}
+        level={categoryPage ? "profession" : "sector"}
+        data={data}
+        pairs={canonical}
+        state={state}
+        link={link}
+      />
+      {/* what the professionals of a page can and cannot promise ("the decision is the authorities'") */}
+      {tb.has("note") && (
+        <div className="container">
+          <p className="section-note">{tb("note")}</p>
+        </div>
+      )}
 
       <Catalog
         locale={locale}

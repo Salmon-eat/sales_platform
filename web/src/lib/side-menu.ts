@@ -10,6 +10,7 @@ export type MenuGroup = { key: string; title: string | null; links: MenuLink[] }
 export type MenuSection = { key: string; href: string; label: string; groups: MenuGroup[] };
 
 type Section = Taxonomy["sections"][number];
+type Category = Section["categories"][number];
 
 /**
  * The kinds a section opens into in the phone side menu. A section with families (SECTION_UI.menuGroups,
@@ -35,4 +36,11 @@ export function menuGroups(section: Section, locale: Locale, familyTitle: (key: 
   });
   const rest = [...links].filter(([kind]) => !placed.has(kind)).map(([, link]) => link);
   return rest.length ? [...groups, { key: "rest", title: null, links: rest }] : groups;
+}
+
+/** A menu entry that is one category of a section (the catalogue of advisers): it opens into the kinds
+ * inside that category. */
+export function categoryMenuGroups(section: Section, category: Category, locale: Locale): MenuGroup[] {
+  const links = category.children.map((c) => ({ href: prefixed(locale, `${section.slug}/${category.slug}/${c.slug}`), label: c.name }));
+  return links.length ? [{ key: "all", title: null, links }] : [];
 }

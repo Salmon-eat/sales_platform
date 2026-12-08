@@ -8,7 +8,17 @@ import type { Pairs } from "@/lib/search-url";
 import { sectionUi } from "@/lib/sections";
 import type { CategoryNode, SearchResponse } from "@/lib/types";
 
-type Props = { categories: CategoryNode[]; data: SearchResponse; pairs: Pairs; state: ListState; link: Linker };
+type Props = {
+  /** the SECTION_UI entry the row follows: the section's, or a category page's (lib/sections) */
+  uiKey: string;
+  /** the tiles: a section's categories, or the kinds inside a category on a category page */
+  categories: CategoryNode[];
+  level: "sector" | "profession";
+  data: SearchResponse;
+  pairs: Pairs;
+  state: ListState;
+  link: Linker;
+};
 
 type Tile = { key: string; href: string; label: string; icon: string | null; on: boolean; nofollow?: boolean };
 
@@ -17,8 +27,8 @@ type Tile = { key: string; href: string; label: string; icon: string | null; on:
  * own filters (new builds, holiday lets). Which sections have it and which filters it adds is section
  * data (SECTION_UI.kindTiles); the categories and their icons come from the taxonomy.
  */
-export async function KindTiles({ categories, data, pairs, state, link }: Props) {
-  const { kindTiles: extras, tileKinds } = sectionUi(state.section.key);
+export async function KindTiles({ uiKey, categories, level, data, pairs, state, link }: Props) {
+  const { kindTiles: extras, tileKinds } = sectionUi(uiKey);
   if (!extras) return null;
   const t = await getTranslations("search");
   const facets = makeFacetLinks(link, state, pairs);
@@ -33,19 +43,23 @@ export async function KindTiles({ categories, data, pairs, state, link }: Props)
   const shown = tileKinds
     ? tileKinds.flatMap((slug) => categories.filter((c) => (c.slugs.es ?? c.slug) === slug))
     : categories;
-  const kinds: Tile[] = shown.map((c) => ({
-    key: c.slugs.es ?? c.slug,
-    href: link({ sector: { key: c.slugs.es ?? c.slug, slug: c.slug, name: c.name } }, pairs),
-    label: c.name,
-    icon: c.icon,
-    on: state.sector?.slug === c.slug,
-  }));
+  const chosen = level === "sector" ? state.sector : state.profession;
+  const kinds: Tile[] = shown.map((c) => {
+    const named = { key: c.slugs.es ?? c.slug, slug: c.slug, name: c.name };
+    return {
+      key: named.key,
+      href: link(level === "sector" ? { sector: named } : { profession: named }, pairs),
+      label: c.name,
+      icon: c.icon,
+      on: chosen?.slug === c.slug,
+    };
+  });
   const all: Tile = {
     key: "all",
-    href: link({ sector: null }, pairs),
+    href: link(level === "sector" ? { sector: null } : { profession: null }, pairs),
     label: t("allKinds"),
     icon: "layout-grid",
-    on: !state.sector && !filters.some((f) => f.on),
+    on: !chosen && !filters.some((f) => f.on),
   };
 
   return (

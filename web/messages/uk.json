@@ -99,9 +99,9 @@
         "tab": "Водії"
       },
       "legal": {
-        "title": "Юристи, податки й легалізація",
+        "title": "Легалізація й консультації",
         "text": "NIE, TIE, падрон, дозволи й документи в Іспанії",
-        "tab": "Документи"
+        "tab": "Легалізація"
       },
       "inmobiliaria": {
         "text": "Купівля, продаж і оренда",
@@ -1080,6 +1080,17 @@
       "countSpain": "{count, plural, one {# послуга} few {# послуги} many {# послуг} other {# послуги}} по всій Іспанії",
       "countIn": "{count, plural, one {# послуга} few {# послуги} many {# послуг} other {# послуги}} — {where}",
       "countWhat": "{what}: {count, plural, one {# послуга} few {# послуги} many {# послуг} other {# послуги}}"
+    },
+    "asesoria": {
+      "title": "Допомога з <accent>легалізацією й податками</accent>",
+      "lead": "Консультанти й фахівці допоможуть крок за кроком",
+      "hint": "Яке питання потрібно вирішити?",
+      "kind": "Питання",
+      "submit": "Шукати",
+      "note": "Фахівець допомагає з поданням; рішення ухвалює адміністрація.",
+      "countSpain": "{count, plural, one {# фахівець} few {# фахівці} many {# фахівців} other {# фахівця}} по всій Іспанії",
+      "countIn": "{count, plural, one {# фахівець} few {# фахівці} many {# фахівців} other {# фахівця}} — {where}",
+      "countWhat": "{name}: {count, plural, one {# фахівець} few {# фахівці} many {# фахівців} other {# фахівця}}"
     },
     "inmobiliaria": {
       "title": "Знайдіть свій новий <accent>дім</accent>",

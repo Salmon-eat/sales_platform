@@ -99,9 +99,9 @@
         "tab": "Drivers"
       },
       "legal": {
-        "title": "Lawyers, taxes and legal status",
+        "title": "Immigration and advice",
         "text": "NIE, TIE, padrón, permits and paperwork in Spain",
-        "tab": "Legal"
+        "tab": "Immigration"
       },
       "inmobiliaria": {
         "text": "Buy, sell and rent",
@@ -1080,6 +1080,17 @@
       "countSpain": "{count, plural, one {# service} other {# services}} all over Spain",
       "countIn": "{count, plural, one {# service} other {# services}} in {where}",
       "countWhat": "{what}: {count, plural, one {# service} other {# services}}"
+    },
+    "asesoria": {
+      "title": "Help with <accent>immigration and tax paperwork</accent>",
+      "lead": "Advisers and professionals to guide you step by step",
+      "hint": "What paperwork do you need?",
+      "kind": "Paperwork",
+      "submit": "Search",
+      "note": "The professional helps you with the application; the decision is up to the authorities.",
+      "countSpain": "{count, plural, one {# professional} other {# professionals}} all over Spain",
+      "countIn": "{count, plural, one {# professional} other {# professionals}} in {where}",
+      "countWhat": "{name}: {count, plural, one {# professional} other {# professionals}}"
     },
     "inmobiliaria": {
       "title": "Find your new <accent>home</accent>",

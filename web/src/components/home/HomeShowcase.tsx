@@ -43,7 +43,7 @@ export async function HomeShowcase({ locale, home }: { locale: Locale; home: Hom
       </section>
 
       <div className="container home-content">
-        <MainCategories locale={locale} sections={home.sections} />
+        <MainCategories locale={locale} />
 
         <ProBanner locale={locale} />
 

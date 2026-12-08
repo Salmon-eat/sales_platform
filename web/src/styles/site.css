@@ -2761,8 +2761,13 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
 }
 /* jobs: the people stand from a third of the photo on, so the words keep to the empty wall left of them */
 .section-banner--empleo .section-banner__title em,
-.section-banner--servicios-sec .section-banner__title em {
+.section-banner--servicios-sec .section-banner__title em,
+.section-banner--asesoria .section-banner__title em {
   display: block;
+}
+/* the advisers' title is long: it breaks in three lines, as in the mock-up, and keeps off the people */
+.section-banner--asesoria .section-banner__title {
+  max-width: 11em;
 }
 .section-banner__lead {
   margin: 0;
@@ -4848,6 +4853,16 @@ button.contact-channel {
 }
 .container:has(+ .section-search) .section-banner__body {
   padding-bottom: 72px;
+}
+/* a page's word of caution under its tiles ("the decision is the authorities'") */
+.section-note {
+  margin: 4px 0 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
 }
 .search-box--panel {
   display: flex;

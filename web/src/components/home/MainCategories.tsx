@@ -2,7 +2,8 @@ import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@/i18n/routing";
-import type { HomeSection } from "@/lib/types";
+import { getTaxonomy, orFallback } from "@/lib/api";
+import type { Taxonomy } from "@/lib/types";
 
 import { cardTarget, MAIN_CARDS, type MainCard, PHOTO_WIDTHS } from "./main-cards";
 import { SectionGridList } from "./SectionPicker";
@@ -11,14 +12,16 @@ type Resolved = { card: MainCard; href: string; name: string; panelKey: string }
 
 /** Where a card leads and what it is called: the card has its own name (the client's wording, not the
  * section's menu name). A card of a section the board no longer has is dropped. */
-function resolve(card: MainCard, locale: Locale, sections: HomeSection[], title: (key: string) => string): Resolved | null {
+function resolve(card: MainCard, locale: Locale, sections: Taxonomy["sections"], title: (key: string) => string): Resolved | null {
   const target = cardTarget(card, locale, sections);
   return target ? { card, ...target, name: title(card.key) } : null;
 }
 
 /** "Main categories": a photo card per direction of the site, in the client's order. */
-export async function MainCategories({ locale, sections }: { locale: Locale; sections: HomeSection[] }) {
+export async function MainCategories({ locale }: { locale: Locale }) {
   const t = await getTranslations("home");
+  // a card may lead to a category, so the addresses come from the whole taxonomy
+  const { sections } = await orFallback(getTaxonomy(locale), { sections: [] });
   const cards = MAIN_CARDS.map((card) =>
     resolve(card, locale, sections, (key) => t(`cards.${key}.title` as "cards.choferes.title")),
   ).filter((c): c is Resolved => c !== null);

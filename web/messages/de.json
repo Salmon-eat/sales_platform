@@ -99,9 +99,9 @@
         "tab": "Fahrer"
       },
       "legal": {
-        "title": "Anwälte, Steuern und Aufenthaltsrecht",
+        "title": "Aufenthalt und Beratung",
         "text": "NIE, TIE, Padrón, Genehmigungen und Behördengänge in Spanien",
-        "tab": "Recht"
+        "tab": "Aufenthalt"
       },
       "inmobiliaria": {
         "text": "Kauf, Verkauf und Miete",
@@ -1080,6 +1080,17 @@
       "countSpain": "{count, plural, one {# Dienstleistung} other {# Dienstleistungen}} in ganz Spanien",
       "countIn": "{count, plural, one {# Dienstleistung} other {# Dienstleistungen}} in {where}",
       "countWhat": "{what}: {count, plural, one {# Dienstleistung} other {# Dienstleistungen}}"
+    },
+    "asesoria": {
+      "title": "Hilfe bei <accent>Aufenthalt und Steuern</accent>",
+      "lead": "Berater und Fachleute begleiten Sie Schritt für Schritt",
+      "hint": "Welchen Behördengang brauchen Sie?",
+      "kind": "Anliegen",
+      "submit": "Suchen",
+      "note": "Die Fachleute helfen beim Antrag; entscheiden muss die Behörde.",
+      "countSpain": "{count, plural, one {# Anbieter} other {# Anbieter}} in ganz Spanien",
+      "countIn": "{count, plural, one {# Anbieter} other {# Anbieter}} in {where}",
+      "countWhat": "{name}: {count, plural, one {# Anbieter} other {# Anbieter}}"
     },
     "inmobiliaria": {
       "title": "Finden Sie Ihr neues <accent>Zuhause</accent>",

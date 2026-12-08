@@ -5,9 +5,9 @@ import { Suspense } from "react";
 
 import { asLocale } from "@/i18n/routing";
 import { accountFetch, getAccount } from "@/lib/account";
-import { getHome, getTaxonomy, orFallback } from "@/lib/api";
+import { getTaxonomy, orFallback } from "@/lib/api";
 import { localizedPath } from "@/lib/routes";
-import { menuGroups, type MenuSection } from "@/lib/side-menu";
+import { categoryMenuGroups, menuGroups, type MenuSection } from "@/lib/side-menu";
 
 import { cardTarget, MAIN_CARDS } from "./home/main-cards";
 import { HeaderScroll } from "./HeaderScroll";
@@ -30,10 +30,10 @@ export async function Header() {
     : 0;
   // the same directions as the photo cards on the home page, in their order (the client's six);
   // the sections' addresses come from the taxonomy
-  const home = await orFallback(getHome(locale), null);
+  const taxonomy = await orFallback(getTaxonomy(locale), { sections: [] });
   // no "everything" tab: the logo leads home, and the search there already covers the whole board
   const tabs: Tab[] = MAIN_CARDS.flatMap((card) => {
-    const target = cardTarget(card, locale, home?.sections ?? []);
+    const target = cardTarget(card, locale, taxonomy.sections);
     return target ? [{ key: card.key, href: target.href, label: tCards(`${card.key}.tab` as "choferes.tab") }] : [];
   });
 
@@ -42,12 +42,17 @@ export async function Header() {
 
   // phones: the same directions in a side menu, each opening into its kinds (from the taxonomy)
   const tMenu = await getTranslations("menu");
-  const taxonomy = await orFallback(getTaxonomy(locale), { sections: [] });
   const menu: MenuSection[] = MAIN_CARDS.flatMap((card) => {
-    const target = cardTarget(card, locale, home?.sections ?? []);
+    const target = cardTarget(card, locale, taxonomy.sections);
     if (!target) return [];
-    const section = "section" in card.to ? taxonomy.sections.find((s) => s.key === target.panelKey) : undefined;
-    const groups = section ? menuGroups(section, locale, (key) => tMenu(`groups.${key}` as "groups.transport")) : [];
+    const to = "section" in card.to ? card.to : null;
+    const section = to ? taxonomy.sections.find((s) => s.key === to.section) : undefined;
+    const category = to?.category ? section?.categories.find((c) => (c.slugs.es ?? c.slug) === to.category) : undefined;
+    const groups = !section
+      ? []
+      : category
+        ? categoryMenuGroups(section, category, locale)
+        : menuGroups(section, locale, (key) => tMenu(`groups.${key}` as "groups.transport"));
     return [{ key: card.key, href: target.href, label: tCards(`${card.key}.title` as "choferes.title"), groups }];
   });
 

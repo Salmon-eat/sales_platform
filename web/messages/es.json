@@ -99,9 +99,9 @@
         "tab": "Conductores"
       },
       "legal": {
-        "title": "Abogados, impuestos y legalización",
+        "title": "Extranjería y asesoría",
         "text": "NIE, TIE, padrón, permisos y trámites en España",
-        "tab": "Legal"
+        "tab": "Extranjería"
       },
       "inmobiliaria": {
         "text": "Compra, venta y alquiler",
@@ -1080,6 +1080,17 @@
       "countSpain": "{count, plural, one {# servicio} other {# servicios}} en toda España",
       "countIn": "{count, plural, one {# servicio} other {# servicios}} en {where}",
       "countWhat": "{what}: {count, plural, one {# servicio} other {# servicios}}"
+    },
+    "asesoria": {
+      "title": "Trámites de <accent>extranjería y asesoría fiscal</accent>",
+      "lead": "Asesores y profesionales para orientarte paso a paso",
+      "hint": "¿Qué trámite necesitas?",
+      "kind": "Trámite",
+      "submit": "Buscar",
+      "note": "El profesional te ayuda con la solicitud; la resolución corresponde a la administración.",
+      "countSpain": "{count, plural, one {# profesional} other {# profesionales}} en toda España",
+      "countIn": "{count, plural, one {# profesional} other {# profesionales}} en {where}",
+      "countWhat": "{name}: {count, plural, one {# profesional} other {# profesionales}}"
     },
     "inmobiliaria": {
       "title": "Encuentra tu nuevo <accent>hogar</accent>",

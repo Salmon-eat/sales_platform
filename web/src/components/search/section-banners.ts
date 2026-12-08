@@ -1,4 +1,4 @@
-import { BriefcaseBusiness, Car, House, type LucideIcon, Wrench } from "lucide-react";
+import { BriefcaseBusiness, Car, House, type LucideIcon, Scale, Wrench } from "lucide-react";
 
 /**
  * Sections that open with a photo banner on their list pages. A section is added here with its icon and
@@ -17,6 +17,8 @@ export const SECTION_BANNERS: Record<string, SectionBanner> = {
   // the fields of work are the tiles right under it, so the banner ticks nothing
   empleo: { icon: BriefcaseBusiness },
   "servicios-sec": { icon: Wrench },
+  // a category page (lib/sections CATEGORY_PAGES): the advisers' catalogue
+  asesoria: { icon: Scale },
   inmobiliaria: { icon: House, kinds: ["casas", "pisos", "chalets", "locales", "terrenos", "oficinas"] },
   // the kinds of vehicle are the tiles right under it, so the banner promises instead
   motor: { icon: Car, ticks: ["many", "safe", "price"] },

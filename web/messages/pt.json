@@ -99,9 +99,9 @@
         "tab": "Motoristas"
       },
       "legal": {
-        "title": "Advogados, impostos e legalização",
+        "title": "Estrangeiros e assessoria",
         "text": "NIE, TIE, padrón, autorizações e trâmites em Espanha",
-        "tab": "Jurídico"
+        "tab": "Estrangeiros"
       },
       "inmobiliaria": {
         "text": "Compra, venda e arrendamento",
@@ -1080,6 +1080,17 @@
       "countSpain": "{count, plural, one {# serviço} other {# serviços}} em toda a Espanha",
       "countIn": "{count, plural, one {# serviço} other {# serviços}} em {where}",
       "countWhat": "{what}: {count, plural, one {# serviço} other {# serviços}}"
+    },
+    "asesoria": {
+      "title": "Trâmites de <accent>estrangeiros e assessoria fiscal</accent>",
+      "lead": "Assessores e profissionais para o orientar passo a passo",
+      "hint": "De que trâmite precisa?",
+      "kind": "Trâmite",
+      "submit": "Procurar",
+      "note": "O profissional ajuda-o com o pedido; a decisão cabe à administração.",
+      "countSpain": "{count, plural, one {# profissional} other {# profissionais}} em toda a Espanha",
+      "countIn": "{count, plural, one {# profissional} other {# profissionais}} em {where}",
+      "countWhat": "{name}: {count, plural, one {# profissional} other {# profissionais}}"
     },
     "inmobiliaria": {
       "title": "Encontre a sua nova <accent>casa</accent>",

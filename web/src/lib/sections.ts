@@ -99,6 +99,9 @@ export type HeadSelect =
  * are folded at the end.
  */
 export const SECTION_UI: Record<string, SectionUi> = {
+  // a category page of its own look (CATEGORY_PAGES): the advisers' catalogue of the client's mock-up
+  // (2026-12-08); the kinds of paperwork are the tiles, so the search has no drop-down
+  asesoria: { headSearch: { selects: [] }, kindTiles: [] },
   // the client's services page (2026-12-08): the search under the photo, then every kind of service
   "servicios-sec": {
     headSearch: { selects: [{ param: "category", icon: "layout-grid" }] },
@@ -247,3 +250,15 @@ export function quickFilters(sectionKey: string | null | undefined, locale: stri
   const own = ui.quickInOwnLanguage?.(locale);
   return [...(ui.quick ?? []), ...(own ? [own] : [])];
 }
+
+/**
+ * Category pages with a look of their own, "<section key>/<Spanish slug>" -> the key they go by in
+ * SECTION_UI (banner search, tiles), SECTION_BANNERS and messages banners.<key>. Their tiles are the kinds
+ * inside the category; everything else on the page (filters, cards, sorting) stays the section's.
+ */
+const CATEGORY_PAGES: Record<string, string> = {
+  "servicios-sec/juridico": "asesoria",
+};
+
+export const categoryPageKey = (sectionKey: string, sectorKey: string | null | undefined): string | null =>
+  (sectorKey && CATEGORY_PAGES[`${sectionKey}/${sectorKey}`]) || null;
