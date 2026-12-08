@@ -96,6 +96,12 @@ export type HeadSelect =
  * are folded at the end.
  */
 export const SECTION_UI: Record<string, SectionUi> = {
+  // the client's services page (2026-12-08): the search under the photo, then every kind of service
+  "servicios-sec": {
+    headSearch: { selects: [{ param: "category", icon: "layout-grid" }] },
+    kindTiles: [],
+    tileKinds: ["mudanzas", "salud", "juridico", "reformas", "limpieza", "traducciones", "belleza"],
+  },
   [JOBS_SECTION]: {
     picker: ["housing", "no_experience", "a.official", "schedule", "contract", "a.work_mode", "a.suitable_for", "a.benefits", "salary_min"],
     pickerMore: ["no_language", "a.team_language", "a.documents"],

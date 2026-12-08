@@ -1072,6 +1072,15 @@
       "countIn": "{count, plural, one {# вакансія} few {# вакансії} many {# вакансій} other {# вакансії}} — {where}",
       "countWhat": "{what}: {count, plural, one {# вакансія} few {# вакансії} many {# вакансій} other {# вакансії}}"
     },
+    "servicios-sec": {
+      "title": "Послуги <accent>в Іспанії</accent>",
+      "lead": "Фахівці для бізнесу, дому й щоденного життя",
+      "kind": "Категорія",
+      "submit": "Шукати",
+      "countSpain": "{count, plural, one {# послуга} few {# послуги} many {# послуг} other {# послуги}} по всій Іспанії",
+      "countIn": "{count, plural, one {# послуга} few {# послуги} many {# послуг} other {# послуги}} — {where}",
+      "countWhat": "{what}: {count, plural, one {# послуга} few {# послуги} many {# послуг} other {# послуги}}"
+    },
     "inmobiliaria": {
       "title": "Знайдіть свій новий <accent>дім</accent>",
       "lead": "Купуйте, продавайте або орендуйте нерухомість по всій Іспанії",

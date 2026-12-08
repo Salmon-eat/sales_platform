@@ -1072,6 +1072,15 @@
       "countIn": "{count, plural, one {# вакансия} few {# вакансии} many {# вакансий} other {# вакансии}} — {where}",
       "countWhat": "{what}: {count, plural, one {# вакансия} few {# вакансии} many {# вакансий} other {# вакансии}}"
     },
+    "servicios-sec": {
+      "title": "Услуги <accent>в Испании</accent>",
+      "lead": "Специалисты для бизнеса, дома и повседневной жизни",
+      "kind": "Категория",
+      "submit": "Искать",
+      "countSpain": "{count, plural, one {# услуга} few {# услуги} many {# услуг} other {# услуги}} по всей Испании",
+      "countIn": "{count, plural, one {# услуга} few {# услуги} many {# услуг} other {# услуги}} — {where}",
+      "countWhat": "{what}: {count, plural, one {# услуга} few {# услуги} many {# услуг} other {# услуги}}"
+    },
     "inmobiliaria": {
       "title": "Найдите свой новый <accent>дом</accent>",
       "lead": "Покупайте, продавайте или арендуйте недвижимость по всей Испании",

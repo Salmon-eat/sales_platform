@@ -1072,6 +1072,15 @@
       "countIn": "{count, plural, one {# oferta} other {# ofertas}} en {where}",
       "countWhat": "{what}: {count, plural, one {# oferta} other {# ofertas}}"
     },
+    "servicios-sec": {
+      "title": "Servicios <accent>en España</accent>",
+      "lead": "Profesionales para empresas, hogar y vida diaria",
+      "kind": "Categoría",
+      "submit": "Buscar",
+      "countSpain": "{count, plural, one {# servicio} other {# servicios}} en toda España",
+      "countIn": "{count, plural, one {# servicio} other {# servicios}} en {where}",
+      "countWhat": "{what}: {count, plural, one {# servicio} other {# servicios}}"
+    },
     "inmobiliaria": {
       "title": "Encuentra tu nuevo <accent>hogar</accent>",
       "lead": "Compra, vende o alquila propiedades en toda España",

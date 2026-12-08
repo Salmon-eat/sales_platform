@@ -2760,7 +2760,8 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
   font-style: normal;
 }
 /* jobs: the people stand from a third of the photo on, so the words keep to the empty wall left of them */
-.section-banner--empleo .section-banner__title em {
+.section-banner--empleo .section-banner__title em,
+.section-banner--servicios-sec .section-banner__title em {
   display: block;
 }
 .section-banner__lead {

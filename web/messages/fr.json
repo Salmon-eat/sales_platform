@@ -1072,6 +1072,15 @@
       "countIn": "{count, plural, one {# offre} other {# offres}} à {where}",
       "countWhat": "{what} : {count, plural, one {# offre} other {# offres}}"
     },
+    "servicios-sec": {
+      "title": "Services <accent>en Espagne</accent>",
+      "lead": "Des professionnels pour les entreprises, la maison et le quotidien",
+      "kind": "Catégorie",
+      "submit": "Rechercher",
+      "countSpain": "{count, plural, one {# service} other {# services}} dans toute l’Espagne",
+      "countIn": "{count, plural, one {# service} other {# services}} à {where}",
+      "countWhat": "{what} : {count, plural, one {# service} other {# services}}"
+    },
     "inmobiliaria": {
       "title": "Trouvez votre nouveau <accent>chez-vous</accent>",
       "lead": "Achetez, vendez ou louez un bien partout en Espagne",
