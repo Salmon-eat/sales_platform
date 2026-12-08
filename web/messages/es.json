@@ -1063,6 +1063,15 @@
     "empty": "Todavía no hay artículos."
   },
   "banners": {
+    "empleo": {
+      "title": "Encuentra <accent>trabajo en España</accent>",
+      "lead": "Oportunidades para todos los sectores y niveles",
+      "kind": "Categoría",
+      "submit": "Buscar empleo",
+      "countSpain": "{count, plural, one {# oferta} other {# ofertas}} en toda España",
+      "countIn": "{count, plural, one {# oferta} other {# ofertas}} en {where}",
+      "countWhat": "{what}: {count, plural, one {# oferta} other {# ofertas}}"
+    },
     "inmobiliaria": {
       "title": "Encuentra tu nuevo <accent>hogar</accent>",
       "lead": "Compra, vende o alquila propiedades en toda España",

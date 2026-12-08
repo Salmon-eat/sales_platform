@@ -18,7 +18,7 @@ type Tile = { key: string; href: string; label: string; icon: string | null; on:
  * data (SECTION_UI.kindTiles); the categories and their icons come from the taxonomy.
  */
 export async function KindTiles({ categories, data, pairs, state, link }: Props) {
-  const extras = sectionUi(state.section.key).kindTiles;
+  const { kindTiles: extras, tileKinds } = sectionUi(state.section.key);
   if (!extras) return null;
   const t = await getTranslations("search");
   const facets = makeFacetLinks(link, state, pairs);
@@ -30,7 +30,10 @@ export async function KindTiles({ categories, data, pairs, state, link }: Props)
     const on = facets.active(key, value, group.type);
     return [{ key: `${key}:${value}`, href: facets.href(key, value, group.type), label: facetValueLabel(group, value, option.label, t), icon, on, nofollow: true }];
   });
-  const kinds: Tile[] = categories.map((c) => ({
+  const shown = tileKinds
+    ? tileKinds.flatMap((slug) => categories.filter((c) => (c.slugs.es ?? c.slug) === slug))
+    : categories;
+  const kinds: Tile[] = shown.map((c) => ({
     key: c.slugs.es ?? c.slug,
     href: link({ sector: { key: c.slugs.es ?? c.slug, slug: c.slug, name: c.name } }, pairs),
     label: c.name,

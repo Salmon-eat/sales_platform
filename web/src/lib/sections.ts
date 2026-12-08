@@ -28,6 +28,9 @@ type SectionUi = {
   /** a row of icon tiles under the section's head: "all", every category, then these filters.
    * Icons are lucide names (lib/category-icons.ts); categories bring theirs from the taxonomy. */
   kindTiles?: { choice: FilterChoice; icon: string }[];
+  /** the categories that row shows, by their Spanish slug, in this order, when a section has too many
+   * for one row (jobs); without it the row shows them all */
+  tileKinds?: string[];
   /** the search panel under the section's banner: its drop-downs after "what" and "where" */
   headSearch?: { selects: HeadSelect[] };
   /** or, in its place, a form of separate fields that searches one category ("Make, Model, Fuel…") */
@@ -114,6 +117,10 @@ export const SECTION_UI: Record<string, SectionUi> = {
     // the interface language says nothing about papers, but a team that speaks it is worth a quick
     // filter; Spanish is assumed on a Spanish site
     quickInOwnLanguage: (locale) => (locale === "es" ? null : ["a.team_language", locale]),
+    // the client's jobs page (2026-12-08): the search under the photo, then the main fields of work
+    headSearch: { selects: [{ param: "category", icon: "layout-grid" }] },
+    kindTiles: [],
+    tileKinds: ["oficina", "sanidad", "construccion", "hosteleria", "comercio", "educacion", "informatica", "limpieza"],
   },
   inmobiliaria: {
     // the client's page: the kinds of home first, then new builds and holiday lets (owner, 2026-12-03)

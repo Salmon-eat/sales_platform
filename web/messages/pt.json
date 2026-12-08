@@ -1063,6 +1063,15 @@
     "empty": "Ainda não há artigos."
   },
   "banners": {
+    "empleo": {
+      "title": "Encontre <accent>trabalho em Espanha</accent>",
+      "lead": "Oportunidades em todos os setores e níveis",
+      "kind": "Categoria",
+      "submit": "Procurar emprego",
+      "countSpain": "{count, plural, one {# oferta} other {# ofertas}} em toda a Espanha",
+      "countIn": "{count, plural, one {# oferta} other {# ofertas}} em {where}",
+      "countWhat": "{what}: {count, plural, one {# oferta} other {# ofertas}}"
+    },
     "inmobiliaria": {
       "title": "Encontre a sua nova <accent>casa</accent>",
       "lead": "Compre, venda ou arrende imóveis em toda a Espanha",

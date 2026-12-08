@@ -1063,6 +1063,15 @@
     "empty": "Noch keine Artikel."
   },
   "banners": {
+    "empleo": {
+      "title": "Finden Sie <accent>Arbeit in Spanien</accent>",
+      "lead": "Chancen in allen Branchen und auf allen Ebenen",
+      "kind": "Kategorie",
+      "submit": "Jobs suchen",
+      "countSpain": "{count, plural, one {# Stellenangebot} other {# Stellenangebote}} in ganz Spanien",
+      "countIn": "{count, plural, one {# Stellenangebot} other {# Stellenangebote}} in {where}",
+      "countWhat": "{what}: {count, plural, one {# Stellenangebot} other {# Stellenangebote}}"
+    },
     "inmobiliaria": {
       "title": "Finden Sie Ihr neues <accent>Zuhause</accent>",
       "lead": "Immobilien in ganz Spanien kaufen, verkaufen oder mieten",

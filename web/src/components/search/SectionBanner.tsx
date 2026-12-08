@@ -92,6 +92,7 @@ export async function SectionBanner({ sectionKey, sectionName, kinds }: Props) {
     <div className="container">
       <PhotoBanner
         photo={sectionKey}
+        className={`section-banner--${sectionKey}`}
         head={
           <p className="section-banner__name">
             <Icon size={26} strokeWidth={2.2} aria-hidden />

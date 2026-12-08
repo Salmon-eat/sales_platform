@@ -2759,6 +2759,10 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
   color: var(--accent);
   font-style: normal;
 }
+/* jobs: the people stand from a third of the photo on, so the words keep to the empty wall left of them */
+.section-banner--empleo .section-banner__title em {
+  display: block;
+}
 .section-banner__lead {
   margin: 0;
   font-size: 16px;

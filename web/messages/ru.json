@@ -1063,6 +1063,15 @@
     "empty": "Статей пока нет."
   },
   "banners": {
+    "empleo": {
+      "title": "Найдите <accent>работу в Испании</accent>",
+      "lead": "Вакансии во всех сферах и для любого уровня",
+      "kind": "Категория",
+      "submit": "Искать работу",
+      "countSpain": "{count, plural, one {# вакансия} few {# вакансии} many {# вакансий} other {# вакансии}} по всей Испании",
+      "countIn": "{count, plural, one {# вакансия} few {# вакансии} many {# вакансий} other {# вакансии}} — {where}",
+      "countWhat": "{what}: {count, plural, one {# вакансия} few {# вакансии} many {# вакансий} other {# вакансии}}"
+    },
     "inmobiliaria": {
       "title": "Найдите свой новый <accent>дом</accent>",
       "lead": "Покупайте, продавайте или арендуйте недвижимость по всей Испании",
