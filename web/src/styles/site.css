@@ -2765,6 +2765,13 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
 .section-banner--asesoria .section-banner__title em {
   display: block;
 }
+/* banners with people: the faces are near the top of the photo, so a banner lower than the photo is
+   cut at its bottom, never through the heads (phones too) */
+.section-banner--empleo .section-banner__photo,
+.section-banner--servicios-sec .section-banner__photo,
+.section-banner--asesoria .section-banner__photo {
+  object-position: right top;
+}
 /* the advisers' title is long: it breaks in three lines, as in the mock-up, and keeps off the people */
 .section-banner--asesoria .section-banner__title {
   max-width: 11em;
