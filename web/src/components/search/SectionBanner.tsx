@@ -3,10 +3,12 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
+import { iconByName } from "@/lib/category-icons";
+
 import { BANNER_PHONE_MAX, BANNER_WIDTHS, SECTION_BANNERS } from "./section-banners";
 
 /** One tick of a banner: a plain promise, or a link when it names something to open. */
-export type BannerTick = { key: string; label: string; href?: string };
+export type BannerTick = { key: string; label: string; href?: string; icon?: string };
 
 type PhotoBannerProps = {
   /** the photos /banners/<photo>-wide-<w>.webp and /banners/<photo>-phone-<w>.webp */
@@ -25,6 +27,12 @@ type PhotoBannerProps = {
   /** a modifier class for the page's own look */
   className?: string;
 };
+
+/** A tick's own picture (an orange outline icon) in place of the check mark. */
+function TickIcon({ name }: { name: string }) {
+  const Icon = iconByName(name);
+  return <Icon className="section-banner__tick-icon" size={20} strokeWidth={2} aria-hidden />;
+}
 
 const srcSet = (photo: string, kind: keyof typeof BANNER_WIDTHS) =>
   BANNER_WIDTHS[kind].map((w) => `/banners/${photo}-${kind}-${w}.webp ${w}w`).join(", ");
@@ -56,7 +64,7 @@ export function PhotoBanner({ photo, head, title, titleAs = "p", lead, ticks = [
             {ticks.map((tick) => {
               const content = (
                 <>
-                  <Check size={14} strokeWidth={3} aria-hidden />
+                  {tick.icon ? <TickIcon name={tick.icon} /> : <Check size={14} strokeWidth={3} aria-hidden />}
                   {tick.label}
                 </>
               );

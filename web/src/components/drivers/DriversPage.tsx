@@ -25,7 +25,13 @@ type Direction = { code: string; title: string; accent?: string; text: string; m
 type IconLink = { key: string; label: string; href: string; icon: string };
 
 const NO_OFFERS: Pick<SearchResponse, "items" | "facets"> = { items: [], facets: [] };
-const TICKS = ["tickContracts", "tickSalaries", "tickRoutes", "tickStart"] as const;
+// the banner's promises with their icons; "checked" is the pre-moderation every offer and company goes through
+const TICKS = [
+  { key: "tickChecked", icon: "shield-check" },
+  { key: "tickCompanies", icon: "building-2" },
+  { key: "tickContracts", icon: "handshake" },
+  { key: "tickStart", icon: "zap" },
+] as const;
 
 /** Agency landing page for CE truck drivers (spec §6 "Agency pages"). */
 export async function DriversPage({ locale }: { locale: Locale }) {
@@ -118,9 +124,12 @@ export async function DriversPage({ locale }: { locale: Locale }) {
             </p>
           }
           titleAs="h1"
-          title={t.rich("heroTitle", { accent: (part) => <em>{part}</em> })}
+          title={t.rich("heroTitle", {
+            accent: (part) => <em>{part}</em>,
+            line: (part) => <span className="section-banner__title-line">{part}</span>,
+          })}
           lead={t("heroLead")}
-          ticks={TICKS.map((key) => ({ key, label: t(key) }))}
+          ticks={TICKS.map(({ key, icon }) => ({ key, label: t(key), icon }))}
         />
       </div>
       <div className="container section-search">

@@ -1,6 +1,26 @@
 /* The drivers page (agency page for CE drivers): the head every section has (the shared tall
    .section-banner, the search panel and .kind-tile in site.css), then the featured offers. */
 
+/* the drivers' title: "Empleo de Conductores Profesionales" with "Transporte y Logística" on a line of its
+   own, a little smaller, as in the client's mock-up; a long title, so a smaller face than other heads */
+.section-banner--drivers .section-banner__title {
+  font-size: clamp(28px, 3vw, 42px);
+}
+.container:has(+ .section-search) .section-banner--drivers .section-banner__body {
+  max-width: 780px;
+}
+.section-banner__title-line {
+  display: block;
+  font-size: 0.78em;
+}
+/* a tick with its own picture: an orange outline icon, not the check in an orange circle */
+.section-banner__kinds .section-banner__tick-icon {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--accent);
+}
+
 /* a tick of a banner that is a plain promise, not a link: the same look as a linked one */
 .section-banner__kinds > li > span {
   display: inline-flex;
