@@ -1138,5 +1138,30 @@
       "cta": "Anzeige aufgeben",
       "motto": "citobazar — Ihr Motor, unser Versprechen"
     }
+  },
+  "menu": {
+    "open": "Menü öffnen",
+    "title": "Menü",
+    "close": "Schließen",
+    "filters": "Filter",
+    "expand": "Arten zeigen",
+    "seeAll": "Alle ansehen",
+    "theme": "Helles oder dunkles Design",
+    "post": "Anzeige aufgeben",
+    "groups": {
+      "transport": "Transport und Logistik",
+      "trades": "Bau und Installation",
+      "industry": "Industrie und Technik",
+      "nature": "Landwirtschaft und Meer",
+      "hospitality": "Gastgewerbe und Tourismus",
+      "sales": "Handel und Vertrieb",
+      "office": "Büro, Unternehmen und Finanzen",
+      "legal": "Recht und Sprachen",
+      "digital": "Technik und Medien",
+      "health": "Gesundheit",
+      "care": "Bildung und Betreuung",
+      "home": "Haushalt, Reinigung und Sicherheit",
+      "leisure": "Beauty, Sport und Kultur"
+    }
   }
 }

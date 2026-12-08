@@ -31,6 +31,9 @@ type SectionUi = {
   /** the categories that row shows, by their Spanish slug, in this order, when a section has too many
    * for one row (jobs); without it the row shows them all */
   tileKinds?: string[];
+  /** the phone side menu groups the section's categories into these families (Spanish slugs; names in
+   * messages menu.groups.<key>); categories no family names follow at the end */
+  menuGroups?: { key: string; kinds: string[] }[];
   /** the search panel under the section's banner: its drop-downs after "what" and "where" */
   headSearch?: { selects: HeadSelect[] };
   /** or, in its place, a form of separate fields that searches one category ("Make, Model, Fuel…") */
@@ -127,6 +130,22 @@ export const SECTION_UI: Record<string, SectionUi> = {
     headSearch: { selects: [{ param: "category", icon: "layout-grid" }] },
     kindTiles: [],
     tileKinds: ["oficina", "sanidad", "construccion", "hosteleria", "comercio", "educacion", "informatica", "limpieza"],
+    // the client asked for the sixty fields to be grouped into families for browsing (2026-12-05)
+    menuGroups: [
+      { key: "transport", kinds: ["transporte", "almacen", "mensajeria-reparto", "aviacion"] },
+      { key: "trades", kinds: ["construccion", "electricidad", "fontaneria-climatizacion", "carpinteria", "metalurgia-soldadura", "mantenimiento"] },
+      { key: "industry", kinds: ["industria", "automocion", "ingenieria", "arquitectura", "energias-renovables"] },
+      { key: "nature", kinds: ["agricultura", "ganaderia", "pesca-maritimo", "jardineria"] },
+      { key: "hospitality", kinds: ["hosteleria", "hoteleria", "turismo", "alimentacion"] },
+      { key: "sales", kinds: ["comercio", "ventas", "atencion-cliente", "comercio-electronico"] },
+      { key: "office", kinds: ["oficina", "recursos-humanos", "direccion", "contabilidad", "banca-finanzas", "seguros", "inmobiliaria"] },
+      { key: "legal", kinds: ["derecho", "extranjeria", "traduccion"] },
+      { key: "digital", kinds: ["informatica", "ia-datos", "ciberseguridad", "telecomunicaciones", "marketing-publicidad", "diseno-grafico", "periodismo"] },
+      { key: "health", kinds: ["sanidad", "farmacia", "odontologia", "psicologia", "veterinaria"] },
+      { key: "care", kinds: ["educacion", "servicios-sociales", "cuidados"] },
+      { key: "home", kinds: ["servicio-domestico", "limpieza", "seguridad"] },
+      { key: "leisure", kinds: ["belleza", "moda", "deporte", "arte-cultura", "eventos"] },
+    ],
   },
   inmobiliaria: {
     // the client's page: the kinds of home first, then new builds and holiday lets (owner, 2026-12-03)

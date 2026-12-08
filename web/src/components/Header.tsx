@@ -5,12 +5,14 @@ import { Suspense } from "react";
 
 import { asLocale } from "@/i18n/routing";
 import { accountFetch, getAccount } from "@/lib/account";
-import { getHome, orFallback } from "@/lib/api";
+import { getHome, getTaxonomy, orFallback } from "@/lib/api";
 import { localizedPath } from "@/lib/routes";
+import { menuGroups, type MenuSection } from "@/lib/side-menu";
 
 import { cardTarget, MAIN_CARDS } from "./home/main-cards";
 import { HeaderScroll } from "./HeaderScroll";
 import { LocaleSwitcher } from "./LocaleSwitcher";
+import { MobileMenu } from "./MobileMenu";
 import { SavedCount } from "./saved/SavedCount";
 import { Logo } from "./Logo";
 import { SectionTabs, type Tab } from "./SectionTabs";
@@ -38,10 +40,35 @@ export async function Header() {
   // the companies' service; until it has its own page the button leads to its banner on the home page
   const pro = { href: localizedPath(locale, { type: "agency", key: "pro" }), label: t("pro") };
 
+  // phones: the same directions in a side menu, each opening into its kinds (from the taxonomy)
+  const tMenu = await getTranslations("menu");
+  const taxonomy = await orFallback(getTaxonomy(locale), { sections: [] });
+  const menu: MenuSection[] = MAIN_CARDS.flatMap((card) => {
+    const target = cardTarget(card, locale, home?.sections ?? []);
+    if (!target) return [];
+    const section = "section" in card.to ? taxonomy.sections.find((s) => s.key === target.panelKey) : undefined;
+    const groups = section ? menuGroups(section, locale, (key) => tMenu(`groups.${key}` as "groups.transport")) : [];
+    return [{ key: card.key, href: target.href, label: tCards(`${card.key}.title` as "choferes.title"), groups }];
+  });
+
   return (
     <header className="site-header">
       <HeaderScroll />
       <div className="container header-row">
+        <MobileMenu
+          sections={menu}
+          pro={pro}
+          post={{ href: localizedPath(locale, { type: "static", key: "publish" }), label: tMenu("post") }}
+          words={{
+            open: tMenu("open"),
+            title: tMenu("title"),
+            close: tMenu("close"),
+            filters: tMenu("filters"),
+            expand: tMenu("expand"),
+            seeAll: tMenu("seeAll"),
+            theme: tMenu("theme"),
+          }}
+        />
         <Logo href={localizedPath(locale, { type: "home" })} />
         <SectionTabs tabs={tabs} pro={pro} />
         <div className="header-actions">

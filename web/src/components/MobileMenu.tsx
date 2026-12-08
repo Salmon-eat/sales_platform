@@ -1,0 +1,152 @@
+"use client";
+
+import { ChevronDown, Menu, Plus, SlidersHorizontal, X } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { type MouseEvent, useEffect, useRef, useState } from "react";
+
+import type { MenuSection } from "@/lib/side-menu";
+
+import { openFilters } from "./search/FiltersSheet";
+import { ThemeToggle } from "./ThemeToggle";
+
+type Words = { open: string; title: string; close: string; filters: string; expand: string; seeAll: string; theme: string };
+
+type Props = {
+  sections: MenuSection[];
+  pro: { href: string; label: string };
+  post: { href: string; label: string };
+  words: Words;
+};
+
+/**
+ * Phones: a menu button left of the logo that slides in a side menu with the sections, the kinds each one
+ * opens into, the filters of the list on screen, PRO and "post an ad". It stands in for the row of section
+ * tabs, which phones do not show. Hidden on wider screens by CSS.
+ */
+export function MobileMenu({ sections, pro, post, words }: Props) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const pathname = decodeURIComponent(usePathname());
+  const [unfolded, setUnfolded] = useState<string | null>(null);
+  const [hasFilters, setHasFilters] = useState(false);
+  const here = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+
+  // a link that leads to another page closes the menu once it is there
+  useEffect(() => dialog.current?.close(), [pathname]);
+
+  function show() {
+    // the filters item is offered on pages that have filters; the section on screen starts unfolded
+    setHasFilters(Boolean(document.querySelector(".search-filters")));
+    setUnfolded(sections.find((s) => here(s.href))?.key ?? null);
+    dialog.current?.showModal();
+  }
+
+  function close() {
+    dialog.current?.close();
+  }
+
+  function onClick(event: MouseEvent<HTMLDialogElement>) {
+    // a tap on the shade beside the panel lands on the dialog itself; a tap on a link closes it at once
+    if (event.target === event.currentTarget || (event.target as Element).closest("a")) close();
+  }
+
+  return (
+    <>
+      <button type="button" className="icon-button menu-button" aria-label={words.open} aria-haspopup="dialog" onClick={show}>
+        <Menu size={22} />
+      </button>
+      <dialog ref={dialog} className="side-menu" aria-label={words.title} onClick={onClick}>
+        <div className="side-menu__head">
+          <strong>{words.title}</strong>
+          <button type="button" className="icon-button" aria-label={words.close} onClick={close}>
+            <X size={20} />
+          </button>
+        </div>
+        <div className="side-menu__body">
+          {hasFilters && (
+            <button
+              type="button"
+              className="side-menu__filters"
+              onClick={() => {
+                close();
+                openFilters();
+              }}
+            >
+              <SlidersHorizontal size={18} aria-hidden />
+              {words.filters}
+            </button>
+          )}
+          <nav aria-label={words.title}>
+            <ul className="side-menu__sections">
+              {sections.map((section) => {
+                const open = unfolded === section.key;
+                return (
+                  <li key={section.key}>
+                    <div className="side-menu__row">
+                      <Link href={section.href} aria-current={here(section.href) ? "page" : undefined}>
+                        {section.label}
+                      </Link>
+                      {section.groups.length > 0 && (
+                        <button
+                          type="button"
+                          className={open ? "side-menu__fold side-menu__fold--open" : "side-menu__fold"}
+                          aria-expanded={open}
+                          aria-label={`${words.expand}: ${section.label}`}
+                          onClick={() => setUnfolded(open ? null : section.key)}
+                        >
+                          <ChevronDown size={18} aria-hidden />
+                        </button>
+                      )}
+                    </div>
+                    {open && (
+                      <div className="side-menu__kinds">
+                        <Link href={section.href} className="side-menu__all">
+                          {words.seeAll}
+                        </Link>
+                        {section.groups.map((group) =>
+                          group.title ? (
+                            <details key={group.key} className="side-menu__family">
+                              <summary>{group.title}</summary>
+                              <Links links={group.links} />
+                            </details>
+                          ) : (
+                            <Links key={group.key} links={group.links} />
+                          ),
+                        )}
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </div>
+        <div className="side-menu__foot">
+          <Link href={pro.href} className="side-menu__pro">
+            {pro.label}
+          </Link>
+          <Link href={post.href} className="btn btn--primary side-menu__post">
+            <Plus size={16} aria-hidden />
+            {post.label}
+          </Link>
+          <div className="side-menu__theme">
+            <span>{words.theme}</span>
+            <ThemeToggle />
+          </div>
+        </div>
+      </dialog>
+    </>
+  );
+}
+
+function Links({ links }: { links: { href: string; label: string }[] }) {
+  return (
+    <ul className="side-menu__links">
+      {links.map((link) => (
+        <li key={link.href}>
+          <Link href={link.href}>{link.label}</Link>
+        </li>
+      ))}
+    </ul>
+  );
+}

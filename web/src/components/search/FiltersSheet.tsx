@@ -4,6 +4,12 @@ import { SlidersHorizontal, X } from "lucide-react";
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 const KEY = "bazarcito:filters-sheet";
+const OPEN_EVENT = "bazarcito:open-filters";
+
+/** Opens the filters of the list on screen from elsewhere (the phone side menu). */
+export function openFilters() {
+  window.dispatchEvent(new Event(OPEN_EVENT));
+}
 
 /** Where the panel was scrolled when a filter was clicked. A city or sector filter opens another page and the
  * panel is drawn anew; without this it would jump back to the top. Kept only for a few seconds, so a new
@@ -38,6 +44,12 @@ export function FiltersSheet({ children, total, activeCount, labels }: Props) {
     kept.body = body.current?.scrollTop ?? 0;
     kept.at = Date.now();
   }
+
+  useEffect(() => {
+    const show = () => setOpen(true);
+    window.addEventListener(OPEN_EVENT, show);
+    return () => window.removeEventListener(OPEN_EVENT, show);
+  }, []);
 
   useEffect(() => {
     try {

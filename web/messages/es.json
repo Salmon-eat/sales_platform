@@ -1138,5 +1138,30 @@
       "cta": "Publicar anuncio",
       "motto": "citobazar — Tu motor, nuestro compromiso"
     }
+  },
+  "menu": {
+    "open": "Abrir el menú",
+    "title": "Menú",
+    "close": "Cerrar",
+    "filters": "Filtros",
+    "expand": "Mostrar tipos",
+    "seeAll": "Ver todo",
+    "theme": "Tema claro u oscuro",
+    "post": "Publicar anuncio",
+    "groups": {
+      "transport": "Transporte y logística",
+      "trades": "Construcción e instalaciones",
+      "industry": "Industria e ingeniería",
+      "nature": "Campo y mar",
+      "hospitality": "Hostelería y turismo",
+      "sales": "Comercio y ventas",
+      "office": "Oficina, empresa y finanzas",
+      "legal": "Derecho e idiomas",
+      "digital": "Tecnología y comunicación",
+      "health": "Salud",
+      "care": "Educación y cuidados",
+      "home": "Hogar, limpieza y seguridad",
+      "leisure": "Imagen, deporte y cultura"
+    }
   }
 }

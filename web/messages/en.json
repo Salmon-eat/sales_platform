@@ -1138,5 +1138,30 @@
       "cta": "Post an ad",
       "motto": "citobazar — Your engine, our commitment"
     }
+  },
+  "menu": {
+    "open": "Open the menu",
+    "title": "Menu",
+    "close": "Close",
+    "filters": "Filters",
+    "expand": "Show kinds",
+    "seeAll": "See all",
+    "theme": "Light or dark theme",
+    "post": "Post an ad",
+    "groups": {
+      "transport": "Transport and logistics",
+      "trades": "Construction and installations",
+      "industry": "Industry and engineering",
+      "nature": "Farming and the sea",
+      "hospitality": "Hospitality and tourism",
+      "sales": "Retail and sales",
+      "office": "Office, business and finance",
+      "legal": "Law and languages",
+      "digital": "Technology and media",
+      "health": "Health",
+      "care": "Education and care",
+      "home": "Home, cleaning and security",
+      "leisure": "Beauty, sport and culture"
+    }
   }
 }
