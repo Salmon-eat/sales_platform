@@ -20501,7 +20501,207 @@
               "Behördengänge",
               "Rechtsberatung"
             ]
-          }
+          },
+          "children": [
+            {
+              "slug": {
+                "es": "residencia-nie",
+                "en": "residence-and-nie",
+                "pt": "residencia-e-nie",
+                "fr": "residence-et-nie",
+                "de": "aufenthalt-und-nie",
+                "uk": "posvidka-i-nie",
+                "ru": "vnzh-i-nie"
+              },
+              "name": {
+                "es": "Residencia y NIE",
+                "en": "Residence and NIE",
+                "pt": "Residência e NIE",
+                "fr": "Séjour et NIE",
+                "de": "Aufenthalt und NIE",
+                "uk": "Посвідка й NIE",
+                "ru": "ВНЖ и NIE"
+              },
+              "icon": "id-card",
+              "synonyms": {
+                "es": [
+                  "TIE",
+                  "arraigo",
+                  "renovación de residencia",
+                  "tarjeta de residencia"
+                ],
+                "en": [
+                  "residence permit",
+                  "TIE"
+                ],
+                "uk": [
+                  "посвідка на проживання",
+                  "ВНЖ",
+                  "TIE",
+                  "арайго"
+                ],
+                "ru": [
+                  "вид на жительство",
+                  "TIE",
+                  "арайго"
+                ]
+              }
+            },
+            {
+              "slug": {
+                "es": "permiso-de-trabajo",
+                "en": "work-permit",
+                "pt": "autorizacao-de-trabalho",
+                "fr": "permis-de-travail",
+                "de": "arbeitserlaubnis",
+                "uk": "dozvil-na-robotu",
+                "ru": "razreshenie-na-rabotu"
+              },
+              "name": {
+                "es": "Permiso de trabajo",
+                "en": "Work permit",
+                "pt": "Autorização de trabalho",
+                "fr": "Permis de travail",
+                "de": "Arbeitserlaubnis",
+                "uk": "Дозвіл на роботу",
+                "ru": "Разрешение на работу"
+              },
+              "icon": "briefcase",
+              "synonyms": {
+                "es": [
+                  "autorización de trabajo",
+                  "cuenta ajena",
+                  "cuenta propia"
+                ],
+                "uk": [
+                  "дозвіл на працю"
+                ],
+                "ru": [
+                  "разрешение на труд"
+                ]
+              }
+            },
+            {
+              "slug": {
+                "es": "nacionalidad",
+                "en": "citizenship",
+                "pt": "nacionalidade",
+                "fr": "nationalite",
+                "de": "staatsbuergerschaft",
+                "uk": "hromadianstvo",
+                "ru": "grazhdanstvo"
+              },
+              "name": {
+                "es": "Nacionalidad",
+                "en": "Citizenship",
+                "pt": "Nacionalidade",
+                "fr": "Nationalité",
+                "de": "Staatsbürgerschaft",
+                "uk": "Громадянство",
+                "ru": "Гражданство"
+              },
+              "icon": "globe",
+              "synonyms": {
+                "es": [
+                  "nacionalidad española",
+                  "CCSE",
+                  "DELE"
+                ],
+                "en": [
+                  "Spanish citizenship",
+                  "nationality"
+                ],
+                "uk": [
+                  "іспанське громадянство"
+                ],
+                "ru": [
+                  "испанское гражданство"
+                ]
+              }
+            },
+            {
+              "slug": {
+                "es": "impuestos",
+                "en": "taxes",
+                "pt": "impostos",
+                "fr": "impots",
+                "de": "steuern",
+                "uk": "podatky",
+                "ru": "nalogi"
+              },
+              "name": {
+                "es": "Impuestos",
+                "en": "Taxes",
+                "pt": "Impostos",
+                "fr": "Impôts",
+                "de": "Steuern",
+                "uk": "Податки",
+                "ru": "Налоги"
+              },
+              "icon": "calculator",
+              "synonyms": {
+                "es": [
+                  "IRPF",
+                  "IVA",
+                  "declaración de la renta",
+                  "asesor fiscal",
+                  "gestoría fiscal"
+                ],
+                "en": [
+                  "tax return",
+                  "tax adviser"
+                ],
+                "uk": [
+                  "декларація",
+                  "податковий консультант"
+                ],
+                "ru": [
+                  "декларация",
+                  "налоговый консультант"
+                ]
+              }
+            },
+            {
+              "slug": {
+                "es": "asesoria-autonomos",
+                "en": "self-employed-advice",
+                "pt": "apoio-independentes",
+                "fr": "conseil-independants",
+                "de": "beratung-selbststaendige",
+                "uk": "suprovid-autonomo",
+                "ru": "soprovozhdenie-autonomo"
+              },
+              "name": {
+                "es": "Asesoría para autónomos",
+                "en": "Advice for the self-employed",
+                "pt": "Apoio a trabalhadores independentes",
+                "fr": "Conseil aux indépendants",
+                "de": "Beratung für Selbstständige",
+                "uk": "Супровід самозайнятих (autónomo)",
+                "ru": "Сопровождение самозанятых (autónomo)"
+              },
+              "icon": "store",
+              "synonyms": {
+                "es": [
+                  "autónomo",
+                  "alta de autónomo",
+                  "cuota de autónomos"
+                ],
+                "en": [
+                  "autónomo",
+                  "freelancer"
+                ],
+                "uk": [
+                  "автономо",
+                  "ФОП"
+                ],
+                "ru": [
+                  "автономо",
+                  "ИП"
+                ]
+              }
+            }
+          ]
         }
       ]
     }
