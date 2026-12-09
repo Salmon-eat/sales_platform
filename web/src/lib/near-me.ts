@@ -4,6 +4,8 @@
  * results (the home page, the posting form) has no listener, and its menus do not offer it.
  */
 const listeners = new Set<() => void>();
+// whatever has to make room for the results when "near me" starts (the phone's filters sheet)
+const watchers = new Set<() => void>();
 
 export function listenForNearMe(start: () => void): () => void {
   listeners.add(start);
@@ -14,6 +16,14 @@ export function listenForNearMe(start: () => void): () => void {
 
 export const nearMeOffered = () => listeners.size > 0;
 
+export function whenNearMeStarts(step: () => void): () => void {
+  watchers.add(step);
+  return () => {
+    watchers.delete(step);
+  };
+}
+
 export function askNearMe(): void {
+  for (const step of watchers) step();
   for (const start of listeners) start();
 }

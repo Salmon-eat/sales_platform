@@ -53,7 +53,12 @@ function placesWithAds(locale: string, scope: PlaceScope): Promise<PlacesWithAds
   if (!found) {
     found = fetch(`/v1/locations/with-ads?${key}`)
       .then((r) => (r.ok ? r.json() : null))
-      .catch(() => null);
+      .catch(() => null)
+      .then((places: PlacesWithAds | null) => {
+        // a failure is not kept: the next opening of the menu asks again
+        if (places === null) withAdsCache.delete(key);
+        return places;
+      });
     withAdsCache.set(key, found);
   }
   return found;
@@ -123,6 +128,8 @@ export function PlaceMenu({ onPick, anywhere = true, scope, onClose }: Props) {
   const locale = useLocale();
   const [cities, setCities] = useState<LocationRef[]>([]);
   const [withAds, setWithAds] = useState<PlacesWithAds | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [tries, setTries] = useState(0);
   const [name, setName] = useState("");
   const [opened, setOpened] = useState<Set<string>>(() => new Set());
   // offered only where the results can run it (a list page), checked once the menu opens
@@ -135,14 +142,21 @@ export function PlaceMenu({ onPick, anywhere = true, scope, onClose }: Props) {
 
   useEffect(() => {
     let live = true;
-    if (scope) placesWithAds(locale, { section: scopeSection, category: scopeCategory }).then((found) => live && setWithAds(found));
+    if (scope) {
+      setFailed(false);
+      placesWithAds(locale, { section: scopeSection, category: scopeCategory }).then((found) => {
+        if (!live) return;
+        setWithAds(found);
+        setFailed(found === null);
+      });
+    }
     else popularPlaces(locale).then((list) => live && setCities(list));
     return () => {
       live = false;
     };
     // the scope is compared by its values; a parent passes a fresh object on every render
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [locale, scopeSection, scopeCategory]);
+  }, [locale, scopeSection, scopeCategory, tries]);
 
   const groups = useMemo(() => {
     if (!withAds) return [];
@@ -258,7 +272,12 @@ export function PlaceMenu({ onPick, anywhere = true, scope, onClose }: Props) {
               </button>
             )}
           </div>
-          {withAds === null && <p className="muted place-name__wait">{t("placesLoading")}</p>}
+          {withAds === null && !failed && <p className="muted place-name__wait">{t("placesLoading")}</p>}
+          {failed && (
+            <button type="button" className="place-more" onClick={() => setTries((n) => n + 1)}>
+              <span>{t("placesFailed")}</span>
+            </button>
+          )}
           {withAds && groups.length === 0 && <p className="muted place-name__wait">{t("placesNone")}</p>}
           {groups.map((group) => {
             const all = opened.has(group.key) || name.trim().length > 0;

@@ -3,6 +3,8 @@
 import { SlidersHorizontal, X } from "lucide-react";
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 
+import { whenNearMeStarts } from "@/lib/near-me";
+
 const KEY = "bazarcito:filters-sheet";
 const OPEN_EVENT = "bazarcito:open-filters";
 
@@ -44,6 +46,9 @@ export function FiltersSheet({ children, total, activeCount, labels }: Props) {
     kept.body = body.current?.scrollTop ?? 0;
     kept.at = Date.now();
   }
+
+  // "near me" chosen in the sheet's own "where" menu: the sheet steps aside for the results
+  useEffect(() => whenNearMeStarts(() => setOpen(false)), []);
 
   useEffect(() => {
     const show = () => setOpen(true);

@@ -460,7 +460,8 @@
     "placeName": "Town or province name",
     "placesLoading": "Loading places…",
     "placesNone": "No place with ads by that name. Try the postal code.",
-    "placesMore": "Show all ({count})"
+    "placesMore": "Show all ({count})",
+    "placesFailed": "The places did not load. Try again"
   },
   "seo": {
     "whereSpain": "Spain",

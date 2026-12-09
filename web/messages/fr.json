@@ -460,7 +460,8 @@
     "placeName": "Nom de ville ou de province",
     "placesLoading": "Chargement des lieux…",
     "placesNone": "Aucun lieu avec des annonces sous ce nom. Essayez le code postal.",
-    "placesMore": "Tout afficher ({count})"
+    "placesMore": "Tout afficher ({count})",
+    "placesFailed": "Les lieux n’ont pas pu être chargés. Réessayer"
   },
   "seo": {
     "whereSpain": "Espagne",

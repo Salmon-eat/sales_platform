@@ -12,6 +12,7 @@ from sqlalchemy.orm import aliased
 
 from app.models import Category, Listing, Location, Section
 from app.models.i18n import tr
+from app.models.listing import is_on_offer
 from app.schemas.location import PlaceCount, PlacesWithAds
 
 # Spain's statistics call a municipality of 10 000 people or more urban
@@ -21,7 +22,7 @@ TOWN_MIN_POPULATION = 10_000
 async def places_with_ads(
     session: AsyncSession, lang: str, section: Section | None, category: Category | None
 ) -> PlacesWithAds:
-    conds = [Listing.status == "active"]
+    conds = [is_on_offer()]
     if section is not None:
         conds.append(Listing.section_id == section.id)
     if category is not None:

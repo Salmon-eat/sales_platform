@@ -460,7 +460,8 @@
     "placeName": "Nombre de ciudad o provincia",
     "placesLoading": "Cargando lugares…",
     "placesNone": "No hay anuncios en un lugar con ese nombre. Prueba con el código postal.",
-    "placesMore": "Ver todos ({count})"
+    "placesMore": "Ver todos ({count})",
+    "placesFailed": "No se pudieron cargar los lugares. Reintentar"
   },
   "seo": {
     "whereSpain": "España",

@@ -460,7 +460,8 @@
     "placeName": "Name von Stadt oder Provinz",
     "placesLoading": "Orte werden geladen…",
     "placesNone": "Kein Ort mit Anzeigen unter diesem Namen. Versuchen Sie die Postleitzahl.",
-    "placesMore": "Alle anzeigen ({count})"
+    "placesMore": "Alle anzeigen ({count})",
+    "placesFailed": "Die Orte konnten nicht geladen werden. Erneut versuchen"
   },
   "seo": {
     "whereSpain": "Spanien",
