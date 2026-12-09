@@ -2981,6 +2981,8 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
   padding: 10px;
   overflow: hidden;
   border: 0;
+  /* dark until its photo arrives, so the white name stays readable */
+  background: #3a3f48;
   color: #fff;
   text-align: left;
 }
