@@ -310,6 +310,7 @@ export async function ListPage({
         state={state}
         path={path}
         countTitle={countTitle}
+        uiKey={pageKey}
         rail={ui.rail ? <SectionRail sectionKey={state.section.key} locale={locale} /> : undefined}
         head={
           <>
@@ -360,10 +361,12 @@ type CatalogProps = {
   countTitle?: string;
   /** a third column on the right (SECTION_UI.rail) */
   rail?: ReactNode;
+  /** a category page's SECTION_UI entry (its filter blocks); else the section's */
+  uiKey?: string;
 };
 
 /** Filters panel (desktop) / bottom sheet (mobile) + results; used by list pages and the home page. */
-export async function Catalog({ locale, data, canonical, state, path, head, countTitle, rail }: CatalogProps) {
+export async function Catalog({ locale, data, canonical, state, path, head, countTitle, rail, uiKey }: CatalogProps) {
   const t = await getTranslations("search");
   const link = makeLinker(locale, state);
   const chips = activeChips(data, canonical, state, link, t, locale);
@@ -382,7 +385,9 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
   const q = get(canonical, "q");
   const { sorts, cardLook, countBadge } = sectionUi(state.section.key);
   const listClass = cardLook ? `search-list search-list--${cardLook}` : "search-list";
-  const sortOptions = [...(q ? ["relevance"] : []), ...(sorts ?? ["new", ...(jobs ? ["salary"] : ["price_asc", "price_desc"])])];
+  // nearest first only makes sense around a town (the API measures from it)
+  const nearest = data.location?.level === "municipio" ? ["distance"] : [];
+  const sortOptions = [...(q ? ["relevance"] : []), ...(sorts ?? ["new", ...(jobs ? ["salary"] : ["price_asc", "price_desc"])]), ...nearest];
   const sortHref = (s: string) => link({}, setParam(canonical, "sort", s === (q ? "relevance" : "new") ? null : s));
   const sortLabel = (s: string) => t(`sort_${s}` as "sort_new");
 
@@ -394,7 +399,7 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
         activeCount={chips.length}
         labels={{ filters: t("filters"), close: t("close"), show: t("showResults", { count: data.total }) }}
       >
-        <FiltersPanel data={data} pairs={canonical} state={state} link={link} />
+        <FiltersPanel data={data} pairs={canonical} state={state} link={link} uiKey={uiKey} />
       </FiltersSheet>
 
       <section className="search-results">

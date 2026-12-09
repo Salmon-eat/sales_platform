@@ -408,7 +408,26 @@
     "anyValue": "Qualquer",
     "priceUpTo": "Até {amount} €",
     "sort_year_desc": "Ano: mais recentes",
-    "sort_km_asc": "Menos quilómetros"
+    "sort_km_asc": "Menos quilómetros",
+    "driverBlocks": {
+      "documents": "Documentação (CAP, ADR)",
+      "routes": "Rotas e países",
+      "rest": "Rotação e descansos",
+      "pay": "Salário e ajudas de custo",
+      "contract": "Contrato",
+      "experience": "Experiência",
+      "crew": "Tripulação",
+      "vehicle": "Veículo e equipamento",
+      "housing": "Alojamento e benefícios",
+      "languages": "Idiomas",
+      "employer": "Empresa",
+      "posted": "Data de publicação"
+    },
+    "posted_1d": "Hoje",
+    "posted_7d": "Últimos 7 dias",
+    "posted_15d": "Últimos 15 dias",
+    "posted_30d": "Últimos 30 dias",
+    "sort_distance": "Mais próximas"
   },
   "seo": {
     "whereSpain": "Espanha",
@@ -1095,7 +1114,8 @@
         "companies": "Empresas revistas",
         "contracts": "Contratos estáveis",
         "start": "Início imediato"
-      }
+      },
+      "all": "Ver todas as especialidades ({count})"
     }
   },
   "rail": {
@@ -1152,7 +1172,15 @@
       "health": "Saúde",
       "care": "Educação e cuidados",
       "home": "Casa, limpeza e segurança",
-      "leisure": "Imagem, desporto e cultura"
+      "leisure": "Imagem, desporto e cultura",
+      "driversGeneral": "Transporte geral",
+      "driversTanks": "Cisternas e granéis",
+      "driversSpecial": "Transporte especializado",
+      "driversIndustrial": "Transporte industrial e serviços",
+      "driversDelivery": "Distribuição e entregas",
+      "driversPassengers": "Transporte de passageiros",
+      "driversByLicence": "Por carta de condução",
+      "driversOffice": "Tráfego, logística e escritório"
     }
   }
 }

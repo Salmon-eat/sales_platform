@@ -2927,6 +2927,68 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
     font-size: 11.5px;
   }
 }
+/* the count of offers under a kind tile ("186 ofertas") */
+.kind-tile__count {
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+.kind-tile--on .kind-tile__count {
+  color: inherit;
+  opacity: 0.85;
+}
+/* every kind of a page under its family (the drivers' six groups), folded under the tiles */
+.kind-catalogue {
+  margin: 8px 0 4px;
+}
+.kind-catalogue > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent-text);
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.kind-catalogue__groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px 22px;
+  margin-top: 12px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.kind-catalogue__group h3 {
+  margin: 0 0 6px;
+  font-size: 14.5px;
+}
+.kind-catalogue__group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kind-catalogue__link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  color: var(--ink);
+  font-size: 14px;
+}
+.kind-catalogue__link svg {
+  flex: none;
+  color: var(--accent);
+}
+.kind-catalogue__link small {
+  margin-left: auto;
+  color: var(--muted);
+}
+.kind-catalogue__link:hover,
+.kind-catalogue__link--on {
+  color: var(--accent-text);
+}
 /* list pages: the search and the heading sit in the results column, level with the filters panel */
 .search-head h1 {
   margin: 22px 0 4px;
@@ -4922,6 +4984,12 @@ button.contact-channel {
 }
 .section-banner--big.section-banner--conductores .section-banner__title {
   font-size: clamp(26px, 2.8vw, 40px);
+}
+/* phones: the drivers' banner stays short (the client wants the offers high), so it drops the promises */
+@media (max-width: 640px) {
+  .section-banner--conductores .section-banner__kinds {
+    display: none;
+  }
 }
 @media (min-width: 641px) {
   .container:has(+ .section-search) .section-banner--big.section-banner--conductores .section-banner__body {

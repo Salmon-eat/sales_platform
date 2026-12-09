@@ -20,5 +20,9 @@ export function facetValueLabel(group: FacetGroup, value: string, label: string 
   return t(`${group.key}_${value}`);
 }
 
-/** The value a yes/no group is switched on with ("posted" is switched on with its only period). */
-export const onValue = (group: FacetGroup): string => (group.type === "bool" ? "1" : (group.values[0]?.value ?? "1"));
+/** The period of the "new" switch; the drivers' search offers the other periods as a list. */
+export const NEW_PERIOD = "3d";
+
+/** The value a yes/no group is switched on with ("posted" is switched on with the "new" period). */
+export const onValue = (group: FacetGroup): string =>
+  group.type === "bool" ? "1" : group.key === "posted" ? NEW_PERIOD : (group.values[0]?.value ?? "1");

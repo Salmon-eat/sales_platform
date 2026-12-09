@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n/routing";
 import { prefixed } from "@/lib/routes";
-import { sectionUi } from "@/lib/sections";
+import { categoryPageKey, sectionUi } from "@/lib/sections";
 import type { Taxonomy } from "@/lib/types";
 
 export type MenuLink = { href: string; label: string };
@@ -12,35 +12,50 @@ export type MenuSection = { key: string; href: string; label: string; groups: Me
 type Section = Taxonomy["sections"][number];
 type Category = Section["categories"][number];
 
+/** Families of kinds by Spanish slug, in their order (SECTION_UI.menuGroups). */
+export type Families = { key: string; kinds: string[] }[];
+
 /**
- * The kinds a section opens into in the phone side menu. A section with families (SECTION_UI.menuGroups,
- * jobs) lists its categories under them; categories no family names follow at the end, so a category
- * added to the taxonomy is never lost from the menu. Any other section is one plain list.
+ * Items under their families, in the families' order; items no family names follow at the end without a
+ * title, so a kind added to the taxonomy is never lost. Without families: one plain list.
  */
+export function byFamily<T>(
+  items: Map<string, T>,
+  families: Families | undefined,
+  familyTitle: (key: string) => string,
+): { key: string; title: string | null; links: T[] }[] {
+  if (!families) return items.size ? [{ key: "all", title: null, links: [...items.values()] }] : [];
+  const placed = new Set<string>();
+  const groups = families.flatMap(({ key, kinds }) => {
+    const found = kinds.flatMap((kind) => {
+      const item = items.get(kind);
+      if (!item) return [];
+      placed.add(kind);
+      return [item];
+    });
+    return found.length ? [{ key, title: familyTitle(key), links: found }] : [];
+  });
+  const rest = [...items].filter(([kind]) => !placed.has(kind)).map(([, item]) => item);
+  return rest.length ? [...groups, { key: "rest", title: null, links: rest }] : groups;
+}
+
+/** The kinds a section opens into in the phone side menu, under its families when it has them (jobs). */
 export function menuGroups(section: Section, locale: Locale, familyTitle: (key: string) => string): MenuGroup[] {
   const links = new Map(
     section.categories.map((c) => [c.slugs.es ?? c.slug, { href: prefixed(locale, `${section.slug}/${c.slug}`), label: c.name }]),
   );
-  const families = sectionUi(section.key).menuGroups;
-  if (!families) return links.size ? [{ key: "all", title: null, links: [...links.values()] }] : [];
-
-  const placed = new Set<string>();
-  const groups = families.flatMap(({ key, kinds }) => {
-    const found = kinds.flatMap((kind) => {
-      const link = links.get(kind);
-      if (!link) return [];
-      placed.add(kind);
-      return [link];
-    });
-    return found.length ? [{ key, title: familyTitle(key), links: found }] : [];
-  });
-  const rest = [...links].filter(([kind]) => !placed.has(kind)).map(([, link]) => link);
-  return rest.length ? [...groups, { key: "rest", title: null, links: rest }] : groups;
+  return byFamily(links, sectionUi(section.key).menuGroups, familyTitle);
 }
 
-/** A menu entry that is one category of a section (the catalogue of advisers): it opens into the kinds
- * inside that category. */
-export function categoryMenuGroups(section: Section, category: Category, locale: Locale): MenuGroup[] {
-  const links = category.children.map((c) => ({ href: prefixed(locale, `${section.slug}/${category.slug}/${c.slug}`), label: c.name }));
-  return links.length ? [{ key: "all", title: null, links }] : [];
+/** A menu entry that is one category of a section (the advisers, the drivers): it opens into the kinds
+ * inside that category, under the category page's families when it has them (the drivers' groups). */
+export function categoryMenuGroups(section: Section, category: Category, locale: Locale, familyTitle: (key: string) => string): MenuGroup[] {
+  const links = new Map(
+    category.children.map((c) => [
+      c.slugs.es ?? c.slug,
+      { href: prefixed(locale, `${section.slug}/${category.slug}/${c.slug}`), label: c.name },
+    ]),
+  );
+  const page = categoryPageKey(section.key, category.slugs.es ?? category.slug);
+  return byFamily(links, page ? sectionUi(page).menuGroups : undefined, familyTitle);
 }

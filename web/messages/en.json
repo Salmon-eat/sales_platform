@@ -408,7 +408,26 @@
     "anyValue": "Any",
     "priceUpTo": "Up to €{amount}",
     "sort_year_desc": "Year: newest",
-    "sort_km_asc": "Lowest mileage"
+    "sort_km_asc": "Lowest mileage",
+    "driverBlocks": {
+      "documents": "Documents (Code 95, ADR)",
+      "routes": "Routes and countries",
+      "rest": "Rotation and rest",
+      "pay": "Pay and allowances",
+      "contract": "Contract",
+      "experience": "Experience",
+      "crew": "Crew",
+      "vehicle": "Vehicle and equipment",
+      "housing": "Housing and benefits",
+      "languages": "Languages",
+      "employer": "Company",
+      "posted": "Date posted"
+    },
+    "posted_1d": "Today",
+    "posted_7d": "Last 7 days",
+    "posted_15d": "Last 15 days",
+    "posted_30d": "Last 30 days",
+    "sort_distance": "Nearest"
   },
   "seo": {
     "whereSpain": "Spain",
@@ -1095,7 +1114,8 @@
         "companies": "Checked companies",
         "contracts": "Stable contracts",
         "start": "Immediate start"
-      }
+      },
+      "all": "See all specialities ({count})"
     }
   },
   "rail": {
@@ -1152,7 +1172,15 @@
       "health": "Health",
       "care": "Education and care",
       "home": "Home, cleaning and security",
-      "leisure": "Beauty, sport and culture"
+      "leisure": "Beauty, sport and culture",
+      "driversGeneral": "General haulage",
+      "driversTanks": "Tankers and bulk",
+      "driversSpecial": "Specialised transport",
+      "driversIndustrial": "Industrial transport and services",
+      "driversDelivery": "Distribution and delivery",
+      "driversPassengers": "Passenger transport",
+      "driversByLicence": "By driving licence",
+      "driversOffice": "Planning, logistics and office"
     }
   }
 }

@@ -6,6 +6,7 @@ import { facetValueLabel } from "@/lib/facets";
 import { type Linker, type ListState, makeFacetLinks } from "@/lib/list-url";
 import type { Pairs } from "@/lib/search-url";
 import { sectionUi } from "@/lib/sections";
+import { byFamily } from "@/lib/side-menu";
 import type { CategoryNode, SearchResponse } from "@/lib/types";
 
 type Props = {
@@ -20,7 +21,7 @@ type Props = {
   link: Linker;
 };
 
-type Tile = { key: string; href: string; label: string; icon: string | null; on: boolean; nofollow?: boolean };
+type Tile = { key: string; href: string; label: string; icon: string | null; on: boolean; nofollow?: boolean; count?: number };
 
 /**
  * A row of icon tiles under a section's head: "all", each category of the section, then the section's
@@ -28,9 +29,12 @@ type Tile = { key: string; href: string; label: string; icon: string | null; on:
  * data (SECTION_UI.kindTiles); the categories and their icons come from the taxonomy.
  */
 export async function KindTiles({ uiKey, categories, level, data, pairs, state, link }: Props) {
-  const { kindTiles: extras, tileKinds } = sectionUi(uiKey);
+  const { kindTiles: extras, tileKinds, menuGroups: families } = sectionUi(uiKey);
   if (!extras) return null;
   const t = await getTranslations("search");
+  // a category page counts the offers of each kind it shows (the drivers' specialities)
+  const counts = new Map(data.categories.map((c) => [c.slug, c.count]));
+  const countOf = (slug: string) => (level === "profession" ? (counts.get(slug) ?? 0) : undefined);
   const facets = makeFacetLinks(link, state, pairs);
 
   const filters: Tile[] = extras.flatMap(({ choice: [key, value], icon }) => {
@@ -52,6 +56,7 @@ export async function KindTiles({ uiKey, categories, level, data, pairs, state, 
       label: c.name,
       icon: c.icon,
       on: chosen?.slug === c.slug,
+      count: countOf(c.slug),
     };
   });
   const all: Tile = {
@@ -61,6 +66,43 @@ export async function KindTiles({ uiKey, categories, level, data, pairs, state, 
     icon: "layout-grid",
     on: !chosen && !filters.some((f) => f.on),
   };
+
+  // a page with families (the drivers' six groups) opens every kind under its family below the tiles
+  const tMenu = await getTranslations("menu");
+  const tPage = await getTranslations(`banners.${uiKey}` as "banners.conductores");
+  const catalogue = tileKinds && families && level === "profession" && (
+    <details className="kind-catalogue">
+      <summary>{tPage("all", { count: categories.length })}</summary>
+      <div className="kind-catalogue__groups">
+        {byFamily(
+          new Map(categories.map((c) => [c.slugs.es ?? c.slug, c])),
+          families,
+          (key) => tMenu(`groups.${key}` as "groups.transport"),
+        ).map((group) => (
+          <section key={group.key} className="kind-catalogue__group">
+            {group.title && <h3>{group.title}</h3>}
+            <ul>
+              {group.links.map((c) => {
+                const Icon = iconByName(c.icon);
+                return (
+                  <li key={c.slug}>
+                    <Link
+                      href={link({ profession: { key: c.slugs.es ?? c.slug, slug: c.slug, name: c.name } }, pairs)}
+                      className={chosen?.slug === c.slug ? "kind-catalogue__link kind-catalogue__link--on" : "kind-catalogue__link"}
+                    >
+                      <Icon size={18} strokeWidth={1.8} aria-hidden />
+                      <span>{c.name}</span>
+                      <small>{counts.get(c.slug) ?? 0}</small>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </details>
+  );
 
   return (
     <div className="container">
@@ -78,10 +120,12 @@ export async function KindTiles({ uiKey, categories, level, data, pairs, state, 
             >
               <Icon size={24} strokeWidth={1.8} aria-hidden />
               <span>{tile.label}</span>
+              {tile.count !== undefined && <small className="kind-tile__count">{t("found", { count: tile.count })}</small>}
             </Link>
           );
         })}
       </nav>
+      {catalogue}
     </div>
   );
 }

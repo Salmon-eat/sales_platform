@@ -48,11 +48,12 @@ export async function Header() {
     const to = "section" in card.to ? card.to : null;
     const section = to ? taxonomy.sections.find((s) => s.key === to.section) : undefined;
     const category = to?.category ? section?.categories.find((c) => (c.slugs.es ?? c.slug) === to.category) : undefined;
+    const familyTitle = (key: string) => tMenu(`groups.${key}` as "groups.transport");
     const groups = !section
       ? []
       : category
-        ? categoryMenuGroups(section, category, locale)
-        : menuGroups(section, locale, (key) => tMenu(`groups.${key}` as "groups.transport"));
+        ? categoryMenuGroups(section, category, locale, familyTitle)
+        : menuGroups(section, locale, familyTitle);
     return [{ key: card.key, href: target.href, label: tCards(`${card.key}.title` as "choferes.title"), groups }];
   });
 

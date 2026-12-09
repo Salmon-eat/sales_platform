@@ -4,7 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Fragment, type ReactNode } from "react";
 
 import { iconByName } from "@/lib/category-icons";
-import { facetTitle, facetValueLabel } from "@/lib/facets";
+import { facetTitle, facetValueLabel, NEW_PERIOD, onValue } from "@/lib/facets";
 import { type Linker, type ListState, makeFacetLinks } from "@/lib/list-url";
 import { type FilterBlock, isJobsSection, sectionUi } from "@/lib/sections";
 import { get, type Pairs, setParam } from "@/lib/search-url";
@@ -30,9 +30,16 @@ const PRIORITY = [
   "radius",
 ];
 
-type Props = { data: SearchResponse; pairs: Pairs; state: ListState; link: Linker };
+type Props = {
+  data: SearchResponse;
+  pairs: Pairs;
+  state: ListState;
+  link: Linker;
+  /** the SECTION_UI entry whose filter blocks are shown: the section's, or a category page's */
+  uiKey?: string;
+};
 
-export async function FiltersPanel({ data, pairs, state, link }: Props) {
+export async function FiltersPanel({ data, pairs, state, link, uiKey }: Props) {
   const t = await getTranslations("search");
   const locale = await getLocale();
   const tier2 = data.facets.filter((g) => g.tier === 2);
@@ -169,7 +176,7 @@ export async function FiltersPanel({ data, pairs, state, link }: Props) {
   }
 
   // switches on top: "new" first, then yes/no conditions (housing, no language…)
-  const posted = tier2.find((g) => g.key === "posted" && g.values.length > 0);
+  const posted = tier2.find((g) => g.key === "posted" && g.values.some((v) => v.value === NEW_PERIOD));
   // the first four blocks stay open (spec §5); the same order for everybody, whatever language the site
   // is read in (it says nothing about a visitor's papers)
   const rank = (key: string) => {
@@ -192,14 +199,14 @@ export async function FiltersPanel({ data, pairs, state, link }: Props) {
       <div key="bools" className="facet-group facet-group--switch">
         <Split
           items={bools.map((g) => {
-            const value = g.key === "posted" ? g.values[0].value : "1";
-            const count = g.values[0]?.count ?? 0;
+            const value = onValue(g);
+            const count = g.values.find((v) => v.value === value)?.count ?? 0;
             return {
               key: g.key,
               zero: count === 0 && !active(g.key, value, g.type),
               node:
                 g.key === "posted" ? (
-                  <Item group={g} value={value} label={t("posted_3d")} count={count} look="switch" />
+                  <Item group={g} value={value} label={t(`posted_${NEW_PERIOD}`)} count={count} look="switch" />
                 ) : (
                   <Item group={g} value={value} label={g.label ?? t(g.key as "housing")} count={count} />
                 ),
@@ -279,21 +286,30 @@ export async function FiltersPanel({ data, pairs, state, link }: Props) {
     />
   );
 
-  const blockSpec = sectionUi(state.section.key).filterBlocks;
+  const blockSpec = sectionUi(uiKey ?? state.section.key).filterBlocks;
   if (blockSpec) {
     const tAll = await getTranslations();
-    const listed = new Set(blockSpec.map((b) => b.key));
+    const listed = new Set(blockSpec.flatMap((b) => [b.key, ...(b.keys ?? [])]));
     const groups = [...tier2, ...tier3];
+    // a group worth showing: a value with ads, one already chosen, or a range with numbers
+    const offers = (g: FacetGroup) =>
+      g.type === "range" ? g.min !== null || g.chosen_from !== null || g.chosen_to !== null : g.values.some((v) => v.count > 0 || active(g.key, v.value, g.type));
+    const extraGroups = (block: FilterBlock) =>
+      (block.keys ?? []).filter((key) => key !== block.key).flatMap((key) => groups.filter((g) => g.key === key && offers(g)));
     const place = data.places.find((p) => p.selected)?.name ?? null;
     const content = (block: FilterBlock): { title: string; on: boolean; node: ReactNode } | null => {
+      const extra = extraGroups(block);
       if (block.key === "place") {
         return {
           title: t("panelWhere"),
-          on: Boolean(state.location),
+          on: Boolean(state.location) || extra.some((g) => get(pairs, g.key)),
           node: (
             <>
               <PlaceFilter base={link({ location: null }, noLocation)} hint={t("placeHint")} current={place} />
               <div className="facet-group facet-group--check">{places}</div>
+              {extra.map((g) => (
+                <Group key={g.key} group={g} />
+              ))}
             </>
           ),
         };
@@ -301,7 +317,9 @@ export async function FiltersPanel({ data, pairs, state, link }: Props) {
       if (block.key === "category") {
         // the block's own name ("Property type") when the section gives one
         const title = block.titleKey ? tAll(block.titleKey as "search.categoriesAds") : t("categoriesAds");
-        return { title, on: Boolean(selected), node: <div className="facet-group facet-group--check">{categoryList}</div> };
+        // on a category page the category is the page itself: the block opens for a kind chosen inside it
+        const chosen = uiKey && uiKey !== state.section.key ? state.profession : selected;
+        return { title, on: Boolean(chosen), node: <div className="facet-group facet-group--check">{categoryList}</div> };
       }
       if (block.key === "more") {
         const rest = groups.filter((g) => !listed.has(g.key) && g.key !== "posted");
@@ -313,7 +331,22 @@ export async function FiltersPanel({ data, pairs, state, link }: Props) {
         };
       }
       const group = groups.find((g) => g.key === block.key);
-      if (!group) return null;
+      if (!group) {
+        // a block of several groups ("Documents": Code 95, ADR, tachograph card…) shows those with ads
+        if (extra.length === 0 || !block.titleKey) return null;
+        return {
+          title: tAll(block.titleKey as "search.categoriesAds"),
+          on: extra.some((g) => get(pairs, g.key)),
+          node: extra.map((g) => <Group key={g.key} group={g} look={block.look} />),
+        };
+      }
+      if (extra.length > 0) {
+        return {
+          title: block.titleKey ? tAll(block.titleKey as "search.categoriesAds") : facetTitle(group, t),
+          on: [group, ...extra].some((g) => get(pairs, g.key)),
+          node: [group, ...extra].map((g) => <Group key={g.key} group={g} look={block.look} />),
+        };
+      }
       return {
         title: facetTitle(group, t),
         on: Boolean(get(pairs, group.key)),

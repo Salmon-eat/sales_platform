@@ -408,7 +408,26 @@
     "anyValue": "Peu importe",
     "priceUpTo": "Jusqu'à {amount} €",
     "sort_year_desc": "Année : plus récents",
-    "sort_km_asc": "Moins de kilomètres"
+    "sort_km_asc": "Moins de kilomètres",
+    "driverBlocks": {
+      "documents": "Documents (FIMO, ADR)",
+      "routes": "Trajets et pays",
+      "rest": "Rotation et repos",
+      "pay": "Salaire et indemnités",
+      "contract": "Contrat",
+      "experience": "Expérience",
+      "crew": "Équipage",
+      "vehicle": "Véhicule et équipement",
+      "housing": "Logement et avantages",
+      "languages": "Langues",
+      "employer": "Entreprise",
+      "posted": "Date de publication"
+    },
+    "posted_1d": "Aujourd'hui",
+    "posted_7d": "7 derniers jours",
+    "posted_15d": "15 derniers jours",
+    "posted_30d": "30 derniers jours",
+    "sort_distance": "Les plus proches"
   },
   "seo": {
     "whereSpain": "Espagne",
@@ -1095,7 +1114,8 @@
         "companies": "Entreprises vérifiées par l'équipe",
         "contracts": "Contrats stables",
         "start": "Embauche immédiate"
-      }
+      },
+      "all": "Voir toutes les spécialités ({count})"
     }
   },
   "rail": {
@@ -1152,7 +1172,15 @@
       "health": "Santé",
       "care": "Éducation et aide à la personne",
       "home": "Maison, nettoyage et sécurité",
-      "leisure": "Beauté, sport et culture"
+      "leisure": "Beauté, sport et culture",
+      "driversGeneral": "Transport général",
+      "driversTanks": "Citernes et vrac",
+      "driversSpecial": "Transport spécialisé",
+      "driversIndustrial": "Transport industriel et services",
+      "driversDelivery": "Distribution et livraison",
+      "driversPassengers": "Transport de voyageurs",
+      "driversByLicence": "Par permis de conduire",
+      "driversOffice": "Exploitation, logistique et bureau"
     }
   }
 }

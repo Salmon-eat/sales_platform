@@ -73,6 +73,9 @@ export type SectionRail =
 export type FilterBlock = {
   key: string;
   icon: string;
+  /** more filter groups under the same heading (the drivers' "Pay and allowances": salary, pay scheme,
+   * allowances, extras); a block of only these names itself with titleKey */
+  keys?: string[];
   open?: boolean;
   titleKey?: string;
   look?: "pills" | "select";
@@ -106,8 +109,9 @@ export const SECTION_UI: Record<string, SectionUi> = {
   // a category page of its own look (CATEGORY_PAGES): the advisers' catalogue of the client's mock-up
   // (2026-12-08); the kinds of paperwork are the tiles, so the search has no drop-down
   asesoria: { headSearch: { selects: [] }, kindTiles: [] },
-  // the drivers' job search (CATEGORY_PAGES): the search asks the speciality and the licence, the tiles
-  // are the specialities
+  // the drivers' job search (CATEGORY_PAGES, client's spec 2026-12-08): the search asks the speciality
+  // and the licence; the most asked-for specialities are tiles, all of them open in the client's six groups;
+  // the filters fold into the spec's blocks
   conductores: {
     headSearch: {
       selects: [
@@ -116,6 +120,117 @@ export const SECTION_UI: Record<string, SectionUi> = {
       ],
     },
     kindTiles: [],
+    tileKinds: [
+      "conductor-de-portacoches",
+      "conductor-de-frigorifico",
+      "conductor-de-camion-lona",
+      "conductor-de-portacontenedores",
+      "conductor-de-cisterna",
+      "conductor-adr-mercancias-peligrosas",
+      "conductor-camion-rigido",
+      "conductor-megacamion",
+      "conductor-banera-basculante",
+      "conductor-paqueteria",
+      "conductor-autobus",
+    ],
+    menuGroups: [
+      {
+        key: "driversGeneral",
+        kinds: [
+          "conductor-de-portacoches",
+          "conductor-de-frigorifico",
+          "conductor-de-camion-lona",
+          "conductor-de-portacontenedores",
+          "conductor-camion-rigido",
+          "conductor-megacamion",
+        ],
+      },
+      {
+        key: "driversTanks",
+        kinds: [
+          "conductor-cisterna-alimentaria",
+          "conductor-cisterna-quimica",
+          "conductor-combustibles",
+          "conductor-transporte-gases",
+          "conductor-cisterna-pulverulenta",
+          "conductor-transporte-granel",
+          "conductor-de-cisterna",
+        ],
+      },
+      {
+        key: "driversSpecial",
+        kinds: [
+          "conductor-adr-mercancias-peligrosas",
+          "conductor-de-transporte-especial",
+          "conductor-animales-vivos",
+          "conductor-transporte-forestal",
+          "conductor-piso-movil",
+          "conductor-plataforma",
+        ],
+      },
+      {
+        key: "driversIndustrial",
+        kinds: [
+          "conductor-banera-basculante",
+          "conductor-hormigonera",
+          "conductor-camion-grua",
+          "conductor-de-grua",
+          "conductor-recogida-residuos",
+          "conductor-multilift",
+        ],
+      },
+      {
+        key: "driversDelivery",
+        kinds: [
+          "conductor-paqueteria",
+          "conductor-distribucion-urbana",
+          "conductor-reparto-refrigerado",
+          "conductor-de-mudanzas",
+          "conductor-transporte-urgente",
+          "conductor-de-ultima-milla",
+        ],
+      },
+      {
+        key: "driversPassengers",
+        kinds: [
+          "conductor-autobus",
+          "conductor-de-autocar",
+          "conductor-transporte-escolar",
+          "conductor-autobus-larga-distancia",
+          "taxista",
+          "conductor-vtc",
+          "conductor-de-ambulancia",
+        ],
+      },
+      { key: "driversByLicence", kinds: ["conductor-ce", "conductor-c", "conductor-b"] },
+      {
+        key: "driversOffice",
+        kinds: ["gestor-de-trafico", "trafico-logistica", "operador-logistico", "gestor-de-flota", "director-de-transporte", "mudanzas"],
+      },
+    ],
+    filterBlocks: [
+      { key: "place", icon: "map-pin", open: true, keys: ["radius"] },
+      { key: "category", icon: "truck", titleKey: "banners.conductores.kind" },
+      { key: "a.licence_class", icon: "id-card", open: true, look: "pills" },
+      { key: "documents", icon: "file-check", titleKey: "search.driverBlocks.documents", keys: ["a.cap_95", "a.adr", "a.adr_class", "a.tacho_card", "a.driver_help", "a.documents"] },
+      { key: "routes", icon: "route", titleKey: "search.driverBlocks.routes", keys: ["a.route_scope", "a.route_type", "a.route_countries"] },
+      { key: "rest", icon: "calendar-range", titleKey: "search.driverBlocks.rest", keys: ["a.weeks_on_off", "a.home_time", "a.shift", "schedule"] },
+      { key: "pay", icon: "euro", titleKey: "search.driverBlocks.pay", keys: ["salary_min", "a.salary_basis", "a.pay_scheme", "a.allowances", "a.pay_extras"] },
+      { key: "contract", icon: "file-text", titleKey: "search.driverBlocks.contract", keys: ["a.hiring"] },
+      { key: "experience", icon: "graduation-cap", titleKey: "search.driverBlocks.experience", keys: ["no_experience", "a.experience_years", "a.experience_intl"] },
+      { key: "a.crew", icon: "users", titleKey: "search.driverBlocks.crew" },
+      {
+        key: "vehicle",
+        icon: "truck",
+        titleKey: "search.driverBlocks.vehicle",
+        keys: ["a.truck_brand", "a.cabin", "a.truck_use", "a.truck_gearbox", "a.truck_age", "a.truck_equipment", "a.pallets", "a.loading", "a.trailer_type"],
+      },
+      { key: "housing", icon: "house", titleKey: "search.driverBlocks.housing", keys: ["a.housing_cost", "a.benefits"] },
+      { key: "languages", icon: "languages", titleKey: "search.driverBlocks.languages", keys: ["a.team_language", "no_language", "a.spanish_level", "a.english_level"] },
+      { key: "a.employer_kind", icon: "building-2", titleKey: "search.driverBlocks.employer" },
+      { key: "posted", icon: "calendar", titleKey: "search.driverBlocks.posted" },
+      { key: "more", icon: "layout-grid" },
+    ],
   },
   // the client's services page (2026-12-08): the search under the photo, then every kind of service
   "servicios-sec": {
