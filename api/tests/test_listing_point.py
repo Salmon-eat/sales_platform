@@ -7,7 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.models import Listing, Location
 from app.schemas.listing import ListingIn, PointIn
 from app.schemas.my import MyListingIn
-from app.services.listing_point import PIN, TOWN, UNKNOWN, PinChange, PinTooFar, place
+from app.services.listing_point import PIN, TOWN, UNKNOWN, PinChange, PinTooFar, place, public_point
 from tests.factories import Make, everywhere
 
 # Sol, Madrid, and a spot about 400 m away; Toledo is some 70 km south
@@ -87,16 +87,41 @@ async def test_a_pin_far_from_the_town_is_refused(db: AsyncSession, make: Make) 
         await place(db, listing=None, chosen=madrid, municipality=madrid, change=PinChange(True, TOLEDO))
 
 
-@pytest.mark.parametrize("source", [PIN, UNKNOWN])
-async def test_editing_the_text_keeps_the_point_and_its_origin(
-    db: AsyncSession, make: Make, source: str
-) -> None:
+async def test_editing_the_text_keeps_the_pin(db: AsyncSession, make: Make) -> None:
     madrid = await town(db, make, MADRID)
     ad = await make.listing(None, location_scope="local", location_id=madrid.id, geog=geog(NEAR_MADRID))
-    ad.point_source = source
+    ad.point_source = PIN
     placed = await place(db, listing=ad, chosen=madrid, municipality=madrid, change=KEEP)
-    assert placed.source == source
+    assert placed.source == PIN
     assert same(coords(placed.geog), NEAR_MADRID)
+
+
+async def test_an_old_unconfirmed_point_becomes_the_chosen_places(db: AsyncSession, make: Make) -> None:
+    # the ad only remembers its municipality: another village of it must not keep the old spot
+    madrid = await town(db, make, MADRID)
+    village = Location(
+        level="localidad",
+        slug=f"localidad-test-{make._next()}",
+        names=everywhere("Village"),
+        parent_id=madrid.id,
+        geog=geog(NEAR_MADRID),
+    )
+    db.add(village)
+    await db.flush()
+    ad = await make.listing(None, location_scope="local", location_id=madrid.id, geog=geog(MADRID))
+    ad.point_source = UNKNOWN
+    placed = await place(db, listing=ad, chosen=village, municipality=madrid, change=KEEP)
+    assert placed.source == TOWN
+    assert same(coords(placed.geog), NEAR_MADRID)
+
+
+async def test_strangers_see_a_pin_or_only_the_municipality(db: AsyncSession, make: Make) -> None:
+    madrid = await town(db, make, MADRID)
+    ad = await make.listing(None, location_scope="local", location_id=madrid.id, geog=geog(NEAR_MADRID))
+    for source, seen in ((UNKNOWN, MADRID), (TOWN, MADRID), (PIN, NEAR_MADRID)):
+        ad.point_source = source
+        await db.flush()
+        assert same(await public_point(db, ad), seen)
 
 
 async def test_another_town_or_a_dropped_pin_goes_back_to_the_town_point(

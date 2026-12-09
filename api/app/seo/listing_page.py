@@ -23,6 +23,7 @@ from app.services import photos as photo_files
 from app.services import questions, reviews
 from app.services.attributes import attribute_definitions
 from app.services.listing_contact import can_chat, contact_ways, listing_action
+from app.services.listing_point import public_point
 from app.services.listings import public_cards
 
 SIMILAR = 6
@@ -129,11 +130,9 @@ async def build_listing_detail(session: AsyncSession, listing: Listing, lang: st
         if municipio and municipio.parent_id:
             p = await session.get(Location, municipio.parent_id)
             province = PlaceRef(slug=p.slug, level=p.level, name=tr(p.names, lang))
-    if listing.geog is not None:
-        geom = func.ST_GeomFromWKB(func.ST_AsBinary(Listing.geog))
-        lat, lon = (
-            await session.execute(select(func.ST_Y(geom), func.ST_X(geom)).where(Listing.id == listing.id))
-        ).one()
+    shown = await public_point(session, listing)
+    if shown is not None:
+        lat, lon = shown.lat, shown.lon
 
     similar = await public_cards(session, await similar_listings(session, listing), lang)
 

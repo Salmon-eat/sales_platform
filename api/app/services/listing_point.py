@@ -71,9 +71,10 @@ async def place(
     if change.given and change.pin is not None:
         await _check_near(session, change.pin, municipality or chosen)
         return Placement(as_geog(change.pin), PIN)
-    if not change.given and same_town and listing.point_source in (PIN, UNKNOWN):
-        # an edit of the text leaves the pin, and an old point nobody confirmed, as they are
-        return Placement(listing.geog, listing.point_source)
+    if not change.given and same_town and listing.point_source == PIN:
+        # an edit of the text leaves the pin; an old point nobody confirmed becomes the chosen place's
+        # own (the ad keeps only the municipality, so a village change could not be noticed otherwise)
+        return Placement(listing.geog, PIN)
     return Placement(await _town_point(session, chosen), TOWN)
 
 
@@ -100,6 +101,15 @@ async def _check_near(session: AsyncSession, pin: PointIn, town: Location) -> No
     # a town without a point of its own cannot be checked; the pin is the only place the ad has then
     if near is False:
         raise PinTooFar()
+
+
+async def public_point(session: AsyncSession, listing: Listing) -> PointIn | None:
+    """Where a stranger may see the ad: its published pin, else only its municipality."""
+    if listing.point_source == PIN:
+        return await point_of(session, Listing.geog, Listing.id == listing.id)
+    if listing.location_id is None:
+        return None
+    return await point_of(session, Location.geog, Location.id == listing.location_id)
 
 
 def published_pin(listing: Listing, point: PointIn | None) -> PointIn | None:
