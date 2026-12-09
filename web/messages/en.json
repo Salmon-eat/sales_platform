@@ -423,7 +423,7 @@
       "employer": "Company",
       "posted": "Date posted"
     },
-    "posted_1d": "Today",
+    "posted_1d": "Last 24 hours",
     "posted_7d": "Last 7 days",
     "posted_15d": "Last 15 days",
     "posted_30d": "Last 30 days",

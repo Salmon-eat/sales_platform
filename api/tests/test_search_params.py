@@ -143,3 +143,6 @@ def test_drivers_search_periods_radius_and_distance() -> None:
     assert canonical_query(f) == "posted=15d&radius=200&sort=distance"
     f = parse_filters({"posted": ["2d"], "radius": ["150"]}, radius_allowed=True)
     assert canonical_query(f) == ""
+    # no town to measure from: "nearest" is dropped, the default order comes back
+    f = parse_filters({"q": ["chofer"], "sort": ["distance"]})
+    assert canonical_query(f) == "q=chofer" and f.effective_sort == "relevance"

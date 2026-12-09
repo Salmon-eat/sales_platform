@@ -287,6 +287,8 @@ export async function FiltersPanel({ data, pairs, state, link, uiKey }: Props) {
   );
 
   const blockSpec = sectionUi(uiKey ?? state.section.key).filterBlocks;
+  // a category page (the drivers) is its category: clearing keeps it
+  const onCategoryPage = Boolean(uiKey && uiKey !== state.section.key);
   if (blockSpec) {
     const tAll = await getTranslations();
     const listed = new Set(blockSpec.flatMap((b) => [b.key, ...(b.keys ?? [])]));
@@ -318,7 +320,7 @@ export async function FiltersPanel({ data, pairs, state, link, uiKey }: Props) {
         // the block's own name ("Property type") when the section gives one
         const title = block.titleKey ? tAll(block.titleKey as "search.categoriesAds") : t("categoriesAds");
         // on a category page the category is the page itself: the block opens for a kind chosen inside it
-        const chosen = uiKey && uiKey !== state.section.key ? state.profession : selected;
+        const chosen = onCategoryPage ? state.profession : selected;
         return { title, on: Boolean(chosen), node: <div className="facet-group facet-group--check">{categoryList}</div> };
       }
       if (block.key === "more") {
@@ -358,7 +360,7 @@ export async function FiltersPanel({ data, pairs, state, link, uiKey }: Props) {
       <div className="filters filters--blocks">
         <div className="filters-head">
           <h2 className="filters-title">{t("filtersTitle")}</h2>
-          <Link href={link({ sector: null, feature: null, location: null }, q ? [["q", q]] : [])} scroll={false} className="filters-clear">
+          <Link href={link(onCategoryPage ? { profession: null, feature: null, location: null } : { sector: null, feature: null, location: null }, q ? [["q", q]] : [])} scroll={false} className="filters-clear">
             {t("clearFilters")}
           </Link>
         </div>

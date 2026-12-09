@@ -176,6 +176,10 @@ def parse_filters(
     ):
         f.radius = int(vals[0])
     by_attr = attr_sort(vals[0]) if (vals := _values(raw.get("sort"))) else None
+    # "nearest" needs a town to measure from (the same condition as the radius): without one it is dropped,
+    # so the default order (paid ads first, relevance for a text) comes back
+    if vals and vals[0] == "distance" and not radius_allowed:
+        vals = []
     if vals and (vals[0] in SORTS or (by_attr and getattr(specs.get(by_attr[0]), "type", None) == "int")):
         default = "relevance" if f.q else "new"
         f.sort = None if vals[0] == default else vals[0]

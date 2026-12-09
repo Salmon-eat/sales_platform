@@ -169,14 +169,21 @@ export async function ListPage({
   const pageKey = categoryPage ?? state.section.key;
   const headUi = sectionUi(pageKey);
   const tileCategories = categoryPage ? (categories.find((c) => c.slug === state.sector?.slug)?.children ?? []) : categories;
+  const picksKind = Boolean(headUi.headSearch?.selects.some((s) => s.param === "category"));
   const searchBox = (selects: Parameters<typeof SearchBox>[0]["selects"] = [], panel?: Parameters<typeof SearchBox>[0]["panel"]) => (
     <SearchBox
       key={path}
       sectionPaths={sectionPaths}
       sectionKey={state.section.key}
       // the head search picks the category itself, so it starts from the section; a category page
-      // searches inside its category
-      action={link(panel && !categoryPage ? { sector: null, location: null } : { location: null })}
+      // searches inside its category, from the category itself when its search picks the kind (drivers)
+      action={link(
+        panel && !categoryPage
+          ? { sector: null, location: null }
+          : panel && picksKind
+            ? { profession: null, location: null }
+            : { location: null },
+      )}
       keep={canonical.filter(([k]) => k !== "q" && k !== "page")}
       initialQuery={q ?? ""}
       // a word recognised as a profession became a path: the box shows it again
@@ -369,7 +376,10 @@ type CatalogProps = {
 export async function Catalog({ locale, data, canonical, state, path, head, countTitle, rail, uiKey }: CatalogProps) {
   const t = await getTranslations("search");
   const link = makeLinker(locale, state);
-  const chips = activeChips(data, canonical, state, link, t, locale);
+  // a category page (the drivers) is its category: clearing keeps it and only drops what is inside
+  const onCategoryPage = Boolean(uiKey && uiKey !== state.section.key);
+  const cleared = onCategoryPage ? { profession: null, feature: null, location: null } : { sector: null, feature: null, location: null };
+  const chips = activeChips(data, canonical, state, link, t, locale, onCategoryPage);
   // jobs are compared by salary and shown as job cards; everything else by price, with its photo
   const jobs = isJobsSection(state.section.key);
   const Card = jobs ? ListingCard : AdRow;
@@ -422,7 +432,7 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
               </Link>
             ))}
             {chips.length > 1 && (
-              <Link href={link({ sector: null, feature: null, location: null }, q ? [["q", q]] : [])} className="chip chip--reset">
+              <Link href={link(cleared, q ? [["q", q]] : [])} className="chip chip--reset">
                 {t("reset")}
               </Link>
             )}
@@ -577,12 +587,13 @@ function withQueryString(path: string, pairs: Pairs): string {
 
 type Translate = Awaited<ReturnType<typeof getTranslations<"search">>>;
 
-function activeChips(data: SearchResponse, pairs: Pairs, state: ListState, link: Linker, t: Translate, locale: Locale) {
+function activeChips(data: SearchResponse, pairs: Pairs, state: ListState, link: Linker, t: Translate, locale: Locale, onCategoryPage = false) {
   const chips: { key: string; label: string; href: string }[] = [];
   const q = get(pairs, "q");
   if (q) chips.push({ key: "q", label: `«${q}»`, href: link({}, setParam(pairs, "q", null)) });
   if (state.profession) chips.push({ key: "profession", label: state.profession.name, href: link({ profession: null }, pairs) });
-  else if (state.sector) chips.push({ key: "sector", label: state.sector.name, href: link({ sector: null }, pairs) });
+  // on a category page the sector is the page itself, not a filter to take away
+  else if (state.sector && !onCategoryPage) chips.push({ key: "sector", label: state.sector.name, href: link({ sector: null }, pairs) });
   if (state.feature) chips.push({ key: "housing", label: t("housing"), href: link({ feature: null }, pairs) });
   if (data.location) chips.push({ key: "location", label: data.location.name, href: link({ location: null }, setParam(pairs, "radius", null)) });
   for (const key of TIER2_CHIP_KEYS) {
