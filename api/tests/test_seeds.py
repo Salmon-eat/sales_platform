@@ -133,7 +133,9 @@ def test_transport_vacancies_say_which_licence_they_need() -> None:
     jobs = next(s for s in load_seed()["sections"] if s["key"] == "empleo")
     transport = next(c for c in jobs["categories"] if c["slug"]["es"] == "transporte")
     licence = next(a for a in transport["attributes"] if a["key"] == "licence_class")
-    assert [o["value"] for o in licence["options"]] == ["b", "c", "ce", "d"]
+    # the client's ten classes (2026-12-08); the first four are the ones ads already carry
+    values = [o["value"] for o in licence["options"]]
+    assert values == ["b", "be", "c1", "c1e", "c", "ce", "d1", "d1e", "d", "de"]
     assert licence["type"] == "multi_enum"
 
 
@@ -145,3 +147,14 @@ def test_vehicles_carry_their_specs() -> None:
     assert {"van_body", "power_cv", "seats"} <= keys["furgonetas"]
     assert "power_cv" in keys["motos"] and "doors" not in keys["motos"]
     assert not keys["recambios"], "a spare part has no engine"
+
+
+def test_drivers_fields_live_on_the_transport_sector() -> None:
+    """Every speciality of the drivers' search inherits the driver's fields (client spec, 2026-12-08)."""
+    jobs = next(s for s in load_seed()["sections"] if s["key"] == "empleo")
+    transport = next(c for c in jobs["categories"] if c["slug"]["es"] == "transporte")
+    keys = {a["key"] for a in transport["attributes"]}
+    assert {"adr", "cap_95", "route_scope", "route_countries", "weeks_on_off", "crew", "pay_extras"} <= keys
+    for profession in transport["children"]:
+        assert not keys & {a["key"] for a in profession.get("attributes", [])}, profession["slug"]["es"]
+    assert len(transport["children"]) >= 36

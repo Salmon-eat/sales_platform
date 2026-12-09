@@ -274,6 +274,42 @@
                 "uk": "Українською",
                 "ru": "По-украински"
               }
+            },
+            {
+              "value": "ro",
+              "label": {
+                "es": "Rumano",
+                "en": "Romanian",
+                "pt": "Romeno",
+                "fr": "Roumain",
+                "de": "Rumänisch",
+                "uk": "Румунською",
+                "ru": "По-румынски"
+              }
+            },
+            {
+              "value": "pl",
+              "label": {
+                "es": "Polaco",
+                "en": "Polish",
+                "pt": "Polaco",
+                "fr": "Polonais",
+                "de": "Polnisch",
+                "uk": "Польською",
+                "ru": "По-польски"
+              }
+            },
+            {
+              "value": "it",
+              "label": {
+                "es": "Italiano",
+                "en": "Italian",
+                "pt": "Italiano",
+                "fr": "Italien",
+                "de": "Italienisch",
+                "uk": "Італійською",
+                "ru": "По-итальянски"
+              }
             }
           ]
         },
@@ -610,6 +646,66 @@
                 "uk": "Спецодяг",
                 "ru": "Спецодежда"
               }
+            },
+            {
+              "value": "housing_help",
+              "label": {
+                "es": "Ayuda para encontrar vivienda",
+                "en": "Help finding housing",
+                "pt": "Ajuda a encontrar casa",
+                "fr": "Aide pour trouver un logement",
+                "de": "Hilfe bei der Wohnungssuche",
+                "uk": "Допомога з пошуком житла",
+                "ru": "Помощь с поиском жилья"
+              }
+            },
+            {
+              "value": "parking",
+              "label": {
+                "es": "Parking para el coche propio",
+                "en": "Parking for your own car",
+                "pt": "Estacionamento para o carro próprio",
+                "fr": "Parking pour sa voiture",
+                "de": "Parkplatz für das eigene Auto",
+                "uk": "Паркування для свого авто",
+                "ru": "Парковка для своего авто"
+              }
+            },
+            {
+              "value": "training",
+              "label": {
+                "es": "Formación profesional",
+                "en": "Professional training",
+                "pt": "Formação profissional",
+                "fr": "Formation professionnelle",
+                "de": "Weiterbildung",
+                "uk": "Професійне навчання",
+                "ru": "Профессиональное обучение"
+              }
+            },
+            {
+              "value": "admin_help",
+              "label": {
+                "es": "Asistencia administrativa",
+                "en": "Help with paperwork",
+                "pt": "Assistência administrativa",
+                "fr": "Aide administrative",
+                "de": "Hilfe bei Behördengängen",
+                "uk": "Допомога з документами",
+                "ru": "Помощь с документами"
+              }
+            },
+            {
+              "value": "own_language_coordinator",
+              "label": {
+                "es": "Coordinador que habla tu idioma",
+                "en": "A coordinator who speaks your language",
+                "pt": "Coordenador que fala a sua língua",
+                "fr": "Coordinateur qui parle votre langue",
+                "de": "Koordinator, der Ihre Sprache spricht",
+                "uk": "Координатор говорить вашою мовою",
+                "ru": "Координатор говорит на вашем языке"
+              }
             }
           ]
         },
@@ -697,7 +793,6 @@
             {
               "key": "licence_class",
               "type": "multi_enum",
-              "facet_order": 0,
               "label": {
                 "es": "Carné de conducir",
                 "en": "Driving licence",
@@ -718,6 +813,42 @@
                     "de": "B",
                     "uk": "B",
                     "ru": "B"
+                  }
+                },
+                {
+                  "value": "be",
+                  "label": {
+                    "es": "B+E",
+                    "en": "B+E",
+                    "pt": "B+E",
+                    "fr": "B+E",
+                    "de": "B+E",
+                    "uk": "B+E",
+                    "ru": "B+E"
+                  }
+                },
+                {
+                  "value": "c1",
+                  "label": {
+                    "es": "C1",
+                    "en": "C1",
+                    "pt": "C1",
+                    "fr": "C1",
+                    "de": "C1",
+                    "uk": "C1",
+                    "ru": "C1"
+                  }
+                },
+                {
+                  "value": "c1e",
+                  "label": {
+                    "es": "C1+E",
+                    "en": "C1+E",
+                    "pt": "C1+E",
+                    "fr": "C1+E",
+                    "de": "C1+E",
+                    "uk": "C1+E",
+                    "ru": "C1+E"
                   }
                 },
                 {
@@ -745,6 +876,30 @@
                   }
                 },
                 {
+                  "value": "d1",
+                  "label": {
+                    "es": "D1",
+                    "en": "D1",
+                    "pt": "D1",
+                    "fr": "D1",
+                    "de": "D1",
+                    "uk": "D1",
+                    "ru": "D1"
+                  }
+                },
+                {
+                  "value": "d1e",
+                  "label": {
+                    "es": "D1+E",
+                    "en": "D1+E",
+                    "pt": "D1+E",
+                    "fr": "D1+E",
+                    "de": "D1+E",
+                    "uk": "D1+E",
+                    "ru": "D1+E"
+                  }
+                },
+                {
                   "value": "d",
                   "label": {
                     "es": "D",
@@ -755,11 +910,2550 @@
                     "uk": "D",
                     "ru": "D"
                   }
+                },
+                {
+                  "value": "de",
+                  "label": {
+                    "es": "D+E",
+                    "en": "D+E",
+                    "pt": "D+E",
+                    "fr": "D+E",
+                    "de": "D+E",
+                    "uk": "D+E",
+                    "ru": "D+E"
+                  }
+                }
+              ],
+              "facet_order": 0
+            },
+            {
+              "key": "cap_95",
+              "type": "bool",
+              "facet_order": 10,
+              "label": {
+                "es": "CAP (código 95)",
+                "en": "Code 95",
+                "pt": "CAP (código 95)",
+                "fr": "CAP (code 95)",
+                "de": "CAP (Code 95)",
+                "uk": "Код 95",
+                "ru": "Код 95"
+              }
+            },
+            {
+              "key": "adr",
+              "type": "bool",
+              "facet_order": 11,
+              "label": {
+                "es": "ADR (mercancías peligrosas)",
+                "en": "ADR (dangerous goods)",
+                "pt": "ADR (mercadorias perigosas)",
+                "fr": "ADR (matières dangereuses)",
+                "de": "ADR (Gefahrgut)",
+                "uk": "ADR (небезпечні вантажі)",
+                "ru": "ADR (опасные грузы)"
+              }
+            },
+            {
+              "key": "adr_class",
+              "type": "multi_enum",
+              "label": {
+                "es": "Tipo de ADR",
+                "en": "ADR type",
+                "pt": "Tipo de ADR",
+                "fr": "Type d'ADR",
+                "de": "ADR-Art",
+                "uk": "Тип ADR",
+                "ru": "Тип ADR"
+              },
+              "options": [
+                {
+                  "value": "basic",
+                  "label": {
+                    "es": "ADR básico",
+                    "en": "Basic ADR",
+                    "pt": "ADR básico",
+                    "fr": "ADR de base",
+                    "de": "ADR-Basiskurs",
+                    "uk": "Базовий ADR",
+                    "ru": "Базовый ADR"
+                  }
+                },
+                {
+                  "value": "tank",
+                  "label": {
+                    "es": "ADR cisternas",
+                    "en": "ADR tanks",
+                    "pt": "ADR cisternas",
+                    "fr": "ADR citernes",
+                    "de": "ADR Tank",
+                    "uk": "ADR цистерни",
+                    "ru": "ADR цистерны"
+                  }
+                },
+                {
+                  "value": "explosives",
+                  "label": {
+                    "es": "ADR explosivos",
+                    "en": "ADR explosives",
+                    "pt": "ADR explosivos",
+                    "fr": "ADR explosifs",
+                    "de": "ADR Klasse 1 (Explosivstoffe)",
+                    "uk": "ADR вибухові речовини",
+                    "ru": "ADR взрывчатые вещества"
+                  }
+                },
+                {
+                  "value": "radioactive",
+                  "label": {
+                    "es": "ADR radiactivos",
+                    "en": "ADR radioactive",
+                    "pt": "ADR radioativos",
+                    "fr": "ADR radioactifs",
+                    "de": "ADR Klasse 7 (radioaktiv)",
+                    "uk": "ADR радіоактивні речовини",
+                    "ru": "ADR радиоактивные вещества"
+                  }
+                }
+              ],
+              "facet_order": 12
+            },
+            {
+              "key": "tacho_card",
+              "type": "bool",
+              "label": {
+                "es": "Tarjeta de tacógrafo",
+                "en": "Tachograph card",
+                "pt": "Cartão de tacógrafo",
+                "fr": "Carte conducteur (chronotachygraphe)",
+                "de": "Fahrerkarte (Tachograf)",
+                "uk": "Картка тахографа",
+                "ru": "Карта тахографа"
+              },
+              "facet_order": 13
+            },
+            {
+              "key": "driver_help",
+              "type": "multi_enum",
+              "label": {
+                "es": "La empresa ayuda con",
+                "en": "The company helps with",
+                "pt": "A empresa ajuda com",
+                "fr": "L'entreprise aide pour",
+                "de": "Die Firma hilft bei",
+                "uk": "Компанія допомагає з",
+                "ru": "Компания помогает с"
+              },
+              "options": [
+                {
+                  "value": "licence_exchange",
+                  "label": {
+                    "es": "Canje del permiso extranjero",
+                    "en": "Exchanging a foreign licence",
+                    "pt": "Troca da carta estrangeira",
+                    "fr": "Échange du permis étranger",
+                    "de": "Umschreibung des ausländischen Führerscheins",
+                    "uk": "Обміном іноземних прав",
+                    "ru": "Обменом иностранных прав"
+                  }
+                },
+                {
+                  "value": "cap_course",
+                  "label": {
+                    "es": "Obtener o renovar el CAP",
+                    "en": "Getting or renewing Code 95",
+                    "pt": "Obter ou renovar o CAP",
+                    "fr": "Obtenir ou renouveler la FIMO/FCO",
+                    "de": "Erwerb oder Verlängerung von Code 95",
+                    "uk": "Отриманням або продовженням коду 95",
+                    "ru": "Получением или продлением кода 95"
+                  }
+                }
+              ],
+              "facet_order": 14
+            },
+            {
+              "key": "route_scope",
+              "type": "enum",
+              "facet_order": 20,
+              "label": {
+                "es": "Rutas",
+                "en": "Routes",
+                "pt": "Rotas",
+                "fr": "Trajets",
+                "de": "Routen",
+                "uk": "Маршрути",
+                "ru": "Маршруты"
+              },
+              "options": [
+                {
+                  "value": "local",
+                  "label": {
+                    "es": "Local",
+                    "en": "Local",
+                    "pt": "Local",
+                    "fr": "Local",
+                    "de": "Lokal",
+                    "uk": "Місцеві",
+                    "ru": "Местные"
+                  }
+                },
+                {
+                  "value": "regional",
+                  "label": {
+                    "es": "Regional",
+                    "en": "Regional",
+                    "pt": "Regional",
+                    "fr": "Régional",
+                    "de": "Regional",
+                    "uk": "Регіональні",
+                    "ru": "Региональные"
+                  }
+                },
+                {
+                  "value": "nacional",
+                  "label": {
+                    "es": "Nacional",
+                    "en": "Domestic",
+                    "pt": "Nacional",
+                    "fr": "National",
+                    "de": "National",
+                    "uk": "По Іспанії",
+                    "ru": "По Испании"
+                  }
+                },
+                {
+                  "value": "internacional",
+                  "label": {
+                    "es": "Internacional",
+                    "en": "International",
+                    "pt": "Internacional",
+                    "fr": "International",
+                    "de": "International",
+                    "uk": "Міжнародні",
+                    "ru": "Международные"
+                  }
+                },
+                {
+                  "value": "mixta",
+                  "label": {
+                    "es": "Nacional e internacional",
+                    "en": "Domestic and international",
+                    "pt": "Nacional e internacional",
+                    "fr": "National et international",
+                    "de": "National und international",
+                    "uk": "По Іспанії та за кордон",
+                    "ru": "По Испании и за границу"
+                  }
                 }
               ]
+            },
+            {
+              "key": "route_type",
+              "type": "enum",
+              "label": {
+                "es": "Tipo de ruta",
+                "en": "Route type",
+                "pt": "Tipo de rota",
+                "fr": "Type de trajet",
+                "de": "Routenart",
+                "uk": "Тип маршруту",
+                "ru": "Тип маршрута"
+              },
+              "options": [
+                {
+                  "value": "fija",
+                  "label": {
+                    "es": "Rutas fijas",
+                    "en": "Fixed routes",
+                    "pt": "Rotas fixas",
+                    "fr": "Trajets fixes",
+                    "de": "Feste Touren",
+                    "uk": "Постійні маршрути",
+                    "ru": "Постоянные маршруты"
+                  }
+                },
+                {
+                  "value": "variable",
+                  "label": {
+                    "es": "Rutas variables",
+                    "en": "Varying routes",
+                    "pt": "Rotas variáveis",
+                    "fr": "Trajets variables",
+                    "de": "Wechselnde Touren",
+                    "uk": "Різні маршрути",
+                    "ru": "Разные маршруты"
+                  }
+                }
+              ],
+              "facet_order": 21
+            },
+            {
+              "key": "route_countries",
+              "type": "multi_enum",
+              "facet_order": 22,
+              "label": {
+                "es": "Países de las rutas",
+                "en": "Route countries",
+                "pt": "Países das rotas",
+                "fr": "Pays desservis",
+                "de": "Länder der Routen",
+                "uk": "Країни рейсів",
+                "ru": "Страны рейсов"
+              },
+              "options": [
+                {
+                  "value": "francia",
+                  "label": {
+                    "es": "Francia",
+                    "en": "France",
+                    "pt": "França",
+                    "fr": "France",
+                    "de": "Frankreich",
+                    "uk": "Франція",
+                    "ru": "Франция"
+                  }
+                },
+                {
+                  "value": "portugal",
+                  "label": {
+                    "es": "Portugal",
+                    "en": "Portugal",
+                    "pt": "Portugal",
+                    "fr": "Portugal",
+                    "de": "Portugal",
+                    "uk": "Португалія",
+                    "ru": "Португалия"
+                  }
+                },
+                {
+                  "value": "italia",
+                  "label": {
+                    "es": "Italia",
+                    "en": "Italy",
+                    "pt": "Itália",
+                    "fr": "Italie",
+                    "de": "Italien",
+                    "uk": "Італія",
+                    "ru": "Италия"
+                  }
+                },
+                {
+                  "value": "alemania",
+                  "label": {
+                    "es": "Alemania",
+                    "en": "Germany",
+                    "pt": "Alemanha",
+                    "fr": "Allemagne",
+                    "de": "Deutschland",
+                    "uk": "Німеччина",
+                    "ru": "Германия"
+                  }
+                },
+                {
+                  "value": "benelux",
+                  "label": {
+                    "es": "Benelux",
+                    "en": "Benelux",
+                    "pt": "Benelux",
+                    "fr": "Benelux",
+                    "de": "Benelux",
+                    "uk": "Бенілюкс",
+                    "ru": "Бенилюкс"
+                  }
+                },
+                {
+                  "value": "suiza",
+                  "label": {
+                    "es": "Suiza",
+                    "en": "Switzerland",
+                    "pt": "Suíça",
+                    "fr": "Suisse",
+                    "de": "Schweiz",
+                    "uk": "Швейцарія",
+                    "ru": "Швейцария"
+                  }
+                },
+                {
+                  "value": "austria",
+                  "label": {
+                    "es": "Austria",
+                    "en": "Austria",
+                    "pt": "Áustria",
+                    "fr": "Autriche",
+                    "de": "Österreich",
+                    "uk": "Австрія",
+                    "ru": "Австрия"
+                  }
+                },
+                {
+                  "value": "polonia",
+                  "label": {
+                    "es": "Polonia",
+                    "en": "Poland",
+                    "pt": "Polónia",
+                    "fr": "Pologne",
+                    "de": "Polen",
+                    "uk": "Польща",
+                    "ru": "Польша"
+                  }
+                },
+                {
+                  "value": "chequia",
+                  "label": {
+                    "es": "Chequia",
+                    "en": "Czechia",
+                    "pt": "Chéquia",
+                    "fr": "Tchéquie",
+                    "de": "Tschechien",
+                    "uk": "Чехія",
+                    "ru": "Чехия"
+                  }
+                },
+                {
+                  "value": "reino-unido",
+                  "label": {
+                    "es": "Reino Unido",
+                    "en": "United Kingdom",
+                    "pt": "Reino Unido",
+                    "fr": "Royaume-Uni",
+                    "de": "Vereinigtes Königreich",
+                    "uk": "Велика Британія",
+                    "ru": "Великобритания"
+                  }
+                },
+                {
+                  "value": "escandinavia",
+                  "label": {
+                    "es": "Escandinavia",
+                    "en": "Scandinavia",
+                    "pt": "Escandinávia",
+                    "fr": "Scandinavie",
+                    "de": "Skandinavien",
+                    "uk": "Скандинавія",
+                    "ru": "Скандинавия"
+                  }
+                },
+                {
+                  "value": "marruecos",
+                  "label": {
+                    "es": "Marruecos",
+                    "en": "Morocco",
+                    "pt": "Marrocos",
+                    "fr": "Maroc",
+                    "de": "Marokko",
+                    "uk": "Марокко",
+                    "ru": "Марокко"
+                  }
+                },
+                {
+                  "value": "espana",
+                  "label": {
+                    "es": "España",
+                    "en": "Spain",
+                    "pt": "Espanha",
+                    "fr": "Espagne",
+                    "de": "Spanien",
+                    "uk": "Іспанія",
+                    "ru": "Испания"
+                  }
+                },
+                {
+                  "value": "belgica",
+                  "label": {
+                    "es": "Bélgica",
+                    "en": "Belgium",
+                    "pt": "Bélgica",
+                    "fr": "Belgique",
+                    "de": "Belgien",
+                    "uk": "Бельгія",
+                    "ru": "Бельгия"
+                  }
+                },
+                {
+                  "value": "paises-bajos",
+                  "label": {
+                    "es": "Países Bajos",
+                    "en": "Netherlands",
+                    "pt": "Países Baixos",
+                    "fr": "Pays-Bas",
+                    "de": "Niederlande",
+                    "uk": "Нідерланди",
+                    "ru": "Нидерланды"
+                  }
+                },
+                {
+                  "value": "luxemburgo",
+                  "label": {
+                    "es": "Luxemburgo",
+                    "en": "Luxembourg",
+                    "pt": "Luxemburgo",
+                    "fr": "Luxembourg",
+                    "de": "Luxemburg",
+                    "uk": "Люксембург",
+                    "ru": "Люксембург"
+                  }
+                },
+                {
+                  "value": "dinamarca",
+                  "label": {
+                    "es": "Dinamarca",
+                    "en": "Denmark",
+                    "pt": "Dinamarca",
+                    "fr": "Danemark",
+                    "de": "Dänemark",
+                    "uk": "Данія",
+                    "ru": "Дания"
+                  }
+                },
+                {
+                  "value": "suecia",
+                  "label": {
+                    "es": "Suecia",
+                    "en": "Sweden",
+                    "pt": "Suécia",
+                    "fr": "Suède",
+                    "de": "Schweden",
+                    "uk": "Швеція",
+                    "ru": "Швеция"
+                  }
+                },
+                {
+                  "value": "noruega",
+                  "label": {
+                    "es": "Noruega",
+                    "en": "Norway",
+                    "pt": "Noruega",
+                    "fr": "Norvège",
+                    "de": "Norwegen",
+                    "uk": "Норвегія",
+                    "ru": "Норвегия"
+                  }
+                },
+                {
+                  "value": "finlandia",
+                  "label": {
+                    "es": "Finlandia",
+                    "en": "Finland",
+                    "pt": "Finlândia",
+                    "fr": "Finlande",
+                    "de": "Finnland",
+                    "uk": "Фінляндія",
+                    "ru": "Финляндия"
+                  }
+                },
+                {
+                  "value": "otros",
+                  "label": {
+                    "es": "Otros países",
+                    "en": "Other countries",
+                    "pt": "Outros países",
+                    "fr": "Autres pays",
+                    "de": "Andere Länder",
+                    "uk": "Інші країни",
+                    "ru": "Другие страны"
+                  }
+                }
+              ]
+            },
+            {
+              "key": "weeks_on_off",
+              "type": "enum",
+              "facet_order": 30,
+              "label": {
+                "es": "Semanas de trabajo / descanso",
+                "en": "Weeks on / off",
+                "pt": "Semanas de trabalho / descanso",
+                "fr": "Semaines de travail / repos",
+                "de": "Wochen Arbeit / Pause",
+                "uk": "Тижні роботи / відпочинку",
+                "ru": "Недели работы / отдыха"
+              },
+              "options": [
+                {
+                  "value": "2-1",
+                  "label": {
+                    "es": "2/1",
+                    "en": "2/1",
+                    "pt": "2/1",
+                    "fr": "2/1",
+                    "de": "2/1",
+                    "uk": "2/1",
+                    "ru": "2/1"
+                  }
+                },
+                {
+                  "value": "3-1",
+                  "label": {
+                    "es": "3/1",
+                    "en": "3/1",
+                    "pt": "3/1",
+                    "fr": "3/1",
+                    "de": "3/1",
+                    "uk": "3/1",
+                    "ru": "3/1"
+                  }
+                },
+                {
+                  "value": "4-1",
+                  "label": {
+                    "es": "4/1",
+                    "en": "4/1",
+                    "pt": "4/1",
+                    "fr": "4/1",
+                    "de": "4/1",
+                    "uk": "4/1",
+                    "ru": "4/1"
+                  }
+                },
+                {
+                  "value": "4-2",
+                  "label": {
+                    "es": "4/2",
+                    "en": "4/2",
+                    "pt": "4/2",
+                    "fr": "4/2",
+                    "de": "4/2",
+                    "uk": "4/2",
+                    "ru": "4/2"
+                  }
+                },
+                {
+                  "value": "6-2",
+                  "label": {
+                    "es": "6/2",
+                    "en": "6/2",
+                    "pt": "6/2",
+                    "fr": "6/2",
+                    "de": "6/2",
+                    "uk": "6/2",
+                    "ru": "6/2"
+                  }
+                },
+                {
+                  "value": "otra",
+                  "label": {
+                    "es": "Otra rotación",
+                    "en": "Another rotation",
+                    "pt": "Outra rotação",
+                    "fr": "Autre rotation",
+                    "de": "Andere Rotation",
+                    "uk": "Інша ротація",
+                    "ru": "Другая ротация"
+                  }
+                }
+              ]
+            },
+            {
+              "key": "home_time",
+              "type": "multi_enum",
+              "label": {
+                "es": "Vuelta a casa",
+                "en": "Home time",
+                "pt": "Regresso a casa",
+                "fr": "Retour à la maison",
+                "de": "Heimfahrt",
+                "uk": "Повернення додому",
+                "ru": "Возвращение домой"
+              },
+              "options": [
+                {
+                  "value": "daily",
+                  "label": {
+                    "es": "Cada día",
+                    "en": "Every day",
+                    "pt": "Todos os dias",
+                    "fr": "Chaque jour",
+                    "de": "Täglich",
+                    "uk": "Щодня",
+                    "ru": "Каждый день"
+                  }
+                },
+                {
+                  "value": "weekly",
+                  "label": {
+                    "es": "Cada semana",
+                    "en": "Every week",
+                    "pt": "Todas as semanas",
+                    "fr": "Chaque semaine",
+                    "de": "Wöchentlich",
+                    "uk": "Щотижня",
+                    "ru": "Каждую неделю"
+                  }
+                },
+                {
+                  "value": "weekends",
+                  "label": {
+                    "es": "Fines de semana en casa",
+                    "en": "Weekends at home",
+                    "pt": "Fins de semana em casa",
+                    "fr": "Week-ends à la maison",
+                    "de": "Wochenenden zu Hause",
+                    "uk": "Вихідні вдома",
+                    "ru": "Выходные дома"
+                  }
+                },
+                {
+                  "value": "rest_24_45",
+                  "label": {
+                    "es": "24 h fuera y 45 h en casa",
+                    "en": "24 h away, 45 h at home",
+                    "pt": "24 h fora e 45 h em casa",
+                    "fr": "24 h dehors, 45 h à la maison",
+                    "de": "24 h unterwegs, 45 h zu Hause",
+                    "uk": "24 год у рейсі, 45 год удома",
+                    "ru": "24 ч в рейсе, 45 ч дома"
+                  }
+                }
+              ],
+              "facet_order": 31
+            },
+            {
+              "key": "shift",
+              "type": "multi_enum",
+              "label": {
+                "es": "Turno",
+                "en": "Shift",
+                "pt": "Turno",
+                "fr": "Horaire",
+                "de": "Schicht",
+                "uk": "Зміна",
+                "ru": "Смена"
+              },
+              "options": [
+                {
+                  "value": "day",
+                  "label": {
+                    "es": "Diurno",
+                    "en": "Day",
+                    "pt": "Diurno",
+                    "fr": "Jour",
+                    "de": "Tagschicht",
+                    "uk": "Денна",
+                    "ru": "Дневная"
+                  }
+                },
+                {
+                  "value": "night",
+                  "label": {
+                    "es": "Nocturno",
+                    "en": "Night",
+                    "pt": "Noturno",
+                    "fr": "Nuit",
+                    "de": "Nachtschicht",
+                    "uk": "Нічна",
+                    "ru": "Ночная"
+                  }
+                },
+                {
+                  "value": "rotating",
+                  "label": {
+                    "es": "Rotativo",
+                    "en": "Rotating",
+                    "pt": "Rotativo",
+                    "fr": "Tournant",
+                    "de": "Wechselschicht",
+                    "uk": "Змінна",
+                    "ru": "Сменная"
+                  }
+                }
+              ],
+              "facet_order": 32
+            },
+            {
+              "key": "salary_basis",
+              "type": "enum",
+              "label": {
+                "es": "El salario indicado es",
+                "en": "The salary shown is",
+                "pt": "O salário indicado é",
+                "fr": "Le salaire indiqué est",
+                "de": "Das angegebene Gehalt ist",
+                "uk": "Вказана зарплата",
+                "ru": "Указанная зарплата"
+              },
+              "options": [
+                {
+                  "value": "gross",
+                  "label": {
+                    "es": "Bruto",
+                    "en": "Gross",
+                    "pt": "Bruto",
+                    "fr": "Brut",
+                    "de": "Brutto",
+                    "uk": "Брутто (до податків)",
+                    "ru": "Брутто (до налогов)"
+                  }
+                },
+                {
+                  "value": "net",
+                  "label": {
+                    "es": "Neto orientativo",
+                    "en": "Approximate net",
+                    "pt": "Líquido aproximado",
+                    "fr": "Net indicatif",
+                    "de": "Ungefähr netto",
+                    "uk": "Орієнтовно нетто",
+                    "ru": "Ориентировочно нетто"
+                  }
+                }
+              ],
+              "facet_order": 40
+            },
+            {
+              "key": "pay_scheme",
+              "type": "multi_enum",
+              "label": {
+                "es": "Forma de pago",
+                "en": "Pay scheme",
+                "pt": "Forma de pagamento",
+                "fr": "Mode de rémunération",
+                "de": "Bezahlung",
+                "uk": "Як рахують оплату",
+                "ru": "Как считают оплату"
+              },
+              "options": [
+                {
+                  "value": "guaranteed",
+                  "label": {
+                    "es": "Salario mínimo garantizado",
+                    "en": "Guaranteed minimum",
+                    "pt": "Salário mínimo garantido",
+                    "fr": "Minimum garanti",
+                    "de": "Garantiertes Mindestgehalt",
+                    "uk": "Гарантований мінімум",
+                    "ru": "Гарантированный минимум"
+                  }
+                },
+                {
+                  "value": "per_km",
+                  "label": {
+                    "es": "Por kilómetro",
+                    "en": "Per kilometre",
+                    "pt": "Por quilómetro",
+                    "fr": "Au kilomètre",
+                    "de": "Pro Kilometer",
+                    "uk": "За кілометр",
+                    "ru": "За километр"
+                  }
+                },
+                {
+                  "value": "per_trip",
+                  "label": {
+                    "es": "Por viaje",
+                    "en": "Per trip",
+                    "pt": "Por viagem",
+                    "fr": "Au voyage",
+                    "de": "Pro Fahrt",
+                    "uk": "За рейс",
+                    "ru": "За рейс"
+                  }
+                },
+                {
+                  "value": "per_day",
+                  "label": {
+                    "es": "Por jornada",
+                    "en": "Per day",
+                    "pt": "Por jornada",
+                    "fr": "À la journée",
+                    "de": "Pro Tag",
+                    "uk": "За день",
+                    "ru": "За день"
+                  }
+                }
+              ],
+              "facet_order": 41
+            },
+            {
+              "key": "allowances",
+              "type": "enum",
+              "label": {
+                "es": "Dietas",
+                "en": "Daily allowances",
+                "pt": "Ajudas de custo",
+                "fr": "Indemnités de déplacement",
+                "de": "Spesen",
+                "uk": "Добові",
+                "ru": "Суточные"
+              },
+              "options": [
+                {
+                  "value": "included",
+                  "label": {
+                    "es": "Incluidas en el salario",
+                    "en": "Included in the salary",
+                    "pt": "Incluídas no salário",
+                    "fr": "Comprises dans le salaire",
+                    "de": "Im Gehalt enthalten",
+                    "uk": "Входять у зарплату",
+                    "ru": "Входят в зарплату"
+                  }
+                },
+                {
+                  "value": "extra",
+                  "label": {
+                    "es": "Aparte del salario",
+                    "en": "On top of the salary",
+                    "pt": "Além do salário",
+                    "fr": "En plus du salaire",
+                    "de": "Zusätzlich zum Gehalt",
+                    "uk": "Окремо від зарплати",
+                    "ru": "Отдельно от зарплаты"
+                  }
+                }
+              ],
+              "facet_order": 42
+            },
+            {
+              "key": "pay_extras",
+              "type": "multi_enum",
+              "label": {
+                "es": "Complementos",
+                "en": "Extra pay",
+                "pt": "Complementos",
+                "fr": "Primes",
+                "de": "Zulagen",
+                "uk": "Доплати",
+                "ru": "Доплаты"
+              },
+              "options": [
+                {
+                  "value": "night",
+                  "label": {
+                    "es": "Nocturnidad",
+                    "en": "Night work",
+                    "pt": "Trabalho noturno",
+                    "fr": "Travail de nuit",
+                    "de": "Nachtzuschlag",
+                    "uk": "Нічні",
+                    "ru": "Ночные"
+                  }
+                },
+                {
+                  "value": "weekend",
+                  "label": {
+                    "es": "Fines de semana",
+                    "en": "Weekends",
+                    "pt": "Fins de semana",
+                    "fr": "Week-ends",
+                    "de": "Wochenenden",
+                    "uk": "Вихідні",
+                    "ru": "Выходные"
+                  }
+                },
+                {
+                  "value": "holiday",
+                  "label": {
+                    "es": "Festivos",
+                    "en": "Public holidays",
+                    "pt": "Feriados",
+                    "fr": "Jours fériés",
+                    "de": "Feiertage",
+                    "uk": "Святкові дні",
+                    "ru": "Праздничные дни"
+                  }
+                },
+                {
+                  "value": "overtime",
+                  "label": {
+                    "es": "Horas extra",
+                    "en": "Overtime",
+                    "pt": "Horas extra",
+                    "fr": "Heures supplémentaires",
+                    "de": "Überstunden",
+                    "uk": "Понаднормові",
+                    "ru": "Сверхурочные"
+                  }
+                },
+                {
+                  "value": "international",
+                  "label": {
+                    "es": "Salida internacional",
+                    "en": "International trips",
+                    "pt": "Viagens internacionais",
+                    "fr": "Déplacements internationaux",
+                    "de": "Auslandsfahrten",
+                    "uk": "Закордонні рейси",
+                    "ru": "Заграничные рейсы"
+                  }
+                },
+                {
+                  "value": "cabotage",
+                  "label": {
+                    "es": "Cabotaje",
+                    "en": "Cabotage",
+                    "pt": "Cabotagem",
+                    "fr": "Cabotage",
+                    "de": "Kabotage",
+                    "uk": "Каботаж",
+                    "ru": "Каботаж"
+                  }
+                },
+                {
+                  "value": "loading",
+                  "label": {
+                    "es": "Carga y descarga",
+                    "en": "Loading and unloading",
+                    "pt": "Carga e descarga",
+                    "fr": "Chargement et déchargement",
+                    "de": "Be- und Entladen",
+                    "uk": "Завантаження й розвантаження",
+                    "ru": "Погрузка и разгрузка"
+                  }
+                },
+                {
+                  "value": "reloading",
+                  "label": {
+                    "es": "Modificación de carga",
+                    "en": "Load changes",
+                    "pt": "Alteração de carga",
+                    "fr": "Modification de chargement",
+                    "de": "Umladen",
+                    "uk": "Зміна вантажу",
+                    "ru": "Смена груза"
+                  }
+                },
+                {
+                  "value": "bonus",
+                  "label": {
+                    "es": "Bonificaciones y productividad",
+                    "en": "Bonuses",
+                    "pt": "Prémios de produtividade",
+                    "fr": "Primes de rendement",
+                    "de": "Prämien",
+                    "uk": "Премії",
+                    "ru": "Премии"
+                  }
+                }
+              ],
+              "facet_order": 43
+            },
+            {
+              "key": "hiring",
+              "type": "multi_enum",
+              "label": {
+                "es": "Contratación",
+                "en": "Hiring",
+                "pt": "Contratação",
+                "fr": "Embauche",
+                "de": "Einstellung",
+                "uk": "Працевлаштування",
+                "ru": "Трудоустройство"
+              },
+              "options": [
+                {
+                  "value": "direct",
+                  "label": {
+                    "es": "Contratación directa",
+                    "en": "Direct hire",
+                    "pt": "Contratação direta",
+                    "fr": "Embauche directe",
+                    "de": "Direkte Anstellung",
+                    "uk": "Напряму в компанію",
+                    "ru": "Напрямую в компанию"
+                  }
+                },
+                {
+                  "value": "immediate",
+                  "label": {
+                    "es": "Incorporación inmediata",
+                    "en": "Immediate start",
+                    "pt": "Início imediato",
+                    "fr": "Embauche immédiate",
+                    "de": "Sofortiger Start",
+                    "uk": "Вихід одразу",
+                    "ru": "Выход сразу"
+                  }
+                },
+                {
+                  "value": "negotiable",
+                  "label": {
+                    "es": "Incorporación negociable",
+                    "en": "Start date to agree",
+                    "pt": "Início a combinar",
+                    "fr": "Date de début à convenir",
+                    "de": "Start nach Absprache",
+                    "uk": "Дата виходу за домовленістю",
+                    "ru": "Дата выхода по договорённости"
+                  }
+                }
+              ],
+              "facet_order": 50
+            },
+            {
+              "key": "experience_years",
+              "type": "enum",
+              "label": {
+                "es": "Experiencia",
+                "en": "Experience",
+                "pt": "Experiência",
+                "fr": "Expérience",
+                "de": "Erfahrung",
+                "uk": "Досвід",
+                "ru": "Опыт"
+              },
+              "options": [
+                {
+                  "value": "training",
+                  "label": {
+                    "es": "Formación a cargo de la empresa",
+                    "en": "Training by the company",
+                    "pt": "Formação pela empresa",
+                    "fr": "Formation par l'entreprise",
+                    "de": "Einarbeitung durch die Firma",
+                    "uk": "Навчання від компанії",
+                    "ru": "Обучение от компании"
+                  }
+                },
+                {
+                  "value": "lt1",
+                  "label": {
+                    "es": "Menos de un año",
+                    "en": "Under a year",
+                    "pt": "Menos de um ano",
+                    "fr": "Moins d'un an",
+                    "de": "Unter einem Jahr",
+                    "uk": "Менше року",
+                    "ru": "Меньше года"
+                  }
+                },
+                {
+                  "value": "1-3",
+                  "label": {
+                    "es": "De 1 a 3 años",
+                    "en": "1 to 3 years",
+                    "pt": "De 1 a 3 anos",
+                    "fr": "De 1 à 3 ans",
+                    "de": "1 bis 3 Jahre",
+                    "uk": "1–3 роки",
+                    "ru": "1–3 года"
+                  }
+                },
+                {
+                  "value": "3-5",
+                  "label": {
+                    "es": "De 3 a 5 años",
+                    "en": "3 to 5 years",
+                    "pt": "De 3 a 5 anos",
+                    "fr": "De 3 à 5 ans",
+                    "de": "3 bis 5 Jahre",
+                    "uk": "3–5 років",
+                    "ru": "3–5 лет"
+                  }
+                },
+                {
+                  "value": "gt5",
+                  "label": {
+                    "es": "Más de 5 años",
+                    "en": "Over 5 years",
+                    "pt": "Mais de 5 anos",
+                    "fr": "Plus de 5 ans",
+                    "de": "Über 5 Jahre",
+                    "uk": "Понад 5 років",
+                    "ru": "Больше 5 лет"
+                  }
+                }
+              ],
+              "facet_order": 60
+            },
+            {
+              "key": "experience_intl",
+              "type": "bool",
+              "label": {
+                "es": "Experiencia internacional",
+                "en": "International experience",
+                "pt": "Experiência internacional",
+                "fr": "Expérience internationale",
+                "de": "Auslandserfahrung",
+                "uk": "Досвід міжнародних рейсів",
+                "ru": "Опыт международных рейсов"
+              },
+              "facet_order": 61
+            },
+            {
+              "key": "crew",
+              "type": "multi_enum",
+              "label": {
+                "es": "Tripulación",
+                "en": "Crew",
+                "pt": "Tripulação",
+                "fr": "Équipage",
+                "de": "Besatzung",
+                "uk": "Екіпаж",
+                "ru": "Экипаж"
+              },
+              "options": [
+                {
+                  "value": "single",
+                  "label": {
+                    "es": "Conductor individual",
+                    "en": "Single driver",
+                    "pt": "Motorista individual",
+                    "fr": "Conducteur seul",
+                    "de": "Einzelfahrer",
+                    "uk": "Один водій",
+                    "ru": "Один водитель"
+                  }
+                },
+                {
+                  "value": "double",
+                  "label": {
+                    "es": "Doble tripulación",
+                    "en": "Double crew",
+                    "pt": "Tripulação dupla",
+                    "fr": "Double équipage",
+                    "de": "Doppelbesatzung",
+                    "uk": "Подвійний екіпаж",
+                    "ru": "Двойной экипаж"
+                  }
+                },
+                {
+                  "value": "couple",
+                  "label": {
+                    "es": "Pareja de conductores",
+                    "en": "Driver couple",
+                    "pt": "Casal de motoristas",
+                    "fr": "Couple de conducteurs",
+                    "de": "Fahrerpaar",
+                    "uk": "Пара водіїв",
+                    "ru": "Пара водителей"
+                  }
+                },
+                {
+                  "value": "with_instructor",
+                  "label": {
+                    "es": "Con instructor",
+                    "en": "With an instructor",
+                    "pt": "Com instrutor",
+                    "fr": "Avec un formateur",
+                    "de": "Mit Ausbilder",
+                    "uk": "З інструктором",
+                    "ru": "С инструктором"
+                  }
+                },
+                {
+                  "value": "trains_others",
+                  "label": {
+                    "es": "Forma a otro conductor",
+                    "en": "Trains another driver",
+                    "pt": "Forma outro motorista",
+                    "fr": "Forme un autre conducteur",
+                    "de": "Bildet einen Fahrer aus",
+                    "uk": "Навчає іншого водія",
+                    "ru": "Обучает другого водителя"
+                  }
+                }
+              ],
+              "facet_order": 70
+            },
+            {
+              "key": "truck_brand",
+              "type": "multi_enum",
+              "label": {
+                "es": "Marca del vehículo",
+                "en": "Vehicle make",
+                "pt": "Marca do veículo",
+                "fr": "Marque du véhicule",
+                "de": "Fahrzeugmarke",
+                "uk": "Марка авто",
+                "ru": "Марка авто"
+              },
+              "options": [
+                {
+                  "value": "mercedes",
+                  "label": {
+                    "es": "Mercedes-Benz",
+                    "en": "Mercedes-Benz",
+                    "pt": "Mercedes-Benz",
+                    "fr": "Mercedes-Benz",
+                    "de": "Mercedes-Benz",
+                    "uk": "Mercedes-Benz",
+                    "ru": "Mercedes-Benz"
+                  }
+                },
+                {
+                  "value": "volvo",
+                  "label": {
+                    "es": "Volvo",
+                    "en": "Volvo",
+                    "pt": "Volvo",
+                    "fr": "Volvo",
+                    "de": "Volvo",
+                    "uk": "Volvo",
+                    "ru": "Volvo"
+                  }
+                },
+                {
+                  "value": "scania",
+                  "label": {
+                    "es": "Scania",
+                    "en": "Scania",
+                    "pt": "Scania",
+                    "fr": "Scania",
+                    "de": "Scania",
+                    "uk": "Scania",
+                    "ru": "Scania"
+                  }
+                },
+                {
+                  "value": "daf",
+                  "label": {
+                    "es": "DAF",
+                    "en": "DAF",
+                    "pt": "DAF",
+                    "fr": "DAF",
+                    "de": "DAF",
+                    "uk": "DAF",
+                    "ru": "DAF"
+                  }
+                },
+                {
+                  "value": "man",
+                  "label": {
+                    "es": "MAN",
+                    "en": "MAN",
+                    "pt": "MAN",
+                    "fr": "MAN",
+                    "de": "MAN",
+                    "uk": "MAN",
+                    "ru": "MAN"
+                  }
+                },
+                {
+                  "value": "renault",
+                  "label": {
+                    "es": "Renault Trucks",
+                    "en": "Renault Trucks",
+                    "pt": "Renault Trucks",
+                    "fr": "Renault Trucks",
+                    "de": "Renault Trucks",
+                    "uk": "Renault Trucks",
+                    "ru": "Renault Trucks"
+                  }
+                },
+                {
+                  "value": "iveco",
+                  "label": {
+                    "es": "IVECO",
+                    "en": "IVECO",
+                    "pt": "IVECO",
+                    "fr": "IVECO",
+                    "de": "IVECO",
+                    "uk": "IVECO",
+                    "ru": "IVECO"
+                  }
+                },
+                {
+                  "value": "ford",
+                  "label": {
+                    "es": "Ford Trucks",
+                    "en": "Ford Trucks",
+                    "pt": "Ford Trucks",
+                    "fr": "Ford Trucks",
+                    "de": "Ford Trucks",
+                    "uk": "Ford Trucks",
+                    "ru": "Ford Trucks"
+                  }
+                },
+                {
+                  "value": "other",
+                  "label": {
+                    "es": "Otras marcas",
+                    "en": "Other makes",
+                    "pt": "Outras marcas",
+                    "fr": "Autres marques",
+                    "de": "Andere Marken",
+                    "uk": "Інші марки",
+                    "ru": "Другие марки"
+                  }
+                }
+              ],
+              "facet_order": 80
+            },
+            {
+              "key": "cabin",
+              "type": "enum",
+              "label": {
+                "es": "Cabina",
+                "en": "Cab",
+                "pt": "Cabine",
+                "fr": "Cabine",
+                "de": "Fahrerhaus",
+                "uk": "Кабіна",
+                "ru": "Кабина"
+              },
+              "options": [
+                {
+                  "value": "high",
+                  "label": {
+                    "es": "Alta",
+                    "en": "High",
+                    "pt": "Alta",
+                    "fr": "Haute",
+                    "de": "Hoch",
+                    "uk": "Висока",
+                    "ru": "Высокая"
+                  }
+                },
+                {
+                  "value": "standard",
+                  "label": {
+                    "es": "Estándar",
+                    "en": "Standard",
+                    "pt": "Normal",
+                    "fr": "Standard",
+                    "de": "Standard",
+                    "uk": "Стандартна",
+                    "ru": "Стандартная"
+                  }
+                },
+                {
+                  "value": "low",
+                  "label": {
+                    "es": "Baja",
+                    "en": "Low",
+                    "pt": "Baixa",
+                    "fr": "Basse",
+                    "de": "Niedrig",
+                    "uk": "Низька",
+                    "ru": "Низкая"
+                  }
+                }
+              ],
+              "facet_order": 81
+            },
+            {
+              "key": "truck_use",
+              "type": "enum",
+              "label": {
+                "es": "Camión",
+                "en": "Truck",
+                "pt": "Camião",
+                "fr": "Camion",
+                "de": "Lkw",
+                "uk": "Вантажівка",
+                "ru": "Грузовик"
+              },
+              "options": [
+                {
+                  "value": "assigned",
+                  "label": {
+                    "es": "Asignado (siempre el mismo)",
+                    "en": "Assigned (always the same)",
+                    "pt": "Atribuído (sempre o mesmo)",
+                    "fr": "Attitré (toujours le même)",
+                    "de": "Fest zugeteilt",
+                    "uk": "Закріплена за водієм",
+                    "ru": "Закреплён за водителем"
+                  }
+                },
+                {
+                  "value": "shared",
+                  "label": {
+                    "es": "Compartido",
+                    "en": "Shared",
+                    "pt": "Partilhado",
+                    "fr": "Partagé",
+                    "de": "Geteilt",
+                    "uk": "Спільна",
+                    "ru": "Общий"
+                  }
+                }
+              ],
+              "facet_order": 82
+            },
+            {
+              "key": "truck_gearbox",
+              "type": "enum",
+              "label": {
+                "es": "Cambio",
+                "en": "Gearbox",
+                "pt": "Caixa de velocidades",
+                "fr": "Boîte de vitesses",
+                "de": "Getriebe",
+                "uk": "Коробка передач",
+                "ru": "Коробка передач"
+              },
+              "options": [
+                {
+                  "value": "automatic",
+                  "label": {
+                    "es": "Automático",
+                    "en": "Automatic",
+                    "pt": "Automática",
+                    "fr": "Automatique",
+                    "de": "Automatik",
+                    "uk": "Автомат",
+                    "ru": "Автомат"
+                  }
+                },
+                {
+                  "value": "manual",
+                  "label": {
+                    "es": "Manual",
+                    "en": "Manual",
+                    "pt": "Manual",
+                    "fr": "Manuelle",
+                    "de": "Schaltgetriebe",
+                    "uk": "Механіка",
+                    "ru": "Механика"
+                  }
+                }
+              ],
+              "facet_order": 83
+            },
+            {
+              "key": "truck_age",
+              "type": "enum",
+              "label": {
+                "es": "Antigüedad del vehículo",
+                "en": "Vehicle age",
+                "pt": "Idade do veículo",
+                "fr": "Âge du véhicule",
+                "de": "Fahrzeugalter",
+                "uk": "Вік авто",
+                "ru": "Возраст авто"
+              },
+              "options": [
+                {
+                  "value": "new",
+                  "label": {
+                    "es": "Nuevo",
+                    "en": "New",
+                    "pt": "Novo",
+                    "fr": "Neuf",
+                    "de": "Neu",
+                    "uk": "Нове",
+                    "ru": "Новое"
+                  }
+                },
+                {
+                  "value": "upto3",
+                  "label": {
+                    "es": "Hasta 3 años",
+                    "en": "Up to 3 years",
+                    "pt": "Até 3 anos",
+                    "fr": "Jusqu'à 3 ans",
+                    "de": "Bis 3 Jahre",
+                    "uk": "До 3 років",
+                    "ru": "До 3 лет"
+                  }
+                },
+                {
+                  "value": "upto5",
+                  "label": {
+                    "es": "Hasta 5 años",
+                    "en": "Up to 5 years",
+                    "pt": "Até 5 anos",
+                    "fr": "Jusqu'à 5 ans",
+                    "de": "Bis 5 Jahre",
+                    "uk": "До 5 років",
+                    "ru": "До 5 лет"
+                  }
+                }
+              ],
+              "facet_order": 84
+            },
+            {
+              "key": "truck_equipment",
+              "type": "multi_enum",
+              "label": {
+                "es": "Equipamiento",
+                "en": "Equipment",
+                "pt": "Equipamento",
+                "fr": "Équipement",
+                "de": "Ausstattung",
+                "uk": "Обладнання",
+                "ru": "Оборудование"
+              },
+              "options": [
+                {
+                  "value": "parking_ac",
+                  "label": {
+                    "es": "Climatización estacionaria",
+                    "en": "Parking air conditioning",
+                    "pt": "Ar condicionado estacionário",
+                    "fr": "Climatisation de parking",
+                    "de": "Standklimaanlage",
+                    "uk": "Автономний кондиціонер",
+                    "ru": "Автономный кондиционер"
+                  }
+                },
+                {
+                  "value": "parking_heater",
+                  "label": {
+                    "es": "Calefacción autónoma",
+                    "en": "Parking heater",
+                    "pt": "Aquecimento autónomo",
+                    "fr": "Chauffage autonome",
+                    "de": "Standheizung",
+                    "uk": "Автономний обігрівач",
+                    "ru": "Автономный отопитель"
+                  }
+                },
+                {
+                  "value": "fridge",
+                  "label": {
+                    "es": "Nevera",
+                    "en": "Fridge",
+                    "pt": "Frigorífico",
+                    "fr": "Réfrigérateur",
+                    "de": "Kühlschrank",
+                    "uk": "Холодильник",
+                    "ru": "Холодильник"
+                  }
+                }
+              ],
+              "facet_order": 85
+            },
+            {
+              "key": "pallets",
+              "type": "enum",
+              "label": {
+                "es": "Intercambio de palés",
+                "en": "Pallet exchange",
+                "pt": "Troca de paletes",
+                "fr": "Échange de palettes",
+                "de": "Palettentausch",
+                "uk": "Обмін палет",
+                "ru": "Обмен паллет"
+              },
+              "options": [
+                {
+                  "value": "yes",
+                  "label": {
+                    "es": "Con intercambio",
+                    "en": "With exchange",
+                    "pt": "Com troca",
+                    "fr": "Avec échange",
+                    "de": "Mit Tausch",
+                    "uk": "З обміном",
+                    "ru": "С обменом"
+                  }
+                },
+                {
+                  "value": "no",
+                  "label": {
+                    "es": "Sin intercambio",
+                    "en": "No exchange",
+                    "pt": "Sem troca",
+                    "fr": "Sans échange",
+                    "de": "Ohne Tausch",
+                    "uk": "Без обміну",
+                    "ru": "Без обмена"
+                  }
+                }
+              ],
+              "facet_order": 86
+            },
+            {
+              "key": "loading",
+              "type": "enum",
+              "label": {
+                "es": "Carga y descarga",
+                "en": "Loading and unloading",
+                "pt": "Carga e descarga",
+                "fr": "Chargement et déchargement",
+                "de": "Be- und Entladen",
+                "uk": "Завантаження й розвантаження",
+                "ru": "Погрузка и разгрузка"
+              },
+              "options": [
+                {
+                  "value": "driver",
+                  "label": {
+                    "es": "La hace el conductor",
+                    "en": "Done by the driver",
+                    "pt": "Feita pelo motorista",
+                    "fr": "Faits par le conducteur",
+                    "de": "Durch den Fahrer",
+                    "uk": "Робить водій",
+                    "ru": "Делает водитель"
+                  }
+                },
+                {
+                  "value": "others",
+                  "label": {
+                    "es": "La hacen terceros",
+                    "en": "Done by others",
+                    "pt": "Feita por terceiros",
+                    "fr": "Faits par des tiers",
+                    "de": "Durch andere",
+                    "uk": "Роблять інші",
+                    "ru": "Делают другие"
+                  }
+                }
+              ],
+              "facet_order": 87
+            },
+            {
+              "key": "employer_kind",
+              "type": "enum",
+              "label": {
+                "es": "Anunciante",
+                "en": "Advertiser",
+                "pt": "Anunciante",
+                "fr": "Annonceur",
+                "de": "Anbieter",
+                "uk": "Хто розмістив",
+                "ru": "Кто разместил"
+              },
+              "options": [
+                {
+                  "value": "direct",
+                  "label": {
+                    "es": "Empleador directo",
+                    "en": "Direct employer",
+                    "pt": "Empregador direto",
+                    "fr": "Employeur direct",
+                    "de": "Direkter Arbeitgeber",
+                    "uk": "Сам роботодавець",
+                    "ru": "Сам работодатель"
+                  }
+                },
+                {
+                  "value": "agency",
+                  "label": {
+                    "es": "Agencia de selección",
+                    "en": "Recruitment agency",
+                    "pt": "Agência de recrutamento",
+                    "fr": "Agence de recrutement",
+                    "de": "Personalagentur",
+                    "uk": "Кадрове агентство",
+                    "ru": "Кадровое агентство"
+                  }
+                }
+              ],
+              "facet_order": 90
             }
           ],
           "children": [
+            {
+              "slug": {
+                "es": "conductor-de-portacoches",
+                "en": "car-transporter-driver",
+                "pt": "motorista-de-porta-automoveis",
+                "fr": "chauffeur-porte-voitures",
+                "de": "autotransporter-fahrer",
+                "uk": "vodii-avtovoza",
+                "ru": "voditel-avtovoza"
+              },
+              "name": {
+                "es": "Conductor de portacoches",
+                "en": "Car transporter driver",
+                "pt": "Motorista de porta-automóveis",
+                "fr": "Chauffeur porte-voitures",
+                "de": "Autotransporter-Fahrer",
+                "uk": "Водій автовоза",
+                "ru": "Водитель автовоза"
+              },
+              "icon": "car-front"
+            },
+            {
+              "slug": {
+                "es": "conductor-de-frigorifico",
+                "en": "refrigerated-truck-driver",
+                "pt": "motorista-de-camiao-frigorifico",
+                "fr": "chauffeur-frigorifique",
+                "de": "kuhl-lkw-fahrer",
+                "uk": "vodii-refryzheratora",
+                "ru": "voditel-refrizheratora"
+              },
+              "name": {
+                "es": "Conductor de frigorífico",
+                "en": "Refrigerated truck driver",
+                "pt": "Motorista de camião frigorífico",
+                "fr": "Chauffeur frigorifique",
+                "de": "Kühl-LKW-Fahrer",
+                "uk": "Водій рефрижератора",
+                "ru": "Водитель рефрижератора"
+              },
+              "icon": "snowflake"
+            },
+            {
+              "slug": {
+                "es": "conductor-de-camion-lona",
+                "en": "curtainsider-driver",
+                "pt": "motorista-de-camiao-de-lona",
+                "fr": "chauffeur-semi-bache",
+                "de": "planen-lkw-fahrer",
+                "uk": "vodii-tentovanoi-vantazhivky",
+                "ru": "voditel-tentovoy-fury"
+              },
+              "name": {
+                "es": "Conductor de camión lona",
+                "en": "Curtainsider driver",
+                "pt": "Motorista de camião de lona",
+                "fr": "Chauffeur semi-bâché",
+                "de": "Planen-LKW-Fahrer",
+                "uk": "Водій тентованої вантажівки",
+                "ru": "Водитель тентовой фуры"
+              },
+              "icon": "container"
+            },
+            {
+              "slug": {
+                "es": "conductor-de-portacontenedores",
+                "en": "container-truck-driver",
+                "pt": "motorista-de-porta-contentores",
+                "fr": "chauffeur-porte-conteneurs",
+                "de": "containerfahrer",
+                "uk": "vodii-konteinerovoza",
+                "ru": "voditel-konteynerovoza"
+              },
+              "name": {
+                "es": "Conductor de portacontenedores",
+                "en": "Container truck driver",
+                "pt": "Motorista de porta-contentores",
+                "fr": "Chauffeur porte-conteneurs",
+                "de": "Containerfahrer",
+                "uk": "Водій контейнеровоза",
+                "ru": "Водитель контейнеровоза"
+              },
+              "icon": "box"
+            },
+            {
+              "slug": {
+                "es": "conductor-camion-rigido",
+                "en": "rigid-truck-driver",
+                "pt": "motorista-de-camiao-rigido",
+                "fr": "chauffeur-porteur",
+                "de": "solo-lkw-fahrer",
+                "uk": "vodii-odynochnoi-vantazhivky",
+                "ru": "voditel-odinochnogo-gruzovika"
+              },
+              "name": {
+                "es": "Conductor de camión rígido",
+                "en": "Rigid truck driver",
+                "pt": "Motorista de camião rígido",
+                "fr": "Chauffeur porteur",
+                "de": "Lkw-Fahrer Solo-Lkw",
+                "uk": "Водій одиночної вантажівки",
+                "ru": "Водитель одиночного грузовика"
+              },
+              "icon": "truck"
+            },
+            {
+              "slug": {
+                "es": "conductor-megacamion",
+                "en": "mega-truck-driver",
+                "pt": "motorista-de-megacamiao",
+                "fr": "chauffeur-mega-camion",
+                "de": "gigaliner-fahrer",
+                "uk": "vodii-mehafury",
+                "ru": "voditel-megafury"
+              },
+              "name": {
+                "es": "Conductor de megacamión y dúo tráiler",
+                "en": "Mega truck and duo trailer driver",
+                "pt": "Motorista de megacamião e duo trailer",
+                "fr": "Chauffeur méga-camion et duo-trailer",
+                "de": "Fahrer Gigaliner und Duo-Trailer",
+                "uk": "Водій мегафури та дуо-трейлера",
+                "ru": "Водитель мегафуры и дуо-трейлера"
+              },
+              "icon": "truck"
+            },
+            {
+              "slug": {
+                "es": "conductor-cisterna-alimentaria",
+                "en": "food-tanker-driver",
+                "pt": "motorista-de-cisterna-alimentar",
+                "fr": "chauffeur-citerne-alimentaire",
+                "de": "lebensmittel-tankwagenfahrer",
+                "uk": "vodii-kharchovoi-tsysterny",
+                "ru": "voditel-pishchevoy-tsisterny"
+              },
+              "name": {
+                "es": "Conductor de cisterna alimentaria",
+                "en": "Food tanker driver",
+                "pt": "Motorista de cisterna alimentar",
+                "fr": "Chauffeur citerne alimentaire",
+                "de": "Lebensmittel-Tankwagenfahrer",
+                "uk": "Водій харчової цистерни",
+                "ru": "Водитель пищевой цистерны"
+              },
+              "icon": "milk"
+            },
+            {
+              "slug": {
+                "es": "conductor-cisterna-quimica",
+                "en": "chemical-tanker-driver",
+                "pt": "motorista-de-cisterna-quimica",
+                "fr": "chauffeur-citerne-chimique",
+                "de": "chemie-tankwagenfahrer",
+                "uk": "vodii-khimichnoi-tsysterny",
+                "ru": "voditel-khimicheskoy-tsisterny"
+              },
+              "name": {
+                "es": "Conductor de cisterna química",
+                "en": "Chemical tanker driver",
+                "pt": "Motorista de cisterna química",
+                "fr": "Chauffeur citerne chimique",
+                "de": "Chemie-Tankwagenfahrer",
+                "uk": "Водій хімічної цистерни",
+                "ru": "Водитель химической цистерны"
+              },
+              "icon": "flask-conical"
+            },
+            {
+              "slug": {
+                "es": "conductor-combustibles",
+                "en": "fuel-tanker-driver",
+                "pt": "motorista-de-combustiveis",
+                "fr": "chauffeur-carburants",
+                "de": "kraftstoff-tankwagenfahrer",
+                "uk": "vodii-benzovoza",
+                "ru": "voditel-benzovoza"
+              },
+              "name": {
+                "es": "Conductor de combustibles",
+                "en": "Fuel tanker driver",
+                "pt": "Motorista de combustíveis",
+                "fr": "Chauffeur carburants",
+                "de": "Kraftstoff-Tankwagenfahrer",
+                "uk": "Водій бензовоза",
+                "ru": "Водитель бензовоза"
+              },
+              "icon": "fuel"
+            },
+            {
+              "slug": {
+                "es": "conductor-transporte-gases",
+                "en": "gas-tanker-driver",
+                "pt": "motorista-de-transporte-de-gases",
+                "fr": "chauffeur-transport-de-gaz",
+                "de": "gastransport-fahrer",
+                "uk": "vodii-hazovoza",
+                "ru": "voditel-gazovoza"
+              },
+              "name": {
+                "es": "Conductor de transporte de gases",
+                "en": "Gas tanker driver",
+                "pt": "Motorista de transporte de gases",
+                "fr": "Chauffeur transport de gaz",
+                "de": "Gastransport-Fahrer",
+                "uk": "Водій газовоза",
+                "ru": "Водитель газовоза"
+              },
+              "icon": "cylinder"
+            },
+            {
+              "slug": {
+                "es": "conductor-cisterna-pulverulenta",
+                "en": "powder-tanker-driver",
+                "pt": "motorista-de-cisterna-pulverulenta",
+                "fr": "chauffeur-citerne-pulverulent",
+                "de": "silo-lkw-fahrer",
+                "uk": "vodii-tsysterny-dlia-poroshkovykh",
+                "ru": "voditel-tsisterny-dlya-poroshkovykh"
+              },
+              "name": {
+                "es": "Conductor de cisterna pulverulenta",
+                "en": "Bulk powder tanker driver",
+                "pt": "Motorista de cisterna pulverulenta",
+                "fr": "Chauffeur citerne pulvérulent",
+                "de": "Silo-Lkw-Fahrer",
+                "uk": "Водій цистерни для порошкових вантажів",
+                "ru": "Водитель цистерны для порошковых грузов"
+              },
+              "icon": "wind"
+            },
+            {
+              "slug": {
+                "es": "conductor-transporte-granel",
+                "en": "bulk-cargo-driver",
+                "pt": "motorista-de-transporte-a-granel",
+                "fr": "chauffeur-vrac",
+                "de": "schuettgutfahrer",
+                "uk": "vodii-navalnykh-vantazhiv",
+                "ru": "voditel-navalochnykh-gruzov"
+              },
+              "name": {
+                "es": "Conductor de transporte a granel",
+                "en": "Bulk cargo driver",
+                "pt": "Motorista de transporte a granel",
+                "fr": "Chauffeur vrac",
+                "de": "Schüttgutfahrer",
+                "uk": "Водій для навалювальних вантажів",
+                "ru": "Водитель для навалочных грузов"
+              },
+              "icon": "wheat"
+            },
+            {
+              "slug": {
+                "es": "conductor-de-cisterna",
+                "en": "tanker-driver",
+                "pt": "motorista-de-cisterna",
+                "fr": "chauffeur-citerne",
+                "de": "tankwagenfahrer",
+                "uk": "vodii-avtotsysterny",
+                "ru": "voditel-avtotsisterny"
+              },
+              "name": {
+                "es": "Conductor de cisterna",
+                "en": "Tanker driver",
+                "pt": "Motorista de cisterna",
+                "fr": "Chauffeur citerne",
+                "de": "Tankwagenfahrer",
+                "uk": "Водій автоцистерни",
+                "ru": "Водитель автоцистерны"
+              },
+              "icon": "droplets"
+            },
+            {
+              "slug": {
+                "es": "conductor-adr-mercancias-peligrosas",
+                "en": "adr-driver-dangerous-goods",
+                "pt": "motorista-adr-mercadorias-perigosas",
+                "fr": "chauffeur-adr-matieres-dangereuses",
+                "de": "gefahrgutfahrer-adr",
+                "uk": "vodii-adr-nebezpechni-vantazhi",
+                "ru": "voditel-adr-opasnye-gruzy"
+              },
+              "name": {
+                "es": "Conductor ADR (mercancías peligrosas)",
+                "en": "ADR driver (dangerous goods)",
+                "pt": "Motorista ADR (mercadorias perigosas)",
+                "fr": "Chauffeur ADR (matières dangereuses)",
+                "de": "Gefahrgutfahrer (ADR)",
+                "uk": "Водій ADR (небезпечні вантажі)",
+                "ru": "Водитель ADR (опасные грузы)"
+              },
+              "icon": "triangle-alert"
+            },
+            {
+              "slug": {
+                "es": "conductor-de-transporte-especial",
+                "en": "abnormal-load-driver",
+                "pt": "motorista-de-transportes-especiais",
+                "fr": "chauffeur-convoi-exceptionnel",
+                "de": "schwertransportfahrer",
+                "uk": "vodii-nehabarytnykh-vantazhiv",
+                "ru": "voditel-negabaritnykh-gruzov"
+              },
+              "name": {
+                "es": "Conductor de transporte especial",
+                "en": "Abnormal load driver",
+                "pt": "Motorista de transportes especiais",
+                "fr": "Chauffeur convoi exceptionnel",
+                "de": "Schwertransportfahrer",
+                "uk": "Водій негабаритних вантажів",
+                "ru": "Водитель негабаритных грузов"
+              },
+              "icon": "weight"
+            },
+            {
+              "slug": {
+                "es": "conductor-animales-vivos",
+                "en": "livestock-driver",
+                "pt": "motorista-de-animais-vivos",
+                "fr": "chauffeur-betaillere",
+                "de": "tiertransport-fahrer",
+                "uk": "vodii-perevezennia-tvaryn",
+                "ru": "voditel-skotovoza"
+              },
+              "name": {
+                "es": "Conductor de animales vivos",
+                "en": "Livestock driver",
+                "pt": "Motorista de animais vivos",
+                "fr": "Chauffeur bétaillère",
+                "de": "Tiertransport-Fahrer",
+                "uk": "Водій для перевезення тварин",
+                "ru": "Водитель скотовоза"
+              },
+              "icon": "paw-print"
+            },
+            {
+              "slug": {
+                "es": "conductor-transporte-forestal",
+                "en": "timber-truck-driver",
+                "pt": "motorista-de-transporte-florestal",
+                "fr": "chauffeur-grumier",
+                "de": "holztransport-fahrer",
+                "uk": "vodii-lisovoza",
+                "ru": "voditel-lesovoza"
+              },
+              "name": {
+                "es": "Conductor de transporte forestal",
+                "en": "Timber truck driver",
+                "pt": "Motorista de transporte florestal",
+                "fr": "Chauffeur grumier",
+                "de": "Holztransport-Fahrer",
+                "uk": "Водій лісовоза",
+                "ru": "Водитель лесовоза"
+              },
+              "icon": "trees"
+            },
+            {
+              "slug": {
+                "es": "conductor-piso-movil",
+                "en": "walking-floor-driver",
+                "pt": "motorista-de-piso-movel",
+                "fr": "chauffeur-fond-mouvant",
+                "de": "schubboden-fahrer",
+                "uk": "vodii-rukhomoi-pidlohy",
+                "ru": "voditel-podvizhnogo-pola"
+              },
+              "name": {
+                "es": "Conductor de piso móvil",
+                "en": "Walking floor trailer driver",
+                "pt": "Motorista de piso móvel",
+                "fr": "Chauffeur fond mouvant",
+                "de": "Schubboden-Fahrer",
+                "uk": "Водій напівпричепа з рухомою підлогою",
+                "ru": "Водитель полуприцепа с подвижным полом"
+              },
+              "icon": "arrow-right-left"
+            },
+            {
+              "slug": {
+                "es": "conductor-plataforma",
+                "en": "flatbed-driver",
+                "pt": "motorista-de-plataforma",
+                "fr": "chauffeur-plateau",
+                "de": "pritschen-lkw-fahrer",
+                "uk": "vodii-platformy",
+                "ru": "voditel-platformy"
+              },
+              "name": {
+                "es": "Conductor de plataforma",
+                "en": "Flatbed driver",
+                "pt": "Motorista de plataforma",
+                "fr": "Chauffeur plateau",
+                "de": "Pritschen-Lkw-Fahrer",
+                "uk": "Водій платформи",
+                "ru": "Водитель платформы"
+              },
+              "icon": "layers"
+            },
+            {
+              "slug": {
+                "es": "conductor-banera-basculante",
+                "en": "tipper-driver",
+                "pt": "motorista-de-basculante",
+                "fr": "chauffeur-benne",
+                "de": "kipper-fahrer",
+                "uk": "vodii-samoskyda",
+                "ru": "voditel-samosvala"
+              },
+              "name": {
+                "es": "Conductor de bañera y basculante",
+                "en": "Tipper driver",
+                "pt": "Motorista de basculante",
+                "fr": "Chauffeur benne",
+                "de": "Kipper-Fahrer",
+                "uk": "Водій самоскида",
+                "ru": "Водитель самосвала"
+              },
+              "icon": "mountain"
+            },
+            {
+              "slug": {
+                "es": "conductor-hormigonera",
+                "en": "concrete-mixer-driver",
+                "pt": "motorista-de-betoneira",
+                "fr": "chauffeur-toupie-beton",
+                "de": "betonmischer-fahrer",
+                "uk": "vodii-betonozmishuvacha",
+                "ru": "voditel-betonomeshalki"
+              },
+              "name": {
+                "es": "Conductor de hormigonera",
+                "en": "Concrete mixer driver",
+                "pt": "Motorista de betoneira",
+                "fr": "Chauffeur toupie béton",
+                "de": "Betonmischer-Fahrer",
+                "uk": "Водій бетонозмішувача",
+                "ru": "Водитель бетономешалки"
+              },
+              "icon": "construction"
+            },
+            {
+              "slug": {
+                "es": "conductor-camion-grua",
+                "en": "crane-truck-driver",
+                "pt": "motorista-de-camiao-grua",
+                "fr": "chauffeur-camion-grue",
+                "de": "kran-lkw-fahrer",
+                "uk": "vodii-manipuliatora",
+                "ru": "voditel-manipulyatora"
+              },
+              "name": {
+                "es": "Conductor de camión grúa",
+                "en": "Crane truck driver",
+                "pt": "Motorista de camião grua",
+                "fr": "Chauffeur camion-grue",
+                "de": "Kran-Lkw-Fahrer",
+                "uk": "Водій маніпулятора",
+                "ru": "Водитель манипулятора"
+              },
+              "icon": "anchor"
+            },
+            {
+              "slug": {
+                "es": "conductor-de-grua",
+                "en": "tow-truck-driver",
+                "pt": "motorista-de-reboque",
+                "fr": "chauffeur-depanneur",
+                "de": "abschleppfahrer",
+                "uk": "vodii-evakuatora",
+                "ru": "voditel-evakuatora"
+              },
+              "name": {
+                "es": "Conductor de grúa",
+                "en": "Tow truck driver",
+                "pt": "Motorista de reboque",
+                "fr": "Chauffeur dépanneur",
+                "de": "Abschleppfahrer",
+                "uk": "Водій евакуатора",
+                "ru": "Водитель эвакуатора"
+              },
+              "icon": "wrench"
+            },
+            {
+              "slug": {
+                "es": "conductor-recogida-residuos",
+                "en": "waste-collection-driver",
+                "pt": "motorista-de-recolha-de-residuos",
+                "fr": "chauffeur-benne-a-ordures",
+                "de": "muellwagenfahrer",
+                "uk": "vodii-smittievoza",
+                "ru": "voditel-musorovoza"
+              },
+              "name": {
+                "es": "Conductor de recogida de residuos",
+                "en": "Waste collection driver",
+                "pt": "Motorista de recolha de resíduos",
+                "fr": "Chauffeur benne à ordures",
+                "de": "Müllwagenfahrer",
+                "uk": "Водій сміттєвоза",
+                "ru": "Водитель мусоровоза"
+              },
+              "icon": "trash-2"
+            },
+            {
+              "slug": {
+                "es": "conductor-multilift",
+                "en": "hooklift-driver",
+                "pt": "motorista-de-multilift",
+                "fr": "chauffeur-ampliroll",
+                "de": "abrollkipper-fahrer",
+                "uk": "vodii-multylifta",
+                "ru": "voditel-multilifta"
+              },
+              "name": {
+                "es": "Conductor de multilift y gancho",
+                "en": "Hook lift driver",
+                "pt": "Motorista de multilift",
+                "fr": "Chauffeur ampliroll",
+                "de": "Abrollkipper-Fahrer",
+                "uk": "Водій мультиліфта",
+                "ru": "Водитель мультилифта"
+              },
+              "icon": "recycle"
+            },
+            {
+              "slug": {
+                "es": "conductor-paqueteria",
+                "en": "parcel-delivery-driver",
+                "pt": "motorista-de-encomendas",
+                "fr": "chauffeur-livreur-colis",
+                "de": "paketfahrer",
+                "uk": "vodii-dostavky-posylok",
+                "ru": "voditel-dostavki-posylok"
+              },
+              "name": {
+                "es": "Conductor de paquetería",
+                "en": "Parcel delivery driver",
+                "pt": "Motorista de encomendas",
+                "fr": "Chauffeur livreur de colis",
+                "de": "Paketfahrer",
+                "uk": "Водій з доставки посилок",
+                "ru": "Водитель по доставке посылок"
+              },
+              "icon": "package"
+            },
+            {
+              "slug": {
+                "es": "conductor-distribucion-urbana",
+                "en": "city-distribution-driver",
+                "pt": "motorista-de-distribuicao-urbana",
+                "fr": "chauffeur-livreur-urbain",
+                "de": "fahrer-stadtverteilung",
+                "uk": "vodii-miskoi-dostavky",
+                "ru": "voditel-gorodskoy-dostavki"
+              },
+              "name": {
+                "es": "Conductor de distribución urbana",
+                "en": "City distribution driver",
+                "pt": "Motorista de distribuição urbana",
+                "fr": "Chauffeur livreur urbain",
+                "de": "Fahrer Stadtverteilung",
+                "uk": "Водій міської доставки",
+                "ru": "Водитель городской доставки"
+              },
+              "icon": "building-2"
+            },
+            {
+              "slug": {
+                "es": "conductor-reparto-refrigerado",
+                "en": "refrigerated-delivery-driver",
+                "pt": "motorista-de-distribuicao-refrigerada",
+                "fr": "chauffeur-livreur-frigorifique",
+                "de": "kuehl-lieferfahrer",
+                "uk": "vodii-dostavky-refryzherator",
+                "ru": "voditel-dostavki-refrizherator"
+              },
+              "name": {
+                "es": "Conductor de reparto refrigerado",
+                "en": "Refrigerated delivery driver",
+                "pt": "Motorista de distribuição refrigerada",
+                "fr": "Chauffeur livreur frigorifique",
+                "de": "Kühlfahrzeug-Lieferfahrer",
+                "uk": "Водій доставки в рефрижераторі",
+                "ru": "Водитель доставки в рефрижераторе"
+              },
+              "icon": "thermometer-snowflake"
+            },
+            {
+              "slug": {
+                "es": "conductor-de-mudanzas",
+                "en": "removals-driver",
+                "pt": "motorista-de-mudancas",
+                "fr": "chauffeur-demenagement",
+                "de": "umzugsfahrer",
+                "uk": "vodii-pereizdiv",
+                "ru": "voditel-pereezdov"
+              },
+              "name": {
+                "es": "Conductor de mudanzas",
+                "en": "Removals driver",
+                "pt": "Motorista de mudanças",
+                "fr": "Chauffeur de déménagement",
+                "de": "Umzugsfahrer",
+                "uk": "Водій для переїздів",
+                "ru": "Водитель для переездов"
+              },
+              "icon": "sofa"
+            },
+            {
+              "slug": {
+                "es": "conductor-transporte-urgente",
+                "en": "express-delivery-driver",
+                "pt": "motorista-de-transporte-urgente",
+                "fr": "chauffeur-transport-express",
+                "de": "expressfahrer",
+                "uk": "vodii-terminovykh-perevezen",
+                "ru": "voditel-srochnykh-perevozok"
+              },
+              "name": {
+                "es": "Conductor de transporte urgente",
+                "en": "Express delivery driver",
+                "pt": "Motorista de transporte urgente",
+                "fr": "Chauffeur transport express",
+                "de": "Expressfahrer",
+                "uk": "Водій термінових перевезень",
+                "ru": "Водитель срочных перевозок"
+              },
+              "icon": "zap"
+            },
+            {
+              "slug": {
+                "es": "conductor-de-ultima-milla",
+                "en": "last-mile-delivery-driver",
+                "pt": "motorista-de-ultima-milha",
+                "fr": "chauffeur-livreur-du-dernier-kilometre",
+                "de": "auslieferungsfahrer",
+                "uk": "vodii-dostavky-ostannoi-myli",
+                "ru": "voditel-dostavki-posledney-mili"
+              },
+              "name": {
+                "es": "Conductor de última milla",
+                "en": "Last-mile delivery driver",
+                "pt": "Motorista de última milha",
+                "fr": "Chauffeur-livreur du dernier kilomètre",
+                "de": "Auslieferungsfahrer",
+                "uk": "Водій доставки останньої милі",
+                "ru": "Водитель доставки последней мили"
+              },
+              "icon": "map-pin"
+            },
+            {
+              "slug": {
+                "es": "conductor-autobus",
+                "en": "bus-driver",
+                "pt": "motorista-autocarro",
+                "fr": "chauffeur-bus",
+                "de": "busfahrer",
+                "uk": "vodii-avtobusa",
+                "ru": "voditel-avtobusa"
+              },
+              "name": {
+                "es": "Conductor de autobús",
+                "en": "Bus driver",
+                "pt": "Motorista de autocarro",
+                "fr": "Chauffeur de bus",
+                "de": "Busfahrer",
+                "uk": "Водій автобуса",
+                "ru": "Водитель автобуса"
+              },
+              "synonyms": {
+                "es": [
+                  "chófer de autobús"
+                ],
+                "en": [
+                  "coach driver"
+                ],
+                "pt": [
+                  "condutor de autocarro",
+                  "motorista de passageiros",
+                  "motorista de pesados de passageiros"
+                ],
+                "fr": [
+                  "chauffeur d'autocar",
+                  "conducteur de bus"
+                ],
+                "de": [
+                  "Reisebusfahrer",
+                  "Linienbusfahrer",
+                  "Omnibusfahrer"
+                ],
+                "uk": [
+                  "водій D"
+                ],
+                "ru": [
+                  "водитель D"
+                ]
+              },
+              "icon": "bus"
+            },
+            {
+              "slug": {
+                "es": "conductor-de-autocar",
+                "en": "coach-driver",
+                "pt": "motorista-de-autocarro-de-turismo",
+                "fr": "conducteur-d-autocar",
+                "de": "reisebusfahrer",
+                "uk": "vodii-turystychnoho-avtobusa",
+                "ru": "voditel-turisticheskogo-avtobusa"
+              },
+              "name": {
+                "es": "Conductor de autocar",
+                "en": "Coach driver",
+                "pt": "Motorista de autocarro de turismo",
+                "fr": "Conducteur d'autocar",
+                "de": "Reisebusfahrer",
+                "uk": "Водій туристичного автобуса",
+                "ru": "Водитель туристического автобуса"
+              },
+              "icon": "bus-front"
+            },
+            {
+              "slug": {
+                "es": "conductor-transporte-escolar",
+                "en": "school-bus-driver",
+                "pt": "motorista-de-transporte-escolar",
+                "fr": "chauffeur-car-scolaire",
+                "de": "schulbusfahrer",
+                "uk": "vodii-shkilnoho-avtobusa",
+                "ru": "voditel-shkolnogo-avtobusa"
+              },
+              "name": {
+                "es": "Conductor de transporte escolar",
+                "en": "School bus driver",
+                "pt": "Motorista de transporte escolar",
+                "fr": "Chauffeur de car scolaire",
+                "de": "Schulbusfahrer",
+                "uk": "Водій шкільного автобуса",
+                "ru": "Водитель школьного автобуса"
+              },
+              "icon": "school"
+            },
+            {
+              "slug": {
+                "es": "conductor-autobus-larga-distancia",
+                "en": "long-distance-coach-driver",
+                "pt": "motorista-de-longa-distancia",
+                "fr": "chauffeur-car-longue-distance",
+                "de": "fernbusfahrer",
+                "uk": "vodii-mizhmiskoho-avtobusa",
+                "ru": "voditel-mezhdugorodnego-avtobusa"
+              },
+              "name": {
+                "es": "Conductor de autobús de larga distancia",
+                "en": "Long-distance coach driver",
+                "pt": "Motorista de autocarro de longa distância",
+                "fr": "Chauffeur de car longue distance",
+                "de": "Fernbusfahrer",
+                "uk": "Водій міжміського автобуса",
+                "ru": "Водитель междугороднего автобуса"
+              },
+              "icon": "route"
+            },
+            {
+              "slug": {
+                "es": "taxista",
+                "en": "taxi-driver",
+                "pt": "taxista",
+                "fr": "chauffeur-de-taxi",
+                "de": "taxifahrer",
+                "uk": "taksyst",
+                "ru": "taksist"
+              },
+              "name": {
+                "es": "Taxista",
+                "en": "Taxi driver",
+                "pt": "Taxista",
+                "fr": "Chauffeur de taxi",
+                "de": "Taxifahrer",
+                "uk": "Таксист",
+                "ru": "Таксист"
+              },
+              "icon": "car-taxi-front"
+            },
+            {
+              "slug": {
+                "es": "conductor-vtc",
+                "en": "private-hire-driver",
+                "pt": "motorista-tvde",
+                "fr": "chauffeur-vtc",
+                "de": "mietwagenfahrer",
+                "uk": "vodii-vtc",
+                "ru": "voditel-vtc"
+              },
+              "name": {
+                "es": "Conductor VTC",
+                "en": "Private hire driver",
+                "pt": "Motorista TVDE",
+                "fr": "Chauffeur VTC",
+                "de": "Mietwagenfahrer",
+                "uk": "Водій VTC",
+                "ru": "Водитель VTC"
+              },
+              "icon": "car"
+            },
+            {
+              "slug": {
+                "es": "conductor-de-ambulancia",
+                "en": "ambulance-driver",
+                "pt": "motorista-de-ambulancia",
+                "fr": "conducteur-d-ambulance",
+                "de": "rettungswagenfahrer",
+                "uk": "vodii-shvydkoi-dopomohy",
+                "ru": "voditel-skoroy-pomoshchi"
+              },
+              "name": {
+                "es": "Conductor de ambulancia",
+                "en": "Ambulance driver",
+                "pt": "Motorista de ambulância",
+                "fr": "Conducteur d'ambulance",
+                "de": "Rettungswagenfahrer",
+                "uk": "Водій швидкої допомоги",
+                "ru": "Водитель скорой помощи"
+              },
+              "icon": "ambulance"
+            },
             {
               "slug": {
                 "es": "conductor-ce",
@@ -889,286 +3583,6 @@
                       }
                     }
                   ]
-                },
-                {
-                  "key": "adr",
-                  "type": "bool",
-                  "facet_order": 2,
-                  "label": {
-                    "es": "ADR (mercancías peligrosas)",
-                    "en": "ADR (dangerous goods)",
-                    "pt": "ADR (mercadorias perigosas)",
-                    "fr": "ADR (matières dangereuses)",
-                    "de": "ADR (Gefahrgut)",
-                    "uk": "ADR (небезпечні вантажі)",
-                    "ru": "ADR (опасные грузы)"
-                  }
-                },
-                {
-                  "key": "cap_95",
-                  "type": "bool",
-                  "facet_order": 3,
-                  "label": {
-                    "es": "CAP (código 95)",
-                    "en": "Code 95",
-                    "pt": "CAP (código 95)",
-                    "fr": "CAP (code 95)",
-                    "de": "CAP (Code 95)",
-                    "uk": "Код 95",
-                    "ru": "Код 95"
-                  }
-                },
-                {
-                  "key": "route_scope",
-                  "type": "enum",
-                  "facet_order": 4,
-                  "label": {
-                    "es": "Rutas",
-                    "en": "Routes",
-                    "pt": "Rotas",
-                    "fr": "Trajets",
-                    "de": "Routen",
-                    "uk": "Маршрути",
-                    "ru": "Маршруты"
-                  },
-                  "options": [
-                    {
-                      "value": "nacional",
-                      "label": {
-                        "es": "Nacional",
-                        "en": "Domestic",
-                        "pt": "Nacional",
-                        "fr": "National",
-                        "de": "National",
-                        "uk": "По Іспанії",
-                        "ru": "По Испании"
-                      }
-                    },
-                    {
-                      "value": "internacional",
-                      "label": {
-                        "es": "Internacional",
-                        "en": "International",
-                        "pt": "Internacional",
-                        "fr": "International",
-                        "de": "International",
-                        "uk": "Міжнародні",
-                        "ru": "Международные"
-                      }
-                    }
-                  ]
-                },
-                {
-                  "key": "route_countries",
-                  "type": "multi_enum",
-                  "facet_order": 4,
-                  "label": {
-                    "es": "Países de las rutas",
-                    "en": "Route countries",
-                    "pt": "Países das rotas",
-                    "fr": "Pays desservis",
-                    "de": "Länder der Routen",
-                    "uk": "Країни рейсів",
-                    "ru": "Страны рейсов"
-                  },
-                  "options": [
-                    {
-                      "value": "francia",
-                      "label": {
-                        "es": "Francia",
-                        "en": "France",
-                        "pt": "França",
-                        "fr": "France",
-                        "de": "Frankreich",
-                        "uk": "Франція",
-                        "ru": "Франция"
-                      }
-                    },
-                    {
-                      "value": "portugal",
-                      "label": {
-                        "es": "Portugal",
-                        "en": "Portugal",
-                        "pt": "Portugal",
-                        "fr": "Portugal",
-                        "de": "Portugal",
-                        "uk": "Португалія",
-                        "ru": "Португалия"
-                      }
-                    },
-                    {
-                      "value": "italia",
-                      "label": {
-                        "es": "Italia",
-                        "en": "Italy",
-                        "pt": "Itália",
-                        "fr": "Italie",
-                        "de": "Italien",
-                        "uk": "Італія",
-                        "ru": "Италия"
-                      }
-                    },
-                    {
-                      "value": "alemania",
-                      "label": {
-                        "es": "Alemania",
-                        "en": "Germany",
-                        "pt": "Alemanha",
-                        "fr": "Allemagne",
-                        "de": "Deutschland",
-                        "uk": "Німеччина",
-                        "ru": "Германия"
-                      }
-                    },
-                    {
-                      "value": "benelux",
-                      "label": {
-                        "es": "Benelux",
-                        "en": "Benelux",
-                        "pt": "Benelux",
-                        "fr": "Benelux",
-                        "de": "Benelux",
-                        "uk": "Бенілюкс",
-                        "ru": "Бенилюкс"
-                      }
-                    },
-                    {
-                      "value": "suiza",
-                      "label": {
-                        "es": "Suiza",
-                        "en": "Switzerland",
-                        "pt": "Suíça",
-                        "fr": "Suisse",
-                        "de": "Schweiz",
-                        "uk": "Швейцарія",
-                        "ru": "Швейцария"
-                      }
-                    },
-                    {
-                      "value": "austria",
-                      "label": {
-                        "es": "Austria",
-                        "en": "Austria",
-                        "pt": "Áustria",
-                        "fr": "Autriche",
-                        "de": "Österreich",
-                        "uk": "Австрія",
-                        "ru": "Австрия"
-                      }
-                    },
-                    {
-                      "value": "polonia",
-                      "label": {
-                        "es": "Polonia",
-                        "en": "Poland",
-                        "pt": "Polónia",
-                        "fr": "Pologne",
-                        "de": "Polen",
-                        "uk": "Польща",
-                        "ru": "Польша"
-                      }
-                    },
-                    {
-                      "value": "chequia",
-                      "label": {
-                        "es": "Chequia",
-                        "en": "Czechia",
-                        "pt": "Chéquia",
-                        "fr": "Tchéquie",
-                        "de": "Tschechien",
-                        "uk": "Чехія",
-                        "ru": "Чехия"
-                      }
-                    },
-                    {
-                      "value": "reino-unido",
-                      "label": {
-                        "es": "Reino Unido",
-                        "en": "United Kingdom",
-                        "pt": "Reino Unido",
-                        "fr": "Royaume-Uni",
-                        "de": "Vereinigtes Königreich",
-                        "uk": "Велика Британія",
-                        "ru": "Великобритания"
-                      }
-                    },
-                    {
-                      "value": "escandinavia",
-                      "label": {
-                        "es": "Escandinavia",
-                        "en": "Scandinavia",
-                        "pt": "Escandinávia",
-                        "fr": "Scandinavie",
-                        "de": "Skandinavien",
-                        "uk": "Скандинавія",
-                        "ru": "Скандинавия"
-                      }
-                    },
-                    {
-                      "value": "marruecos",
-                      "label": {
-                        "es": "Marruecos",
-                        "en": "Morocco",
-                        "pt": "Marrocos",
-                        "fr": "Maroc",
-                        "de": "Marokko",
-                        "uk": "Марокко",
-                        "ru": "Марокко"
-                      }
-                    }
-                  ]
-                },
-                {
-                  "key": "weeks_on_off",
-                  "type": "enum",
-                  "facet_order": 6,
-                  "label": {
-                    "es": "Semanas de trabajo / descanso",
-                    "en": "Weeks on / off",
-                    "pt": "Semanas de trabalho / descanso",
-                    "fr": "Semaines de travail / repos",
-                    "de": "Wochen Arbeit / Pause",
-                    "uk": "Тижні роботи / відпочинку",
-                    "ru": "Недели работы / отдыха"
-                  },
-                  "options": [
-                    {
-                      "value": "2-1",
-                      "label": {
-                        "es": "2/1",
-                        "en": "2/1",
-                        "pt": "2/1",
-                        "fr": "2/1",
-                        "de": "2/1",
-                        "uk": "2/1",
-                        "ru": "2/1"
-                      }
-                    },
-                    {
-                      "value": "3-1",
-                      "label": {
-                        "es": "3/1",
-                        "en": "3/1",
-                        "pt": "3/1",
-                        "fr": "3/1",
-                        "de": "3/1",
-                        "uk": "3/1",
-                        "ru": "3/1"
-                      }
-                    },
-                    {
-                      "value": "4-2",
-                      "label": {
-                        "es": "4/2",
-                        "en": "4/2",
-                        "pt": "4/2",
-                        "fr": "4/2",
-                        "de": "4/2",
-                        "uk": "4/2",
-                        "ru": "4/2"
-                      }
-                    }
-                  ]
                 }
               ]
             },
@@ -1218,7 +3632,8 @@
                 "ru": [
                   "водитель грузовика"
                 ]
-              }
+              },
+              "icon": "truck"
             },
             {
               "slug": {
@@ -1269,275 +3684,8 @@
                 "ru": [
                   "водитель буса"
                 ]
-              }
-            },
-            {
-              "slug": {
-                "es": "conductor-de-portacoches",
-                "en": "car-transporter-driver",
-                "pt": "motorista-de-porta-automoveis",
-                "fr": "chauffeur-porte-voitures",
-                "de": "autotransporter-fahrer",
-                "uk": "vodii-avtovoza",
-                "ru": "voditel-avtovoza"
               },
-              "name": {
-                "es": "Conductor de portacoches",
-                "en": "Car transporter driver",
-                "pt": "Motorista de porta-automóveis",
-                "fr": "Chauffeur porte-voitures",
-                "de": "Autotransporter-Fahrer",
-                "uk": "Водій автовоза",
-                "ru": "Водитель автовоза"
-              }
-            },
-            {
-              "slug": {
-                "es": "conductor-de-cisterna",
-                "en": "tanker-driver",
-                "pt": "motorista-de-cisterna",
-                "fr": "chauffeur-citerne",
-                "de": "tankwagenfahrer",
-                "uk": "vodii-avtotsysterny",
-                "ru": "voditel-avtotsisterny"
-              },
-              "name": {
-                "es": "Conductor de cisterna",
-                "en": "Tanker driver",
-                "pt": "Motorista de cisterna",
-                "fr": "Chauffeur citerne",
-                "de": "Tankwagenfahrer",
-                "uk": "Водій автоцистерни",
-                "ru": "Водитель автоцистерны"
-              }
-            },
-            {
-              "slug": {
-                "es": "conductor-de-frigorifico",
-                "en": "refrigerated-truck-driver",
-                "pt": "motorista-de-camiao-frigorifico",
-                "fr": "chauffeur-frigorifique",
-                "de": "kuhl-lkw-fahrer",
-                "uk": "vodii-refryzheratora",
-                "ru": "voditel-refrizheratora"
-              },
-              "name": {
-                "es": "Conductor de frigorífico",
-                "en": "Refrigerated truck driver",
-                "pt": "Motorista de camião frigorífico",
-                "fr": "Chauffeur frigorifique",
-                "de": "Kühl-LKW-Fahrer",
-                "uk": "Водій рефрижератора",
-                "ru": "Водитель рефрижератора"
-              }
-            },
-            {
-              "slug": {
-                "es": "conductor-de-camion-lona",
-                "en": "curtainsider-driver",
-                "pt": "motorista-de-camiao-de-lona",
-                "fr": "chauffeur-semi-bache",
-                "de": "planen-lkw-fahrer",
-                "uk": "vodii-tentovanoi-vantazhivky",
-                "ru": "voditel-tentovoy-fury"
-              },
-              "name": {
-                "es": "Conductor de camión lona",
-                "en": "Curtainsider driver",
-                "pt": "Motorista de camião de lona",
-                "fr": "Chauffeur semi-bâché",
-                "de": "Planen-LKW-Fahrer",
-                "uk": "Водій тентованої вантажівки",
-                "ru": "Водитель тентовой фуры"
-              }
-            },
-            {
-              "slug": {
-                "es": "conductor-de-portacontenedores",
-                "en": "container-truck-driver",
-                "pt": "motorista-de-porta-contentores",
-                "fr": "chauffeur-porte-conteneurs",
-                "de": "containerfahrer",
-                "uk": "vodii-konteinerovoza",
-                "ru": "voditel-konteynerovoza"
-              },
-              "name": {
-                "es": "Conductor de portacontenedores",
-                "en": "Container truck driver",
-                "pt": "Motorista de porta-contentores",
-                "fr": "Chauffeur porte-conteneurs",
-                "de": "Containerfahrer",
-                "uk": "Водій контейнеровоза",
-                "ru": "Водитель контейнеровоза"
-              }
-            },
-            {
-              "slug": {
-                "es": "conductor-adr-mercancias-peligrosas",
-                "en": "adr-driver-dangerous-goods",
-                "pt": "motorista-adr-mercadorias-perigosas",
-                "fr": "chauffeur-adr-matieres-dangereuses",
-                "de": "gefahrgutfahrer-adr",
-                "uk": "vodii-adr-nebezpechni-vantazhi",
-                "ru": "voditel-adr-opasnye-gruzy"
-              },
-              "name": {
-                "es": "Conductor ADR (mercancías peligrosas)",
-                "en": "ADR driver (dangerous goods)",
-                "pt": "Motorista ADR (mercadorias perigosas)",
-                "fr": "Chauffeur ADR (matières dangereuses)",
-                "de": "Gefahrgutfahrer (ADR)",
-                "uk": "Водій ADR (небезпечні вантажі)",
-                "ru": "Водитель ADR (опасные грузы)"
-              }
-            },
-            {
-              "slug": {
-                "es": "conductor-de-transporte-especial",
-                "en": "abnormal-load-driver",
-                "pt": "motorista-de-transportes-especiais",
-                "fr": "chauffeur-convoi-exceptionnel",
-                "de": "schwertransportfahrer",
-                "uk": "vodii-nehabarytnykh-vantazhiv",
-                "ru": "voditel-negabaritnykh-gruzov"
-              },
-              "name": {
-                "es": "Conductor de transporte especial",
-                "en": "Abnormal load driver",
-                "pt": "Motorista de transportes especiais",
-                "fr": "Chauffeur convoi exceptionnel",
-                "de": "Schwertransportfahrer",
-                "uk": "Водій негабаритних вантажів",
-                "ru": "Водитель негабаритных грузов"
-              }
-            },
-            {
-              "slug": {
-                "es": "conductor-autobus",
-                "en": "bus-driver",
-                "pt": "motorista-autocarro",
-                "fr": "chauffeur-bus",
-                "de": "busfahrer",
-                "uk": "vodii-avtobusa",
-                "ru": "voditel-avtobusa"
-              },
-              "name": {
-                "es": "Conductor de autobús",
-                "en": "Bus driver",
-                "pt": "Motorista de autocarro",
-                "fr": "Chauffeur de bus",
-                "de": "Busfahrer",
-                "uk": "Водій автобуса",
-                "ru": "Водитель автобуса"
-              },
-              "synonyms": {
-                "es": [
-                  "chófer de autobús"
-                ],
-                "en": [
-                  "coach driver"
-                ],
-                "pt": [
-                  "condutor de autocarro",
-                  "motorista de passageiros",
-                  "motorista de pesados de passageiros"
-                ],
-                "fr": [
-                  "chauffeur d'autocar",
-                  "conducteur de bus"
-                ],
-                "de": [
-                  "Reisebusfahrer",
-                  "Linienbusfahrer",
-                  "Omnibusfahrer"
-                ],
-                "uk": [
-                  "водій D"
-                ],
-                "ru": [
-                  "водитель D"
-                ]
-              }
-            },
-            {
-              "slug": {
-                "es": "conductor-de-autocar",
-                "en": "coach-driver",
-                "pt": "motorista-de-autocarro-de-turismo",
-                "fr": "conducteur-d-autocar",
-                "de": "reisebusfahrer",
-                "uk": "vodii-turystychnoho-avtobusa",
-                "ru": "voditel-turisticheskogo-avtobusa"
-              },
-              "name": {
-                "es": "Conductor de autocar",
-                "en": "Coach driver",
-                "pt": "Motorista de autocarro de turismo",
-                "fr": "Conducteur d'autocar",
-                "de": "Reisebusfahrer",
-                "uk": "Водій туристичного автобуса",
-                "ru": "Водитель туристического автобуса"
-              }
-            },
-            {
-              "slug": {
-                "es": "taxista",
-                "en": "taxi-driver",
-                "pt": "taxista",
-                "fr": "chauffeur-de-taxi",
-                "de": "taxifahrer",
-                "uk": "taksyst",
-                "ru": "taksist"
-              },
-              "name": {
-                "es": "Taxista",
-                "en": "Taxi driver",
-                "pt": "Taxista",
-                "fr": "Chauffeur de taxi",
-                "de": "Taxifahrer",
-                "uk": "Таксист",
-                "ru": "Таксист"
-              }
-            },
-            {
-              "slug": {
-                "es": "conductor-vtc",
-                "en": "private-hire-driver",
-                "pt": "motorista-tvde",
-                "fr": "chauffeur-vtc",
-                "de": "mietwagenfahrer",
-                "uk": "vodii-vtc",
-                "ru": "voditel-vtc"
-              },
-              "name": {
-                "es": "Conductor VTC",
-                "en": "Private hire driver",
-                "pt": "Motorista TVDE",
-                "fr": "Chauffeur VTC",
-                "de": "Mietwagenfahrer",
-                "uk": "Водій VTC",
-                "ru": "Водитель VTC"
-              }
-            },
-            {
-              "slug": {
-                "es": "conductor-de-grua",
-                "en": "tow-truck-driver",
-                "pt": "motorista-de-reboque",
-                "fr": "chauffeur-depanneur",
-                "de": "abschleppfahrer",
-                "uk": "vodii-evakuatora",
-                "ru": "voditel-evakuatora"
-              },
-              "name": {
-                "es": "Conductor de grúa",
-                "en": "Tow truck driver",
-                "pt": "Motorista de reboque",
-                "fr": "Chauffeur dépanneur",
-                "de": "Abschleppfahrer",
-                "uk": "Водій евакуатора",
-                "ru": "Водитель эвакуатора"
-              }
+              "icon": "truck"
             },
             {
               "slug": {
@@ -1557,7 +3705,8 @@
                 "de": "Disponent",
                 "uk": "Логіст-диспетчер",
                 "ru": "Логист-диспетчер"
-              }
+              },
+              "icon": "route"
             },
             {
               "slug": {
@@ -1577,7 +3726,8 @@
                 "de": "Logistikmitarbeiter",
                 "uk": "Оператор логістики",
                 "ru": "Оператор логистики"
-              }
+              },
+              "icon": "boxes"
             },
             {
               "slug": {
@@ -1628,7 +3778,8 @@
                 "ru": [
                   "логист"
                 ]
-              }
+              },
+              "icon": "clipboard-list"
             },
             {
               "slug": {
@@ -1648,7 +3799,8 @@
                 "de": "Fuhrparkmanager",
                 "uk": "Менеджер автопарку",
                 "ru": "Менеджер автопарка"
-              }
+              },
+              "icon": "truck"
             },
             {
               "slug": {
@@ -1668,7 +3820,8 @@
                 "de": "Transportleiter",
                 "uk": "Директор з транспорту",
                 "ru": "Директор по транспорту"
-              }
+              },
+              "icon": "briefcase"
             },
             {
               "slug": {
@@ -1734,7 +3887,8 @@
                   "грузчики",
                   "грузоперевозки"
                 ]
-              }
+              },
+              "icon": "sofa"
             }
           ]
         },
@@ -2206,26 +4360,6 @@
                 "de": "Fahrradkurier",
                 "uk": "Велокур'єр",
                 "ru": "Велокурьер"
-              }
-            },
-            {
-              "slug": {
-                "es": "conductor-de-ultima-milla",
-                "en": "last-mile-delivery-driver",
-                "pt": "motorista-de-ultima-milha",
-                "fr": "chauffeur-livreur-du-dernier-kilometre",
-                "de": "auslieferungsfahrer",
-                "uk": "vodii-dostavky-ostannoi-myli",
-                "ru": "voditel-dostavki-posledney-mili"
-              },
-              "name": {
-                "es": "Conductor de última milla",
-                "en": "Last-mile delivery driver",
-                "pt": "Motorista de última milha",
-                "fr": "Chauffeur-livreur du dernier kilomètre",
-                "de": "Auslieferungsfahrer",
-                "uk": "Водій доставки останньої милі",
-                "ru": "Водитель доставки последней мили"
               }
             },
             {
@@ -10845,26 +12979,6 @@
                 "de": "Notfallsanitäter",
                 "uk": "Парамедик",
                 "ru": "Парамедик"
-              }
-            },
-            {
-              "slug": {
-                "es": "conductor-de-ambulancia",
-                "en": "ambulance-driver",
-                "pt": "motorista-de-ambulancia",
-                "fr": "conducteur-d-ambulance",
-                "de": "rettungswagenfahrer",
-                "uk": "vodii-shvydkoi-dopomohy",
-                "ru": "voditel-skoroy-pomoshchi"
-              },
-              "name": {
-                "es": "Conductor de ambulancia",
-                "en": "Ambulance driver",
-                "pt": "Motorista de ambulância",
-                "fr": "Conducteur d'ambulance",
-                "de": "Rettungswagenfahrer",
-                "uk": "Водій швидкої допомоги",
-                "ru": "Водитель скорой помощи"
               }
             },
             {
