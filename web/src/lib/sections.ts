@@ -129,7 +129,7 @@ export const SECTION_UI: Record<string, SectionUi> = {
       "conductor-de-frigorifico",
       "conductor-de-camion-lona",
       "conductor-de-portacontenedores",
-      "conductor-de-cisterna",
+      "conductor-combustibles",
       "conductor-adr-mercancias-peligrosas",
       "conductor-camion-rigido",
       "conductor-megacamion",
@@ -158,7 +158,6 @@ export const SECTION_UI: Record<string, SectionUi> = {
           "conductor-transporte-gases",
           "conductor-cisterna-pulverulenta",
           "conductor-transporte-granel",
-          "conductor-de-cisterna",
         ],
       },
       {
@@ -201,15 +200,9 @@ export const SECTION_UI: Record<string, SectionUi> = {
           "conductor-de-autocar",
           "conductor-transporte-escolar",
           "conductor-autobus-larga-distancia",
-          "taxista",
           "conductor-vtc",
           "conductor-de-ambulancia",
         ],
-      },
-      { key: "driversByLicence", kinds: ["conductor-ce", "conductor-c", "conductor-b"] },
-      {
-        key: "driversOffice",
-        kinds: ["gestor-de-trafico", "trafico-logistica", "operador-logistico", "gestor-de-flota", "director-de-transporte", "mudanzas"],
       },
     ],
     filterBlocks: [
@@ -398,3 +391,12 @@ const CATEGORY_PAGES: Record<string, string> = {
 
 export const categoryPageKey = (sectionKey: string, sectorKey: string | null | undefined): string | null =>
   (sectorKey && CATEGORY_PAGES[`${sectionKey}/${sectorKey}`]) || null;
+
+/**
+ * The kinds a visitor picks from: a retired kind (open_for_posts false: the drivers' old categories left
+ * over from the client's 36 specialities) keeps its old ads and its page, but menus, tiles, the search's
+ * drop-down and the posting form no longer offer it. `keep` is a kind already chosen (an ad being edited).
+ */
+export function offeredKinds<T extends { id: number; open_for_posts?: boolean }>(kinds: T[], keep?: number | null): T[] {
+  return kinds.filter((c) => c.open_for_posts !== false || c.id === keep);
+}

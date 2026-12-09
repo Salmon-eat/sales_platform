@@ -48,6 +48,8 @@ export function CategoryPicker({ sections, value, onChange, disabled }: Props) {
         for (const node of nodes) {
           // a disabled section (Housing) is hidden on the site: offer it only to a listing already there
           if (!section.is_enabled && node.id !== value) continue;
+          // a retired kind takes no new ads: offered only to the listing already in it
+          if (node.open_for_posts === false && node.id !== value) continue;
           const words = [
             ...Object.values(node.name),
             ...Object.values(node.synonyms ?? {}).flat(),

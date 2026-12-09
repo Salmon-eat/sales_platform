@@ -25,6 +25,7 @@ async def test_a_section_without_a_newer_language_falls_back_to_spanish() -> Non
         synonyms={},
         required_attributes=[],
         asks_name=False,
+        open_for_posts=True,
     )
     children = defaultdict(list, {None: [flat]})
     loaded = ([old], children, defaultdict(list), defaultdict(list))

@@ -88,6 +88,9 @@ async def save(
         raise HTTPException(status.HTTP_409_CONFLICT, "not_editable")
 
     category, _ = await _category(session, data.category_id)
+    # a retired kind keeps the ads it has (they can still be edited) but takes no new ones
+    if not category.open_for_posts and (listing is None or listing.category_id != category.id):
+        raise unprocessable("category_id", "category_closed")
     town = await session.get(Location, data.location_id)
     if town is None or town.level not in ("municipio", "localidad"):
         raise unprocessable("location_id", "location_required")

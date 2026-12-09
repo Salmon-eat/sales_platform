@@ -690,6 +690,7 @@
       "category_not_final": "Elige una categoría más concreta.",
       "other_profession_required": "Escribe la profesión.",
       "category_not_found": "Elige una categoría de la lista.",
+      "category_closed": "Esta categoría ya no admite anuncios nuevos. Elige otra de la lista.",
       "location_required": "Elige una ciudad.",
       "invalid": "Revisa los campos.",
       "too_many": "Demasiados intentos. Prueba un poco más tarde.",
@@ -1221,9 +1222,7 @@
       "driversSpecial": "Transporte especializado",
       "driversIndustrial": "Transporte industrial y servicios",
       "driversDelivery": "Distribución y reparto",
-      "driversPassengers": "Transporte de pasajeros",
-      "driversByLicence": "Por permiso de conducir",
-      "driversOffice": "Tráfico, logística y oficina"
+      "driversPassengers": "Transporte de pasajeros"
     }
   }
 }

@@ -40,6 +40,7 @@ class CategoryNode(BaseModel):
         default_factory=list, description="attribute keys an ad here must fill, section tags included"
     )
     asks_name: bool = Field(False, description="the ad names its own trade here (other_profession)")
+    open_for_posts: bool = Field(True, description="false: a retired kind, no new ads; old ones stay")
     children: list["CategoryNode"] = Field(default_factory=list)
 
 
@@ -84,6 +85,7 @@ class AdminCategory(BaseModel):
     sort: int
     is_enabled: bool
     asks_name: bool = False
+    open_for_posts: bool = True
     attributes: list[AdminAttribute]
     children: list["AdminCategory"] = Field(default_factory=list)
 

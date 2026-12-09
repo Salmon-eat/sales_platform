@@ -2639,13 +2639,36 @@
                 "ru": "voditel-avtovoza"
               },
               "name": {
-                "es": "Conductor de portacoches",
-                "en": "Car transporter driver",
-                "pt": "Motorista de porta-automóveis",
-                "fr": "Chauffeur porte-voitures",
-                "de": "Autotransporter-Fahrer",
-                "uk": "Водій автовоза",
-                "ru": "Водитель автовоза"
+                "es": "Portacoches",
+                "en": "Car transporters",
+                "pt": "Porta-automóveis",
+                "fr": "Porte-voitures",
+                "de": "Autotransporter",
+                "uk": "Автовози",
+                "ru": "Автовозы"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de portacoches"
+                ],
+                "en": [
+                  "Car transporter driver"
+                ],
+                "uk": [
+                  "Водій автовоза"
+                ],
+                "ru": [
+                  "Водитель автовоза"
+                ],
+                "pt": [
+                  "Motorista de porta-automóveis"
+                ],
+                "fr": [
+                  "Chauffeur porte-voitures"
+                ],
+                "de": [
+                  "Autotransporter-Fahrer"
+                ]
               },
               "icon": "car-front"
             },
@@ -2660,13 +2683,36 @@
                 "ru": "voditel-refrizheratora"
               },
               "name": {
-                "es": "Conductor de frigorífico",
-                "en": "Refrigerated truck driver",
-                "pt": "Motorista de camião frigorífico",
-                "fr": "Chauffeur frigorifique",
-                "de": "Kühl-LKW-Fahrer",
-                "uk": "Водій рефрижератора",
-                "ru": "Водитель рефрижератора"
+                "es": "Frigoríficos",
+                "en": "Refrigerated trucks",
+                "pt": "Frigoríficos",
+                "fr": "Frigorifiques",
+                "de": "Kühlfahrzeuge",
+                "uk": "Рефрижератори",
+                "ru": "Рефрижераторы"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de frigorífico"
+                ],
+                "en": [
+                  "Refrigerated truck driver"
+                ],
+                "uk": [
+                  "Водій рефрижератора"
+                ],
+                "ru": [
+                  "Водитель рефрижератора"
+                ],
+                "pt": [
+                  "Motorista de camião frigorífico"
+                ],
+                "fr": [
+                  "Chauffeur frigorifique"
+                ],
+                "de": [
+                  "Kühl-LKW-Fahrer"
+                ]
               },
               "icon": "snowflake"
             },
@@ -2681,13 +2727,36 @@
                 "ru": "voditel-tentovoy-fury"
               },
               "name": {
-                "es": "Conductor de camión lona",
-                "en": "Curtainsider driver",
-                "pt": "Motorista de camião de lona",
-                "fr": "Chauffeur semi-bâché",
-                "de": "Planen-LKW-Fahrer",
-                "uk": "Водій тентованої вантажівки",
-                "ru": "Водитель тентовой фуры"
+                "es": "Lonas y Tauliner",
+                "en": "Curtainsiders and Tautliners",
+                "pt": "Lonas e Tautliner",
+                "fr": "Bâchés et Tautliner",
+                "de": "Planen und Tautliner",
+                "uk": "Тенти та Tautliner",
+                "ru": "Тенты и Tautliner"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de camión lona"
+                ],
+                "en": [
+                  "Curtainsider driver"
+                ],
+                "uk": [
+                  "Водій тентованої вантажівки"
+                ],
+                "ru": [
+                  "Водитель тентовой фуры"
+                ],
+                "pt": [
+                  "Motorista de camião de lona"
+                ],
+                "fr": [
+                  "Chauffeur semi-bâché"
+                ],
+                "de": [
+                  "Planen-LKW-Fahrer"
+                ]
               },
               "icon": "container"
             },
@@ -2702,13 +2771,36 @@
                 "ru": "voditel-konteynerovoza"
               },
               "name": {
-                "es": "Conductor de portacontenedores",
-                "en": "Container truck driver",
-                "pt": "Motorista de porta-contentores",
-                "fr": "Chauffeur porte-conteneurs",
-                "de": "Containerfahrer",
-                "uk": "Водій контейнеровоза",
-                "ru": "Водитель контейнеровоза"
+                "es": "Contenedores",
+                "en": "Containers",
+                "pt": "Contentores",
+                "fr": "Porte-conteneurs",
+                "de": "Container",
+                "uk": "Контейнеровози",
+                "ru": "Контейнеровозы"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de portacontenedores"
+                ],
+                "en": [
+                  "Container truck driver"
+                ],
+                "uk": [
+                  "Водій контейнеровоза"
+                ],
+                "ru": [
+                  "Водитель контейнеровоза"
+                ],
+                "pt": [
+                  "Motorista de porta-contentores"
+                ],
+                "fr": [
+                  "Chauffeur porte-conteneurs"
+                ],
+                "de": [
+                  "Containerfahrer"
+                ]
               },
               "icon": "box"
             },
@@ -2723,13 +2815,36 @@
                 "ru": "voditel-odinochnogo-gruzovika"
               },
               "name": {
-                "es": "Conductor de camión rígido",
-                "en": "Rigid truck driver",
-                "pt": "Motorista de camião rígido",
-                "fr": "Chauffeur porteur",
-                "de": "Lkw-Fahrer Solo-Lkw",
-                "uk": "Водій одиночної вантажівки",
-                "ru": "Водитель одиночного грузовика"
+                "es": "Camiones rígidos",
+                "en": "Rigid trucks",
+                "pt": "Camiões rígidos",
+                "fr": "Porteurs",
+                "de": "Solo-LKW",
+                "uk": "Одиночні вантажівки",
+                "ru": "Одиночные грузовики"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de camión rígido"
+                ],
+                "en": [
+                  "Rigid truck driver"
+                ],
+                "uk": [
+                  "Водій одиночної вантажівки"
+                ],
+                "ru": [
+                  "Водитель одиночного грузовика"
+                ],
+                "pt": [
+                  "Motorista de camião rígido"
+                ],
+                "fr": [
+                  "Chauffeur porteur"
+                ],
+                "de": [
+                  "Lkw-Fahrer Solo-Lkw"
+                ]
               },
               "icon": "truck"
             },
@@ -2744,13 +2859,36 @@
                 "ru": "voditel-megafury"
               },
               "name": {
-                "es": "Conductor de megacamión y dúo tráiler",
-                "en": "Mega truck and duo trailer driver",
-                "pt": "Motorista de megacamião e duo trailer",
-                "fr": "Chauffeur méga-camion et duo-trailer",
-                "de": "Fahrer Gigaliner und Duo-Trailer",
-                "uk": "Водій мегафури та дуо-трейлера",
-                "ru": "Водитель мегафуры и дуо-трейлера"
+                "es": "Megacamiones y Dúo tráiler",
+                "en": "Mega trucks and duo trailers",
+                "pt": "Megacamiões e duo trailer",
+                "fr": "Méga-camions et duo trailers",
+                "de": "Megatrucks und Duo-Trailer",
+                "uk": "Мегафури та дуо-трейлери",
+                "ru": "Мегафуры и дуо-трейлеры"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de megacamión y dúo tráiler"
+                ],
+                "en": [
+                  "Mega truck and duo trailer driver"
+                ],
+                "uk": [
+                  "Водій мегафури та дуо-трейлера"
+                ],
+                "ru": [
+                  "Водитель мегафуры и дуо-трейлера"
+                ],
+                "pt": [
+                  "Motorista de megacamião e duo trailer"
+                ],
+                "fr": [
+                  "Chauffeur méga-camion et duo-trailer"
+                ],
+                "de": [
+                  "Fahrer Gigaliner und Duo-Trailer"
+                ]
               },
               "icon": "truck"
             },
@@ -2765,13 +2903,36 @@
                 "ru": "voditel-pishchevoy-tsisterny"
               },
               "name": {
-                "es": "Conductor de cisterna alimentaria",
-                "en": "Food tanker driver",
-                "pt": "Motorista de cisterna alimentar",
-                "fr": "Chauffeur citerne alimentaire",
-                "de": "Lebensmittel-Tankwagenfahrer",
-                "uk": "Водій харчової цистерни",
-                "ru": "Водитель пищевой цистерны"
+                "es": "Cisternas alimentarias",
+                "en": "Food tankers",
+                "pt": "Cisternas alimentares",
+                "fr": "Citernes alimentaires",
+                "de": "Lebensmitteltankwagen",
+                "uk": "Харчові цистерни",
+                "ru": "Пищевые цистерны"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de cisterna alimentaria"
+                ],
+                "en": [
+                  "Food tanker driver"
+                ],
+                "uk": [
+                  "Водій харчової цистерни"
+                ],
+                "ru": [
+                  "Водитель пищевой цистерны"
+                ],
+                "pt": [
+                  "Motorista de cisterna alimentar"
+                ],
+                "fr": [
+                  "Chauffeur citerne alimentaire"
+                ],
+                "de": [
+                  "Lebensmittel-Tankwagenfahrer"
+                ]
               },
               "icon": "milk"
             },
@@ -2786,13 +2947,36 @@
                 "ru": "voditel-khimicheskoy-tsisterny"
               },
               "name": {
-                "es": "Conductor de cisterna química",
-                "en": "Chemical tanker driver",
-                "pt": "Motorista de cisterna química",
-                "fr": "Chauffeur citerne chimique",
-                "de": "Chemie-Tankwagenfahrer",
-                "uk": "Водій хімічної цистерни",
-                "ru": "Водитель химической цистерны"
+                "es": "Cisternas químicas",
+                "en": "Chemical tankers",
+                "pt": "Cisternas químicas",
+                "fr": "Citernes chimiques",
+                "de": "Chemietankwagen",
+                "uk": "Хімічні цистерни",
+                "ru": "Химические цистерны"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de cisterna química"
+                ],
+                "en": [
+                  "Chemical tanker driver"
+                ],
+                "uk": [
+                  "Водій хімічної цистерни"
+                ],
+                "ru": [
+                  "Водитель химической цистерны"
+                ],
+                "pt": [
+                  "Motorista de cisterna química"
+                ],
+                "fr": [
+                  "Chauffeur citerne chimique"
+                ],
+                "de": [
+                  "Chemie-Tankwagenfahrer"
+                ]
               },
               "icon": "flask-conical"
             },
@@ -2807,13 +2991,36 @@
                 "ru": "voditel-benzovoza"
               },
               "name": {
-                "es": "Conductor de combustibles",
-                "en": "Fuel tanker driver",
-                "pt": "Motorista de combustíveis",
-                "fr": "Chauffeur carburants",
-                "de": "Kraftstoff-Tankwagenfahrer",
-                "uk": "Водій бензовоза",
-                "ru": "Водитель бензовоза"
+                "es": "Combustibles",
+                "en": "Fuel",
+                "pt": "Combustíveis",
+                "fr": "Carburants",
+                "de": "Kraftstoffe",
+                "uk": "Пальне",
+                "ru": "Топливо"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de combustibles"
+                ],
+                "en": [
+                  "Fuel tanker driver"
+                ],
+                "uk": [
+                  "Водій бензовоза"
+                ],
+                "ru": [
+                  "Водитель бензовоза"
+                ],
+                "pt": [
+                  "Motorista de combustíveis"
+                ],
+                "fr": [
+                  "Chauffeur carburants"
+                ],
+                "de": [
+                  "Kraftstoff-Tankwagenfahrer"
+                ]
               },
               "icon": "fuel"
             },
@@ -2828,13 +3035,36 @@
                 "ru": "voditel-gazovoza"
               },
               "name": {
-                "es": "Conductor de transporte de gases",
-                "en": "Gas tanker driver",
-                "pt": "Motorista de transporte de gases",
-                "fr": "Chauffeur transport de gaz",
-                "de": "Gastransport-Fahrer",
-                "uk": "Водій газовоза",
-                "ru": "Водитель газовоза"
+                "es": "Transporte de gases",
+                "en": "Gas transport",
+                "pt": "Transporte de gases",
+                "fr": "Transport de gaz",
+                "de": "Gastransport",
+                "uk": "Перевезення газів",
+                "ru": "Перевозка газов"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de transporte de gases"
+                ],
+                "en": [
+                  "Gas tanker driver"
+                ],
+                "uk": [
+                  "Водій газовоза"
+                ],
+                "ru": [
+                  "Водитель газовоза"
+                ],
+                "pt": [
+                  "Motorista de transporte de gases"
+                ],
+                "fr": [
+                  "Chauffeur transport de gaz"
+                ],
+                "de": [
+                  "Gastransport-Fahrer"
+                ]
               },
               "icon": "cylinder"
             },
@@ -2849,13 +3079,36 @@
                 "ru": "voditel-tsisterny-dlya-poroshkovykh"
               },
               "name": {
-                "es": "Conductor de cisterna pulverulenta",
-                "en": "Bulk powder tanker driver",
-                "pt": "Motorista de cisterna pulverulenta",
-                "fr": "Chauffeur citerne pulvérulent",
-                "de": "Silo-Lkw-Fahrer",
-                "uk": "Водій цистерни для порошкових вантажів",
-                "ru": "Водитель цистерны для порошковых грузов"
+                "es": "Cisternas pulverulentas",
+                "en": "Powder tankers",
+                "pt": "Cisternas pulverulentas",
+                "fr": "Citernes pulvérulents",
+                "de": "Silofahrzeuge",
+                "uk": "Цистерни для порошкових вантажів",
+                "ru": "Цистерны для порошковых грузов"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de cisterna pulverulenta"
+                ],
+                "en": [
+                  "Bulk powder tanker driver"
+                ],
+                "uk": [
+                  "Водій цистерни для порошкових вантажів"
+                ],
+                "ru": [
+                  "Водитель цистерны для порошковых грузов"
+                ],
+                "pt": [
+                  "Motorista de cisterna pulverulenta"
+                ],
+                "fr": [
+                  "Chauffeur citerne pulvérulent"
+                ],
+                "de": [
+                  "Silo-Lkw-Fahrer"
+                ]
               },
               "icon": "wind"
             },
@@ -2870,13 +3123,36 @@
                 "ru": "voditel-navalochnykh-gruzov"
               },
               "name": {
-                "es": "Conductor de transporte a granel",
-                "en": "Bulk cargo driver",
-                "pt": "Motorista de transporte a granel",
-                "fr": "Chauffeur vrac",
-                "de": "Schüttgutfahrer",
-                "uk": "Водій для навалювальних вантажів",
-                "ru": "Водитель для навалочных грузов"
+                "es": "Transporte a granel",
+                "en": "Bulk transport",
+                "pt": "Transporte a granel",
+                "fr": "Transport en vrac",
+                "de": "Schüttguttransport",
+                "uk": "Навалювальні вантажі",
+                "ru": "Навалочные грузы"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de transporte a granel"
+                ],
+                "en": [
+                  "Bulk cargo driver"
+                ],
+                "uk": [
+                  "Водій для навалювальних вантажів"
+                ],
+                "ru": [
+                  "Водитель для навалочных грузов"
+                ],
+                "pt": [
+                  "Motorista de transporte a granel"
+                ],
+                "fr": [
+                  "Chauffeur vrac"
+                ],
+                "de": [
+                  "Schüttgutfahrer"
+                ]
               },
               "icon": "wheat"
             },
@@ -2899,7 +3175,8 @@
                 "uk": "Водій автоцистерни",
                 "ru": "Водитель автоцистерны"
               },
-              "icon": "droplets"
+              "icon": "droplets",
+              "open_for_posts": false
             },
             {
               "slug": {
@@ -2912,13 +3189,36 @@
                 "ru": "voditel-adr-opasnye-gruzy"
               },
               "name": {
-                "es": "Conductor ADR (mercancías peligrosas)",
-                "en": "ADR driver (dangerous goods)",
-                "pt": "Motorista ADR (mercadorias perigosas)",
-                "fr": "Chauffeur ADR (matières dangereuses)",
-                "de": "Gefahrgutfahrer (ADR)",
-                "uk": "Водій ADR (небезпечні вантажі)",
-                "ru": "Водитель ADR (опасные грузы)"
+                "es": "Mercancías peligrosas ADR",
+                "en": "Dangerous goods (ADR)",
+                "pt": "Mercadorias perigosas ADR",
+                "fr": "Matières dangereuses ADR",
+                "de": "Gefahrgut ADR",
+                "uk": "Небезпечні вантажі ADR",
+                "ru": "Опасные грузы ADR"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor ADR (mercancías peligrosas)"
+                ],
+                "en": [
+                  "ADR driver (dangerous goods)"
+                ],
+                "uk": [
+                  "Водій ADR (небезпечні вантажі)"
+                ],
+                "ru": [
+                  "Водитель ADR (опасные грузы)"
+                ],
+                "pt": [
+                  "Motorista ADR (mercadorias perigosas)"
+                ],
+                "fr": [
+                  "Chauffeur ADR (matières dangereuses)"
+                ],
+                "de": [
+                  "Gefahrgutfahrer (ADR)"
+                ]
               },
               "icon": "triangle-alert"
             },
@@ -2933,13 +3233,36 @@
                 "ru": "voditel-negabaritnykh-gruzov"
               },
               "name": {
-                "es": "Conductor de transporte especial",
-                "en": "Abnormal load driver",
-                "pt": "Motorista de transportes especiais",
-                "fr": "Chauffeur convoi exceptionnel",
-                "de": "Schwertransportfahrer",
-                "uk": "Водій негабаритних вантажів",
-                "ru": "Водитель негабаритных грузов"
+                "es": "Transportes especiales",
+                "en": "Abnormal loads",
+                "pt": "Transportes especiais",
+                "fr": "Convois exceptionnels",
+                "de": "Schwertransporte",
+                "uk": "Негабаритні вантажі",
+                "ru": "Негабаритные грузы"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de transporte especial"
+                ],
+                "en": [
+                  "Abnormal load driver"
+                ],
+                "uk": [
+                  "Водій негабаритних вантажів"
+                ],
+                "ru": [
+                  "Водитель негабаритных грузов"
+                ],
+                "pt": [
+                  "Motorista de transportes especiais"
+                ],
+                "fr": [
+                  "Chauffeur convoi exceptionnel"
+                ],
+                "de": [
+                  "Schwertransportfahrer"
+                ]
               },
               "icon": "weight"
             },
@@ -2954,13 +3277,36 @@
                 "ru": "voditel-skotovoza"
               },
               "name": {
-                "es": "Conductor de animales vivos",
-                "en": "Livestock driver",
-                "pt": "Motorista de animais vivos",
-                "fr": "Chauffeur bétaillère",
-                "de": "Tiertransport-Fahrer",
-                "uk": "Водій для перевезення тварин",
-                "ru": "Водитель скотовоза"
+                "es": "Animales vivos",
+                "en": "Livestock",
+                "pt": "Animais vivos",
+                "fr": "Animaux vivants",
+                "de": "Tiertransporte",
+                "uk": "Перевезення тварин",
+                "ru": "Перевозка животных"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de animales vivos"
+                ],
+                "en": [
+                  "Livestock driver"
+                ],
+                "uk": [
+                  "Водій для перевезення тварин"
+                ],
+                "ru": [
+                  "Водитель скотовоза"
+                ],
+                "pt": [
+                  "Motorista de animais vivos"
+                ],
+                "fr": [
+                  "Chauffeur bétaillère"
+                ],
+                "de": [
+                  "Tiertransport-Fahrer"
+                ]
               },
               "icon": "paw-print"
             },
@@ -2975,13 +3321,36 @@
                 "ru": "voditel-lesovoza"
               },
               "name": {
-                "es": "Conductor de transporte forestal",
-                "en": "Timber truck driver",
-                "pt": "Motorista de transporte florestal",
-                "fr": "Chauffeur grumier",
-                "de": "Holztransport-Fahrer",
-                "uk": "Водій лісовоза",
-                "ru": "Водитель лесовоза"
+                "es": "Transporte forestal",
+                "en": "Timber transport",
+                "pt": "Transporte florestal",
+                "fr": "Transport de bois",
+                "de": "Holztransport",
+                "uk": "Лісовози",
+                "ru": "Лесовозы"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de transporte forestal"
+                ],
+                "en": [
+                  "Timber truck driver"
+                ],
+                "uk": [
+                  "Водій лісовоза"
+                ],
+                "ru": [
+                  "Водитель лесовоза"
+                ],
+                "pt": [
+                  "Motorista de transporte florestal"
+                ],
+                "fr": [
+                  "Chauffeur grumier"
+                ],
+                "de": [
+                  "Holztransport-Fahrer"
+                ]
               },
               "icon": "trees"
             },
@@ -2996,13 +3365,36 @@
                 "ru": "voditel-podvizhnogo-pola"
               },
               "name": {
-                "es": "Conductor de piso móvil",
-                "en": "Walking floor trailer driver",
-                "pt": "Motorista de piso móvel",
-                "fr": "Chauffeur fond mouvant",
-                "de": "Schubboden-Fahrer",
-                "uk": "Водій напівпричепа з рухомою підлогою",
-                "ru": "Водитель полуприцепа с подвижным полом"
+                "es": "Piso móvil",
+                "en": "Walking floor",
+                "pt": "Piso móvel",
+                "fr": "Fond mouvant",
+                "de": "Schubboden",
+                "uk": "Рухома підлога",
+                "ru": "Подвижный пол"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de piso móvil"
+                ],
+                "en": [
+                  "Walking floor trailer driver"
+                ],
+                "uk": [
+                  "Водій напівпричепа з рухомою підлогою"
+                ],
+                "ru": [
+                  "Водитель полуприцепа с подвижным полом"
+                ],
+                "pt": [
+                  "Motorista de piso móvel"
+                ],
+                "fr": [
+                  "Chauffeur fond mouvant"
+                ],
+                "de": [
+                  "Schubboden-Fahrer"
+                ]
               },
               "icon": "arrow-right-left"
             },
@@ -3017,13 +3409,36 @@
                 "ru": "voditel-platformy"
               },
               "name": {
-                "es": "Conductor de plataforma",
-                "en": "Flatbed driver",
-                "pt": "Motorista de plataforma",
-                "fr": "Chauffeur plateau",
-                "de": "Pritschen-Lkw-Fahrer",
-                "uk": "Водій платформи",
-                "ru": "Водитель платформы"
+                "es": "Plataformas",
+                "en": "Flatbeds",
+                "pt": "Plataformas",
+                "fr": "Plateaux",
+                "de": "Pritschen",
+                "uk": "Платформи",
+                "ru": "Платформы"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de plataforma"
+                ],
+                "en": [
+                  "Flatbed driver"
+                ],
+                "uk": [
+                  "Водій платформи"
+                ],
+                "ru": [
+                  "Водитель платформы"
+                ],
+                "pt": [
+                  "Motorista de plataforma"
+                ],
+                "fr": [
+                  "Chauffeur plateau"
+                ],
+                "de": [
+                  "Pritschen-Lkw-Fahrer"
+                ]
               },
               "icon": "layers"
             },
@@ -3038,13 +3453,36 @@
                 "ru": "voditel-samosvala"
               },
               "name": {
-                "es": "Conductor de bañera y basculante",
-                "en": "Tipper driver",
-                "pt": "Motorista de basculante",
-                "fr": "Chauffeur benne",
-                "de": "Kipper-Fahrer",
-                "uk": "Водій самоскида",
-                "ru": "Водитель самосвала"
+                "es": "Bañeras y basculantes",
+                "en": "Tippers",
+                "pt": "Basculantes",
+                "fr": "Bennes",
+                "de": "Kipper",
+                "uk": "Самоскиди",
+                "ru": "Самосвалы"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de bañera y basculante"
+                ],
+                "en": [
+                  "Tipper driver"
+                ],
+                "uk": [
+                  "Водій самоскида"
+                ],
+                "ru": [
+                  "Водитель самосвала"
+                ],
+                "pt": [
+                  "Motorista de basculante"
+                ],
+                "fr": [
+                  "Chauffeur benne"
+                ],
+                "de": [
+                  "Kipper-Fahrer"
+                ]
               },
               "icon": "mountain"
             },
@@ -3059,13 +3497,36 @@
                 "ru": "voditel-betonomeshalki"
               },
               "name": {
-                "es": "Conductor de hormigonera",
-                "en": "Concrete mixer driver",
-                "pt": "Motorista de betoneira",
-                "fr": "Chauffeur toupie béton",
-                "de": "Betonmischer-Fahrer",
-                "uk": "Водій бетонозмішувача",
-                "ru": "Водитель бетономешалки"
+                "es": "Hormigoneras",
+                "en": "Concrete mixers",
+                "pt": "Betoneiras",
+                "fr": "Toupies béton",
+                "de": "Betonmischer",
+                "uk": "Бетонозмішувачі",
+                "ru": "Бетономешалки"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de hormigonera"
+                ],
+                "en": [
+                  "Concrete mixer driver"
+                ],
+                "uk": [
+                  "Водій бетонозмішувача"
+                ],
+                "ru": [
+                  "Водитель бетономешалки"
+                ],
+                "pt": [
+                  "Motorista de betoneira"
+                ],
+                "fr": [
+                  "Chauffeur toupie béton"
+                ],
+                "de": [
+                  "Betonmischer-Fahrer"
+                ]
               },
               "icon": "construction"
             },
@@ -3080,13 +3541,36 @@
                 "ru": "voditel-manipulyatora"
               },
               "name": {
-                "es": "Conductor de camión grúa",
-                "en": "Crane truck driver",
-                "pt": "Motorista de camião grua",
-                "fr": "Chauffeur camion-grue",
-                "de": "Kran-Lkw-Fahrer",
-                "uk": "Водій маніпулятора",
-                "ru": "Водитель манипулятора"
+                "es": "Camiones grúa",
+                "en": "Crane trucks",
+                "pt": "Camiões grua",
+                "fr": "Camions-grues",
+                "de": "Kran-LKW",
+                "uk": "Маніпулятори",
+                "ru": "Манипуляторы"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de camión grúa"
+                ],
+                "en": [
+                  "Crane truck driver"
+                ],
+                "uk": [
+                  "Водій маніпулятора"
+                ],
+                "ru": [
+                  "Водитель манипулятора"
+                ],
+                "pt": [
+                  "Motorista de camião grua"
+                ],
+                "fr": [
+                  "Chauffeur camion-grue"
+                ],
+                "de": [
+                  "Kran-Lkw-Fahrer"
+                ]
               },
               "icon": "anchor"
             },
@@ -3101,13 +3585,36 @@
                 "ru": "voditel-evakuatora"
               },
               "name": {
-                "es": "Conductor de grúa",
-                "en": "Tow truck driver",
-                "pt": "Motorista de reboque",
-                "fr": "Chauffeur dépanneur",
-                "de": "Abschleppfahrer",
-                "uk": "Водій евакуатора",
-                "ru": "Водитель эвакуатора"
+                "es": "Grúas de asistencia",
+                "en": "Tow trucks",
+                "pt": "Reboques",
+                "fr": "Dépanneuses",
+                "de": "Abschleppwagen",
+                "uk": "Евакуатори",
+                "ru": "Эвакуаторы"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de grúa"
+                ],
+                "en": [
+                  "Tow truck driver"
+                ],
+                "uk": [
+                  "Водій евакуатора"
+                ],
+                "ru": [
+                  "Водитель эвакуатора"
+                ],
+                "pt": [
+                  "Motorista de reboque"
+                ],
+                "fr": [
+                  "Chauffeur dépanneur"
+                ],
+                "de": [
+                  "Abschleppfahrer"
+                ]
               },
               "icon": "wrench"
             },
@@ -3122,13 +3629,36 @@
                 "ru": "voditel-musorovoza"
               },
               "name": {
-                "es": "Conductor de recogida de residuos",
-                "en": "Waste collection driver",
-                "pt": "Motorista de recolha de resíduos",
-                "fr": "Chauffeur benne à ordures",
-                "de": "Müllwagenfahrer",
-                "uk": "Водій сміттєвоза",
-                "ru": "Водитель мусоровоза"
+                "es": "Recogida de residuos",
+                "en": "Waste collection",
+                "pt": "Recolha de resíduos",
+                "fr": "Collecte des déchets",
+                "de": "Müllabfuhr",
+                "uk": "Сміттєвози",
+                "ru": "Мусоровозы"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de recogida de residuos"
+                ],
+                "en": [
+                  "Waste collection driver"
+                ],
+                "uk": [
+                  "Водій сміттєвоза"
+                ],
+                "ru": [
+                  "Водитель мусоровоза"
+                ],
+                "pt": [
+                  "Motorista de recolha de resíduos"
+                ],
+                "fr": [
+                  "Chauffeur benne à ordures"
+                ],
+                "de": [
+                  "Müllwagenfahrer"
+                ]
               },
               "icon": "trash-2"
             },
@@ -3143,13 +3673,36 @@
                 "ru": "voditel-multilifta"
               },
               "name": {
-                "es": "Conductor de multilift y gancho",
-                "en": "Hook lift driver",
-                "pt": "Motorista de multilift",
-                "fr": "Chauffeur ampliroll",
-                "de": "Abrollkipper-Fahrer",
-                "uk": "Водій мультиліфта",
-                "ru": "Водитель мультилифта"
+                "es": "Multilift y portacontenedores",
+                "en": "Hooklifts and skip loaders",
+                "pt": "Multilift e porta-contentores",
+                "fr": "Ampliroll et porte-bennes",
+                "de": "Abroll- und Absetzkipper",
+                "uk": "Мультиліфти та контейнеровози",
+                "ru": "Мультилифты и контейнеровозы"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de multilift y gancho"
+                ],
+                "en": [
+                  "Hook lift driver"
+                ],
+                "uk": [
+                  "Водій мультиліфта"
+                ],
+                "ru": [
+                  "Водитель мультилифта"
+                ],
+                "pt": [
+                  "Motorista de multilift"
+                ],
+                "fr": [
+                  "Chauffeur ampliroll"
+                ],
+                "de": [
+                  "Abrollkipper-Fahrer"
+                ]
               },
               "icon": "recycle"
             },
@@ -3164,13 +3717,36 @@
                 "ru": "voditel-dostavki-posylok"
               },
               "name": {
-                "es": "Conductor de paquetería",
-                "en": "Parcel delivery driver",
-                "pt": "Motorista de encomendas",
-                "fr": "Chauffeur livreur de colis",
-                "de": "Paketfahrer",
-                "uk": "Водій з доставки посилок",
-                "ru": "Водитель по доставке посылок"
+                "es": "Paquetería",
+                "en": "Parcel delivery",
+                "pt": "Encomendas",
+                "fr": "Colis",
+                "de": "Paketdienst",
+                "uk": "Доставка посилок",
+                "ru": "Доставка посылок"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de paquetería"
+                ],
+                "en": [
+                  "Parcel delivery driver"
+                ],
+                "uk": [
+                  "Водій з доставки посилок"
+                ],
+                "ru": [
+                  "Водитель по доставке посылок"
+                ],
+                "pt": [
+                  "Motorista de encomendas"
+                ],
+                "fr": [
+                  "Chauffeur livreur de colis"
+                ],
+                "de": [
+                  "Paketfahrer"
+                ]
               },
               "icon": "package"
             },
@@ -3185,13 +3761,36 @@
                 "ru": "voditel-gorodskoy-dostavki"
               },
               "name": {
-                "es": "Conductor de distribución urbana",
-                "en": "City distribution driver",
-                "pt": "Motorista de distribuição urbana",
-                "fr": "Chauffeur livreur urbain",
-                "de": "Fahrer Stadtverteilung",
-                "uk": "Водій міської доставки",
-                "ru": "Водитель городской доставки"
+                "es": "Distribución urbana",
+                "en": "City distribution",
+                "pt": "Distribuição urbana",
+                "fr": "Distribution urbaine",
+                "de": "Stadtverteilung",
+                "uk": "Міська доставка",
+                "ru": "Городская доставка"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de distribución urbana"
+                ],
+                "en": [
+                  "City distribution driver"
+                ],
+                "uk": [
+                  "Водій міської доставки"
+                ],
+                "ru": [
+                  "Водитель городской доставки"
+                ],
+                "pt": [
+                  "Motorista de distribuição urbana"
+                ],
+                "fr": [
+                  "Chauffeur livreur urbain"
+                ],
+                "de": [
+                  "Fahrer Stadtverteilung"
+                ]
               },
               "icon": "building-2"
             },
@@ -3206,13 +3805,36 @@
                 "ru": "voditel-dostavki-refrizherator"
               },
               "name": {
-                "es": "Conductor de reparto refrigerado",
-                "en": "Refrigerated delivery driver",
-                "pt": "Motorista de distribuição refrigerada",
-                "fr": "Chauffeur livreur frigorifique",
-                "de": "Kühlfahrzeug-Lieferfahrer",
-                "uk": "Водій доставки в рефрижераторі",
-                "ru": "Водитель доставки в рефрижераторе"
+                "es": "Reparto refrigerado",
+                "en": "Refrigerated delivery",
+                "pt": "Distribuição refrigerada",
+                "fr": "Livraison frigorifique",
+                "de": "Kühllieferung",
+                "uk": "Доставка в рефрижераторі",
+                "ru": "Доставка в рефрижераторе"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de reparto refrigerado"
+                ],
+                "en": [
+                  "Refrigerated delivery driver"
+                ],
+                "uk": [
+                  "Водій доставки в рефрижераторі"
+                ],
+                "ru": [
+                  "Водитель доставки в рефрижераторе"
+                ],
+                "pt": [
+                  "Motorista de distribuição refrigerada"
+                ],
+                "fr": [
+                  "Chauffeur livreur frigorifique"
+                ],
+                "de": [
+                  "Kühlfahrzeug-Lieferfahrer"
+                ]
               },
               "icon": "thermometer-snowflake"
             },
@@ -3227,13 +3849,36 @@
                 "ru": "voditel-pereezdov"
               },
               "name": {
-                "es": "Conductor de mudanzas",
-                "en": "Removals driver",
-                "pt": "Motorista de mudanças",
-                "fr": "Chauffeur de déménagement",
-                "de": "Umzugsfahrer",
-                "uk": "Водій для переїздів",
-                "ru": "Водитель для переездов"
+                "es": "Mudanzas",
+                "en": "Removals",
+                "pt": "Mudanças",
+                "fr": "Déménagements",
+                "de": "Umzüge",
+                "uk": "Переїзди",
+                "ru": "Переезды"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de mudanzas"
+                ],
+                "en": [
+                  "Removals driver"
+                ],
+                "uk": [
+                  "Водій для переїздів"
+                ],
+                "ru": [
+                  "Водитель для переездов"
+                ],
+                "pt": [
+                  "Motorista de mudanças"
+                ],
+                "fr": [
+                  "Chauffeur de déménagement"
+                ],
+                "de": [
+                  "Umzugsfahrer"
+                ]
               },
               "icon": "sofa"
             },
@@ -3248,13 +3893,36 @@
                 "ru": "voditel-srochnykh-perevozok"
               },
               "name": {
-                "es": "Conductor de transporte urgente",
-                "en": "Express delivery driver",
-                "pt": "Motorista de transporte urgente",
-                "fr": "Chauffeur transport express",
-                "de": "Expressfahrer",
-                "uk": "Водій термінових перевезень",
-                "ru": "Водитель срочных перевозок"
+                "es": "Transporte urgente",
+                "en": "Express transport",
+                "pt": "Transporte urgente",
+                "fr": "Transport express",
+                "de": "Expresstransport",
+                "uk": "Термінові перевезення",
+                "ru": "Срочные перевозки"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de transporte urgente"
+                ],
+                "en": [
+                  "Express delivery driver"
+                ],
+                "uk": [
+                  "Водій термінових перевезень"
+                ],
+                "ru": [
+                  "Водитель срочных перевозок"
+                ],
+                "pt": [
+                  "Motorista de transporte urgente"
+                ],
+                "fr": [
+                  "Chauffeur transport express"
+                ],
+                "de": [
+                  "Expressfahrer"
+                ]
               },
               "icon": "zap"
             },
@@ -3269,13 +3937,36 @@
                 "ru": "voditel-dostavki-posledney-mili"
               },
               "name": {
-                "es": "Conductor de última milla",
-                "en": "Last-mile delivery driver",
-                "pt": "Motorista de última milha",
-                "fr": "Chauffeur-livreur du dernier kilomètre",
-                "de": "Auslieferungsfahrer",
-                "uk": "Водій доставки останньої милі",
-                "ru": "Водитель доставки последней мили"
+                "es": "Última milla",
+                "en": "Last mile",
+                "pt": "Última milha",
+                "fr": "Dernier kilomètre",
+                "de": "Letzte Meile",
+                "uk": "Остання миля",
+                "ru": "Последняя миля"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de última milla"
+                ],
+                "en": [
+                  "Last-mile delivery driver"
+                ],
+                "uk": [
+                  "Водій доставки останньої милі"
+                ],
+                "ru": [
+                  "Водитель доставки последней мили"
+                ],
+                "pt": [
+                  "Motorista de última milha"
+                ],
+                "fr": [
+                  "Chauffeur-livreur du dernier kilomètre"
+                ],
+                "de": [
+                  "Auslieferungsfahrer"
+                ]
               },
               "icon": "map-pin"
             },
@@ -3290,39 +3981,46 @@
                 "ru": "voditel-avtobusa"
               },
               "name": {
-                "es": "Conductor de autobús",
-                "en": "Bus driver",
-                "pt": "Motorista de autocarro",
-                "fr": "Chauffeur de bus",
-                "de": "Busfahrer",
-                "uk": "Водій автобуса",
-                "ru": "Водитель автобуса"
+                "es": "Autobuses urbanos",
+                "en": "City buses",
+                "pt": "Autocarros urbanos",
+                "fr": "Bus urbains",
+                "de": "Stadtbusse",
+                "uk": "Міські автобуси",
+                "ru": "Городские автобусы"
               },
               "synonyms": {
                 "es": [
+                  "Conductor de autobús",
                   "chófer de autobús"
                 ],
                 "en": [
+                  "Bus driver",
                   "coach driver"
                 ],
                 "pt": [
+                  "Motorista de autocarro",
                   "condutor de autocarro",
                   "motorista de passageiros",
                   "motorista de pesados de passageiros"
                 ],
                 "fr": [
+                  "Chauffeur de bus",
                   "chauffeur d'autocar",
                   "conducteur de bus"
                 ],
                 "de": [
+                  "Busfahrer",
                   "Reisebusfahrer",
                   "Linienbusfahrer",
                   "Omnibusfahrer"
                 ],
                 "uk": [
+                  "Водій автобуса",
                   "водій D"
                 ],
                 "ru": [
+                  "Водитель автобуса",
                   "водитель D"
                 ]
               },
@@ -3339,13 +4037,36 @@
                 "ru": "voditel-turisticheskogo-avtobusa"
               },
               "name": {
-                "es": "Conductor de autocar",
-                "en": "Coach driver",
-                "pt": "Motorista de autocarro de turismo",
-                "fr": "Conducteur d'autocar",
-                "de": "Reisebusfahrer",
-                "uk": "Водій туристичного автобуса",
-                "ru": "Водитель туристического автобуса"
+                "es": "Autocares turísticos",
+                "en": "Tourist coaches",
+                "pt": "Autocarros de turismo",
+                "fr": "Autocars de tourisme",
+                "de": "Reisebusse",
+                "uk": "Туристичні автобуси",
+                "ru": "Туристические автобусы"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de autocar"
+                ],
+                "en": [
+                  "Coach driver"
+                ],
+                "uk": [
+                  "Водій туристичного автобуса"
+                ],
+                "ru": [
+                  "Водитель туристического автобуса"
+                ],
+                "pt": [
+                  "Motorista de autocarro de turismo"
+                ],
+                "fr": [
+                  "Conducteur d'autocar"
+                ],
+                "de": [
+                  "Reisebusfahrer"
+                ]
               },
               "icon": "bus-front"
             },
@@ -3360,13 +4081,36 @@
                 "ru": "voditel-shkolnogo-avtobusa"
               },
               "name": {
-                "es": "Conductor de transporte escolar",
-                "en": "School bus driver",
-                "pt": "Motorista de transporte escolar",
-                "fr": "Chauffeur de car scolaire",
-                "de": "Schulbusfahrer",
-                "uk": "Водій шкільного автобуса",
-                "ru": "Водитель школьного автобуса"
+                "es": "Transporte escolar",
+                "en": "School transport",
+                "pt": "Transporte escolar",
+                "fr": "Transport scolaire",
+                "de": "Schülerbeförderung",
+                "uk": "Шкільні перевезення",
+                "ru": "Школьные перевозки"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de transporte escolar"
+                ],
+                "en": [
+                  "School bus driver"
+                ],
+                "uk": [
+                  "Водій шкільного автобуса"
+                ],
+                "ru": [
+                  "Водитель школьного автобуса"
+                ],
+                "pt": [
+                  "Motorista de transporte escolar"
+                ],
+                "fr": [
+                  "Chauffeur de car scolaire"
+                ],
+                "de": [
+                  "Schulbusfahrer"
+                ]
               },
               "icon": "school"
             },
@@ -3381,13 +4125,36 @@
                 "ru": "voditel-mezhdugorodnego-avtobusa"
               },
               "name": {
-                "es": "Conductor de autobús de larga distancia",
-                "en": "Long-distance coach driver",
-                "pt": "Motorista de autocarro de longa distância",
-                "fr": "Chauffeur de car longue distance",
-                "de": "Fernbusfahrer",
-                "uk": "Водій міжміського автобуса",
-                "ru": "Водитель междугороднего автобуса"
+                "es": "Larga distancia",
+                "en": "Long distance",
+                "pt": "Longa distância",
+                "fr": "Longue distance",
+                "de": "Fernverkehr",
+                "uk": "Міжміські рейси",
+                "ru": "Междугородние рейсы"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de autobús de larga distancia"
+                ],
+                "en": [
+                  "Long-distance coach driver"
+                ],
+                "uk": [
+                  "Водій міжміського автобуса"
+                ],
+                "ru": [
+                  "Водитель междугороднего автобуса"
+                ],
+                "pt": [
+                  "Motorista de autocarro de longa distância"
+                ],
+                "fr": [
+                  "Chauffeur de car longue distance"
+                ],
+                "de": [
+                  "Fernbusfahrer"
+                ]
               },
               "icon": "route"
             },
@@ -3410,7 +4177,8 @@
                 "uk": "Таксист",
                 "ru": "Таксист"
               },
-              "icon": "car-taxi-front"
+              "icon": "car-taxi-front",
+              "open_for_posts": false
             },
             {
               "slug": {
@@ -3423,13 +4191,43 @@
                 "ru": "voditel-vtc"
               },
               "name": {
-                "es": "Conductor VTC",
-                "en": "Private hire driver",
-                "pt": "Motorista TVDE",
-                "fr": "Chauffeur VTC",
-                "de": "Mietwagenfahrer",
-                "uk": "Водій VTC",
-                "ru": "Водитель VTC"
+                "es": "Taxi y VTC",
+                "en": "Taxi and private hire",
+                "pt": "Táxi e TVDE",
+                "fr": "Taxi et VTC",
+                "de": "Taxi und Mietwagen",
+                "uk": "Таксі та VTC",
+                "ru": "Такси и VTC"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor VTC",
+                  "taxi"
+                ],
+                "en": [
+                  "Private hire driver",
+                  "taxi driver"
+                ],
+                "uk": [
+                  "Водій VTC",
+                  "таксі"
+                ],
+                "ru": [
+                  "Водитель VTC",
+                  "такси"
+                ],
+                "pt": [
+                  "Motorista TVDE",
+                  "táxi"
+                ],
+                "fr": [
+                  "Chauffeur VTC",
+                  "taxi"
+                ],
+                "de": [
+                  "Mietwagenfahrer",
+                  "Taxi"
+                ]
               },
               "icon": "car"
             },
@@ -3444,13 +4242,36 @@
                 "ru": "voditel-skoroy-pomoshchi"
               },
               "name": {
-                "es": "Conductor de ambulancia",
-                "en": "Ambulance driver",
-                "pt": "Motorista de ambulância",
-                "fr": "Conducteur d'ambulance",
-                "de": "Rettungswagenfahrer",
-                "uk": "Водій швидкої допомоги",
-                "ru": "Водитель скорой помощи"
+                "es": "Transporte sanitario",
+                "en": "Medical transport",
+                "pt": "Transporte sanitário",
+                "fr": "Transport sanitaire",
+                "de": "Krankentransport",
+                "uk": "Санітарний транспорт",
+                "ru": "Санитарный транспорт"
+              },
+              "synonyms": {
+                "es": [
+                  "Conductor de ambulancia"
+                ],
+                "en": [
+                  "Ambulance driver"
+                ],
+                "uk": [
+                  "Водій швидкої допомоги"
+                ],
+                "ru": [
+                  "Водитель скорой помощи"
+                ],
+                "pt": [
+                  "Motorista de ambulância"
+                ],
+                "fr": [
+                  "Conducteur d'ambulance"
+                ],
+                "de": [
+                  "Rettungswagenfahrer"
+                ]
               },
               "icon": "ambulance"
             },
@@ -3584,7 +4405,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "open_for_posts": false
             },
             {
               "slug": {
@@ -3633,7 +4455,8 @@
                   "водитель грузовика"
                 ]
               },
-              "icon": "truck"
+              "icon": "truck",
+              "open_for_posts": false
             },
             {
               "slug": {
@@ -3685,7 +4508,8 @@
                   "водитель буса"
                 ]
               },
-              "icon": "truck"
+              "icon": "truck",
+              "open_for_posts": false
             },
             {
               "slug": {
@@ -3706,7 +4530,8 @@
                 "uk": "Логіст-диспетчер",
                 "ru": "Логист-диспетчер"
               },
-              "icon": "route"
+              "icon": "route",
+              "open_for_posts": false
             },
             {
               "slug": {
@@ -3727,7 +4552,8 @@
                 "uk": "Оператор логістики",
                 "ru": "Оператор логистики"
               },
-              "icon": "boxes"
+              "icon": "boxes",
+              "open_for_posts": false
             },
             {
               "slug": {
@@ -3779,7 +4605,8 @@
                   "логист"
                 ]
               },
-              "icon": "clipboard-list"
+              "icon": "clipboard-list",
+              "open_for_posts": false
             },
             {
               "slug": {
@@ -3800,7 +4627,8 @@
                 "uk": "Менеджер автопарку",
                 "ru": "Менеджер автопарка"
               },
-              "icon": "truck"
+              "icon": "truck",
+              "open_for_posts": false
             },
             {
               "slug": {
@@ -3821,7 +4649,8 @@
                 "uk": "Директор з транспорту",
                 "ru": "Директор по транспорту"
               },
-              "icon": "briefcase"
+              "icon": "briefcase",
+              "open_for_posts": false
             },
             {
               "slug": {
@@ -3888,7 +4717,8 @@
                   "грузоперевозки"
                 ]
               },
-              "icon": "sofa"
+              "icon": "sofa",
+              "open_for_posts": false
             }
           ]
         },

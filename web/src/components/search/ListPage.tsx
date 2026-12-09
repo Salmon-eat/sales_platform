@@ -30,7 +30,7 @@ import {
   sortPairs,
 } from "@/lib/search-url";
 import { formatFilterNumber } from "@/lib/listing-format";
-import { categoryPageKey, isJobsSection, sectionUi } from "@/lib/sections";
+import { categoryPageKey, isJobsSection, offeredKinds, sectionUi } from "@/lib/sections";
 import { absoluteUrl, apiAlternates, jsonLd, localePathMeta } from "@/lib/seo";
 import type { ResolveOut, SearchResponse } from "@/lib/types";
 
@@ -169,7 +169,7 @@ export async function ListPage({
   const categoryPage = categoryPageKey(state.section.key, state.sector?.key);
   const pageKey = categoryPage ?? state.section.key;
   const headUi = sectionUi(pageKey);
-  const tileCategories = categoryPage ? (categories.find((c) => c.slug === state.sector?.slug)?.children ?? []) : categories;
+  const tileCategories = offeredKinds(categoryPage ? (categories.find((c) => c.slug === state.sector?.slug)?.children ?? []) : categories);
   const headParams = new Set<string>(headUi.headSearch?.selects.map((s) => s.param) ?? []);
   const picksKind = Boolean(headUi.headSearch?.selects.some((s) => s.param === "category"));
   const searchBox = (selects: Parameters<typeof SearchBox>[0]["selects"] = [], panel?: Parameters<typeof SearchBox>[0]["panel"]) => (

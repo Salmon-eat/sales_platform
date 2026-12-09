@@ -55,7 +55,7 @@ async def check_needs(session: AsyncSession, body: EmployerRequestIn) -> None:
     section_key = await session.scalar(
         select(Section.key)
         .join(Category, Category.section_id == Section.id)
-        .where(Category.id == body.category_id, Category.is_enabled)
+        .where(Category.id == body.category_id, Category.is_enabled, Category.open_for_posts)
     )
     if section_key != JOBS_SECTION:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "category")

@@ -690,6 +690,7 @@
       "category_not_final": "Оберіть точнішу категорію.",
       "other_profession_required": "Вкажіть професію.",
       "category_not_found": "Оберіть категорію зі списку.",
+      "category_closed": "Ця категорія більше не приймає нових оголошень. Оберіть іншу зі списку.",
       "location_required": "Оберіть місто.",
       "invalid": "Перевірте заповнені поля.",
       "too_many": "Забагато спроб. Спробуйте трохи пізніше.",
@@ -1221,9 +1222,7 @@
       "driversSpecial": "Спеціалізовані перевезення",
       "driversIndustrial": "Промислові перевезення й послуги",
       "driversDelivery": "Розвезення й доставка",
-      "driversPassengers": "Пасажирські перевезення",
-      "driversByLicence": "За категорією прав",
-      "driversOffice": "Логістика й офіс"
+      "driversPassengers": "Пасажирські перевезення"
     }
   }
 }

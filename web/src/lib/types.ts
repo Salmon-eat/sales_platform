@@ -66,6 +66,8 @@ export type CategoryNode = {
   required?: string[];
   /** "Other": the ad names its own trade in other_profession */
   asks_name?: boolean;
+  /** false: a retired kind, still holding its old ads but offered nowhere for new ones */
+  open_for_posts?: boolean;
   children: CategoryNode[];
 };
 
@@ -960,6 +962,7 @@ export type AdminCategory = {
   is_enabled: boolean;
   /** "Other": the ad names its own trade */
   asks_name?: boolean;
+  open_for_posts?: boolean;
   attributes: AdminAttribute[];
   children: AdminCategory[];
 };

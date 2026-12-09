@@ -8,6 +8,7 @@ import { useMemo, useRef, useState } from "react";
 import { actOnAd, type AdInput, saveAd } from "@/app/[locale]/my-actions";
 import { asLocale } from "@/i18n/routing";
 import { localizedPath } from "@/lib/routes";
+import { offeredKinds } from "@/lib/sections";
 import type { AttributeDef, CategoryNode, MyListingDetail, Taxonomy } from "@/lib/types";
 
 import { AdPreview } from "./AdPreview";
@@ -42,11 +43,12 @@ const PERIODS = ["", "month", "week", "day", "hour"] as const;
 /** statuses the author can send for checking; an active ad is simply saved */
 const SUBMITTABLE = ["draft", "rejected", "expired", "paused"];
 
-/** Leaf categories only: a heading with children is not a place for an ad. */
-function leaves(nodes: CategoryNode[]): { id: number; name: string; depth: number }[] {
+/** Leaf categories only: a heading with children is not a place for an ad. A retired kind is offered
+ * only to the ad already in it. */
+function leaves(nodes: CategoryNode[], current: number): { id: number; name: string; depth: number }[] {
   const out: { id: number; name: string; depth: number }[] = [];
   const walk = (list: CategoryNode[], depth: number) => {
-    for (const node of list) {
+    for (const node of offeredKinds(list, current)) {
       if (node.children?.length) {
         out.push({ id: -node.id, name: node.name, depth }); // a heading, not choosable
         walk(node.children, depth + 1);
@@ -114,7 +116,8 @@ export function PostWizard({ taxonomy, defaults, maxPhotos, days, initial }: Pro
   const top = useRef<HTMLDivElement>(null);
 
   const section = sections.find((s) => s.key === draft.sectionKey);
-  const options = useMemo(() => (section ? leaves(section.categories) : []), [section]);
+  const savedCategory = saved?.category_id ?? 0;
+  const options = useMemo(() => (section ? leaves(section.categories, savedCategory) : []), [section, savedCategory]);
   const category = section && draft.categoryId ? findCategory(section.categories, draft.categoryId) : null;
   // the category's own fields first: a car's make comes before the year and mileage every vehicle has
   const fields: AttributeDef[] = [...(category?.attributes ?? []), ...(section?.attributes ?? [])];

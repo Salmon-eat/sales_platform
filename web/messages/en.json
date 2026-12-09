@@ -690,6 +690,7 @@
       "category_not_final": "Choose a more precise category.",
       "other_profession_required": "Write the profession.",
       "category_not_found": "Choose a category from the list.",
+      "category_closed": "This category no longer takes new ads. Choose another one from the list.",
       "location_required": "Choose a city.",
       "invalid": "Please check the fields.",
       "too_many": "Too many attempts. Try again a little later.",
@@ -1221,9 +1222,7 @@
       "driversSpecial": "Specialised transport",
       "driversIndustrial": "Industrial transport and services",
       "driversDelivery": "Distribution and delivery",
-      "driversPassengers": "Passenger transport",
-      "driversByLicence": "By driving licence",
-      "driversOffice": "Planning, logistics and office"
+      "driversPassengers": "Passenger transport"
     }
   }
 }
