@@ -2944,24 +2944,68 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
 .kind-tile--on svg {
   color: #fff;
 }
-/* a tile with a photo (SECTION_UI.tilePhotos): the picture fills the top edge to edge, 3:2, the words
-   below; the current one keeps the orange frame and label */
-.kind-tile--photo {
-  padding: 0 0 8px;
-  overflow: hidden;
+/* a row with photos (SECTION_UI.tilePhotos), as in the client's mock-up: six wide 3:2 cards across the
+   page, the photo filling the card, the icon and name in white on a dark fade at the bottom. Kinds still
+   without a photo keep the same size with their icon in the middle. */
+.kind-tiles--photos {
+  gap: 10px;
 }
-.kind-tile__photo {
-  display: block;
-  width: 100%;
-  height: auto;
+.kind-tiles--photos .kind-tile {
+  flex: 0 0 calc((100% - 50px) / 6);
+  min-width: 150px;
+  min-height: 0;
   aspect-ratio: 3 / 2;
-  object-fit: cover;
+  font-size: 13px;
 }
-.kind-tile--photo > span {
-  padding: 0 4px;
+.kind-tile--photo {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: end;
+  align-items: center;
+  column-gap: 6px;
+  row-gap: 2px;
+  padding: 10px;
+  overflow: hidden;
+  border: 0;
+  color: #fff;
+  text-align: left;
+}
+.kind-tile--photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to top, rgba(10, 14, 22, 0.82), rgba(10, 14, 22, 0.25) 45%, transparent 70%);
+}
+.kind-tile--photo > * {
+  position: relative;
+  z-index: 2;
+}
+.kind-tile--photo > .kind-tile__photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s;
+}
+.kind-tile--photo:hover > .kind-tile__photo {
+  transform: scale(1.04);
+}
+.kind-tile--photo svg {
+  color: #fff;
+}
+.kind-tile--photo .kind-tile__count {
+  grid-column: 1 / -1;
+  color: rgba(255, 255, 255, 0.8);
 }
 .kind-tile--photo.kind-tile--on {
-  box-shadow: inset 0 0 0 2px var(--accent);
+  box-shadow: inset 0 0 0 3px var(--accent);
+}
+.kind-tile--photo.kind-tile--on::before {
+  background: linear-gradient(to top, rgba(255, 98, 0, 0.92), rgba(255, 98, 0, 0.3) 45%, transparent 70%);
 }
 @media (max-width: 640px) {
   .kind-tiles {

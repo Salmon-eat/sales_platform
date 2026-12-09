@@ -121,7 +121,7 @@ export async function KindTiles({ uiKey, categories, level, data, pairs, state, 
 
   return (
     <div className="container">
-      <ScrollRow className="kind-tiles" label={t("categoriesAds")}>
+      <ScrollRow className={tilePhotos ? "kind-tiles kind-tiles--photos" : "kind-tiles"} label={t("categoriesAds")}>
         {[all, ...kinds, ...filters].map((tile) => {
           const Icon = iconByName(tile.icon);
           return (
@@ -133,11 +133,9 @@ export async function KindTiles({ uiKey, categories, level, data, pairs, state, 
               className={["kind-tile", tile.photo && "kind-tile--photo", tile.on && "kind-tile--on"].filter(Boolean).join(" ")}
               aria-current={tile.on ? "page" : undefined}
             >
-              {tile.photo ? (
-                <img src={tile.photo} alt="" width={120} height={80} loading="lazy" className="kind-tile__photo" />
-              ) : (
-                <Icon size={24} strokeWidth={1.8} aria-hidden />
-              )}
+              {tile.photo && <img src={tile.photo} alt="" width={240} height={160} loading="lazy" className="kind-tile__photo" />}
+              {/* on a photo the icon sits small before the name, as in the client's mock-up */}
+              <Icon size={tile.photo ? 16 : 24} strokeWidth={1.8} aria-hidden />
               <span>{tile.label}</span>
               {tile.count !== undefined && <small className="kind-tile__count">{t("found", { count: tile.count })}</small>}
             </Link>
