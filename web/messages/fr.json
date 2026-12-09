@@ -427,7 +427,30 @@
     "posted_7d": "7 derniers jours",
     "posted_15d": "15 derniers jours",
     "posted_30d": "30 derniers jours",
-    "sort_distance": "Les plus proches"
+    "sort_distance": "Les plus proches",
+    "near": {
+      "start": "Près de moi",
+      "title": "Près de moi",
+      "radius": "Rayon",
+      "leave": "Retour à la liste",
+      "locating": "Localisation en cours…",
+      "denied": "Le navigateur n’a pas donné accès à votre position. Placez un point sur la carte ou",
+      "failed": "Impossible de savoir où vous êtes. Placez un point sur la carte ou",
+      "error": "La recherche a échoué. Placez un point de la carte en Espagne ou",
+      "retry": "réessayez",
+      "rough": "Position approximative (± {m} m) : touchez la carte pour la préciser.",
+      "mapLabel": "Carte des annonces proches",
+      "tapHint": "Touchez la carte pour chercher depuis un autre point.",
+      "pick": "Choisir un point sur la carte",
+      "loading": "Recherche à proximité…",
+      "found": "{count, plural, one {# annonce} other {# annonces}} dans un rayon de {radius}",
+      "empty": "Rien à proximité pour l’instant. Élargissez le rayon : seules les annonces dont l’auteur a placé le lieu exact apparaissent ici.",
+      "more": "Les {shown} plus proches sont affichées. Réduisez le rayon ou ajoutez des filtres.",
+      "metres": "{m} m",
+      "km": "{km} km",
+      "here": "Chercher depuis le centre de la carte",
+      "outside": "La recherche ne fonctionne qu’en Espagne : placez un point sur la carte en Espagne."
+    }
   },
   "seo": {
     "whereSpain": "Espagne",
@@ -695,7 +718,9 @@
     "pinOpen": "Placer sur la carte",
     "pinTap": "Touchez la carte pour placer le repère",
     "pinSet": "Repère placé. Touchez ailleurs pour le déplacer.",
-    "pinRemove": "Retirer le repère"
+    "pinRemove": "Retirer le repère",
+    "pinHere": "Placer le repère au centre de la carte",
+    "pinOutside": "Le repère doit être en Espagne. Déplacez-le."
   },
   "myAds": {
     "stats": "Statistiques",

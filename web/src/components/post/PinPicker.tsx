@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 
 import { LazyMap } from "@/components/map/LazyMap";
-import { type MapPoint, SPAIN_CENTRE } from "@/components/map/map-types";
+import { inSpain, type MapPoint, SPAIN_CENTRE } from "@/components/map/map-types";
 import type { LocationRef } from "@/lib/types";
 
 type Props = {
@@ -25,6 +25,13 @@ export function PinPicker({ town, pin, onChange }: Props) {
   const [townPoint, setTownPoint] = useState<MapPoint | null>(null);
   // the map starts on the saved pin or the town, and stays where the person moved it afterwards
   const [start] = useState(pin);
+  const [outside, setOutside] = useState(false);
+
+  // the API takes points in Spain only: say so by the map, not as a failed save later
+  const pick = (point: MapPoint) => {
+    setOutside(!inSpain(point));
+    if (inSpain(point)) onChange(point);
+  };
 
   useEffect(() => {
     if (!open || start || !town?.slug) return;
@@ -55,12 +62,13 @@ export function PinPicker({ town, pin, onChange }: Props) {
             center={start ?? townPoint ?? SPAIN_CENTRE}
             zoom={start || townPoint ? 15 : 6}
             markers={markers}
-            onPick={onChange}
+            onPick={pick}
+            pickHere={t("pinHere")}
             label={t("pinTitle")}
             className="pin-picker__map"
           />
           <div className="pin-picker__bar">
-            <span>{pin ? t("pinSet") : t("pinTap")}</span>
+            <span role={outside ? "alert" : undefined}>{outside ? t("pinOutside") : pin ? t("pinSet") : t("pinTap")}</span>
             {pin && (
               <button type="button" className="btn btn--outline btn--sm" onClick={() => onChange(null)}>
                 <X size={16} aria-hidden />

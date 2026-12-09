@@ -64,3 +64,102 @@
     height: 260px;
   }
 }
+
+/* a crosshair over the map's centre, the spot "pick the centre" takes */
+.site-map-wrap {
+  position: relative;
+  display: grid;
+  gap: 8px;
+}
+
+.site-map__aim {
+  position: absolute;
+  left: 50%;
+  top: 160px; /* half the map's height */
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.site-map__pick {
+  justify-self: start;
+}
+
+/* "near me" on a list page */
+.near-me {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.near-me--start {
+  display: flex;
+  margin-bottom: 8px;
+}
+
+.near-me--start .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.near-me__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.near-me__bar .chips-row {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+
+.near-me__bar .chip {
+  white-space: nowrap;
+}
+
+.near-me__bar .btn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.near-me__problem {
+  color: var(--danger, #b42318);
+}
+
+.near-me__hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.near-me__link {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-text, var(--accent));
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .site-map__aim {
+    top: 130px;
+  }
+
+  /* the title and "back to the list" on one line, the radii on the next */
+  .near-me__bar .chips-row {
+    order: 3;
+    flex: 1 1 100%;
+  }
+}

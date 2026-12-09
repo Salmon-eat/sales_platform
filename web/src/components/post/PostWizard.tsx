@@ -373,7 +373,7 @@ export function PostWizard({ taxonomy, defaults, maxPhotos, days, initial }: Pro
 
         {step === "place" && (
           <>
-            <TownPicker value={draft.town} invalid={invalid("town")} onChange={(town) => update({ town, pin: null })} />
+            <TownPicker value={draft.town} invalid={invalid("town")} onChange={(town) => update({ town, pin: town.id === draft.town?.id ? draft.pin : null })} />
             <PinPicker key={draft.town?.slug} town={draft.town} pin={draft.pin} onChange={(pin) => update({ pin })} />
             <div className="field">
               <span>{t("price")}</span>

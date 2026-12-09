@@ -234,6 +234,8 @@ export type SearchResponse = {
   corrected?: Correction[];
   /** nothing carries the typed words: these ads come from the category those words belong to */
   close_enough?: { category: string; section_slug: string | null; category_slug: string | null } | null;
+  /** "near me" only: the page's ads on the map */
+  pins?: { id: number; lat: number; lon: number }[] | null;
 };
 
 // ---------- public pages ----------

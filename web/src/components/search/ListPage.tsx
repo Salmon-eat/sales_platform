@@ -39,6 +39,7 @@ import { FiltersSheet } from "./FiltersSheet";
 import { headFormFields, headSelects } from "./head-search";
 import { HeadForm } from "./HeadForm";
 import { LinkSelect } from "./LinkSelect";
+import { NearMe } from "./NearMe";
 import { QuickFilters } from "./QuickFilters";
 import { SearchBox } from "./SearchBox";
 import { SectionRail } from "./SectionRail";
@@ -415,6 +416,15 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
       <section className="search-results">
         {q && <TrackSearch q={q} found={data.total} />}
         <QuickFilters data={data} pairs={canonical} state={state} link={link} />
+        <NearMe
+          locale={locale}
+          sectionKey={state.section.key}
+          category={state.profession?.slug ?? state.sector?.slug ?? null}
+          pairs={canonical}
+          jobs={jobs}
+          listClass={listClass}
+          enabled={Boolean(head)}
+        >
         <div className="search-toolbar">
           {/* only the jobs section counts vacancies; everywhere else these are ads */}
           {countTitle ? (
@@ -574,6 +584,7 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
             )}
           </nav>
         )}
+        </NearMe>
       </section>
       {rail}
     </div>

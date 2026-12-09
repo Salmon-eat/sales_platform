@@ -427,7 +427,30 @@
     "posted_7d": "Últimos 7 días",
     "posted_15d": "Últimos 15 días",
     "posted_30d": "Últimos 30 días",
-    "sort_distance": "Más cercanas"
+    "sort_distance": "Más cercanas",
+    "near": {
+      "start": "Cerca de mí",
+      "title": "Cerca de mí",
+      "radius": "Radio",
+      "leave": "Volver a la lista",
+      "locating": "Buscando dónde estás…",
+      "denied": "El navegador no dio acceso a tu ubicación. Marca un punto en el mapa o",
+      "failed": "No pudimos saber dónde estás. Marca un punto en el mapa o",
+      "error": "La búsqueda falló. Marca un punto del mapa en España o",
+      "retry": "inténtalo de nuevo",
+      "rough": "Ubicación aproximada (± {m} m): precísala tocando el mapa.",
+      "mapLabel": "Mapa de anuncios cercanos",
+      "tapHint": "Toca el mapa para buscar desde otro punto.",
+      "pick": "Elegir un punto en el mapa",
+      "loading": "Buscando cerca…",
+      "found": "{count, plural, one {# anuncio} other {# anuncios}} en un radio de {radius}",
+      "empty": "Aún no hay nada cerca. Amplía el radio: aquí solo aparecen los anuncios cuyo autor marcó el lugar exacto en el mapa.",
+      "more": "Se muestran los {shown} más cercanos. Reduce el radio o añade filtros.",
+      "metres": "{m} m",
+      "km": "{km} km",
+      "here": "Buscar desde el centro del mapa",
+      "outside": "La búsqueda solo funciona en España: marca un punto en el mapa de España."
+    }
   },
   "seo": {
     "whereSpain": "España",
@@ -695,7 +718,9 @@
     "pinOpen": "Marcar en el mapa",
     "pinTap": "Toca el mapa para poner la marca",
     "pinSet": "Marca puesta. Puedes tocar en otro sitio para moverla.",
-    "pinRemove": "Quitar la marca"
+    "pinRemove": "Quitar la marca",
+    "pinHere": "Poner la marca en el centro del mapa",
+    "pinOutside": "La marca debe estar en España. Muévela."
   },
   "myAds": {
     "stats": "Estadísticas",

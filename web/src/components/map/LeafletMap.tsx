@@ -5,7 +5,7 @@ import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { useEffect, useRef } from "react";
 
-import { MAP_ATTRIBUTION, MAP_TILES, type MapPoint, type MapProps } from "./map-types";
+import { MAP_ATTRIBUTION, MAP_TILES, type MapMarker, type MapPoint, type MapProps } from "./map-types";
 
 // a CSS pin instead of Leaflet's image icons: the bundler does not ship those, and one look everywhere
 const pin = (active: boolean) =>
@@ -21,7 +21,9 @@ const latLng = (p: MapPoint): L.LatLngExpression => [p.lat, p.lon];
  * The one map of the site (posting form, "near me"). Loaded only when opened (LazyMap), so the
  * list pages and their search engines never pay for it, and the tiles are fetched only then.
  */
-export function LeafletMap({ center, zoom = 14, markers = [], circle, onPick, label, className }: MapProps) {
+const NO_MARKERS: MapMarker[] = [];
+
+export function LeafletMap({ center, zoom = 14, markers = NO_MARKERS, circle, onPick, pickHere, label, className }: MapProps) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
   const layer = useRef<L.LayerGroup | null>(null);
@@ -72,7 +74,22 @@ export function LeafletMap({ center, zoom = 14, markers = [], circle, onPick, la
     if (!circle) map.current?.setView([lat, lon], zoom);
   }, [lat, lon, zoom, circle]);
 
-  return (
+  const pickCentre = () => {
+    const c = map.current?.getCenter();
+    if (c) onPick?.({ lat: c.lat, lon: c.lng });
+  };
+
+  const view = (
     <div ref={box} className={className ? `site-map ${className}` : "site-map"} role="application" aria-label={label} />
+  );
+  if (!onPick || !pickHere) return view;
+  return (
+    <div className="site-map-wrap">
+      {view}
+      <span className="site-map__aim" aria-hidden />
+      <button type="button" className="btn btn--outline btn--sm site-map__pick" onClick={pickCentre}>
+        {pickHere}
+      </button>
+    </div>
   );
 }

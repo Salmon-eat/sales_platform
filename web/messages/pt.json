@@ -427,7 +427,30 @@
     "posted_7d": "Últimos 7 dias",
     "posted_15d": "Últimos 15 dias",
     "posted_30d": "Últimos 30 dias",
-    "sort_distance": "Mais próximas"
+    "sort_distance": "Mais próximas",
+    "near": {
+      "start": "Perto de mim",
+      "title": "Perto de mim",
+      "radius": "Raio",
+      "leave": "Voltar à lista",
+      "locating": "A localizar…",
+      "denied": "O navegador não deu acesso à localização. Marque um ponto no mapa ou",
+      "failed": "Não foi possível saber onde está. Marque um ponto no mapa ou",
+      "error": "A pesquisa falhou. Marque um ponto do mapa em Espanha ou",
+      "retry": "tente de novo",
+      "rough": "Localização aproximada (± {m} m): toque no mapa para a afinar.",
+      "mapLabel": "Mapa de anúncios perto",
+      "tapHint": "Toque no mapa para pesquisar a partir de outro ponto.",
+      "pick": "Escolher um ponto no mapa",
+      "loading": "A procurar perto…",
+      "found": "{count, plural, one {# anúncio} other {# anúncios}} num raio de {radius}",
+      "empty": "Ainda nada perto. Aumente o raio: aqui só aparecem anúncios cujo autor marcou o local exato no mapa.",
+      "more": "Mostram-se os {shown} mais próximos. Reduza o raio ou adicione filtros.",
+      "metres": "{m} m",
+      "km": "{km} km",
+      "here": "Pesquisar a partir do centro do mapa",
+      "outside": "A pesquisa só funciona em Espanha: marque um ponto no mapa em Espanha."
+    }
   },
   "seo": {
     "whereSpain": "Espanha",
@@ -695,7 +718,9 @@
     "pinOpen": "Marcar no mapa",
     "pinTap": "Toque no mapa para colocar a marca",
     "pinSet": "Marca colocada. Toque noutro sítio para a mover.",
-    "pinRemove": "Remover a marca"
+    "pinRemove": "Remover a marca",
+    "pinHere": "Colocar a marca no centro do mapa",
+    "pinOutside": "A marca tem de estar em Espanha. Mova-a."
   },
   "myAds": {
     "stats": "Estatísticas",

@@ -427,7 +427,30 @@
     "posted_7d": "Letzte 7 Tage",
     "posted_15d": "Letzte 15 Tage",
     "posted_30d": "Letzte 30 Tage",
-    "sort_distance": "Nächste zuerst"
+    "sort_distance": "Nächste zuerst",
+    "near": {
+      "start": "In meiner Nähe",
+      "title": "In meiner Nähe",
+      "radius": "Umkreis",
+      "leave": "Zurück zur Liste",
+      "locating": "Standort wird ermittelt…",
+      "denied": "Der Browser gibt keinen Zugriff auf den Standort. Setzen Sie einen Punkt auf der Karte oder",
+      "failed": "Ihr Standort ließ sich nicht ermitteln. Setzen Sie einen Punkt auf der Karte oder",
+      "error": "Die Suche ist fehlgeschlagen. Setzen Sie einen Punkt in Spanien auf der Karte oder",
+      "retry": "versuchen Sie es erneut",
+      "rough": "Ungefährer Standort (± {m} m): tippen Sie auf die Karte, um ihn zu präzisieren.",
+      "mapLabel": "Karte der Anzeigen in der Nähe",
+      "tapHint": "Tippen Sie auf die Karte, um von einem anderen Punkt aus zu suchen.",
+      "pick": "Punkt auf der Karte wählen",
+      "loading": "Suche in der Nähe…",
+      "found": "{count, plural, one {# Anzeige} other {# Anzeigen}} im Umkreis von {radius}",
+      "empty": "Noch nichts in der Nähe. Vergrößern Sie den Umkreis: Hier erscheinen nur Anzeigen, deren Autor den genauen Ort markiert hat.",
+      "more": "Die {shown} nächsten werden angezeigt. Verkleinern Sie den Umkreis oder fügen Sie Filter hinzu.",
+      "metres": "{m} m",
+      "km": "{km} km",
+      "here": "Von der Kartenmitte aus suchen",
+      "outside": "Die Suche funktioniert nur in Spanien: Setzen Sie einen Punkt in Spanien."
+    }
   },
   "seo": {
     "whereSpain": "Spanien",
@@ -695,7 +718,9 @@
     "pinOpen": "Auf der Karte markieren",
     "pinTap": "Tippen Sie auf die Karte, um die Markierung zu setzen",
     "pinSet": "Markierung gesetzt. Tippen Sie woanders hin, um sie zu verschieben.",
-    "pinRemove": "Markierung entfernen"
+    "pinRemove": "Markierung entfernen",
+    "pinHere": "Markierung in die Kartenmitte setzen",
+    "pinOutside": "Die Markierung muss in Spanien liegen. Verschieben Sie sie."
   },
   "myAds": {
     "stats": "Statistik",

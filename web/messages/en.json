@@ -427,7 +427,30 @@
     "posted_7d": "Last 7 days",
     "posted_15d": "Last 15 days",
     "posted_30d": "Last 30 days",
-    "sort_distance": "Nearest"
+    "sort_distance": "Nearest",
+    "near": {
+      "start": "Near me",
+      "title": "Near me",
+      "radius": "Radius",
+      "leave": "Back to the list",
+      "locating": "Finding where you are…",
+      "denied": "The browser gave no access to your location. Put a point on the map or",
+      "failed": "We could not tell where you are. Put a point on the map or",
+      "error": "The search failed. Put a point on the map in Spain or",
+      "retry": "try again",
+      "rough": "Rough location (± {m} m): tap the map to make it exact.",
+      "mapLabel": "Map of ads nearby",
+      "tapHint": "Tap the map to search from another point.",
+      "pick": "Pick a point on the map",
+      "loading": "Searching nearby…",
+      "found": "{count, plural, one {# ad} other {# ads}} within {radius}",
+      "empty": "Nothing nearby yet. Widen the radius: only ads whose authors marked the exact place on the map show here.",
+      "more": "Showing the nearest {shown}. Narrow the radius or add filters.",
+      "metres": "{m} m",
+      "km": "{km} km",
+      "here": "Search from the map's centre",
+      "outside": "The search works in Spain only: put a point on the map in Spain."
+    }
   },
   "seo": {
     "whereSpain": "Spain",
@@ -695,7 +718,9 @@
     "pinOpen": "Mark on the map",
     "pinTap": "Tap the map to place the mark",
     "pinSet": "Mark placed. Tap somewhere else to move it.",
-    "pinRemove": "Remove the mark"
+    "pinRemove": "Remove the mark",
+    "pinHere": "Put the mark at the map's centre",
+    "pinOutside": "The mark has to be in Spain. Move it."
   },
   "myAds": {
     "stats": "Statistics",
