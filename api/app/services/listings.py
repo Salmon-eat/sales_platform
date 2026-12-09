@@ -43,6 +43,13 @@ from app.services.listing_rules import (
 ADMIN_LANG = "uk"  # default language of admin lists; the admin UI sends its own (AdminLang)
 
 
+def refuse_retired_kind(category: Category, listing: Listing | None) -> None:
+    """A retired kind (open_for_posts false) keeps the ads it has, which can still be edited, but takes
+    no new ones and none moved in from another kind. One rule for the author's and the team's forms."""
+    if not category.open_for_posts and (listing is None or listing.category_id != category.id):
+        raise unprocessable("category_id", "category_closed")
+
+
 def own_profession(category: Category, name: str | None) -> str | None:
     """The trade an ad names in its own words: required where the category asks for it ("Other"),
     dropped everywhere else, so a stale value never follows an ad into a proper category."""
@@ -106,6 +113,7 @@ async def save_listing(
     if section is not None and section.kind == "services":
         # documents, training: permanent agency services with their own pages, not listings
         raise unprocessable("category_id", "category_is_service")
+    refuse_retired_kind(category, listing)
 
     # location: a municipality, or a village -> its municipality + the village point
     municipality: Location | None = None

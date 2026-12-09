@@ -6,6 +6,7 @@
   "salary_range": "The maximum salary is lower than the minimum",
   "employer_required": "Enter the company name for a partner or employer",
   "category_not_found": "Profession not found",
+  "category_closed": "This category no longer takes new ads: choose another one",
   "category_is_service": "This is an agency service, not a job: choose a profession",
   "publish_needs_es": "Publishing needs the Spanish version: fill in the ES tab",
   "publish_only_draft": "Only a draft can be published",

@@ -37,6 +37,7 @@ class CategoryEntry:
     slug: dict[str, str]
     name: dict[str, str]
     is_name: bool  # matched a name (stronger) or a synonym
+    open_for_posts: bool = True  # false: a retired kind, the word goes to the open kind that shares it
 
 
 @dataclass(frozen=True)
@@ -130,6 +131,7 @@ async def get_dictionary(session: AsyncSession, redis: Redis) -> Dictionary:
             parent_id=c.parent_id,
             slug=c.slug,
             name=c.name,
+            open_for_posts=c.open_for_posts,
         )
         by_id[c.id] = CategoryEntry(**base, is_name=True)
         for phrase in {normalize(n) for n in c.name.values()}:
@@ -205,8 +207,13 @@ def _similar(word: str, grouped: dict[str, list[str]]) -> str | None:
 
 def _best_category(entries: list[CategoryEntry], section_key: str | None) -> CategoryEntry | None:
     candidates = [e for e in entries if section_key is None or e.section_key == section_key] or entries
-    # a name beats a synonym; a profession beats a sector
-    return min(candidates, key=lambda e: (not e.is_name, e.parent_id is None, e.id), default=None)
+    # an open kind beats a retired one ("taxi driver": Taxi y VTC, not the old Taxista); then a name beats
+    # a synonym, and a profession beats a sector
+    return min(
+        candidates,
+        key=lambda e: (not e.open_for_posts, not e.is_name, e.parent_id is None, e.id),
+        default=None,
+    )
 
 
 def understand(dictionary: Dictionary, q: str, section_key: str | None = None) -> Understood:

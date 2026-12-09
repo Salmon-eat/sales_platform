@@ -29,7 +29,7 @@ from app.services import screening
 from app.services.attributes import attribute_specs
 from app.services.listing_point import PinChange, point_of, published_pin
 from app.services.listing_rules import listing_slug, validate_attributes
-from app.services.listings import own_profession, placed, unprocessable
+from app.services.listings import own_profession, placed, refuse_retired_kind, unprocessable
 
 # statuses the author may still change the text of; a published ad goes back for checking after an edit
 EDITABLE = ("draft", "pending", "rejected", "active", "paused", "expired")
@@ -88,9 +88,7 @@ async def save(
         raise HTTPException(status.HTTP_409_CONFLICT, "not_editable")
 
     category, _ = await _category(session, data.category_id)
-    # a retired kind keeps the ads it has (they can still be edited) but takes no new ones
-    if not category.open_for_posts and (listing is None or listing.category_id != category.id):
-        raise unprocessable("category_id", "category_closed")
+    refuse_retired_kind(category, listing)
     town = await session.get(Location, data.location_id)
     if town is None or town.level not in ("municipio", "localidad"):
         raise unprocessable("location_id", "location_required")
