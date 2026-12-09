@@ -196,7 +196,9 @@ async def cards(session: AsyncSession, companies: list[Company], lang: str) -> l
     for company in companies:
         city = cities.get(company.city_id) if company.city_id else None
         average, count = ratings[company.owner_id]
-        names = [tr(categories[i].name, lang) for i in company.category_ids or [] if i in categories]
+        # a trade saved twice is still named once
+        trades = dict.fromkeys(company.category_ids or [])
+        names = [tr(categories[i].name, lang) for i in trades if i in categories]
         out.append(
             CompanyCard(
                 id=company.id,

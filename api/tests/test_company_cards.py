@@ -5,11 +5,13 @@ from app.services import companies
 
 
 async def test_each_card_in_a_batch_keeps_its_own_details(db, login, make):
-    first_trade, second_trade = await make.category(), await make.category()
+    first_trade, second_trade = await make.category(), await make.profession()
     town = await make.town(40.4, -3.7)
     rated, plain = await login.user(), await login.user()
     reviewers = [await login.user() for _ in range(3)]
-    with_all = await make.company(rated, category_ids=[first_trade.id, second_trade.id], city_id=town.id)
+    # the first trade saved twice: the card names it once
+    trades = [first_trade.id, second_trade.id, first_trade.id]
+    with_all = await make.company(rated, category_ids=trades, city_id=town.id)
     bare = await make.company(plain)
     await make.listing(rated)
     await make.listing(rated)
