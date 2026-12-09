@@ -286,6 +286,23 @@ code {
   opacity: 0.6;
   cursor: default;
 }
+/* a pressed button sinks in while held, and stays in while the work it started runs (PressFeedback
+   sets data-pressed). The scale property stacks on a control's own transform. */
+button:not(:disabled):active,
+.btn:not(:disabled):active,
+.chip:active,
+.kind-tile:active,
+.picker-tile:not(:disabled):active,
+[role="button"]:active,
+[data-pressed] {
+  scale: 0.97;
+  filter: brightness(0.92);
+}
+/* a button its form holds while the request runs: pressed, not faded */
+[data-pressed]:disabled {
+  opacity: 1;
+  cursor: progress;
+}
 
 .icon-button {
   display: inline-grid;

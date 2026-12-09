@@ -3,7 +3,7 @@ import { Inter, Unbounded } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
-import type { ReactNode } from "react";
+import { type ReactNode, Suspense } from "react";
 
 import { Analytics } from "@/components/Analytics";
 import { BottomNav } from "@/components/BottomNav";
@@ -11,6 +11,7 @@ import { ContactWidget } from "@/components/ContactWidget";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { InstallApp } from "@/components/InstallApp";
+import { PressFeedback } from "@/components/PressFeedback";
 import { ThemeScript } from "@/components/ThemeScript";
 import { routing } from "@/i18n/routing";
 import { getContent } from "@/lib/api";
@@ -103,6 +104,9 @@ export default async function LocaleLayout({ children, params }: Props) {
           />
           <InstallApp />
           <Analytics />
+          <Suspense fallback={null}>
+            <PressFeedback />
+          </Suspense>
         </NextIntlClientProvider>
       </body>
     </html>
