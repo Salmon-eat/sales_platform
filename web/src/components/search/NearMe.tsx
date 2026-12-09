@@ -28,6 +28,8 @@ type Props = {
   sectionKey: string;
   /** the page's category (a sector or a profession), searched inside */
   category: string | null;
+  /** the same category in every language: what "the same page" means after a language switch */
+  categoryKey: string | null;
   /** the page's other filters, searched with the spot */
   pairs: Pairs;
   jobs: boolean;
@@ -39,6 +41,29 @@ type Props = {
   children: ReactNode;
 };
 
+/** Kept for this browser tab only (sessionStorage): another language of the same page, a reload or
+ * "back" opens "near me" where the visitor left it. Never sent anywhere; gone with the tab. */
+const KEEP_KEY = "bazarcito:near-me";
+type Kept = { page: string; spot: MapPoint; radius: Radius };
+
+function readKept(page: string): Kept | null {
+  try {
+    const kept = JSON.parse(sessionStorage.getItem(KEEP_KEY) ?? "null") as Kept | null;
+    return kept?.page === page && inSpain(kept.spot) && NEAR_RADII_M.includes(kept.radius) ? kept : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeKept(kept: Kept | null) {
+  try {
+    if (kept) sessionStorage.setItem(KEEP_KEY, JSON.stringify(kept));
+    else sessionStorage.removeItem(KEEP_KEY);
+  } catch {
+    /* storage blocked: nothing is kept */
+  }
+}
+
 type Status = "idle" | "locating" | "denied" | "failed" | "loading" | "ready" | "error";
 
 /**
@@ -47,7 +72,7 @@ type Status = "idle" | "locating" | "denied" | "failed" | "loading" | "ready" | 
  * address, the history or a stored search: it lives in this component and goes out only in the body
  * of the search request. Only ads whose author pinned their place on purpose are found.
  */
-export function NearMe({ locale, sectionKey, category, pairs, jobs, listClass, enabled, children }: Props) {
+export function NearMe({ locale, sectionKey, category, categoryKey, pairs, jobs, listClass, enabled, children }: Props) {
   const t = useTranslations("search.near");
   const [active, setActive] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
@@ -136,7 +161,22 @@ export function NearMe({ locale, sectionKey, category, pairs, jobs, listClass, e
     });
   }, [enabled, locate]);
 
+  // the same page in any language: its section and category keys, not their words
+  const page = `${sectionKey}/${categoryKey ?? ""}`;
+  useEffect(() => {
+    if (!enabled) return;
+    const kept = readKept(page);
+    if (!kept) return;
+    setActive(true);
+    setRadius(kept.radius);
+    setSpot(kept.spot);
+  }, [enabled, page]);
+  useEffect(() => {
+    if (active && spot) writeKept({ page, spot, radius });
+  }, [active, spot, radius, page]);
+
   const leave = () => {
+    writeKept(null);
     attempt.current++;
     setActive(false);
     setSpot(null);

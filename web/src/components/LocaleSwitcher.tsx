@@ -113,7 +113,8 @@ export function LocaleSwitcher() {
     const alternate = alternateFromHead(locale);
     if (!alternate) return;
     event.preventDefault();
-    router.push(`${alternate}${query}`);
+    // the same page in another language: the visitor stays where they were on it
+    router.push(`${alternate}${query}`, { scroll: false });
   }
 
   return (
@@ -137,6 +138,7 @@ export function LocaleSwitcher() {
             hrefLang={locale}
             lang={locale}
             aria-current={locale === current ? "true" : undefined}
+            scroll={false}
             onClick={(event) => onClick(event, locale)}
           >
             <LocaleMark locale={locale} />

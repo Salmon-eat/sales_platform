@@ -426,6 +426,7 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
           locale={locale}
           sectionKey={state.section.key}
           category={state.profession?.slug ?? state.sector?.slug ?? null}
+          categoryKey={state.profession?.key ?? state.sector?.key ?? null}
           // the path's own filter ("with housing") is not in the canonical query, but it applies
           pairs={[...canonical, ...pathFilters(state.feature)]}
           jobs={jobs}
