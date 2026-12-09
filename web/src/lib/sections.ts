@@ -46,6 +46,9 @@ type SectionUi = {
    * groups (a.<key>, price) and "more" (every group not listed). titleKey names the block when its
    * own name would not fit (a message key); "pills" shows short values side by side */
   filterBlocks?: FilterBlock[];
+  /** the phone filters close with the banner's search words and the count ("Buscar ofertas (12)", the
+   * client's spec for the drivers) instead of "Show 12" */
+  submitShowsCount?: boolean;
   /** the sort options offered, in this order ("relevance" is added while there is a word searched for) */
   sorts?: string[];
   /** facts a card shows with an icon ("2 hab.", "75 m²") instead of as tags; the words are in messages
@@ -113,6 +116,7 @@ export const SECTION_UI: Record<string, SectionUi> = {
   // and the licence; the most asked-for specialities are tiles, all of them open in the client's six groups;
   // the filters fold into the spec's blocks
   conductores: {
+    submitShowsCount: true,
     headSearch: {
       selects: [
         { param: "category", icon: "truck" },

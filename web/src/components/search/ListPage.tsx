@@ -170,11 +170,13 @@ export async function ListPage({
   const pageKey = categoryPage ?? state.section.key;
   const headUi = sectionUi(pageKey);
   const tileCategories = categoryPage ? (categories.find((c) => c.slug === state.sector?.slug)?.children ?? []) : categories;
+  const headParams = new Set<string>(headUi.headSearch?.selects.map((s) => s.param) ?? []);
   const picksKind = Boolean(headUi.headSearch?.selects.some((s) => s.param === "category"));
   const searchBox = (selects: Parameters<typeof SearchBox>[0]["selects"] = [], panel?: Parameters<typeof SearchBox>[0]["panel"]) => (
     <SearchBox
-      // the drop-downs start from the query: a filter changed on the left must not leave a stale value here
-      key={withQueryString(path, canonical)}
+      // starts afresh only when what it shows changes (the words, its drop-downs): a filter changed on the
+      // left must not leave a stale drop-down, and a new sort must not wipe words typed but not yet sent
+      key={withQueryString(path, canonical.filter(([k]) => k === "q" || headParams.has(k)))}
       sectionPaths={sectionPaths}
       sectionKey={state.section.key}
       // the head search picks the category itself, so it starts from the section; a category page
@@ -401,9 +403,7 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
   const sortOptions = [...(q ? ["relevance"] : []), ...(sorts ?? ["new", ...(jobs ? ["salary"] : ["price_asc", "price_desc"])]), ...nearest];
   const sortHref = (s: string) => link({}, setParam(canonical, "sort", s === (q ? "relevance" : "new") ? null : s));
   const sortLabel = (s: string) => t(`sort_${s}` as "sort_new");
-  // a page laid out in the spec's filter blocks (the drivers) closes its phone filters with its own
-  // search words: "Buscar ofertas (12)"; other lists say "Show 12"
-  const tb = uiKey && sectionUi(uiKey).filterBlocks ? await getTranslations(`banners.${uiKey}` as "banners.asesoria") : null;
+  const tb = uiKey && sectionUi(uiKey).submitShowsCount ? await getTranslations(`banners.${uiKey}` as "banners.asesoria") : null;
   const showLabel = tb?.has("submit") ? `${tb("submit")} (${data.total})` : t("showResults", { count: data.total });
 
   return (
