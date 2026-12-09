@@ -112,9 +112,12 @@ export async function ListPage({
   resolved: ResolveOut;
   searchParams: RawSearchParams;
 }) {
-  const t = await getTranslations("search");
-  const account = await getAccount();
-  const loaded = await load(locale, resolved, searchParams);
+  // independent: asked at once, not one after another
+  const [t, account, loaded] = await Promise.all([
+    getTranslations("search"),
+    getAccount(),
+    load(locale, resolved, searchParams),
+  ]);
   const { state, data, canonical } = loaded;
   // ad tags (utm_*) survive the canonical redirects: the site tracker reads them on the landing page
   const utm = loaded.current.filter(([k]) => k.startsWith("utm_"));

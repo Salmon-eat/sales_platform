@@ -73,16 +73,22 @@ export async function apiFetch<T>(
 
 /** Search with filters and facets. `params` = the page query (tier 2/3, q, sort, page, category, location). */
 /** `revalidate` > 0 only for static pages (the home catalog); list pages are rendered per request. */
-export const searchListings = cache((lang: string, section: string, params: [string, string][], revalidate: number | false = false) => {
+export function searchListings(lang: string, section: string, params: [string, string][], revalidate: number | false = false) {
   const qs = new URLSearchParams([["lang", lang], ["section", section], ["per_page", "20"], ...params]);
-  return apiFetch<SearchResponse>(`/listings?${qs}`, { revalidate });
-});
+  return searchByQuery(qs.toString(), revalidate);
+}
 
 /** The same search without a section: one query across the whole board. */
-export const searchEverything = cache((lang: string, params: [string, string][], perPage = 24) => {
+export function searchEverything(lang: string, params: [string, string][], perPage = 24) {
   const qs = new URLSearchParams([["lang", lang], ["per_page", String(perPage)], ...params]);
-  return apiFetch<SearchResponse>(`/listings?${qs}`, { revalidate: false });
-});
+  return searchByQuery(qs.toString(), false);
+}
+
+/** Memoized per request by the query string: callers build fresh params arrays, which cache() would
+ * tell apart, so the page's metadata and its body would search twice. */
+const searchByQuery = cache((qs: string, revalidate: number | false) =>
+  apiFetch<SearchResponse>(`/listings?${qs}`, { revalidate }),
+);
 
 /** Firms matching the same words as an ad search: "legal services in Málaga" is usually a firm. */
 export const searchCompanies = cache((lang: string, q: string, limit = 3) => {
@@ -132,9 +138,8 @@ export function getListingStats(category?: string) {
   return apiFetch<ListingStats>(`/listings/stats${category ? `?category=${category}` : ""}`, { revalidate: 60 });
 }
 
-export function getTaxonomy(lang: string) {
-  return apiFetch<Taxonomy>(`/taxonomy?lang=${lang}`, { revalidate: 300 });
-}
+/** Memoized per request: the header and the page both need it. */
+export const getTaxonomy = cache((lang: string) => apiFetch<Taxonomy>(`/taxonomy?lang=${lang}`, { revalidate: 300 }));
 
 export function getProvinces(lang: string) {
   return apiFetch<LocationRef[]>(`/locations/provinces?lang=${lang}`, { revalidate: 3600 });

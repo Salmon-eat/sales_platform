@@ -1,6 +1,7 @@
 import "server-only";
 
 import { cookies } from "next/headers";
+import { cache } from "react";
 
 import { ApiError, apiFetch } from "./api";
 import { ACCOUNT_COOKIE } from "./account-constants";
@@ -10,8 +11,9 @@ export async function accountToken(): Promise<string | undefined> {
   return (await cookies()).get(ACCOUNT_COOKIE)?.value;
 }
 
-/** The signed-in visitor, or null for a guest. Never throws on an expired session. */
-export async function getAccount(): Promise<Account | null> {
+/** The signed-in visitor, or null for a guest. Never throws on an expired session. Memoized per
+ * request: the header and the page both ask. */
+export const getAccount = cache(async (): Promise<Account | null> => {
   const token = await accountToken();
   if (!token) return null;
   try {
@@ -20,7 +22,7 @@ export async function getAccount(): Promise<Account | null> {
     if (error instanceof ApiError && (error.status === 401 || error.status === 403)) return null;
     throw error;
   }
-}
+});
 
 /** A call on behalf of the visitor; returns null when the session is gone. */
 export async function accountFetch<T>(

@@ -21,16 +21,18 @@ import { ThemeToggle } from "./ThemeToggle";
 /** Light header (spec §11): logo, section links, language, saved, "post a job". Search lives on the pages. */
 export async function Header() {
   const locale = asLocale(await getLocale());
-  const t = await getTranslations("header");
-  const tCards = await getTranslations("home.cards");
-  const account = await getAccount();
   // the badge next to the messages icon; a guest has no conversations to count
-  const unread = account
-    ? ((await accountFetch<{ messages: number }>("/my/unread").catch(() => null))?.messages ?? 0)
-    : 0;
+  const unreadOf = async () =>
+    (await getAccount()) ? ((await accountFetch<{ messages: number }>("/my/unread").catch(() => null))?.messages ?? 0) : 0;
   // the same directions as the photo cards on the home page, in their order (the client's six);
-  // the sections' addresses come from the taxonomy
-  const taxonomy = await orFallback(getTaxonomy(locale), { sections: [] });
+  // the sections' addresses come from the taxonomy. All of it is independent: asked at once.
+  const [t, tCards, account, unread, taxonomy] = await Promise.all([
+    getTranslations("header"),
+    getTranslations("home.cards"),
+    getAccount(),
+    unreadOf(),
+    orFallback(getTaxonomy(locale), { sections: [] }),
+  ]);
   // no "everything" tab: the logo leads home, and the search there already covers the whole board
   const tabs: Tab[] = MAIN_CARDS.flatMap((card) => {
     const target = cardTarget(card, locale, taxonomy.sections);
