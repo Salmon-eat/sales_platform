@@ -17,7 +17,7 @@ import { SectionBanner } from "@/components/search/SectionBanner";
 import { getAccount } from "@/lib/account";
 import { ApiError, getTaxonomy, orFallback, resolvePath, searchListings } from "@/lib/api";
 import { getApplicationOptions } from "@/lib/application-options";
-import { FEATURE_SLUGS, type Linker, type ListState, listPath, makeLinker } from "@/lib/list-url";
+import { FEATURE_SLUGS, type Linker, type ListState, listPath, makeLinker, pathFilters } from "@/lib/list-url";
 import { LIST_PAGES, localizedPath, loginPath, prefixed } from "@/lib/routes";
 import {
   get,
@@ -66,7 +66,7 @@ async function load(locale: Locale, resolved: ResolveOut, searchParams: RawSearc
   // or it drops the radius around it from the canonical query and the redirect loses it
   const location = resolved.location?.slug ?? get(current, "location");
   if (location) api.push(["location", location]);
-  if (resolved.feature === "housing") api.push(["housing", "1"]);
+  api.push(...pathFilters(resolved.feature));
   const data = await searchListings(locale, resolved.section!.key, api, revalidate).catch((error: unknown) => {
     // a cached address may still name a section the board has since removed: that page is gone, not broken
     if (error instanceof ApiError && error.status === 404) notFound();
@@ -420,7 +420,8 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
           locale={locale}
           sectionKey={state.section.key}
           category={state.profession?.slug ?? state.sector?.slug ?? null}
-          pairs={canonical}
+          // the path's own filter ("with housing") is not in the canonical query, but it applies
+          pairs={[...canonical, ...pathFilters(state.feature)]}
           jobs={jobs}
           listClass={listClass}
           enabled={Boolean(head)}

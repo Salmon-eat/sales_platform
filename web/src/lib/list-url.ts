@@ -17,6 +17,11 @@ export type ListState = {
   location: string | null;
 };
 
+/** The filters a list page carries in its path ("with housing"), as the API takes them. */
+export function pathFilters(feature: ListState["feature"]): Pairs {
+  return feature === "housing" ? [["housing", "1"]] : [];
+}
+
 export type ListPatch = Partial<Omit<ListState, "section">>;
 
 export function listPath(locale: Locale, state: ListState): string {

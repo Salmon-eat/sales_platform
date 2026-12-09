@@ -2,7 +2,7 @@
 
 import { Crosshair, LocateFixed, X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { AdRow } from "@/components/home/AdRow";
 import { ListingCard } from "@/components/home/ListingCard";
@@ -56,6 +56,9 @@ export function NearMe({ locale, sectionKey, category, pairs, jobs, listClass, e
   const [found, setFound] = useState<SearchResponse | null>(null);
   const [picking, setPicking] = useState(false);
   const [outside, setOutside] = useState(false);
+  // each request for the location gets a number; leaving "near me" moves it on, so a late answer
+  // from the browser is dropped instead of starting a search nobody asked for any more
+  const attempt = useRef(0);
 
   const locate = useCallback(() => {
     setActive(true);
@@ -65,8 +68,10 @@ export function NearMe({ locale, sectionKey, category, pairs, jobs, listClass, e
       return;
     }
     setStatus("locating");
+    const mine = ++attempt.current;
     navigator.geolocation.getCurrentPosition(
       (position) => {
+        if (mine !== attempt.current) return;
         const here = { lat: position.coords.latitude, lon: position.coords.longitude };
         setOutside(!inSpain(here));
         if (!inSpain(here)) {
@@ -78,7 +83,9 @@ export function NearMe({ locale, sectionKey, category, pairs, jobs, listClass, e
         setSpot(here);
         setAccuracy(Math.round(position.coords.accuracy));
       },
-      (error) => setStatus(error.code === error.PERMISSION_DENIED ? "denied" : "failed"),
+      (error) => {
+        if (mine === attempt.current) setStatus(error.code === error.PERMISSION_DENIED ? "denied" : "failed");
+      },
       { enableHighAccuracy: true, timeout: 12_000, maximumAge: 60_000 },
     );
   }, []);
@@ -87,6 +94,8 @@ export function NearMe({ locale, sectionKey, category, pairs, jobs, listClass, e
     if (!spot) return;
     const controller = new AbortController();
     setStatus("loading");
+    // the old answer's pins and cards do not belong to the new spot, radius or filters
+    setFound(null);
     const params: Record<string, string[]> = {};
     for (const [k, v] of pairs) if (!NOT_SENT.has(k)) (params[k] ??= []).push(v);
     fetch("/v1/listings/nearby", {
@@ -117,6 +126,7 @@ export function NearMe({ locale, sectionKey, category, pairs, jobs, listClass, e
   }, [spot, radius, pairs, locale, sectionKey, category]);
 
   const leave = () => {
+    attempt.current++;
     setActive(false);
     setSpot(null);
     setFound(null);
