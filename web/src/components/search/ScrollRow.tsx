@@ -7,7 +7,8 @@ import { type ReactNode, useCallback, useEffect, useRef, useState } from "react"
 type Props = { className: string; label: string; children: ReactNode };
 
 /**
- * One row that scrolls sideways, with an arrow on each side while there is more to see that way.
+ * One row that scrolls sideways, with an arrow on each side while there is more to see that way;
+ * the mouse wheel scrolls it too.
  * The current item ([aria-current]) is brought into view on the first paint.
  */
 export function ScrollRow({ className, label, children }: Props) {
@@ -32,7 +33,19 @@ export function ScrollRow({ className, label, children }: Props) {
     measure();
     const watch = new ResizeObserver(measure);
     watch.observe(el);
-    return () => watch.disconnect();
+    // a mouse wheel turns the row sideways; at either end the page scrolls on as usual
+    const wheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      const room = e.deltaY > 0 ? el.scrollWidth - el.clientWidth - el.scrollLeft : el.scrollLeft;
+      if (room <= 1) return;
+      e.preventDefault();
+      el.scrollLeft += e.deltaY;
+    };
+    el.addEventListener("wheel", wheel, { passive: false });
+    return () => {
+      watch.disconnect();
+      el.removeEventListener("wheel", wheel);
+    };
   }, [measure]);
 
   // most of a row per click, so the last tile seen stays on screen as a landmark
