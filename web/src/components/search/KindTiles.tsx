@@ -9,6 +9,8 @@ import { sectionUi } from "@/lib/sections";
 import { byFamily } from "@/lib/side-menu";
 import type { CategoryNode, SearchResponse } from "@/lib/types";
 
+import { ScrollRow } from "./ScrollRow";
+
 type Props = {
   /** the SECTION_UI entry the row follows: the section's, or a category page's (lib/sections) */
   uiKey: string;
@@ -25,7 +27,7 @@ type Tile = { key: string; href: string; label: string; icon: string | null; on:
 
 /**
  * A row of icon tiles under a section's head: "all", each category of the section, then the section's
- * own filters (new builds, holiday lets). Which sections have it and which filters it adds is section
+ * own filters (new builds, holiday lets). The row scrolls sideways with arrows when it is too long. Which sections have it and which filters it adds is section
  * data (SECTION_UI.kindTiles); the categories and their icons come from the taxonomy.
  */
 export async function KindTiles({ uiKey, categories, level, data, pairs, state, link }: Props) {
@@ -44,9 +46,10 @@ export async function KindTiles({ uiKey, categories, level, data, pairs, state, 
     const on = facets.active(key, value, group.type);
     return [{ key: `${key}:${value}`, href: facets.href(key, value, group.type), label: facetValueLabel(group, value, option.label, t), icon, on, nofollow: true }];
   });
-  const shown = tileKinds
-    ? tileKinds.flatMap((slug) => categories.filter((c) => (c.slugs.es ?? c.slug) === slug))
-    : categories;
+  // the section's chosen kinds lead in their order; every other kind follows, so none is missing
+  const esSlug = (c: CategoryNode) => c.slugs.es ?? c.slug;
+  const first = (tileKinds ?? []).flatMap((slug) => categories.filter((c) => esSlug(c) === slug));
+  const shown = [...first, ...categories.filter((c) => !first.includes(c))];
   const chosen = level === "sector" ? state.sector : state.profession;
   const kinds: Tile[] = shown.map((c) => {
     const named = { key: c.slugs.es ?? c.slug, slug: c.slug, name: c.name };
@@ -106,7 +109,7 @@ export async function KindTiles({ uiKey, categories, level, data, pairs, state, 
 
   return (
     <div className="container">
-      <nav className="kind-tiles" aria-label={t("categoriesAds")}>
+      <ScrollRow className="kind-tiles" label={t("categoriesAds")}>
         {[all, ...kinds, ...filters].map((tile) => {
           const Icon = iconByName(tile.icon);
           return (
@@ -124,7 +127,7 @@ export async function KindTiles({ uiKey, categories, level, data, pairs, state, 
             </Link>
           );
         })}
-      </nav>
+      </ScrollRow>
       {catalogue}
     </div>
   );

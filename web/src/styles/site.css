@@ -2864,17 +2864,51 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
   }
 }
 /* icon tiles under a section's head: one per kind, the current one filled in orange. A tile is never
-   narrower than its longest word ("Abstellräume"); when a language's words do not fit one row, the
-   tiles wrap and stretch rather than hide the last ones. Phones scroll one row sideways. */
+   narrower than its longest word ("Abstellräume"). The tiles keep to one row that scrolls sideways;
+   arrows (ScrollRow) show where more tiles hide. */
 .kind-tiles {
   display: flex;
-  flex-wrap: wrap;
   gap: 4px;
   margin: 14px 0 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.kind-tiles::-webkit-scrollbar {
+  display: none;
+}
+.scroll-row {
+  position: relative;
+}
+.scroll-row__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 4px 14px rgba(22, 24, 29, 0.16);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+.scroll-row__arrow:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.scroll-row__arrow--back {
+  left: -14px;
+}
+.scroll-row__arrow--ahead {
+  right: -14px;
 }
 .kind-tile {
   display: flex;
-  flex: 1 1 auto;
+  /* grows to fill a short row, never squeezed below its words in a long one: the row scrolls instead */
+  flex: 1 0 auto;
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -2913,11 +2947,14 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
 }
 @media (max-width: 640px) {
   .kind-tiles {
-    flex-wrap: nowrap;
     margin-top: 10px;
-    padding-bottom: 4px;
-    overflow-x: auto;
-    scrollbar-width: thin;
+  }
+  /* on a phone the finger scrolls; the arrows only sit at the edges */
+  .scroll-row__arrow--back {
+    left: -6px;
+  }
+  .scroll-row__arrow--ahead {
+    right: -6px;
   }
   .kind-tile {
     flex: none;

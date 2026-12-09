@@ -1,0 +1,58 @@
+"use client";
+
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+
+type Props = { className: string; label: string; children: ReactNode };
+
+/**
+ * One row that scrolls sideways, with an arrow on each side while there is more to see that way.
+ * The current item ([aria-current]) is brought into view on the first paint.
+ */
+export function ScrollRow({ className, label, children }: Props) {
+  const t = useTranslations("search");
+  const row = useRef<HTMLElement>(null);
+  const [more, setMore] = useState({ back: false, ahead: false });
+
+  const measure = useCallback(() => {
+    const el = row.current;
+    if (!el) return;
+    // a pixel of slack: zoomed pages scroll to fractions
+    setMore({ back: el.scrollLeft > 1, ahead: el.scrollLeft + el.clientWidth < el.scrollWidth - 1 });
+  }, []);
+
+  useEffect(() => {
+    const el = row.current;
+    if (!el) return;
+    const current = el.querySelector<HTMLElement>("[aria-current]");
+    if (current && current.offsetLeft + current.offsetWidth > el.clientWidth) {
+      el.scrollLeft = current.offsetLeft - (el.clientWidth - current.offsetWidth) / 2;
+    }
+    measure();
+    const watch = new ResizeObserver(measure);
+    watch.observe(el);
+    return () => watch.disconnect();
+  }, [measure]);
+
+  // most of a row per click, so the last tile seen stays on screen as a landmark
+  const go = (way: 1 | -1) => row.current?.scrollBy({ left: way * row.current.clientWidth * 0.8, behavior: "smooth" });
+
+  return (
+    <div className="scroll-row">
+      {more.back && (
+        <button type="button" className="scroll-row__arrow scroll-row__arrow--back" onClick={() => go(-1)} aria-label={t("scrollBack")}>
+          <ChevronLeft size={20} aria-hidden />
+        </button>
+      )}
+      <nav ref={row} className={className} aria-label={label} onScroll={measure}>
+        {children}
+      </nav>
+      {more.ahead && (
+        <button type="button" className="scroll-row__arrow scroll-row__arrow--ahead" onClick={() => go(1)} aria-label={t("scrollMore")}>
+          <ChevronRight size={20} aria-hidden />
+        </button>
+      )}
+    </div>
+  );
+}

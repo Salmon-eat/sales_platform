@@ -362,6 +362,8 @@
     "didYouMean": "Talvez procure:",
     "fuzzyNote": "Poucos resultados exatos: mostramos resultados parecidos.",
     "prev": "← Anterior",
+    "scrollBack": "Voltar atrás",
+    "scrollMore": "Ver mais",
     "next": "Seguinte →",
     "pageOf": "Página {page} de {total}",
     "suggestTitle": "Sugestões",

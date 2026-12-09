@@ -32,8 +32,7 @@ type SectionUi = {
   /** a row of icon tiles under the section's head: "all", every category, then these filters.
    * Icons are lucide names (lib/category-icons.ts); categories bring theirs from the taxonomy. */
   kindTiles?: { choice: FilterChoice; icon: string }[];
-  /** the categories that row shows, by their Spanish slug, in this order, when a section has too many
-   * for one row (jobs); without it the row shows them all */
+  /** the categories that lead that row, by their Spanish slug, in this order; the rest follow */
   tileKinds?: string[];
   /** the phone side menu groups the section's categories into these families (Spanish slugs; names in
    * messages menu.groups.<key>); categories no family names follow at the end */
