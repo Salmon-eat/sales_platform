@@ -19,7 +19,12 @@ from app.importers.analytics_demo import delete_demo_analytics, seed_demo_analyt
 from app.importers.content import seed_content
 from app.importers.demo_extras import delete_demo_extras, seed_demo_extras
 from app.importers.listings_demo import delete_demo_listings, seed_demo_listings
-from app.importers.loadtest_data import create_fake_listings, delete_fake_listings, pin_fake_listings
+from app.importers.loadtest_data import (
+    create_fake_listings,
+    delete_fake_listings,
+    gather_fake_listings,
+    pin_fake_listings,
+)
 from app.importers.locations import import_locations
 from app.importers.postal_codes import import_postal_codes
 from app.importers.taxonomy import seed_taxonomy
@@ -182,9 +187,9 @@ async def expire_listings_cmd() -> None:
     print(f"expired {count} listings")
 
 
-async def fake_listings_cmd(count: int, with_photos: bool) -> None:
+async def fake_listings_cmd(count: int, with_photos: bool, towns: int, seed: int) -> None:
     async with SessionLocal() as session:
-        created = await create_fake_listings(session, count, with_photos=with_photos)
+        created = await create_fake_listings(session, count, seed=seed, with_photos=with_photos, towns=towns)
     await bump_cache_version(redis)
     print(f"created {created} fake listings (marked in contact._loadtest, removed by delete-fake-listings)")
 
@@ -194,6 +199,13 @@ async def pin_fake_listings_cmd(share: float) -> None:
         pinned = await pin_fake_listings(session, share)
     await bump_cache_version(redis)
     print(f"pinned {pinned} fake listings near their towns (local demo of the near-me search)")
+
+
+async def gather_fake_listings_cmd(town: str, category: str, count: int) -> None:
+    async with SessionLocal() as session:
+        moved = await gather_fake_listings(session, town, category, count)
+    await bump_cache_version(redis)
+    print(f"moved {moved} fake listings of {category} into {town}, pinned around its centre")
 
 
 async def delete_fake_listings_cmd() -> None:
@@ -276,9 +288,11 @@ async def run(args: argparse.Namespace) -> None:
             case "expire-listings":
                 await expire_listings_cmd()
             case "seed-fake-listings":
-                await fake_listings_cmd(args.count, not args.no_photos)
+                await fake_listings_cmd(args.count, not args.no_photos, args.towns, args.seed)
             case "pin-fake-listings":
                 await pin_fake_listings_cmd(args.share)
+            case "gather-fake-listings":
+                await gather_fake_listings_cmd(args.town, args.category, args.count)
             case "delete-fake-listings":
                 await delete_fake_listings_cmd()
             case "recount-seo":
@@ -333,8 +347,16 @@ def main() -> None:
     fake = sub.add_parser("seed-fake-listings", help="bulk fake listings for the load test, all sections")
     fake.add_argument("--count", type=int, default=10_000)
     fake.add_argument("--no-photos", action="store_true", help="skip the placeholder pictures")
+    fake.add_argument("--towns", type=int, default=400, help="the biggest N towns share the ads")
+    fake.add_argument("--seed", type=int, default=42, help="another seed for a second batch")
     pins = sub.add_parser("pin-fake-listings", help="pin a share of the fake ads near their towns (local)")
     pins.add_argument("--share", type=float, default=0.4)
+    gather = sub.add_parser(
+        "gather-fake-listings", help="move fake ads of a category into a town (local demo)"
+    )
+    gather.add_argument("--town", default="madrid")
+    gather.add_argument("--category", default="transporte", help="Spanish slug; its children count too")
+    gather.add_argument("--count", type=int, default=15)
     sub.add_parser("delete-fake-listings", help="remove the load-test listings and their pictures")
     sub.add_parser("recount-seo", help="recount seo_pages (the worker does it hourly)")
     sub.add_parser("seed-content", help="static page texts from seeds/content.json")

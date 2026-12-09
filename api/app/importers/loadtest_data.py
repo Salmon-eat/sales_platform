@@ -119,8 +119,7 @@ KIND_OF_SECTION = {
 BODIES = {
     "goods": {
         "es": (
-            "En buen estado y listo para llevar. Se puede ver antes de "
-            "comprar; entrega en mano en la ciudad."
+            "En buen estado y listo para llevar. Se puede ver antes de comprar; entrega en mano en la ciudad."
         ),
         "uk": "У доброму стані, готове до передачі. Можна оглянути перед покупкою, зустріч у місті.",
         "ru": "В хорошем состоянии, готово к передаче. Можно посмотреть перед покупкой, встреча в городе.",
@@ -128,8 +127,7 @@ BODIES = {
     },
     "home": {
         "es": (
-            "Vivienda lista para entrar. Gastos aparte salvo indicación; "
-            "se piden nómina y fianza habitual."
+            "Vivienda lista para entrar. Gastos aparte salvo indicación; se piden nómina y fianza habitual."
         ),
         "uk": (
             "Житло готове до заселення. Комунальні окремо, якщо не вказано "
@@ -254,16 +252,15 @@ def _title(
 
 
 async def create_fake_listings(
-    session: AsyncSession, count: int, seed: int = 42, with_photos: bool = True
+    session: AsyncSession, count: int, seed: int = 42, with_photos: bool = True, towns: int = 400
 ) -> int:
+    """`towns`: how many of the biggest municipalities share the ads; more reaches villages too."""
     rng = random.Random(seed)
 
     sections = {
         s.id: s
         for s in (
-            await session.scalars(
-                select(Section).where(Section.is_enabled, Section.kind == "listings")
-            )
+            await session.scalars(select(Section).where(Section.is_enabled, Section.kind == "listings"))
         ).all()
     }
     if not sections:
@@ -279,9 +276,7 @@ async def create_fake_listings(
         if c.section_id not in sections:
             continue
         (children if c.parent_id is not None else tops).setdefault(c.section_id, []).append(c)
-    categories_by_section = {
-        sid: children.get(sid) or tops.get(sid, []) for sid in sections
-    }
+    categories_by_section = {sid: children.get(sid) or tops.get(sid, []) for sid in sections}
 
     usable = [sid for sid in sections if categories_by_section.get(sid)]
     weights = [SECTION_WEIGHTS.get(sections[sid].key, OTHER_WEIGHT) for sid in usable]
@@ -298,12 +293,16 @@ async def create_fake_listings(
     places = (
         await session.execute(
             select(
-                Location.id, Location.slug, Location.population, func.ST_X(geom), func.ST_Y(geom),
+                Location.id,
+                Location.slug,
+                Location.population,
+                func.ST_X(geom),
+                func.ST_Y(geom),
                 Location.names,
             )
             .where(Location.level == "municipio")
             .order_by(Location.population.desc().nulls_last())
-            .limit(400)
+            .limit(towns)
         )
     ).all()
     place_weights = [max(p[2] or 1, 1) ** 0.5 for p in places]  # big cities get more, but not all
@@ -455,8 +454,9 @@ async def pin_fake_listings(session: AsyncSession, share: float = 0.4, seed: int
     for listing_id, lat, lon in rows:
         if rng.random() >= share:
             continue
-        # a spot at a random bearing and distance; a degree of latitude is about 111.2 km
-        metres, bearing = 1500 * rng.random() ** 0.5, rng.uniform(0, 2 * math.pi)
+        # a spot at a random bearing and distance, thicker near the centre so that the smallest radii
+        # show something too; a degree of latitude is about 111.2 km
+        metres, bearing = 1500 * rng.random(), rng.uniform(0, 2 * math.pi)
         dlat = metres * math.cos(bearing) / 111_195
         dlon = metres * math.sin(bearing) / (111_195 * math.cos(math.radians(lat)))
         await session.execute(
@@ -467,6 +467,49 @@ async def pin_fake_listings(session: AsyncSession, share: float = 0.4, seed: int
         pinned += 1
     await session.commit()
     return pinned
+
+
+async def gather_fake_listings(
+    session: AsyncSession, town: str, category: str, count: int, seed: int = 11
+) -> int:
+    """Moves `count` fake ads of a category (Spanish slug, with its children) into one town, pinned
+    150 m to 2 km around its centre: a local demo of "near me" for a page whose ads are spread thin
+    over thousands of towns."""
+    rng = random.Random(seed)
+    place = await session.scalar(select(Location).where(Location.slug == town, Location.level == "municipio"))
+    parent = await session.scalar(select(Category).where(Category.slug["es"].astext == category))
+    if place is None or parent is None:
+        raise ValueError(f"unknown town {town!r} or category {category!r}")
+    geom = func.ST_GeomFromWKB(func.ST_AsBinary(Location.geog))
+    lat, lon = (
+        await session.execute(select(func.ST_Y(geom), func.ST_X(geom)).where(Location.id == place.id))
+    ).one()
+    kinds = select(Category.id).where((Category.parent_id == parent.id) | (Category.id == parent.id))
+    ids = (
+        await session.scalars(
+            select(Listing.id)
+            .where(is_fake(), Listing.status == "active", Listing.category_id.in_(kinds))
+            .order_by(Listing.id)
+            .limit(count)
+        )
+    ).all()
+    for i, listing_id in enumerate(ids):
+        # spread from the centre outwards, so every radius from 300 m up shows a few more
+        metres, bearing = 150 + 1850 * i / max(len(ids) - 1, 1), rng.uniform(0, 2 * math.pi)
+        dlat = metres * math.cos(bearing) / 111_195
+        dlon = metres * math.sin(bearing) / (111_195 * math.cos(math.radians(lat)))
+        await session.execute(
+            update(Listing)
+            .where(Listing.id == listing_id)
+            .values(
+                location_id=place.id,
+                location_scope="local",
+                point_source="pin",
+                geog=f"SRID=4326;POINT({lon + dlon} {lat + dlat})",
+            )
+        )
+    await session.commit()
+    return len(ids)
 
 
 async def delete_fake_listings(session: AsyncSession) -> int:

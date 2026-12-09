@@ -15,6 +15,20 @@ class PostalPlace(LocationRef):
     province: str | None = None
 
 
+class PlaceCount(LocationRef):
+    """A place with active ads, and how many."""
+
+    count: int
+    province: str | None = None
+
+
+class PlacesWithAds(BaseModel):
+    provinces: list[PlaceCount]
+    towns: list[PlaceCount]
+    villages: list[PlaceCount]
+    spain_wide: int
+
+
 class LocationOut(BaseModel):
     id: int
     level: str

@@ -4,12 +4,16 @@ from fastapi import APIRouter, HTTPException, Path, Query, status
 from sqlalchemy import select
 from sqlalchemy.orm import aliased
 
-from app.api.deps import SessionDep
-from app.models import Location, PostalCode
+from app.api.deps import RedisDep, SessionDep
+from app.core.config import settings
+from app.models import Location, PostalCode, Section
 from app.models.i18n import tr
 from app.schemas.common import Lang
-from app.schemas.location import LocationOut, LocationRef, PostalPlace
+from app.schemas.location import LocationOut, LocationRef, PlacesWithAds, PostalPlace
+from app.search.service import resolve_category
+from app.services.cache import cached
 from app.services.locations import coords
+from app.services.places_with_ads import places_with_ads
 
 router = APIRouter(prefix="/locations", tags=["locations"])
 
@@ -31,6 +35,29 @@ async def popular(
         .limit(limit)
     )
     return [LocationRef(id=r.id, level=r.level, slug=r.slug, name=tr(r.names, lang)) for r in rows]
+
+
+@router.get("/with-ads", response_model=PlacesWithAds)
+async def with_ads(
+    session: SessionDep,
+    redis: RedisDep,
+    lang: Lang = "es",
+    section: Annotated[str | None, Query(max_length=50)] = None,
+    category: Annotated[str | None, Query(max_length=120, description="slug in `lang` or Spanish")] = None,
+) -> PlacesWithAds:
+    """Every province and municipality with an active ad of the section (and category), with counts."""
+    found = await session.scalar(select(Section).where(Section.key == section)) if section else None
+    if section and found is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, f"Unknown section {section!r}")
+    chosen = await resolve_category(session, found, category, lang) if category else None
+    return await cached(
+        redis,
+        "places-with-ads",
+        {"lang": lang, "section": section, "category": chosen.id if chosen else None},
+        settings.facets_cache_ttl,
+        PlacesWithAds,
+        lambda: places_with_ads(session, lang, found, chosen),
+    )
 
 
 @router.get("/provinces", response_model=list[LocationRef])
