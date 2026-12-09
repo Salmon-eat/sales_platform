@@ -2,9 +2,9 @@
   "_comment": "Demo listings for development (stage 2). python -m app.cli seed-listings. hours_ago -> published_at, expires_in_days may be negative (the worker expires it).",
   "listings": [
     {
-      "category": "conductor-ce", "city": "valencia", "status": "active", "hours_ago": 2, "is_pinned": true,
+      "category": "conductor-de-frigorifico", "city": "valencia", "status": "active", "hours_ago": 2, "is_pinned": true,
       "salary_min": 2800, "salary_max": 3200, "salary_period": "month", "housing": true, "schedule": ["full"], "contract": "indefinido",
-      "attributes": { "trailer_type": ["frigorifico"], "cap_95": true, "route_scope": "internacional", "weeks_on_off": "3-1" },
+      "attributes": { "licence_class": ["ce"], "cap_95": true, "route_scope": "internacional", "weeks_on_off": "3-1" },
       "original_lang": "uk",
       "translations": {
         "uk": { "title": "Водій CE, рефрижератор", "description": "Міжнародні рейси Іспанія — Франція — Німеччина на сучасних рефрижераторах. Графік 3 тижні роботи / 1 тиждень вдома.", "requirements": "Права CE, код 95, досвід від 1 року.", "conditions": "Житло між рейсами, офіційне оформлення, виплати двічі на місяць." },
@@ -40,10 +40,10 @@
       }
     },
     {
-      "category": "conductor-ce", "city": null, "status": "active", "hours_ago": 30,
+      "category": "conductor-de-camion-lona", "city": null, "status": "active", "hours_ago": 30,
       "salary_min": 3200, "salary_max": 3600, "salary_period": "month", "schedule": ["full"], "contract": "indefinido",
       "source": "partner", "employer_name": "TransIberia Logística",
-      "attributes": { "trailer_type": ["lona", "frigorifico"], "adr": true, "cap_95": true, "route_scope": "nacional", "weeks_on_off": "4-2" },
+      "attributes": { "licence_class": ["ce"], "adr": true, "cap_95": true, "route_scope": "nacional", "weeks_on_off": "4-2" },
       "original_lang": "uk",
       "translations": {
         "uk": { "title": "Водій CE по всій Іспанії, тент і реф", "description": "Внутрішні рейси по Іспанії для партнерської логістичної компанії. Постійна машина, база в Мадриді або Валенсії.", "requirements": "Права CE, код 95, ADR.", "conditions": "4 тижні роботи / 2 вдома, добові окремо." },
@@ -53,8 +53,9 @@
       }
     },
     {
-      "category": "conductor-c", "city": "zaragoza", "status": "active", "hours_ago": 40,
+      "category": "conductor-camion-rigido", "city": "zaragoza", "status": "active", "hours_ago": 40,
       "salary_min": 2100, "salary_period": "month", "schedule": ["full"], "contract": "indefinido",
+      "attributes": { "licence_class": ["c"] },
       "original_lang": "es",
       "translations": {
         "es": { "title": "Conductor C para reparto regional", "description": "Reparto de mercancía paletizada en Aragón con camión rígido. Vuelta a casa todos los días.", "requirements": "Carnet C y CAP vigente." },
@@ -179,9 +180,9 @@
       }
     },
     {
-      "category": "conductor-ce", "city": "a-coruna", "status": "active", "hours_ago": 900, "expires_in_days": -2,
+      "category": "conductor-adr-mercancias-peligrosas", "city": "a-coruna", "status": "active", "hours_ago": 900, "expires_in_days": -2,
       "salary_min": 2600, "salary_period": "month", "schedule": ["full"], "contract": "indefinido",
-      "attributes": { "trailer_type": ["cisterna"], "adr": true, "route_scope": "nacional", "weeks_on_off": "2-1" },
+      "attributes": { "licence_class": ["ce"], "adr": true, "route_scope": "nacional", "weeks_on_off": "2-1" },
       "original_lang": "es",
       "translations": {
         "es": { "title": "Conductor CE cisterna ADR", "description": "Transporte de combustible en cisterna por Galicia y norte de Portugal.", "requirements": "Carnet CE, ADR cisternas." },
