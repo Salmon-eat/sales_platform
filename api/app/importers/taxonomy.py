@@ -117,15 +117,22 @@ async def _prune(
     keep: set[str],
     listings: ColumnElement[bool],
     where: str,
+    inherited: frozenset[str] = frozenset(),
 ) -> None:
     """An attribute taken out of the seed goes from the site too, and its value from the ads that had
-    it: a key no definition knows would block every later save of those ads ("attr_foreign")."""
+    it: a key no definition knows would block every later save of those ads ("attr_foreign").
+    A key the parent category now defines (a profession's field moved up to its sector) still has a
+    definition, so the ads keep their values and only the profession's own copy goes."""
     gone = (
         await session.scalars(
             select(AttributeDefinition.key).where(owner, AttributeDefinition.key.not_in(keep or {""}))
         )
     ).all()
     for key in gone:
+        if key in inherited:
+            await session.execute(delete(AttributeDefinition).where(owner, AttributeDefinition.key == key))
+            report.warnings.append(f"{where}: attribute {key!r} now comes from the sector")
+            continue
         await session.execute(
             update(Listing)
             .where(listings, Listing.attributes.has_key(key))
@@ -193,7 +200,15 @@ async def _upsert_category(
     await session.flush()
     report.categories += 1
 
+    # the parent's fields are seeded before its professions, so a field moved up is already there
+    parent_keys: frozenset[str] = frozenset()
+    if parent is not None:
+        of_parent = select(AttributeDefinition.key).where(AttributeDefinition.category_id == parent.id)
+        parent_keys = frozenset((await session.scalars(of_parent)).all())
     for attribute in data.get("attributes", []):
+        if attribute.get("key") in parent_keys:
+            # a profession inherits its sector's fields: a second definition of one key would be ambiguous
+            raise SeedError(f"{where}: attribute {attribute['key']!r} is already a field of its sector")
         if attribute.get("key") in section_keys:
             # both live in listings.attributes: one key, one meaning
             raise SeedError(f"{where}: attribute {attribute['key']!r} clashes with a tag of {section.key}")
@@ -210,13 +225,12 @@ async def _upsert_category(
             Listing.category_id.in_(select(Category.id).where(Category.parent_id == category.id)),
         ),
         where,
+        inherited=parent_keys,
     )
 
     # what an ad here must fill can only name fields that exist here
     known = section_keys | {a["key"] for a in data.get("attributes", [])}
-    if parent is not None:
-        inherited = select(AttributeDefinition.key).where(AttributeDefinition.category_id == parent.id)
-        known |= set((await session.scalars(inherited)).all())
+    known |= parent_keys
     required = data.get("required", [])
     if unknown := sorted(set(required) - known):
         raise SeedError(f"{where}: required {unknown} are not attributes of this category")

@@ -1,0 +1,80 @@
+"""The taxonomy seed against a real database: what happens to ads when a field moves or goes."""
+
+import json
+from pathlib import Path
+
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.importers.taxonomy import seed_taxonomy
+from app.models import AttributeDefinition, Category, Listing
+from app.models.i18n import LANGS
+
+
+def _all(text: str) -> dict[str, str]:
+    return {lang: text for lang in LANGS}
+
+
+ADR = {"key": "adr", "type": "bool", "label": _all("ADR")}
+
+
+def _seed(path: Path, sector_attrs: list[dict], profession_attrs: list[dict]) -> Path:
+    profession = {"slug": _all("test-driver"), "name": _all("Driver"), "attributes": profession_attrs}
+    sector = {
+        "slug": _all("test-transport"),
+        "name": _all("Transport"),
+        "attributes": sector_attrs,
+        "children": [profession],
+    }
+    section = {"key": "test-moves", "slug": _all("test-moves"), "name": _all("Moves"), "categories": [sector]}
+    path.write_text(json.dumps({"sections": [section]}), encoding="utf-8")
+    return path
+
+
+async def _ad_with_adr(db: AsyncSession) -> Listing:
+    profession = await db.scalar(select(Category).where(Category.slug["es"].astext == "test-driver"))
+    listing = Listing(
+        section_id=profession.section_id,
+        category_id=profession.id,
+        location_scope="spain_wide",
+        status="draft",
+        original_lang="es",
+        source="private",
+        contact={"phone": "+34600000000"},
+        attributes={"adr": True},
+    )
+    db.add(listing)
+    await db.flush()
+    return listing
+
+
+async def _owners(db: AsyncSession) -> set[str]:
+    rows = await db.execute(
+        select(Category.slug["es"].astext)
+        .join(AttributeDefinition, AttributeDefinition.category_id == Category.id)
+        .where(AttributeDefinition.key == "adr")
+    )
+    return {slug for (slug,) in rows}
+
+
+async def test_a_field_moved_up_to_the_sector_keeps_the_ads_values(db: AsyncSession, tmp_path: Path) -> None:
+    await seed_taxonomy(db, _seed(tmp_path / "a.json", [], [ADR]))
+    listing = await _ad_with_adr(db)
+
+    report = await seed_taxonomy(db, _seed(tmp_path / "b.json", [ADR], []))
+
+    await db.refresh(listing)
+    assert listing.attributes == {"adr": True}
+    assert await _owners(db) == {"test-transport"}
+    assert any("now comes from the sector" in w for w in report.warnings)
+
+
+async def test_a_field_taken_out_goes_from_the_ads_too(db: AsyncSession, tmp_path: Path) -> None:
+    await seed_taxonomy(db, _seed(tmp_path / "a.json", [], [ADR]))
+    listing = await _ad_with_adr(db)
+
+    await seed_taxonomy(db, _seed(tmp_path / "b.json", [], []))
+
+    await db.refresh(listing)
+    assert listing.attributes == {}
+    assert await _owners(db) == set()
