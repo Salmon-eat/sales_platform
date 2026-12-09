@@ -17,7 +17,7 @@ import { SectionBanner } from "@/components/search/SectionBanner";
 import { getAccount } from "@/lib/account";
 import { ApiError, getTaxonomy, orFallback, resolvePath, searchListings } from "@/lib/api";
 import { getApplicationOptions } from "@/lib/application-options";
-import { FEATURE_SLUGS, type Linker, type ListState, listPath, makeLinker, pathFilters } from "@/lib/list-url";
+import { clearAllHref, FEATURE_SLUGS, type Linker, type ListState, listPath, makeLinker, pathFilters } from "@/lib/list-url";
 import { LIST_PAGES, localizedPath, loginPath, prefixed } from "@/lib/routes";
 import {
   get,
@@ -173,7 +173,8 @@ export async function ListPage({
   const picksKind = Boolean(headUi.headSearch?.selects.some((s) => s.param === "category"));
   const searchBox = (selects: Parameters<typeof SearchBox>[0]["selects"] = [], panel?: Parameters<typeof SearchBox>[0]["panel"]) => (
     <SearchBox
-      key={path}
+      // the drop-downs start from the query: a filter changed on the left must not leave a stale value here
+      key={withQueryString(path, canonical)}
       sectionPaths={sectionPaths}
       sectionKey={state.section.key}
       // the head search picks the category itself, so it starts from the section; a category page
@@ -379,7 +380,6 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
   const link = makeLinker(locale, state);
   // a category page (the drivers) is its category: clearing keeps it and only drops what is inside
   const onCategoryPage = Boolean(uiKey && uiKey !== state.section.key);
-  const cleared = onCategoryPage ? { profession: null, feature: null, location: null } : { sector: null, feature: null, location: null };
   const chips = activeChips(data, canonical, state, link, t, locale, onCategoryPage);
   // jobs are compared by salary and shown as job cards; everything else by price, with its photo
   const jobs = isJobsSection(state.section.key);
@@ -401,6 +401,10 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
   const sortOptions = [...(q ? ["relevance"] : []), ...(sorts ?? ["new", ...(jobs ? ["salary"] : ["price_asc", "price_desc"])]), ...nearest];
   const sortHref = (s: string) => link({}, setParam(canonical, "sort", s === (q ? "relevance" : "new") ? null : s));
   const sortLabel = (s: string) => t(`sort_${s}` as "sort_new");
+  // a page laid out in the spec's filter blocks (the drivers) closes its phone filters with its own
+  // search words: "Buscar ofertas (12)"; other lists say "Show 12"
+  const tb = uiKey && sectionUi(uiKey).filterBlocks ? await getTranslations(`banners.${uiKey}` as "banners.asesoria") : null;
+  const showLabel = tb?.has("submit") ? `${tb("submit")} (${data.total})` : t("showResults", { count: data.total });
 
   return (
     <div className={["container search-layout", head ? "search-layout--head" : "", rail ? "search-layout--rail" : ""].filter(Boolean).join(" ")}>
@@ -408,7 +412,7 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
       <FiltersSheet
         total={data.total}
         activeCount={chips.length}
-        labels={{ filters: t("filters"), close: t("close"), show: t("showResults", { count: data.total }) }}
+        labels={{ filters: t("filters"), close: t("close"), show: showLabel }}
       >
         <FiltersPanel data={data} pairs={canonical} state={state} link={link} uiKey={uiKey} />
       </FiltersSheet>
@@ -443,7 +447,7 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
               </Link>
             ))}
             {chips.length > 1 && (
-              <Link href={link(cleared, q ? [["q", q]] : [])} className="chip chip--reset">
+              <Link href={clearAllHref(link, onCategoryPage)} className="chip chip--reset">
                 {t("reset")}
               </Link>
             )}

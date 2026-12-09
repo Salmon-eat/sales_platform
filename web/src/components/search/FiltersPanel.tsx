@@ -5,7 +5,7 @@ import { Fragment, type ReactNode } from "react";
 
 import { iconByName } from "@/lib/category-icons";
 import { facetTitle, facetValueLabel, NEW_PERIOD, onValue } from "@/lib/facets";
-import { type Linker, type ListState, makeFacetLinks } from "@/lib/list-url";
+import { clearAllHref, type Linker, type ListState, makeFacetLinks } from "@/lib/list-url";
 import { type FilterBlock, isJobsSection, sectionUi } from "@/lib/sections";
 import { get, type Pairs, setParam } from "@/lib/search-url";
 import type { FacetGroup, NamedSlug, SearchResponse } from "@/lib/types";
@@ -355,12 +355,11 @@ export async function FiltersPanel({ data, pairs, state, link, uiKey }: Props) {
         node: <Group group={group} look={block.look} icons={block.valueIcons} bare />,
       };
     };
-    const q = get(pairs, "q");
     return (
       <div className="filters filters--blocks">
         <div className="filters-head">
           <h2 className="filters-title">{t("filtersTitle")}</h2>
-          <Link href={link(onCategoryPage ? { profession: null, feature: null, location: null } : { sector: null, feature: null, location: null }, q ? [["q", q]] : [])} scroll={false} className="filters-clear">
+          <Link href={clearAllHref(link, onCategoryPage)} scroll={false} className="filters-clear">
             {t("clearFilters")}
           </Link>
         </div>

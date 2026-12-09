@@ -14,6 +14,7 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import Category, Listing, Location, Section
+from app.models.listing import is_on_offer
 from app.models.pages import SeoPage
 from app.seo.paths import FEATURES, LANGS
 from app.seo.resolver import seo_path_key
@@ -41,7 +42,7 @@ async def recount_seo_pages(session: AsyncSession, now: datetime | None = None) 
                 func.count(),
                 func.max(func.greatest(Listing.updated_at, Listing.published_at)),
             )
-            .where(Listing.status == "active", Listing.section_id.in_(list(sections)))
+            .where(is_on_offer(), Listing.section_id.in_(list(sections)))
             .group_by(
                 Listing.section_id,
                 Listing.category_id,

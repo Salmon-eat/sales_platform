@@ -12,7 +12,7 @@ from app.api.deps import RedisDep, SessionDep
 from app.core.config import settings
 from app.models import Category, Listing, ListingTranslation, Location, Section
 from app.models.i18n import tr
-from app.models.listing import has_public_page
+from app.models.listing import has_public_page, is_on_offer
 from app.models.pages import ContentBlock, EmployerRequest, SeoPage
 from app.schemas.common import Lang
 from app.schemas.pages import (
@@ -109,7 +109,7 @@ async def sitemap_index(session: SessionDep) -> dict[str, dict[str, int]]:
             await session.execute(
                 select(ListingTranslation.lang, func.count())
                 .join(Listing, Listing.id == ListingTranslation.listing_id)
-                .where(Listing.status == "active")
+                .where(is_on_offer())
                 .group_by(ListingTranslation.lang)
             )
         ).all()
@@ -175,7 +175,7 @@ async def _lists_sitemap(session, lang: str, page: int) -> SitemapPage:  # noqa:
 
 async def _listings_sitemap(session, lang: str, page: int) -> SitemapPage:  # noqa: ANN001
     has_text = select(ListingTranslation.listing_id).where(ListingTranslation.lang == lang)
-    conds = [Listing.status == "active", Listing.id.in_(has_text)]
+    conds = [is_on_offer(), Listing.id.in_(has_text)]
     total = await session.scalar(select(func.count()).select_from(Listing).where(*conds)) or 0
     rows = (
         await session.scalars(

@@ -30,6 +30,8 @@ const PERIODS: SalaryPeriod[] = ["hour", "day", "week", "month"];
 const SCHEDULES = ["full", "part", "weekends", "shifts"] as const;
 const CONTRACTS = ["indefinido", "temporal", "fijo_discontinuo"] as const;
 const SOURCES = ["agency", "partner", "employer"] as const;
+// route kinds that leave Spain, so the countries of the route are asked ("national and international" too)
+const ABROAD_SCOPES = new Set(["internacional", "mixta"]);
 const langCode = (lang: Lang) => (lang === "uk" ? "UA" : lang.toUpperCase());
 const EMPTY_TEXT: Text = { title: "", description: "", requirements: "", conditions: "" };
 
@@ -131,7 +133,7 @@ export function ListingForm({ sections, presets, listing, readOnly = false }: Pr
   const tagHidden = (key: string) =>
     (key === "spanish_level" && flags.no_language) ||
     (key === "housing_cost" && !flags.housing) ||
-    (key === "route_countries" && attributes.route_scope !== "internacional");
+    (key === "route_countries" && !ABROAD_SCOPES.has(String(attributes.route_scope)));
 
   const monthly =
     period && (toInt(salaryMin) ?? toInt(salaryMax)) !== null

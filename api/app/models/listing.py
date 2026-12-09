@@ -182,6 +182,16 @@ def owner_still_here() -> ColumnElement[bool]:
     return or_(Listing.owner_id.is_(None), Listing.owner_id.in_(working_accounts()))
 
 
+def is_on_offer() -> ColumnElement[bool]:
+    """The one rule for "this ad is on offer now", used by the search, its counters and the lists:
+    active and not past its end date. The expiry worker closes ads only every few minutes, so the date is
+    checked here too; otherwise an ad would be found and counted after it ended."""
+    return and_(
+        Listing.status == "active",
+        or_(Listing.expires_at.is_(None), Listing.expires_at > func.now()),
+    )
+
+
 # an ad that is on, or that was on and finished (its page stays up marked as sold or expired)
 PAGE_STATUSES = ("active", "expired", "closed")
 

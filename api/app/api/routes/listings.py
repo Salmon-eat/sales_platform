@@ -10,7 +10,7 @@ from sqlalchemy.orm import selectinload
 
 from app.api.deps import RedisDep, SessionDep
 from app.models import Category, Listing
-from app.models.listing import owner_still_here
+from app.models.listing import is_on_offer, owner_still_here
 from app.schemas.common import Lang
 from app.schemas.listing import ListingCard, ListingStats
 from app.schemas.pages import CompareItem
@@ -90,7 +90,7 @@ async def stats(
     section: Annotated[str | None, Query(max_length=50)] = None,
     category: Annotated[str | None, Query(max_length=100)] = None,
 ) -> ListingStats:
-    conds = [Listing.status == "active"]
+    conds = [is_on_offer()]
     if category:
         ids = select(Category.id).where(Category.slug["es"].astext == category)
         conds.append(
@@ -170,7 +170,7 @@ async def compare(
     rows = (
         await session.scalars(
             select(Listing)
-            .where(Listing.id.in_(wanted), Listing.status == "active", owner_still_here())
+            .where(Listing.id.in_(wanted), is_on_offer(), owner_still_here())
             .options(selectinload(Listing.translations))
         )
     ).all()

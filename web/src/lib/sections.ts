@@ -216,7 +216,7 @@ export const SECTION_UI: Record<string, SectionUi> = {
       { key: "routes", icon: "route", titleKey: "search.driverBlocks.routes", keys: ["a.route_scope", "a.route_type", "a.route_countries"] },
       { key: "rest", icon: "calendar-range", titleKey: "search.driverBlocks.rest", keys: ["a.weeks_on_off", "a.home_time", "a.shift", "schedule"] },
       { key: "pay", icon: "euro", titleKey: "search.driverBlocks.pay", keys: ["salary_min", "a.salary_basis", "a.pay_scheme", "a.allowances", "a.pay_extras"] },
-      { key: "contract", icon: "file-text", titleKey: "search.driverBlocks.contract", keys: ["a.hiring"] },
+      { key: "contract", icon: "file-text", titleKey: "search.driverBlocks.contract", keys: ["contract", "a.hiring"] },
       { key: "experience", icon: "graduation-cap", titleKey: "search.driverBlocks.experience", keys: ["no_experience", "a.experience_years", "a.experience_intl"] },
       { key: "a.crew", icon: "users", titleKey: "search.driverBlocks.crew" },
       {

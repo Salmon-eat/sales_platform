@@ -10,7 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.types import Integer, Text
 
 from app.models import Listing, ListingSearch, Location
-from app.models.listing import SELLERS, professional_seller
+from app.models.listing import SELLERS, is_on_offer, professional_seller
 from app.search.backend import Bucket, FacetResult, Hit, Near, PlaceRef, SearchPage, SearchQuery
 from app.search.params import (
     BOOL_KEYS,
@@ -157,7 +157,7 @@ class PostgresSearchBackend:
     # ---------------------------------------------------------------- building blocks
 
     def _base(self, query: SearchQuery, with_category: bool = True) -> list[ColumnElement[bool]]:
-        conds: list[ColumnElement[bool]] = [Listing.status == "active"]
+        conds: list[ColumnElement[bool]] = [is_on_offer()]
         if query.section_id:
             conds.append(Listing.section_id == query.section_id)
         if with_category and query.category_ids:

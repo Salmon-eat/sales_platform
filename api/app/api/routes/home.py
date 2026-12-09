@@ -13,6 +13,7 @@ from sqlalchemy.orm import selectinload
 from app.api.deps import RedisDep, SessionDep
 from app.models import Category, Listing, Section
 from app.models.i18n import tr
+from app.models.listing import is_on_offer
 from app.schemas.common import Lang
 from app.schemas.home import HomeOut, HomeSection, HomeStrip, HomeTotals
 from app.services import companies
@@ -36,7 +37,7 @@ async def home(session: SessionDep, redis: RedisDep, lang: Annotated[Lang, Query
 
 
 async def _build(session: SessionDep, lang: str) -> HomeOut:
-    active = Listing.status == "active"
+    active = is_on_offer()
     today = datetime.now(UTC) - timedelta(days=1)
 
     total = await session.scalar(select(func.count()).select_from(Listing).where(active)) or 0

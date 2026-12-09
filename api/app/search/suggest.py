@@ -7,6 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import settings
 from app.models import Listing, Location
 from app.models.i18n import tr
+from app.models.listing import is_on_offer
 from app.schemas.search import (
     SuggestCombo,
     SuggestPlace,
@@ -34,9 +35,7 @@ def _profession(entry: CategoryEntry, lang: str, count: int) -> SuggestProfessio
 
 async def _category_counts(session: AsyncSession) -> dict[int, int]:
     rows = await session.execute(
-        select(Listing.category_id, func.count())
-        .where(Listing.status == "active")
-        .group_by(Listing.category_id)
+        select(Listing.category_id, func.count()).where(is_on_offer()).group_by(Listing.category_id)
     )
     return dict(rows.all())
 
@@ -100,9 +99,7 @@ def _words(d: Dictionary, prefix: str, counts: dict[int, int], lang: str) -> lis
             counts.get(e.id, 0) for e in d.by_category_id.values() if e.parent_id == entry.id
         )
 
-    ordered = sorted(
-        found.items(), key=lambda kv: (kv[1][0], -total(kv[1][1]), d.phrase_order.get(kv[0], 0))
-    )
+    ordered = sorted(found.items(), key=lambda kv: (kv[1][0], -total(kv[1][1]), d.phrase_order.get(kv[0], 0)))
     out: list[SuggestWord] = []
     shown_per_category: dict[int, int] = {}
     for phrase, (_, entry) in ordered:
@@ -133,7 +130,7 @@ async def _places(
 ) -> list[SuggestPlace]:
     counts = (
         select(Listing.location_id.label("location_id"), func.count().label("n"))
-        .where(Listing.status == "active", *([Listing.category_id.in_(category_ids)] if category_ids else []))
+        .where(is_on_offer(), *([Listing.category_id.in_(category_ids)] if category_ids else []))
         .group_by(Listing.location_id)
         .subquery()
     )
