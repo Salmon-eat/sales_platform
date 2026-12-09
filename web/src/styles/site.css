@@ -2895,7 +2895,8 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
 .scroll-row__arrow {
   position: absolute;
   top: 50%;
-  z-index: 1;
+  /* above the tiles, whatever layers a tile has inside */
+  z-index: 3;
   display: grid;
   place-items: center;
   width: 36px;
@@ -2972,6 +2973,8 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
 }
 .kind-tile--photo {
   position: relative;
+  /* its photo, fade and words stack inside the tile, never over the row's arrows */
+  isolation: isolate;
   display: grid;
   grid-template-columns: auto 1fr;
   align-content: end;
