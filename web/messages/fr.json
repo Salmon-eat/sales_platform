@@ -661,7 +661,8 @@
       "too_many": "Trop de tentatives. Réessayez un peu plus tard.",
       "attr_required": "Remplissez les champs obligatoires.",
       "photo_order": "Les photos ont changé dans un autre onglet. Rechargez la page.",
-      "not_submittable": "Cette annonce a déjà été envoyée."
+      "not_submittable": "Cette annonce a déjà été envoyée.",
+      "pin_too_far": "Le repère est trop loin de la ville choisie."
     },
     "stepWhat": "Quoi",
     "stepDetails": "Détails",
@@ -688,7 +689,13 @@
     "change": "Modifier",
     "noPrice": "Prix sur demande",
     "savedTitle": "Modifications enregistrées",
-    "savedText": "L'annonce affiche déjà les modifications."
+    "savedText": "L'annonce affiche déjà les modifications.",
+    "pinTitle": "Lieu exact sur la carte",
+    "pinHint": "Facultatif. Indiquez l’endroit exact : l’annonce apparaîtra sur la carte et dans la recherche « Près de moi ». Sans repère, seule la ville est affichée.",
+    "pinOpen": "Placer sur la carte",
+    "pinTap": "Touchez la carte pour placer le repère",
+    "pinSet": "Repère placé. Touchez ailleurs pour le déplacer.",
+    "pinRemove": "Retirer le repère"
   },
   "myAds": {
     "stats": "Statistiques",

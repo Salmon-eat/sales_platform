@@ -90,6 +90,7 @@ class MyListingOut(MyListingItem):
 
     category_id: int
     location_id: int | None
+    location_slug: str | None = Field(None, description="to centre the map on the town")
     description: str
     attributes: dict[str, Any]
     contact: dict[str, Any]

@@ -20,6 +20,8 @@ export type AdInput = {
   contact: { name?: string; phone?: string; email?: string; whatsapp?: string };
   /** only where the category asks for it ("Other") */
   other_profession?: string | null;
+  /** the exact place on the map; null = only the town */
+  pin: { lat: number; lon: number } | null;
 };
 
 export type AdResult = { ok: true; listing: MyListingDetail } | { ok: false; error: string };

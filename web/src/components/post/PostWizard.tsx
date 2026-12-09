@@ -13,6 +13,7 @@ import type { AttributeDef, CategoryNode, MyListingDetail, Taxonomy } from "@/li
 import { AdPreview } from "./AdPreview";
 import { AttributeField, FieldLabel } from "./AttributeField";
 import { type Photo, PhotoManager } from "./PhotoManager";
+import { PinPicker } from "./PinPicker";
 import { TownPicker } from "./TownPicker";
 import {
   DESCRIPTION_MAX,
@@ -77,8 +78,9 @@ function draftOf(initial: MyListingDetail | null | undefined, sectionKey: string
     priceKind: PRICE_KINDS.includes(initial?.price_kind as PriceKind) ? (initial?.price_kind as PriceKind) : "fixed",
     town:
       initial?.location_id && initial.location_name
-        ? { id: initial.location_id, name: initial.location_name, slug: "", level: "municipio" }
+        ? { id: initial.location_id, name: initial.location_name, slug: initial.location_slug ?? "", level: "municipio" }
         : null,
+    pin: initial?.pin ?? null,
     contactName: initial?.contact?.name ?? defaults.name,
     contactPhone: initial?.contact?.phone ?? defaults.phone,
     otherProfession: initial?.other_profession ?? "",
@@ -176,6 +178,7 @@ export function PostWizard({ taxonomy, defaults, maxPhotos, days, initial }: Pro
       attributes: draft.attributes,
       contact: { name: draft.contactName.trim(), phone: draft.contactPhone.trim() },
       other_profession: category?.asks_name ? draft.otherProfession.trim() : null,
+      pin: draft.pin,
     };
     const result = await saveAd(input, locale, saved?.id);
     if (!result.ok) {
@@ -370,7 +373,8 @@ export function PostWizard({ taxonomy, defaults, maxPhotos, days, initial }: Pro
 
         {step === "place" && (
           <>
-            <TownPicker value={draft.town} invalid={invalid("town")} onChange={(town) => update({ town })} />
+            <TownPicker value={draft.town} invalid={invalid("town")} onChange={(town) => update({ town, pin: null })} />
+            <PinPicker key={draft.town?.slug} town={draft.town} pin={draft.pin} onChange={(pin) => update({ pin })} />
             <div className="field">
               <span>{t("price")}</span>
               <div className="chips-row">

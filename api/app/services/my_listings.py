@@ -300,10 +300,12 @@ async def item_out(session: AsyncSession, listing: Listing, lang: str) -> MyList
 async def detail_out(session: AsyncSession, listing: Listing, lang: str) -> MyListingOut:
     base = await item_out(session, listing, lang)
     text = listing.translations[0] if listing.translations else None
+    town = await session.get(Location, listing.location_id) if listing.location_id else None
     return MyListingOut(
         **base.model_dump(),
         category_id=listing.category_id,
         location_id=listing.location_id,
+        location_slug=town.slug if town else None,
         description=text.description if text else "",
         attributes=listing.attributes or {},
         contact=listing.contact or {},

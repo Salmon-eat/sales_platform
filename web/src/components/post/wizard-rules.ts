@@ -14,6 +14,8 @@ export type Draft = {
   pricePeriod: string;
   priceKind: PriceKind;
   town: LocationRef | null;
+  /** the exact place, only if the person put it on the map; a new town drops it */
+  pin: { lat: number; lon: number } | null;
   contactName: string;
   contactPhone: string;
   /** the trade in the person's words, where the category asks for it ("Other") */

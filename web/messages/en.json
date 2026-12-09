@@ -661,7 +661,8 @@
       "too_many": "Too many attempts. Try again a little later.",
       "attr_required": "Fill in the required fields.",
       "photo_order": "The photos changed in another tab. Reload the page.",
-      "not_submittable": "This ad has already been sent."
+      "not_submittable": "This ad has already been sent.",
+      "pin_too_far": "The mark is too far from the chosen town."
     },
     "stepWhat": "What",
     "stepDetails": "Details",
@@ -688,7 +689,13 @@
     "change": "Change",
     "noPrice": "Price on request",
     "savedTitle": "Changes saved",
-    "savedText": "The ad already shows the changes."
+    "savedText": "The ad already shows the changes.",
+    "pinTitle": "Exact place on the map",
+    "pinHint": "Optional. Mark exactly where it is: the ad will appear on the map and in the “Near me” search. Without a mark only the town is shown.",
+    "pinOpen": "Mark on the map",
+    "pinTap": "Tap the map to place the mark",
+    "pinSet": "Mark placed. Tap somewhere else to move it.",
+    "pinRemove": "Remove the mark"
   },
   "myAds": {
     "stats": "Statistics",

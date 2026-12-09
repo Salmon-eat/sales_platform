@@ -661,7 +661,8 @@
       "too_many": "Demasiadas tentativas. Tente um pouco mais tarde.",
       "attr_required": "Preencha os campos obrigatórios.",
       "photo_order": "As fotos mudaram noutro separador. Recarregue a página.",
-      "not_submittable": "Este anúncio já foi enviado."
+      "not_submittable": "Este anúncio já foi enviado.",
+      "pin_too_far": "A marca está demasiado longe da cidade escolhida."
     },
     "stepWhat": "O quê",
     "stepDetails": "Detalhes",
@@ -688,7 +689,13 @@
     "change": "Alterar",
     "noPrice": "Preço sob consulta",
     "savedTitle": "Alterações guardadas",
-    "savedText": "O anúncio já mostra as alterações."
+    "savedText": "O anúncio já mostra as alterações.",
+    "pinTitle": "Local exato no mapa",
+    "pinHint": "Opcional. Marque onde fica exatamente: o anúncio aparecerá no mapa e na pesquisa «Perto de mim». Sem marca, só se mostra a cidade.",
+    "pinOpen": "Marcar no mapa",
+    "pinTap": "Toque no mapa para colocar a marca",
+    "pinSet": "Marca colocada. Toque noutro sítio para a mover.",
+    "pinRemove": "Remover a marca"
   },
   "myAds": {
     "stats": "Estatísticas",

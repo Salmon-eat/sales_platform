@@ -661,7 +661,8 @@
       "too_many": "Zu viele Versuche. Versuchen Sie es etwas später.",
       "attr_required": "Füllen Sie die Pflichtfelder aus.",
       "photo_order": "Die Fotos wurden in einem anderen Tab geändert. Laden Sie die Seite neu.",
-      "not_submittable": "Diese Anzeige wurde bereits gesendet."
+      "not_submittable": "Diese Anzeige wurde bereits gesendet.",
+      "pin_too_far": "Die Markierung ist zu weit vom gewählten Ort entfernt."
     },
     "stepWhat": "Was",
     "stepDetails": "Details",
@@ -688,7 +689,13 @@
     "change": "Ändern",
     "noPrice": "Preis auf Anfrage",
     "savedTitle": "Änderungen gespeichert",
-    "savedText": "Die Anzeige zeigt die Änderungen bereits."
+    "savedText": "Die Anzeige zeigt die Änderungen bereits.",
+    "pinTitle": "Genauer Ort auf der Karte",
+    "pinHint": "Optional. Markieren Sie den genauen Ort: Die Anzeige erscheint auf der Karte und in der Suche „In meiner Nähe“. Ohne Markierung wird nur der Ort angezeigt.",
+    "pinOpen": "Auf der Karte markieren",
+    "pinTap": "Tippen Sie auf die Karte, um die Markierung zu setzen",
+    "pinSet": "Markierung gesetzt. Tippen Sie woanders hin, um sie zu verschieben.",
+    "pinRemove": "Markierung entfernen"
   },
   "myAds": {
     "stats": "Statistik",

@@ -398,6 +398,9 @@ export type MyListingDetail = MyListing & {
   other_profession?: string | null;
   category_id: number;
   location_id: number | null;
+  location_slug?: string | null;
+  /** only a pin the author put on the map */
+  pin?: { lat: number; lon: number } | null;
   description: string;
   attributes: Record<string, unknown>;
   contact: Record<string, string>;
