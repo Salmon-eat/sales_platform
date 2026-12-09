@@ -1,5 +1,8 @@
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
+from app.schemas.common import Lang
 from app.schemas.listing import ListingCard
 
 
@@ -86,6 +89,28 @@ class CloseEnough(BaseModel):
     category_slug: str | None = None
 
 
+class MapPin(BaseModel):
+    """Where an ad of the page is on the map: only an ad its author pinned on purpose."""
+
+    id: int
+    lat: float
+    lon: float
+
+
+class NearbyIn(BaseModel):
+    """ "Near me": the visitor's spot travels in the body, never in a link, a log line or a cache key."""
+
+    lat: float = Field(ge=27, le=44, description="Spain incl. the Canary Islands")
+    lon: float = Field(ge=-19, le=5)
+    radius_m: Literal[300, 600, 1000, 2000, 5000] = 600
+    lang: Lang = "es"
+    section: str | None = Field(None, max_length=50)
+    category: str | None = Field(None, max_length=120)
+    per_page: int = Field(20, ge=1, le=50)
+    # the page's other filters as the list page has them (q, page, housing, a.licence_class...)
+    params: dict[str, list[str]] = Field(default_factory=dict, max_length=40)
+
+
 class SearchResponse(BaseModel):
     items: list[ListingCardWithDistance]
     total: int
@@ -110,6 +135,8 @@ class SearchResponse(BaseModel):
     # set when no ad on the page carries the typed words: they are all from the category those
     # words belong to, and the page says so
     close_enough: CloseEnough | None = None
+    # "near me" only: the page's ads on the map
+    pins: list[MapPin] | None = None
 
 
 class SuggestProfession(BaseModel):

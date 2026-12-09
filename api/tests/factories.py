@@ -5,6 +5,7 @@ Each helper fills only what the schema requires, so a test states exactly what i
 from datetime import UTC, datetime
 from typing import Any
 
+from geoalchemy2.elements import WKTElement
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -78,6 +79,21 @@ class Make:
                 slug=f"provincia-test-{n}",
                 ine_code=f"9{n % 10}",  # province codes are two digits; 9x is unused in Spain
                 names=everywhere(f"Province {n}"),
+            )
+        )
+
+    async def town(self, lat: float, lon: float) -> Location:
+        """A municipality with its own point, in a made-up province."""
+        province = await self.province()
+        n = self._next()
+        return await self._add(
+            Location(
+                level="municipio",
+                slug=f"town-test-{n}",
+                ine_code=f"{province.ine_code}{n:03d}",
+                names=everywhere(f"Town {n}"),
+                parent_id=province.id,
+                geog=WKTElement(f"POINT({lon} {lat})", srid=4326),
             )
         )
 

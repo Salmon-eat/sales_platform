@@ -15,10 +15,11 @@ dictionaries, the same rule the real site follows.
 Triggers are disabled during the bulk insert and the search documents are rebuilt once at the end.
 """
 
+import math
 import random
 from datetime import UTC, datetime, timedelta
 
-from sqlalchemy import delete, func, insert, select, text
+from sqlalchemy import delete, func, insert, select, text, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.slug import slugify
@@ -434,6 +435,38 @@ async def create_fake_listings(
         await session.execute(text(f"ANALYZE {table}"))
     await session.commit()
     return created
+
+
+async def pin_fake_listings(session: AsyncSession, share: float = 0.4, seed: int = 7) -> int:
+    """Turns a share of the fake local ads into pinned ones, up to 1.5 km around their town's point, so
+    the "near me" search and the map have something to show on a local copy. A step of its own, with a
+    random generator of its own: the load-test data stays the same with or without it."""
+    rng = random.Random(seed)
+    geom = func.ST_GeomFromWKB(func.ST_AsBinary(Location.geog))
+    rows = (
+        await session.execute(
+            select(Listing.id, func.ST_Y(geom), func.ST_X(geom))
+            .join(Location, Location.id == Listing.location_id)
+            .where(is_fake(), Listing.location_scope == "local", Location.geog.is_not(None))
+            .order_by(Listing.id)
+        )
+    ).all()
+    pinned = 0
+    for listing_id, lat, lon in rows:
+        if rng.random() >= share:
+            continue
+        # a spot at a random bearing and distance; a degree of latitude is about 111.2 km
+        metres, bearing = 1500 * rng.random() ** 0.5, rng.uniform(0, 2 * math.pi)
+        dlat = metres * math.cos(bearing) / 111_195
+        dlon = metres * math.sin(bearing) / (111_195 * math.cos(math.radians(lat)))
+        await session.execute(
+            update(Listing)
+            .where(Listing.id == listing_id)
+            .values(point_source="pin", geog=f"SRID=4326;POINT({lon + dlon} {lat + dlat})")
+        )
+        pinned += 1
+    await session.commit()
+    return pinned
 
 
 async def delete_fake_listings(session: AsyncSession) -> int:

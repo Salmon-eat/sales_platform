@@ -19,7 +19,7 @@ from app.importers.analytics_demo import delete_demo_analytics, seed_demo_analyt
 from app.importers.content import seed_content
 from app.importers.demo_extras import delete_demo_extras, seed_demo_extras
 from app.importers.listings_demo import delete_demo_listings, seed_demo_listings
-from app.importers.loadtest_data import create_fake_listings, delete_fake_listings
+from app.importers.loadtest_data import create_fake_listings, delete_fake_listings, pin_fake_listings
 from app.importers.locations import import_locations
 from app.importers.postal_codes import import_postal_codes
 from app.importers.taxonomy import seed_taxonomy
@@ -189,6 +189,13 @@ async def fake_listings_cmd(count: int, with_photos: bool) -> None:
     print(f"created {created} fake listings (marked in contact._loadtest, removed by delete-fake-listings)")
 
 
+async def pin_fake_listings_cmd(share: float) -> None:
+    async with SessionLocal() as session:
+        pinned = await pin_fake_listings(session, share)
+    await bump_cache_version(redis)
+    print(f"pinned {pinned} fake listings near their towns (local demo of the near-me search)")
+
+
 async def delete_fake_listings_cmd() -> None:
     async with SessionLocal() as session:
         removed = await delete_fake_listings(session)
@@ -270,6 +277,8 @@ async def run(args: argparse.Namespace) -> None:
                 await expire_listings_cmd()
             case "seed-fake-listings":
                 await fake_listings_cmd(args.count, not args.no_photos)
+            case "pin-fake-listings":
+                await pin_fake_listings_cmd(args.share)
             case "delete-fake-listings":
                 await delete_fake_listings_cmd()
             case "recount-seo":
@@ -324,6 +333,8 @@ def main() -> None:
     fake = sub.add_parser("seed-fake-listings", help="bulk fake listings for the load test, all sections")
     fake.add_argument("--count", type=int, default=10_000)
     fake.add_argument("--no-photos", action="store_true", help="skip the placeholder pictures")
+    pins = sub.add_parser("pin-fake-listings", help="pin a share of the fake ads near their towns (local)")
+    pins.add_argument("--share", type=float, default=0.4)
     sub.add_parser("delete-fake-listings", help="remove the load-test listings and their pictures")
     sub.add_parser("recount-seo", help="recount seo_pages (the worker does it hourly)")
     sub.add_parser("seed-content", help="static page texts from seeds/content.json")

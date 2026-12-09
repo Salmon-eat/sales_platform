@@ -19,6 +19,7 @@ from app.schemas.search import (
     FacetGroup,
     FacetValue,
     ListingCardWithDistance,
+    MapPin,
     PlaceFacet,
     Relaxation,
     SearchResponse,
@@ -27,7 +28,7 @@ from app.schemas.search import (
 )
 from app.schemas.search import Understood as UnderstoodOut
 from app.search import spelling
-from app.search.backend import FacetResult, PlaceRef, SearchBackend, SearchPage, SearchQuery
+from app.search.backend import FacetResult, Near, PlaceRef, SearchBackend, SearchPage, SearchQuery
 from app.search.params import (
     BOOL_KEYS,
     RADII,
@@ -44,6 +45,7 @@ from app.search.text import normalize
 from app.search.understanding import get_dictionary, understand
 from app.services.attributes import attribute_definitions
 from app.services.cache import cached
+from app.services.listing_point import PIN
 from app.services.listings import public_cards
 
 MULTI_GROUPS = {"schedule", "contract"}
@@ -279,6 +281,7 @@ async def search_listings(
     raw: Mapping[str, list[str]],
     per_page: int,
     newest_id_first: bool = False,
+    near: Near | None = None,
 ) -> SearchResponse:
     section = None
     if section_key:
@@ -308,7 +311,7 @@ async def search_listings(
     # "диван у Валенсії" ("sofa in Valencia"): a town named in the query becomes the place filter and
     # only the rest is searched as text; otherwise "у валенсії" is matched against the ad text and finds
     # nothing. A town given in the path wins.
-    if filters.q and location is None:
+    if filters.q and location is None and near is None:
         guess = understand(await get_dictionary(session, redis), filters.q, section_key)
         # only when something is left over: a fully understood query ("прибирання Валенсія", "cleaning
         # Valencia") has a page of its own, and the caller redirects there instead
@@ -328,6 +331,7 @@ async def search_listings(
         # cheapest attempt first: exact words only (see the third step below)
         allow_fuzzy=False,
         newest_id_first=newest_id_first,
+        near=near,
     )
     backend = get_backend(session)
     page = await backend.search(query)
@@ -368,8 +372,13 @@ async def search_listings(
         "filters": cache_params(filters),
         "specs": sorted(specs),
     }
-    facets = await cached(
-        redis, "facets", facet_key, settings.facets_cache_ttl, FacetResult, lambda: backend.facets(query)
+    # a spot of the visitor's own is not a cache key: no stored trace of where somebody stood
+    facets = (
+        await backend.facets(query)
+        if near
+        else await cached(
+            redis, "facets", facet_key, settings.facets_cache_ttl, FacetResult, lambda: backend.facets(query)
+        )
     )
 
     listings = (
@@ -430,7 +439,21 @@ async def search_listings(
         fuzzy=page.used_fuzzy,
         corrected=[[typed, used] for typed, used in corrections],
         close_enough=_close_enough(page, understood, category_ids),
+        pins=await _pins(session, [card.id for card in cards]) if near else None,
     )
+
+
+async def _pins(session: AsyncSession, ids: list[int]) -> list[MapPin]:
+    """The page's ads on the map; the near-me search already kept pinned ones only."""
+    if not ids:
+        return []
+    geom = func.ST_GeomFromWKB(func.ST_AsBinary(Listing.geog))
+    rows = await session.execute(
+        select(Listing.id, func.ST_Y(geom), func.ST_X(geom)).where(
+            Listing.id.in_(ids), Listing.point_source == PIN
+        )
+    )
+    return [MapPin(id=i, lat=lat, lon=lon) for i, lat, lon in rows]
 
 
 def _close_enough(

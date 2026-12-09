@@ -4,7 +4,7 @@ from datetime import datetime
 from typing import Annotated
 from zoneinfo import ZoneInfo
 
-from fastapi import APIRouter, Query, Request
+from fastapi import APIRouter, Query, Request, Response
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import selectinload
 
@@ -14,7 +14,8 @@ from app.models.listing import owner_still_here
 from app.schemas.common import Lang
 from app.schemas.listing import ListingCard, ListingStats
 from app.schemas.pages import CompareItem
-from app.schemas.search import SearchResponse, SuggestResponse
+from app.schemas.search import NearbyIn, SearchResponse, SuggestResponse
+from app.search.backend import Near
 from app.search.service import raw_params, search_listings
 from app.search.suggest import suggest as build_suggest
 from app.search.understanding import get_dictionary, understand
@@ -25,6 +26,8 @@ router = APIRouter(tags=["listings"])
 
 MADRID = ZoneInfo("Europe/Madrid")
 TIER1_KEYS = {"lang", "section", "category", "location", "per_page"}
+# a town's radius and the sort mean nothing around the visitor's own spot: nearest first, always
+NEAR_UNUSED = {"radius", "sort"}
 
 
 @router.get("/listings", response_model=SearchResponse)
@@ -55,6 +58,29 @@ async def listings(
         location_slug=location,
         raw=raw,
         per_page=per_page,
+    )
+
+
+@router.post("/listings/nearby", response_model=SearchResponse)
+async def nearby(body: NearbyIn, response: Response, session: SessionDep, redis: RedisDep) -> SearchResponse:
+    """ "Near me": the list page's search around the visitor's own spot, nearest first.
+
+    A POST so the spot stays out of links, browser history, access logs and caches; the answer is for
+    this visitor alone and for no search engine.
+    """
+    response.headers["Cache-Control"] = "private, no-store"
+    response.headers["X-Robots-Tag"] = "noindex"
+    raw = {k: v for k, v in body.params.items() if k not in TIER1_KEYS and k not in NEAR_UNUSED}
+    return await search_listings(
+        session,
+        redis,
+        lang=body.lang,
+        section_key=body.section,
+        category_slug=body.category,
+        location_slug=None,
+        raw=raw,
+        per_page=body.per_page,
+        near=Near(lat=body.lat, lon=body.lon, radius_m=body.radius_m),
     )
 
 

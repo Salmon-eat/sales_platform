@@ -11,7 +11,7 @@ from sqlalchemy.types import Integer, Text
 
 from app.models import Listing, ListingSearch, Location
 from app.models.listing import SELLERS, professional_seller
-from app.search.backend import Bucket, FacetResult, Hit, PlaceRef, SearchPage, SearchQuery
+from app.search.backend import Bucket, FacetResult, Hit, Near, PlaceRef, SearchPage, SearchQuery
 from app.search.params import (
     BOOL_KEYS,
     CONTRACTS,
@@ -24,6 +24,7 @@ from app.search.params import (
     is_explicit_sort,
 )
 from app.search.text import latin_lookalike, meaningful, one_alphabet, tokens
+from app.services.listing_point import PIN
 
 FUZZY_BELOW = 5  # spec §7: if FTS gives < 5 results, add trigram similarity
 # spec says similarity() > 0.3; word_similarity() (substring-aware, fits long texts) needs a higher bar
@@ -61,6 +62,19 @@ def ts_query(q: str) -> ColumnElement[Any]:
 
 def geo_point(place: PlaceRef) -> ColumnElement[Any]:
     return cast(func.ST_SetSRID(func.ST_MakePoint(place.lon, place.lat), 4326), Geography)
+
+
+def near_point(near: Near) -> ColumnElement[Any]:
+    return cast(func.ST_SetSRID(func.ST_MakePoint(near.lon, near.lat), 4326), Geography)
+
+
+def near_condition(near: Near) -> ColumnElement[bool]:
+    """Pinned local ads within the radius; a town-centre copy is never "600 m from you"."""
+    return and_(
+        Listing.point_source == PIN,
+        Listing.location_scope == "local",
+        func.ST_DWithin(Listing.geog, near_point(near), near.radius_m),
+    )
 
 
 def place_condition(place: PlaceRef, radius: int | None) -> ColumnElement[bool]:
@@ -148,6 +162,8 @@ class PostgresSearchBackend:
             conds.append(Listing.section_id == query.section_id)
         if with_category and query.category_ids:
             conds.append(Listing.category_id.in_(query.category_ids))
+        if query.near:
+            conds.append(near_condition(query.near))
         return conds
 
     async def _text(self, query: SearchQuery) -> list[ColumnElement[bool]]:
@@ -205,8 +221,14 @@ class PostgresSearchBackend:
                 else_=None,
             )
 
+        if query.near:
+            distance = func.ST_Distance(Listing.geog, near_point(query.near)) / 1000.0
+
         order: list[Any] = []
-        if query.newest_id_first:
+        if query.near:
+            # nearest first, whatever was asked: paid or pinned ads do not jump the distance
+            order.append(distance.asc())
+        elif query.newest_id_first:
             order.append(Listing.id.desc())
         if place:
             order.append((Listing.location_scope == "spain_wide").asc())  # local first

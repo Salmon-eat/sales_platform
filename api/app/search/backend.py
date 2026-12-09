@@ -17,6 +17,16 @@ class PlaceRef:
     parent_id: int | None = None
 
 
+@dataclass(frozen=True)
+class Near:
+    """Around the visitor's own spot: only ads whose author published a pin (app.services.listing_point).
+    The spot comes in a request body and lives as long as the request; nothing stores or logs it."""
+
+    lat: float
+    lon: float
+    radius_m: int
+
+
 @dataclass
 class SearchQuery:
     lang: str
@@ -35,6 +45,8 @@ class SearchQuery:
     # Saved-search alerts read "what is new since id N": they need plain id order, without the pinned
     # and paid ads first and without trusting the publication date to follow the id.
     newest_id_first: bool = False
+    # "near me": replaces the place; nearest first
+    near: Near | None = None
 
 
 @dataclass
