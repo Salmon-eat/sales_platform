@@ -161,38 +161,59 @@ async def reject(
 # ---------------------------------------------------------------------------- the catalogue
 
 
-async def _category_names(session: AsyncSession, ids: list[int], lang: str) -> list[str]:
-    if not ids:
-        return []
-    rows = await session.scalars(select(Category).where(Category.id.in_(ids)))
-    return [tr(c.name, lang) for c in rows]
-
-
 async def card(session: AsyncSession, company: Company, lang: str) -> CompanyCard:
-    city = await session.get(Location, company.city_id) if company.city_id else None
-    average, count = await reviews.rating_of(session, company.owner_id)
-    listings = (
-        await session.scalar(
-            select(func.count())
-            .select_from(Listing)
-            .where(Listing.owner_id == company.owner_id, Listing.status == "active")
+    return (await cards(session, [company], lang))[0]
+
+
+async def cards(session: AsyncSession, companies: list[Company], lang: str) -> list[CompanyCard]:
+    """The public cards of a list of firms: one query per kind of detail for the whole list, not per firm."""
+    if not companies:
+        return []
+    owners = list({c.owner_id for c in companies})
+    city_ids = {c.city_id for c in companies if c.city_id}
+    category_ids = {i for c in companies for i in (c.category_ids or [])}
+    cities = (
+        {city.id: city for city in await session.scalars(select(Location).where(Location.id.in_(city_ids)))}
+        if city_ids
+        else {}
+    )
+    categories = (
+        {c.id: c for c in await session.scalars(select(Category).where(Category.id.in_(category_ids)))}
+        if category_ids
+        else {}
+    )
+    ratings = await reviews.ratings_of(session, owners)
+    ads = dict(
+        (
+            await session.execute(
+                select(Listing.owner_id, func.count())
+                .where(Listing.owner_id.in_(owners), Listing.status == "active")
+                .group_by(Listing.owner_id)
+            )
+        ).all()
+    )
+    out = []
+    for company in companies:
+        city = cities.get(company.city_id) if company.city_id else None
+        average, count = ratings[company.owner_id]
+        names = [tr(categories[i].name, lang) for i in company.category_ids or [] if i in categories]
+        out.append(
+            CompanyCard(
+                id=company.id,
+                slug=company.slug,
+                name=company.name,
+                about=company.about,
+                lang=company.lang,
+                city_name=tr(city.names, lang) if city else None,
+                categories=names,
+                logo=company.logo,
+                is_verified=company.is_verified,
+                rating=average,
+                reviews_count=count,
+                listings_count=ads.get(company.owner_id, 0),
+            )
         )
-        or 0
-    )
-    return CompanyCard(
-        id=company.id,
-        slug=company.slug,
-        name=company.name,
-        about=company.about,
-        lang=company.lang,
-        city_name=tr(city.names, lang) if city else None,
-        categories=await _category_names(session, list(company.category_ids or []), lang),
-        logo=company.logo,
-        is_verified=company.is_verified,
-        rating=average,
-        reviews_count=count,
-        listings_count=listings,
-    )
+    return out
 
 
 async def detail(session: AsyncSession, company: Company, lang: str) -> CompanyOut:
@@ -287,7 +308,7 @@ async def catalogue(
         )
     ).all()
     return {
-        "items": [await card(session, row, lang) for row in rows],
+        "items": await cards(session, list(rows), lang),
         "total": total,
         "page": page,
         "per_page": per_page,

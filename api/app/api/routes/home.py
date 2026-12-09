@@ -86,21 +86,14 @@ async def _build(session: SessionDep, lang: str) -> HomeOut:
 
     fresh_rows = (await session.scalars(_newest().where(active).limit(FRESH))).all()
 
-    strips = []
+    strip_rows = []
     for section in sections:
         if not section.home_strip:
             continue
         in_section = _newest().where(active, Listing.section_id == section.id).limit(STRIP)
         rows = (await session.scalars(in_section)).all()
         if rows:
-            strips.append(
-                HomeStrip(
-                    key=section.key,
-                    slug=section.slug[lang],
-                    name=tr(section.name, lang),
-                    listings=await public_cards(session, list(rows), lang),
-                )
-            )
+            strip_rows.append((section, rows))
 
     # random order, so every paying advertiser gets seen; the minute-long cache keeps one order a minute
     top_rows = (
@@ -112,12 +105,27 @@ async def _build(session: SessionDep, lang: str) -> HomeOut:
         )
     ).all()
 
+    # every card on the page is built in one go: the lookups behind a card run once, not once per row
+    unique = {row.id: row for row in [*fresh_rows, *top_rows, *(r for _, rows in strip_rows for r in rows)]}
+    built = dict(zip(unique, await public_cards(session, list(unique.values()), lang), strict=True))
+
+    def cards_of(rows) -> list:
+        return [built[row.id] for row in rows]
+
     return HomeOut(
         totals=HomeTotals(listings=total, today=fresh_count, sections=len(blocks)),
         sections=blocks,
-        fresh=await public_cards(session, list(fresh_rows), lang),
-        strips=strips,
-        top=await public_cards(session, list(top_rows), lang),
+        fresh=cards_of(fresh_rows),
+        strips=[
+            HomeStrip(
+                key=section.key,
+                slug=section.slug[lang],
+                name=tr(section.name, lang),
+                listings=cards_of(rows),
+            )
+            for section, rows in strip_rows
+        ],
+        top=cards_of(top_rows),
         # the same order as the catalogue the row leads to, so "see all" continues the row
         companies=(await companies.catalogue(session, lang, per_page=COMPANIES))["items"],
     )

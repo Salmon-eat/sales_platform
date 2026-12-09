@@ -28,14 +28,18 @@ async def _talked_to(session: AsyncSession, author: User, seller_id: int) -> boo
 
 
 async def rating_of(session: AsyncSession, seller_id: int) -> tuple[float | None, int]:
-    row = (
-        await session.execute(
-            select(func.avg(SellerReview.rating), func.count())
-            .where(SellerReview.seller_id == seller_id, SellerReview.is_hidden.is_(False))
-        )
-    ).one()
-    average, count = row
-    return (round(float(average), 2) if average is not None else None), int(count or 0)
+    return (await ratings_of(session, [seller_id]))[seller_id]
+
+
+async def ratings_of(session: AsyncSession, seller_ids: list[int]) -> dict[int, tuple[float | None, int]]:
+    """The average and the number of visible reviews of each seller, in one query for a whole list."""
+    rows = await session.execute(
+        select(SellerReview.seller_id, func.avg(SellerReview.rating), func.count())
+        .where(SellerReview.seller_id.in_(seller_ids), SellerReview.is_hidden.is_(False))
+        .group_by(SellerReview.seller_id)
+    )
+    found = {seller: (round(float(average), 2), int(count)) for seller, average, count in rows}
+    return {seller: found.get(seller, (None, 0)) for seller in seller_ids}
 
 
 async def leave(
