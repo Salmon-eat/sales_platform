@@ -23,7 +23,16 @@ type Props = {
   link: Linker;
 };
 
-type Tile = { key: string; href: string; label: string; icon: string | null; on: boolean; nofollow?: boolean; count?: number };
+type Tile = {
+  key: string;
+  href: string;
+  label: string;
+  icon: string | null;
+  photo?: string;
+  on: boolean;
+  nofollow?: boolean;
+  count?: number;
+};
 
 /**
  * A row of icon tiles under a section's head: "all", each category of the section, then the section's
@@ -31,7 +40,8 @@ type Tile = { key: string; href: string; label: string; icon: string | null; on:
  * data (SECTION_UI.kindTiles); the categories and their icons come from the taxonomy.
  */
 export async function KindTiles({ uiKey, categories, level, data, pairs, state, link }: Props) {
-  const { kindTiles: extras, tileKinds, menuGroups: families } = sectionUi(uiKey);
+  const { kindTiles: extras, tileKinds, tilePhotos, menuGroups: families } = sectionUi(uiKey);
+  const photo = (name: string) => (tilePhotos ? `/kinds/${tilePhotos.dir}/${name}.webp` : undefined);
   if (!extras) return null;
   const t = await getTranslations("search");
   // a category page counts the offers of each kind it shows (the drivers' specialities)
@@ -58,6 +68,7 @@ export async function KindTiles({ uiKey, categories, level, data, pairs, state, 
       href: link(level === "sector" ? { sector: named } : { profession: named }, pairs),
       label: c.name,
       icon: c.icon,
+      photo: tilePhotos?.kinds.includes(named.key) ? photo(named.key) : undefined,
       on: chosen?.slug === c.slug,
       count: countOf(c.slug),
     };
@@ -67,6 +78,7 @@ export async function KindTiles({ uiKey, categories, level, data, pairs, state, 
     href: link(level === "sector" ? { sector: null } : { profession: null }, pairs),
     label: t("allKinds"),
     icon: "layout-grid",
+    photo: tilePhotos?.all ? photo("todos") : undefined,
     on: !chosen && !filters.some((f) => f.on),
   };
 
@@ -118,10 +130,14 @@ export async function KindTiles({ uiKey, categories, level, data, pairs, state, 
               href={tile.href}
               scroll={false}
               rel={tile.nofollow ? "nofollow" : undefined}
-              className={tile.on ? "kind-tile kind-tile--on" : "kind-tile"}
+              className={["kind-tile", tile.photo && "kind-tile--photo", tile.on && "kind-tile--on"].filter(Boolean).join(" ")}
               aria-current={tile.on ? "page" : undefined}
             >
-              <Icon size={24} strokeWidth={1.8} aria-hidden />
+              {tile.photo ? (
+                <img src={tile.photo} alt="" width={120} height={80} loading="lazy" className="kind-tile__photo" />
+              ) : (
+                <Icon size={24} strokeWidth={1.8} aria-hidden />
+              )}
               <span>{tile.label}</span>
               {tile.count !== undefined && <small className="kind-tile__count">{t("found", { count: tile.count })}</small>}
             </Link>

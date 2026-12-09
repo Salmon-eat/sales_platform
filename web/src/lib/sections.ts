@@ -34,6 +34,9 @@ type SectionUi = {
   kindTiles?: { choice: FilterChoice; icon: string }[];
   /** the categories that lead that row, by their Spanish slug, in this order; the rest follow */
   tileKinds?: string[];
+  /** photos in place of the tiles' icons: public/kinds/<dir>/<Spanish slug>.webp (480×320) for the kinds
+   * listed, and todos.webp for "all" when `all` is set; a kind without a photo keeps its icon */
+  tilePhotos?: { dir: string; all?: boolean; kinds: string[] };
   /** the phone side menu groups the section's categories into these families (Spanish slugs; names in
    * messages menu.groups.<key>); categories no family names follow at the end */
   menuGroups?: { key: string; kinds: string[] }[];
@@ -123,6 +126,22 @@ export const SECTION_UI: Record<string, SectionUi> = {
       ],
     },
     kindTiles: [],
+    tilePhotos: {
+      dir: "conductores",
+      all: true,
+      kinds: [
+        "conductor-adr-mercancias-peligrosas",
+        "conductor-banera-basculante",
+        "conductor-camion-rigido",
+        "conductor-combustibles",
+        "conductor-de-camion-lona",
+        "conductor-de-frigorifico",
+        "conductor-de-portacoches",
+        "conductor-de-portacontenedores",
+        "conductor-megacamion",
+        "conductor-paqueteria",
+      ],
+    },
     tileKinds: [
       "conductor-de-portacoches",
       "conductor-de-frigorifico",

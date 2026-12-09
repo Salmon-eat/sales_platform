@@ -2944,6 +2944,25 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
 .kind-tile--on svg {
   color: #fff;
 }
+/* a tile with a photo (SECTION_UI.tilePhotos): the picture fills the top edge to edge, 3:2, the words
+   below; the current one keeps the orange frame and label */
+.kind-tile--photo {
+  padding: 0 0 8px;
+  overflow: hidden;
+}
+.kind-tile__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.kind-tile--photo > span {
+  padding: 0 4px;
+}
+.kind-tile--photo.kind-tile--on {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
 @media (max-width: 640px) {
   .kind-tiles {
     margin-top: 10px;
