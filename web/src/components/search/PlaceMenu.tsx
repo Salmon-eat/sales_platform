@@ -130,6 +130,7 @@ export function PlaceMenu({ onPick, anywhere = true, scope, onClose }: Props) {
   const [withAds, setWithAds] = useState<PlacesWithAds | null>(null);
   const [failed, setFailed] = useState(false);
   const [tries, setTries] = useState(0);
+  const [busy, setBusy] = useState(false);
   const [name, setName] = useState("");
   const [opened, setOpened] = useState<Set<string>>(() => new Set());
   // offered only where the results can run it (a list page), checked once the menu opens
@@ -143,11 +144,13 @@ export function PlaceMenu({ onPick, anywhere = true, scope, onClose }: Props) {
   useEffect(() => {
     let live = true;
     if (scope) {
-      setFailed(false);
+      // a retry keeps its button (and the keyboard focus on it) until the answer comes
+      setBusy(true);
       placesWithAds(locale, { section: scopeSection, category: scopeCategory }).then((found) => {
         if (!live) return;
         setWithAds(found);
         setFailed(found === null);
+        setBusy(false);
       });
     }
     else popularPlaces(locale).then((list) => live && setCities(list));
@@ -274,7 +277,7 @@ export function PlaceMenu({ onPick, anywhere = true, scope, onClose }: Props) {
           </div>
           {withAds === null && !failed && <p className="muted place-name__wait">{t("placesLoading")}</p>}
           {failed && (
-            <button type="button" className="place-more" onClick={() => setTries((n) => n + 1)}>
+            <button type="button" className="place-more" disabled={busy} aria-busy={busy} onClick={() => setTries((n) => n + 1)}>
               <span>{t("placesFailed")}</span>
             </button>
           )}
