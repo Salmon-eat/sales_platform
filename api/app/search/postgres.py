@@ -231,6 +231,9 @@ class PostgresSearchBackend:
                 order.append(distance.asc())
         elif sort == "salary":
             order.append(Listing.salary_monthly_min.desc().nulls_last())
+        elif sort == "distance" and distance is not None:
+            # Spain-wide offers have no distance: they already follow the local ones (above)
+            order.append(distance.asc().nulls_last())
         elif by_attr:
             # a number attribute ("area"); ads without it go to the end either way
             value = range_value(f"a.{by_attr[0]}")

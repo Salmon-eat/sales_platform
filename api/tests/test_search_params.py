@@ -135,3 +135,11 @@ def test_seller_filter_only_where_things_are_sold() -> None:
     # a job always has an employer: the filter is dropped there
     jobs = SectionRules.for_section("empleo")
     assert parse_filters({"seller": ["pro"]}, rules=jobs).seller is None
+
+
+def test_drivers_search_periods_radius_and_distance() -> None:
+    """The drivers' spec (2026-12-08): today, 3, 7, 15 or 30 days; 200 km; nearest first."""
+    f = parse_filters({"posted": ["15d"], "radius": ["200"], "sort": ["distance"]}, radius_allowed=True)
+    assert canonical_query(f) == "posted=15d&radius=200&sort=distance"
+    f = parse_filters({"posted": ["2d"], "radius": ["150"]}, radius_allowed=True)
+    assert canonical_query(f) == ""

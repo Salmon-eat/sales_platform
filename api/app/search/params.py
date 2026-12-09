@@ -15,11 +15,13 @@ from app.search.text import normalize
 BOOL_KEYS = ("housing", "no_experience", "no_language")
 SCHEDULES = ("full", "part", "weekends", "shifts")
 CONTRACTS = ("fijo_discontinuo", "indefinido", "temporal")
-POSTED_DAYS = {"3d": 3}  # one "new" switch instead of day / week / month
-RADII = (10, 25, 50, 100)
-SORTS = ("new", "old", "relevance", "salary", "price_asc", "price_desc")
+# the "new" switch is 3 days; the drivers' search also offers today, a week, two weeks and a month
+POSTED_DAYS = {"1d": 1, "3d": 3, "7d": 7, "15d": 15, "30d": 30}
+RADII = (10, 25, 50, 100, 200)
+# "distance": nearest first, from the town searched in (no town: the default order)
+SORTS = ("new", "old", "relevance", "salary", "price_asc", "price_desc", "distance")
 # an explicit sort order: paid ads are not pushed on top of it; so is any "<number attribute>_asc|_desc"
-EXPLICIT_SORTS = ("old", "salary", "price_asc", "price_desc")
+EXPLICIT_SORTS = ("old", "salary", "price_asc", "price_desc", "distance")
 SORT_DIRECTIONS = ("_asc", "_desc")
 
 
