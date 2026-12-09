@@ -11,7 +11,7 @@ import { ContactWidget } from "@/components/ContactWidget";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { InstallApp } from "@/components/InstallApp";
-import { THEME_SCRIPT } from "@/lib/theme";
+import { ThemeScript } from "@/components/ThemeScript";
 import { routing } from "@/i18n/routing";
 import { getContent } from "@/lib/api";
 import { localizedPath } from "@/lib/routes";
@@ -87,8 +87,7 @@ export default async function LocaleLayout({ children, params }: Props) {
     // browser extensions (LanguageTool, Grammarly, translators) add attributes to <html> before React loads
     <html lang={locale} className={`${inter.variable} ${unbounded.variable}`} suppressHydrationWarning>
       <head>
-        {/* the light/dark theme before the first paint */}
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <ThemeScript />
       </head>
       <body>
         <NextIntlClientProvider messages={messages}>

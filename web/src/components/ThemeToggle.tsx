@@ -2,11 +2,9 @@
 
 import { Moon, Sun } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 
-import { THEME_KEY } from "@/lib/theme";
-
-type Theme = "light" | "dark";
+import { storedTheme, type Theme, THEME_KEY } from "@/lib/theme";
 
 function current(): Theme {
   return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
@@ -17,8 +15,14 @@ export function ThemeToggle() {
   const t = useTranslations("header");
   const [theme, setTheme] = useState<Theme | null>(null);
 
-  // the light theme is the default for everyone; the device setting is not followed
-  useEffect(() => setTheme(current()), []);
+  // the light theme is the default for everyone; the device setting is not followed. A change of language
+  // without a reload draws <html> anew, without the attribute the <head> script set: put it back before
+  // the paint
+  useLayoutEffect(() => {
+    const theme = storedTheme();
+    document.documentElement.dataset.theme = theme;
+    setTheme(theme);
+  }, []);
 
   function toggle() {
     const next: Theme = current() === "dark" ? "light" : "dark";
