@@ -33,6 +33,8 @@ type Props = {
   selects?: SearchSelect[];
   /** the labelled look of a section head: a caption over each field and the section's own button */
   panel?: SearchPanelWords;
+  /** the page's category (slug): the "where" menu lists the places that have its ads */
+  placeCategory?: string | null;
 };
 
 /** One drop-down of the search panel. "category" is turned into the path by the list page. */
@@ -66,6 +68,7 @@ export function SearchBox({
   initialPlace = null,
   selects = [],
   panel,
+  placeCategory = null,
 }: Props) {
   const t = useTranslations();
   const locale = useLocale();
@@ -271,6 +274,8 @@ export function SearchBox({
 
       {cityMenu && (
         <PlaceMenu
+          scope={{ section: sectionKey, category: placeCategory }}
+          onClose={() => setCityMenu(false)}
           onPick={(chosen) => {
             setPlace(chosen);
             setCityMenu(false);

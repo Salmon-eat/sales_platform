@@ -6,17 +6,19 @@ import { useEffect, useRef, useState } from "react";
 
 import type { LocationRef } from "@/lib/types";
 
-import { PlaceMenu } from "./PlaceMenu";
+import { PlaceMenu, type PlaceScope } from "./PlaceMenu";
 
 type PickerProps = {
   hint: string;
   /** the name of the town chosen now, if any */
   current: string | null;
   onPick: (place: LocationRef | null) => void;
+  /** list the places with ads of this section and category */
+  scope?: PlaceScope;
 };
 
 /** "Province, town or postcode" as a field: opens the same town picker as the search box. */
-export function PlacePicker({ hint, current, onPick }: PickerProps) {
+export function PlacePicker({ hint, current, onPick, scope }: PickerProps) {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
 
@@ -36,6 +38,8 @@ export function PlacePicker({ hint, current, onPick }: PickerProps) {
       </button>
       {open && (
         <PlaceMenu
+          scope={scope}
+          onClose={() => setOpen(false)}
           onPick={(place) => {
             setOpen(false);
             onPick(place);
@@ -51,15 +55,17 @@ type Props = {
   base: string;
   hint: string;
   current: string | null;
+  scope?: PlaceScope;
 };
 
 /** The town in the filters: picking one opens the list there. */
-export function PlaceFilter({ base, hint, current }: Props) {
+export function PlaceFilter({ base, hint, current, scope }: Props) {
   const router = useRouter();
   return (
     <PlacePicker
       hint={hint}
       current={current}
+      scope={scope}
       onPick={(place) => {
         // the list page moves ?location= into the path with one redirect
         const [path, query = ""] = base.split("?");

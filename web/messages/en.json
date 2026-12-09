@@ -449,8 +449,18 @@
       "metres": "{m} m",
       "km": "{km} km",
       "here": "Search from the map's centre",
-      "outside": "The search works in Spain only: put a point on the map in Spain."
-    }
+      "outside": "The search works in Spain only: put a point on the map in Spain.",
+      "menuHint": "Close to you, from a few hundred metres"
+    },
+    "placeGroups": {
+      "provinces": "Provinces",
+      "towns": "Towns",
+      "villages": "Villages"
+    },
+    "placeName": "Town or province name",
+    "placesLoading": "Loading places…",
+    "placesNone": "No place with ads by that name. Try the postal code.",
+    "placesMore": "Show all ({count})"
   },
   "seo": {
     "whereSpain": "Spain",

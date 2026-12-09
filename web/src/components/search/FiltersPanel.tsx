@@ -307,7 +307,12 @@ export async function FiltersPanel({ data, pairs, state, link, uiKey }: Props) {
           on: Boolean(state.location) || extra.some((g) => get(pairs, g.key)),
           node: (
             <>
-              <PlaceFilter base={link({ location: null }, noLocation)} hint={t("placeHint")} current={place} />
+              <PlaceFilter
+                base={link({ location: null }, noLocation)}
+                hint={t("placeHint")}
+                current={place}
+                scope={{ section: state.section.key, category: state.profession?.slug ?? state.sector?.slug ?? null }}
+              />
               <div className="facet-group facet-group--check">{places}</div>
               {extra.map((g) => (
                 <Group key={g.key} group={g} />

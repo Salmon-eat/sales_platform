@@ -449,8 +449,18 @@
       "metres": "{m} m",
       "km": "{km} km",
       "here": "Von der Kartenmitte aus suchen",
-      "outside": "Die Suche funktioniert nur in Spanien: Setzen Sie einen Punkt in Spanien."
-    }
+      "outside": "Die Suche funktioniert nur in Spanien: Setzen Sie einen Punkt in Spanien.",
+      "menuHint": "In Ihrer Nähe, ab wenigen hundert Metern"
+    },
+    "placeGroups": {
+      "provinces": "Provinzen",
+      "towns": "Städte",
+      "villages": "Kleinstädte und Dörfer"
+    },
+    "placeName": "Name von Stadt oder Provinz",
+    "placesLoading": "Orte werden geladen…",
+    "placesNone": "Kein Ort mit Anzeigen unter diesem Namen. Versuchen Sie die Postleitzahl.",
+    "placesMore": "Alle anzeigen ({count})"
   },
   "seo": {
     "whereSpain": "Spanien",

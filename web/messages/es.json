@@ -449,8 +449,18 @@
       "metres": "{m} m",
       "km": "{km} km",
       "here": "Buscar desde el centro del mapa",
-      "outside": "La búsqueda solo funciona en España: marca un punto en el mapa de España."
-    }
+      "outside": "La búsqueda solo funciona en España: marca un punto en el mapa de España.",
+      "menuHint": "Cerca de ti, a pocos cientos de metros"
+    },
+    "placeGroups": {
+      "provinces": "Provincias",
+      "towns": "Ciudades",
+      "villages": "Pueblos"
+    },
+    "placeName": "Nombre de ciudad o provincia",
+    "placesLoading": "Cargando lugares…",
+    "placesNone": "No hay anuncios en un lugar con ese nombre. Prueba con el código postal.",
+    "placesMore": "Ver todos ({count})"
   },
   "seo": {
     "whereSpain": "España",

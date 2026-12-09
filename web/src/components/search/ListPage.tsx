@@ -195,6 +195,7 @@ export async function ListPage({
       initialPlace={resolved.location?.level === "municipio" ? resolved.location : null}
       selects={selects}
       panel={panel}
+      placeCategory={state.profession?.slug ?? state.sector?.slug ?? null}
     />
   );
   let headSearch: ReactNode = null;
@@ -217,6 +218,7 @@ export async function ListPage({
           label: (key) => tAll(key as "search.price"),
         })}
         action={prefixed(locale, `${state.section.slug}/${target.slug}`)}
+        placeScope={{ section: state.section.key, category: target.slug }}
         anyLabel={t("anyValue")}
         submit={tb("submit")}
         clear={t("clearFilters")}

@@ -239,6 +239,7 @@ export function AdSearch({ sections, initialQuery = "", initialCity = null, init
 
       {cityMenu && (
         <PlaceMenu
+          scope={{ section: sections.find((s) => s.slug === section)?.key ?? null }}
           onPick={(chosen) => {
             setPlace(chosen);
             setCityMenu(false);

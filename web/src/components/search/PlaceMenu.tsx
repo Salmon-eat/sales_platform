@@ -1,9 +1,11 @@
 "use client";
 
+import { LocateFixed } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 
-import type { LocationRef } from "@/lib/types";
+import { askNearMe, nearMeOffered } from "@/lib/near-me";
+import type { LocationRef, PlaceCount, PlacesWithAds } from "@/lib/types";
 
 /** A municipality found by a postal code; the province tells apart towns that share a code. */
 type PostalPlace = LocationRef & { province: string | null };
@@ -35,6 +37,31 @@ function popularPlaces(locale: string): Promise<LocationRef[]> {
   }
   return list;
 }
+
+/** Whose places to list: the page's section and category (both optional = every ad). */
+export type PlaceScope = { section?: string | null; category?: string | null };
+
+const withAdsCache = new Map<string, Promise<PlacesWithAds | null>>();
+
+/** Every place with an ad of the scope, fetched once per page and language. */
+function placesWithAds(locale: string, scope: PlaceScope): Promise<PlacesWithAds | null> {
+  const query = new URLSearchParams({ lang: locale });
+  if (scope.section) query.set("section", scope.section);
+  if (scope.category) query.set("category", scope.category);
+  const key = query.toString();
+  let found = withAdsCache.get(key);
+  if (!found) {
+    found = fetch(`/v1/locations/with-ads?${key}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null);
+    withAdsCache.set(key, found);
+  }
+  return found;
+}
+
+/** each group shows its busiest places; "show all" or typing a name opens the rest */
+const FIRST = 8;
+const fold = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
 /** The town a results page was opened with. It may be any of the ~8 100 municipalities (a postal code
  * leads to small ones too), not only one of the popular list, so it is asked for by its slug. */
@@ -77,6 +104,11 @@ type Props = {
   onPick: (place: LocationRef | null) => void;
   /** offer "All of Spain": a search may cover everything, an ad is always somewhere */
   anywhere?: boolean;
+  /** a search's menu lists the places that have ads for it; without it (the posting form) the
+   * biggest towns, since an ad may be posted anywhere */
+  scope?: PlaceScope;
+  /** closes the menu when "near me" is chosen instead of a place */
+  onClose?: () => void;
 };
 
 /**
@@ -86,21 +118,43 @@ type Props = {
  * other, so the query, section, sort and radius stay as they are. A code of one town picks it at once;
  * a code shared by several towns lists them and the visitor chooses, the site never picks one for them.
  */
-export function PlaceMenu({ onPick, anywhere = true }: Props) {
+export function PlaceMenu({ onPick, anywhere = true, scope, onClose }: Props) {
   const t = useTranslations("search");
   const locale = useLocale();
   const [cities, setCities] = useState<LocationRef[]>([]);
+  const [withAds, setWithAds] = useState<PlacesWithAds | null>(null);
+  const [name, setName] = useState("");
+  const [opened, setOpened] = useState<Set<string>>(() => new Set());
+  // offered only where the results can run it (a list page), checked once the menu opens
+  const [nearMe] = useState(() => Boolean(scope) && nearMeOffered());
+  const scopeSection = scope?.section ?? null;
+  const scopeCategory = scope?.category ?? null;
   const [code, setCode] = useState("");
   const [lookup, setLookup] = useState<Lookup>({ state: "idle" });
   const id = useId();
 
   useEffect(() => {
     let live = true;
-    popularPlaces(locale).then((list) => live && setCities(list));
+    if (scope) placesWithAds(locale, { section: scopeSection, category: scopeCategory }).then((found) => live && setWithAds(found));
+    else popularPlaces(locale).then((list) => live && setCities(list));
     return () => {
       live = false;
     };
-  }, [locale]);
+    // the scope is compared by its values; a parent passes a fresh object on every render
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [locale, scopeSection, scopeCategory]);
+
+  const groups = useMemo(() => {
+    if (!withAds) return [];
+    const wanted = fold(name.trim());
+    const keep = (list: PlaceCount[]) =>
+      wanted ? list.filter((p) => fold(p.name).startsWith(wanted) || fold(p.name).includes(` ${wanted}`)) : list;
+    return [
+      { key: "provinces", title: t("placeGroups.provinces"), places: keep(withAds.provinces) },
+      { key: "towns", title: t("placeGroups.towns"), places: keep(withAds.towns) },
+      { key: "villages", title: t("placeGroups.villages"), places: keep(withAds.villages) },
+    ].filter((g) => g.places.length > 0);
+  }, [withAds, name, t]);
 
   useEffect(() => {
     if (code.length !== POSTAL_LENGTH) {
@@ -127,6 +181,22 @@ export function PlaceMenu({ onPick, anywhere = true }: Props) {
 
   return (
     <div className="suggest suggest--cities">
+      {nearMe && (
+        <button
+          type="button"
+          className="place-near-me"
+          onClick={() => {
+            onClose?.();
+            askNearMe();
+          }}
+        >
+          <LocateFixed size={18} aria-hidden />
+          <span>
+            {t("near.start")}
+            <small>{t("near.menuHint")}</small>
+          </span>
+        </button>
+      )}
       <div className="suggest-group place-postal">
         <label className="suggest-title" htmlFor={`${id}-code`}>
           {t("postalLabel")}
@@ -167,6 +237,56 @@ export function PlaceMenu({ onPick, anywhere = true }: Props) {
             </button>
           ))}
       </div>
+      {scope ? (
+        <>
+          <div className="suggest-group place-name">
+            <input
+              type="search"
+              className="place-postal__input place-name__input"
+              value={name}
+              placeholder={t("placeName")}
+              aria-label={t("placeName")}
+              onChange={(e) => setName(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") e.preventDefault();
+              }}
+            />
+            {anywhere && (
+              <button type="button" onClick={() => onPick(null)}>
+                <span>{t("allPlaces")}</span>
+                {withAds && <small className="facet-count">{withAds.spain_wide + withAds.provinces.reduce((n, p) => n + p.count, 0)}</small>}
+              </button>
+            )}
+          </div>
+          {withAds === null && <p className="muted place-name__wait">{t("placesLoading")}</p>}
+          {withAds && groups.length === 0 && <p className="muted place-name__wait">{t("placesNone")}</p>}
+          {groups.map((group) => {
+            const all = opened.has(group.key) || name.trim().length > 0;
+            const shown = all ? group.places : group.places.slice(0, FIRST);
+            return (
+              <div key={group.key} className="suggest-group">
+                <div className="suggest-title">
+                  {group.title} <span className="facet-count">{group.places.length}</span>
+                </div>
+                {shown.map((place) => (
+                  <button key={place.slug} type="button" onClick={() => onPick(place)}>
+                    <span>
+                      {place.name}
+                      {place.province && <em> · {place.province}</em>}
+                    </span>
+                    <small className="facet-count">{place.count}</small>
+                  </button>
+                ))}
+                {!all && group.places.length > FIRST && (
+                  <button type="button" className="place-more" onClick={() => setOpened((s) => new Set(s).add(group.key))}>
+                    <span>{t("placesMore", { count: group.places.length })}</span>
+                  </button>
+                )}
+              </div>
+            );
+          })}
+        </>
+      ) : (
       <div className="suggest-group">
         <div className="suggest-title">{t("places")}</div>
         {anywhere && (
@@ -180,6 +300,7 @@ export function PlaceMenu({ onPick, anywhere = true }: Props) {
           </button>
         ))}
       </div>
+      )}
     </div>
   );
 }

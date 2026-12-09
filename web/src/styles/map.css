@@ -96,15 +96,57 @@
   margin-bottom: 16px;
 }
 
-.near-me--start {
+/* "near me" at the top of the "where" menu, before the places */
+.suggest .place-near-me {
   display: flex;
-  margin-bottom: 8px;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  color: var(--accent-text, var(--accent));
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
 }
 
-.near-me--start .btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.suggest .place-near-me span {
+  display: grid;
+  gap: 2px;
+}
+
+.suggest .place-near-me small {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.suggest .place-near-me:hover {
+  background: var(--line);
+}
+
+.place-name {
+  display: grid;
+  gap: 4px;
+}
+
+.place-name .place-name__input {
+  width: auto;
+  box-sizing: border-box;
+}
+
+.place-name__wait {
+  padding: 6px 12px;
+  font-size: 0.9rem;
+}
+
+.place-more span {
+  color: var(--accent-text, var(--accent));
 }
 
 .near-me__bar {

@@ -1,6 +1,6 @@
 "use client";
 
-import { Crosshair, LocateFixed, X } from "lucide-react";
+import { Crosshair, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
@@ -9,6 +9,7 @@ import { ListingCard } from "@/components/home/ListingCard";
 import { LazyMap } from "@/components/map/LazyMap";
 import { inSpain, type MapPoint, SPAIN_CENTRE } from "@/components/map/map-types";
 import type { Locale } from "@/i18n/routing";
+import { listenForNearMe } from "@/lib/near-me";
 import { prefixed } from "@/lib/routes";
 import type { Pairs } from "@/lib/search-url";
 import type { SearchResponse } from "@/lib/types";
@@ -59,6 +60,7 @@ export function NearMe({ locale, sectionKey, category, pairs, jobs, listClass, e
   // each request for the location gets a number; leaving "near me" moves it on, so a late answer
   // from the browser is dropped instead of starting a search nobody asked for any more
   const attempt = useRef(0);
+  const panel = useRef<HTMLDivElement>(null);
 
   const locate = useCallback(() => {
     setActive(true);
@@ -125,6 +127,15 @@ export function NearMe({ locale, sectionKey, category, pairs, jobs, listClass, e
     return () => controller.abort();
   }, [spot, radius, pairs, locale, sectionKey, category]);
 
+  // started from a "where" menu (lib/near-me): the panel takes the results' place and comes into view
+  useEffect(() => {
+    if (!enabled) return;
+    return listenForNearMe(() => {
+      locate();
+      requestAnimationFrame(() => panel.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    });
+  }, [enabled, locate]);
+
   const leave = () => {
     attempt.current++;
     setActive(false);
@@ -145,20 +156,7 @@ export function NearMe({ locale, sectionKey, category, pairs, jobs, listClass, e
   );
   const circle = useMemo(() => (spot ? { at: spot, radiusM: radius } : undefined), [spot, radius]);
 
-  if (!enabled) return <>{children}</>;
-  if (!active) {
-    return (
-      <>
-        <div className="near-me near-me--start">
-          <button type="button" className="btn btn--outline btn--sm" onClick={locate}>
-            <LocateFixed size={16} aria-hidden />
-            {t("start")}
-          </button>
-        </div>
-        {children}
-      </>
-    );
-  }
+  if (!enabled || !active) return <>{children}</>;
 
   const distance = (item: Card) => {
     const m = item.distance_km != null ? Math.round(item.distance_km * 1000) : null;
@@ -169,7 +167,7 @@ export function NearMe({ locale, sectionKey, category, pairs, jobs, listClass, e
   const problem = status === "denied" || status === "failed" || status === "error";
 
   return (
-    <div className="near-me" aria-live="polite">
+    <div className="near-me" aria-live="polite" ref={panel}>
       <div className="near-me__bar">
         <strong>{t("title")}</strong>
         <div className="chips-row" role="group" aria-label={t("radius")}>

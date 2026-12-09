@@ -85,6 +85,10 @@ export type Taxonomy = {
 
 export type LocationRef = { level: string; slug: string; name: string; id?: number | null };
 
+/** A place with active ads ("where" menu), and how many. */
+export type PlaceCount = LocationRef & { count: number; province?: string | null };
+export type PlacesWithAds = { provinces: PlaceCount[]; towns: PlaceCount[]; villages: PlaceCount[]; spain_wide: number };
+
 /** Option lists for an employer's request for staff, prepared on the server. */
 export type EmployerRequestOptions = {
   professions: { id: number; name: string }[];

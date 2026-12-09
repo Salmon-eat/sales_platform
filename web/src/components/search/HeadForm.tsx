@@ -9,6 +9,7 @@ import type { LocationRef } from "@/lib/types";
 
 import { ChoiceMenu } from "./ChoiceMenu";
 import { PlacePicker } from "./PlaceFilter";
+import type { PlaceScope } from "./PlaceMenu";
 
 /** A field of the head form as the page shows it (built on the server by headFormFields). */
 export type FormFieldView =
@@ -21,6 +22,8 @@ type Props = {
   fields: FormFieldView[];
   /** the category's list the form searches; "clear" goes back to it bare */
   action: string;
+  /** the "where" menu lists the places with ads of this section and category */
+  placeScope?: PlaceScope;
   anyLabel: string;
   submit: string;
   clear: string;
@@ -30,7 +33,7 @@ type Props = {
  * A search of separate fields, the way car sites ask ("Make, Model, Fuel, Price up to…"). Submitting
  * opens the category's list with the same filters the left panel sets, so both stay in step.
  */
-export function HeadForm({ fields, action, anyLabel, submit, clear }: Props) {
+export function HeadForm({ fields, action, placeScope, anyLabel, submit, clear }: Props) {
   const router = useRouter();
   const [values, setValues] = useState<Record<string, string>>(() =>
     Object.fromEntries(fields.flatMap((f) => (f.look === "place" ? [] : [[f.param, f.value]]))),
@@ -68,7 +71,7 @@ export function HeadForm({ fields, action, anyLabel, submit, clear }: Props) {
               {field.look === "select" ? (
                 <FormChoice field={field} anyLabel={anyLabel} value={values[field.param]} onChange={(v) => set(field.param, v)} />
               ) : field.look === "place" ? (
-                <PlacePicker hint={field.hint} current={place?.name ?? null} onPick={setPlace} />
+                <PlacePicker hint={field.hint} current={place?.name ?? null} onPick={setPlace} scope={placeScope} />
               ) : (
                 <input
                   type={field.look === "text" ? "search" : "number"}

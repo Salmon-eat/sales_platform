@@ -449,8 +449,18 @@
       "metres": "{m} m",
       "km": "{km} km",
       "here": "Pesquisar a partir do centro do mapa",
-      "outside": "A pesquisa só funciona em Espanha: marque um ponto no mapa em Espanha."
-    }
+      "outside": "A pesquisa só funciona em Espanha: marque um ponto no mapa em Espanha.",
+      "menuHint": "Perto de si, a poucas centenas de metros"
+    },
+    "placeGroups": {
+      "provinces": "Províncias",
+      "towns": "Cidades",
+      "villages": "Vilas e aldeias"
+    },
+    "placeName": "Nome da cidade ou província",
+    "placesLoading": "A carregar locais…",
+    "placesNone": "Não há anúncios num local com esse nome. Experimente o código postal.",
+    "placesMore": "Ver todos ({count})"
   },
   "seo": {
     "whereSpain": "Espanha",
