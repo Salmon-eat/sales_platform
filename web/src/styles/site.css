@@ -2980,7 +2980,8 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
   row-gap: 2px;
   padding: 10px;
   overflow: hidden;
-  border: 0;
+  /* a thin dark frame holds the light photos apart from the page */
+  border: 2px solid #1d2129;
   /* dark until its photo arrives, so the white name stays readable */
   background: #3a3f48;
   color: #fff;
@@ -3017,7 +3018,8 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
   color: rgba(255, 255, 255, 0.8);
 }
 .kind-tile--photo.kind-tile--on {
-  box-shadow: inset 0 0 0 3px var(--accent);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
 .kind-tile--photo.kind-tile--on::before {
   background: linear-gradient(to top, rgba(255, 98, 0, 0.92), rgba(255, 98, 0, 0.3) 45%, transparent 70%);
