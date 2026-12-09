@@ -14,7 +14,6 @@ the moment it was approved.
 from datetime import UTC, datetime, timedelta
 
 from fastapi import HTTPException, status
-from geoalchemy2 import WKTElement
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
@@ -28,8 +27,9 @@ from app.seo.paths import listing_path
 from app.services import photos as photo_files
 from app.services import screening
 from app.services.attributes import attribute_specs
+from app.services.listing_point import PinChange, point_of, published_pin
 from app.services.listing_rules import listing_slug, validate_attributes
-from app.services.listings import own_profession, point_of, unprocessable
+from app.services.listings import own_profession, placed, unprocessable
 
 # statuses the author may still change the text of; a published ad goes back for checking after an edit
 EDITABLE = ("draft", "pending", "rejected", "active", "paused", "expired")
@@ -103,7 +103,7 @@ async def save(
         raise HTTPException(status.HTTP_409_CONFLICT, "duplicate_listing")
 
     # every query has to happen before the row exists: an unfinished row would be flushed into it
-    point = await _point(session, town)
+    placement = await placed(session, listing, town, municipality, PinChange.of(data))
     profession = own_profession(category, data.other_profession)
 
     if listing is None:
@@ -114,7 +114,7 @@ async def save(
     listing.category_id = category.id
     listing.location_scope = "local"
     listing.location_id = municipality.id if municipality else None
-    listing.geog = point
+    listing.geog, listing.point_source = placement.geog, placement.source
     listing.original_lang = data.lang
     listing.price, listing.price_period, listing.price_kind = data.price, data.price_period, data.price_kind
     listing.attributes = attributes
@@ -134,11 +134,6 @@ async def save(
     listing.flags = await screening.check(session, data.title, data.description)
     await session.commit()
     return await get_own(session, user, listing.id)
-
-
-async def _point(session: AsyncSession, town: Location):
-    point = await point_of(session, Location.geog, Location.id == town.id)
-    return WKTElement(f"POINT({point.lon} {point.lat})", srid=4326) if point else None
 
 
 def _contact(user: User, data: MyListingIn) -> dict[str, str]:
@@ -313,6 +308,7 @@ async def detail_out(session: AsyncSession, listing: Listing, lang: str) -> MyLi
         attributes=listing.attributes or {},
         contact=listing.contact or {},
         other_profession=listing.other_profession,
+        pin=published_pin(listing, await point_of(session, Listing.geog, Listing.id == listing.id)),
         photos=[_photo_out(photo) for photo in listing.photos],
     )
 

@@ -664,6 +664,8 @@ export type AdminListingDetail = {
   location_scope: "local" | "spain_wide";
   location: LocationBrief | null;
   point: { lat: number; lon: number } | null;
+  /** pin: the author's published place; town: a copy of the town's point; unknown: older, never shown */
+  point_source: "pin" | "town" | "unknown";
   original_lang: Lang;
   salary_min: number | null;
   salary_max: number | null;

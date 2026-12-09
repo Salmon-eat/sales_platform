@@ -1,8 +1,6 @@
 from datetime import UTC, datetime
-from typing import Any
 
 from fastapi import HTTPException, status
-from geoalchemy2 import WKTElement
 from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
@@ -27,13 +25,13 @@ from app.schemas.listing import (
     ListingCategoryRef,
     ListingIn,
     LocationBrief,
-    PointIn,
     TranslationOut,
 )
 from app.seo.paths import listing_path
-from app.services import questions
+from app.services import listing_point, questions
 from app.services.attributes import attribute_specs
 from app.services.card_tags import card_tags
+from app.services.listing_point import PinChange, PinTooFar, Placement, point_of
 from app.services.listing_rules import (
     TransitionError,
     apply_action,
@@ -82,10 +80,20 @@ async def get_listing(session: AsyncSession, listing_id: int) -> Listing:
     return listing
 
 
-async def point_of(session: AsyncSession, geog_column: Any, where: Any) -> PointIn | None:
-    geom = func.ST_GeomFromWKB(func.ST_AsBinary(geog_column))
-    row = (await session.execute(select(func.ST_Y(geom), func.ST_X(geom)).where(where))).first()
-    return PointIn(lat=row[0], lon=row[1]) if row and row[0] is not None else None
+async def placed(
+    session: AsyncSession,
+    listing: Listing | None,
+    chosen: Location | None,
+    municipality: Location | None,
+    change: PinChange,
+) -> Placement:
+    """The ad's point, or a 422 on the pin field when the pin is far from the town."""
+    try:
+        return await listing_point.place(
+            session, listing=listing, chosen=chosen, municipality=municipality, change=change
+        )
+    except PinTooFar:
+        raise unprocessable("pin", "pin_too_far") from None
 
 
 async def save_listing(
@@ -101,7 +109,7 @@ async def save_listing(
 
     # location: a municipality, or a village -> its municipality + the village point
     municipality: Location | None = None
-    point = data.point
+    chosen: Location | None = None
     if data.location_scope == "local":
         chosen = await session.get(Location, data.location_id)
         if chosen is None or chosen.level not in {"municipio", "localidad"}:
@@ -109,13 +117,12 @@ async def save_listing(
         municipality = (
             chosen if chosen.level == "municipio" else await session.get(Location, chosen.parent_id)
         )
-        if point is None:
-            point = await point_of(session, Location.geog, Location.id == chosen.id)
 
     attributes, errors = validate_attributes(await attribute_specs(session, category), data.attributes)
     if errors:
         raise unprocessable("attributes", *errors)
     profession = own_profession(category, data.other_profession)
+    placement = await placed(session, listing, chosen, municipality, PinChange.of(data))
 
     if listing is None:
         listing = Listing(created_by=user.id, status="draft", translations=[])
@@ -125,7 +132,7 @@ async def save_listing(
     listing.category_id = category.id
     listing.location_scope = data.location_scope
     listing.location_id = municipality.id if municipality else None
-    listing.geog = WKTElement(f"POINT({point.lon} {point.lat})", srid=4326) if point else None
+    listing.geog, listing.point_source = placement.geog, placement.source
     # the language shown where a translation is missing: Spanish, else the first filled one
     langs = {t.lang for t in data.translations}
     listing.original_lang = next(code for code in LANGS if code in langs)
@@ -354,6 +361,7 @@ async def admin_detail(
         },  # fmt: skip
         location=locations.get(listing.location_id) if listing.location_id else None,
         point=await point_of(session, Listing.geog, Listing.id == listing.id),
+        point_source=listing.point_source,
         created_by_email=author.email if author else None,
         translations=[TranslationOut.model_validate(t, from_attributes=True) for t in listing.translations],
         can_edit=can_edit(user, listing),

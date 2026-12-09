@@ -57,7 +57,11 @@ class ListingIn(BaseModel):
     category_id: int
     location_scope: LocationScope = "local"
     location_id: int | None = Field(None, description="municipality or locality (village) id")
-    point: PointIn | None = Field(None, description="own point, e.g. a warehouse; default: the location")
+    pin: PointIn | None = Field(
+        None,
+        description="the ad's own published place (a warehouse): absent keeps it, null drops it; "
+        "the ad sits on its town's point otherwise",
+    )
     salary_min: int | None = Field(None, ge=0, le=1_000_000)
     salary_max: int | None = Field(None, ge=0, le=1_000_000)
     salary_period: SalaryPeriod | None = None
@@ -167,6 +171,7 @@ class AdminListingDetail(BaseModel):
     location_scope: LocationScope
     location: LocationBrief | None
     point: PointIn | None
+    point_source: Literal["pin", "town", "unknown"]
     original_lang: str
     salary_min: int | None
     salary_max: int | None

@@ -11,7 +11,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 from app.schemas.common import Lang
-from app.schemas.listing import ContactIn, ListingStatus, PriceKind, SalaryPeriod
+from app.schemas.listing import ContactIn, ListingStatus, PointIn, PriceKind, SalaryPeriod
 
 MyAction = Literal["submit", "close", "reopen", "extend"]
 
@@ -28,6 +28,9 @@ class MyListingIn(BaseModel):
     attributes: dict[str, Any] = Field(default_factory=dict)
     contact: ContactIn = Field(default_factory=ContactIn)
     other_profession: str | None = Field(None, max_length=80, description="only where the category asks_name")
+    pin: PointIn | None = Field(
+        None, description="the exact place, shown on the map: absent keeps it, null drops it"
+    )
 
     @field_validator("title", "description")
     @classmethod
@@ -91,6 +94,7 @@ class MyListingOut(MyListingItem):
     attributes: dict[str, Any]
     contact: dict[str, Any]
     other_profession: str | None = None
+    pin: PointIn | None = Field(None, description="only a pin the author put on the map")
     photos: list[PhotoOut]
 
 

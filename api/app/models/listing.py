@@ -34,6 +34,9 @@ CONTRACTS = ("indefinido", "temporal", "fijo_discontinuo")
 # private: posted by a visitor about their own thing, not by a company
 SOURCES = ("agency", "partner", "employer", "private")
 LOCATION_SCOPES = ("local", "spain_wide")
+# where the point came from (app.services.listing_point): the author's published pin, a copy of the
+# town's point, or an older point nobody confirmed
+POINT_SOURCES = ("pin", "town", "unknown")
 # who sells, as buyers filter it: a business or a private person (spec §5)
 SELLERS = ("pro", "private")
 
@@ -49,6 +52,7 @@ class Listing(TimestampMixin, Base):
     location_scope: Mapped[str] = mapped_column(String(20), default="local", server_default="local")
     # own point (warehouse, polígono) or a copy of the municipality point for radius search
     geog: Mapped[Any | None] = mapped_column(Geography("POINT", srid=4326, spatial_index=False))
+    point_source: Mapped[str] = mapped_column(String(10), default="town", server_default="unknown")
     status: Mapped[str] = mapped_column(String(20), default="draft", server_default="draft")
     original_lang: Mapped[str] = mapped_column(String(2))
 

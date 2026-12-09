@@ -348,6 +348,7 @@ async def create_fake_listings(
                     "location_id": place[0] if place else None,
                     "location_scope": "spain_wide" if spain_wide else "local",
                     "geog": None if spain_wide else f"SRID=4326;POINT({place[3]} {place[4]})",
+                    "point_source": "town",
                     "status": "active",
                     "original_lang": rng.choices(["uk", "es", "ru"], [50, 40, 10])[0],
                     "housing": jobs and rng.random() < 0.35,

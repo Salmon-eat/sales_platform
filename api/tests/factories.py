@@ -84,13 +84,13 @@ class Make:
     async def listing(self, owner: User | None, status: str = "active", **fields: Any) -> Listing:
         category = await self.category()
         fields.setdefault("contact", {"phone": "+34600000000"})
+        fields.setdefault("location_scope", "spain_wide")
         if status == "active":
             fields.setdefault("published_at", datetime.now(UTC))
         listing = await self._add(
             Listing(
                 section_id=category.section_id,
                 category_id=category.id,
-                location_scope="spain_wide",
                 status=status,
                 original_lang="es",
                 source="private",

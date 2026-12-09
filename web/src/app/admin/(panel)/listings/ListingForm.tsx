@@ -187,7 +187,7 @@ export function ListingForm({ sections, presets, listing, readOnly = false }: Pr
       category_id: categoryId,
       location_scope: scope,
       location_id: scope === "local" ? location?.id : null,
-      point: listing && location?.id === listing.location?.id ? listing.point : null,
+      // no "pin": the admin has no map yet, and leaving it out keeps the ad's pin as it is
       salary_min: toInt(salaryMin),
       salary_max: toInt(salaryMax),
       salary_period: toInt(salaryMin) !== null || toInt(salaryMax) !== null ? period || null : null,
