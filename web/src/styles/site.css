@@ -2907,17 +2907,16 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
 }
 .kind-tile {
   display: flex;
-  /* grows to fill a short row, never squeezed below its words in a long one: the row scrolls instead */
-  flex: 1 0 auto;
+  /* every tile the same size, whatever its words: the row scrolls when they do not fit */
+  flex: 0 0 120px;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 6px;
-  width: min-content;
-  min-width: 62px;
-  /* a tile left alone on a second row stays a tile, not a bar */
-  max-width: 150px;
-  min-height: 76px;
+  min-height: 96px;
+  /* a word longer than the tile ("portacontenedores") breaks at a hyphen, never sticks out */
+  hyphens: auto;
+  overflow-wrap: break-word;
   padding: 10px 4px;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -2957,11 +2956,8 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
     right: -6px;
   }
   .kind-tile {
-    flex: none;
-    max-width: none;
-    min-width: 76px;
-    min-height: 70px;
-    font-size: 11.5px;
+    flex-basis: 96px;
+    min-height: 88px;
   }
 }
 /* the count of offers under a kind tile ("186 ofertas") */
