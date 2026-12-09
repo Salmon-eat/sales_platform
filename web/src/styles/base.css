@@ -293,10 +293,15 @@ button:not(:disabled):active,
 .chip:active,
 .kind-tile:active,
 .picker-tile:not(:disabled):active,
+.tab:active,
+.icon-button:active,
+.bottom-nav-item:active,
 [role="button"]:active,
 [data-pressed] {
-  scale: 0.97;
-  filter: brightness(0.92);
+  scale: 0.95;
+  translate: 0 1px;
+  filter: brightness(0.88);
+  box-shadow: inset 0 3px 8px rgb(0 0 0 / 0.28);
 }
 /* a button its form holds while the request runs: pressed, not faded */
 [data-pressed]:disabled {

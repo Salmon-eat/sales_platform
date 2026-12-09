@@ -101,6 +101,19 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
   opacity: 1;
   transform: none;
 }
+/* a pressed section: its orange button shows, sunk in (the shared pressed look is in base.css; the
+   tab itself has no background to darken) */
+.section-tabs .tab:active,
+.section-tabs .tab[data-pressed] {
+  box-shadow: none;
+  color: var(--on-accent);
+}
+.tab:active::before,
+.tab[data-pressed]::before {
+  opacity: 1;
+  transform: none;
+  box-shadow: inset 0 3px 8px rgb(0 0 0 / 0.3);
+}
 /* Citobazar PRO: the service for companies is always a button, in the navy of its banner */
 /* its padding is inside the row, so the navy does not stick out of it and make the row scroll */
 .tab--pro {
