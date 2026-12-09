@@ -16,7 +16,7 @@ import { asLocale, type Locale } from "@/i18n/routing";
 import { getTaxonomy, orFallback, resolvePath } from "@/lib/api";
 import { categoryPath } from "@/lib/application-options";
 import { type AgencyKey, type AppRoute, localizedPath, prefixed, resolveSegments, safeNext } from "@/lib/routes";
-import type { RawSearchParams } from "@/lib/search-url";
+import { href, pairsFromSearchParams, type RawSearchParams } from "@/lib/search-url";
 import { DRIVERS_CATEGORY } from "@/lib/sections";
 import { routeAlternates, routeRobots } from "@/lib/seo";
 import type { ResolveOut } from "@/lib/types";
@@ -118,7 +118,10 @@ export default async function ResolvedPage(props: Props) {
     // spec, 2026-12-08); old links and the footer still lead here
     const taxonomy = await orFallback(getTaxonomy(locale), { sections: [] });
     const transport = categoryPath(taxonomy, locale, DRIVERS_CATEGORY);
-    redirect(transport ? prefixed(locale, transport) : localizedPath(locale, { type: "list", key: "work" }));
+    const target = transport ? prefixed(locale, transport) : localizedPath(locale, { type: "list", key: "work" });
+    // an ad link (/go/<code>) lands here with its campaign tags; the applications made later need them
+    const campaign = pairsFromSearchParams(await props.searchParams).filter(([k]) => k.startsWith("utm_"));
+    redirect(href(target, campaign));
   }
   if (route.type === "static") {
     const { tab, edit, next } = await props.searchParams;

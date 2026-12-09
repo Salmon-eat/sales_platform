@@ -3,7 +3,7 @@
 export type Pairs = [string, string][];
 
 /** Radius choices in km; must match RADII in api/app/search/params.py (the API ignores other values). */
-export const RADII_KM = [10, 25, 50, 100] as const;
+export const RADII_KM = [10, 25, 50, 100, 200] as const;
 export type RawSearchParams = Record<string, string | string[] | undefined>;
 
 export function pairsFromSearchParams(sp: RawSearchParams): Pairs {

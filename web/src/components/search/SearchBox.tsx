@@ -129,9 +129,14 @@ export function SearchBox({
     const typed = query.trim();
     const word = typed === categoryName ? "" : typed;
     if (word) track("search", { props: { q: word.slice(0, 100), city: place?.slug ?? "" } });
+    go(action, [...criteria(place), ["q", word], ["location", place?.slug]]);
+  }
+
+  /** what a new search keeps: the page's other criteria and the drop-downs as they are now */
+  function criteria(town: LocationRef | null): [string, string][] {
     // the radius means "around this town": it goes with a town that takes one, and only with it
-    const kept = keep.filter(([k]) => (k !== "radius" || takesRadius(place)) && !(k in chosen));
-    go(action, [...kept, ...Object.entries(chosen), ["q", word], ["location", place?.slug]]);
+    const kept = keep.filter(([k]) => (k !== "radius" || takesRadius(town)) && !(k in chosen));
+    return [...kept, ...Object.entries(chosen)];
   }
 
   // an agency service (documents, training) is a page of its own, not a list of listings
@@ -180,7 +185,7 @@ export function SearchBox({
       {selects.map((select) => {
         const Icon = iconByName(select.icon);
         const value = chosen[select.param] ?? "";
-        const options = [{ value: "", label: select.anyLabel }, ...select.options];
+        const options = [{ value: "", label: select.anyLabel }, ...select.options, ...pickedTogether(select, value)];
         return (
           <ChoiceMenu
             key={select.param}
@@ -248,7 +253,7 @@ export function SearchBox({
           {suggestions.places.length > 0 && (
             <SuggestGroup title={t("search.suggestPlaces")}>
               {suggestions.places.map((p) => (
-                <button key={p.slug} type="button" onClick={() => go(action, [...keep, ["location", p.slug]])}>
+                <button key={p.slug} type="button" onClick={() => go(action, [...criteria(p), ["location", p.slug]])}>
                   <span>
                     {p.name}
                     {p.parent_name && <em> · {p.parent_name}</em>}
@@ -274,6 +279,15 @@ export function SearchBox({
       )}
     </form>
   );
+}
+
+/** several values picked in the filters (licence classes "c,ce") are shown as one choice, so the
+ * drop-down does not read "any" while they still apply; "any" resets them */
+function pickedTogether(select: SearchSelect, value: string): { value: string; label: string }[] {
+  const picked = value.split(",").filter(Boolean);
+  if (picked.length < 2) return [];
+  const label = (v: string) => select.options.find((o) => o.value === v)?.label ?? v;
+  return [{ value, label: picked.map(label).join(", ") }];
 }
 
 function SuggestGroup({ title, children }: { title: string; children: ReactNode }) {
