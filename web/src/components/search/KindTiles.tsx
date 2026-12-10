@@ -108,9 +108,12 @@ export async function KindTiles({ uiKey, categories, level, data, pairs, state, 
     kinds = [...first, ...categories.filter((c) => !first.includes(c))].map((c) => kindTile({ node: c, parent: null }));
   }
   const chosen = level === "sector" ? state.sector : state.profession;
+  // "all" also lets go of a filter a tile chose (new builds), or it would lead back to the same page
+  const tileChoices = [...extras.map((e) => e.choice), ...(quickTiles ?? []).flatMap((q) => ("choice" in q ? [q.choice] : []))];
+  const allPairs = pairs.filter(([k, v]) => !tileChoices.some(([ck, cv]) => ck === k && cv === v));
   const all: Tile = {
     key: "all",
-    href: link(level === "sector" ? { sector: null } : { profession: null }, pairs),
+    href: link(level === "sector" ? { sector: null } : { profession: null }, allPairs),
     label: t("allKinds"),
     icon: "layout-grid",
     photo: tilePhotos?.all ? photo("todos") : undefined,
@@ -120,9 +123,11 @@ export async function KindTiles({ uiKey, categories, level, data, pairs, state, 
   // a page with families (the drivers' six groups, real estate's five) opens every kind under its family
   // below the tiles; a kind split further opens into its own kinds there
   const tMenu = await getTranslations("menu");
-  const leaves = (c: CategoryNode): Kind[] => {
+  // a kind split further stays a link of its own (all land, its older ads too), its kinds under it
+  const leaves = (c: CategoryNode): (Kind & { split?: boolean })[] => {
     const inside = level === "sector" ? offeredKinds(c.children ?? []) : [];
-    return inside.length ? inside.map((k) => ({ node: k, parent: c })) : [{ node: c, parent: null }];
+    const own = { node: c, parent: null };
+    return inside.length ? [{ ...own, split: true }, ...inside.map((k) => ({ node: k, parent: c }))] : [own];
   };
   const groups =
     families && ((tileKinds && level === "profession") || quickTiles)
@@ -132,7 +137,7 @@ export async function KindTiles({ uiKey, categories, level, data, pairs, state, 
       : null;
   const catalogue = groups && (
     <details className="kind-catalogue">
-      <summary>{tPage("all", { count: groups.reduce((n, g) => n + g.kinds.length, 0) })}</summary>
+      <summary>{tPage("all", { count: groups.reduce((n, g) => n + g.kinds.filter((k) => !k.split).length, 0) })}</summary>
       <div className="kind-catalogue__groups">
         {groups.map((group) => (
           <section key={group.key} className="kind-catalogue__group">
@@ -141,7 +146,7 @@ export async function KindTiles({ uiKey, categories, level, data, pairs, state, 
               {group.kinds.map((kind) => {
                 const Icon = iconByName(kind.node.icon);
                 return (
-                  <li key={kind.node.slug}>
+                  <li key={kind.node.slug} className={kind.parent ? "kind-catalogue__inside" : undefined}>
                     <Link href={kindHref(kind)} className={kindOn(kind) ? "kind-catalogue__link kind-catalogue__link--on" : "kind-catalogue__link"}>
                       <Icon size={18} strokeWidth={1.8} aria-hidden />
                       <span>{kind.node.name}</span>

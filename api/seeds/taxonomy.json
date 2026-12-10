@@ -17906,18 +17906,6 @@
               }
             },
             {
-              "value": "new_build",
-              "label": {
-                "es": "Obra nueva",
-                "en": "New build",
-                "pt": "Construção nova",
-                "fr": "Construction neuve",
-                "de": "Neubau",
-                "uk": "Новобудова",
-                "ru": "Новостройка"
-              }
-            },
-            {
               "value": "transfer",
               "label": {
                 "es": "Traspaso de negocios",

@@ -3093,6 +3093,10 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
   padding: 0;
   list-style: none;
 }
+/* the kinds of a kind split further (single rooms) stand under it, a step in */
+.kind-catalogue__inside {
+  padding-left: 18px;
+}
 .kind-catalogue__link {
   display: flex;
   align-items: center;
