@@ -105,25 +105,38 @@ async def answer(session: AsyncSession, seller: User, review_id: int, text: str)
     return review
 
 
-async def _name(session: AsyncSession, user_id: int) -> str:
-    person = await session.get(User, user_id)
+def _shown_name(person: User | None) -> str:
     if person is None or person.deleted_at is not None:
         return "—"
     return person.name or (person.email.split("@")[0] if person.email else "—")
 
 
+async def as_dicts(session: AsyncSession, reviews: list[SellerReview]) -> list[dict]:
+    """Reviews as the pages show them; the authors' and sellers' names come in one query for the list."""
+    ids = {review.author_id for review in reviews} | {review.seller_id for review in reviews}
+    people = (
+        {person.id: person for person in await session.scalars(select(User).where(User.id.in_(ids)))}
+        if ids
+        else {}
+    )
+    return [
+        {
+            "id": review.id,
+            "rating": review.rating,
+            "text": review.text,
+            "reply": review.reply,
+            "replied_at": review.replied_at,
+            "author_name": _shown_name(people.get(review.author_id)),
+            "seller_name": _shown_name(people.get(review.seller_id)),
+            "listing_id": review.listing_id,
+            "created_at": review.created_at,
+        }
+        for review in reviews
+    ]
+
+
 async def as_dict(session: AsyncSession, review: SellerReview) -> dict:
-    return {
-        "id": review.id,
-        "rating": review.rating,
-        "text": review.text,
-        "reply": review.reply,
-        "replied_at": review.replied_at,
-        "author_name": await _name(session, review.author_id),
-        "seller_name": await _name(session, review.seller_id),
-        "listing_id": review.listing_id,
-        "created_at": review.created_at,
-    }
+    return (await as_dicts(session, [review]))[0]
 
 
 async def about(session: AsyncSession, seller_id: int, limit: int = 20) -> list[dict]:
@@ -135,7 +148,7 @@ async def about(session: AsyncSession, seller_id: int, limit: int = 20) -> list[
             .limit(limit)
         )
     ).all()
-    return [await as_dict(session, row) for row in rows]
+    return await as_dicts(session, list(rows))
 
 
 async def written_by(session: AsyncSession, author: User) -> list[dict]:
@@ -146,7 +159,7 @@ async def written_by(session: AsyncSession, author: User) -> list[dict]:
             .order_by(SellerReview.created_at.desc())
         )
     ).all()
-    return [await as_dict(session, row) for row in rows]
+    return await as_dicts(session, list(rows))
 
 
 async def seller_page(session: AsyncSession, seller_id: int, lang: str) -> dict:
@@ -167,7 +180,7 @@ async def seller_page(session: AsyncSession, seller_id: int, lang: str) -> dict:
     ).all()
     return {
         "id": seller.id,
-        "name": seller.name or (seller.email.split("@")[0] if seller.email else "—"),
+        "name": _shown_name(seller),
         "since": seller.created_at,
         "rating": average,
         "reviews_count": count,
@@ -194,12 +207,12 @@ async def for_staff(session: AsyncSession, *, hidden: bool, page: int, per_page:
     ).all()
     items = [
         {
-            **await as_dict(session, row),
+            **shown,
             "seller_id": row.seller_id,
             "is_hidden": row.is_hidden,
             "withdrawn": row.withdrawn_at is not None,
         }
-        for row in rows
+        for row, shown in zip(rows, await as_dicts(session, list(rows)), strict=True)
     ]
     return {"items": items, "total": total, "page": page, "per_page": per_page}
 
