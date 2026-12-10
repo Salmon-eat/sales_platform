@@ -1,0 +1,188 @@
+import { type Linker, type ListState, makeFacetLinks } from "@/lib/list-url";
+import type { Pairs } from "@/lib/search-url";
+import { offeredKinds, type SectionUi } from "@/lib/sections";
+import { byFamily } from "@/lib/side-menu";
+import { categoryKey } from "@/lib/taxonomy";
+import type { CategoryNode, FacetGroup, SearchResponse } from "@/lib/types";
+
+/** One tile of the row under a section's head: "all", a kind, or a filter (new builds). */
+export type Tile = {
+  key: string;
+  href: string;
+  label: string;
+  icon: string | null;
+  photo?: string;
+  on: boolean;
+  /** a filter tile: its page is not one for search engines to follow */
+  nofollow?: boolean;
+  count?: number;
+};
+
+/** A kind in the families' catalogue below the row. */
+export type CatalogueKind = {
+  key: string;
+  href: string;
+  name: string;
+  icon: string | null;
+  count: number;
+  on: boolean;
+  /** a kind inside a kind split further (single rooms under rooms): shown a step in */
+  inside: boolean;
+};
+
+export type KindTilesModel = {
+  tiles: Tile[];
+  withPhotos: boolean;
+  /** every kind under its family, and how many kinds there are (a split kind's own link not counted) */
+  catalogue: { total: number; groups: { key: string; title: string | null; kinds: CatalogueKind[] }[] } | null;
+};
+
+/** The words the model needs; the component reads them from the messages. */
+export type KindTilesLabels = {
+  all: string;
+  /** a short card's words (SECTION_UI.quickTiles) */
+  quick: (key: string) => string;
+  /** a family's heading (SECTION_UI.menuGroups) */
+  family: (key: string) => string;
+  /** a filter value as a person reads it */
+  facetValue: (group: FacetGroup, value: string, label: string | null) => string;
+};
+
+export type KindTilesInput = {
+  ui: SectionUi;
+  /** the tiles: a section's categories, or the kinds inside a category on a category page */
+  categories: CategoryNode[];
+  level: "sector" | "profession";
+  data: SearchResponse;
+  pairs: Pairs;
+  state: ListState;
+  link: Linker;
+  labels: KindTilesLabels;
+};
+
+type Kind = { node: CategoryNode; parent: CategoryNode | null };
+
+/**
+ * The row of tiles under a section's head and the families' catalogue below it, as data. The row is "all",
+ * each category of the section, then the section's own filters (SECTION_UI.kindTiles); a section with the
+ * client's short cards (SECTION_UI.quickTiles, real estate) shows only those, and every kind under its
+ * family below. Null when the section has no row.
+ */
+export function buildKindTiles({ ui, categories, level, data, pairs, state, link, labels }: KindTilesInput): KindTilesModel | null {
+  const { kindTiles: extras, tileKinds, tilePhotos, quickTiles, menuGroups: families } = ui;
+  if (!extras) return null;
+  const photo = (name: string) => (tilePhotos ? `/kinds/${tilePhotos.dir}/${name}.webp` : undefined);
+  // the offers of each kind, by its key: every kind of the section, and those the filters show on top (a
+  // key can name both a sector and a profession; the shown ones are the ones meant here)
+  const counts = new Map([...Object.entries(data.category_counts ?? {}), ...data.categories.map((c) => [c.key, c.count] as const)]);
+  // the drivers' page counts each speciality; a section's row of kinds counts only with the short cards
+  const counted = level === "profession" || Boolean(quickTiles);
+  const countOf = (key: string) => (counted ? (counts.get(key) ?? 0) : undefined);
+  const facets = makeFacetLinks(link, state, pairs);
+
+  const filterTile = (key: string, value: string, icon: string, label?: string): Tile[] => {
+    const group = data.facets.find((g) => g.key === key);
+    const option = group?.values.find((v) => v.value === value);
+    if (!group || !option) return [];
+    return [
+      {
+        key: `${key}:${value}`,
+        href: facets.href(key, value, group.type),
+        label: label ?? labels.facetValue(group, value, option.label),
+        icon,
+        on: facets.active(key, value, group.type),
+        nofollow: true,
+        count: counted ? option.count : undefined,
+      },
+    ];
+  };
+  const filters = quickTiles ? [] : extras.flatMap(({ choice: [key, value], icon }) => filterTile(key, value, icon));
+
+  // every kind a visitor can open: a kind, or a kind inside one on a section's page (single rooms)
+  const named = (c: CategoryNode) => ({ key: categoryKey(c), slug: c.slug, name: c.name });
+  const kindHref = ({ node, parent }: Kind) =>
+    link(
+      parent ? { sector: named(parent), profession: named(node) } : level === "sector" ? { sector: named(node), profession: null } : { profession: named(node) },
+      pairs,
+    );
+  const kindOn = ({ node, parent }: Kind) => (parent || level === "profession" ? state.profession : state.sector)?.key === categoryKey(node);
+  const kindsByKey = new Map<string, Kind>(
+    categories.flatMap((c) => [
+      [categoryKey(c), { node: c, parent: null }] as const,
+      ...(level === "sector" ? offeredKinds(c.children ?? []).map((k) => [categoryKey(k), { node: k, parent: c }] as const) : []),
+    ]),
+  );
+  const kindTile = (kind: Kind, label?: string, icon?: string): Tile => ({
+    key: categoryKey(kind.node),
+    href: kindHref(kind),
+    label: label ?? kind.node.name,
+    icon: icon ?? kind.node.icon,
+    photo: tilePhotos?.kinds.includes(categoryKey(kind.node)) ? photo(categoryKey(kind.node)) : undefined,
+    on: kindOn(kind),
+    count: countOf(categoryKey(kind.node)),
+  });
+
+  let kinds: Tile[];
+  if (quickTiles) {
+    kinds = quickTiles.flatMap((q) => {
+      const label = labels.quick(q.key);
+      if ("choice" in q) return filterTile(q.choice[0], q.choice[1], q.icon, label);
+      const kind = kindsByKey.get(q.kind);
+      return kind ? [{ ...kindTile(kind, label, q.icon), key: q.key }] : [];
+    });
+  } else {
+    // the section's chosen kinds lead in their order; every other kind follows, so none is missing
+    const first = (tileKinds ?? []).flatMap((slug) => categories.filter((c) => categoryKey(c) === slug));
+    kinds = [...first, ...categories.filter((c) => !first.includes(c))].map((c) => kindTile({ node: c, parent: null }));
+  }
+
+  const chosen = level === "sector" ? state.sector : state.profession;
+  // "all" also lets go of a filter a tile chose (new builds), or it would lead back to the same page
+  const tileChoices = [...extras.map((e) => e.choice), ...(quickTiles ?? []).flatMap((q) => ("choice" in q ? [q.choice] : []))];
+  const allPairs = pairs.filter(([k, v]) => !tileChoices.some(([ck, cv]) => ck === k && cv === v));
+  const all: Tile = {
+    key: "all",
+    href: link(level === "sector" ? { sector: null } : { profession: null }, allPairs),
+    label: labels.all,
+    icon: "layout-grid",
+    photo: tilePhotos?.all ? photo("todos") : undefined,
+    on: !chosen && ![...kinds, ...filters].some((f) => f.on && f.nofollow),
+  };
+
+  // a page with families (the drivers' six groups, real estate's five) opens every kind under its family;
+  // a kind split further stays a link of its own (all land, its older ads too), its kinds under it
+  const leaves = (c: CategoryNode): (Kind & { split?: boolean })[] => {
+    const inside = level === "sector" ? offeredKinds(c.children ?? []) : [];
+    const own = { node: c, parent: null };
+    return inside.length ? [{ ...own, split: true }, ...inside.map((k) => ({ node: k, parent: c }))] : [own];
+  };
+  const groups =
+    families && ((tileKinds && level === "profession") || quickTiles)
+      ? byFamily(new Map(categories.map((c) => [categoryKey(c), c])), families, labels.family).map((group) => ({
+          key: group.key,
+          title: group.title,
+          kinds: group.links.flatMap(leaves),
+        }))
+      : null;
+
+  return {
+    tiles: [all, ...kinds, ...filters],
+    withPhotos: Boolean(tilePhotos),
+    catalogue: groups && {
+      total: groups.reduce((n, g) => n + g.kinds.filter((k) => !k.split).length, 0),
+      groups: groups.map((g) => ({
+        key: g.key,
+        title: g.title,
+        kinds: g.kinds.map((kind) => ({
+          key: categoryKey(kind.node),
+          href: kindHref(kind),
+          name: kind.node.name,
+          icon: kind.node.icon,
+          count: counts.get(categoryKey(kind.node)) ?? 0,
+          on: kindOn(kind),
+          inside: Boolean(kind.parent),
+        })),
+      })),
+    },
+  };
+}

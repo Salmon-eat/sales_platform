@@ -19,7 +19,7 @@ export function sellerKind(listing: { section_key: string; professional: boolean
 /** A filter as it sits in the address: its key and one value ("housing", "1"; "schedule", "part"). */
 export type FilterChoice = [key: string, value: string];
 
-type SectionUi = {
+export type SectionUi = {
   /** the "what are you looking for?" panel on the home page: its groups, in this order.
    * Yes/no filters among them go together into the first row. */
   picker?: string[];

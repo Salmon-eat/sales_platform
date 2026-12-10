@@ -1,0 +1,182 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+import { buildKindTiles, type KindTilesInput } from "@/lib/kind-tiles";
+import { type ListState, makeLinker } from "@/lib/list-url";
+import type { Pairs } from "@/lib/search-url";
+import type { SectionUi } from "@/lib/sections";
+import type { CategoryNode, FacetGroup, SearchResponse } from "@/lib/types";
+
+const kind = (es: string, extra: Partial<CategoryNode> = {}): CategoryNode => ({
+  id: es.length * 1000 + es.charCodeAt(0),
+  slug: `${es}-loc`,
+  slugs: { es, en: es, pt: es, fr: es, de: es, uk: es, ru: es },
+  name: es.toUpperCase(),
+  icon: null,
+  synonyms: [],
+  children: [],
+  ...extra,
+});
+
+const named = (es: string) => ({ key: es, slug: `${es}-loc`, name: es.toUpperCase() });
+
+const facet = (key: string, values: [string, number][]): FacetGroup => ({
+  key,
+  tier: 2,
+  label: null,
+  type: "multi",
+  values: values.map(([value, count]) => ({ value, count, label: null })),
+  unit: null,
+  min: null,
+  max: null,
+  chosen_from: null,
+  chosen_to: null,
+});
+
+const response = (over: Partial<SearchResponse> = {}): SearchResponse =>
+  ({ categories: [], facets: [], category_counts: {}, ...over }) as SearchResponse;
+
+function build(over: Partial<Omit<KindTilesInput, "link" | "labels">> & { ui: SectionUi; categories: CategoryNode[] }) {
+  const state: ListState = over.state ?? { section: named("sec"), sector: null, profession: null, feature: null, location: null };
+  const pairs: Pairs = over.pairs ?? [];
+  return buildKindTiles({
+    level: "sector",
+    data: response(),
+    pairs,
+    state,
+    link: makeLinker("es", state),
+    labels: {
+      all: "ALL",
+      quick: (key) => `quick:${key}`,
+      family: (key) => `family:${key}`,
+      facetValue: (group, value) => `${group.key}=${value}`,
+    },
+    ...over,
+  });
+}
+
+test("a section without a row of tiles has no model", () => {
+  assert.equal(build({ ui: {}, categories: [kind("a")] }), null);
+});
+
+test("chosen kinds lead, the rest follow, and the section's filters close the row", () => {
+  const model = build({
+    ui: { kindTiles: [{ choice: ["a.extra", "1"], icon: "star" }], tileKinds: ["c"] },
+    categories: [kind("a"), kind("b"), kind("c")],
+    data: response({ facets: [facet("a.extra", [["1", 4]])] }),
+  });
+  assert.deepEqual(
+    model?.tiles.map((t) => t.key),
+    ["all", "c", "a", "b", "a.extra:1"],
+  );
+  const filter = model!.tiles.at(-1)!;
+  assert.equal(filter.nofollow, true);
+  assert.equal(filter.label, "a.extra=1");
+  // a section's row counts nothing unless it is a page of specialities or has the short cards
+  assert.equal(filter.count, undefined);
+  assert.equal(model!.catalogue, null);
+});
+
+test("the drivers' specialities show photos, counts and their families", () => {
+  const state: ListState = { section: named("empleo"), sector: named("conductores"), profession: named("p1"), feature: null, location: null };
+  const model = build({
+    ui: { kindTiles: [], tileKinds: ["p1"], tilePhotos: { dir: "conductores", all: true, kinds: ["p1"] }, menuGroups: [{ key: "g1", kinds: ["p1", "p2"] }] },
+    categories: [kind("p1"), kind("p2")],
+    level: "profession",
+    state,
+    data: response({ category_counts: { p1: 3, p2: 0 } }),
+  });
+  assert.ok(model);
+  assert.equal(model.withPhotos, true);
+  const [all, p1, p2] = model.tiles;
+  assert.equal(all.photo, "/kinds/conductores/todos.webp");
+  assert.equal(p1.photo, "/kinds/conductores/p1.webp");
+  assert.equal(p2.photo, undefined);
+  assert.deepEqual([p1.count, p2.count], [3, 0]);
+  assert.deepEqual([all.on, p1.on, p2.on], [false, true, false]);
+  assert.deepEqual(model.catalogue, {
+    total: 2,
+    groups: [
+      {
+        key: "g1",
+        title: "family:g1",
+        kinds: [
+          { key: "p1", href: p1.href, name: "P1", icon: null, count: 3, on: true, inside: false },
+          { key: "p2", href: p2.href, name: "P2", icon: null, count: 0, on: false, inside: false },
+        ],
+      },
+    ],
+  });
+});
+
+test("the counts the filters show win over the section's counts", () => {
+  const model = build({
+    ui: { kindTiles: [], quickTiles: [{ key: "q", kind: "a", icon: "x" }] },
+    categories: [kind("a")],
+    data: response({ category_counts: { a: 10 }, categories: [{ id: 1, slug: "a-loc", key: "a", name: "A", count: 2, selected: false }] }),
+  });
+  assert.equal(model?.tiles[1].count, 2);
+});
+
+const estate: SectionUi = {
+  kindTiles: [],
+  quickTiles: [
+    { key: "rooms", kind: "habitaciones", icon: "bed" },
+    { key: "newBuild", choice: ["a.new_build", "1"], icon: "hat" },
+    { key: "single", kind: "individual", icon: "one" },
+    { key: "gone", kind: "missing", icon: "none" },
+  ],
+  menuGroups: [{ key: "rooms", kinds: ["habitaciones"] }],
+};
+const rooms = kind("habitaciones", { children: [kind("individual"), kind("retired", { open_for_posts: false })] });
+
+test("real estate's short cards: their own words, a kind inside a split kind, a filter, and no unknown kind", () => {
+  const model = build({
+    ui: estate,
+    categories: [rooms],
+    data: response({ facets: [facet("a.new_build", [["1", 7]])], category_counts: { habitaciones: 5, individual: 2 } }),
+  });
+  assert.ok(model);
+  assert.deepEqual(
+    model.tiles.map((t) => [t.key, t.label, t.count]),
+    [
+      ["all", "ALL", undefined],
+      ["rooms", "quick:rooms", 5],
+      ["a.new_build:1", "quick:newBuild", 7],
+      ["single", "quick:single", 2],
+    ],
+  );
+  // the kind inside rooms links under rooms
+  assert.match(model.tiles[3].href, /habitaciones-loc\/individual-loc/);
+  // the split kind keeps its own link, its open kinds under it; the retired one is not offered
+  const kinds = model.catalogue!.groups[0].kinds;
+  assert.deepEqual(
+    kinds.map((k) => [k.key, k.inside]),
+    [
+      ["habitaciones", false],
+      ["individual", true],
+    ],
+  );
+  assert.equal(model.catalogue!.total, 1);
+});
+
+test("'all' lets go of the filter a tile chose and keeps the others", () => {
+  const pairs: Pairs = [
+    ["a.new_build", "1"],
+    ["price_to", "500"],
+  ];
+  const model = build({ ui: estate, categories: [rooms], pairs, data: response({ facets: [facet("a.new_build", [["1", 7]])] }) });
+  const [all, , newBuild] = model!.tiles;
+  assert.equal(newBuild.on, true);
+  assert.equal(all.on, false);
+  assert.ok(!all.href.includes("new_build"));
+  assert.ok(all.href.includes("price_to=500"));
+});
+
+test("a section's kind link drops the speciality chosen under another kind", () => {
+  const state: ListState = { section: named("sec"), sector: named("b"), profession: named("b1"), feature: null, location: null };
+  const model = build({ ui: { kindTiles: [] }, categories: [kind("a"), kind("b")], state });
+  const a = model!.tiles.find((t) => t.key === "a")!;
+  assert.ok(a.href.includes("a-loc"));
+  assert.ok(!a.href.includes("b1-loc"));
+});

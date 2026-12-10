@@ -1,0 +1,34 @@
+import Link from "next/link";
+
+import { iconByName } from "@/lib/category-icons";
+import type { KindTilesModel } from "@/lib/kind-tiles";
+
+/** Every kind of the page under its family, folded under "All categories (36)", each with its count. */
+export function KindCatalogue({ catalogue, summary }: { catalogue: NonNullable<KindTilesModel["catalogue"]>; summary: string }) {
+  return (
+    <details className="kind-catalogue">
+      <summary>{summary}</summary>
+      <div className="kind-catalogue__groups">
+        {catalogue.groups.map((group) => (
+          <section key={group.key} className="kind-catalogue__group">
+            {group.title && <h3>{group.title}</h3>}
+            <ul>
+              {group.kinds.map((kind) => {
+                const Icon = iconByName(kind.icon);
+                return (
+                  <li key={kind.key} className={kind.inside ? "kind-catalogue__inside" : undefined}>
+                    <Link href={kind.href} className={kind.on ? "kind-catalogue__link kind-catalogue__link--on" : "kind-catalogue__link"}>
+                      <Icon size={18} strokeWidth={1.8} aria-hidden />
+                      <span>{kind.name}</span>
+                      <small>{kind.count}</small>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </details>
+  );
+}
