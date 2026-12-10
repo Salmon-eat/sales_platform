@@ -140,13 +140,30 @@ def test_transport_vacancies_say_which_licence_they_need() -> None:
 
 
 def test_vehicles_carry_their_specs() -> None:
-    """Power, engine size, doors, seats and colour where they mean something (CORE-050)."""
+    """The client's Motor spec (2026-12-10): what every vehicle has lives on the section, each of the nine
+    kinds adds its own type and fields, and equipment is searched as "has all of the chosen extras"."""
     motor = next(s for s in load_seed()["sections"] if s["key"] == "motor")
+    common = {a["key"] for a in motor["attributes"]}
+    assert {"year", "km", "fuel", "gearbox", "power_cv", "engine_cc", "colour", "dgt_label"} <= common
+    assert [c["slug"]["es"] for c in motor["categories"]] == [
+        "coches",
+        "furgonetas",
+        "camiones",
+        "motos",
+        "remolques",
+        "caravanas-y-autocaravanas",
+        "maquinaria-agricola",
+        "maquinaria-industrial",
+        "recambios",
+    ]
     keys = {c["slug"]["es"]: {a["key"] for a in c.get("attributes", [])} for c in motor["categories"]}
-    assert {"power_cv", "engine_cc", "doors", "seats", "colour"} <= keys["coches"]
-    assert {"van_body", "power_cv", "seats"} <= keys["furgonetas"]
-    assert "power_cv" in keys["motos"] and "doors" not in keys["motos"]
-    assert not keys["recambios"], "a spare part has no engine"
+    assert {"brand", "body", "doors", "seats"} <= keys["coches"]
+    assert {"brand", "van_body", "seats"} <= keys["furgonetas"]
+    assert "doors" not in keys["motos"]
+    for kind in keys.values():
+        assert not kind & common, "one key, one meaning: a kind does not repeat a section field"
+    equipment = [a for c in motor["categories"] for a in c["attributes"] if a["key"].startswith("eq_")]
+    assert equipment and all(a["type"] == "multi_enum" and a.get("match_all") for a in equipment)
 
 
 def test_drivers_fields_live_on_the_transport_sector() -> None:
