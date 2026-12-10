@@ -114,23 +114,27 @@ async def queue(session: AsyncSession, lang: str) -> list[dict]:
             select(Company).where(Company.status == "pending").order_by(Company.updated_at)
         )
     ).all()
-    out = []
-    for company in rows:
-        owner = await session.get(User, company.owner_id)
-        out.append(
-            {
-                **(await card(session, company, lang)).model_dump(),
-                "owner_name": (owner.name or owner.email) if owner else None,
-                "owner_id": company.owner_id,
-                "address": company.address,
-                "hours": company.hours,
-                "phone": company.phone,
-                "email": company.email,
-                "site": company.site,
-                "updated_at": company.updated_at,
-            }
-        )
-    return out
+    # the whole queue in a few queries: the cards together, the owners together
+    owner_ids = {company.owner_id for company in rows}
+    owners = (
+        {user.id: user for user in await session.scalars(select(User).where(User.id.in_(owner_ids)))}
+        if owner_ids
+        else {}
+    )
+    return [
+        {
+            **company_card.model_dump(),
+            "owner_name": (owner.name or owner.email) if (owner := owners.get(company.owner_id)) else None,
+            "owner_id": company.owner_id,
+            "address": company.address,
+            "hours": company.hours,
+            "phone": company.phone,
+            "email": company.email,
+            "site": company.site,
+            "updated_at": company.updated_at,
+        }
+        for company, company_card in zip(rows, await cards(session, list(rows), lang), strict=True)
+    ]
 
 
 async def approve(session: AsyncSession, company_id: int, staff: User, verified: bool) -> None:

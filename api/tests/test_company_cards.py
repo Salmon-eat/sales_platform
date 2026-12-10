@@ -38,3 +38,20 @@ async def test_each_card_in_a_batch_keeps_its_own_details(db, login, make):
         0,
         0,
     )
+
+
+async def test_the_moderation_queue_keeps_each_firm_with_its_own_owner(db, login, make):
+    first_owner, second_owner = await login.user(), await login.user()
+    first = await make.company(first_owner, status="pending")
+    second = await make.company(second_owner, status="pending", city_id=(await make.town(41.4, 2.2)).id)
+    await make.company(await login.user())  # already approved: not in the queue
+    await db.commit()
+
+    queued = await companies.queue(db, "es")
+
+    by_slug = {item["slug"]: item for item in queued}
+    assert set(by_slug) == {first.slug, second.slug}
+    assert by_slug[first.slug]["owner_id"] == first_owner.id
+    assert by_slug[second.slug]["owner_id"] == second_owner.id
+    assert by_slug[first.slug]["owner_name"] == (first_owner.name or first_owner.email)
+    assert by_slug[first.slug]["city_name"] is None and by_slug[second.slug]["city_name"] is not None
