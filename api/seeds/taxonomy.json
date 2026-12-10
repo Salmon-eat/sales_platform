@@ -17834,18 +17834,6 @@
           },
           "options": [
             {
-              "value": "rent",
-              "label": {
-                "es": "Alquiler",
-                "en": "Rent",
-                "pt": "Arrendamento",
-                "fr": "Location",
-                "de": "Miete",
-                "uk": "Оренда",
-                "ru": "Аренда"
-              }
-            },
-            {
               "value": "sale",
               "label": {
                 "es": "Venta",
@@ -17858,15 +17846,27 @@
               }
             },
             {
+              "value": "rent",
+              "label": {
+                "es": "Alquiler",
+                "en": "Rent",
+                "pt": "Arrendamento",
+                "fr": "Location",
+                "de": "Miete",
+                "uk": "Оренда",
+                "ru": "Аренда"
+              }
+            },
+            {
               "value": "share",
               "label": {
-                "es": "Compartir",
-                "en": "Share",
-                "pt": "Partilhar",
-                "fr": "Colocation",
-                "de": "WG",
-                "uk": "Підселення",
-                "ru": "Подселение"
+                "es": "Alquiler de habitaciones",
+                "en": "Room rental",
+                "pt": "Arrendamento de quartos",
+                "fr": "Location de chambres",
+                "de": "Zimmervermietung",
+                "uk": "Оренда кімнат",
+                "ru": "Аренда комнат"
               }
             },
             {
@@ -17882,15 +17882,51 @@
               }
             },
             {
+              "value": "season",
+              "label": {
+                "es": "Alquiler de temporada",
+                "en": "Seasonal rental",
+                "pt": "Arrendamento sazonal",
+                "fr": "Location saisonnière",
+                "de": "Saisonmiete",
+                "uk": "Сезонна оренда",
+                "ru": "Сезонная аренда"
+              }
+            },
+            {
+              "value": "rent_to_own",
+              "label": {
+                "es": "Alquiler con opción a compra",
+                "en": "Rent to own",
+                "pt": "Arrendamento com opção de compra",
+                "fr": "Location avec option d'achat",
+                "de": "Mietkauf",
+                "uk": "Оренда з правом викупу",
+                "ru": "Аренда с правом выкупа"
+              }
+            },
+            {
+              "value": "new_build",
+              "label": {
+                "es": "Obra nueva",
+                "en": "New build",
+                "pt": "Construção nova",
+                "fr": "Construction neuve",
+                "de": "Neubau",
+                "uk": "Новобудова",
+                "ru": "Новостройка"
+              }
+            },
+            {
               "value": "transfer",
               "label": {
-                "es": "Traspaso",
-                "en": "Lease transfer",
-                "pt": "Trespasse",
-                "fr": "Cession de bail",
-                "de": "Übernahme",
-                "uk": "Переуступка оренди",
-                "ru": "Переуступка аренды"
+                "es": "Traspaso de negocios",
+                "en": "Business transfer",
+                "pt": "Trespasse de negócios",
+                "fr": "Cession de fonds de commerce",
+                "de": "Geschäftsübergabe",
+                "uk": "Передача бізнесу",
+                "ru": "Передача бизнеса"
               }
             }
           ]
@@ -18759,126 +18795,10 @@
         },
         {
           "slug": {
-            "es": "casas",
-            "en": "houses",
-            "pt": "casas-moradias",
-            "fr": "maisons",
-            "de": "haeuser",
-            "uk": "budynky",
-            "ru": "doma"
-          },
-          "name": {
-            "es": "Casas",
-            "en": "Houses",
-            "pt": "Casas",
-            "fr": "Maisons",
-            "de": "Häuser",
-            "uk": "Будинки",
-            "ru": "Дома"
-          },
-          "icon": "house",
-          "synonyms": {
-            "uk": [
-              "будинок",
-              "будинки",
-              "дім"
-            ],
-            "ru": [
-              "дом",
-              "дома"
-            ],
-            "es": [
-              "casa",
-              "casas"
-            ],
-            "en": [
-              "house",
-              "houses",
-              "cottage"
-            ],
-            "pt": [],
-            "fr": [
-              "maison"
-            ],
-            "de": [
-              "Haus",
-              "Einfamilienhaus"
-            ]
-          },
-          "required": [
-            "rooms"
-          ]
-        },
-        {
-          "slug": {
-            "es": "chalets",
-            "en": "villas",
-            "pt": "moradias",
-            "fr": "villas",
-            "de": "villen",
-            "uk": "villy",
-            "ru": "villy"
-          },
-          "name": {
-            "es": "Chalets",
-            "en": "Villas",
-            "pt": "Moradias",
-            "fr": "Villas",
-            "de": "Villen",
-            "uk": "Вілли",
-            "ru": "Виллы"
-          },
-          "icon": "tree-palm",
-          "synonyms": {
-            "es": [
-              "chalet",
-              "chalets",
-              "villa",
-              "adosado",
-              "pareado"
-            ],
-            "en": [
-              "villa",
-              "detached house",
-              "townhouse"
-            ],
-            "pt": [
-              "moradia",
-              "vivenda",
-              "casa geminada"
-            ],
-            "fr": [
-              "villa",
-              "maison individuelle",
-              "maison mitoyenne"
-            ],
-            "de": [
-              "Villa",
-              "Chalet",
-              "Reihenhaus",
-              "Doppelhaushälfte"
-            ],
-            "uk": [
-              "вілла",
-              "котедж",
-              "таунхаус"
-            ],
-            "ru": [
-              "вилла",
-              "коттедж",
-              "таунхаус"
-            ]
-          },
-          "required": [
-            "rooms"
-          ]
-        },
-        {
-          "slug": {
             "es": "apartamentos",
             "en": "apartments",
             "pt": "estudios-t1",
-            "fr": "studios",
+            "fr": "petits-appartements",
             "de": "apartments",
             "uk": "apartamenty",
             "ru": "apartamenty"
@@ -18886,8 +18806,8 @@
           "name": {
             "es": "Apartamentos",
             "en": "Apartments",
-            "pt": "Estúdios e T1",
-            "fr": "Studios",
+            "pt": "Apartamentos T1-T2",
+            "fr": "Petits appartements",
             "de": "Apartments",
             "uk": "Апартаменти",
             "ru": "Апартаменты"
@@ -18933,6 +18853,30 @@
               "лофт"
             ]
           },
+          "required": [
+            "rooms"
+          ]
+        },
+        {
+          "slug": {
+            "es": "estudios",
+            "en": "studios",
+            "pt": "estudios",
+            "fr": "studios",
+            "de": "studios",
+            "uk": "studii",
+            "ru": "studii"
+          },
+          "name": {
+            "es": "Estudios",
+            "en": "Studios",
+            "pt": "Estúdios",
+            "fr": "Studios",
+            "de": "Studios",
+            "uk": "Студії",
+            "ru": "Студии"
+          },
+          "icon": "sofa",
           "required": [
             "rooms"
           ]
@@ -19051,6 +18995,435 @@
         },
         {
           "slug": {
+            "es": "casas",
+            "en": "houses",
+            "pt": "casas-moradias",
+            "fr": "maisons",
+            "de": "haeuser",
+            "uk": "budynky",
+            "ru": "doma"
+          },
+          "name": {
+            "es": "Casas independientes",
+            "en": "Detached houses",
+            "pt": "Moradias independentes",
+            "fr": "Maisons individuelles",
+            "de": "Einfamilienhäuser",
+            "uk": "Окремі будинки",
+            "ru": "Отдельные дома"
+          },
+          "icon": "house",
+          "synonyms": {
+            "uk": [
+              "будинок",
+              "будинки",
+              "дім"
+            ],
+            "ru": [
+              "дом",
+              "дома"
+            ],
+            "es": [
+              "casa",
+              "casas"
+            ],
+            "en": [
+              "house",
+              "houses",
+              "cottage"
+            ],
+            "pt": [],
+            "fr": [
+              "maison"
+            ],
+            "de": [
+              "Haus",
+              "Einfamilienhaus"
+            ]
+          },
+          "required": [
+            "rooms"
+          ]
+        },
+        {
+          "slug": {
+            "es": "chalets",
+            "en": "villas",
+            "pt": "moradias",
+            "fr": "villas",
+            "de": "villen",
+            "uk": "villy",
+            "ru": "villy"
+          },
+          "name": {
+            "es": "Chalets",
+            "en": "Villas",
+            "pt": "Moradias",
+            "fr": "Villas",
+            "de": "Villen",
+            "uk": "Вілли",
+            "ru": "Виллы"
+          },
+          "icon": "tree-palm",
+          "synonyms": {
+            "es": [
+              "chalet",
+              "chalets",
+              "villa",
+              "adosado",
+              "pareado"
+            ],
+            "en": [
+              "villa",
+              "detached house",
+              "townhouse"
+            ],
+            "pt": [
+              "moradia",
+              "vivenda",
+              "casa geminada"
+            ],
+            "fr": [
+              "villa",
+              "maison individuelle",
+              "maison mitoyenne"
+            ],
+            "de": [
+              "Villa",
+              "Chalet",
+              "Reihenhaus",
+              "Doppelhaushälfte"
+            ],
+            "uk": [
+              "вілла",
+              "котедж",
+              "таунхаус"
+            ],
+            "ru": [
+              "вилла",
+              "коттедж",
+              "таунхаус"
+            ]
+          },
+          "required": [
+            "rooms"
+          ]
+        },
+        {
+          "slug": {
+            "es": "chalets-adosados",
+            "en": "terraced-houses",
+            "pt": "moradias-geminadas",
+            "fr": "maisons-mitoyennes",
+            "de": "reihenhaeuser",
+            "uk": "taunhausy",
+            "ru": "taunhausy"
+          },
+          "name": {
+            "es": "Chalets adosados",
+            "en": "Terraced houses",
+            "pt": "Moradias geminadas",
+            "fr": "Maisons mitoyennes",
+            "de": "Reihenhäuser",
+            "uk": "Таунхауси",
+            "ru": "Таунхаусы"
+          },
+          "icon": "house",
+          "required": [
+            "rooms"
+          ]
+        },
+        {
+          "slug": {
+            "es": "villas-de-lujo",
+            "en": "luxury-villas",
+            "pt": "moradias-de-luxo",
+            "fr": "villas-de-luxe",
+            "de": "luxusvillen",
+            "uk": "elitni-villy",
+            "ru": "elitnye-villy"
+          },
+          "name": {
+            "es": "Villas de lujo",
+            "en": "Luxury villas",
+            "pt": "Moradias de luxo",
+            "fr": "Villas de luxe",
+            "de": "Luxusvillen",
+            "uk": "Елітні вілли",
+            "ru": "Элитные виллы"
+          },
+          "icon": "sparkles",
+          "required": [
+            "rooms"
+          ]
+        },
+        {
+          "slug": {
+            "es": "casas-rurales",
+            "en": "country-houses",
+            "pt": "casas-rurais",
+            "fr": "maisons-de-campagne",
+            "de": "landhaeuser",
+            "uk": "silski-budynky",
+            "ru": "selskie-doma"
+          },
+          "name": {
+            "es": "Casas rurales",
+            "en": "Country houses",
+            "pt": "Casas rurais",
+            "fr": "Maisons de campagne",
+            "de": "Landhäuser",
+            "uk": "Сільські будинки",
+            "ru": "Сельские дома"
+          },
+          "icon": "trees",
+          "required": [
+            "rooms"
+          ]
+        },
+        {
+          "slug": {
+            "es": "fincas-rusticas",
+            "en": "rural-estates",
+            "pt": "quintas-rusticas",
+            "fr": "proprietes-rurales",
+            "de": "landgueter",
+            "uk": "silski-maietky",
+            "ru": "zagorodnye-pomestya"
+          },
+          "name": {
+            "es": "Fincas rústicas",
+            "en": "Rural estates",
+            "pt": "Quintas rústicas",
+            "fr": "Propriétés rurales",
+            "de": "Landgüter",
+            "uk": "Сільські маєтки",
+            "ru": "Загородные поместья"
+          },
+          "icon": "wheat"
+        },
+        {
+          "slug": {
+            "es": "casas-prefabricadas",
+            "en": "prefab-houses",
+            "pt": "casas-pre-fabricadas",
+            "fr": "maisons-prefabriquees",
+            "de": "fertighaeuser",
+            "uk": "modulni-budynky",
+            "ru": "modulnye-doma"
+          },
+          "name": {
+            "es": "Casas prefabricadas",
+            "en": "Prefab houses",
+            "pt": "Casas pré-fabricadas",
+            "fr": "Maisons préfabriquées",
+            "de": "Fertighäuser",
+            "uk": "Модульні будинки",
+            "ru": "Модульные дома"
+          },
+          "icon": "box",
+          "required": [
+            "rooms"
+          ]
+        },
+        {
+          "slug": {
+            "es": "habitaciones",
+            "en": "rooms",
+            "pt": "quartos",
+            "fr": "chambres",
+            "de": "zimmer",
+            "uk": "kimnaty",
+            "ru": "komnaty"
+          },
+          "name": {
+            "es": "Habitaciones",
+            "en": "Rooms",
+            "pt": "Quartos",
+            "fr": "Chambres",
+            "de": "Zimmer",
+            "uk": "Кімнати",
+            "ru": "Комнаты"
+          },
+          "icon": "bed-double",
+          "synonyms": {
+            "uk": [
+              "кімната",
+              "кімнати",
+              "зняти кімнату",
+              "підселення",
+              "ліжко-місце"
+            ],
+            "ru": [
+              "комната",
+              "комнаты",
+              "снять комнату",
+              "подселение",
+              "койко-место"
+            ],
+            "es": [
+              "habitación",
+              "habitaciones",
+              "alquiler de habitación",
+              "compartir piso"
+            ],
+            "en": [
+              "room",
+              "rooms",
+              "room rental",
+              "flatshare"
+            ],
+            "pt": [
+              "quarto",
+              "quarto para arrendar",
+              "arrendar quarto",
+              "partilhar casa"
+            ],
+            "fr": [
+              "chambre",
+              "chambre à louer",
+              "colocation",
+              "coloc"
+            ],
+            "de": [
+              "Zimmer",
+              "WG-Zimmer",
+              "Zimmer mieten",
+              "Wohngemeinschaft",
+              "WG"
+            ]
+          },
+          "children": [
+            {
+              "slug": {
+                "es": "habitaciones-individuales",
+                "en": "single-rooms",
+                "pt": "quartos-individuais",
+                "fr": "chambres-individuelles",
+                "de": "einzelzimmer",
+                "uk": "odnomisni-kimnaty",
+                "ru": "odnomestnye-komnaty"
+              },
+              "name": {
+                "es": "Habitaciones individuales",
+                "en": "Single rooms",
+                "pt": "Quartos individuais",
+                "fr": "Chambres individuelles",
+                "de": "Einzelzimmer",
+                "uk": "Одномісні кімнати",
+                "ru": "Одноместные комнаты"
+              },
+              "icon": "bed-double"
+            },
+            {
+              "slug": {
+                "es": "habitaciones-compartidas",
+                "en": "shared-rooms",
+                "pt": "quartos-partilhados",
+                "fr": "chambres-partagees",
+                "de": "mehrbettzimmer",
+                "uk": "spilni-kimnaty",
+                "ru": "obshchie-komnaty"
+              },
+              "name": {
+                "es": "Habitaciones compartidas",
+                "en": "Shared rooms",
+                "pt": "Quartos partilhados",
+                "fr": "Chambres partagées",
+                "de": "Mehrbettzimmer",
+                "uk": "Спільні кімнати",
+                "ru": "Общие комнаты"
+              },
+              "icon": "users"
+            }
+          ]
+        },
+        {
+          "slug": {
+            "es": "alojamiento-estudiantes",
+            "en": "student-accommodation",
+            "pt": "alojamento-estudantes",
+            "fr": "logement-etudiant",
+            "de": "studentenunterkuenfte",
+            "uk": "zhytlo-dlia-studentiv",
+            "ru": "zhilyo-dlya-studentov"
+          },
+          "name": {
+            "es": "Alojamiento para estudiantes",
+            "en": "Student accommodation",
+            "pt": "Alojamento para estudantes",
+            "fr": "Logement étudiant",
+            "de": "Studentenunterkünfte",
+            "uk": "Житло для студентів",
+            "ru": "Жильё для студентов"
+          },
+          "icon": "graduation-cap"
+        },
+        {
+          "slug": {
+            "es": "alojamiento-trabajadores",
+            "en": "worker-accommodation",
+            "pt": "alojamento-trabalhadores",
+            "fr": "logement-travailleurs",
+            "de": "arbeiterunterkuenfte",
+            "uk": "zhytlo-dlia-pratsivnykiv",
+            "ru": "zhilyo-dlya-rabotnikov"
+          },
+          "name": {
+            "es": "Alojamiento para trabajadores",
+            "en": "Worker accommodation",
+            "pt": "Alojamento para trabalhadores",
+            "fr": "Logement pour travailleurs",
+            "de": "Arbeiterunterkünfte",
+            "uk": "Житло для працівників",
+            "ru": "Жильё для работников"
+          },
+          "icon": "hard-hat"
+        },
+        {
+          "slug": {
+            "es": "alojamiento-conductores",
+            "en": "driver-accommodation",
+            "pt": "alojamento-motoristas",
+            "fr": "logement-chauffeurs",
+            "de": "unterkuenfte-berufskraftfahrer",
+            "uk": "zhytlo-dlia-vodiiv",
+            "ru": "zhilyo-dlya-voditeley"
+          },
+          "name": {
+            "es": "Alojamiento para conductores profesionales",
+            "en": "Accommodation for professional drivers",
+            "pt": "Alojamento para motoristas profissionais",
+            "fr": "Logement pour chauffeurs professionnels",
+            "de": "Unterkünfte für Berufskraftfahrer",
+            "uk": "Житло для професійних водіїв",
+            "ru": "Жильё для профессиональных водителей"
+          },
+          "icon": "truck"
+        },
+        {
+          "slug": {
+            "es": "alojamiento-turistico",
+            "en": "tourist-accommodation",
+            "pt": "alojamento-turistico",
+            "fr": "hebergement-touristique",
+            "de": "ferienunterkuenfte",
+            "uk": "turystychne-zhytlo",
+            "ru": "turisticheskoe-zhilyo"
+          },
+          "name": {
+            "es": "Alojamiento turístico",
+            "en": "Tourist accommodation",
+            "pt": "Alojamento turístico",
+            "fr": "Hébergement touristique",
+            "de": "Ferienunterkünfte",
+            "uk": "Туристичне житло",
+            "ru": "Туристическое жильё"
+          },
+          "icon": "umbrella"
+        },
+        {
+          "slug": {
             "es": "locales",
             "en": "commercial",
             "pt": "lojas-armazens",
@@ -19060,13 +19433,13 @@
             "ru": "kommercheskaya"
           },
           "name": {
-            "es": "Locales",
-            "en": "Shops and premises",
-            "pt": "Lojas",
+            "es": "Locales comerciales",
+            "en": "Commercial premises",
+            "pt": "Espaços comerciais",
             "fr": "Locaux commerciaux",
             "de": "Ladenlokale",
-            "uk": "Торгові приміщення",
-            "ru": "Торговые помещения"
+            "uk": "Комерційні приміщення",
+            "ru": "Коммерческие помещения"
           },
           "icon": "store",
           "synonyms": {
@@ -19164,22 +19537,106 @@
         },
         {
           "slug": {
-            "es": "naves-industriales",
-            "en": "warehouses",
-            "pt": "armazens",
-            "fr": "entrepots",
-            "de": "lagerhallen",
-            "uk": "sklady",
-            "ru": "sklady"
+            "es": "despachos-profesionales",
+            "en": "professional-suites",
+            "pt": "gabinetes-profissionais",
+            "fr": "cabinets-professionnels",
+            "de": "praxisraeume",
+            "uk": "profesiini-kabinety",
+            "ru": "professionalnye-kabinety"
           },
           "name": {
-            "es": "Naves",
-            "en": "Warehouses",
-            "pt": "Armazéns",
-            "fr": "Entrepôts",
-            "de": "Lagerhallen",
-            "uk": "Склади",
-            "ru": "Склады"
+            "es": "Despachos profesionales",
+            "en": "Professional suites",
+            "pt": "Gabinetes profissionais",
+            "fr": "Cabinets professionnels",
+            "de": "Praxis- und Kanzleiräume",
+            "uk": "Професійні кабінети",
+            "ru": "Профессиональные кабинеты"
+          },
+          "icon": "laptop"
+        },
+        {
+          "slug": {
+            "es": "negocios-traspaso",
+            "en": "businesses-for-transfer",
+            "pt": "trespasses",
+            "fr": "fonds-de-commerce",
+            "de": "geschaeftsuebernahmen",
+            "uk": "hotovyi-biznes",
+            "ru": "gotovyy-biznes"
+          },
+          "name": {
+            "es": "Negocios en traspaso",
+            "en": "Businesses for transfer",
+            "pt": "Trespasses de negócios",
+            "fr": "Fonds de commerce",
+            "de": "Geschäftsübernahmen",
+            "uk": "Готовий бізнес",
+            "ru": "Готовый бизнес"
+          },
+          "icon": "handshake"
+        },
+        {
+          "slug": {
+            "es": "restaurantes-cafeterias",
+            "en": "restaurants-cafes",
+            "pt": "restaurantes-cafetarias",
+            "fr": "restaurants-cafes",
+            "de": "restaurants-cafes",
+            "uk": "restorany-kafe",
+            "ru": "restorany-kafe"
+          },
+          "name": {
+            "es": "Restaurantes y cafeterías",
+            "en": "Restaurants and cafés",
+            "pt": "Restaurantes e cafetarias",
+            "fr": "Restaurants et cafés",
+            "de": "Restaurants und Cafés",
+            "uk": "Ресторани й кафе",
+            "ru": "Рестораны и кафе"
+          },
+          "icon": "chef"
+        },
+        {
+          "slug": {
+            "es": "hoteles-hostales",
+            "en": "hotels-hostels",
+            "pt": "hoteis-hostels",
+            "fr": "hotels-auberges",
+            "de": "hotels-pensionen",
+            "uk": "hoteli-hostely",
+            "ru": "gostinitsy-hostely"
+          },
+          "name": {
+            "es": "Hoteles y hostales",
+            "en": "Hotels and hostels",
+            "pt": "Hotéis e hostels",
+            "fr": "Hôtels et auberges",
+            "de": "Hotels und Pensionen",
+            "uk": "Готелі й хостели",
+            "ru": "Гостиницы и хостелы"
+          },
+          "icon": "building"
+        },
+        {
+          "slug": {
+            "es": "naves-industriales",
+            "en": "industrial-buildings",
+            "pt": "pavilhoes-industriais",
+            "fr": "batiments-industriels",
+            "de": "industriehallen",
+            "uk": "promyslovi-prymishchennia",
+            "ru": "promyshlennye-pomeshcheniya"
+          },
+          "name": {
+            "es": "Naves industriales",
+            "en": "Industrial buildings",
+            "pt": "Pavilhões industriais",
+            "fr": "Bâtiments industriels",
+            "de": "Industriehallen",
+            "uk": "Промислові приміщення",
+            "ru": "Промышленные помещения"
           },
           "icon": "warehouse",
           "synonyms": {
@@ -19216,6 +19673,111 @@
               "цех"
             ]
           }
+        },
+        {
+          "slug": {
+            "es": "naves-logisticas",
+            "en": "logistics-warehouses",
+            "pt": "naves-logisticas",
+            "fr": "entrepots-logistiques",
+            "de": "logistikhallen",
+            "uk": "lohistychni-sklady",
+            "ru": "logisticheskie-sklady"
+          },
+          "name": {
+            "es": "Naves logísticas",
+            "en": "Logistics warehouses",
+            "pt": "Naves logísticas",
+            "fr": "Entrepôts logistiques",
+            "de": "Logistikhallen",
+            "uk": "Логістичні склади",
+            "ru": "Логистические склады"
+          },
+          "icon": "container"
+        },
+        {
+          "slug": {
+            "es": "almacenes",
+            "en": "storage-warehouses",
+            "pt": "armazens-armazenagem",
+            "fr": "entrepots-stockage",
+            "de": "lagerflaechen",
+            "uk": "sklady-zberihannia",
+            "ru": "sklady-khraneniya"
+          },
+          "name": {
+            "es": "Almacenes",
+            "en": "Storage warehouses",
+            "pt": "Armazéns de armazenagem",
+            "fr": "Entrepôts de stockage",
+            "de": "Lagerflächen",
+            "uk": "Склади зберігання",
+            "ru": "Склады хранения"
+          },
+          "icon": "package"
+        },
+        {
+          "slug": {
+            "es": "centros-distribucion",
+            "en": "distribution-centres",
+            "pt": "centros-distribuicao",
+            "fr": "centres-distribution",
+            "de": "distributionszentren",
+            "uk": "rozpodilchi-tsentry",
+            "ru": "raspredelitelnye-tsentry"
+          },
+          "name": {
+            "es": "Centros de distribución",
+            "en": "Distribution centres",
+            "pt": "Centros de distribuição",
+            "fr": "Centres de distribution",
+            "de": "Distributionszentren",
+            "uk": "Розподільчі центри",
+            "ru": "Распределительные центры"
+          },
+          "icon": "route"
+        },
+        {
+          "slug": {
+            "es": "aparcamientos-camiones",
+            "en": "truck-parking",
+            "pt": "parques-camioes",
+            "fr": "parkings-poids-lourds",
+            "de": "lkw-parkplaetze",
+            "uk": "stoianky-vantazhivok",
+            "ru": "stoyanki-gruzovikov"
+          },
+          "name": {
+            "es": "Aparcamientos para camiones",
+            "en": "Truck parking",
+            "pt": "Parques para camiões",
+            "fr": "Parkings poids lourds",
+            "de": "Lkw-Parkplätze",
+            "uk": "Стоянки для вантажівок",
+            "ru": "Стоянки для грузовиков"
+          },
+          "icon": "truck"
+        },
+        {
+          "slug": {
+            "es": "campas-vehiculos",
+            "en": "vehicle-yards",
+            "pt": "parques-veiculos",
+            "fr": "aires-vehicules",
+            "de": "fahrzeugabstellflaechen",
+            "uk": "maidanchyky-tekhniky",
+            "ru": "ploshchadki-tekhniki"
+          },
+          "name": {
+            "es": "Campas para vehículos",
+            "en": "Vehicle yards",
+            "pt": "Parques de veículos",
+            "fr": "Aires de stockage de véhicules",
+            "de": "Fahrzeugabstellflächen",
+            "uk": "Майданчики для техніки",
+            "ru": "Площадки для техники"
+          },
+          "icon": "car"
         },
         {
           "slug": {
@@ -19278,7 +19840,72 @@
               "Parzelle",
               "Finca"
             ]
-          }
+          },
+          "children": [
+            {
+              "slug": {
+                "es": "terrenos-urbanos",
+                "en": "urban-land",
+                "pt": "terrenos-urbanos",
+                "fr": "terrains-urbains",
+                "de": "bauland",
+                "uk": "miski-dilianky",
+                "ru": "gorodskie-uchastki"
+              },
+              "name": {
+                "es": "Terrenos urbanos",
+                "en": "Urban land",
+                "pt": "Terrenos urbanos",
+                "fr": "Terrains urbains",
+                "de": "Bauland",
+                "uk": "Міські ділянки",
+                "ru": "Городские участки"
+              },
+              "icon": "land-plot"
+            },
+            {
+              "slug": {
+                "es": "terrenos-urbanizables",
+                "en": "developable-land",
+                "pt": "terrenos-urbanizaveis",
+                "fr": "terrains-a-urbaniser",
+                "de": "bauerwartungsland",
+                "uk": "dilianky-pid-zabudovu",
+                "ru": "uchastki-pod-zastroyku"
+              },
+              "name": {
+                "es": "Terrenos urbanizables",
+                "en": "Developable land",
+                "pt": "Terrenos urbanizáveis",
+                "fr": "Terrains à urbaniser",
+                "de": "Bauerwartungsland",
+                "uk": "Ділянки під забудову",
+                "ru": "Участки под застройку"
+              },
+              "icon": "construction"
+            },
+            {
+              "slug": {
+                "es": "terrenos-rusticos",
+                "en": "rural-land",
+                "pt": "terrenos-rusticos",
+                "fr": "terrains-agricoles",
+                "de": "agrarland",
+                "uk": "silskohospodarski-dilianky",
+                "ru": "selskokhozyaystvennye-uchastki"
+              },
+              "name": {
+                "es": "Terrenos rústicos",
+                "en": "Rural land",
+                "pt": "Terrenos rústicos",
+                "fr": "Terrains agricoles",
+                "de": "Agrarland",
+                "uk": "Сільськогосподарські ділянки",
+                "ru": "Сельскохозяйственные участки"
+              },
+              "icon": "leaf"
+            }
+          ]
         },
         {
           "slug": {
@@ -19291,13 +19918,13 @@
             "ru": "garazhi"
           },
           "name": {
-            "es": "Garajes",
-            "en": "Garages",
-            "pt": "Garagens",
-            "fr": "Garages",
-            "de": "Garagen",
-            "uk": "Гаражі",
-            "ru": "Гаражи"
+            "es": "Garajes y plazas de aparcamiento",
+            "en": "Garages and parking spaces",
+            "pt": "Garagens e lugares de estacionamento",
+            "fr": "Garages et places de parking",
+            "de": "Garagen und Stellplätze",
+            "uk": "Гаражі й паркомісця",
+            "ru": "Гаражи и машино-места"
           },
           "icon": "car-front",
           "synonyms": {
@@ -19395,71 +20022,24 @@
         },
         {
           "slug": {
-            "es": "habitaciones",
-            "en": "rooms",
-            "pt": "quartos",
-            "fr": "chambres",
-            "de": "zimmer",
-            "uk": "kimnaty",
-            "ru": "komnaty"
+            "es": "edificios-completos",
+            "en": "whole-buildings",
+            "pt": "predios-inteiros",
+            "fr": "immeubles-entiers",
+            "de": "ganze-gebaeude",
+            "uk": "budivli-povnistiu",
+            "ru": "zdaniya-tselikom"
           },
           "name": {
-            "es": "Habitaciones",
-            "en": "Rooms",
-            "pt": "Quartos",
-            "fr": "Chambres",
-            "de": "Zimmer",
-            "uk": "Кімнати",
-            "ru": "Комнаты"
+            "es": "Edificios completos",
+            "en": "Whole buildings",
+            "pt": "Prédios inteiros",
+            "fr": "Immeubles entiers",
+            "de": "Ganze Gebäude",
+            "uk": "Будівлі повністю",
+            "ru": "Здания целиком"
           },
-          "icon": "bed-double",
-          "synonyms": {
-            "uk": [
-              "кімната",
-              "кімнати",
-              "зняти кімнату",
-              "підселення",
-              "ліжко-місце"
-            ],
-            "ru": [
-              "комната",
-              "комнаты",
-              "снять комнату",
-              "подселение",
-              "койко-место"
-            ],
-            "es": [
-              "habitación",
-              "habitaciones",
-              "alquiler de habitación",
-              "compartir piso"
-            ],
-            "en": [
-              "room",
-              "rooms",
-              "room rental",
-              "flatshare"
-            ],
-            "pt": [
-              "quarto",
-              "quarto para arrendar",
-              "arrendar quarto",
-              "partilhar casa"
-            ],
-            "fr": [
-              "chambre",
-              "chambre à louer",
-              "colocation",
-              "coloc"
-            ],
-            "de": [
-              "Zimmer",
-              "WG-Zimmer",
-              "Zimmer mieten",
-              "Wohngemeinschaft",
-              "WG"
-            ]
-          }
+          "icon": "landmark"
         }
       ]
     },

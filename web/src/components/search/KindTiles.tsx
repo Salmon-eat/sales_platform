@@ -5,7 +5,7 @@ import { iconByName } from "@/lib/category-icons";
 import { facetValueLabel } from "@/lib/facets";
 import { type Linker, type ListState, makeFacetLinks } from "@/lib/list-url";
 import type { Pairs } from "@/lib/search-url";
-import { sectionUi } from "@/lib/sections";
+import { isJobsSection, offeredKinds, sectionUi } from "@/lib/sections";
 import { byFamily } from "@/lib/side-menu";
 import type { CategoryNode, SearchResponse } from "@/lib/types";
 
@@ -36,78 +36,113 @@ type Tile = {
 
 /**
  * A row of icon tiles under a section's head: "all", each category of the section, then the section's
- * own filters (new builds, holiday lets). The row scrolls sideways with arrows when it is too long. Which sections have it and which filters it adds is section
- * data (SECTION_UI.kindTiles); the categories and their icons come from the taxonomy.
+ * own filters (new builds, holiday lets). The row scrolls sideways with arrows when it is too long. Which
+ * sections have it and which filters it adds is section data (SECTION_UI.kindTiles); the categories and
+ * their icons come from the taxonomy. A section with the client's short cards (SECTION_UI.quickTiles,
+ * real estate) shows only those in the row, and every kind under its family below it.
  */
 export async function KindTiles({ uiKey, categories, level, data, pairs, state, link }: Props) {
-  const { kindTiles: extras, tileKinds, tilePhotos, menuGroups: families } = sectionUi(uiKey);
+  const { kindTiles: extras, tileKinds, tilePhotos, quickTiles, menuGroups: families } = sectionUi(uiKey);
   const photo = (name: string) => (tilePhotos ? `/kinds/${tilePhotos.dir}/${name}.webp` : undefined);
   if (!extras) return null;
   const t = await getTranslations("search");
-  // a category page counts the offers of each kind it shows (the drivers' specialities)
-  const counts = new Map(data.categories.map((c) => [c.slug, c.count]));
-  const countOf = (slug: string) => (level === "profession" ? (counts.get(slug) ?? 0) : undefined);
+  const tPage = await getTranslations(`banners.${uiKey}` as "banners.conductores");
+  // the offers of each kind, by its Spanish slug; on a section's page a kind split further brings its own
+  // kinds' counts (rooms: single, shared)
+  const counts = new Map(data.categories.flatMap((c) => [[c.key, c.count] as const, ...(c.children ?? []).map((k) => [k.key, k.count] as const)]));
+  // the drivers' page counts each speciality; a section's row of kinds counts only with the short cards
+  const counted = level === "profession" || Boolean(quickTiles);
+  const countOf = (key: string) => (counted ? (counts.get(key) ?? 0) : undefined);
   const facets = makeFacetLinks(link, state, pairs);
+  // vacancies on the jobs pages, ads everywhere else
+  const countKey = isJobsSection(state.section.key) ? "found" : "foundAds";
 
-  const filters: Tile[] = extras.flatMap(({ choice: [key, value], icon }) => {
+  const filterTile = (key: string, value: string, icon: string, label?: string): Tile[] => {
     const group = data.facets.find((g) => g.key === key);
     const option = group?.values.find((v) => v.value === value);
     if (!group || !option) return [];
     const on = facets.active(key, value, group.type);
-    return [{ key: `${key}:${value}`, href: facets.href(key, value, group.type), label: facetValueLabel(group, value, option.label, t), icon, on, nofollow: true }];
-  });
-  // the section's chosen kinds lead in their order; every other kind follows, so none is missing
+    const name = label ?? facetValueLabel(group, value, option.label, t);
+    return [{ key: `${key}:${value}`, href: facets.href(key, value, group.type), label: name, icon, on, nofollow: true, count: counted ? option.count : undefined }];
+  };
+  const filters: Tile[] = quickTiles ? [] : extras.flatMap(({ choice: [key, value], icon }) => filterTile(key, value, icon));
+
+  // every kind a visitor can open: a kind, or a kind inside one on a section's page (single rooms)
   const esSlug = (c: CategoryNode) => c.slugs.es ?? c.slug;
-  const first = (tileKinds ?? []).flatMap((slug) => categories.filter((c) => esSlug(c) === slug));
-  const shown = [...first, ...categories.filter((c) => !first.includes(c))];
-  const chosen = level === "sector" ? state.sector : state.profession;
-  const kinds: Tile[] = shown.map((c) => {
-    const named = { key: c.slugs.es ?? c.slug, slug: c.slug, name: c.name };
-    return {
-      key: named.key,
-      href: link(level === "sector" ? { sector: named } : { profession: named }, pairs),
-      label: c.name,
-      icon: c.icon,
-      photo: tilePhotos?.kinds.includes(named.key) ? photo(named.key) : undefined,
-      on: chosen?.slug === c.slug,
-      count: countOf(c.slug),
-    };
+  const named = (c: CategoryNode) => ({ key: esSlug(c), slug: c.slug, name: c.name });
+  type Kind = { node: CategoryNode; parent: CategoryNode | null };
+  const kindHref = ({ node, parent }: Kind) =>
+    link(parent ? { sector: named(parent), profession: named(node) } : level === "sector" ? { sector: named(node) } : { profession: named(node) }, pairs);
+  const kindOn = ({ node, parent }: Kind) =>
+    (parent || level === "profession" ? state.profession : state.sector)?.key === esSlug(node);
+  const kindsByKey = new Map<string, Kind>(
+    categories.flatMap((c) => [
+      [esSlug(c), { node: c, parent: null }] as const,
+      ...(level === "sector" ? offeredKinds(c.children ?? []).map((k) => [esSlug(k), { node: k, parent: c }] as const) : []),
+    ]),
+  );
+  const kindTile = (kind: Kind, label?: string, icon?: string): Tile => ({
+    key: esSlug(kind.node),
+    href: kindHref(kind),
+    label: label ?? kind.node.name,
+    icon: icon ?? kind.node.icon,
+    photo: tilePhotos?.kinds.includes(esSlug(kind.node)) ? photo(esSlug(kind.node)) : undefined,
+    on: kindOn(kind),
+    count: countOf(esSlug(kind.node)),
   });
+
+  let kinds: Tile[];
+  if (quickTiles) {
+    kinds = quickTiles.flatMap((q) => {
+      const label = tPage(`quick.${q.key}` as "all");
+      if ("choice" in q) return filterTile(q.choice[0], q.choice[1], q.icon, label);
+      const kind = kindsByKey.get(q.kind);
+      return kind ? [{ ...kindTile(kind, label, q.icon), key: q.key }] : [];
+    });
+  } else {
+    // the section's chosen kinds lead in their order; every other kind follows, so none is missing
+    const first = (tileKinds ?? []).flatMap((slug) => categories.filter((c) => esSlug(c) === slug));
+    kinds = [...first, ...categories.filter((c) => !first.includes(c))].map((c) => kindTile({ node: c, parent: null }));
+  }
+  const chosen = level === "sector" ? state.sector : state.profession;
   const all: Tile = {
     key: "all",
     href: link(level === "sector" ? { sector: null } : { profession: null }, pairs),
     label: t("allKinds"),
     icon: "layout-grid",
     photo: tilePhotos?.all ? photo("todos") : undefined,
-    on: !chosen && !filters.some((f) => f.on),
+    on: !chosen && ![...kinds, ...filters].some((f) => f.on && f.nofollow),
   };
 
-  // a page with families (the drivers' six groups) opens every kind under its family below the tiles
+  // a page with families (the drivers' six groups, real estate's five) opens every kind under its family
+  // below the tiles; a kind split further opens into its own kinds there
   const tMenu = await getTranslations("menu");
-  const tPage = await getTranslations(`banners.${uiKey}` as "banners.conductores");
-  const catalogue = tileKinds && families && level === "profession" && (
+  const leaves = (c: CategoryNode): Kind[] => {
+    const inside = level === "sector" ? offeredKinds(c.children ?? []) : [];
+    return inside.length ? inside.map((k) => ({ node: k, parent: c })) : [{ node: c, parent: null }];
+  };
+  const groups =
+    families && ((tileKinds && level === "profession") || quickTiles)
+      ? byFamily(new Map(categories.map((c) => [esSlug(c), c])), families, (key) => tMenu(`groups.${key}` as "groups.transport")).map(
+          (group) => ({ ...group, kinds: group.links.flatMap(leaves) }),
+        )
+      : null;
+  const catalogue = groups && (
     <details className="kind-catalogue">
-      <summary>{tPage("all", { count: categories.length })}</summary>
+      <summary>{tPage("all", { count: groups.reduce((n, g) => n + g.kinds.length, 0) })}</summary>
       <div className="kind-catalogue__groups">
-        {byFamily(
-          new Map(categories.map((c) => [c.slugs.es ?? c.slug, c])),
-          families,
-          (key) => tMenu(`groups.${key}` as "groups.transport"),
-        ).map((group) => (
+        {groups.map((group) => (
           <section key={group.key} className="kind-catalogue__group">
             {group.title && <h3>{group.title}</h3>}
             <ul>
-              {group.links.map((c) => {
-                const Icon = iconByName(c.icon);
+              {group.kinds.map((kind) => {
+                const Icon = iconByName(kind.node.icon);
                 return (
-                  <li key={c.slug}>
-                    <Link
-                      href={link({ profession: { key: c.slugs.es ?? c.slug, slug: c.slug, name: c.name } }, pairs)}
-                      className={chosen?.slug === c.slug ? "kind-catalogue__link kind-catalogue__link--on" : "kind-catalogue__link"}
-                    >
+                  <li key={kind.node.slug}>
+                    <Link href={kindHref(kind)} className={kindOn(kind) ? "kind-catalogue__link kind-catalogue__link--on" : "kind-catalogue__link"}>
                       <Icon size={18} strokeWidth={1.8} aria-hidden />
-                      <span>{c.name}</span>
-                      <small>{counts.get(c.slug) ?? 0}</small>
+                      <span>{kind.node.name}</span>
+                      <small>{counts.get(esSlug(kind.node)) ?? 0}</small>
                     </Link>
                   </li>
                 );
@@ -137,7 +172,7 @@ export async function KindTiles({ uiKey, categories, level, data, pairs, state, 
               {/* on a photo the icon sits small before the name, as in the client's mock-up */}
               <Icon size={tile.photo ? 16 : 24} strokeWidth={1.8} aria-hidden />
               <span>{tile.label}</span>
-              {tile.count !== undefined && <small className="kind-tile__count">{t("found", { count: tile.count })}</small>}
+              {tile.count !== undefined && <small className="kind-tile__count">{t(countKey, { count: tile.count })}</small>}
             </Link>
           );
         })}

@@ -33,6 +33,9 @@ class CategoryFacet(BaseModel):
     name: str
     count: int
     selected: bool
+    # a section's page lists its kinds; a kind split further (rooms: single, shared) brings its own
+    # kinds' counts, so the page can show every leaf without a search per kind
+    children: list["CategoryFacet"] = []
 
 
 class PlaceFacet(BaseModel):

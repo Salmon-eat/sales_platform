@@ -1122,13 +1122,28 @@
       "countWhat": "{name} : {count, plural, one {# professionnel} other {# professionnels}}"
     },
     "inmobiliaria": {
-      "title": "Trouvez votre nouveau <accent>chez-vous</accent>",
-      "lead": "Achetez, vendez ou louez un bien partout en Espagne",
+      "title": "Votre prochain chez-vous. <accent>Votre prochaine opportunité.</accent>",
+      "lead": "Trouvez des logements, des espaces professionnels et des opportunités immobilières dans toute l'Espagne.",
       "kind": "Type de bien",
       "submit": "Rechercher",
       "countSpain": "{count, plural, one {# bien} other {# biens}} dans toute l'Espagne",
       "countIn": "{count, plural, one {# bien} other {# biens}} à {where}",
-      "countWhat": "{what} : {count, plural, one {# bien} other {# biens}}"
+      "countWhat": "{what} : {count, plural, one {# bien} other {# biens}}",
+      "all": "Toutes les catégories ({count})",
+      "quick": {
+        "pisos": "Appartements",
+        "casas": "Maisons",
+        "chalets": "Villas",
+        "aticos": "Penthouses",
+        "habitaciones": "Chambres",
+        "obraNueva": "Neuf",
+        "locales": "Locaux",
+        "oficinas": "Bureaux",
+        "navesLogisticas": "Entrepôts logistiques",
+        "parkingCamiones": "Parkings poids lourds",
+        "terrenos": "Terrains",
+        "traspasos": "Cessions"
+      }
     },
     "motor": {
       "title": "Trouvez la <accent>voiture</accent> qu'il vous faut",
@@ -1224,7 +1239,12 @@
       "driversSpecial": "Transport spécialisé",
       "driversIndustrial": "Transport industriel et services",
       "driversDelivery": "Distribution et livraison",
-      "driversPassengers": "Transport de voyageurs"
+      "driversPassengers": "Transport de voyageurs",
+      "estateHomes": "Logements",
+      "estateRooms": "Chambres et hébergement",
+      "estateCommercial": "Immobilier commercial",
+      "estateLogistics": "Immobilier industriel et logistique",
+      "estateLand": "Terrains et autres biens"
     }
   }
 }

@@ -1122,13 +1122,28 @@
       "countWhat": "{name}: {count, plural, one {# profesional} other {# profesionales}}"
     },
     "inmobiliaria": {
-      "title": "Encuentra tu nuevo <accent>hogar</accent>",
-      "lead": "Compra, vende o alquila propiedades en toda España",
+      "title": "Tu próximo hogar. <accent>Tu próxima oportunidad.</accent>",
+      "lead": "Encuentra viviendas, espacios profesionales y oportunidades inmobiliarias en toda España.",
       "kind": "Tipo de inmueble",
       "submit": "Buscar inmuebles",
       "countSpain": "{count, plural, one {# inmueble} other {# inmuebles}} en toda España",
       "countIn": "{count, plural, one {# inmueble} other {# inmuebles}} en {where}",
-      "countWhat": "{what}: {count, plural, one {# inmueble} other {# inmuebles}}"
+      "countWhat": "{what}: {count, plural, one {# inmueble} other {# inmuebles}}",
+      "all": "Todas las categorías ({count})",
+      "quick": {
+        "pisos": "Pisos",
+        "casas": "Casas",
+        "chalets": "Chalets",
+        "aticos": "Áticos",
+        "habitaciones": "Habitaciones",
+        "obraNueva": "Obra nueva",
+        "locales": "Locales",
+        "oficinas": "Oficinas",
+        "navesLogisticas": "Naves logísticas",
+        "parkingCamiones": "Parking camiones",
+        "terrenos": "Terrenos",
+        "traspasos": "Traspasos"
+      }
     },
     "motor": {
       "title": "Encuentra el <accent>coche</accent> que buscas",
@@ -1224,7 +1239,12 @@
       "driversSpecial": "Transporte especializado",
       "driversIndustrial": "Transporte industrial y servicios",
       "driversDelivery": "Distribución y reparto",
-      "driversPassengers": "Transporte de pasajeros"
+      "driversPassengers": "Transporte de pasajeros",
+      "estateHomes": "Viviendas",
+      "estateRooms": "Habitaciones y alojamiento",
+      "estateCommercial": "Inmobiliaria comercial",
+      "estateLogistics": "Inmobiliaria industrial y logística",
+      "estateLand": "Terrenos y otros inmuebles"
     }
   }
 }

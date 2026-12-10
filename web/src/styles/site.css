@@ -2789,6 +2789,14 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
 .section-banner--asesoria .section-banner__title {
   max-width: 11em;
 }
+/* real estate: the client's two sentences, one a line, the second in orange; a size that keeps each on
+   one line beside the house */
+.section-banner--big.section-banner--inmobiliaria .section-banner__title {
+  font-size: clamp(28px, 3vw, 40px);
+}
+.section-banner--inmobiliaria .section-banner__title em {
+  display: block;
+}
 /* a second line of a title, a little smaller ("Transporte y Logística" under the drivers' title) */
 .section-banner__title-line {
   display: block;

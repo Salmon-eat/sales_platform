@@ -190,7 +190,16 @@ export type FacetGroup = {
   chosen_from: number | null;
   chosen_to: number | null;
 };
-export type CategoryFacet = { id: number; slug: string; key: string; name: string; count: number; selected: boolean };
+export type CategoryFacet = {
+  id: number;
+  slug: string;
+  key: string;
+  name: string;
+  count: number;
+  selected: boolean;
+  /** on a section's page: the kinds of a kind split further (rooms: single, shared), with their counts */
+  children?: CategoryFacet[];
+};
 export type PlaceFacet = { slug: string; name: string; count: number; selected: boolean };
 export type SelectedCategory = {
   id: number;

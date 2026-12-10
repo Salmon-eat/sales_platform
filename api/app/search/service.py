@@ -157,16 +157,19 @@ async def _category_facets(
         shown = children.get(selected.id, []) or [selected]  # professions of the sector
     else:
         shown = children.get(selected.parent_id, [])  # sibling professions
-    return [
-        CategoryFacet(
+    def facet(c: Category, nested: list[CategoryFacet] | None = None) -> CategoryFacet:
+        return CategoryFacet(
             id=c.id,
             slug=c.slug[lang],
             key=c.slug["es"],
             name=tr(c.name, lang),
             count=total(c),
             selected=selected is not None and c.id == selected.id,
+            children=nested or [],
         )
-        for c in shown
+
+    return [
+        facet(c, [facet(ch) for ch in children.get(c.id, [])] if selected is None else None) for c in shown
     ]
 
 

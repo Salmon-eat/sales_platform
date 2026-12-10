@@ -37,6 +37,10 @@ type SectionUi = {
   /** photos in place of the tiles' icons: public/kinds/<dir>/<Spanish slug>.webp (480×320) for the kinds
    * listed, and todos.webp for "all" when `all` is set; a kind without a photo keeps its icon */
   tilePhotos?: { dir: string; all?: boolean; kinds: string[] };
+  /** the client's short cards over the section (real estate, 2026-12-10): each opens a kind (its Spanish
+   * slug, also a kind inside one) or a filter, words in banners.<key>.quick.<card key>. With them the row
+   * shows only these, and every kind opens below under its family (menuGroups) */
+  quickTiles?: QuickTile[];
   /** the phone side menu groups the section's categories into these families (Spanish slugs; names in
    * messages menu.groups.<key>); categories no family names follow at the end */
   menuGroups?: { key: string; kinds: string[] }[];
@@ -68,6 +72,8 @@ type SectionUi = {
    * with the agency's services, or an invitation to post an ad with a few promises */
   rail?: SectionRail;
 };
+
+export type QuickTile = { key: string; icon: string } & ({ kind: string } | { choice: FilterChoice });
 
 export type SectionRail =
   | { pitch: "agency"; services: { key: string; icon: string }[] }
@@ -321,11 +327,40 @@ export const SECTION_UI: Record<string, SectionUi> = {
       { key: "leisure", kinds: ["belleza", "moda", "deporte", "arte-cultura", "eventos"] },
     ],
   },
+  // the client's spec of 2026-12-10: the quick operations, twelve short cards, then all 36 kinds in five
+  // families; the cards are shortcuts, the families hold every kind
   inmobiliaria: {
-    // the client's page: the kinds of home first, then new builds and holiday lets (owner, 2026-12-03)
-    kindTiles: [
-      { choice: ["a.new_build", "1"], icon: "hard-hat" },
-      { choice: ["a.operation", "holiday"], icon: "umbrella" },
+    quick: [
+      ["a.operation", "sale"],
+      ["a.operation", "rent"],
+      ["a.operation", "share"],
+      ["a.operation", "new_build"],
+      ["a.operation", "transfer"],
+    ],
+    kindTiles: [],
+    quickTiles: [
+      { key: "pisos", kind: "pisos", icon: "building-2" },
+      { key: "casas", kind: "casas", icon: "house" },
+      { key: "chalets", kind: "chalets", icon: "tree-palm" },
+      { key: "aticos", kind: "aticos", icon: "sun" },
+      { key: "habitaciones", kind: "habitaciones", icon: "bed-double" },
+      { key: "obraNueva", choice: ["a.operation", "new_build"], icon: "hard-hat" },
+      { key: "locales", kind: "locales", icon: "store" },
+      { key: "oficinas", kind: "oficinas", icon: "briefcase" },
+      { key: "navesLogisticas", kind: "naves-logisticas", icon: "container" },
+      { key: "parkingCamiones", kind: "aparcamientos-camiones", icon: "truck" },
+      { key: "terrenos", kind: "terrenos", icon: "land-plot" },
+      { key: "traspasos", choice: ["a.operation", "transfer"], icon: "handshake" },
+    ],
+    menuGroups: [
+      {
+        key: "estateHomes",
+        kinds: ["pisos", "apartamentos", "estudios", "aticos", "duplex", "casas", "chalets", "chalets-adosados", "villas-de-lujo", "casas-rurales", "fincas-rusticas", "casas-prefabricadas"],
+      },
+      { key: "estateRooms", kinds: ["habitaciones", "alojamiento-estudiantes", "alojamiento-trabajadores", "alojamiento-conductores", "alojamiento-turistico"] },
+      { key: "estateCommercial", kinds: ["locales", "oficinas", "despachos-profesionales", "negocios-traspaso", "restaurantes-cafeterias", "hoteles-hostales"] },
+      { key: "estateLogistics", kinds: ["naves-industriales", "naves-logisticas", "almacenes", "centros-distribucion", "aparcamientos-camiones", "campas-vehiculos"] },
+      { key: "estateLand", kinds: ["terrenos", "garajes", "trasteros", "edificios-completos"] },
     ],
     headSearch: {
       selects: [

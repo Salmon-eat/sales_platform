@@ -1122,13 +1122,28 @@
       "countWhat": "{name}: {count, plural, one {# фахівець} few {# фахівці} many {# фахівців} other {# фахівця}}"
     },
     "inmobiliaria": {
-      "title": "Знайдіть свій новий <accent>дім</accent>",
-      "lead": "Купуйте, продавайте або орендуйте нерухомість по всій Іспанії",
+      "title": "Ваш наступний дім. <accent>Ваша наступна можливість.</accent>",
+      "lead": "Знаходьте житло, професійні приміщення та можливості в нерухомості по всій Іспанії.",
       "kind": "Тип нерухомості",
       "submit": "Шукати нерухомість",
       "countSpain": "{count, plural, one {# об'єкт} few {# об'єкти} many {# об'єктів} other {# об'єкта}} по всій Іспанії",
       "countIn": "{count, plural, one {# об'єкт} few {# об'єкти} many {# об'єктів} other {# об'єкта}} — {where}",
-      "countWhat": "{what}: {count, plural, one {# об'єкт} few {# об'єкти} many {# об'єктів} other {# об'єкта}}"
+      "countWhat": "{what}: {count, plural, one {# об'єкт} few {# об'єкти} many {# об'єктів} other {# об'єкта}}",
+      "all": "Усі категорії ({count})",
+      "quick": {
+        "pisos": "Квартири",
+        "casas": "Будинки",
+        "chalets": "Вілли",
+        "aticos": "Пентхауси",
+        "habitaciones": "Кімнати",
+        "obraNueva": "Новобудови",
+        "locales": "Приміщення",
+        "oficinas": "Офіси",
+        "navesLogisticas": "Логістичні склади",
+        "parkingCamiones": "Стоянки вантажівок",
+        "terrenos": "Земля",
+        "traspasos": "Передача бізнесу"
+      }
     },
     "motor": {
       "title": "Знайдіть <accent>авто</accent>, яке шукаєте",
@@ -1224,7 +1239,12 @@
       "driversSpecial": "Спеціалізовані перевезення",
       "driversIndustrial": "Промислові перевезення й послуги",
       "driversDelivery": "Розвезення й доставка",
-      "driversPassengers": "Пасажирські перевезення"
+      "driversPassengers": "Пасажирські перевезення",
+      "estateHomes": "Житло",
+      "estateRooms": "Кімнати й проживання",
+      "estateCommercial": "Комерційна нерухомість",
+      "estateLogistics": "Промислова й логістична нерухомість",
+      "estateLand": "Земля та інші об'єкти"
     }
   }
 }
