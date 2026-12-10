@@ -324,17 +324,18 @@ export async function FiltersPanel({ data, pairs, state, link, uiKey }: Props) {
       }
       if (block.key === "category") {
         // the block's own name ("Property type") when the section gives one
-        const title = block.titleKey ? tAll(block.titleKey as "search.categoriesAds") : t("categoriesAds");
+        const title = block.titleKey ? tAll(block.titleKey) : t("categoriesAds");
         // on a category page the category is the page itself: the block opens for a kind chosen inside it
         const chosen = onCategoryPage ? state.profession : selected;
         return { title, on: Boolean(chosen), node: <div className="facet-group facet-group--check">{categoryList}</div> };
       }
       if (block.key === "more") {
-        const rest = groups.filter((g) => !listed.has(g.key) && g.key !== "posted");
+        // only groups with something to pick or already picked: a kind without these fields gets no empty block
+        const rest = groups.filter((g) => !listed.has(g.key) && g.key !== "posted" && offers(g));
         if (rest.length === 0) return null;
         return {
           // a section may name it ("Technical details" for vehicles)
-          title: block.titleKey ? tAll(block.titleKey as "search.categoriesAds") : t("moreFilters"),
+          title: block.titleKey ? tAll(block.titleKey) : t("moreFilters"),
           on: rest.some((g) => get(pairs, g.key)),
           node: rest.map((g) => <Group key={g.key} group={g} />),
         };
@@ -344,14 +345,14 @@ export async function FiltersPanel({ data, pairs, state, link, uiKey }: Props) {
         // a block of several groups ("Documents": Code 95, ADR, tachograph card…) shows those with ads
         if (extra.length === 0 || !block.titleKey) return null;
         return {
-          title: tAll(block.titleKey as "search.categoriesAds"),
+          title: tAll(block.titleKey),
           on: extra.some((g) => get(pairs, g.key)),
           node: extra.map((g) => <Group key={g.key} group={g} look={block.look} />),
         };
       }
       if (extra.length > 0) {
         return {
-          title: block.titleKey ? tAll(block.titleKey as "search.categoriesAds") : facetTitle(group, t),
+          title: block.titleKey ? tAll(block.titleKey) : facetTitle(group, t),
           on: [group, ...extra].some((g) => get(pairs, g.key)),
           node: [group, ...extra].map((g) => <Group key={g.key} group={g} look={block.look} />),
         };

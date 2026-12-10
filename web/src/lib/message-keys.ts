@@ -15,3 +15,11 @@ export type QuickKey = KeysUnder<"quick">;
 export type TickKey = KeysUnder<"ticks">;
 /** a family of kinds in the menus (menu.groups.<key>) */
 export type FamilyKey = keyof Messages["menu"]["groups"] & string;
+
+type Search = Messages["search"];
+type BlockGroup = "driverBlocks" | "motorBlocks";
+type KindPage = { [Page in keyof Banners]: Banners[Page] extends Record<"kind", string> ? Page & string : never }[keyof Banners];
+/** the heading of a block of filters: search.<group>.<key>, or a page's word for its kinds (banners.<page>.kind) */
+export type BlockTitleKey =
+  | { [Group in BlockGroup]: `search.${Group}.${keyof Search[Group] & string}` }[BlockGroup]
+  | `banners.${KindPage}.kind`;
