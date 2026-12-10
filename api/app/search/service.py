@@ -108,7 +108,9 @@ async def filterable_definitions(
 
 
 def attribute_specs(definitions: list[AttributeDefinition]) -> dict[str, AttrSpec]:
-    return {a.key: AttrSpec(a.key, a.type, tuple(o["value"] for o in a.options)) for a in definitions}
+    return {
+        a.key: AttrSpec(a.key, a.type, tuple(o["value"] for o in a.options), a.match_all) for a in definitions
+    }
 
 
 # ---------------------------------------------------------------------------- output helpers

@@ -92,9 +92,11 @@ def place_condition(place: PlaceRef, radius: int | None) -> ColumnElement[bool]:
     return or_(local, Listing.location_scope == "spain_wide")
 
 
-def attr_condition(key: str, value: tuple[str, ...] | bool) -> ColumnElement[bool]:
+def attr_condition(key: str, value: tuple[str, ...] | bool, match_all: bool = False) -> ColumnElement[bool]:
     if value is True:
         return Listing.attributes.contains({key: True})
+    if match_all:  # equipment: the listing's list holds every chosen value
+        return Listing.attributes.contains({key: list(value)})
     # enum: {"route_scope": "nacional"}; multi_enum: {"trailer_type": ["frigorifico"]}; OR inside a filter
     return or_(
         *(or_(Listing.attributes.contains({key: v}), Listing.attributes.contains({key: [v]})) for v in value)
@@ -124,7 +126,8 @@ def seller_condition(seller: str) -> ColumnElement[bool]:
 
 
 def filter_groups(query: SearchQuery, f: Filters) -> dict[str, ColumnElement[bool]]:
-    """Applied filters by group; AND between groups, OR inside a multi-value group (spec §5)."""
+    """Applied filters by group; AND between groups, OR inside a multi-value group (spec §5)
+    unless the attribute is match_all (equipment: every chosen extra)."""
     groups: dict[str, ColumnElement[bool]] = {}
     if f.salary_min:
         groups["salary_min"] = Listing.salary_monthly_min >= f.salary_min
@@ -142,7 +145,8 @@ def filter_groups(query: SearchQuery, f: Filters) -> dict[str, ColumnElement[boo
     if query.place:
         groups["place"] = place_condition(query.place, f.radius)
     for key, value in f.attrs.items():
-        groups[f"a.{key}"] = attr_condition(key, value)
+        spec = query.attr_specs.get(key)
+        groups[f"a.{key}"] = attr_condition(key, value, bool(spec and spec.match_all))
     for group, bounds in f.ranges.items():
         groups[group] = range_condition(group, bounds)
     return groups
@@ -340,8 +344,11 @@ class PostgresSearchBackend:
             if spec.type == "bool":
                 columns.append((group, "1", counter(group, attr_condition(spec.key, True))))
             elif spec.type in {"enum", "multi_enum"}:
+                # OR filter: a count ignores the group's own choice; AND filter: it narrows on top of it
+                own = applied.get(group, true()) if spec.match_all else true()
                 for option in spec.options:
-                    columns.append((group, option, counter(group, attr_condition(spec.key, (option,)))))
+                    cond = and_(own, attr_condition(spec.key, (option,)))
+                    columns.append((group, option, counter(group, cond)))
 
         # "from–to" filters: the lowest and highest value the other filters leave, as hints in the inputs
         range_groups = [f"a.{s.key}" for s in query.attr_specs.values() if s.type == "int"]

@@ -85,5 +85,7 @@ class AttributeDefinition(Base):
     options: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, default=list, server_default="[]")
     filterable: Mapped[bool] = mapped_column(default=True, server_default="true")
     facet_order: Mapped[int] = mapped_column(default=0, server_default="0")
+    # a multi_enum filter where a listing must have every chosen value (equipment), not just one
+    match_all: Mapped[bool] = mapped_column(default=False, server_default="false")
     required: Mapped[bool] = mapped_column(default=False, server_default="false")
     seo_indexable: Mapped[bool] = mapped_column(default=False, server_default="false")

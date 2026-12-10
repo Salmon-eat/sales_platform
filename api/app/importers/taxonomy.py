@@ -106,6 +106,7 @@ async def _upsert_attribute(
     attr.options = options
     attr.filterable = data.get("filterable", True)
     attr.facet_order = data.get("facet_order", 0)
+    attr.match_all = data.get("match_all", False)
     attr.required = data.get("required", False)
     attr.seo_indexable = data.get("seo_indexable", False)
 

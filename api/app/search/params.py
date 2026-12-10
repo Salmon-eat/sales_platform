@@ -68,6 +68,7 @@ class AttrSpec:
     key: str
     type: str  # bool | enum | multi_enum | int_range | int
     options: tuple[str, ...]
+    match_all: bool = False  # several chosen values: all must match (AND), not any (OR)
 
 
 @dataclass
