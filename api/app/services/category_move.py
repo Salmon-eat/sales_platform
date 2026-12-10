@@ -66,10 +66,15 @@ async def move_listings(db: AsyncSession, split: Split, *, apply: bool) -> MoveR
     for listing_id, unsure in rows:
         (report.unsure if unsure else report.moved).append(listing_id)
     if apply and report.moved:
-        await db.execute(
-            text("UPDATE listings SET category_id = :target WHERE id = ANY(:ids)"),
-            {"target": target, "ids": report.moved},
+        # an ad moved elsewhere meanwhile (by its owner, a moderator) keeps that choice
+        done = await db.scalars(
+            text(
+                "UPDATE listings SET category_id = :target"
+                " WHERE id = ANY(:ids) AND category_id = :source RETURNING id"
+            ),
+            {"target": target, "source": source, "ids": report.moved},
         )
+        report.moved = sorted(done.all())
         await db.commit()
     return report
 
