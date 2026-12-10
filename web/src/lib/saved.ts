@@ -72,12 +72,13 @@ export function useFavorites() {
 /** One ad picked to compare and its category: only ads of one category are compared (cars with cars). */
 type ComparePick = { id: number; kind: string };
 
-/** Picks as stored. A list saved before the category was kept holds bare ids of unknown kinds, which
- * could mix a car with a motorbike: such a list starts afresh. */
+/** Picks as stored. A list saved before the category was kept holds picks of unknown kinds, which could
+ * mix a car with a motorbike: such a list starts afresh. */
 function comparePicks(raw: string): ComparePick[] {
-  const stored = parse<(ComparePick | number)[]>(raw, []);
-  if (stored.some((p) => typeof p === "number")) return [];
-  return (stored as ComparePick[]).filter((p) => Number.isInteger(p?.id));
+  const stored = parse<unknown[]>(raw, []);
+  const known = (p: unknown): p is ComparePick =>
+    typeof p === "object" && p !== null && Number.isInteger((p as ComparePick).id) && typeof (p as ComparePick).kind === "string" && (p as ComparePick).kind !== "";
+  return stored.every(known) ? stored : [];
 }
 
 /** Why an ad was not added: four are picked already, or the picked ones are of another category. */

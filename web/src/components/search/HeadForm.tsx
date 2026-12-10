@@ -104,8 +104,9 @@ export function HeadForm({ fields, action, keep, clearHref, placeScope, anyLabel
         <Link
           href={clearHref}
           className="btn head-form__clear"
-          // also when the page is already bare (the URL does not change): what was typed but not sent goes
-          onClick={() => {
+          // also when the page is already bare (the URL does not change): what was typed but not sent goes;
+          // only on a navigation in this tab, so opening it in a new one keeps the draft here
+          onNavigate={() => {
             setValues(Object.fromEntries(fields.flatMap((f) => (f.look === "place" ? [] : [[f.param, ""]]))));
             setPlace(null);
           }}
