@@ -5,6 +5,7 @@ python -m app.cli seed-taxonomy
 python -m app.cli import-locations [--download]
 python -m app.cli import-postal-codes [--download]
 python -m app.cli drop-sections articulos negocios [--yes]
+python -m app.cli move-listings caravanas [--yes]
 """
 
 import argparse
@@ -34,6 +35,7 @@ from app.models.i18n import LANGS
 from app.search.spelling import refresh as refresh_search_words
 from app.seo.counts import recount_seo_pages
 from app.services.cache import bump_cache_version
+from app.services.category_move import SPLITS, move_listings
 from app.services.listings import expire_listings
 from app.services.section_removal import remove_sections
 from app.services.synonyms import collect as collect_synonyms
@@ -256,6 +258,18 @@ async def drop_sections_cmd(keys: list[str], apply: bool) -> None:
     print("deleted")
 
 
+async def move_listings_cmd(split: str, apply: bool) -> None:
+    async with SessionLocal() as session:
+        report = await move_listings(session, SPLITS[split], apply=apply)
+    print(f"{len(report.moved)} ads to move: {report.moved}")
+    print(f"{len(report.unsure)} ads left for a person to check: {report.unsure}")
+    if not apply:
+        print("nothing moved; run again with --yes to move")
+        return
+    await bump_cache_version(redis, taxonomy=True)
+    print("moved")
+
+
 async def run(args: argparse.Namespace) -> None:
     try:
         match args.command:
@@ -305,6 +319,8 @@ async def run(args: argparse.Namespace) -> None:
                 await delete_demo_analytics_cmd()
             case "drop-sections":
                 await drop_sections_cmd(args.keys, args.yes)
+            case "move-listings":
+                await move_listings_cmd(args.split, args.yes)
     finally:
         await redis.aclose()
         await engine.dispose()
@@ -365,6 +381,9 @@ def main() -> None:
     drop = sub.add_parser("drop-sections", help="delete sections and their ads; without --yes only count")
     drop.add_argument("keys", nargs="+", help="section keys, e.g. articulos negocios")
     drop.add_argument("--yes", action="store_true", help="really delete")
+    move = sub.add_parser("move-listings", help="move the clear ads of a split category; else only list")
+    move.add_argument("split", choices=sorted(SPLITS), help="which split, e.g. caravanas")
+    move.add_argument("--yes", action="store_true", help="really move")
 
     asyncio.run(run(parser.parse_args()))
 
