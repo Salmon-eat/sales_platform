@@ -7,6 +7,7 @@ import { type Linker, type ListState, makeFacetLinks } from "@/lib/list-url";
 import type { Pairs } from "@/lib/search-url";
 import { isJobsSection, offeredKinds, sectionUi } from "@/lib/sections";
 import { byFamily } from "@/lib/side-menu";
+import { categoryKey } from "@/lib/taxonomy";
 import type { CategoryNode, SearchResponse } from "@/lib/types";
 
 import { ScrollRow } from "./ScrollRow";
@@ -68,8 +69,7 @@ export async function KindTiles({ uiKey, categories, level, data, pairs, state, 
   const filters: Tile[] = quickTiles ? [] : extras.flatMap(({ choice: [key, value], icon }) => filterTile(key, value, icon));
 
   // every kind a visitor can open: a kind, or a kind inside one on a section's page (single rooms)
-  const esSlug = (c: CategoryNode) => c.slugs.es ?? c.slug;
-  const named = (c: CategoryNode) => ({ key: esSlug(c), slug: c.slug, name: c.name });
+  const named = (c: CategoryNode) => ({ key: categoryKey(c), slug: c.slug, name: c.name });
   type Kind = { node: CategoryNode; parent: CategoryNode | null };
   const kindHref = ({ node, parent }: Kind) =>
     link(
@@ -77,21 +77,21 @@ export async function KindTiles({ uiKey, categories, level, data, pairs, state, 
       pairs,
     );
   const kindOn = ({ node, parent }: Kind) =>
-    (parent || level === "profession" ? state.profession : state.sector)?.key === esSlug(node);
+    (parent || level === "profession" ? state.profession : state.sector)?.key === categoryKey(node);
   const kindsByKey = new Map<string, Kind>(
     categories.flatMap((c) => [
-      [esSlug(c), { node: c, parent: null }] as const,
-      ...(level === "sector" ? offeredKinds(c.children ?? []).map((k) => [esSlug(k), { node: k, parent: c }] as const) : []),
+      [categoryKey(c), { node: c, parent: null }] as const,
+      ...(level === "sector" ? offeredKinds(c.children ?? []).map((k) => [categoryKey(k), { node: k, parent: c }] as const) : []),
     ]),
   );
   const kindTile = (kind: Kind, label?: string, icon?: string): Tile => ({
-    key: esSlug(kind.node),
+    key: categoryKey(kind.node),
     href: kindHref(kind),
     label: label ?? kind.node.name,
     icon: icon ?? kind.node.icon,
-    photo: tilePhotos?.kinds.includes(esSlug(kind.node)) ? photo(esSlug(kind.node)) : undefined,
+    photo: tilePhotos?.kinds.includes(categoryKey(kind.node)) ? photo(categoryKey(kind.node)) : undefined,
     on: kindOn(kind),
-    count: countOf(esSlug(kind.node)),
+    count: countOf(categoryKey(kind.node)),
   });
 
   let kinds: Tile[];
@@ -104,7 +104,7 @@ export async function KindTiles({ uiKey, categories, level, data, pairs, state, 
     });
   } else {
     // the section's chosen kinds lead in their order; every other kind follows, so none is missing
-    const first = (tileKinds ?? []).flatMap((slug) => categories.filter((c) => esSlug(c) === slug));
+    const first = (tileKinds ?? []).flatMap((slug) => categories.filter((c) => categoryKey(c) === slug));
     kinds = [...first, ...categories.filter((c) => !first.includes(c))].map((c) => kindTile({ node: c, parent: null }));
   }
   const chosen = level === "sector" ? state.sector : state.profession;
@@ -131,7 +131,7 @@ export async function KindTiles({ uiKey, categories, level, data, pairs, state, 
   };
   const groups =
     families && ((tileKinds && level === "profession") || quickTiles)
-      ? byFamily(new Map(categories.map((c) => [esSlug(c), c])), families, (key) => tMenu(`groups.${key}` as "groups.transport")).map(
+      ? byFamily(new Map(categories.map((c) => [categoryKey(c), c])), families, (key) => tMenu(`groups.${key}` as "groups.transport")).map(
           (group) => ({ ...group, kinds: group.links.flatMap(leaves) }),
         )
       : null;
@@ -150,7 +150,7 @@ export async function KindTiles({ uiKey, categories, level, data, pairs, state, 
                     <Link href={kindHref(kind)} className={kindOn(kind) ? "kind-catalogue__link kind-catalogue__link--on" : "kind-catalogue__link"}>
                       <Icon size={18} strokeWidth={1.8} aria-hidden />
                       <span>{kind.node.name}</span>
-                      <small>{counts.get(esSlug(kind.node)) ?? 0}</small>
+                      <small>{counts.get(categoryKey(kind.node)) ?? 0}</small>
                     </Link>
                   </li>
                 );

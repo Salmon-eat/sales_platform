@@ -4,6 +4,7 @@ import type { Locale } from "@/i18n/routing";
 
 import { getPopularLocations, getProvinces, getTaxonomy, orFallback } from "./api";
 import { isJobsSection } from "./sections";
+import { categoryKey } from "./taxonomy";
 import type { ApplicationOptions, CategoryNode, EmployerRequestOptions, Taxonomy } from "./types";
 
 const EMPTY: Taxonomy = { sections: [] };
@@ -42,7 +43,7 @@ export async function getEmployerRequestOptions(lang: string): Promise<EmployerR
 export function findCategory(taxonomy: Taxonomy, esSlug: string): CategoryNode | undefined {
   const walk = (nodes: CategoryNode[]): CategoryNode | undefined => {
     for (const node of nodes) {
-      if (node.slugs.es === esSlug) return node;
+      if (categoryKey(node) === esSlug) return node;
       const found = walk(node.children);
       if (found) return found;
     }
@@ -55,7 +56,7 @@ export function findCategory(taxonomy: Taxonomy, esSlug: string): CategoryNode |
 export function servicePath(taxonomy: Taxonomy, locale: Locale, esSlug: string): string | null {
   for (const section of taxonomy.sections.filter((s) => s.kind === "services")) {
     for (const sector of section.categories) {
-      const service = sector.children.find((c) => c.slugs.es === esSlug);
+      const service = sector.children.find((c) => categoryKey(c) === esSlug);
       if (service) return `${section.slugs[locale]}/${service.slugs[locale]}`;
     }
   }
@@ -67,7 +68,7 @@ export function categoryPath(taxonomy: Taxonomy, locale: Locale, esSlug: string)
   const walk = (nodes: CategoryNode[], trail: string[]): string[] | null => {
     for (const node of nodes) {
       const here = [...trail, node.slugs[locale]];
-      if (node.slugs.es === esSlug) return here;
+      if (categoryKey(node) === esSlug) return here;
       const found = walk(node.children, here);
       if (found) return found;
     }

@@ -32,6 +32,7 @@ import {
 import { formatFilterNumber } from "@/lib/listing-format";
 import { categoryPageKey, clearKeepsCategory, isJobsSection, offeredKinds, sectionUi } from "@/lib/sections";
 import { absoluteUrl, apiAlternates, jsonLd, localePathMeta } from "@/lib/seo";
+import { categoryKey } from "@/lib/taxonomy";
 import type { ResolveOut, SearchResponse } from "@/lib/types";
 
 import { FiltersPanel } from "./FiltersPanel";
@@ -159,7 +160,7 @@ export async function ListPage({
   const sectionPaths = Object.fromEntries(taxonomy.sections.map((s) => [s.key, prefixed(locale, s.slug)]));
   const categories = taxonomy.sections.find((s) => s.key === state.section.key)?.categories ?? [];
   const kinds = categories.map((c) => ({
-    key: c.slugs.es ?? c.slug,
+    key: categoryKey(c),
     name: c.name,
     href: prefixed(locale, `${state.section.slug}/${c.slug}`),
   }));
@@ -209,7 +210,7 @@ export async function ListPage({
     // the form searches the category on show (Motos: motorbike makes); the section's page, its default one
     const target =
       (state.sector && categories.find((c) => c.slug === state.sector?.slug)) ||
-      categories.find((c) => (c.slugs.es ?? c.slug) === formCategory);
+      categories.find((c) => categoryKey(c) === formCategory);
     const section = taxonomy.sections.find((s) => s.key === state.section.key);
     const tAll = await getTranslations();
     // the form's own fields: on a search they are taken from the form; every other filter is kept

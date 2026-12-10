@@ -12,6 +12,7 @@ import { getContent, getTaxonomy, orFallback } from "@/lib/api";
 import { getApplicationOptions } from "@/lib/application-options";
 import { localizedPath, prefixed } from "@/lib/routes";
 import { absoluteUrl, apiAlternates, jsonLd, localePathMeta } from "@/lib/seo";
+import { categoryKey } from "@/lib/taxonomy";
 import type { CategoryNode, ContentBlock, ResolveOut, Taxonomy } from "@/lib/types";
 
 /**
@@ -21,13 +22,13 @@ import type { CategoryNode, ContentBlock, ResolveOut, Taxonomy } from "@/lib/typ
  */
 type Section = Taxonomy["sections"][number];
 
-const contentKey = (node: CategoryNode) => `service_${node.slugs.es}`;
+const contentKey = (node: CategoryNode) => `service_${categoryKey(node)}`;
 
 async function load(locale: Locale, resolved: ResolveOut) {
   const taxonomy = await orFallback(getTaxonomy(locale), { sections: [] } as Taxonomy);
   const section = taxonomy.sections.find((s) => s.key === resolved.section?.key);
-  const sector = section?.categories.find((c) => c.slugs.es === resolved.sector?.key);
-  const service = sector?.children.find((c) => c.slugs.es === resolved.profession?.key);
+  const sector = section?.categories.find((c) => categoryKey(c) === resolved.sector?.key);
+  const service = sector?.children.find((c) => categoryKey(c) === resolved.profession?.key);
   return { section, sector, service };
 }
 

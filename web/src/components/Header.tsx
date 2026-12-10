@@ -8,6 +8,7 @@ import { accountFetch, getAccount } from "@/lib/account";
 import { getTaxonomy, orFallback } from "@/lib/api";
 import { localizedPath } from "@/lib/routes";
 import { categoryMenuGroups, menuGroups, type MenuSection } from "@/lib/side-menu";
+import { categoryKey } from "@/lib/taxonomy";
 
 import { cardTarget, MAIN_CARDS } from "./home/main-cards";
 import { HeaderScroll } from "./HeaderScroll";
@@ -49,7 +50,7 @@ export async function Header() {
     if (!target) return [];
     const to = "section" in card.to ? card.to : null;
     const section = to ? taxonomy.sections.find((s) => s.key === to.section) : undefined;
-    const category = to?.category ? section?.categories.find((c) => (c.slugs.es ?? c.slug) === to.category) : undefined;
+    const category = to?.category ? section?.categories.find((c) => categoryKey(c) === to.category) : undefined;
     const familyTitle = (key: string) => tMenu(`groups.${key}` as "groups.transport");
     const groups = !section
       ? []

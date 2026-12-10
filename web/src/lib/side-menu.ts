@@ -1,6 +1,7 @@
 import type { Locale } from "@/i18n/routing";
 import { prefixed } from "@/lib/routes";
 import { categoryPageKey, offeredKinds, sectionUi } from "@/lib/sections";
+import { categoryKey } from "@/lib/taxonomy";
 import type { Taxonomy } from "@/lib/types";
 
 export type MenuLink = { href: string; label: string };
@@ -42,7 +43,7 @@ export function byFamily<T>(
 /** The kinds a section opens into in the phone side menu, under its families when it has them (jobs). */
 export function menuGroups(section: Section, locale: Locale, familyTitle: (key: string) => string): MenuGroup[] {
   const links = new Map(
-    offeredKinds(section.categories).map((c) => [c.slugs.es ?? c.slug, { href: prefixed(locale, `${section.slug}/${c.slug}`), label: c.name }]),
+    offeredKinds(section.categories).map((c) => [categoryKey(c), { href: prefixed(locale, `${section.slug}/${c.slug}`), label: c.name }]),
   );
   return byFamily(links, sectionUi(section.key).menuGroups, familyTitle);
 }
@@ -52,10 +53,10 @@ export function menuGroups(section: Section, locale: Locale, familyTitle: (key: 
 export function categoryMenuGroups(section: Section, category: Category, locale: Locale, familyTitle: (key: string) => string): MenuGroup[] {
   const links = new Map(
     offeredKinds(category.children).map((c) => [
-      c.slugs.es ?? c.slug,
+      categoryKey(c),
       { href: prefixed(locale, `${section.slug}/${category.slug}/${c.slug}`), label: c.name },
     ]),
   );
-  const page = categoryPageKey(section.key, category.slugs.es ?? category.slug);
+  const page = categoryPageKey(section.key, categoryKey(category));
   return byFamily(links, page ? sectionUi(page).menuGroups : undefined, familyTitle);
 }

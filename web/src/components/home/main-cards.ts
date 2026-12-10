@@ -3,6 +3,7 @@ import { Briefcase, Car, House, type LucideIcon, Scale, Truck, Wrench } from "lu
 import type { Locale } from "@/i18n/routing";
 import { type AppRoute, localizedPath, prefixed } from "@/lib/routes";
 import { DRIVERS_CATEGORY, JOBS_SECTION } from "@/lib/sections";
+import { categoryKey } from "@/lib/taxonomy";
 
 /**
  * The cards of "Main categories" on the home page, in the client's order. A card leads to a section
@@ -39,7 +40,7 @@ export function cardTarget(card: MainCard, locale: Locale, sections: SectionRef[
     const section = sections.find((s) => s.key === key);
     if (!section) return null;
     if (!category) return { href: prefixed(locale, section.slug), panelKey: section.key };
-    const found = section.categories.find((c) => (c.slugs.es ?? c.slug) === category);
+    const found = section.categories.find((c) => categoryKey(c) === category);
     return found ? { href: prefixed(locale, `${section.slug}/${found.slug}`), panelKey: card.key } : null;
   }
   return { href: localizedPath(locale, card.to), panelKey: card.key };
