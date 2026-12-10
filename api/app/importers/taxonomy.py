@@ -142,22 +142,25 @@ async def _prune(
         )
         await session.execute(delete(AttributeDefinition).where(owner, AttributeDefinition.key == key))
         report.warnings.append(f"{where}: attribute {key!r} removed (no longer in the seed)")
-    await _drop_retired_options(session, report, owner, listings, where)
 
 
-async def _drop_retired_options(
-    session: AsyncSession,
-    report: SeedReport,
-    owner: ColumnElement[bool],
-    listings: ColumnElement[bool],
-    where: str,
-) -> None:
+async def _drop_retired_options(session: AsyncSession, report: SeedReport) -> None:
     """A value taken out of a list ("tipper" vans) goes from the ads too, for the same reason a field
-    does: the ad could not be saved again with a value its field no longer knows."""
+    does: the ad could not be saved again with a value its field no longer knows. Run once the whole
+    seed is in, so a profession that moved to another sector is judged by its new sector's lists.
+    One statement per field (a seed runs at deploy), never one per ad."""
     lists = await session.scalars(
-        select(AttributeDefinition).where(owner, AttributeDefinition.type.in_(("enum", "multi_enum")))
+        select(AttributeDefinition).where(AttributeDefinition.type.in_(("enum", "multi_enum")))
     )
     for defn in lists.all():
+        if defn.section_id is not None:
+            listings: ColumnElement[bool] = Listing.section_id == defn.section_id
+        else:  # a sector's fields are its professions' too
+            listings = or_(
+                Listing.category_id == defn.category_id,
+                Listing.category_id.in_(select(Category.id).where(Category.parent_id == defn.category_id)),
+            )
+        where = f"attribute {defn.key} (#{defn.id})"
         values = [o["value"] for o in defn.options]
         key, field = defn.key, Listing.attributes[defn.key]
         if defn.type == "enum":
@@ -337,6 +340,9 @@ async def seed_taxonomy(session: AsyncSession, path: Path = SEED_FILE) -> SeedRe
 
     for unused in sorted(slang):
         report.warnings.append(f"search_slang.json: no category {unused!r}")
+
+    await session.flush()
+    await _drop_retired_options(session, report)
 
     await session.commit()
     return report
