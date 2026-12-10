@@ -12,7 +12,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from sqlalchemy import ColumnElement, delete, or_, select, update
+from sqlalchemy import ColumnElement, and_, case, cast, delete, func, not_, or_, select, update
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import AttributeDefinition, Category, Listing, Section
@@ -141,6 +142,51 @@ async def _prune(
         )
         await session.execute(delete(AttributeDefinition).where(owner, AttributeDefinition.key == key))
         report.warnings.append(f"{where}: attribute {key!r} removed (no longer in the seed)")
+    await _drop_retired_options(session, report, owner, listings, where)
+
+
+async def _drop_retired_options(
+    session: AsyncSession,
+    report: SeedReport,
+    owner: ColumnElement[bool],
+    listings: ColumnElement[bool],
+    where: str,
+) -> None:
+    """A value taken out of a list ("tipper" vans) goes from the ads too, for the same reason a field
+    does: the ad could not be saved again with a value its field no longer knows."""
+    lists = await session.scalars(
+        select(AttributeDefinition).where(owner, AttributeDefinition.type.in_(("enum", "multi_enum")))
+    )
+    for defn in lists.all():
+        values = [o["value"] for o in defn.options]
+        key, field = defn.key, Listing.attributes[defn.key]
+        if defn.type == "enum":
+            stale = and_(listings, Listing.attributes.has_key(key), field.astext.not_in(values))
+            result = await session.execute(
+                update(Listing).where(stale).values(attributes=Listing.attributes - key)
+            )
+            count = result.rowcount
+        else:  # keep the values still offered, drop the key when none is left; one statement
+            offered = cast(values, JSONB)
+            stale = and_(
+                listings,
+                func.jsonb_typeof(field) == "array",
+                not_(field.op("<@")(offered)),
+            )
+            element = func.jsonb_array_elements(field).table_valued("value").alias("chosen")
+            kept = (
+                select(func.coalesce(func.jsonb_agg(element.c.value), cast([], JSONB)))
+                .where(element.c.value.op("<@")(offered))
+                .scalar_subquery()
+            )
+            fixed = case(
+                (kept == cast([], JSONB), Listing.attributes - key),
+                else_=func.jsonb_set(Listing.attributes, [key], kept),
+            )
+            result = await session.execute(update(Listing).where(stale).values(attributes=fixed))
+            count = result.rowcount
+        if count:
+            report.warnings.append(f"{where}: {count} ads lost values no longer offered in {key!r}")
 
 
 async def _find_category(

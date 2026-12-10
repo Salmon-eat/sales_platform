@@ -105,3 +105,35 @@ async def test_a_field_taken_out_goes_from_the_ads_too(db: AsyncSession, tmp_pat
     await db.refresh(listing)
     assert listing.attributes == {}
     assert await _owners(db) == set()
+
+
+def _choice(key: str, kind: str, values: list[str]) -> dict:
+    return {
+        "key": key,
+        "type": kind,
+        "label": _all(key),
+        "options": [{"value": v, "label": _all(v)} for v in values],
+    }
+
+
+async def test_a_value_taken_out_of_a_list_goes_from_the_ads(db: AsyncSession, tmp_path: Path) -> None:
+    """Motor vans lost "tipper" (not in the client's list): the ad keeps what is still offered."""
+    before = [
+        _choice("body", "enum", ["box", "tipper"]),
+        _choice("extras", "multi_enum", ["rack", "hook", "tow"]),
+    ]
+    after = [_choice("body", "enum", ["box"]), _choice("extras", "multi_enum", ["rack", "hook"])]
+    await seed_taxonomy(db, _seed(tmp_path / "a.json", [], before))
+    tipper = await _ad_with_adr(db)
+    tipper.attributes = {"body": "tipper", "extras": ["rack", "tow"]}
+    box = await _ad_with_adr(db)
+    box.attributes = {"body": "box", "extras": ["tow"]}
+    await db.flush()
+
+    report = await seed_taxonomy(db, _seed(tmp_path / "b.json", [], after))
+
+    await db.refresh(tipper)
+    await db.refresh(box)
+    assert tipper.attributes == {"extras": ["rack"]}
+    assert box.attributes == {"body": "box"}
+    assert any("no longer offered in 'body'" in w for w in report.warnings)
