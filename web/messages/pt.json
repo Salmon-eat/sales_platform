@@ -425,6 +425,19 @@
       "employer": "Empresa",
       "posted": "Data de publicação"
     },
+    "motorBlocks": {
+      "registration": "Matrícula",
+      "type": "Tipo de veículo e carroçaria",
+      "power": "Potência",
+      "warranty": "Garantia e histórico",
+      "documents": "Documentação",
+      "financing": "Financiamento",
+      "environment": "Ambiente",
+      "colour": "Cor exterior",
+      "electric": "Veículos elétricos",
+      "tech": "Características técnicas",
+      "equipment": "Equipamento"
+    },
     "posted_1d": "Últimas 24 horas",
     "posted_7d": "Últimos 7 dias",
     "posted_15d": "Últimos 15 dias",

@@ -21,9 +21,12 @@ export function ago(iso: string | null, locale: string): string {
   return rtf.format(-Math.round(minutes / (60 * 24)), "day");
 }
 
+/** the "from–to" filters that hold a year (made, first registered) */
+const YEAR_FILTERS = new Set(["a.year", "a.first_registration"]);
+
 /** A value of a "from–to" filter: a year as it is ("2016", not "2 016"), anything else grouped. */
 export function formatFilterNumber(filterKey: string, value: number, locale: string): string {
-  return filterKey === "a.year" ? String(value) : new Intl.NumberFormat(locale).format(value);
+  return YEAR_FILTERS.has(filterKey) ? String(value) : new Intl.NumberFormat(locale).format(value);
 }
 
 /** "€2 800", "€16–18", "€2 800 – 3 200" */

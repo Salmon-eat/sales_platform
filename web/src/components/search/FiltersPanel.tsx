@@ -333,7 +333,8 @@ export async function FiltersPanel({ data, pairs, state, link, uiKey }: Props) {
         const rest = groups.filter((g) => !listed.has(g.key) && g.key !== "posted");
         if (rest.length === 0) return null;
         return {
-          title: t("moreFilters"),
+          // a section may name it ("Technical details" for vehicles)
+          title: block.titleKey ? tAll(block.titleKey as "search.categoriesAds") : t("moreFilters"),
           on: rest.some((g) => get(pairs, g.key)),
           node: rest.map((g) => <Group key={g.key} group={g} />),
         };

@@ -425,6 +425,19 @@
       "employer": "Company",
       "posted": "Date posted"
     },
+    "motorBlocks": {
+      "registration": "Registration",
+      "type": "Vehicle type and body",
+      "power": "Power",
+      "warranty": "Warranty and history",
+      "documents": "Documents",
+      "financing": "Financing",
+      "environment": "Environment",
+      "colour": "Exterior colour",
+      "electric": "Electric vehicles",
+      "tech": "Technical details",
+      "equipment": "Equipment"
+    },
     "posted_1d": "Last 24 hours",
     "posted_7d": "Last 7 days",
     "posted_15d": "Last 15 days",
