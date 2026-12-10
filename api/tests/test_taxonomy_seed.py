@@ -53,6 +53,8 @@ async def _owners(db: AsyncSession) -> set[str]:
         select(Category.slug["es"].astext)
         .join(AttributeDefinition, AttributeDefinition.category_id == Category.id)
         .where(AttributeDefinition.key == "adr")
+        # the real taxonomy has its own ADR field (transport): only this test's categories count
+        .where(Category.slug["es"].astext.startswith("test-"))
     )
     return {slug for (slug,) in rows}
 
