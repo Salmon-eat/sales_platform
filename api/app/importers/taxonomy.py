@@ -122,8 +122,8 @@ async def _prune(
 ) -> None:
     """An attribute taken out of the seed goes from the site too, and its value from the ads that had
     it: a key no definition knows would block every later save of those ads ("attr_foreign").
-    A key the parent category now defines (a profession's field moved up to its sector) still has a
-    definition, so the ads keep their values and only the profession's own copy goes."""
+    A key defined higher up now (a profession's field moved to its sector, a category's field to the
+    whole section) still has a definition, so the ads keep their values and only the lower copy goes."""
     gone = (
         await session.scalars(
             select(AttributeDefinition.key).where(owner, AttributeDefinition.key.not_in(keep or {""}))
@@ -132,7 +132,7 @@ async def _prune(
     for key in gone:
         if key in inherited:
             await session.execute(delete(AttributeDefinition).where(owner, AttributeDefinition.key == key))
-            report.warnings.append(f"{where}: attribute {key!r} now comes from the sector")
+            report.warnings.append(f"{where}: attribute {key!r} now comes from higher up")
             continue
         await session.execute(
             update(Listing)
@@ -227,7 +227,8 @@ async def _upsert_category(
             Listing.category_id.in_(select(Category.id).where(Category.parent_id == category.id)),
         ),
         where,
-        inherited=parent_keys,
+        # a field moved up to the sector or to the whole section keeps its values in the ads
+        inherited=parent_keys | frozenset(section_keys),
     )
 
     # what an ad here must fill can only name fields that exist here

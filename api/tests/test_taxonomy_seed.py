@@ -18,7 +18,12 @@ def _all(text: str) -> dict[str, str]:
 ADR = {"key": "adr", "type": "bool", "label": _all("ADR")}
 
 
-def _seed(path: Path, sector_attrs: list[dict], profession_attrs: list[dict]) -> Path:
+def _seed(
+    path: Path,
+    sector_attrs: list[dict],
+    profession_attrs: list[dict],
+    section_attrs: list[dict] | None = None,
+) -> Path:
     profession = {"slug": _all("test-driver"), "name": _all("Driver"), "attributes": profession_attrs}
     sector = {
         "slug": _all("test-transport"),
@@ -26,7 +31,13 @@ def _seed(path: Path, sector_attrs: list[dict], profession_attrs: list[dict]) ->
         "attributes": sector_attrs,
         "children": [profession],
     }
-    section = {"key": "test-moves", "slug": _all("test-moves"), "name": _all("Moves"), "categories": [sector]}
+    section = {
+        "key": "test-moves",
+        "slug": _all("test-moves"),
+        "name": _all("Moves"),
+        "attributes": section_attrs or [],
+        "categories": [sector],
+    }
     path.write_text(json.dumps({"sections": [section]}), encoding="utf-8")
     return path
 
@@ -68,7 +79,21 @@ async def test_a_field_moved_up_to_the_sector_keeps_the_ads_values(db: AsyncSess
     await db.refresh(listing)
     assert listing.attributes == {"adr": True}
     assert await _owners(db) == {"test-transport"}
-    assert any("now comes from the sector" in w for w in report.warnings)
+    assert any("now comes from higher up" in w for w in report.warnings)
+
+
+async def test_a_field_moved_up_to_the_whole_section_keeps_the_ads_values(
+    db: AsyncSession, tmp_path: Path
+) -> None:
+    """Motor: power, engine size and colour went from Coches/Motos to every vehicle."""
+    await seed_taxonomy(db, _seed(tmp_path / "a.json", [], [ADR]))
+    listing = await _ad_with_adr(db)
+
+    await seed_taxonomy(db, _seed(tmp_path / "b.json", [], [], section_attrs=[ADR]))
+
+    await db.refresh(listing)
+    assert listing.attributes == {"adr": True}
+    assert await _owners(db) == set()  # only the section's definition is left
 
 
 async def test_a_field_taken_out_goes_from_the_ads_too(db: AsyncSession, tmp_path: Path) -> None:
