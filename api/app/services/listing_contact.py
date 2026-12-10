@@ -8,9 +8,9 @@ refuses:
   application form would reach the agency, never the person who posted it).
 """
 
+from app.core.sections import is_jobs_section
 from app.models import Listing, User
 from app.schemas.pages import Action, Way
-from app.search.params import JOBS_SECTION
 
 CONTACT_FIELDS: tuple[Way, ...] = ("phone", "whatsapp", "email")
 # an ad that is sold, expired or taken down hands out no contacts any more
@@ -18,7 +18,7 @@ CONTACT_STATUSES = ("active", "paused")
 
 
 def listing_action(listing: Listing, section_key: str) -> Action:
-    return "apply" if section_key == JOBS_SECTION and listing.owner_id is None else "contact"
+    return "apply" if is_jobs_section(section_key) and listing.owner_id is None else "contact"
 
 
 def can_chat(owner: User | None) -> bool:

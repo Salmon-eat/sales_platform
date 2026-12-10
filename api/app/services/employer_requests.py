@@ -15,6 +15,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
+from app.core.sections import is_jobs_section
 from app.models import Category, Location, Section, User
 from app.models.application import OPEN_STATUSES
 from app.models.enums import STAFF_ROLES
@@ -23,7 +24,6 @@ from app.models.pages import EmployerRequest, EmployerRequestEvent
 from app.schemas.common import Page
 from app.schemas.employer_request import AdminEmployerRequest, AdminEmployerRequestUpdate, StaffMember
 from app.schemas.pages import EmployerRequestIn
-from app.search.params import JOBS_SECTION
 from app.services.notify import deliver
 
 log = logging.getLogger("bazarcito.employer_requests")
@@ -57,7 +57,7 @@ async def check_needs(session: AsyncSession, body: EmployerRequestIn) -> None:
         .join(Category, Category.section_id == Section.id)
         .where(Category.id == body.category_id, Category.is_enabled, Category.open_for_posts)
     )
-    if section_key != JOBS_SECTION:
+    if not is_jobs_section(section_key):
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "category")
     province = await session.get(Location, body.province_id)
     if province is None or province.level != "provincia":

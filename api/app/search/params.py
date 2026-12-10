@@ -9,6 +9,7 @@ from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from urllib.parse import quote
 
+from app.core.sections import is_jobs_section
 from app.models.listing import SELLERS
 from app.search.text import normalize
 
@@ -44,9 +45,6 @@ MAX_NUMBER = 100_000_000  # a price, a year, kilometres: anything bigger is a ty
 Range = tuple[int | None, int | None]  # "from" and "to", either may be open
 
 
-JOBS_SECTION = "empleo"
-
-
 @dataclass(frozen=True)
 class SectionRules:
     """Which filters a section has. The only place that knows jobs differ from other sections: a job has
@@ -58,7 +56,8 @@ class SectionRules:
 
     @classmethod
     def for_section(cls, section_key: str | None) -> "SectionRules":
-        return cls(jobs=section_key in (None, JOBS_SECTION), price=section_key != JOBS_SECTION)
+        jobs = is_jobs_section(section_key)
+        return cls(jobs=jobs or section_key is None, price=not jobs)
 
 
 ANY_SECTION = SectionRules()  # the parser's default: job filters on, no price

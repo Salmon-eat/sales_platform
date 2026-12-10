@@ -9,6 +9,7 @@ from geoalchemy2.elements import WKTElement
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.sections import JOBS_SECTION
 from app.models import (
     Application,
     Category,
@@ -24,7 +25,6 @@ from app.models import (
     User,
 )
 from app.models.i18n import LANGS
-from app.search.params import JOBS_SECTION
 
 
 def everywhere(text: str) -> dict[str, str]:

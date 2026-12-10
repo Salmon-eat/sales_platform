@@ -8,6 +8,7 @@ Paths returned by the API have no language prefix: the web app adds /es, /en, /u
 
 import re
 
+from app.core.sections import JOBS_SECTION, is_jobs_section
 from app.models.i18n import LANGS  # noqa: F401  (re-exported for the resolver and sitemaps)
 
 # spec §6 example uses "oferta"; the word is translated like the other service words
@@ -30,11 +31,10 @@ AD_WORD = {
     "uk": "oholoshennia",
     "ru": "obyavlenie",
 }
-JOBS_SECTION = "empleo"
 
 
 def listing_word(section_key: str, lang: str) -> str:
-    return (OFFER_WORD if section_key == JOBS_SECTION else AD_WORD)[lang]
+    return (OFFER_WORD if is_jobs_section(section_key) else AD_WORD)[lang]
 
 
 # tier-2 filters lifted into the path (spec §6, "second stage"): at most one, between category and location
