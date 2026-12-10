@@ -50,8 +50,8 @@ export type Linker = ReturnType<typeof makeLinker>;
  * "Clear all filters": the same page with nothing chosen, the typed words included (the head search and
  * the filters are one search). A category page (the drivers) is its category, so only what is inside goes.
  */
-export function clearAllHref(link: Linker, onCategoryPage: boolean): string {
-  return link(onCategoryPage ? { profession: null, feature: null, location: null } : { sector: null, feature: null, location: null });
+export function clearAllHref(link: Linker, keepCategory: boolean): string {
+  return link(keepCategory ? { profession: null, feature: null, location: null } : { sector: null, feature: null, location: null });
 }
 
 type Mode = "bool" | "multi" | "single" | "range";

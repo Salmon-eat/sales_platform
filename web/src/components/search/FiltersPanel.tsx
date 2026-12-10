@@ -6,7 +6,7 @@ import { Fragment, type ReactNode } from "react";
 import { iconByName } from "@/lib/category-icons";
 import { facetTitle, facetValueLabel, NEW_PERIOD, onValue } from "@/lib/facets";
 import { clearAllHref, type Linker, type ListState, makeFacetLinks } from "@/lib/list-url";
-import { type FilterBlock, isJobsSection, sectionUi } from "@/lib/sections";
+import { clearKeepsCategory, type FilterBlock, isJobsSection, sectionUi } from "@/lib/sections";
 import { get, type Pairs, setParam } from "@/lib/search-url";
 import type { FacetGroup, NamedSlug, SearchResponse } from "@/lib/types";
 
@@ -289,6 +289,7 @@ export async function FiltersPanel({ data, pairs, state, link, uiKey }: Props) {
   const blockSpec = sectionUi(uiKey ?? state.section.key).filterBlocks;
   // a category page (the drivers) is its category: clearing keeps it
   const onCategoryPage = Boolean(uiKey && uiKey !== state.section.key);
+  const clearHref = clearAllHref(link, clearKeepsCategory(state.section.key, uiKey));
   if (blockSpec) {
     const tAll = await getTranslations();
     const listed = new Set(blockSpec.flatMap((b) => [b.key, ...(b.keys ?? [])]));
@@ -364,7 +365,7 @@ export async function FiltersPanel({ data, pairs, state, link, uiKey }: Props) {
       <div className="filters filters--blocks">
         <div className="filters-head">
           <h2 className="filters-title">{t("filtersTitle")}</h2>
-          <Link href={clearAllHref(link, onCategoryPage)} scroll={false} className="filters-clear">
+          <Link href={clearHref} scroll={false} className="filters-clear">
             {t("clearFilters")}
           </Link>
         </div>
@@ -383,6 +384,10 @@ export async function FiltersPanel({ data, pairs, state, link, uiKey }: Props) {
             </details>
           );
         })}
+        {/* a long panel is cleared from its foot too, without scrolling back up */}
+        <Link href={clearHref} scroll={false} className="filters-clear filters-clear--foot">
+          {t("clearFilters")}
+        </Link>
       </div>
     );
   }

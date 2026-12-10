@@ -1047,6 +1047,7 @@
     "add": "Vergleichen",
     "added": "Im Vergleich",
     "full": "Sie können bis zu {count} Anzeigen vergleichen.",
+    "otherKind": "Verglichen werden nur Anzeigen derselben Kategorie: Leeren Sie den Vergleich, um einen neuen zu beginnen.",
     "open": "Vergleichen ({count})",
     "title": "Vergleich",
     "clear": "Leeren",

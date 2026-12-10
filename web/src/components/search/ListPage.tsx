@@ -30,7 +30,7 @@ import {
   sortPairs,
 } from "@/lib/search-url";
 import { formatFilterNumber } from "@/lib/listing-format";
-import { categoryPageKey, isJobsSection, offeredKinds, sectionUi } from "@/lib/sections";
+import { categoryPageKey, clearKeepsCategory, isJobsSection, offeredKinds, sectionUi } from "@/lib/sections";
 import { absoluteUrl, apiAlternates, jsonLd, localePathMeta } from "@/lib/seo";
 import type { ResolveOut, SearchResponse } from "@/lib/types";
 
@@ -206,9 +206,14 @@ export async function ListPage({
   const tb = await getTranslations(`banners.${pageKey}` as "banners.asesoria");
   if (headUi.headForm) {
     const { category: formCategory, fields } = headUi.headForm;
-    const target = categories.find((c) => (c.slugs.es ?? c.slug) === formCategory);
+    // the form searches the category on show (Motos: motorbike makes); the section's page, its default one
+    const target =
+      (state.sector && categories.find((c) => c.slug === state.sector?.slug)) ||
+      categories.find((c) => (c.slugs.es ?? c.slug) === formCategory);
     const section = taxonomy.sections.find((s) => s.key === state.section.key);
     const tAll = await getTranslations();
+    // the form's own fields: on a search they are taken from the form; every other filter is kept
+    const formParams = new Set<string>(fields.map((f) => (f.look === "place" ? "location" : f.param)));
     headSearch = target && (
       <HeadForm
         // the filters live in the query: a new query ("clear filters") starts the form afresh
@@ -221,6 +226,8 @@ export async function ListPage({
           label: (key) => tAll(key as "search.price"),
         })}
         action={prefixed(locale, `${state.section.slug}/${target.slug}`)}
+        keep={canonical.filter(([k]) => k !== "page" && !formParams.has(k))}
+        clearHref={clearAllHref(link, clearKeepsCategory(state.section.key, categoryPage))}
         placeScope={{ section: state.section.key, category: target.slug }}
         anyLabel={t("anyValue")}
         submit={tb("submit")}
@@ -453,7 +460,7 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
               </Link>
             ))}
             {chips.length > 1 && (
-              <Link href={clearAllHref(link, onCategoryPage)} className="chip chip--reset">
+              <Link href={clearAllHref(link, clearKeepsCategory(state.section.key, uiKey))} className="chip chip--reset">
                 {t("reset")}
               </Link>
             )}

@@ -77,6 +77,7 @@ export function headFormFields(
         label: `${field.param === "price" ? words.price : attr!.label}${unit ? ` (${unit})` : ""}`,
         hint: field.look === "from" ? words.from : words.upTo,
         value: field.look === "from" ? lo : hi,
+        other: field.look === "from" ? hi : lo,
       },
     ];
   });

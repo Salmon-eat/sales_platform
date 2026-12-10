@@ -163,7 +163,7 @@ async def compare(
     lang: Lang = "es",
 ) -> list[CompareItem]:
     """Ads side by side (cars first of all): the cards and their characteristics, in the order given.
-    Only ads on show now; the rest are left out, as in /listings/cards."""
+    Only ads on show now and of the first one's category; the rest are left out, as in /listings/cards."""
     wanted = parse_ids(ids, MAX_COMPARE)
     if not wanted:
         return []
@@ -175,6 +175,8 @@ async def compare(
         )
     ).all()
     rows = sorted(rows, key=lambda row: wanted.index(row.id))
+    # one category side by side (cars with cars, as the client asks): the first pick sets which
+    rows = [row for row in rows if row.category_id == rows[0].category_id] if rows else rows
     cards = await public_cards(session, rows, lang)
     return [
         CompareItem(

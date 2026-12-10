@@ -64,6 +64,9 @@ type SectionUi = {
   cardLook?: "tile";
   /** the cards can be picked and compared side by side in a table (cars) */
   compare?: boolean;
+  /** each category is a page of its own (Coches, Motos…): "clear all filters" stays inside the chosen one
+   * (the client's Motor spec), where elsewhere the category is one more filter that goes too */
+  keepsCategory?: boolean;
   /** the count of results as an orange badge next to the page's heading instead of inside it */
   countBadge?: boolean;
   /** tags a card leaves out: the title and the price already say them ("for rent" -> "/month") */
@@ -401,6 +404,7 @@ export const SECTION_UI: Record<string, SectionUi> = {
   },
   motor: {
     compare: true,
+    keepsCategory: true,
     // the client's page (2026-12-03): the kinds of vehicle as tiles, the cars as a grid of cards
     kindTiles: [],
     // the client's car search (2026-12-03): one field per thing a buyer asks; the model is looked for in
@@ -433,6 +437,7 @@ export const SECTION_UI: Record<string, SectionUi> = {
       { key: "a.gearbox", icon: "cog", open: true, look: "select" },
       { key: "a.year", icon: "calendar" },
       { key: "a.km", icon: "gauge" },
+      { key: "posted", icon: "calendar", titleKey: "search.driverBlocks.posted" },
       { key: "more", icon: "layout-grid" },
     ],
     sorts: ["new", "old", "price_asc", "price_desc", "year_desc", "km_asc"],
@@ -478,4 +483,10 @@ export const categoryPageKey = (sectionKey: string, sectorKey: string | null | u
  */
 export function offeredKinds<T extends { id: number; open_for_posts?: boolean }>(kinds: T[], keep?: number | null): T[] {
   return kinds.filter((c) => c.open_for_posts !== false || c.id === keep);
+}
+
+/** Whether "clear all filters" keeps the category the page shows: a category page of its own look (the
+ * drivers) is its category, and so is every category of a section whose categories are pages (Motor). */
+export function clearKeepsCategory(sectionKey: string, uiKey: string | null | undefined): boolean {
+  return Boolean(uiKey && uiKey !== sectionKey) || Boolean(sectionUi(sectionKey).keepsCategory);
 }

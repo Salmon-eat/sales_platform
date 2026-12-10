@@ -1047,6 +1047,7 @@
     "add": "Compare",
     "added": "In comparison",
     "full": "You can compare up to {count} ads.",
+    "otherKind": "Only ads of the same category are compared: clear the comparison to start another.",
     "open": "Compare ({count})",
     "title": "Comparison",
     "clear": "Clear",

@@ -69,19 +69,34 @@ export function useFavorites() {
   return { ids, has: (id: number) => ids.includes(id), toggle };
 }
 
+/** One ad picked to compare and its category: only ads of one category are compared (cars with cars). */
+type ComparePick = { id: number; kind: string | null };
+
+/** Picks as stored; a list saved before the category was kept holds bare ids, whose kind is unknown. */
+function comparePicks(raw: string): ComparePick[] {
+  return parse<(ComparePick | number)[]>(raw, [])
+    .map((p) => (typeof p === "number" ? { id: p, kind: null } : p))
+    .filter((p) => Number.isInteger(p?.id));
+}
+
+/** Why an ad was not added: four are picked already, or the picked ones are of another category. */
+export type CompareRefusal = "full" | "otherKind" | null;
+
 /** Ads picked to compare side by side (cars), in the order they were picked. */
 export function useCompare() {
   const raw = useSyncExternalStore(subscribe, () => read(COMPARE), serverSnapshot);
-  const ids = useMemo(() => parse<number[]>(raw, []).filter(Number.isInteger), [raw]);
-  const toggle = useCallback((id: number): boolean => {
-    const current = parse<number[]>(read(COMPARE), []);
-    if (current.includes(id)) {
-      write(COMPARE, current.filter((x) => x !== id));
-      return true;
+  const ids = useMemo(() => comparePicks(raw).map((p) => p.id), [raw]);
+  /** puts the ad in, or takes it out when it is there already; `kind` is its category */
+  const toggle = useCallback((id: number, kind: string | null = null): CompareRefusal => {
+    const current = comparePicks(read(COMPARE));
+    if (current.some((p) => p.id === id)) {
+      write(COMPARE, current.filter((p) => p.id !== id));
+      return null;
     }
-    if (current.length >= COMPARE_LIMIT) return false;
-    write(COMPARE, [...current, id]);
-    return true;
+    if (current.length >= COMPARE_LIMIT) return "full";
+    if (kind && current.some((p) => p.kind && p.kind !== kind)) return "otherKind";
+    write(COMPARE, [...current, { id, kind }]);
+    return null;
   }, []);
   const clear = useCallback(() => write(COMPARE, []), []);
   return { ids, has: (id: number) => ids.includes(id), toggle, clear };

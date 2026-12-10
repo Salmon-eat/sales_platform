@@ -230,7 +230,7 @@ function TileCard({ listing, locale, note }: { listing: Card; locale: Locale; no
           <span>{ago(listing.published_at, locale)}</span>
         </p>
         {note && <p className="listing-note">{note}</p>}
-        {sectionUi(listing.section_key).compare && <CompareToggle id={listing.id} />}
+        {sectionUi(listing.section_key).compare && <CompareToggle id={listing.id} kind={listing.category.key} />}
       </div>
     </article>
   );

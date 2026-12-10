@@ -16,12 +16,17 @@ export type FormFieldView =
   | { param: string; look: "select"; label: string; options: { value: string; label: string }[]; value: string }
   | { param: "q"; look: "text"; label: string; hint: string; value: string }
   | { param: "location"; look: "place"; label: string; hint: string; place: LocationRef | null }
-  | { param: string; look: "from" | "upTo"; label: string; hint: string; value: string };
+  /** `other` is the range's far end set on the left ("from 5 000" when the form asks "up to"): kept */
+  | { param: string; look: "from" | "upTo"; label: string; hint: string; value: string; other: string };
 
 type Props = {
   fields: FormFieldView[];
-  /** the category's list the form searches; "clear" goes back to it bare */
+  /** the category's list the form searches */
   action: string;
+  /** the filters chosen on the left that the form has no field for: a search here keeps them */
+  keep: [string, string][];
+  /** "clear": the same page with nothing chosen */
+  clearHref: string;
   /** the "where" menu lists the places with ads of this section and category */
   placeScope?: PlaceScope;
   anyLabel: string;
@@ -33,7 +38,7 @@ type Props = {
  * A search of separate fields, the way car sites ask ("Make, Model, Fuel, Price up to…"). Submitting
  * opens the category's list with the same filters the left panel sets, so both stay in step.
  */
-export function HeadForm({ fields, action, placeScope, anyLabel, submit, clear }: Props) {
+export function HeadForm({ fields, action, keep, clearHref, placeScope, anyLabel, submit, clear }: Props) {
   const router = useRouter();
   const [values, setValues] = useState<Record<string, string>>(() =>
     Object.fromEntries(fields.flatMap((f) => (f.look === "place" ? [] : [[f.param, f.value]]))),
@@ -44,16 +49,20 @@ export function HeadForm({ fields, action, placeScope, anyLabel, submit, clear }
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
-    const params = new URLSearchParams();
+    const params = new URLSearchParams(keep);
     for (const field of fields) {
       if (field.look === "place") {
         if (place) params.set("location", place.slug); // the list page moves it into the path
         continue;
       }
-      const value = values[field.param]?.trim();
-      if (!value) continue;
-      // the list's range form: "2018-" from 2018, "-25000" up to 25 000
-      params.set(field.param, field.look === "from" ? `${value}-` : field.look === "upTo" ? `-${value}` : value);
+      const value = values[field.param]?.trim() ?? "";
+      if (field.look === "from" || field.look === "upTo") {
+        // the list's range form: "2018-" from 2018, "-25000" up to 25 000, "5000-25000" both
+        const [lo, hi] = field.look === "from" ? [value, field.other] : [field.other, value];
+        if (lo || hi) params.set(field.param, `${lo}-${hi}`);
+        continue;
+      }
+      if (value) params.set(field.param, value);
     }
     const query = params.toString().replace(/%2C/g, ",");
     router.push(query ? `${action}?${query}` : action);
@@ -90,7 +99,7 @@ export function HeadForm({ fields, action, placeScope, anyLabel, submit, clear }
         <button type="submit" className="btn btn--primary">
           {submit}
         </button>
-        <Link href={action} className="btn head-form__clear">
+        <Link href={clearHref} className="btn head-form__clear">
           {clear}
         </Link>
       </div>

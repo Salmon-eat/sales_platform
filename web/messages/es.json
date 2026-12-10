@@ -1047,6 +1047,7 @@
     "add": "Comparar",
     "added": "En comparación",
     "full": "Puedes comparar hasta {count} anuncios.",
+    "otherKind": "Solo se comparan anuncios de la misma categoría: vacía la comparación para empezar otra.",
     "open": "Comparar ({count})",
     "title": "Comparación",
     "clear": "Vaciar",

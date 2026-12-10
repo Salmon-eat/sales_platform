@@ -34,3 +34,16 @@ async def test_no_more_than_four(api, login, make):
 def test_only_plain_ids_in_range_are_read():
     assert parse_ids("12, 7,31,7,²,٣,99999999999,-1,0", 10) == [12, 7, 31]
     assert parse_ids("1,2,3,4,5", 4) == [1, 2, 3, 4]
+
+
+async def test_only_ads_of_the_first_ones_category(api, db, login, make):
+    owner = await login.user()
+    car = await make.listing(owner)
+    other_kind = await make.profession()
+    van = await make.listing(owner)
+    van.category_id, van.section_id = other_kind.id, other_kind.section_id
+    await db.flush()
+    second_car = await make.listing(owner)
+
+    got = (await api.get(f"/v1/listings/compare?ids={car.id},{van.id},{second_car.id}")).json()
+    assert [item["card"]["id"] for item in got] == [car.id, second_car.id]

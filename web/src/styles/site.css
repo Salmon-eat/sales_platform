@@ -5295,6 +5295,12 @@ button.contact-channel {
   font-size: 12.5px;
   font-weight: 600;
 }
+.filters-clear--foot {
+  display: block;
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+  text-align: center;
+}
 .filter-block {
   border-top: 1px solid var(--line);
 }
