@@ -23,10 +23,11 @@ async def test_a_split_kind_brings_the_counts_of_its_kinds(api, db, make):
     await db.commit()
     section_key = (await db.get(Section, section_id)).key
 
-    found = (await api.get(f"/v1/listings?lang=es&section={section_key}")).json()["categories"]
+    page = (await api.get(f"/v1/listings?lang=es&section={section_key}")).json()
+    counts = page["category_counts"]
+    assert (counts["test-rooms"], counts["test-single"], counts["test-shared"]) == (3, 2, 0)
+    assert counts[plain.slug["es"]] == 1
 
-    by_key = {c["key"]: c for c in found}
-    assert by_key["test-rooms"]["count"] == 3
-    inside = [(c["key"], c["count"]) for c in by_key["test-rooms"]["children"]]
-    assert inside == [("test-single", 2), ("test-shared", 0)]
-    assert by_key[plain.slug["es"]]["children"] == []
+    # a chosen kind's page still counts every kind of the section
+    chosen = (await api.get(f"/v1/listings?lang=es&section={section_key}&category=test-single")).json()
+    assert chosen["category_counts"] == counts

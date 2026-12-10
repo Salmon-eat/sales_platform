@@ -138,7 +138,9 @@ async def _selected_place(session: AsyncSession, loc: Location, lang: str) -> Se
 
 async def _category_facets(
     session: AsyncSession, section_id: int | None, selected: Category | None, facets: FacetResult, lang: str
-) -> list[CategoryFacet]:
+) -> tuple[list[CategoryFacet], dict[str, int]]:
+    """The kinds the filters offer (the sectors; a chosen sector's professions; a profession's siblings),
+    and the count of every kind of the section by its Spanish slug."""
     counts = {int(b.value): b.count for b in facets.categories}
     stmt = select(Category).where(Category.is_enabled)
     if section_id:
@@ -157,20 +159,18 @@ async def _category_facets(
         shown = children.get(selected.id, []) or [selected]  # professions of the sector
     else:
         shown = children.get(selected.parent_id, [])  # sibling professions
-    def facet(c: Category, nested: list[CategoryFacet] | None = None) -> CategoryFacet:
-        return CategoryFacet(
+    facets_shown = [
+        CategoryFacet(
             id=c.id,
             slug=c.slug[lang],
             key=c.slug["es"],
             name=tr(c.name, lang),
             count=total(c),
             selected=selected is not None and c.id == selected.id,
-            children=nested or [],
         )
-
-    return [
-        facet(c, [facet(ch) for ch in children.get(c.id, [])] if selected is None else None) for c in shown
+        for c in shown
     ]
+    return facets_shown, {c.slug["es"]: total(c) for c in categories}
 
 
 async def _place_facets(
@@ -423,6 +423,7 @@ async def search_listings(
         category_keys = {d.key for d in definitions if d.category_id is not None}
         relaxations = await _relaxations(session, backend, query, location, category_keys)
 
+    categories, category_counts = await _category_facets(session, query.section_id, category, facets, lang)
     return SearchResponse(
         items=cards,
         total=page.total,
@@ -433,7 +434,8 @@ async def search_listings(
         sort=filters.effective_sort,
         category=_selected_category(category, lang, parent) if category else None,
         location=await _selected_place(session, location, lang) if location else None,
-        categories=await _category_facets(session, query.section_id, category, facets, lang),
+        categories=categories,
+        category_counts=category_counts if query.section_id else {},
         places=await _place_facets(session, facets, location, lang),
         spain_wide=facets.spain_wide,
         facets=_facet_groups(facets, definitions, lang, filters.ranges),

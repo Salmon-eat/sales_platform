@@ -197,8 +197,6 @@ export type CategoryFacet = {
   name: string;
   count: number;
   selected: boolean;
-  /** on a section's page: the kinds of a kind split further (rooms: single, shared), with their counts */
-  children?: CategoryFacet[];
 };
 export type PlaceFacet = { slug: string; name: string; count: number; selected: boolean };
 export type SelectedCategory = {
@@ -233,6 +231,9 @@ export type SearchResponse = {
   category: SelectedCategory | null;
   location: SelectedPlace | null;
   categories: CategoryFacet[];
+  /** every kind of the section by its Spanish slug, counted on any of its pages (may be missing from an
+   * older API) */
+  category_counts?: Record<string, number>;
   places: PlaceFacet[];
   spain_wide: number;
   facets: FacetGroup[];

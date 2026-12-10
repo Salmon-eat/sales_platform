@@ -33,9 +33,6 @@ class CategoryFacet(BaseModel):
     name: str
     count: int
     selected: bool
-    # a section's page lists its kinds; a kind split further (rooms: single, shared) brings its own
-    # kinds' counts, so the page can show every leaf without a search per kind
-    children: list["CategoryFacet"] = []
 
 
 class PlaceFacet(BaseModel):
@@ -125,6 +122,10 @@ class SearchResponse(BaseModel):
     category: SelectedCategory | None
     location: SelectedPlace | None
     categories: list[CategoryFacet]
+    # every kind of the section by its Spanish slug, a kind's count including its own kinds, counted as
+    # the categories above (without the category filter): a page that shows all its kinds (real estate's
+    # 36) counts each of them on any of its pages, without a search per kind
+    category_counts: dict[str, int] = {}
     places: list[PlaceFacet]
     spain_wide: int
     facets: list[FacetGroup]

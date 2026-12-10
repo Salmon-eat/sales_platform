@@ -47,9 +47,9 @@ export async function KindTiles({ uiKey, categories, level, data, pairs, state, 
   if (!extras) return null;
   const t = await getTranslations("search");
   const tPage = await getTranslations(`banners.${uiKey}` as "banners.conductores");
-  // the offers of each kind, by its Spanish slug; on a section's page a kind split further brings its own
-  // kinds' counts (rooms: single, shared)
-  const counts = new Map(data.categories.flatMap((c) => [[c.key, c.count] as const, ...(c.children ?? []).map((k) => [k.key, k.count] as const)]));
+  // the offers of each kind, by its Spanish slug: every kind of the section, and those the filters show on
+  // top (a Spanish slug can name both a sector and a profession; the shown ones are the ones meant here)
+  const counts = new Map([...Object.entries(data.category_counts ?? {}), ...data.categories.map((c) => [c.key, c.count] as const)]);
   // the drivers' page counts each speciality; a section's row of kinds counts only with the short cards
   const counted = level === "profession" || Boolean(quickTiles);
   const countOf = (key: string) => (counted ? (counts.get(key) ?? 0) : undefined);
@@ -72,7 +72,10 @@ export async function KindTiles({ uiKey, categories, level, data, pairs, state, 
   const named = (c: CategoryNode) => ({ key: esSlug(c), slug: c.slug, name: c.name });
   type Kind = { node: CategoryNode; parent: CategoryNode | null };
   const kindHref = ({ node, parent }: Kind) =>
-    link(parent ? { sector: named(parent), profession: named(node) } : level === "sector" ? { sector: named(node) } : { profession: named(node) }, pairs);
+    link(
+      parent ? { sector: named(parent), profession: named(node) } : level === "sector" ? { sector: named(node), profession: null } : { profession: named(node) },
+      pairs,
+    );
   const kindOn = ({ node, parent }: Kind) =>
     (parent || level === "profession" ? state.profession : state.sector)?.key === esSlug(node);
   const kindsByKey = new Map<string, Kind>(
