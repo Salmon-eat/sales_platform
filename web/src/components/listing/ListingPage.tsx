@@ -6,6 +6,7 @@ import { getTranslations } from "next-intl/server";
 
 import { TrackListingView } from "@/components/Analytics";
 import { ApplicationForm } from "@/components/apply/ApplicationForm";
+import { AdRow } from "@/components/home/AdRow";
 import { ListingCard } from "@/components/home/ListingCard";
 import { PhotoGallery } from "@/components/listing/PhotoGallery";
 import { QuickApply } from "@/components/listing/QuickApply";
@@ -21,7 +22,7 @@ import { ApiError, getListingDetail } from "@/lib/api";
 import { getApplicationOptions } from "@/lib/application-options";
 import { listingJsonLd } from "@/lib/listing-jsonld";
 import { formatEuro, formatPerMetre } from "@/lib/listing-format";
-import { sellerKind } from "@/lib/sections";
+import { isJobsSection, sellerKind } from "@/lib/sections";
 import { localizedPath, loginPath, prefixed, sellerPath } from "@/lib/routes";
 import { absoluteUrl, apiAlternates, jsonLd, localePathMeta } from "@/lib/seo";
 import type { ListingDetail, ResolveOut } from "@/lib/types";
@@ -81,6 +82,7 @@ export async function ListingPage({ locale, resolved }: { locale: Locale; resolv
   // nothing to reach: the side box explains it, so there is no button that jumps to it
   const reachable = applies || listing.contact_ways.length > 0;
   const seller = sellerKind(listing);
+  const jobs = isJobsSection(listing.section_key);
   const account = await getAccount();
   // for a vacancy: the CV in the account, so answering is one press
   const resume = applies && account ? await getResume(locale) : null;
@@ -295,12 +297,11 @@ export async function ListingPage({ locale, resolved }: { locale: Locale; resolv
 
       {listing.similar.length > 0 && (
         <section className="container similar">
-          <h2>{t("similar")}</h2>
+          {/* the same cards as the section's own list: a vacancy card only for vacancies */}
+          <h2>{t(jobs ? "similar" : "similarAds")}</h2>
           <ul className="listing-grid">
             {listing.similar.map((s) => (
-              <li key={s.id}>
-                <ListingCard listing={s} locale={locale} />
-              </li>
+              <li key={s.id}>{jobs ? <ListingCard listing={s} locale={locale} /> : <AdRow listing={s} locale={locale} />}</li>
             ))}
           </ul>
         </section>
