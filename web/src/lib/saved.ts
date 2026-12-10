@@ -70,13 +70,14 @@ export function useFavorites() {
 }
 
 /** One ad picked to compare and its category: only ads of one category are compared (cars with cars). */
-type ComparePick = { id: number; kind: string | null };
+type ComparePick = { id: number; kind: string };
 
-/** Picks as stored; a list saved before the category was kept holds bare ids, whose kind is unknown. */
+/** Picks as stored. A list saved before the category was kept holds bare ids of unknown kinds, which
+ * could mix a car with a motorbike: such a list starts afresh. */
 function comparePicks(raw: string): ComparePick[] {
-  return parse<(ComparePick | number)[]>(raw, [])
-    .map((p) => (typeof p === "number" ? { id: p, kind: null } : p))
-    .filter((p) => Number.isInteger(p?.id));
+  const stored = parse<(ComparePick | number)[]>(raw, []);
+  if (stored.some((p) => typeof p === "number")) return [];
+  return (stored as ComparePick[]).filter((p) => Number.isInteger(p?.id));
 }
 
 /** Why an ad was not added: four are picked already, or the picked ones are of another category. */
@@ -87,14 +88,14 @@ export function useCompare() {
   const raw = useSyncExternalStore(subscribe, () => read(COMPARE), serverSnapshot);
   const ids = useMemo(() => comparePicks(raw).map((p) => p.id), [raw]);
   /** puts the ad in, or takes it out when it is there already; `kind` is its category */
-  const toggle = useCallback((id: number, kind: string | null = null): CompareRefusal => {
+  const toggle = useCallback((id: number, kind = ""): CompareRefusal => {
     const current = comparePicks(read(COMPARE));
     if (current.some((p) => p.id === id)) {
       write(COMPARE, current.filter((p) => p.id !== id));
       return null;
     }
     if (current.length >= COMPARE_LIMIT) return "full";
-    if (kind && current.some((p) => p.kind && p.kind !== kind)) return "otherKind";
+    if (current.some((p) => p.kind !== kind)) return "otherKind";
     write(COMPARE, [...current, { id, kind }]);
     return null;
   }, []);

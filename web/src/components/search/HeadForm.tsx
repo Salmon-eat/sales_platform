@@ -58,7 +58,9 @@ export function HeadForm({ fields, action, keep, clearHref, placeScope, anyLabel
       const value = values[field.param]?.trim() ?? "";
       if (field.look === "from" || field.look === "upTo") {
         // the list's range form: "2018-" from 2018, "-25000" up to 25 000, "5000-25000" both
-        const [lo, hi] = field.look === "from" ? [value, field.other] : [field.other, value];
+        // the end typed here wins: "up to 4 000" with "from 5 000" on the left drops the "from"
+        const other = value && field.other && (field.look === "from" ? +field.other < +value : +field.other > +value) ? "" : field.other;
+        const [lo, hi] = field.look === "from" ? [value, other] : [other, value];
         if (lo || hi) params.set(field.param, `${lo}-${hi}`);
         continue;
       }
@@ -99,7 +101,15 @@ export function HeadForm({ fields, action, keep, clearHref, placeScope, anyLabel
         <button type="submit" className="btn btn--primary">
           {submit}
         </button>
-        <Link href={clearHref} className="btn head-form__clear">
+        <Link
+          href={clearHref}
+          className="btn head-form__clear"
+          // also when the page is already bare (the URL does not change): what was typed but not sent goes
+          onClick={() => {
+            setValues(Object.fromEntries(fields.flatMap((f) => (f.look === "place" ? [] : [[f.param, ""]]))));
+            setPlace(null);
+          }}
+        >
           {clear}
         </Link>
       </div>
