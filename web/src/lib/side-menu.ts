@@ -1,6 +1,7 @@
 import type { Locale } from "@/i18n/routing";
 import { prefixed } from "@/lib/routes";
-import { categoryPageKey, offeredKinds, sectionUi } from "@/lib/sections";
+import type { FamilyKey } from "@/lib/message-keys";
+import { categoryPageKey, type Families, offeredKinds, sectionUi } from "@/lib/sections";
 import { categoryKey } from "@/lib/taxonomy";
 import type { Taxonomy } from "@/lib/types";
 
@@ -13,9 +14,6 @@ export type MenuSection = { key: string; href: string; label: string; groups: Me
 type Section = Taxonomy["sections"][number];
 type Category = Section["categories"][number];
 
-/** Families of kinds by Spanish slug, in their order (SECTION_UI.menuGroups). */
-export type Families = { key: string; kinds: string[] }[];
-
 /**
  * Items under their families, in the families' order; items no family names follow at the end without a
  * title, so a kind added to the taxonomy is never lost. Without families: one plain list.
@@ -23,7 +21,7 @@ export type Families = { key: string; kinds: string[] }[];
 export function byFamily<T>(
   items: Map<string, T>,
   families: Families | undefined,
-  familyTitle: (key: string) => string,
+  familyTitle: (key: FamilyKey) => string,
 ): { key: string; title: string | null; links: T[] }[] {
   if (!families) return items.size ? [{ key: "all", title: null, links: [...items.values()] }] : [];
   const placed = new Set<string>();
@@ -41,7 +39,7 @@ export function byFamily<T>(
 }
 
 /** The kinds a section opens into in the phone side menu, under its families when it has them (jobs). */
-export function menuGroups(section: Section, locale: Locale, familyTitle: (key: string) => string): MenuGroup[] {
+export function menuGroups(section: Section, locale: Locale, familyTitle: (key: FamilyKey) => string): MenuGroup[] {
   const links = new Map(
     offeredKinds(section.categories).map((c) => [categoryKey(c), { href: prefixed(locale, `${section.slug}/${c.slug}`), label: c.name }]),
   );
@@ -50,7 +48,7 @@ export function menuGroups(section: Section, locale: Locale, familyTitle: (key: 
 
 /** A menu entry that is one category of a section (the advisers, the drivers): it opens into the kinds
  * inside that category, under the category page's families when it has them (the drivers' groups). */
-export function categoryMenuGroups(section: Section, category: Category, locale: Locale, familyTitle: (key: string) => string): MenuGroup[] {
+export function categoryMenuGroups(section: Section, category: Category, locale: Locale, familyTitle: (key: FamilyKey) => string): MenuGroup[] {
   const links = new Map(
     offeredKinds(category.children).map((c) => [
       categoryKey(c),

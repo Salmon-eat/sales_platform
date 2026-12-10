@@ -1,5 +1,7 @@
 import { BriefcaseBusiness, Car, House, type LucideIcon, Scale, Truck, Wrench } from "lucide-react";
 
+import type { TickKey } from "@/lib/message-keys";
+
 /**
  * Sections that open with a photo banner on their list pages. A section is added here with its icon and
  * its two photos (/banners/<key>-wide-<w>.webp for wide screens, /banners/<key>-phone-<w>.webp for
@@ -11,7 +13,7 @@ export type SectionBanner = {
   kinds?: string[];
   /** or plain promises instead of categories: message keys banners.<key>.ticks.<tick>, each with its own
    * icon (a lucide name) or the check mark */
-  ticks?: { key: string; icon?: string }[];
+  ticks?: { key: TickKey; icon?: string }[];
   /** the photos' name when another page already uses them; else the key */
   photo?: string;
   /** the tall head of the drivers' page: a bigger photo and title, the search panel set into its lower edge */

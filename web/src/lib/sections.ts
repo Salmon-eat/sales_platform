@@ -1,3 +1,5 @@
+import type { FamilyKey, QuickKey } from "./message-keys";
+
 /** The jobs section is the one that differs from the rest of the board: a salary instead of a price, job
  * cards with "apply", professions instead of categories, filters for housing, experience and contract.
  * Everything that has to know asks here (the API has the same rule in SectionRules). */
@@ -43,7 +45,7 @@ export type SectionUi = {
   quickTiles?: QuickTile[];
   /** the phone side menu groups the section's categories into these families (Spanish slugs; names in
    * messages menu.groups.<key>); categories no family names follow at the end */
-  menuGroups?: { key: string; kinds: string[] }[];
+  menuGroups?: Families;
   /** the search panel under the section's banner: its drop-downs after "what" and "where" */
   headSearch?: { selects: HeadSelect[] };
   /** or, in its place, a form of separate fields that searches one category ("Make, Model, Fuel…") */
@@ -76,7 +78,11 @@ export type SectionUi = {
   rail?: SectionRail;
 };
 
-export type QuickTile = { key: string; icon: string } & ({ kind: string } | { choice: FilterChoice });
+/** Families of kinds by Spanish slug, in their order; the names in messages menu.groups.<key>. */
+export type Families = { key: FamilyKey; kinds: string[] }[];
+
+/** A short card: it opens a kind (its Spanish slug) or switches a filter on. */
+export type QuickTile = { key: QuickKey; icon: string } & ({ type: "kind"; kind: string } | { type: "filter"; choice: FilterChoice });
 
 export type SectionRail =
   | { pitch: "agency"; services: { key: string; icon: string }[] }
@@ -342,18 +348,18 @@ export const SECTION_UI: Record<string, SectionUi> = {
     ],
     kindTiles: [],
     quickTiles: [
-      { key: "pisos", kind: "pisos", icon: "building-2" },
-      { key: "casas", kind: "casas", icon: "house" },
-      { key: "chalets", kind: "chalets", icon: "tree-palm" },
-      { key: "aticos", kind: "aticos", icon: "sun" },
-      { key: "habitaciones", kind: "habitaciones", icon: "bed-double" },
-      { key: "obraNueva", choice: ["a.new_build", "1"], icon: "hard-hat" },
-      { key: "locales", kind: "locales", icon: "store" },
-      { key: "oficinas", kind: "oficinas", icon: "briefcase" },
-      { key: "navesLogisticas", kind: "naves-logisticas", icon: "container" },
-      { key: "parkingCamiones", kind: "aparcamientos-camiones", icon: "truck" },
-      { key: "terrenos", kind: "terrenos", icon: "land-plot" },
-      { key: "traspasos", choice: ["a.operation", "transfer"], icon: "handshake" },
+      { type: "kind", key: "pisos", kind: "pisos", icon: "building-2" },
+      { type: "kind", key: "casas", kind: "casas", icon: "house" },
+      { type: "kind", key: "chalets", kind: "chalets", icon: "tree-palm" },
+      { type: "kind", key: "aticos", kind: "aticos", icon: "sun" },
+      { type: "kind", key: "habitaciones", kind: "habitaciones", icon: "bed-double" },
+      { type: "filter", key: "obraNueva", choice: ["a.new_build", "1"], icon: "hard-hat" },
+      { type: "kind", key: "locales", kind: "locales", icon: "store" },
+      { type: "kind", key: "oficinas", kind: "oficinas", icon: "briefcase" },
+      { type: "kind", key: "navesLogisticas", kind: "naves-logisticas", icon: "container" },
+      { type: "kind", key: "parkingCamiones", kind: "aparcamientos-camiones", icon: "truck" },
+      { type: "kind", key: "terrenos", kind: "terrenos", icon: "land-plot" },
+      { type: "filter", key: "traspasos", choice: ["a.operation", "transfer"], icon: "handshake" },
     ],
     menuGroups: [
       {

@@ -80,7 +80,7 @@ test("chosen kinds lead, the rest follow, and the section's filters close the ro
 test("the drivers' specialities show photos, counts and their families", () => {
   const state: ListState = { section: named("empleo"), sector: named("conductores"), profession: named("p1"), feature: null, location: null };
   const model = build({
-    ui: { kindTiles: [], tileKinds: ["p1"], tilePhotos: { dir: "conductores", all: true, kinds: ["p1"] }, menuGroups: [{ key: "g1", kinds: ["p1", "p2"] }] },
+    ui: { kindTiles: [], tileKinds: ["p1"], tilePhotos: { dir: "conductores", all: true, kinds: ["p1"] }, menuGroups: [{ key: "transport", kinds: ["p1", "p2"] }] },
     categories: [kind("p1"), kind("p2")],
     level: "profession",
     state,
@@ -98,8 +98,8 @@ test("the drivers' specialities show photos, counts and their families", () => {
     total: 2,
     groups: [
       {
-        key: "g1",
-        title: "family:g1",
+        key: "transport",
+        title: "family:transport",
         kinds: [
           { key: "p1", href: p1.href, name: "P1", icon: null, count: 3, on: true, inside: false },
           { key: "p2", href: p2.href, name: "P2", icon: null, count: 0, on: false, inside: false },
@@ -111,7 +111,7 @@ test("the drivers' specialities show photos, counts and their families", () => {
 
 test("the counts the filters show win over the section's counts", () => {
   const model = build({
-    ui: { kindTiles: [], quickTiles: [{ key: "q", kind: "a", icon: "x" }] },
+    ui: { kindTiles: [], quickTiles: [{ type: "kind", key: "pisos", kind: "a", icon: "x" }] },
     categories: [kind("a")],
     data: response({ category_counts: { a: 10 }, categories: [{ id: 1, slug: "a-loc", key: "a", name: "A", count: 2, selected: false }] }),
   });
@@ -121,12 +121,12 @@ test("the counts the filters show win over the section's counts", () => {
 const estate: SectionUi = {
   kindTiles: [],
   quickTiles: [
-    { key: "rooms", kind: "habitaciones", icon: "bed" },
-    { key: "newBuild", choice: ["a.new_build", "1"], icon: "hat" },
-    { key: "single", kind: "individual", icon: "one" },
-    { key: "gone", kind: "missing", icon: "none" },
+    { type: "kind", key: "habitaciones", kind: "habitaciones", icon: "bed" },
+    { type: "filter", key: "obraNueva", choice: ["a.new_build", "1"], icon: "hat" },
+    { type: "kind", key: "casas", kind: "individual", icon: "one" },
+    { type: "kind", key: "pisos", kind: "missing", icon: "none" },
   ],
-  menuGroups: [{ key: "rooms", kinds: ["habitaciones"] }],
+  menuGroups: [{ key: "estateRooms", kinds: ["habitaciones"] }],
 };
 const rooms = kind("habitaciones", { children: [kind("individual"), kind("retired", { open_for_posts: false })] });
 
@@ -141,9 +141,9 @@ test("real estate's short cards: their own words, a kind inside a split kind, a 
     model.tiles.map((t) => [t.key, t.label, t.count]),
     [
       ["all", "ALL", undefined],
-      ["rooms", "quick:rooms", 5],
-      ["a.new_build:1", "quick:newBuild", 7],
-      ["single", "quick:single", 2],
+      ["habitaciones", "quick:habitaciones", 5],
+      ["a.new_build:1", "quick:obraNueva", 7],
+      ["casas", "quick:casas", 2],
     ],
   );
   // the kind inside rooms links under rooms

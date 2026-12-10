@@ -30,15 +30,16 @@ type Props = {
  */
 export async function KindTiles({ uiKey, ...input }: Props) {
   const t = await getTranslations("search");
-  const tPage = await getTranslations(`banners.${uiKey}` as "banners.conductores");
+  // the page's words: the keys its configuration names are checked against the messages (lib/message-keys)
+  const tPage = await getTranslations(`banners.${uiKey}` as "banners.inmobiliaria");
   const tMenu = await getTranslations("menu");
   const model = buildKindTiles({
     ...input,
     ui: sectionUi(uiKey),
     labels: {
       all: t("allKinds"),
-      quick: (key) => tPage(`quick.${key}` as "all"),
-      family: (key) => tMenu(`groups.${key}` as "groups.transport"),
+      quick: (key) => tPage(`quick.${key}`),
+      family: (key) => tMenu(`groups.${key}`),
       facetValue: (group, value, label) => facetValueLabel(group, value, label, t),
     },
   });

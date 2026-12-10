@@ -1,5 +1,6 @@
 import { type Linker, type ListState, makeFacetLinks } from "@/lib/list-url";
 import type { Pairs } from "@/lib/search-url";
+import type { FamilyKey, QuickKey } from "@/lib/message-keys";
 import { offeredKinds, type SectionUi } from "@/lib/sections";
 import { byFamily } from "@/lib/side-menu";
 import { categoryKey } from "@/lib/taxonomy";
@@ -41,9 +42,9 @@ export type KindTilesModel = {
 export type KindTilesLabels = {
   all: string;
   /** a short card's words (SECTION_UI.quickTiles) */
-  quick: (key: string) => string;
+  quick: (key: QuickKey) => string;
   /** a family's heading (SECTION_UI.menuGroups) */
-  family: (key: string) => string;
+  family: (key: FamilyKey) => string;
   /** a filter value as a person reads it */
   facetValue: (group: FacetGroup, value: string, label: string | null) => string;
 };
@@ -126,7 +127,7 @@ export function buildKindTiles({ ui, categories, level, data, pairs, state, link
   if (quickTiles) {
     kinds = quickTiles.flatMap((q) => {
       const label = labels.quick(q.key);
-      if ("choice" in q) return filterTile(q.choice[0], q.choice[1], q.icon, label);
+      if (q.type === "filter") return filterTile(q.choice[0], q.choice[1], q.icon, label);
       const kind = kindsByKey.get(q.kind);
       return kind ? [{ ...kindTile(kind, label, q.icon), key: q.key }] : [];
     });
@@ -138,7 +139,7 @@ export function buildKindTiles({ ui, categories, level, data, pairs, state, link
 
   const chosen = level === "sector" ? state.sector : state.profession;
   // "all" also lets go of a filter a tile chose (new builds), or it would lead back to the same page
-  const tileChoices = [...extras.map((e) => e.choice), ...(quickTiles ?? []).flatMap((q) => ("choice" in q ? [q.choice] : []))];
+  const tileChoices = [...extras.map((e) => e.choice), ...(quickTiles ?? []).flatMap((q) => (q.type === "filter" ? [q.choice] : []))];
   const allPairs = pairs.filter(([k, v]) => !tileChoices.some(([ck, cv]) => ck === k && cv === v));
   const all: Tile = {
     key: "all",
