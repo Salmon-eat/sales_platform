@@ -58,7 +58,7 @@ ADS = [
         "Квартира 2 кімнати біля метро, продаж",
         "Світла квартира після ремонту, кухня з технікою, балкон. Пʼять хвилин до метро. "
         "Є гараж у будинку.",
-        165000, "negotiable", {"operation": "sale", "rooms": "2", "furnished": True, "empadronamiento": True},
+        165000, "negotiable", {"operation": "sale", "rooms": "2", "furnishing": "furnished", "empadronamiento": True},
     ),
     (
         "motos", "motor",
