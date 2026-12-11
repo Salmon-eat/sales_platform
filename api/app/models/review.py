@@ -46,11 +46,12 @@ class SellerReview(TimestampMixin, Base):
 
 
 def well_rated_sellers() -> Select[tuple[int]]:
-    """The sellers the "rated 4+" filter keeps: the average of their visible reviews, as their page shows it
-    (services.reviews.ratings_of), is WELL_RATED or more. A seller nobody has reviewed is not among them."""
+    """The sellers the "rated 4+" filter keeps: the average of their visible reviews (services.reviews.
+    ratings_of), to one decimal as pages show it (3.95 reads 4.0), is WELL_RATED or more. A seller
+    nobody has reviewed is not among them."""
     return (
         select(SellerReview.seller_id)
         .where(SellerReview.is_hidden.is_(False))
         .group_by(SellerReview.seller_id)
-        .having(func.avg(SellerReview.rating) >= WELL_RATED)
+        .having(func.round(func.avg(SellerReview.rating), 1) >= WELL_RATED)
     )

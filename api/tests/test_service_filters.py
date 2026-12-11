@@ -31,8 +31,8 @@ async def _services_category(db) -> Category:
 
 async def test_rated_and_urgent_find_their_ads_and_count_them(api, db, make, login):
     category = await _services_category(db)
-    good, poor, unrated, hidden_only = [await login.user() for _ in range(4)]
-    authors = [await login.user() for _ in range(3)]
+    good, poor, unrated, hidden_only, almost = [await login.user() for _ in range(5)]
+    authors = [await login.user() for _ in range(20)]
     db.add_all(
         [
             # 5 and 3: an average of 4 is enough
@@ -41,6 +41,11 @@ async def test_rated_and_urgent_find_their_ads_and_count_them(api, db, make, log
             SellerReview(seller_id=poor.id, author_id=authors[0].id, rating=3),
             # a review the team took down does not count
             SellerReview(seller_id=hidden_only.id, author_id=authors[2].id, rating=5, is_hidden=True),
+            # 19 fours and a three: 3.95, which the seller's page shows as 4.0
+            *(
+                SellerReview(seller_id=almost.id, author_id=a.id, rating=4 if i else 3)
+                for i, a in enumerate(authors)
+            ),
         ]
     )
     ads = {}
@@ -49,6 +54,7 @@ async def test_rated_and_urgent_find_their_ads_and_count_them(api, db, make, log
         ("poor", poor, True),
         ("unrated", unrated, True),
         ("hidden", hidden_only, False),
+        ("almost", almost, False),
     ]:
         ad = await make.listing(owner, is_urgent=urgent)
         ad.section_id, ad.category_id = category.section_id, category.id
@@ -63,9 +69,9 @@ async def test_rated_and_urgent_find_their_ads_and_count_them(api, db, make, log
         return {ads[item["id"]] for item in page["items"] if item["id"] in ads}, switches
 
     everything, counts = await found("")
-    assert everything == {"good", "poor", "unrated", "hidden"}
-    assert counts == {"rated": 1, "urgent": 2}
-    assert (await found("rated=1"))[0] == {"good"}
+    assert everything == {"good", "poor", "unrated", "hidden", "almost"}
+    assert counts == {"rated": 2, "urgent": 2}
+    assert (await found("rated=1"))[0] == {"good", "almost"}
     assert (await found("urgent=1"))[0] == {"poor", "unrated"}
     # a switch's own count ignores itself, the other one narrows it
     assert (await found("rated=1&urgent=1"))[1] == {"rated": 0, "urgent": 0}

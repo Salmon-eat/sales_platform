@@ -97,6 +97,19 @@ def _merge_immigration(bind: sa.Connection, kinds: dict[str, int]) -> None:
         for table in ("applications", "employer_requests", "synonym_proposals"):
             moved = f"UPDATE {table} SET category_id = :target WHERE category_id = :old"
             bind.execute(sa.text(moved), params)
+        # a firm's profile lists its kinds: the old one becomes Extranjería, once
+        bind.execute(
+            sa.text("""
+                UPDATE companies
+                SET category_ids = ARRAY(
+                    SELECT DISTINCT unnest(
+                        array_replace(category_ids, CAST(:old AS integer), CAST(:target AS integer))
+                    )
+                )
+                WHERE CAST(:old AS integer) = ANY(category_ids)
+            """),
+            params,
+        )
         # an old address of the kind opens Extranjería (the resolver follows slug_history)
         bind.execute(
             sa.text("""
