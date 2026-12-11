@@ -5432,7 +5432,8 @@ button.contact-channel {
   grid-template-areas:
     "head head"
     "place facts"
-    "price chips";
+    "price chips"
+    "meta meta";
   align-items: center;
   gap: 8px 14px;
   min-width: 0;
@@ -5516,6 +5517,15 @@ button.contact-channel {
 .ad-row--facts .listing-note {
   grid-column: 1 / -1;
 }
+/* who posted it and when, under the price; clear of the arrow in the corner */
+.ad-row--facts .ad-row__meta {
+  grid-area: meta;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0 46px 0 0;
+  font-size: 13px;
+}
 .ad-row__go {
   position: absolute;
   z-index: 2;
@@ -5539,7 +5549,7 @@ button.contact-channel {
   }
   .ad-row__body {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "head" "place" "facts" "price" "chips";
+    grid-template-areas: "head" "place" "facts" "price" "chips" "meta";
     gap: 6px;
   }
   .ad-facts,

@@ -62,6 +62,8 @@ export type SectionUi = {
   /** facts a card shows with an icon ("2 hab.", "75 m²") instead of as tags; the words are in messages
    * listing.facts.<key>, or the tag's own words when there is no such message ("Diésel", "2019") */
   cardFacts?: { key: string; icon: string }[];
+  /** how many other features a card with facts shows as chips under the price (3 unless said) */
+  cardChips?: number;
   /** "tile": the ads stand in a grid of upright cards (photo on top), the way car sites show them */
   cardLook?: "tile";
   /** the cards can be picked and compared side by side in a table (cars) */
@@ -402,11 +404,15 @@ export const SECTION_UI: Record<string, SectionUi> = {
       { key: "more", icon: "layout-grid" },
     ],
     sorts: ["new", "old", "price_asc", "price_desc", "area_desc", "area_asc"],
+    // the client's spec (2026-12-10): a home's card names its main features, its price per m², where and
+    // when; the other features wait on the ad's page
     cardFacts: [
+      { key: "area", icon: "ruler" },
       { key: "rooms", icon: "bed-double" },
       { key: "bathrooms", icon: "bath" },
-      { key: "area", icon: "ruler" },
+      { key: "floor", icon: "layers" },
     ],
+    cardChips: 0,
     cardHides: ["operation"],
     rail: {
       pitch: "agency",

@@ -9,6 +9,7 @@ import { SellerWord } from "@/components/home/SellerWord";
 import { CompareToggle } from "@/components/saved/CompareToggle";
 import { FavoriteButton } from "@/components/saved/FavoriteButton";
 import type { Locale } from "@/i18n/routing";
+import { cardFacts } from "@/lib/card-facts";
 import { iconByName } from "@/lib/category-icons";
 import { ago } from "@/lib/listing-format";
 import { sectionUi } from "@/lib/sections";
@@ -91,29 +92,17 @@ function PlainRow({ listing, locale, note }: { listing: Card; locale: Locale; no
   );
 }
 
-/** on a home's card the chips under the facts: a few, like the client's page */
-const MAX_CHIPS = 3;
-
 /**
  * The facts a section's card shows with icons (SECTION_UI.cardFacts), in their words: a message
- * listing.facts.<key> when there is one ("2 hab."), else the tag's own words ("Diésel", "2019"). The
- * other tags, minus the ones the card hides, are left as chips.
+ * listing.facts.<key> when there is one ("2 hab."), else the tag's own words ("Diésel", "2019"); the other
+ * tags as chips (lib/card-facts).
  */
 function useCardFacts(listing: Card) {
   const t = useTranslations("listing");
-  const ui = sectionUi(listing.section_key);
-  const factKeys = new Set((ui.cardFacts ?? []).map((f) => f.key));
-  const hidden = new Set(ui.cardHides ?? []);
-  const tags = listing.tags ?? [];
-  const facts = (ui.cardFacts ?? []).flatMap((fact) => {
-    const tag = tags.find((tg) => tg.key === fact.key);
-    if (!tag?.value) return [];
-    const key = `facts.${fact.key}` as "facts.rooms";
-    const text = t.has(key) ? t(key, { value: tag.value, n: Number.parseInt(tag.value, 10) || 0 }) : tag.label;
-    return [{ ...fact, text }];
+  return cardFacts(listing.tags ?? [], sectionUi(listing.section_key), (key, value) => {
+    const message = `facts.${key}` as "facts.rooms";
+    return t.has(message) ? t(message, { value, n: Number.parseInt(value, 10) || 0 }) : null;
   });
-  const chips = tags.filter((tg) => !factKeys.has(tg.key) && !hidden.has(tg.key.split(".")[0]));
-  return { facts, chips };
 }
 
 function FactList({ facts }: { facts: ReturnType<typeof useCardFacts>["facts"] }) {
@@ -141,8 +130,7 @@ function FactsRow({ listing, locale, note }: { listing: Card; locale: Locale; no
   const t = useTranslations("listing");
   const { href, place, viewed } = useCardBasics(listing, locale);
   const { money, per, perMetre } = useAdPrice(listing, locale);
-  const { facts, chips: allChips } = useCardFacts(listing);
-  const chips = allChips.slice(0, MAX_CHIPS);
+  const { facts, chips } = useCardFacts(listing);
   const featured = listing.promoted || listing.highlighted;
 
   return (
@@ -180,6 +168,10 @@ function FactsRow({ listing, locale, note }: { listing: Card; locale: Locale; no
             ))}
           </ul>
         )}
+        <p className="ad-row__meta">
+          <SellerWord listing={listing} />
+          <time dateTime={listing.published_at ?? undefined}>{ago(listing.published_at, locale)}</time>
+        </p>
         {note && <p className="listing-note">{note}</p>}
       </div>
       <Link href={href} className="ad-row__go" aria-label={t("openAd")} tabIndex={-1}>
