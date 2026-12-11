@@ -3,7 +3,7 @@
 import { LayoutGrid, List } from "lucide-react";
 import { createContext, type ReactNode, useContext, useEffect, useState } from "react";
 
-import { type ListView, savedView, saveView } from "@/lib/list-view";
+import { browserStorage, type ListView, savedView, saveView } from "@/lib/list-view";
 
 const ViewContext = createContext<{ view: ListView; choose: (view: ListView) => void } | null>(null);
 
@@ -14,10 +14,10 @@ const ViewContext = createContext<{ view: ListView; choose: (view: ListView) => 
  */
 export function ResultsView({ sectionKey, children }: { sectionKey: string; children: ReactNode }) {
   const [view, setView] = useState<ListView>("list");
-  useEffect(() => setView(savedView(localStorage, sectionKey)), [sectionKey]);
+  useEffect(() => setView(savedView(browserStorage(), sectionKey)), [sectionKey]);
   const choose = (next: ListView) => {
     setView(next);
-    saveView(localStorage, sectionKey, next);
+    saveView(browserStorage(), sectionKey, next);
   };
   return (
     <ViewContext.Provider value={{ view, choose }}>

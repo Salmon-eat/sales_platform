@@ -16,6 +16,16 @@ export function savedView(storage: Pick<Storage, "getItem"> | null, sectionKey: 
   }
 }
 
+/** The browser's storage, or null where it is blocked (private modes, sandboxed frames): even reading
+ * `localStorage` can throw there. */
+export function browserStorage(): Storage | null {
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
 export function saveView(storage: Pick<Storage, "getItem" | "setItem"> | null, sectionKey: string, view: ListView): void {
   try {
     const views = JSON.parse(storage?.getItem(STORAGE_KEY) ?? "{}") as Record<string, unknown>;

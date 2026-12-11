@@ -22,6 +22,7 @@ type Props = {
 export function RangeMenu({ value, onChange, trigger, label, words, className }: Props) {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
+  const field = useRef<HTMLButtonElement>(null);
   const [lo, hi] = splitRange(value);
 
   useEffect(() => {
@@ -34,12 +35,19 @@ export function RangeMenu({ value, onChange, trigger, label, words, className }:
   }, [open]);
 
   return (
-    <div ref={box} className={open ? "choice choice--open" : "choice"} onKeyDown={(e) => e.key === "Escape" && setOpen(false)}>
-      <button type="button" className={className} aria-expanded={open} aria-label={label} onClick={() => setOpen((o) => !o)}>
+    <div ref={box} className={open ? "choice choice--open" : "choice"} onKeyDown={(e) => {
+        // Escape closes the boxes and gives the focus back to the field, as a drop-down does
+        if (e.key !== "Escape" || !open) return;
+        setOpen(false);
+        field.current?.focus();
+      }}
+    >
+      <button ref={field} type="button" className={className} aria-expanded={open} aria-label={label} onClick={() => setOpen((o) => !o)}>
         {trigger}
       </button>
       {open && (
-        <div className="choice-menu range-menu">
+        // along the field's right edge: the price is the last field of the row, on a phone its right half
+        <div className="choice-menu choice-menu--end range-menu">
           <input
             inputMode="numeric"
             aria-label={`${label}: ${words.from}`}

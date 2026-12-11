@@ -19,6 +19,10 @@ export function openFilters() {
  * visit to the list starts at the top. */
 const kept = { panel: 0, body: 0, at: 0 };
 const KEEP_MS = 15_000;
+
+/** On screen, not hidden by CSS: an element with display none has no boxes (works where
+ * Element.checkVisibility does not, Safari before 17.4). */
+const shown = (el: Element) => el.getClientRects().length > 0;
 const TAP_HOLD_MS = 10_000;
 
 type Props = {
@@ -72,11 +76,11 @@ export function FiltersSheet({ children, total, activeCount, labels }: Props) {
   useEffect(() => {
     const show = () => {
       // the "Filters" button shows exactly where the filters are a sheet (the same CSS decides both)
-      if (button.current?.checkVisibility()) return setOpen(true);
+      if (button.current && shown(button.current)) return setOpen(true);
       panel.current?.scrollIntoView({ behavior: "smooth", block: "start" });
       // the first control a visitor can see: the sheet's own head and foot are hidden on a wide screen
       const controls = panel.current?.querySelectorAll<HTMLElement>("summary, a, button, input") ?? [];
-      [...controls].find((c) => c.checkVisibility())?.focus({ preventScroll: true });
+      [...controls].find(shown)?.focus({ preventScroll: true });
     };
     window.addEventListener(OPEN_EVENT, show);
     return () => window.removeEventListener(OPEN_EVENT, show);

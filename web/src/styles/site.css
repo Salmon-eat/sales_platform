@@ -6338,7 +6338,7 @@ button.contact-channel {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-width: 260px;
+  min-width: min(260px, calc(100vw - 32px));
   padding: 10px;
 }
 .range-menu input {
