@@ -32,7 +32,7 @@ async def _services_category(db) -> Category:
 async def test_rated_and_urgent_find_their_ads_and_count_them(api, db, make, login):
     category = await _services_category(db)
     good, poor, unrated, hidden_only, almost = [await login.user() for _ in range(5)]
-    authors = [await login.user() for _ in range(20)]
+    authors = [await login.user() for _ in range(75)]
     db.add_all(
         [
             # 5 and 3: an average of 4 is enough
@@ -41,9 +41,9 @@ async def test_rated_and_urgent_find_their_ads_and_count_them(api, db, make, log
             SellerReview(seller_id=poor.id, author_id=authors[0].id, rating=3),
             # a review the team took down does not count
             SellerReview(seller_id=hidden_only.id, author_id=authors[2].id, rating=5, is_hidden=True),
-            # 19 fours and a three: 3.95, which the seller's page shows as 4.0
+            # 71 fours and 4 threes: 3.9467, which the seller's page shows as 3.95, then "4.0"
             *(
-                SellerReview(seller_id=almost.id, author_id=a.id, rating=4 if i else 3)
+                SellerReview(seller_id=almost.id, author_id=a.id, rating=3 if i < 4 else 4)
                 for i, a in enumerate(authors)
             ),
         ]
