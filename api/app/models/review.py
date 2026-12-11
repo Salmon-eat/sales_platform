@@ -2,13 +2,25 @@
 
 from datetime import datetime
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, SmallInteger, Text, UniqueConstraint
+from sqlalchemy import (
+    Boolean,
+    DateTime,
+    ForeignKey,
+    Select,
+    SmallInteger,
+    Text,
+    UniqueConstraint,
+    func,
+    select,
+)
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.models.base import Base, TimestampMixin
 
 MAX_REVIEW = 1000
 MAX_REPLY = 1000
+# the "rated 4+" filter: a seller whose visible reviews average at least this
+WELL_RATED = 4
 
 
 class SellerReview(TimestampMixin, Base):
@@ -31,3 +43,14 @@ class SellerReview(TimestampMixin, Base):
     # the author removed a review the team had hidden: the row is kept so the team's decision still
     # holds for this author and seller; it cannot be shown again until the author writes a new one
     withdrawn_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+def well_rated_sellers() -> Select[tuple[int]]:
+    """The sellers the "rated 4+" filter keeps: the average of their visible reviews, as their page shows it
+    (services.reviews.ratings_of), is WELL_RATED or more. A seller nobody has reviewed is not among them."""
+    return (
+        select(SellerReview.seller_id)
+        .where(SellerReview.is_hidden.is_(False))
+        .group_by(SellerReview.seller_id)
+        .having(func.avg(SellerReview.rating) >= WELL_RATED)
+    )

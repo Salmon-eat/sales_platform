@@ -9,11 +9,13 @@ from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from urllib.parse import quote
 
-from app.core.sections import is_jobs_section
+from app.core.sections import is_jobs_section, is_services_section
 from app.models.listing import SELLERS
 from app.search.text import normalize
 
 BOOL_KEYS = ("housing", "no_experience", "no_language")
+# yes/no filters of services: the seller is rated 4+, the provider takes urgent jobs
+SERVICE_KEYS = ("rated", "urgent")
 SCHEDULES = ("full", "part", "weekends", "shifts")
 CONTRACTS = ("fijo_discontinuo", "indefinido", "temporal")
 # the "new" switch is 3 days; the drivers' search also offers today, a week, two weeks and a month
@@ -49,15 +51,18 @@ Range = tuple[int | None, int | None]  # "from" and "to", either may be open
 class SectionRules:
     """Which filters a section has. The only place that knows jobs differ from other sections: a job has
     a salary, housing, "no experience", a schedule and a contract; a car, a flat or a sofa has a price.
-    The whole-board search (no section) mixes both and keeps the job filters."""
+    The whole-board search (no section) mixes both and keeps the job filters. Services also filter by the
+    seller's rating and by urgent jobs."""
 
     jobs: bool = True
     price: bool = False
+    services: bool = False
 
     @classmethod
     def for_section(cls, section_key: str | None) -> "SectionRules":
         jobs = is_jobs_section(section_key)
-        return cls(jobs=jobs or section_key is None, price=not jobs)
+        services = is_services_section(section_key)
+        return cls(jobs=jobs or section_key is None, price=not jobs, services=services)
 
 
 ANY_SECTION = SectionRules()  # the parser's default: job filters on, no price
@@ -83,6 +88,8 @@ class Filters:
     posted: str | None = None
     radius: int | None = None
     seller: str | None = None  # "pro" | "private": who sells, in every section
+    rated: bool = False
+    urgent: bool = False
     attrs: dict[str, tuple[str, ...] | bool] = field(default_factory=dict)
     # "from–to" filters: "price" and the number attributes as "a.year", "a.km"
     ranges: dict[str, Range] = field(default_factory=dict)
@@ -103,7 +110,7 @@ class Filters:
             elif group.startswith("a.") or group == "price":
                 copy.attrs.pop(group[2:], None)
                 copy.ranges.pop(group, None)
-            elif group in BOOL_KEYS:
+            elif group in BOOL_KEYS or group in SERVICE_KEYS:
                 setattr(copy, group, False)
             elif group in {"schedule", "contract"}:
                 setattr(copy, group, ())
@@ -168,6 +175,9 @@ def parse_filters(
     # a business or a private person sells things; a job always has an employer behind it
     if rules.price and (vals := _values(raw.get("seller"))) and vals[0] in SELLERS:
         f.seller = vals[0]
+    if rules.services:
+        for key in SERVICE_KEYS:
+            setattr(f, key, "1" in _values(raw.get(key)))
     if (
         radius_allowed
         and (vals := _values(raw.get("radius")))
@@ -210,7 +220,7 @@ def canonical_query(f: Filters) -> str:
     pairs: list[tuple[str, str]] = []
     for key, value in sorted(f.attrs.items()):
         pairs.append((f"a.{key}", "1" if value is True else ",".join(value)))  # type: ignore[arg-type]
-    pairs += [(key, "1") for key in BOOL_KEYS if getattr(f, key)]
+    pairs += [(key, "1") for key in (*BOOL_KEYS, *SERVICE_KEYS) if getattr(f, key)]
     if f.schedule:
         pairs.append(("schedule", ",".join(f.schedule)))
     if f.contract:

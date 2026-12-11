@@ -32,6 +32,7 @@ from app.search.backend import FacetResult, Near, PlaceRef, SearchBackend, Searc
 from app.search.params import (
     BOOL_KEYS,
     RADII,
+    SERVICE_KEYS,
     AttrSpec,
     Filters,
     Range,
@@ -217,10 +218,11 @@ def _facet_groups(
 ) -> list[FacetGroup]:
     groups: list[FacetGroup] = []
     # radius is back in client spec 2.0 §5; the backend only counts it when a municipality is chosen
-    order = [*BOOL_KEYS, "salary_min", "schedule", "contract", "seller", "posted", "radius"]
+    switches = (*BOOL_KEYS, *SERVICE_KEYS)
+    order = [*switches, "salary_min", "schedule", "contract", "seller", "posted", "radius"]
     for key in order:
         if key in facets.groups:
-            kind = "bool" if key in BOOL_KEYS else "multi" if key in MULTI_GROUPS else "single"
+            kind = "bool" if key in switches else "multi" if key in MULTI_GROUPS else "single"
             groups.append(
                 FacetGroup(
                     key=key,

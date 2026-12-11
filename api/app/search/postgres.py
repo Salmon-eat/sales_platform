@@ -11,6 +11,7 @@ from sqlalchemy.types import Integer, Text
 
 from app.models import Listing, ListingSearch, Location
 from app.models.listing import SELLERS, is_on_offer, professional_seller
+from app.models.review import well_rated_sellers
 from app.search.backend import Bucket, FacetResult, Hit, Near, PlaceRef, SearchPage, SearchQuery
 from app.search.params import (
     BOOL_KEYS,
@@ -18,6 +19,7 @@ from app.search.params import (
     POSTED_DAYS,
     RADII,
     SCHEDULES,
+    SERVICE_KEYS,
     Filters,
     Range,
     attr_sort,
@@ -125,6 +127,11 @@ def seller_condition(seller: str) -> ColumnElement[bool]:
     return pro if seller == "pro" else ~pro
 
 
+def service_condition(key: str) -> ColumnElement[bool]:
+    """The seller's reviews average 4+ (rated), or the ad is marked urgent (urgent)."""
+    return Listing.owner_id.in_(well_rated_sellers()) if key == "rated" else Listing.is_urgent.is_(True)
+
+
 def filter_groups(query: SearchQuery, f: Filters) -> dict[str, ColumnElement[bool]]:
     """Applied filters by group; AND between groups, OR inside a multi-value group (spec §5)
     unless the attribute is match_all (equipment: every chosen extra)."""
@@ -142,6 +149,9 @@ def filter_groups(query: SearchQuery, f: Filters) -> dict[str, ColumnElement[boo
         groups["posted"] = Listing.published_at >= func.now() - timedelta(days=POSTED_DAYS[f.posted])
     if f.seller:
         groups["seller"] = seller_condition(f.seller)
+    for key in SERVICE_KEYS:
+        if getattr(f, key):
+            groups[key] = service_condition(key)
     if query.place:
         groups["place"] = place_condition(query.place, f.radius)
     for key, value in f.attrs.items():
@@ -331,6 +341,9 @@ class PostgresSearchBackend:
         if query.rules.price:
             for value in SELLERS:
                 columns.append(("seller", value, counter("seller", seller_condition(value))))
+        if query.rules.services:
+            for key in SERVICE_KEYS:
+                columns.append((key, "1", counter(key, service_condition(key))))
         for value, days in POSTED_DAYS.items():
             cond = Listing.published_at >= func.now() - timedelta(days=days)
             columns.append(("posted", value, counter("posted", cond)))
