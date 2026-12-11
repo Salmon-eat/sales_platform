@@ -146,11 +146,14 @@ async def _lists_sitemap(session, lang: str, page: int) -> SitemapPage:  # noqa:
         )
     ).all()
     sections = {s.key: s for s in (await session.scalars(select(Section))).all()}
-    categories = {c.slug["es"]: c for c in (await session.scalars(select(Category))).all()}
-    by_id = {c.id: c for c in categories.values()}
+    all_categories = (await session.scalars(select(Category))).all()
+    by_id = {c.id: c for c in all_categories}
+    # a Spanish slug is unique only within its section ("maquinaria-agricola" is a job and a vehicle)
+    section_key = {s.id: s.key for s in sections.values()}
+    categories = {(section_key.get(c.section_id), c.slug["es"]): c for c in all_categories}
 
     def path(row: SeoPage, target: str) -> str:
-        category = categories.get(row.category_key) if row.category_key else None
+        category = categories.get((row.section_key, row.category_key)) if row.category_key else None
         sector = by_id.get(category.parent_id) if category and category.parent_id else None
         profession = category if category and category.parent_id else None
         if category and not category.parent_id:
@@ -169,7 +172,8 @@ async def _lists_sitemap(session, lang: str, page: int) -> SitemapPage:  # noqa:
         )
         for r in rows
         # a page of a category that is gone (folded into another) has no address of its own
-        if r.section_key in sections and (r.category_key is None or r.category_key in categories)
+        if r.section_key in sections
+        and (r.category_key is None or (r.section_key, r.category_key) in categories)
     ]
     return SitemapPage(items=items, page=page, pages=max(1, -(-total // SITEMAP_PAGE)))
 
