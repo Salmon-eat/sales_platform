@@ -305,7 +305,8 @@ export const SECTION_UI: Record<string, SectionUi> = {
   "servicios-sec": {
     headSearch: { selects: [{ param: "category", icon: "layout-grid" }] },
     kindTiles: [],
-    tileKinds: ["mudanzas", "salud", "juridico", "reformas", "limpieza", "traducciones", "belleza"],
+    // translations are one of the lawyers' and paperwork kinds since 2026-12-11
+    tileKinds: ["mudanzas", "salud", "juridico", "reformas", "limpieza", "belleza"],
   },
   [JOBS_SECTION]: {
     picker: ["housing", "no_experience", "a.official", "schedule", "contract", "a.work_mode", "a.suitable_for", "a.benefits", "salary_min"],

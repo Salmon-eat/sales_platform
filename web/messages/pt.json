@@ -329,6 +329,8 @@
     "housing": "Com alojamento",
     "no_language": "Sem idioma",
     "no_experience": "Sem experiência",
+    "rated": "Avaliação 4+",
+    "urgent": "Urgente",
     "salary_min": "Salário desde",
     "salaryValue": "desde {amount} €",
     "schedule": "Horário",

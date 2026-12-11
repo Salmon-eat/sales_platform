@@ -329,6 +329,8 @@
     "housing": "З житлом",
     "no_language": "Без мови",
     "no_experience": "Без досвіду",
+    "rated": "Рейтинг 4+",
+    "urgent": "Терміново",
     "salary_min": "Зарплата від",
     "salaryValue": "від €{amount}",
     "schedule": "Графік",

@@ -329,6 +329,8 @@
     "housing": "С жильём",
     "no_language": "Без языка",
     "no_experience": "Без опыта",
+    "rated": "Рейтинг 4+",
+    "urgent": "Срочно",
     "salary_min": "Зарплата от",
     "salaryValue": "от €{amount}",
     "schedule": "График",

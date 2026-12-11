@@ -329,6 +329,8 @@
     "housing": "Housing",
     "no_language": "No language needed",
     "no_experience": "No experience",
+    "rated": "Rated 4+",
+    "urgent": "Urgent",
     "salary_min": "Salary from",
     "salaryValue": "from €{amount}",
     "schedule": "Schedule",

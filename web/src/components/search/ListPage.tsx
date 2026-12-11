@@ -46,7 +46,9 @@ import { QuickFilters } from "./QuickFilters";
 import { SearchBox } from "./SearchBox";
 import { SectionRail } from "./SectionRail";
 
-const TIER2_CHIP_KEYS = ["no_language", "no_experience", "salary_min", "schedule", "contract", "seller", "posted", "radius"];
+// yes/no filters: the chip says the filter's own name
+const SWITCH_CHIP_KEYS = ["no_language", "no_experience", "rated", "urgent"];
+const TIER2_CHIP_KEYS = [...SWITCH_CHIP_KEYS, "salary_min", "schedule", "contract", "seller", "posted", "radius"];
 
 function stateOf(resolved: ResolveOut): ListState {
   return {
@@ -644,7 +646,7 @@ function activeChips(data: SearchResponse, pairs: Pairs, state: ListState, link:
           ? t("salaryValue", { amount: v })
           : key === "radius"
             ? t("radiusValue", { km: v })
-            : ["no_language", "no_experience"].includes(key)
+            : SWITCH_CHIP_KEYS.includes(key)
               ? t(key as "no_language")
               : t(`${key}_${v}` as "schedule_full");
       const rest = value.split(",").filter((x) => x !== v).join(",");

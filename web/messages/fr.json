@@ -329,6 +329,8 @@
     "housing": "Logement inclus",
     "no_language": "Sans langue",
     "no_experience": "Sans expérience",
+    "rated": "Note 4+",
+    "urgent": "Urgent",
     "salary_min": "Salaire minimum",
     "salaryValue": "à partir de {amount} €",
     "schedule": "Temps de travail",
