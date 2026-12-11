@@ -6013,7 +6013,7 @@ button.contact-channel {
   gap: 14px;
   padding: 10px 16px;
   border-radius: 12px;
-  background: var(--surface, #fff);
+  background: var(--surface);
   box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);
   transform: translateX(-50%);
 }
@@ -6287,6 +6287,29 @@ button.contact-channel {
 .facet--photos .facet-count {
   margin-left: auto;
   font-size: 11px;
+}
+/* on hover the card grows over its neighbour to show the photo larger; it grows inwards (left card
+   to the right, right card to the left) so the scrolling filter column does not clip it */
+@media (hover: hover) and (pointer: fine) {
+  .facet-group--photos li {
+    position: relative;
+  }
+  .facet--photos {
+    transform-origin: top left;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .facet-group--photos li:nth-child(even) .facet--photos {
+    transform-origin: top right;
+  }
+  .facet-group--photos li:hover {
+    z-index: 2;
+  }
+  .facet-group--photos li:hover .facet--photos:has(.facet-photo) {
+    transform: scale(1.7);
+    background: var(--surface);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.22);
+    transition-delay: 0.15s;
+  }
 }
 .facet--photos.facet--active {
   border-color: var(--accent);
