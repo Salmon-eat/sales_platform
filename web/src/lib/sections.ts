@@ -39,6 +39,8 @@ export type SectionUi = {
   kindTiles?: { choice: FilterChoice; icon: string }[];
   /** the categories that lead that row, by their Spanish slug, in this order; the rest follow */
   tileKinds?: string[];
+  /** the row's tiles stand in two rows that scroll sideways together (one unless said): a long list */
+  tileRows?: 1 | 2;
   /** photos in place of the tiles' icons: public/kinds/<dir>/<Spanish slug>.webp (480×320) for the kinds
    * listed, and todos.webp for "all" when `all` is set; a kind without a photo keeps its icon */
   tilePhotos?: { dir: string; all?: boolean; kinds: string[] };
@@ -341,22 +343,26 @@ export const SECTION_UI: Record<string, SectionUi> = {
     // the client's jobs page (2026-12-08): the search under the photo, then the main fields of work
     headSearch: { selects: [{ param: "category", icon: "layout-grid" }] },
     kindTiles: [],
-    tileKinds: ["oficina", "sanidad", "construccion", "hosteleria", "comercio", "educacion", "informatica", "limpieza"],
-    // the client asked for the sixty fields to be grouped into families for browsing (2026-12-05)
+    // all 150 categories of the jobs checklist (2026-12-11) in two rows; the client's accents lead
+    tileRows: 2,
+    tileKinds: ["fabricas-produccion", "compras-almacenes", "envasado-empaquetado", "agricultura", "industria-alimentaria", "cadenas-montaje", "construccion", "limpieza", "hosteleria", "metalurgia-soldadura", "oficina", "industria-textil", "comercio", "sanidad", "automocion"],
+    // the 150 categories grouped into families for browsing
     menuGroups: [
-      { key: "transport", kinds: ["transporte", "almacen", "mensajeria-reparto", "aviacion"] },
-      { key: "trades", kinds: ["construccion", "electricidad", "fontaneria-climatizacion", "carpinteria", "metalurgia-soldadura", "mantenimiento"] },
-      { key: "industry", kinds: ["industria", "automocion", "ingenieria", "arquitectura", "energias-renovables"] },
-      { key: "nature", kinds: ["agricultura", "ganaderia", "pesca-maritimo", "jardineria"] },
-      { key: "hospitality", kinds: ["hosteleria", "hoteleria", "turismo", "alimentacion"] },
-      { key: "sales", kinds: ["comercio", "ventas", "atencion-cliente", "comercio-electronico"] },
-      { key: "office", kinds: ["oficina", "recursos-humanos", "direccion", "contabilidad", "banca-finanzas", "seguros", "inmobiliaria"] },
-      { key: "legal", kinds: ["derecho", "extranjeria", "traduccion"] },
-      { key: "digital", kinds: ["informatica", "ia-datos", "ciberseguridad", "telecomunicaciones", "marketing-publicidad", "diseno-grafico", "periodismo"] },
-      { key: "health", kinds: ["sanidad", "farmacia", "odontologia", "psicologia", "veterinaria"] },
-      { key: "care", kinds: ["educacion", "servicios-sociales", "cuidados"] },
-      { key: "home", kinds: ["servicio-domestico", "limpieza", "seguridad"] },
-      { key: "leisure", kinds: ["belleza", "moda", "deporte", "arte-cultura", "eventos"] },
+      { key: "transport", kinds: ["compras-almacenes", "transporte", "almacenes-frigorificos", "preparacion-pedidos", "carga-descarga", "centros-logisticos", "mensajeria-reparto", "puertos-maritimo", "aviacion", "ferrocarril", "mudanzas-montaje", "asistencia-carretera", "correos"] },
+      { key: "trades", kinds: ["construccion", "oficios-instalaciones", "muebles-madera", "demoliciones", "excavaciones", "carreteras-asfaltado", "andamios", "pladur-falsos-techos", "alicatados-pavimentos", "carpinteria-metalica-aluminio", "cristaleria", "impermeabilizacion-aislamiento", "fontaneria-climatizacion", "instalaciones-solares", "ascensores", "piscinas", "telecomunicaciones", "trabajos-verticales"] },
+      { key: "industry", kinds: ["industria", "ingenieria", "calidad-investigacion", "automocion", "energias-renovables", "fabricas-produccion", "cadenas-montaje", "envasado-empaquetado", "industria-plastico", "metalurgia-soldadura", "industria-automovil", "industria-calzado", "industria-textil", "industria-papel-carton", "industria-quimica", "industria-farmaceutica-cosmetica", "industria-ceramica-vidrio", "reciclaje-residuos", "mantenimiento-industrial", "mineria-canteras", "fabricacion-electrodomesticos", "industria-electronica", "fabricacion-maquinaria", "industria-aeroespacial", "industria-naval", "fabricacion-neumaticos", "fabricacion-colchones", "fabricacion-pinturas", "industria-cemento-hormigon", "prefabricados-construccion", "fabricacion-juguetes", "fabricacion-productos-limpieza", "industria-cuero", "matriceria-mecanizado", "tratamientos-acabados"] },
+      { key: "food", kinds: ["industria-alimentaria", "industria-carnica", "industria-pescado", "fabricas-frutas-verduras", "panaderia-industrial", "industria-bebidas", "centrales-hortofruticolas", "fabricas-conservas", "industria-lactea", "fabricas-congelados", "fabricas-dulces-chocolate", "bodegas-vino", "almazaras-aceite", "fabricas-piensos"] },
+      { key: "nature", kinds: ["agricultura", "invernaderos-viveros", "recoleccion-agricola", "ganaderia", "jardineria", "explotaciones-avicolas", "apicultura", "acuicultura", "servicios-agricolas", "maquinaria-agricola", "cooperativas-agricolas", "produccion-ecologica"] },
+      { key: "hospitality", kinds: ["hosteleria", "turismo-alojamiento", "campings-turismo-rural"] },
+      { key: "sales", kinds: ["comercio", "ventas", "atencion-cliente", "supermercados", "carnicerias", "pescaderias", "fruterias", "panaderias-pastelerias", "floristerias"] },
+      { key: "office", kinds: ["oficina", "direccion", "recursos-humanos", "contabilidad", "inmobiliaria", "administracion-publica"] },
+      { key: "legal", kinds: ["derecho", "traduccion"] },
+      { key: "digital", kinds: ["informatica", "marketing-publicidad", "diseno-grafico", "periodismo", "comercio-electronico"] },
+      { key: "health", kinds: ["sanidad", "farmacia", "veterinaria", "odontologia", "opticas-audiologia", "servicios-emergencia"] },
+      { key: "care", kinds: ["cuidados", "educacion", "residencias-centros-dia", "centros-infantiles", "organizaciones-sociales"] },
+      { key: "home", kinds: ["limpieza", "servicio-domestico", "seguridad", "lavanderias-industriales", "limpieza-industrial"] },
+      { key: "services", kinds: ["servicios-funerarios", "gasolineras", "lavado-vehiculos", "aparcamientos", "conserjeria", "tintorerias", "reparacion-electrodomesticos", "control-plagas", "alquiler-vehiculos"] },
+      { key: "leisure", kinds: ["belleza", "moda", "deporte", "eventos", "arte-cultura", "parques-tematicos", "servicios-nauticos"] },
     ],
   },
   // the client's spec of 2026-12-10: the quick operations, twelve short cards, then all 36 kinds in five

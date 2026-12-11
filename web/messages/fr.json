@@ -1255,6 +1255,8 @@
       "care": "Éducation et aide à la personne",
       "home": "Maison, nettoyage et sécurité",
       "leisure": "Beauté, sport et culture",
+      "food": "Industrie agroalimentaire",
+      "services": "Services",
       "driversGeneral": "Transport général",
       "driversTanks": "Citernes et vrac",
       "driversSpecial": "Transport spécialisé",

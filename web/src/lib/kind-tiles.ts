@@ -35,6 +35,8 @@ export type CatalogueKind = {
 export type KindTilesModel = {
   tiles: Tile[];
   withPhotos: boolean;
+  /** the tiles' rows, scrolling sideways together (SECTION_UI.tileRows) */
+  rows: 1 | 2;
   /** every kind under its family, and how many kinds there are (a split kind's own link not counted) */
   catalogue: { total: number; groups: { key: string; title: string | null; kinds: CatalogueKind[] }[] } | null;
 };
@@ -71,7 +73,7 @@ type Kind = { node: CategoryNode; parent: CategoryNode | null };
  * family below. Null when the section has no row.
  */
 export function buildKindTiles({ ui, categories, level, data, pairs, state, link, labels }: KindTilesInput): KindTilesModel | null {
-  const { kindTiles: extras, tileKinds, tilePhotos, quickTiles, menuGroups: families } = ui;
+  const { kindTiles: extras, tileKinds, tileRows, tilePhotos, quickTiles, menuGroups: families } = ui;
   if (!extras) return null;
   const photo = (name: string) => (tilePhotos ? `/kinds/${tilePhotos.dir}/${name}.webp` : undefined);
   // the offers of each kind, by its key: every kind of the section, and those the filters show on top (a
@@ -172,6 +174,7 @@ export function buildKindTiles({ ui, categories, level, data, pairs, state, link
   return {
     tiles: [all, ...kinds, ...filters],
     withPhotos: Boolean(tilePhotos),
+    rows: tileRows ?? 1,
     catalogue: groups && {
       total: groups.reduce((n, g) => n + g.kinds.filter((k) => !k.split).length, 0),
       groups: groups.map((g) => ({

@@ -3051,6 +3051,29 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
     min-height: 88px;
   }
 }
+/* a long row (the 150 job categories) stands in two rows that scroll sideways together; "all" takes
+   the height of both */
+.kind-tiles--rows-2 {
+  display: grid;
+  grid-auto-columns: 120px;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(2, auto);
+}
+.kind-tiles--rows-2 .kind-tile {
+  min-height: 84px;
+}
+.kind-tiles--rows-2 .kind-tile:first-child {
+  grid-row: 1 / -1;
+  justify-content: center;
+}
+@media (max-width: 640px) {
+  .kind-tiles--rows-2 {
+    grid-auto-columns: 96px;
+  }
+  .kind-tiles--rows-2 .kind-tile {
+    min-height: 80px;
+  }
+}
 /* the count of offers under a kind tile ("186 ofertas") */
 .kind-tile__count {
   color: var(--muted);

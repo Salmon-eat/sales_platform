@@ -49,7 +49,10 @@ export async function KindTiles({ uiKey, ...input }: Props) {
 
   return (
     <div className="container">
-      <ScrollRow className={model.withPhotos ? "kind-tiles kind-tiles--photos" : "kind-tiles"} label={t("categoriesAds")}>
+      <ScrollRow
+        className={["kind-tiles", model.withPhotos && "kind-tiles--photos", model.rows === 2 && "kind-tiles--rows-2"].filter(Boolean).join(" ")}
+        label={t("categoriesAds")}
+      >
         {model.tiles.map((tile) => {
           const Icon = iconByName(tile.icon);
           return (

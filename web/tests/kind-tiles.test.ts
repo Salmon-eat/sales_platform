@@ -77,6 +77,12 @@ test("chosen kinds lead, the rest follow, and the section's filters close the ro
   assert.equal(model!.catalogue, null);
 });
 
+test("a long row stands in two rows when the section asks, in one otherwise", () => {
+  const categories = [kind("a"), kind("b"), kind("c")];
+  assert.equal(build({ ui: { kindTiles: [], tileRows: 2 }, categories })?.rows, 2);
+  assert.equal(build({ ui: { kindTiles: [] }, categories })?.rows, 1);
+});
+
 test("the drivers' specialities show photos, counts and their families", () => {
   const state: ListState = { section: named("empleo"), sector: named("conductores"), profession: named("p1"), feature: null, location: null };
   const model = build({

@@ -1255,6 +1255,8 @@
       "care": "Bildung und Betreuung",
       "home": "Haushalt, Reinigung und Sicherheit",
       "leisure": "Beauty, Sport und Kultur",
+      "food": "Lebensmittelindustrie",
+      "services": "Dienstleistungen",
       "driversGeneral": "Allgemeiner Transport",
       "driversTanks": "Tank und Schüttgut",
       "driversSpecial": "Spezialtransporte",
