@@ -1,7 +1,7 @@
 "use client";
 
 import { SlidersHorizontal, X } from "lucide-react";
-import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { type MouseEvent, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { whenNearMeStarts } from "@/lib/near-me";
 
@@ -18,6 +18,7 @@ export function openFilters() {
  * visit to the list starts at the top. */
 const kept = { panel: 0, body: 0, at: 0 };
 const KEEP_MS = 15_000;
+const TAP_HOLD_MS = 10_000;
 
 type Props = {
   children: ReactNode;
@@ -41,10 +42,26 @@ export function FiltersSheet({ children, total, activeCount, labels }: Props) {
     if (body.current) body.current.scrollTop = kept.body;
   }, []);
 
-  function remember() {
+  // The tapped filter stays under the finger: when the new results redraw the panel, blocks above it may
+  // grow or shrink, and Safari (unlike Chrome) does not keep the scroll anchored to what was tapped.
+  // The results may arrive in more than one render, so the tap is held for a moment, not for one render.
+  const tapped = useRef<{ el: Element; top: number; at: number } | null>(null);
+  useLayoutEffect(() => {
+    const was = tapped.current;
+    if (!was || !was.el.isConnected || Date.now() - was.at > TAP_HOLD_MS) return;
+    const shift = was.el.getBoundingClientRect().top - was.top;
+    if (Math.abs(shift) < 1) return;
+    const sheet = body.current;
+    if (sheet && sheet.scrollHeight > sheet.clientHeight) sheet.scrollTop += shift;
+    else window.scrollBy(0, shift);
+  }, [children]);
+
+  function remember(event: MouseEvent) {
     kept.panel = panel.current?.scrollTop ?? 0;
     kept.body = body.current?.scrollTop ?? 0;
     kept.at = Date.now();
+    const link = (event.target as Element).closest("a");
+    tapped.current = link ? { el: link, top: link.getBoundingClientRect().top, at: Date.now() } : null;
   }
 
   // "near me" chosen in the sheet's own "where" menu: the sheet steps aside for the results

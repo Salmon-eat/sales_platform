@@ -44,6 +44,9 @@ const SECURITY_HEADERS = [
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
+  // dev only: a phone on the home network opens the dev server by the computer's address; without this
+  // Next blocks its dev scripts there and every tap reloads the whole page
+  allowedDevOrigins: ["192.168.*.*", "10.*.*.*"],
   async headers() {
     return [
       { source: "/:path*", headers: SECURITY_HEADERS },
