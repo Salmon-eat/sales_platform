@@ -101,9 +101,8 @@ export type FilterBlock = {
   /** "photos": each value a card with its photo (`photos`), the words under it */
   look?: "pills" | "select" | "photos";
   valueIcons?: Record<string, string>;
-  /** the values' photos: public/kinds/<dir>/<attribute>/<value>.webp (lib/filter-photos); a group named
-   * in `partial` has photos only for the values listed */
-  photos?: { dir: string; partial?: Record<string, string[]> };
+  /** the values' photos: public/kinds/<dir>/<attribute>/<value>.webp (lib/filter-photos) */
+  photos?: { dir: string };
 };
 
 /** A field of the head form: a drop-down of a filter's values, words looked for in the title (a car's
@@ -451,14 +450,9 @@ export const SECTION_UI: Record<string, SectionUi> = {
         icon: "car-front",
         open: true,
         titleKey: "search.motorBlocks.type",
-        // the client's photos of every type (2026-12-11), of spare parts only the main kinds
+        // the client's photos of every type (2026-12-11)
         look: "photos",
-        photos: {
-          dir: "motor",
-          partial: {
-            "a.part_kind": ["axles", "bodywork", "brakes", "clutches", "complete_engines", "cooling", "differentials", "drivetrain", "engine_parts", "exhaust", "fuel_systems", "gearboxes", "injection", "steering", "suspension", "turbochargers"],
-          },
-        },
+        photos: { dir: "motor" },
         keys: ["a.van_body", "a.truck_type", "a.moto_type", "a.trailer_type", "a.caravan_type", "a.agri_type", "a.machine_type", "a.part_kind"],
       },
       {
