@@ -168,7 +168,8 @@ async def _lists_sitemap(session, lang: str, page: int) -> SitemapPage:  # noqa:
             path=path(r, lang), lastmod=r.last_listing_at, alternates={code: path(r, code) for code in LANGS}
         )
         for r in rows
-        if r.section_key in sections
+        # a page of a category that is gone (folded into another) has no address of its own
+        if r.section_key in sections and (r.category_key is None or r.category_key in categories)
     ]
     return SitemapPage(items=items, page=page, pages=max(1, -(-total // SITEMAP_PAGE)))
 
