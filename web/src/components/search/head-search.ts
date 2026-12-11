@@ -1,42 +1,40 @@
 import type { FormField, HeadSelect } from "@/lib/sections";
-import { formatFilterNumber } from "@/lib/listing-format";
+import { splitRange } from "@/lib/range-value";
 import { get, type Pairs } from "@/lib/search-url";
 import type { AttributeDef, CategoryNode, LocationRef, SearchResponse } from "@/lib/types";
 
 import type { FormFieldView } from "./HeadForm";
 import type { SearchSelect } from "./SearchBox";
 
-type Words = { kind: string; price: string; anyKind: string; anyValue: string; upTo: (amount: string) => string };
+type Words = { kind: string; price: string; anyKind: string; anyValue: string; from: string; upTo: string };
 
 /**
  * The drop-downs of a section's head search, from SECTION_UI.headSearch: the categories (from the
- * taxonomy), a one-choice filter with the labels and the chosen value of this page, a price cap.
+ * taxonomy), a one-choice filter with the labels and the chosen value of this page, a price range.
  */
 export function headSelects(
   selects: HeadSelect[],
-  { categories, data, pairs, sectorSlug, locale, words }: {
+  { categories, data, pairs, sectorSlug, words }: {
     categories: CategoryNode[];
     data: SearchResponse;
     pairs: Pairs;
     sectorSlug: string | null;
-    locale: string;
     words: Words;
   },
 ): SearchSelect[] {
   return selects.flatMap((select): SearchSelect[] => {
     if (select.param === "category") {
       const options = categories.map((c) => ({ value: c.slug, label: c.name }));
-      return [{ param: "category", label: words.kind, icon: select.icon, anyLabel: words.anyKind, options, value: sectorSlug }];
+      return [{ type: "choice", param: "category", label: words.kind, icon: select.icon, anyLabel: words.anyKind, options, value: sectorSlug }];
     }
     if (select.param === "price") {
-      const options = select.upTo.map((n) => ({ value: `-${n}`, label: words.upTo(formatFilterNumber("price", n, locale)) }));
-      const value = get(pairs, "price");
-      return [{ param: "price", label: words.price, icon: select.icon, anyLabel: words.anyValue, options, value: options.some((o) => o.value === value) ? value : null }];
+      const rangeWords = { from: words.from, upTo: words.upTo };
+      return [{ type: "range", param: "price", label: words.price, icon: select.icon, anyLabel: words.anyValue, words: rangeWords, unit: "€", value: get(pairs, "price") }];
     }
     const group = data.facets.find((g) => g.key === select.param);
     if (!group) return [];
     const options = group.values.map((v) => ({ value: v.value, label: v.label ?? v.value }));
-    return [{ param: select.param, label: group.label ?? select.param, icon: select.icon, anyLabel: words.anyValue, options, value: get(pairs, select.param) }];
+    return [{ type: "choice", param: select.param, label: group.label ?? select.param, icon: select.icon, anyLabel: words.anyValue, options, value: get(pairs, select.param) }];
   });
 }
 
@@ -68,7 +66,7 @@ export function headFormFields(
       return [{ param: field.param, look: "select", label: attr!.label, options, value: get(pairs, field.param) ?? "" }];
     }
     // one end of a range: "-25000" is "up to 25 000", "2018-" is "from 2018"
-    const [lo = "", hi = ""] = (get(pairs, field.param) ?? "").split("-");
+    const [lo, hi] = splitRange(get(pairs, field.param));
     const unit = field.param === "price" ? "€" : attr!.unit;
     return [
       {

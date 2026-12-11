@@ -408,7 +408,6 @@
     "panelWhereHint": "Comunidad, provincia, ciudad o pueblo",
     "anyKind": "Todos",
     "anyValue": "Cualquiera",
-    "priceUpTo": "Hasta {amount} €",
     "sort_year_desc": "Año: más nuevos",
     "sort_km_asc": "Menos kilómetros",
     "driverBlocks": {
@@ -476,7 +475,10 @@
     "placesLoading": "Cargando lugares…",
     "placesNone": "No hay anuncios en un lugar con ese nombre. Prueba con el código postal.",
     "placesMore": "Ver todos ({count})",
-    "placesFailed": "No se pudieron cargar los lugares. Reintentar"
+    "placesFailed": "No se pudieron cargar los lugares. Reintentar",
+    "advancedFilters": "Filtros avanzados",
+    "viewList": "Lista",
+    "viewGrid": "Cuadrícula"
   },
   "seo": {
     "whereSpain": "España",
@@ -1157,7 +1159,9 @@
         "navesLogisticas": "Naves logísticas",
         "parkingCamiones": "Parking camiones",
         "terrenos": "Terrenos",
-        "traspasos": "Traspasos"
+        "traspasos": "Traspasos",
+        "comprar": "Comprar",
+        "alquilar": "Alquilar"
       }
     },
     "motor": {

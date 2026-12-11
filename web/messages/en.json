@@ -408,7 +408,6 @@
     "panelWhereHint": "Region, province, town or village",
     "anyKind": "All",
     "anyValue": "Any",
-    "priceUpTo": "Up to €{amount}",
     "sort_year_desc": "Year: newest",
     "sort_km_asc": "Lowest mileage",
     "driverBlocks": {
@@ -476,7 +475,10 @@
     "placesLoading": "Loading places…",
     "placesNone": "No place with ads by that name. Try the postal code.",
     "placesMore": "Show all ({count})",
-    "placesFailed": "The places did not load. Try again"
+    "placesFailed": "The places did not load. Try again",
+    "advancedFilters": "Advanced filters",
+    "viewList": "List",
+    "viewGrid": "Grid"
   },
   "seo": {
     "whereSpain": "Spain",
@@ -1157,7 +1159,9 @@
         "navesLogisticas": "Logistics warehouses",
         "parkingCamiones": "Truck parking",
         "terrenos": "Land",
-        "traspasos": "Business transfers"
+        "traspasos": "Business transfers",
+        "comprar": "Buy",
+        "alquilar": "Rent"
       }
     },
     "motor": {

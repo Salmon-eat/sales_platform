@@ -29,6 +29,9 @@ export type SectionUi = {
   pickerMore?: string[];
   /** one-click buttons above the list, the way Jobtoday does it */
   quick?: FilterChoice[];
+  /** a quick button's own words ("key:value" -> banners.<section>.quick.<word>) in place of the filter
+   * value's name: the client's "Comprar" for the operation "Venta" */
+  quickWords?: Record<string, QuickKey>;
   /** one more button that follows the language the site is read in: the team speaks it too */
   quickInOwnLanguage?: (locale: string) => FilterChoice | null;
   /** a row of icon tiles under the section's head: "all", every category, then these filters.
@@ -46,8 +49,9 @@ export type SectionUi = {
   /** the phone side menu groups the section's categories into these families (Spanish slugs; names in
    * messages menu.groups.<key>); categories no family names follow at the end */
   menuGroups?: Families;
-  /** the search panel under the section's banner: its drop-downs after "what" and "where" */
-  headSearch?: { selects: HeadSelect[] };
+  /** the search panel under the section's banner: its drop-downs after "what" and "where"; `advanced`
+   * adds an "advanced filters" link that opens the full filters */
+  headSearch?: { selects: HeadSelect[]; advanced?: boolean };
   /** or, in its place, a form of separate fields that searches one category ("Make, Model, Fuel…") */
   headForm?: { category: string; fields: FormField[] };
   /** the filters as folding blocks with icons, in this order: "place" (the town), "category", filter
@@ -66,6 +70,8 @@ export type SectionUi = {
   cardChips?: number;
   /** "tile": the ads stand in a grid of upright cards (photo on top), the way car sites show them */
   cardLook?: "tile";
+  /** "list / grid" buttons over the results; the choice is kept in the browser (lib/list-view) */
+  viewSwitch?: boolean;
   /** the cards can be picked and compared side by side in a table (cars) */
   compare?: boolean;
   /** each category is a page of its own (Coches, Motos…): "clear all filters" stays inside the chosen one
@@ -120,7 +126,8 @@ export type FormField =
 export type HeadSelect =
   | { param: "category"; icon: string }
   | { param: `a.${string}`; icon: string }
-  | { param: "price"; icon: string; upTo: number[] };
+  /** the price as "from – to", two boxes under the field */
+  | { param: "price"; icon: string; look: "range" };
 
 /**
  * What each section offers on top of its plain filters. Data, not code: another section gets its own
@@ -352,6 +359,14 @@ export const SECTION_UI: Record<string, SectionUi> = {
       ["a.new_build", "1"],
       ["a.operation", "transfer"],
     ],
+    // the client's words for these buttons (spec 2026-12-10); the filters and the ads keep the names
+    quickWords: {
+      "a.operation:sale": "comprar",
+      "a.operation:rent": "alquilar",
+      "a.operation:share": "habitaciones",
+      "a.new_build:1": "obraNueva",
+      "a.operation:transfer": "traspasos",
+    },
     kindTiles: [],
     // the client's photos of every kind and of "all" (2026-12-11); rooms and land, split further, show
     // one of their kinds' photos
@@ -388,9 +403,10 @@ export const SECTION_UI: Record<string, SectionUi> = {
       selects: [
         { param: "category", icon: "house" },
         { param: "a.operation", icon: "key-round" },
-        // monthly rents first, then sale prices: one list serves both
-        { param: "price", icon: "euro", upTo: [500, 1000, 1500, 100000, 200000, 300000, 500000] },
+        // the client's spec (2026-12-10): a lowest and a highest price
+        { param: "price", icon: "euro", look: "range" },
       ],
+      advanced: true,
     },
     filterBlocks: [
       { key: "place", icon: "map-pin", open: true },
@@ -404,6 +420,7 @@ export const SECTION_UI: Record<string, SectionUi> = {
       { key: "more", icon: "layout-grid" },
     ],
     sorts: ["new", "old", "price_asc", "price_desc", "area_desc", "area_asc"],
+    viewSwitch: true,
     // the client's spec (2026-12-10): a home's card names its main features, its price per m², where and
     // when; the other features wait on the ad's page
     cardFacts: [
@@ -557,6 +574,11 @@ export const SECTION_UI: Record<string, SectionUi> = {
 export const sectionUi = (key: string | null | undefined): SectionUi => (key && SECTION_UI[key]) || {};
 
 /** The one-click buttons for this section, in the visitor's language. */
+/** A quick button's own words, when the section gives them (SECTION_UI.quickWords). */
+export function quickWord(sectionKey: string | null | undefined, [key, value]: FilterChoice): QuickKey | undefined {
+  return sectionUi(sectionKey).quickWords?.[`${key}:${value}`];
+}
+
 export function quickFilters(sectionKey: string | null | undefined, locale: string): FilterChoice[] {
   const ui = sectionUi(sectionKey);
   const own = ui.quickInOwnLanguage?.(locale);

@@ -1,0 +1,63 @@
+"use client";
+
+import { type ReactNode, useEffect, useRef, useState } from "react";
+
+import { joinRange, splitRange } from "@/lib/range-value";
+
+type Props = {
+  /** "500-1500", "500-", "-1500" or "" */
+  value: string;
+  onChange: (value: string) => void;
+  /** what the closed field shows: its icon, caption and the range in words, built by the caller */
+  trigger: ReactNode;
+  label: string;
+  words: { from: string; upTo: string };
+  className: string;
+};
+
+/**
+ * A "from – to" field in the look of the search panel's drop-downs: a button that opens two number boxes
+ * under it. The range goes with the panel's own search button; Enter in a box sends it too.
+ */
+export function RangeMenu({ value, onChange, trigger, label, words, className }: Props) {
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const [lo, hi] = splitRange(value);
+
+  useEffect(() => {
+    if (!open) return;
+    function close(e: MouseEvent) {
+      if (box.current && !box.current.contains(e.target as Node)) setOpen(false);
+    }
+    document.addEventListener("mousedown", close);
+    return () => document.removeEventListener("mousedown", close);
+  }, [open]);
+
+  return (
+    <div ref={box} className={open ? "choice choice--open" : "choice"} onKeyDown={(e) => e.key === "Escape" && setOpen(false)}>
+      <button type="button" className={className} aria-expanded={open} aria-label={label} onClick={() => setOpen((o) => !o)}>
+        {trigger}
+      </button>
+      {open && (
+        <div className="choice-menu range-menu">
+          <input
+            inputMode="numeric"
+            aria-label={`${label}: ${words.from}`}
+            placeholder={words.from}
+            value={lo}
+            autoFocus
+            onChange={(e) => onChange(joinRange(e.target.value, hi))}
+          />
+          <span aria-hidden>–</span>
+          <input
+            inputMode="numeric"
+            aria-label={`${label}: ${words.upTo}`}
+            placeholder={words.upTo}
+            value={hi}
+            onChange={(e) => onChange(joinRange(lo, e.target.value))}
+          />
+        </div>
+      )}
+    </div>
+  );
+}

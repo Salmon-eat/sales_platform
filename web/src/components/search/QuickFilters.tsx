@@ -4,7 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { facetValueLabel } from "@/lib/facets";
 import { type Linker, type ListState, makeFacetLinks } from "@/lib/list-url";
 import type { Pairs } from "@/lib/search-url";
-import { quickFilters } from "@/lib/sections";
+import { quickFilters, quickWord } from "@/lib/sections";
 import type { SearchResponse } from "@/lib/types";
 
 type Props = { data: SearchResponse; pairs: Pairs; state: ListState; link: Linker };
@@ -20,6 +20,10 @@ export async function QuickFilters({ data, pairs, state, link }: Props) {
   if (choices.length === 0) return null;
   const t = await getTranslations("search");
   const facets = makeFacetLinks(link, state, pairs);
+  // a section with its own words for the buttons has them under its banner's messages
+  const tPage = choices.some((c) => quickWord(state.section.key, c))
+    ? await getTranslations(`banners.${state.section.key}` as "banners.inmobiliaria")
+    : null;
 
   const buttons = choices.flatMap(([key, value]) => {
     const group = data.facets.find((g) => g.key === key);
@@ -27,7 +31,9 @@ export async function QuickFilters({ data, pairs, state, link }: Props) {
     if (!group || !option) return [];
     const on = facets.active(key, value, group.type);
     if (option.count === 0 && !on) return [];
-    return [{ key: `${key}:${value}`, group, value, count: option.count, on, label: facetValueLabel(group, value, option.label, t) }];
+    const word = quickWord(state.section.key, [key, value]);
+    const label = word && tPage ? tPage(`quick.${word}`) : facetValueLabel(group, value, option.label, t);
+    return [{ key: `${key}:${value}`, group, value, count: option.count, on, label }];
   });
   if (buttons.length === 0) return null;
 

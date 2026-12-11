@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { type FormEvent, useState } from "react";
 
 import { formatFilterNumber } from "@/lib/listing-format";
+import { joinRange } from "@/lib/range-value";
 
 type Props = {
   /** query key: "price", "a.year", "a.km" */
@@ -23,8 +24,6 @@ type Props = {
   bare?: boolean;
 };
 
-const digits = (text: string) => text.replace(/\D/g, "");
-
 /**
  * "From – to" (price, year, kilometres), the way every classifieds site has it. The rest of the page
  * is plain links; this is the one filter that needs typing, so it is the one small client piece.
@@ -38,13 +37,12 @@ export function RangeFilter({ param, label, unit, min, max, from, to, base, loca
 
   function apply(event: FormEvent) {
     event.preventDefault();
-    const a = digits(lo);
-    const b = digits(hi);
+    const range = joinRange(lo, hi);
     const [url, query = ""] = base.split("?");
     const params = new URLSearchParams(query);
     params.delete(param);
     params.delete("page");
-    if (a || b) params.set(param, `${a}-${b}`);
+    if (range) params.set(param, range);
     const rest = params.toString().replace(/%2C/g, ",");
     router.push(rest ? `${url}?${rest}` : url, { scroll: false });
   }

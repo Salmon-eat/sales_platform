@@ -408,7 +408,6 @@
     "panelWhereHint": "Регіон, провінція, місто чи село",
     "anyKind": "Усі",
     "anyValue": "Будь-яка",
-    "priceUpTo": "До {amount} €",
     "sort_year_desc": "Рік: новіші",
     "sort_km_asc": "Менший пробіг",
     "driverBlocks": {
@@ -476,7 +475,10 @@
     "placesLoading": "Завантажуємо місця…",
     "placesNone": "Такого місця з оголошеннями немає. Спробуйте поштовий індекс.",
     "placesMore": "Показати всі ({count})",
-    "placesFailed": "Не вдалося завантажити місця. Спробувати ще раз"
+    "placesFailed": "Не вдалося завантажити місця. Спробувати ще раз",
+    "advancedFilters": "Розширені фільтри",
+    "viewList": "Список",
+    "viewGrid": "Сітка"
   },
   "seo": {
     "whereSpain": "Іспанія",
@@ -1157,7 +1159,9 @@
         "navesLogisticas": "Логістичні склади",
         "parkingCamiones": "Стоянки вантажівок",
         "terrenos": "Земля",
-        "traspasos": "Передача бізнесу"
+        "traspasos": "Передача бізнесу",
+        "comprar": "Купити",
+        "alquilar": "Орендувати"
       }
     },
     "motor": {

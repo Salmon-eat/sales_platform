@@ -8,7 +8,8 @@ import { whenNearMeStarts } from "@/lib/near-me";
 const KEY = "bazarcito:filters-sheet";
 const OPEN_EVENT = "bazarcito:open-filters";
 
-/** Opens the filters of the list on screen from elsewhere (the phone side menu). */
+/** Opens the filters of the list on screen from elsewhere (the phone side menu, "advanced filters" in the
+ * head search): the sheet on a phone, the panel brought into view on a wide screen. */
 export function openFilters() {
   window.dispatchEvent(new Event(OPEN_EVENT));
 }
@@ -35,6 +36,7 @@ export function FiltersSheet({ children, total, activeCount, labels }: Props) {
   const [open, setOpen] = useState(false);
   const panel = useRef<HTMLElement>(null);
   const body = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
 
   useLayoutEffect(() => {
     if (Date.now() - kept.at > KEEP_MS) return;
@@ -68,7 +70,14 @@ export function FiltersSheet({ children, total, activeCount, labels }: Props) {
   useEffect(() => whenNearMeStarts(() => setOpen(false)), []);
 
   useEffect(() => {
-    const show = () => setOpen(true);
+    const show = () => {
+      // the "Filters" button shows exactly where the filters are a sheet (the same CSS decides both)
+      if (button.current?.checkVisibility()) return setOpen(true);
+      panel.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      // the first control a visitor can see: the sheet's own head and foot are hidden on a wide screen
+      const controls = panel.current?.querySelectorAll<HTMLElement>("summary, a, button, input") ?? [];
+      [...controls].find((c) => c.checkVisibility())?.focus({ preventScroll: true });
+    };
     window.addEventListener(OPEN_EVENT, show);
     return () => window.removeEventListener(OPEN_EVENT, show);
   }, []);
@@ -94,7 +103,7 @@ export function FiltersSheet({ children, total, activeCount, labels }: Props) {
 
   return (
     <>
-      <button type="button" className="btn btn--ghost-dark btn--sm filters-button" onClick={() => setOpen(true)}>
+      <button ref={button} type="button" className="btn btn--ghost-dark btn--sm filters-button" onClick={() => setOpen(true)}>
         <SlidersHorizontal size={15} aria-hidden /> {labels.filters}
         {activeCount > 0 && <span className="count-badge">{activeCount}</span>}
       </button>

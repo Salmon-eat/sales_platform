@@ -6333,3 +6333,110 @@ button.contact-channel {
   box-shadow: 0 0 0 1px var(--accent);
   background: var(--peach-bg);
 }
+/* the head search's "from – to" price: two boxes in the card a drop-down opens */
+.range-menu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 260px;
+  padding: 10px;
+}
+.range-menu input {
+  width: 0;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14.5px;
+}
+.range-menu input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+/* "advanced filters" under the head search's row, on the right */
+.search-box--panel {
+  flex-wrap: wrap;
+}
+.search-box-advanced {
+  display: inline-flex;
+  flex: 1 0 100%;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 6px 0 0;
+  padding: 4px 6px;
+  border: 0;
+  background: none;
+  color: var(--accent-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.search-box-advanced:hover {
+  text-decoration: underline;
+}
+/* "list / grid" over the results (real estate): the same cards, the photo on top in the grid */
+.view-switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.view-switch button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 30px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.view-switch button[aria-pressed="true"] {
+  background: var(--accent);
+  color: #fff;
+}
+.results-view--grid .search-list {
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 14px;
+}
+.results-view--grid .ad-row--facts {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  height: 100%;
+}
+.results-view--grid .ad-row--facts .ad-row__photo {
+  aspect-ratio: 3 / 2;
+}
+.results-view--grid .ad-row__body {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "head" "place" "facts" "price" "chips" "meta";
+  align-content: start;
+  gap: 6px;
+  padding: 0 4px 4px;
+}
+.results-view--grid .ad-facts,
+.results-view--grid .ad-chips {
+  justify-content: flex-start;
+}
+.results-view--grid .ad-row--facts .ad-row__price {
+  font-size: 21px;
+}
+/* with "list / grid" the heading takes its own line; the chips, the switch and the sorting share the next */
+.search-toolbar:has(.view-switch) .search-count {
+  flex-basis: 100%;
+}
+.view-switch {
+  margin-left: auto;
+}
+.view-switch + .sort-select {
+  margin-left: 0;
+}

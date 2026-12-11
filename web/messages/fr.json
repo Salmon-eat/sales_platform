@@ -408,7 +408,6 @@
     "panelWhereHint": "Région, province, ville ou village",
     "anyKind": "Tous",
     "anyValue": "Peu importe",
-    "priceUpTo": "Jusqu'à {amount} €",
     "sort_year_desc": "Année : plus récents",
     "sort_km_asc": "Moins de kilomètres",
     "driverBlocks": {
@@ -476,7 +475,10 @@
     "placesLoading": "Chargement des lieux…",
     "placesNone": "Aucun lieu avec des annonces sous ce nom. Essayez le code postal.",
     "placesMore": "Tout afficher ({count})",
-    "placesFailed": "Les lieux n’ont pas pu être chargés. Réessayer"
+    "placesFailed": "Les lieux n’ont pas pu être chargés. Réessayer",
+    "advancedFilters": "Filtres avancés",
+    "viewList": "Liste",
+    "viewGrid": "Grille"
   },
   "seo": {
     "whereSpain": "Espagne",
@@ -1157,7 +1159,9 @@
         "navesLogisticas": "Entrepôts logistiques",
         "parkingCamiones": "Parkings poids lourds",
         "terrenos": "Terrains",
-        "traspasos": "Cessions"
+        "traspasos": "Cessions",
+        "comprar": "Acheter",
+        "alquilar": "Louer"
       }
     },
     "motor": {

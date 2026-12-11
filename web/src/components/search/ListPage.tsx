@@ -36,6 +36,7 @@ import { categoryKey } from "@/lib/taxonomy";
 import type { ResolveOut, SearchResponse } from "@/lib/types";
 
 import { FiltersPanel } from "./FiltersPanel";
+import { ResultsView, ViewSwitch } from "./ViewSwitch";
 import { FiltersSheet } from "./FiltersSheet";
 import { headFormFields, headSelects } from "./head-search";
 import { HeadForm } from "./HeadForm";
@@ -243,8 +244,7 @@ export async function ListPage({
         data,
         pairs: canonical,
         sectorSlug: (categoryPage ? state.profession?.slug : state.sector?.slug) ?? null,
-        locale,
-        words: { kind: tb("kind"), price: t("price"), anyKind: t("anyKind"), anyValue: t("anyValue"), upTo: (amount) => t("priceUpTo", { amount }) },
+        words: { kind: tb("kind"), price: t("price"), anyKind: t("anyKind"), anyValue: t("anyValue"), from: t("rangeFrom"), upTo: t("rangeTo") },
       }),
       {
         what: t("panelWhat"),
@@ -253,6 +253,7 @@ export async function ListPage({
         where: t("panelWhere"),
         whereHint: t("panelWhereHint"),
         submit: tb("submit"),
+        ...(headUi.headSearch.advanced ? { advanced: t("advancedFilters") } : {}),
       },
     );
   }
@@ -409,7 +410,7 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
       ? await orFallback(searchListings(locale, state.section.key, [["sort", "new"]], 120), null)
       : null;
   const q = get(canonical, "q");
-  const { sorts, cardLook, countBadge } = sectionUi(state.section.key);
+  const { sorts, cardLook, countBadge, viewSwitch } = sectionUi(state.section.key);
   const listClass = cardLook ? `search-list search-list--${cardLook}` : "search-list";
   // nearest first only makes sense around a town (the API measures from it)
   const nearest = data.location?.level === "municipio" ? ["distance"] : [];
@@ -431,6 +432,7 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
       </FiltersSheet>
 
       <section className="search-results">
+        <MaybeResultsView sectionKey={viewSwitch ? state.section.key : null}>
         {q && <TrackSearch q={q} found={data.total} />}
         <QuickFilters data={data} pairs={canonical} state={state} link={link} />
         <NearMe
@@ -466,6 +468,7 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
               </Link>
             )}
           </div>
+          {viewSwitch && <ViewSwitch labels={{ list: t("viewList"), grid: t("viewGrid") }} />}
           {sorts ? (
             <LinkSelect
               className="sort-select"
@@ -604,10 +607,16 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
           </nav>
         )}
         </NearMe>
+        </MaybeResultsView>
       </section>
       {rail}
     </div>
   );
+}
+
+/** The results in a "list / grid" box when the section offers the choice, as they are otherwise. */
+function MaybeResultsView({ sectionKey, children }: { sectionKey: string | null; children: ReactNode }) {
+  return sectionKey ? <ResultsView sectionKey={sectionKey}>{children}</ResultsView> : children;
 }
 
 function withQueryString(path: string, pairs: Pairs): string {

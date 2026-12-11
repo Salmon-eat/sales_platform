@@ -408,7 +408,6 @@
     "panelWhereHint": "Region, Provinz, Stadt oder Dorf",
     "anyKind": "Alle",
     "anyValue": "Beliebig",
-    "priceUpTo": "Bis {amount} €",
     "sort_year_desc": "Baujahr: neueste",
     "sort_km_asc": "Wenigste Kilometer",
     "driverBlocks": {
@@ -476,7 +475,10 @@
     "placesLoading": "Orte werden geladen…",
     "placesNone": "Kein Ort mit Anzeigen unter diesem Namen. Versuchen Sie die Postleitzahl.",
     "placesMore": "Alle anzeigen ({count})",
-    "placesFailed": "Die Orte konnten nicht geladen werden. Erneut versuchen"
+    "placesFailed": "Die Orte konnten nicht geladen werden. Erneut versuchen",
+    "advancedFilters": "Erweiterte Filter",
+    "viewList": "Liste",
+    "viewGrid": "Raster"
   },
   "seo": {
     "whereSpain": "Spanien",
@@ -1157,7 +1159,9 @@
         "navesLogisticas": "Logistikhallen",
         "parkingCamiones": "Lkw-Parkplätze",
         "terrenos": "Grundstücke",
-        "traspasos": "Übernahmen"
+        "traspasos": "Übernahmen",
+        "comprar": "Kaufen",
+        "alquilar": "Mieten"
       }
     },
     "motor": {

@@ -408,7 +408,6 @@
     "panelWhereHint": "Регион, провинция, город или посёлок",
     "anyKind": "Все",
     "anyValue": "Любая",
-    "priceUpTo": "До {amount} €",
     "sort_year_desc": "Год: новее",
     "sort_km_asc": "Меньший пробег",
     "driverBlocks": {
@@ -476,7 +475,10 @@
     "placesLoading": "Загружаем места…",
     "placesNone": "Такого места с объявлениями нет. Попробуйте почтовый индекс.",
     "placesMore": "Показать все ({count})",
-    "placesFailed": "Не удалось загрузить места. Попробовать ещё раз"
+    "placesFailed": "Не удалось загрузить места. Попробовать ещё раз",
+    "advancedFilters": "Расширенные фильтры",
+    "viewList": "Список",
+    "viewGrid": "Сетка"
   },
   "seo": {
     "whereSpain": "Испания",
@@ -1157,7 +1159,9 @@
         "navesLogisticas": "Логистические склады",
         "parkingCamiones": "Стоянки грузовиков",
         "terrenos": "Земля",
-        "traspasos": "Передача бизнеса"
+        "traspasos": "Передача бизнеса",
+        "comprar": "Купить",
+        "alquilar": "Арендовать"
       }
     },
     "motor": {

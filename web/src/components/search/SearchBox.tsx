@@ -1,16 +1,20 @@
 "use client";
 
-import { ChevronDown, MapPin, Search } from "lucide-react";
+import { ChevronDown, MapPin, Search, SlidersHorizontal } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, type ReactNode, useEffect, useRef, useState } from "react";
 
 import { track } from "@/lib/analytics";
 import { iconByName } from "@/lib/category-icons";
+import { formatFilterNumber } from "@/lib/listing-format";
+import { describeRange } from "@/lib/range-value";
 import type { LocationRef, SuggestResponse } from "@/lib/types";
 
 import { ChoiceMenu } from "./ChoiceMenu";
+import { openFilters } from "./FiltersSheet";
 import { PlaceMenu, takesRadius } from "./PlaceMenu";
+import { RangeMenu } from "./RangeMenu";
 import { RecentSearches } from "./RecentSearches";
 import { useSearchHint } from "./useSearchHint";
 
@@ -37,7 +41,8 @@ type Props = {
   placeCategory?: string | null;
 };
 
-/** One drop-down of the search panel. "category" is turned into the path by the list page. */
+/** One field of the search panel after "where": a drop-down ("category" is turned into the path by the
+ * list page), or a "from – to" range ("500 – 1 500 €"). */
 export type SearchSelect = {
   param: string;
   label: string;
@@ -45,12 +50,14 @@ export type SearchSelect = {
   icon: string;
   /** the first option, meaning "any" */
   anyLabel: string;
-  options: { value: string; label: string }[];
   value?: string | null;
-};
+} & (
+  | { type: "choice"; options: { value: string; label: string }[] }
+  | { type: "range"; words: { from: string; upTo: string }; unit: string }
+);
 
 /** whatHint replaces the section's examples in the text field when a page searches something narrower */
-export type SearchPanelWords = { what: string; whatHint?: string; where: string; whereHint: string; submit: string };
+export type SearchPanelWords = { what: string; whatHint?: string; where: string; whereHint: string; submit: string; advanced?: string };
 
 const DEBOUNCE_MS = 150; // spec §7
 
@@ -188,6 +195,26 @@ export function SearchBox({
       {selects.map((select) => {
         const Icon = iconByName(select.icon);
         const value = chosen[select.param] ?? "";
+        if (select.type === "range") {
+          return (
+            <RangeMenu
+              key={select.param}
+              className="search-box-field search-box-select"
+              label={select.label}
+              value={value}
+              words={select.words}
+              onChange={(next) => setChosen((c) => ({ ...c, [select.param]: next }))}
+              trigger={
+                <>
+                  <Icon size={18} aria-hidden />
+                  <span className="search-box-caption">{select.label}</span>
+                  <span className="search-box-value">{describeRange(value, { ...select.words, unit: select.unit, format: (n) => formatFilterNumber(select.param, n, locale) }) ?? select.anyLabel}</span>
+                  <ChevronDown size={16} className="search-box-chevron" aria-hidden />
+                </>
+              }
+            />
+          );
+        }
         const options = [{ value: "", label: select.anyLabel }, ...select.options, ...pickedTogether(select, value)];
         return (
           <ChoiceMenu
@@ -218,6 +245,12 @@ export function SearchBox({
           t("search.submit")
         )}
       </button>
+      {panel?.advanced && (
+        <button type="button" className="search-box-advanced" onClick={openFilters}>
+          <SlidersHorizontal size={15} aria-hidden />
+          {panel.advanced}
+        </button>
+      )}
 
       {/* an empty box shows what this visitor searched for before */}
       {open && query.trim().length < 2 && <RecentSearches onChoose={() => setOpen(false)} />}
@@ -288,7 +321,7 @@ export function SearchBox({
 
 /** several values picked in the filters (licence classes "c,ce") are shown as one choice, so the
  * drop-down does not read "any" while they still apply; "any" resets them */
-function pickedTogether(select: SearchSelect, value: string): { value: string; label: string }[] {
+function pickedTogether(select: Extract<SearchSelect, { type: "choice" }>, value: string): { value: string; label: string }[] {
   const picked = value.split(",").filter(Boolean);
   if (picked.length < 2) return [];
   const label = (v: string) => select.options.find((o) => o.value === v)?.label ?? v;
