@@ -10,7 +10,7 @@
       "attributes": {
         "operation": "rent",
         "rooms": "2",
-        "furnished": true,
+        "furnishing": "furnished",
         "bills_included": false,
         "bathrooms": "1",
         "area": 75,
@@ -39,7 +39,7 @@
       "price_period": "month",
       "attributes": {
         "operation": "share",
-        "furnished": true,
+        "furnishing": "furnished",
         "bills_included": true,
         "area": 14,
         "features": [
@@ -70,7 +70,9 @@
         "area": 180,
         "features": [
           "garden",
-          "private_pool",
+          "private_pool"
+        ],
+        "surroundings": [
           "near_beach"
         ]
       },
