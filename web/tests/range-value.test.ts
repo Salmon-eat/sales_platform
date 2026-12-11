@@ -18,9 +18,13 @@ test("a range is written with digits only, and is empty when nothing is typed", 
 });
 
 test("a closed range field says both ends, one end, or nothing", () => {
-  const words = { format: (n: number) => n.toLocaleString("es-ES"), from: "desde", upTo: "hasta", unit: "€" };
-  assert.equal(describeRange("500-15000", words), "500 – 15.000 €");
-  assert.equal(describeRange("500-", words), "desde 500 €");
-  assert.equal(describeRange("-15000", words), "hasta 15.000 €");
+  const words = {
+    format: (n: number) => `${n.toLocaleString("fr-FR")} €`,
+    fromValue: (v: string) => `à partir de ${v}`,
+    toValue: (v: string) => `jusqu'à ${v}`,
+  };
+  assert.equal(describeRange("500-15000", words), "500 € – 15\u202f000 €");
+  assert.equal(describeRange("500-", words), "à partir de 500 €");
+  assert.equal(describeRange("-15000", words), "jusqu'à 15\u202f000 €");
   assert.equal(describeRange("", words), null);
 });

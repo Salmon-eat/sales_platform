@@ -8,7 +8,8 @@ type Props = {
   /** "500-1500", "500-", "-1500" or "" */
   value: string;
   onChange: (value: string) => void;
-  /** what the closed field shows: its icon, caption and the range in words, built by the caller */
+  /** what the closed field shows: its icon, caption and the range in words, built by the caller; its
+   * words are also the field's name for screen readers ("Precio, hasta 1 500 €") */
   trigger: ReactNode;
   label: string;
   words: { from: string; upTo: string };
@@ -42,7 +43,7 @@ export function RangeMenu({ value, onChange, trigger, label, words, className }:
         field.current?.focus();
       }}
     >
-      <button ref={field} type="button" className={className} aria-expanded={open} aria-label={label} onClick={() => setOpen((o) => !o)}>
+      <button ref={field} type="button" className={className} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
         {trigger}
       </button>
       {open && (

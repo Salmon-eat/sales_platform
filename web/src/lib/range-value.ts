@@ -14,14 +14,15 @@ export function joinRange(lo: string, hi: string): string {
   return a || b ? `${a}-${b}` : "";
 }
 
-/** What a closed range field reads: "500 – 1 500 €", "desde 500 €", "hasta 1 500 €", or null for none. */
+/** What a closed range field reads: "500 – 1 500 €", "desde 500 €", "jusqu'à 1 500 €", or null for none;
+ * one end is worded by the same messages as the filter chips (search.rangeFromValue / rangeToValue). */
 export function describeRange(
   value: string | null | undefined,
-  { format, from, upTo, unit }: { format: (n: number) => string; from: string; upTo: string; unit: string },
+  { format, fromValue, toValue }: { format: (n: number) => string; fromValue: (v: string) => string; toValue: (v: string) => string },
 ): string | null {
   const [lo, hi] = splitRange(value);
-  if (lo && hi) return `${format(+lo)} – ${format(+hi)} ${unit}`;
-  if (lo) return `${from} ${format(+lo)} ${unit}`;
-  if (hi) return `${upTo} ${format(+hi)} ${unit}`;
+  if (lo && hi) return `${format(+lo)} – ${format(+hi)}`;
+  if (lo) return fromValue(format(+lo));
+  if (hi) return toValue(format(+hi));
   return null;
 }

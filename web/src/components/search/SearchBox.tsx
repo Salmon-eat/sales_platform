@@ -208,7 +208,11 @@ export function SearchBox({
                 <>
                   <Icon size={18} aria-hidden />
                   <span className="search-box-caption">{select.label}</span>
-                  <span className="search-box-value">{describeRange(value, { ...select.words, unit: select.unit, format: (n) => formatFilterNumber(select.param, n, locale) }) ?? select.anyLabel}</span>
+                  <span className="search-box-value">{describeRange(value, {
+                      format: (n) => `${formatFilterNumber(select.param, n, locale)} ${select.unit}`,
+                      fromValue: (v) => t("search.rangeFromValue", { value: v }),
+                      toValue: (v) => t("search.rangeToValue", { value: v }),
+                    }) ?? select.anyLabel}</span>
                   <ChevronDown size={16} className="search-box-chevron" aria-hidden />
                 </>
               }
