@@ -419,6 +419,7 @@ export const SECTION_UI: Record<string, SectionUi> = {
     // the client's photos of the nine kinds (2026-12-11)
     tilePhotos: {
       dir: "motor",
+      all: true,
       kinds: ["coches", "furgonetas", "camiones", "motos", "remolques", "caravanas-y-autocaravanas", "maquinaria-agricola", "maquinaria-industrial", "recambios"],
     },
     // the client's car search (2026-12-03): one field per thing a buyer asks; the model is looked for in
