@@ -141,7 +141,16 @@ export type HeadSelect =
 export const SECTION_UI: Record<string, SectionUi> = {
   // a category page of its own look (CATEGORY_PAGES): the advisers' catalogue of the client's mock-up
   // (2026-12-08); the kinds of paperwork are the tiles, so the search has no drop-down
-  asesoria: { headSearch: { selects: [] }, kindTiles: [] },
+  asesoria: {
+    headSearch: { selects: [] },
+    kindTiles: [],
+    // the client's photos of the nine kinds and "all" (2026-12-11)
+    tilePhotos: {
+      dir: "asesoria",
+      all: true,
+      kinds: ["abogados", "extranjeria", "impuestos", "dgt-transporte", "traducciones", "legalizacion-apostillas", "asesoria-laboral", "gestoria", "autonomos-empresas"],
+    },
+  },
   // the drivers' job search (CATEGORY_PAGES, client's spec 2026-12-08): the search asks the speciality
   // and the licence; the most asked-for specialities are tiles, all of them open in the client's six groups;
   // the filters fold into the spec's blocks
