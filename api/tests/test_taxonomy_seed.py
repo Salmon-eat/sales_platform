@@ -3,10 +3,11 @@
 import json
 from pathlib import Path
 
+import pytest
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.importers.taxonomy import seed_taxonomy
+from app.importers.taxonomy import SeedError, load_seed, seed_taxonomy
 from app.models import AttributeDefinition, Category, Listing
 from app.models.i18n import LANGS
 
@@ -185,3 +186,49 @@ async def test_a_section_field_moved_down_stays_only_with_the_kinds_that_have_it
     assert ads["test-land"].attributes == {}
     assert await _owners(db) == {"test-home"}
     assert any("now belongs to the kinds that use it" in w for w in report.warnings)
+
+
+def test_a_kind_gets_the_fields_of_the_sets_it_names(tmp_path: Path) -> None:
+    rooms = {"key": "rooms", "type": "bool", "label": _all("Rooms")}
+    section = {
+        "key": "test-sets",
+        "slug": _all("test-sets"),
+        "name": _all("Sets"),
+        "field_sets": {"home": [rooms], "rent": [ADR]},
+        "categories": [
+            {"slug": _all("test-flat"), "name": _all("Flat"), "field_sets": ["home", "rent"]},
+            {
+                "slug": _all("test-rooms"),
+                "name": _all("Rooms"),
+                "field_sets": ["rent"],
+                "attributes": [rooms],
+                "children": [{"slug": _all("test-single"), "name": _all("Single")}],
+            },
+        ],
+    }
+    path = tmp_path / "sets.json"
+    path.write_text(json.dumps({"sections": [section]}), encoding="utf-8")
+
+    flat, shared = load_seed(path)["sections"][0]["categories"]
+
+    assert [a["key"] for a in flat["attributes"]] == ["rooms", "adr"]
+    assert [a["key"] for a in shared["attributes"]] == ["adr", "rooms"]
+    assert "attributes" not in shared["children"][0] and "field_sets" not in flat
+
+
+def test_a_kind_naming_an_unknown_set_or_a_field_twice_stops_the_seed(tmp_path: Path) -> None:
+    for kind, error in [
+        ({"field_sets": ["nope"]}, "no field sets"),
+        ({"field_sets": ["rent"], "attributes": [ADR]}, "twice"),
+    ]:
+        section = {
+            "key": "test-sets",
+            "slug": _all("test-sets"),
+            "name": _all("Sets"),
+            "field_sets": {"rent": [ADR]},
+            "categories": [{"slug": _all("test-flat"), "name": _all("Flat"), **kind}],
+        }
+        path = tmp_path / "bad.json"
+        path.write_text(json.dumps({"sections": [section]}), encoding="utf-8")
+        with pytest.raises(SeedError, match=error):
+            load_seed(path)

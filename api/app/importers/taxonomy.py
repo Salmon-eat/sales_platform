@@ -351,8 +351,34 @@ async def _upsert_category(
         await _upsert_category(session, report, section, category, child, i, section_keys, slang)
 
 
+def _with_field_sets(section: dict[str, Any]) -> dict[str, Any]:
+    """A section's named sets of fields ("flat", "rent"), written once and named by each kind that has
+    them (real estate: 33 kinds share ten sets), become those kinds' own attributes; the rest of the seed
+    sees no difference. A kind's own attributes follow its sets'."""
+    sets: dict[str, list[dict[str, Any]]] = section.get("field_sets", {})
+
+    def expand(node: dict[str, Any]) -> dict[str, Any]:
+        names = node.get("field_sets", [])
+        if unknown := sorted(set(names) - set(sets)):
+            raise SeedError(f"category {node['slug']['es']} of {section['key']}: no field sets {unknown}")
+        attributes = [*(a for name in names for a in sets[name]), *node.get("attributes", [])]
+        keys = [a["key"] for a in attributes]
+        if twice := sorted({k for k in keys if keys.count(k) > 1}):
+            raise SeedError(f"category {node['slug']['es']} of {section['key']}: {twice} given twice")
+        expanded = {k: v for k, v in node.items() if k != "field_sets"}
+        if attributes:
+            expanded["attributes"] = attributes
+        if "children" in node:
+            expanded["children"] = [expand(child) for child in node["children"]]
+        return expanded
+
+    return {**section, "categories": [expand(c) for c in section.get("categories", [])]}
+
+
 def load_seed(path: Path = SEED_FILE) -> dict[str, Any]:
-    return json.loads(path.read_text(encoding="utf-8"))
+    """The seed as every reader needs it: field sets already given to the kinds that name them."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {**data, "sections": [_with_field_sets(section) for section in data["sections"]]}
 
 
 async def seed_taxonomy(session: AsyncSession, path: Path = SEED_FILE) -> SeedReport:
