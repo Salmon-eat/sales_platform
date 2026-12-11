@@ -36989,6 +36989,18 @@
                 "uk": "Онлайн",
                 "ru": "Онлайн"
               }
+            },
+            {
+              "value": "phone",
+              "label": {
+                "es": "Por teléfono",
+                "en": "By phone",
+                "pt": "Por telefone",
+                "fr": "Par téléphone",
+                "de": "Telefonisch",
+                "uk": "Телефоном",
+                "ru": "По телефону"
+              }
             }
           ]
         },
@@ -37202,65 +37214,6 @@
         },
         {
           "slug": {
-            "es": "traducciones",
-            "en": "translations",
-            "pt": "traducoes",
-            "fr": "traductions",
-            "de": "uebersetzungen",
-            "uk": "pereklady",
-            "ru": "perevody"
-          },
-          "name": {
-            "es": "Traducciones",
-            "en": "Translations",
-            "pt": "Traduções",
-            "fr": "Traductions",
-            "de": "Übersetzungen",
-            "uk": "Переклади",
-            "ru": "Переводы"
-          },
-          "icon": "languages",
-          "synonyms": {
-            "uk": [
-              "переклад",
-              "перекладач",
-              "присяжний переклад"
-            ],
-            "ru": [
-              "перевод",
-              "переводчик",
-              "присяжный перевод"
-            ],
-            "es": [
-              "traducción",
-              "traductor jurado",
-              "traducciones"
-            ],
-            "en": [
-              "translation",
-              "sworn translation"
-            ],
-            "pt": [
-              "tradução",
-              "tradutor ajuramentado",
-              "traductor jurado",
-              "tradução certificada"
-            ],
-            "fr": [
-              "traduction",
-              "traducteur assermenté",
-              "traduction assermentée"
-            ],
-            "de": [
-              "Übersetzung",
-              "Übersetzer",
-              "beeidigter Übersetzer",
-              "traductor jurado"
-            ]
-          }
-        },
-        {
-          "slug": {
             "es": "belleza",
             "en": "beauty",
             "pt": "beleza",
@@ -37461,22 +37414,67 @@
           "children": [
             {
               "slug": {
-                "es": "residencia-nie",
-                "en": "residence-and-nie",
-                "pt": "residencia-e-nie",
-                "fr": "residence-et-nie",
-                "de": "aufenthalt-und-nie",
-                "uk": "posvidka-i-nie",
-                "ru": "vnzh-i-nie"
+                "es": "abogados",
+                "en": "lawyers",
+                "pt": "advogados",
+                "fr": "avocats",
+                "de": "anwaelte",
+                "uk": "advokaty",
+                "ru": "advokaty"
               },
               "name": {
-                "es": "Residencia y NIE",
-                "en": "Residence and NIE",
-                "pt": "Residência e NIE",
-                "fr": "Séjour et NIE",
-                "de": "Aufenthalt und NIE",
-                "uk": "Посвідка й NIE",
-                "ru": "ВНЖ и NIE"
+                "es": "Abogados",
+                "en": "Lawyers",
+                "pt": "Advogados",
+                "fr": "Avocats",
+                "de": "Anwälte",
+                "uk": "Адвокати",
+                "ru": "Адвокаты"
+              },
+              "icon": "scale",
+              "synonyms": {
+                "es": [
+                  "abogado",
+                  "bufete",
+                  "despacho de abogados",
+                  "letrado"
+                ],
+                "en": [
+                  "lawyer",
+                  "attorney",
+                  "solicitor"
+                ],
+                "uk": [
+                  "адвокат",
+                  "юрист"
+                ],
+                "ru": [
+                  "адвокат",
+                  "юрист"
+                ]
+              },
+              "field_sets": [
+                "lawyer"
+              ]
+            },
+            {
+              "slug": {
+                "es": "extranjeria",
+                "en": "immigration",
+                "pt": "imigracao",
+                "fr": "immigration",
+                "de": "auslaenderrecht",
+                "uk": "imihratsiia",
+                "ru": "immigratsiya"
+              },
+              "name": {
+                "es": "Extranjería",
+                "en": "Immigration",
+                "pt": "Imigração",
+                "fr": "Droit des étrangers",
+                "de": "Ausländerrecht",
+                "uk": "Імміграційні питання",
+                "ru": "Иммиграционные вопросы"
               },
               "icon": "id-card",
               "synonyms": {
@@ -37484,96 +37482,60 @@
                   "TIE",
                   "arraigo",
                   "renovación de residencia",
-                  "tarjeta de residencia"
+                  "tarjeta de residencia",
+                  "autorización de trabajo",
+                  "cuenta ajena",
+                  "cuenta propia",
+                  "Permiso de trabajo",
+                  "nacionalidad española",
+                  "CCSE",
+                  "DELE",
+                  "Nacionalidad"
                 ],
                 "en": [
                   "residence permit",
-                  "TIE"
+                  "TIE",
+                  "Work permit",
+                  "Spanish citizenship",
+                  "nationality",
+                  "Citizenship"
                 ],
                 "uk": [
                   "посвідка на проживання",
                   "ВНЖ",
                   "TIE",
-                  "арайго"
+                  "арайго",
+                  "дозвіл на працю",
+                  "Дозвіл на роботу",
+                  "іспанське громадянство",
+                  "Громадянство"
                 ],
                 "ru": [
                   "вид на жительство",
                   "TIE",
-                  "арайго"
+                  "арайго",
+                  "разрешение на труд",
+                  "Разрешение на работу",
+                  "испанское гражданство",
+                  "Гражданство"
+                ],
+                "pt": [
+                  "Autorização de trabalho",
+                  "Nacionalidade"
+                ],
+                "fr": [
+                  "Permis de travail",
+                  "Nationalité"
+                ],
+                "de": [
+                  "Arbeitserlaubnis",
+                  "Staatsbürgerschaft"
                 ]
-              }
-            },
-            {
-              "slug": {
-                "es": "permiso-de-trabajo",
-                "en": "work-permit",
-                "pt": "autorizacao-de-trabalho",
-                "fr": "permis-de-travail",
-                "de": "arbeitserlaubnis",
-                "uk": "dozvil-na-robotu",
-                "ru": "razreshenie-na-rabotu"
               },
-              "name": {
-                "es": "Permiso de trabajo",
-                "en": "Work permit",
-                "pt": "Autorização de trabalho",
-                "fr": "Permis de travail",
-                "de": "Arbeitserlaubnis",
-                "uk": "Дозвіл на роботу",
-                "ru": "Разрешение на работу"
-              },
-              "icon": "briefcase",
-              "synonyms": {
-                "es": [
-                  "autorización de trabajo",
-                  "cuenta ajena",
-                  "cuenta propia"
-                ],
-                "uk": [
-                  "дозвіл на працю"
-                ],
-                "ru": [
-                  "разрешение на труд"
-                ]
-              }
-            },
-            {
-              "slug": {
-                "es": "nacionalidad",
-                "en": "citizenship",
-                "pt": "nacionalidade",
-                "fr": "nationalite",
-                "de": "staatsbuergerschaft",
-                "uk": "hromadianstvo",
-                "ru": "grazhdanstvo"
-              },
-              "name": {
-                "es": "Nacionalidad",
-                "en": "Citizenship",
-                "pt": "Nacionalidade",
-                "fr": "Nationalité",
-                "de": "Staatsbürgerschaft",
-                "uk": "Громадянство",
-                "ru": "Гражданство"
-              },
-              "icon": "globe",
-              "synonyms": {
-                "es": [
-                  "nacionalidad española",
-                  "CCSE",
-                  "DELE"
-                ],
-                "en": [
-                  "Spanish citizenship",
-                  "nationality"
-                ],
-                "uk": [
-                  "іспанське громадянство"
-                ],
-                "ru": [
-                  "испанское гражданство"
-                ]
-              }
+              "renamed_from": "residencia-nie",
+              "field_sets": [
+                "immigration"
+              ]
             },
             {
               "slug": {
@@ -37615,28 +37577,269 @@
                   "декларация",
                   "налоговый консультант"
                 ]
-              }
+              },
+              "field_sets": [
+                "tax"
+              ]
             },
             {
               "slug": {
-                "es": "asesoria-autonomos",
-                "en": "self-employed-advice",
-                "pt": "apoio-independentes",
-                "fr": "conseil-independants",
-                "de": "beratung-selbststaendige",
-                "uk": "suprovid-autonomo",
-                "ru": "soprovozhdenie-autonomo"
+                "es": "dgt-transporte",
+                "en": "dgt-transport",
+                "pt": "dgt-transportes",
+                "fr": "dgt-transport",
+                "de": "dgt-verkehr",
+                "uk": "dgt-transport",
+                "ru": "dgt-transport"
               },
               "name": {
-                "es": "Asesoría para autónomos",
-                "en": "Advice for the self-employed",
-                "pt": "Apoio a trabalhadores independentes",
-                "fr": "Conseil aux indépendants",
-                "de": "Beratung für Selbstständige",
-                "uk": "Супровід самозайнятих (autónomo)",
-                "ru": "Сопровождение самозанятых (autónomo)"
+                "es": "DGT y transporte",
+                "en": "DGT and transport",
+                "pt": "DGT e transportes",
+                "fr": "DGT et transport",
+                "de": "DGT und Verkehr",
+                "uk": "DGT: права й транспорт",
+                "ru": "DGT: права и транспорт"
               },
-              "icon": "store",
+              "icon": "car-front",
+              "synonyms": {
+                "es": [
+                  "DGT",
+                  "canje de carnet",
+                  "transferencia de coche",
+                  "tráfico"
+                ],
+                "en": [
+                  "driving licence exchange",
+                  "DGT"
+                ],
+                "uk": [
+                  "обмін прав",
+                  "DGT",
+                  "переоформлення авто"
+                ],
+                "ru": [
+                  "обмен прав",
+                  "DGT",
+                  "переоформление авто"
+                ]
+              },
+              "field_sets": [
+                "dgt"
+              ]
+            },
+            {
+              "slug": {
+                "es": "traducciones",
+                "en": "translations",
+                "pt": "traducoes",
+                "fr": "traductions",
+                "de": "uebersetzungen",
+                "uk": "pereklady",
+                "ru": "perevody"
+              },
+              "name": {
+                "es": "Traducciones",
+                "en": "Translations",
+                "pt": "Traduções",
+                "fr": "Traductions",
+                "de": "Übersetzungen",
+                "uk": "Переклади",
+                "ru": "Переводы"
+              },
+              "icon": "languages",
+              "synonyms": {
+                "uk": [
+                  "переклад",
+                  "перекладач",
+                  "присяжний переклад"
+                ],
+                "ru": [
+                  "перевод",
+                  "переводчик",
+                  "присяжный перевод"
+                ],
+                "es": [
+                  "traducción",
+                  "traductor jurado",
+                  "traducciones"
+                ],
+                "en": [
+                  "translation",
+                  "sworn translation"
+                ],
+                "pt": [
+                  "tradução",
+                  "tradutor ajuramentado",
+                  "traductor jurado",
+                  "tradução certificada"
+                ],
+                "fr": [
+                  "traduction",
+                  "traducteur assermenté",
+                  "traduction assermentée"
+                ],
+                "de": [
+                  "Übersetzung",
+                  "Übersetzer",
+                  "beeidigter Übersetzer",
+                  "traductor jurado"
+                ]
+              },
+              "field_sets": [
+                "translation"
+              ]
+            },
+            {
+              "slug": {
+                "es": "legalizacion-apostillas",
+                "en": "legalisation-apostilles",
+                "pt": "legalizacao-apostilas",
+                "fr": "legalisation-apostilles",
+                "de": "legalisation-apostille",
+                "uk": "lehalizatsiia-apostyl",
+                "ru": "legalizatsiya-apostil"
+              },
+              "name": {
+                "es": "Legalización y apostillas",
+                "en": "Legalisation and apostilles",
+                "pt": "Legalização e apostilas",
+                "fr": "Légalisation et apostilles",
+                "de": "Legalisation und Apostille",
+                "uk": "Легалізація й апостиль",
+                "ru": "Легализация и апостиль"
+              },
+              "icon": "stamp",
+              "synonyms": {
+                "es": [
+                  "apostilla",
+                  "apostilla de La Haya",
+                  "legalización"
+                ],
+                "en": [
+                  "apostille",
+                  "legalisation"
+                ],
+                "uk": [
+                  "апостиль",
+                  "легалізація документів"
+                ],
+                "ru": [
+                  "апостиль",
+                  "легализация документов"
+                ]
+              },
+              "field_sets": [
+                "legalisation"
+              ]
+            },
+            {
+              "slug": {
+                "es": "asesoria-laboral",
+                "en": "employment-advice",
+                "pt": "assessoria-laboral",
+                "fr": "conseil-travail",
+                "de": "arbeitsrecht-beratung",
+                "uk": "trudovi-pytannia",
+                "ru": "trudovye-voprosy"
+              },
+              "name": {
+                "es": "Asesoría laboral",
+                "en": "Employment advice",
+                "pt": "Assessoria laboral",
+                "fr": "Conseil en droit du travail",
+                "de": "Arbeitsrechtsberatung",
+                "uk": "Трудові питання",
+                "ru": "Трудовые вопросы"
+              },
+              "icon": "briefcase",
+              "synonyms": {
+                "es": [
+                  "nóminas",
+                  "graduado social",
+                  "contratos de trabajo"
+                ],
+                "en": [
+                  "payroll",
+                  "employment law"
+                ],
+                "uk": [
+                  "зарплатні відомості",
+                  "трудовий договір"
+                ],
+                "ru": [
+                  "расчётные листы",
+                  "трудовой договор"
+                ]
+              },
+              "field_sets": [
+                "labour"
+              ]
+            },
+            {
+              "slug": {
+                "es": "gestoria",
+                "en": "paperwork-agency",
+                "pt": "gestoria",
+                "fr": "demarches-administratives",
+                "de": "behoerdengaenge",
+                "uk": "hestoriia",
+                "ru": "gestoriya"
+              },
+              "name": {
+                "es": "Gestoría",
+                "en": "Paperwork agency",
+                "pt": "Gestoria",
+                "fr": "Démarches administratives",
+                "de": "Behördengänge",
+                "uk": "Гестор: адмінпослуги",
+                "ru": "Гестор: админуслуги"
+              },
+              "icon": "file-text",
+              "synonyms": {
+                "es": [
+                  "gestor",
+                  "gestoría administrativa",
+                  "trámites"
+                ],
+                "en": [
+                  "gestor",
+                  "paperwork"
+                ],
+                "uk": [
+                  "гестор",
+                  "гесторія",
+                  "оформлення документів"
+                ],
+                "ru": [
+                  "гестор",
+                  "оформление документов"
+                ]
+              },
+              "field_sets": [
+                "paperwork"
+              ]
+            },
+            {
+              "slug": {
+                "es": "autonomos-empresas",
+                "en": "self-employed-companies",
+                "pt": "independentes-empresas",
+                "fr": "independants-entreprises",
+                "de": "selbststaendige-unternehmen",
+                "uk": "autonomo-kompanii",
+                "ru": "autonomo-kompanii"
+              },
+              "name": {
+                "es": "Autónomos y empresas",
+                "en": "Self-employed and companies",
+                "pt": "Independentes e empresas",
+                "fr": "Indépendants et entreprises",
+                "de": "Selbstständige und Unternehmen",
+                "uk": "Autónomo та компанії",
+                "ru": "Autónomo и компании"
+              },
+              "icon": "building-2",
               "synonyms": {
                 "es": [
                   "autónomo",
@@ -37655,11 +37858,4283 @@
                   "автономо",
                   "ИП"
                 ]
-              }
+              },
+              "renamed_from": "asesoria-autonomos",
+              "field_sets": [
+                "business"
+              ]
+            }
+          ],
+          "attributes": [
+            {
+              "key": "service_language",
+              "type": "multi_enum",
+              "label": {
+                "es": "Idioma de atención",
+                "en": "Language spoken",
+                "pt": "Idioma de atendimento",
+                "fr": "Langue parlée",
+                "de": "Sprache",
+                "uk": "Мова обслуговування",
+                "ru": "Язык обслуживания"
+              },
+              "options": [
+                {
+                  "value": "es",
+                  "label": {
+                    "es": "Español",
+                    "en": "Spanish",
+                    "pt": "Espanhol",
+                    "fr": "Espagnol",
+                    "de": "Spanisch",
+                    "uk": "Іспанською",
+                    "ru": "По-испански"
+                  }
+                },
+                {
+                  "value": "en",
+                  "label": {
+                    "es": "Inglés",
+                    "en": "English",
+                    "pt": "Inglês",
+                    "fr": "Anglais",
+                    "de": "Englisch",
+                    "uk": "Англійською",
+                    "ru": "По-английски"
+                  }
+                },
+                {
+                  "value": "pt",
+                  "label": {
+                    "es": "Portugués",
+                    "en": "Portuguese",
+                    "pt": "Português",
+                    "fr": "Portugais",
+                    "de": "Portugiesisch",
+                    "uk": "Португальською",
+                    "ru": "По-португальски"
+                  }
+                },
+                {
+                  "value": "fr",
+                  "label": {
+                    "es": "Francés",
+                    "en": "French",
+                    "pt": "Francês",
+                    "fr": "Français",
+                    "de": "Französisch",
+                    "uk": "Французькою",
+                    "ru": "По-французски"
+                  }
+                },
+                {
+                  "value": "de",
+                  "label": {
+                    "es": "Alemán",
+                    "en": "German",
+                    "pt": "Alemão",
+                    "fr": "Allemand",
+                    "de": "Deutsch",
+                    "uk": "Німецькою",
+                    "ru": "По-немецки"
+                  }
+                },
+                {
+                  "value": "ru",
+                  "label": {
+                    "es": "Ruso",
+                    "en": "Russian",
+                    "pt": "Russo",
+                    "fr": "Russe",
+                    "de": "Russisch",
+                    "uk": "Російською",
+                    "ru": "По-русски"
+                  }
+                },
+                {
+                  "value": "uk",
+                  "label": {
+                    "es": "Ucraniano",
+                    "en": "Ukrainian",
+                    "pt": "Ucraniano",
+                    "fr": "Ukrainien",
+                    "de": "Ukrainisch",
+                    "uk": "Українською",
+                    "ru": "По-украински"
+                  }
+                },
+                {
+                  "value": "ro",
+                  "label": {
+                    "es": "Rumano",
+                    "en": "Romanian",
+                    "pt": "Romeno",
+                    "fr": "Roumain",
+                    "de": "Rumänisch",
+                    "uk": "Румунською",
+                    "ru": "По-румынски"
+                  }
+                },
+                {
+                  "value": "pl",
+                  "label": {
+                    "es": "Polaco",
+                    "en": "Polish",
+                    "pt": "Polaco",
+                    "fr": "Polonais",
+                    "de": "Polnisch",
+                    "uk": "Польською",
+                    "ru": "По-польски"
+                  }
+                },
+                {
+                  "value": "it",
+                  "label": {
+                    "es": "Italiano",
+                    "en": "Italian",
+                    "pt": "Italiano",
+                    "fr": "Italien",
+                    "de": "Italienisch",
+                    "uk": "Італійською",
+                    "ru": "По-итальянски"
+                  }
+                }
+              ],
+              "facet_order": 3
+            },
+            {
+              "key": "free_consultation",
+              "type": "bool",
+              "label": {
+                "es": "Primera consulta gratis",
+                "en": "Free first consultation",
+                "pt": "Primeira consulta grátis",
+                "fr": "Première consultation gratuite",
+                "de": "Erstberatung kostenlos",
+                "uk": "Перша консультація безкоштовно",
+                "ru": "Первая консультация бесплатно"
+              },
+              "facet_order": 4
+            },
+            {
+              "key": "free_estimate",
+              "type": "bool",
+              "label": {
+                "es": "Presupuesto gratis",
+                "en": "Free estimate",
+                "pt": "Orçamento grátis",
+                "fr": "Devis gratuit",
+                "de": "Kostenloser Kostenvoranschlag",
+                "uk": "Безкоштовний кошторис",
+                "ru": "Бесплатная смета"
+              },
+              "facet_order": 5
+            },
+            {
+              "key": "open_24h",
+              "type": "bool",
+              "label": {
+                "es": "24 horas",
+                "en": "24 hours",
+                "pt": "24 horas",
+                "fr": "24 h/24",
+                "de": "Rund um die Uhr",
+                "uk": "Цілодобово",
+                "ru": "Круглосуточно"
+              },
+              "facet_order": 6
+            },
+            {
+              "key": "weekends",
+              "type": "bool",
+              "label": {
+                "es": "Fines de semana",
+                "en": "Weekends",
+                "pt": "Fins de semana",
+                "fr": "Le week-end",
+                "de": "Am Wochenende",
+                "uk": "Працює у вихідні",
+                "ru": "Работает в выходные"
+              },
+              "facet_order": 7
             }
           ]
         }
-      ]
+      ],
+      "field_sets": {
+        "lawyer": [
+          {
+            "key": "legal_area",
+            "type": "multi_enum",
+            "label": {
+              "es": "Especialidad",
+              "en": "Area of law",
+              "pt": "Especialidade",
+              "fr": "Spécialité",
+              "de": "Rechtsgebiet",
+              "uk": "Спеціалізація",
+              "ru": "Специализация"
+            },
+            "options": [
+              {
+                "value": "civil",
+                "label": {
+                  "es": "Civil",
+                  "en": "Civil",
+                  "pt": "Civil",
+                  "fr": "Civil",
+                  "de": "Zivilrecht",
+                  "uk": "Цивільне право",
+                  "ru": "Гражданское право"
+                }
+              },
+              {
+                "value": "penal",
+                "label": {
+                  "es": "Penal",
+                  "en": "Criminal",
+                  "pt": "Penal",
+                  "fr": "Pénal",
+                  "de": "Strafrecht",
+                  "uk": "Кримінальне право",
+                  "ru": "Уголовное право"
+                }
+              },
+              {
+                "value": "laboral",
+                "label": {
+                  "es": "Laboral",
+                  "en": "Employment",
+                  "pt": "Laboral",
+                  "fr": "Travail",
+                  "de": "Arbeitsrecht",
+                  "uk": "Трудове право",
+                  "ru": "Трудовое право"
+                }
+              },
+              {
+                "value": "familia",
+                "label": {
+                  "es": "Familia",
+                  "en": "Family",
+                  "pt": "Família",
+                  "fr": "Famille",
+                  "de": "Familienrecht",
+                  "uk": "Сімейне право",
+                  "ru": "Семейное право"
+                }
+              },
+              {
+                "value": "extranjeria",
+                "label": {
+                  "es": "Extranjería",
+                  "en": "Immigration",
+                  "pt": "Imigração",
+                  "fr": "Droit des étrangers",
+                  "de": "Ausländerrecht",
+                  "uk": "Імміграційне право",
+                  "ru": "Миграционное право"
+                }
+              },
+              {
+                "value": "mercantil",
+                "label": {
+                  "es": "Mercantil",
+                  "en": "Business",
+                  "pt": "Comercial",
+                  "fr": "Commercial",
+                  "de": "Handelsrecht",
+                  "uk": "Господарське право",
+                  "ru": "Хозяйственное право"
+                }
+              },
+              {
+                "value": "administrativo",
+                "label": {
+                  "es": "Administrativo",
+                  "en": "Administrative",
+                  "pt": "Administrativo",
+                  "fr": "Administratif",
+                  "de": "Verwaltungsrecht",
+                  "uk": "Адміністративне право",
+                  "ru": "Административное право"
+                }
+              },
+              {
+                "value": "trafico",
+                "label": {
+                  "es": "Tráfico",
+                  "en": "Traffic",
+                  "pt": "Trânsito",
+                  "fr": "Circulation routière",
+                  "de": "Verkehrsrecht",
+                  "uk": "Дорожнє право",
+                  "ru": "Дорожное право"
+                }
+              },
+              {
+                "value": "inmobiliario",
+                "label": {
+                  "es": "Inmobiliario",
+                  "en": "Property",
+                  "pt": "Imobiliário",
+                  "fr": "Immobilier",
+                  "de": "Immobilienrecht",
+                  "uk": "Нерухомість",
+                  "ru": "Недвижимость"
+                }
+              },
+              {
+                "value": "herencias",
+                "label": {
+                  "es": "Herencias",
+                  "en": "Inheritance",
+                  "pt": "Heranças",
+                  "fr": "Successions",
+                  "de": "Erbrecht",
+                  "uk": "Спадщина",
+                  "ru": "Наследство"
+                }
+              },
+              {
+                "value": "fiscal",
+                "label": {
+                  "es": "Fiscal",
+                  "en": "Tax",
+                  "pt": "Fiscal",
+                  "fr": "Fiscal",
+                  "de": "Steuerrecht",
+                  "uk": "Податкове право",
+                  "ru": "Налоговое право"
+                }
+              },
+              {
+                "value": "consumo",
+                "label": {
+                  "es": "Consumo",
+                  "en": "Consumer",
+                  "pt": "Consumo",
+                  "fr": "Consommation",
+                  "de": "Verbraucherrecht",
+                  "uk": "Захист споживачів",
+                  "ru": "Защита потребителей"
+                }
+              }
+            ],
+            "facet_order": 10
+          },
+          {
+            "key": "bar_member",
+            "type": "bool",
+            "label": {
+              "es": "Colegiado",
+              "en": "Registered with the Bar",
+              "pt": "Inscrito na Ordem",
+              "fr": "Inscrit au barreau",
+              "de": "Bei der Anwaltskammer zugelassen",
+              "uk": "Член колегії адвокатів",
+              "ru": "Член коллегии адвокатов"
+            },
+            "facet_order": 11
+          },
+          {
+            "key": "experience_years",
+            "type": "enum",
+            "label": {
+              "es": "Experiencia",
+              "en": "Experience",
+              "pt": "Experiência",
+              "fr": "Expérience",
+              "de": "Erfahrung",
+              "uk": "Досвід",
+              "ru": "Опыт"
+            },
+            "facet_order": 12,
+            "options": [
+              {
+                "value": "0-2",
+                "label": {
+                  "es": "Hasta 2 años",
+                  "en": "Up to 2 years",
+                  "pt": "Até 2 anos",
+                  "fr": "Jusqu'à 2 ans",
+                  "de": "Bis 2 Jahre",
+                  "uk": "До 2 років",
+                  "ru": "До 2 лет"
+                }
+              },
+              {
+                "value": "3-5",
+                "label": {
+                  "es": "3–5 años",
+                  "en": "3–5 years",
+                  "pt": "3–5 anos",
+                  "fr": "3–5 ans",
+                  "de": "3–5 Jahre",
+                  "uk": "3–5 років",
+                  "ru": "3–5 лет"
+                }
+              },
+              {
+                "value": "6-10",
+                "label": {
+                  "es": "6–10 años",
+                  "en": "6–10 years",
+                  "pt": "6–10 anos",
+                  "fr": "6–10 ans",
+                  "de": "6–10 Jahre",
+                  "uk": "6–10 років",
+                  "ru": "6–10 лет"
+                }
+              },
+              {
+                "value": "10+",
+                "label": {
+                  "es": "Más de 10 años",
+                  "en": "Over 10 years",
+                  "pt": "Mais de 10 anos",
+                  "fr": "Plus de 10 ans",
+                  "de": "Über 10 Jahre",
+                  "uk": "Понад 10 років",
+                  "ru": "Более 10 лет"
+                }
+              }
+            ]
+          },
+          {
+            "key": "jurisdiction",
+            "type": "multi_enum",
+            "label": {
+              "es": "Ámbito territorial",
+              "en": "Where they take cases",
+              "pt": "Âmbito territorial",
+              "fr": "Ressort",
+              "de": "Tätigkeitsgebiet",
+              "uk": "Юрисдикція",
+              "ru": "Юрисдикция"
+            },
+            "options": [
+              {
+                "value": "toda-espana",
+                "label": {
+                  "es": "Toda España",
+                  "en": "All of Spain",
+                  "pt": "Toda a Espanha",
+                  "fr": "Toute l'Espagne",
+                  "de": "Ganz Spanien",
+                  "uk": "Уся Іспанія",
+                  "ru": "Вся Испания"
+                }
+              },
+              {
+                "value": "andalucia",
+                "label": {
+                  "es": "Andalucía",
+                  "en": "Andalusia",
+                  "pt": "Andaluzia",
+                  "fr": "Andalousie",
+                  "de": "Andalusien",
+                  "uk": "Андалусія",
+                  "ru": "Андалусия"
+                }
+              },
+              {
+                "value": "aragon",
+                "label": {
+                  "es": "Aragón",
+                  "en": "Aragon",
+                  "pt": "Aragão",
+                  "fr": "Aragon",
+                  "de": "Aragonien",
+                  "uk": "Арагон",
+                  "ru": "Арагон"
+                }
+              },
+              {
+                "value": "asturias",
+                "label": {
+                  "es": "Asturias",
+                  "en": "Asturias",
+                  "pt": "Astúrias",
+                  "fr": "Asturies",
+                  "de": "Asturien",
+                  "uk": "Астурія",
+                  "ru": "Астурия"
+                }
+              },
+              {
+                "value": "baleares",
+                "label": {
+                  "es": "Islas Baleares",
+                  "en": "Balearic Islands",
+                  "pt": "Ilhas Baleares",
+                  "fr": "Îles Baléares",
+                  "de": "Balearen",
+                  "uk": "Балеарські острови",
+                  "ru": "Балеарские острова"
+                }
+              },
+              {
+                "value": "canarias",
+                "label": {
+                  "es": "Canarias",
+                  "en": "Canary Islands",
+                  "pt": "Canárias",
+                  "fr": "Canaries",
+                  "de": "Kanaren",
+                  "uk": "Канарські острови",
+                  "ru": "Канарские острова"
+                }
+              },
+              {
+                "value": "cantabria",
+                "label": {
+                  "es": "Cantabria",
+                  "en": "Cantabria",
+                  "pt": "Cantábria",
+                  "fr": "Cantabrie",
+                  "de": "Kantabrien",
+                  "uk": "Кантабрія",
+                  "ru": "Кантабрия"
+                }
+              },
+              {
+                "value": "castilla-la-mancha",
+                "label": {
+                  "es": "Castilla-La Mancha",
+                  "en": "Castile-La Mancha",
+                  "pt": "Castela-Mancha",
+                  "fr": "Castille-La Manche",
+                  "de": "Kastilien-La Mancha",
+                  "uk": "Кастилія-Ла-Манча",
+                  "ru": "Кастилия-Ла-Манча"
+                }
+              },
+              {
+                "value": "castilla-y-leon",
+                "label": {
+                  "es": "Castilla y León",
+                  "en": "Castile and León",
+                  "pt": "Castela e Leão",
+                  "fr": "Castille-et-León",
+                  "de": "Kastilien und León",
+                  "uk": "Кастилія і Леон",
+                  "ru": "Кастилия и Леон"
+                }
+              },
+              {
+                "value": "cataluna",
+                "label": {
+                  "es": "Cataluña",
+                  "en": "Catalonia",
+                  "pt": "Catalunha",
+                  "fr": "Catalogne",
+                  "de": "Katalonien",
+                  "uk": "Каталонія",
+                  "ru": "Каталония"
+                }
+              },
+              {
+                "value": "comunidad-valenciana",
+                "label": {
+                  "es": "Comunidad Valenciana",
+                  "en": "Valencian Community",
+                  "pt": "Comunidade Valenciana",
+                  "fr": "Communauté valencienne",
+                  "de": "Valencianische Gemeinschaft",
+                  "uk": "Валенсійська громада",
+                  "ru": "Валенсийское сообщество"
+                }
+              },
+              {
+                "value": "extremadura",
+                "label": {
+                  "es": "Extremadura",
+                  "en": "Extremadura",
+                  "pt": "Estremadura",
+                  "fr": "Estrémadure",
+                  "de": "Extremadura",
+                  "uk": "Естремадура",
+                  "ru": "Эстремадура"
+                }
+              },
+              {
+                "value": "galicia",
+                "label": {
+                  "es": "Galicia",
+                  "en": "Galicia",
+                  "pt": "Galiza",
+                  "fr": "Galice",
+                  "de": "Galicien",
+                  "uk": "Галісія",
+                  "ru": "Галисия"
+                }
+              },
+              {
+                "value": "madrid",
+                "label": {
+                  "es": "Comunidad de Madrid",
+                  "en": "Community of Madrid",
+                  "pt": "Comunidade de Madrid",
+                  "fr": "Communauté de Madrid",
+                  "de": "Region Madrid",
+                  "uk": "Мадрид (громада)",
+                  "ru": "Мадрид (сообщество)"
+                }
+              },
+              {
+                "value": "murcia",
+                "label": {
+                  "es": "Región de Murcia",
+                  "en": "Region of Murcia",
+                  "pt": "Região de Múrcia",
+                  "fr": "Région de Murcie",
+                  "de": "Region Murcia",
+                  "uk": "Мурсія",
+                  "ru": "Мурсия"
+                }
+              },
+              {
+                "value": "navarra",
+                "label": {
+                  "es": "Navarra",
+                  "en": "Navarre",
+                  "pt": "Navarra",
+                  "fr": "Navarre",
+                  "de": "Navarra",
+                  "uk": "Наварра",
+                  "ru": "Наварра"
+                }
+              },
+              {
+                "value": "pais-vasco",
+                "label": {
+                  "es": "País Vasco",
+                  "en": "Basque Country",
+                  "pt": "País Basco",
+                  "fr": "Pays basque",
+                  "de": "Baskenland",
+                  "uk": "Країна Басків",
+                  "ru": "Страна Басков"
+                }
+              },
+              {
+                "value": "la-rioja",
+                "label": {
+                  "es": "La Rioja",
+                  "en": "La Rioja",
+                  "pt": "La Rioja",
+                  "fr": "La Rioja",
+                  "de": "La Rioja",
+                  "uk": "Ла-Ріоха",
+                  "ru": "Ла-Риоха"
+                }
+              },
+              {
+                "value": "ceuta-melilla",
+                "label": {
+                  "es": "Ceuta y Melilla",
+                  "en": "Ceuta and Melilla",
+                  "pt": "Ceuta e Melilla",
+                  "fr": "Ceuta et Melilla",
+                  "de": "Ceuta und Melilla",
+                  "uk": "Сеута й Мелілья",
+                  "ru": "Сеута и Мелилья"
+                }
+              }
+            ],
+            "facet_order": 13
+          },
+          {
+            "key": "court_representation",
+            "type": "bool",
+            "label": {
+              "es": "Representación en juicio",
+              "en": "Represents in court",
+              "pt": "Representação em tribunal",
+              "fr": "Représentation en justice",
+              "de": "Vertretung vor Gericht",
+              "uk": "Представництво в суді",
+              "ru": "Представительство в суде"
+            },
+            "facet_order": 14
+          }
+        ],
+        "immigration": [
+          {
+            "key": "client_nationality",
+            "type": "multi_enum",
+            "label": {
+              "es": "Nacionalidad del cliente",
+              "en": "Client's nationality",
+              "pt": "Nacionalidade do cliente",
+              "fr": "Nationalité du client",
+              "de": "Staatsangehörigkeit des Kunden",
+              "uk": "Громадянство клієнта",
+              "ru": "Гражданство клиента"
+            },
+            "options": [
+              {
+                "value": "espana",
+                "label": {
+                  "es": "España",
+                  "en": "Spain",
+                  "pt": "Espanha",
+                  "fr": "Espagne",
+                  "de": "Spanien",
+                  "uk": "Іспанія",
+                  "ru": "Испания"
+                }
+              },
+              {
+                "value": "ucrania",
+                "label": {
+                  "es": "Ucrania",
+                  "en": "Ukraine",
+                  "pt": "Ucrânia",
+                  "fr": "Ukraine",
+                  "de": "Ukraine",
+                  "uk": "Україна",
+                  "ru": "Украина"
+                }
+              },
+              {
+                "value": "rusia",
+                "label": {
+                  "es": "Rusia",
+                  "en": "Russia",
+                  "pt": "Rússia",
+                  "fr": "Russie",
+                  "de": "Russland",
+                  "uk": "Росія",
+                  "ru": "Россия"
+                }
+              },
+              {
+                "value": "bielorrusia",
+                "label": {
+                  "es": "Bielorrusia",
+                  "en": "Belarus",
+                  "pt": "Bielorrússia",
+                  "fr": "Biélorussie",
+                  "de": "Belarus",
+                  "uk": "Білорусь",
+                  "ru": "Беларусь"
+                }
+              },
+              {
+                "value": "moldavia",
+                "label": {
+                  "es": "Moldavia",
+                  "en": "Moldova",
+                  "pt": "Moldávia",
+                  "fr": "Moldavie",
+                  "de": "Moldau",
+                  "uk": "Молдова",
+                  "ru": "Молдова"
+                }
+              },
+              {
+                "value": "georgia",
+                "label": {
+                  "es": "Georgia",
+                  "en": "Georgia",
+                  "pt": "Geórgia",
+                  "fr": "Géorgie",
+                  "de": "Georgien",
+                  "uk": "Грузія",
+                  "ru": "Грузия"
+                }
+              },
+              {
+                "value": "kazajistan",
+                "label": {
+                  "es": "Kazajistán",
+                  "en": "Kazakhstan",
+                  "pt": "Cazaquistão",
+                  "fr": "Kazakhstan",
+                  "de": "Kasachstan",
+                  "uk": "Казахстан",
+                  "ru": "Казахстан"
+                }
+              },
+              {
+                "value": "rumania",
+                "label": {
+                  "es": "Rumanía",
+                  "en": "Romania",
+                  "pt": "Roménia",
+                  "fr": "Roumanie",
+                  "de": "Rumänien",
+                  "uk": "Румунія",
+                  "ru": "Румыния"
+                }
+              },
+              {
+                "value": "bulgaria",
+                "label": {
+                  "es": "Bulgaria",
+                  "en": "Bulgaria",
+                  "pt": "Bulgária",
+                  "fr": "Bulgarie",
+                  "de": "Bulgarien",
+                  "uk": "Болгарія",
+                  "ru": "Болгария"
+                }
+              },
+              {
+                "value": "polonia",
+                "label": {
+                  "es": "Polonia",
+                  "en": "Poland",
+                  "pt": "Polónia",
+                  "fr": "Pologne",
+                  "de": "Polen",
+                  "uk": "Польща",
+                  "ru": "Польша"
+                }
+              },
+              {
+                "value": "portugal",
+                "label": {
+                  "es": "Portugal",
+                  "en": "Portugal",
+                  "pt": "Portugal",
+                  "fr": "Portugal",
+                  "de": "Portugal",
+                  "uk": "Португалія",
+                  "ru": "Португалия"
+                }
+              },
+              {
+                "value": "francia",
+                "label": {
+                  "es": "Francia",
+                  "en": "France",
+                  "pt": "França",
+                  "fr": "France",
+                  "de": "Frankreich",
+                  "uk": "Франція",
+                  "ru": "Франция"
+                }
+              },
+              {
+                "value": "italia",
+                "label": {
+                  "es": "Italia",
+                  "en": "Italy",
+                  "pt": "Itália",
+                  "fr": "Italie",
+                  "de": "Italien",
+                  "uk": "Італія",
+                  "ru": "Италия"
+                }
+              },
+              {
+                "value": "alemania",
+                "label": {
+                  "es": "Alemania",
+                  "en": "Germany",
+                  "pt": "Alemanha",
+                  "fr": "Allemagne",
+                  "de": "Deutschland",
+                  "uk": "Німеччина",
+                  "ru": "Германия"
+                }
+              },
+              {
+                "value": "reino-unido",
+                "label": {
+                  "es": "Reino Unido",
+                  "en": "United Kingdom",
+                  "pt": "Reino Unido",
+                  "fr": "Royaume-Uni",
+                  "de": "Vereinigtes Königreich",
+                  "uk": "Велика Британія",
+                  "ru": "Великобритания"
+                }
+              },
+              {
+                "value": "marruecos",
+                "label": {
+                  "es": "Marruecos",
+                  "en": "Morocco",
+                  "pt": "Marrocos",
+                  "fr": "Maroc",
+                  "de": "Marokko",
+                  "uk": "Марокко",
+                  "ru": "Марокко"
+                }
+              },
+              {
+                "value": "argelia",
+                "label": {
+                  "es": "Argelia",
+                  "en": "Algeria",
+                  "pt": "Argélia",
+                  "fr": "Algérie",
+                  "de": "Algerien",
+                  "uk": "Алжир",
+                  "ru": "Алжир"
+                }
+              },
+              {
+                "value": "senegal",
+                "label": {
+                  "es": "Senegal",
+                  "en": "Senegal",
+                  "pt": "Senegal",
+                  "fr": "Sénégal",
+                  "de": "Senegal",
+                  "uk": "Сенегал",
+                  "ru": "Сенегал"
+                }
+              },
+              {
+                "value": "nigeria",
+                "label": {
+                  "es": "Nigeria",
+                  "en": "Nigeria",
+                  "pt": "Nigéria",
+                  "fr": "Nigeria",
+                  "de": "Nigeria",
+                  "uk": "Нігерія",
+                  "ru": "Нигерия"
+                }
+              },
+              {
+                "value": "colombia",
+                "label": {
+                  "es": "Colombia",
+                  "en": "Colombia",
+                  "pt": "Colômbia",
+                  "fr": "Colombie",
+                  "de": "Kolumbien",
+                  "uk": "Колумбія",
+                  "ru": "Колумбия"
+                }
+              },
+              {
+                "value": "venezuela",
+                "label": {
+                  "es": "Venezuela",
+                  "en": "Venezuela",
+                  "pt": "Venezuela",
+                  "fr": "Venezuela",
+                  "de": "Venezuela",
+                  "uk": "Венесуела",
+                  "ru": "Венесуэла"
+                }
+              },
+              {
+                "value": "ecuador",
+                "label": {
+                  "es": "Ecuador",
+                  "en": "Ecuador",
+                  "pt": "Equador",
+                  "fr": "Équateur",
+                  "de": "Ecuador",
+                  "uk": "Еквадор",
+                  "ru": "Эквадор"
+                }
+              },
+              {
+                "value": "peru",
+                "label": {
+                  "es": "Perú",
+                  "en": "Peru",
+                  "pt": "Peru",
+                  "fr": "Pérou",
+                  "de": "Peru",
+                  "uk": "Перу",
+                  "ru": "Перу"
+                }
+              },
+              {
+                "value": "argentina",
+                "label": {
+                  "es": "Argentina",
+                  "en": "Argentina",
+                  "pt": "Argentina",
+                  "fr": "Argentine",
+                  "de": "Argentinien",
+                  "uk": "Аргентина",
+                  "ru": "Аргентина"
+                }
+              },
+              {
+                "value": "bolivia",
+                "label": {
+                  "es": "Bolivia",
+                  "en": "Bolivia",
+                  "pt": "Bolívia",
+                  "fr": "Bolivie",
+                  "de": "Bolivien",
+                  "uk": "Болівія",
+                  "ru": "Боливия"
+                }
+              },
+              {
+                "value": "paraguay",
+                "label": {
+                  "es": "Paraguay",
+                  "en": "Paraguay",
+                  "pt": "Paraguai",
+                  "fr": "Paraguay",
+                  "de": "Paraguay",
+                  "uk": "Парагвай",
+                  "ru": "Парагвай"
+                }
+              },
+              {
+                "value": "honduras",
+                "label": {
+                  "es": "Honduras",
+                  "en": "Honduras",
+                  "pt": "Honduras",
+                  "fr": "Honduras",
+                  "de": "Honduras",
+                  "uk": "Гондурас",
+                  "ru": "Гондурас"
+                }
+              },
+              {
+                "value": "cuba",
+                "label": {
+                  "es": "Cuba",
+                  "en": "Cuba",
+                  "pt": "Cuba",
+                  "fr": "Cuba",
+                  "de": "Kuba",
+                  "uk": "Куба",
+                  "ru": "Куба"
+                }
+              },
+              {
+                "value": "republica-dominicana",
+                "label": {
+                  "es": "República Dominicana",
+                  "en": "Dominican Republic",
+                  "pt": "República Dominicana",
+                  "fr": "République dominicaine",
+                  "de": "Dominikanische Republik",
+                  "uk": "Домініканська Республіка",
+                  "ru": "Доминиканская Республика"
+                }
+              },
+              {
+                "value": "mexico",
+                "label": {
+                  "es": "México",
+                  "en": "Mexico",
+                  "pt": "México",
+                  "fr": "Mexique",
+                  "de": "Mexiko",
+                  "uk": "Мексика",
+                  "ru": "Мексика"
+                }
+              },
+              {
+                "value": "brasil",
+                "label": {
+                  "es": "Brasil",
+                  "en": "Brazil",
+                  "pt": "Brasil",
+                  "fr": "Brésil",
+                  "de": "Brasilien",
+                  "uk": "Бразилія",
+                  "ru": "Бразилия"
+                }
+              },
+              {
+                "value": "estados-unidos",
+                "label": {
+                  "es": "Estados Unidos",
+                  "en": "United States",
+                  "pt": "Estados Unidos",
+                  "fr": "États-Unis",
+                  "de": "USA",
+                  "uk": "США",
+                  "ru": "США"
+                }
+              },
+              {
+                "value": "china",
+                "label": {
+                  "es": "China",
+                  "en": "China",
+                  "pt": "China",
+                  "fr": "Chine",
+                  "de": "China",
+                  "uk": "Китай",
+                  "ru": "Китай"
+                }
+              },
+              {
+                "value": "india",
+                "label": {
+                  "es": "India",
+                  "en": "India",
+                  "pt": "Índia",
+                  "fr": "Inde",
+                  "de": "Indien",
+                  "uk": "Індія",
+                  "ru": "Индия"
+                }
+              },
+              {
+                "value": "pakistan",
+                "label": {
+                  "es": "Pakistán",
+                  "en": "Pakistan",
+                  "pt": "Paquistão",
+                  "fr": "Pakistan",
+                  "de": "Pakistan",
+                  "uk": "Пакистан",
+                  "ru": "Пакистан"
+                }
+              },
+              {
+                "value": "filipinas",
+                "label": {
+                  "es": "Filipinas",
+                  "en": "Philippines",
+                  "pt": "Filipinas",
+                  "fr": "Philippines",
+                  "de": "Philippinen",
+                  "uk": "Філіппіни",
+                  "ru": "Филиппины"
+                }
+              },
+              {
+                "value": "otros",
+                "label": {
+                  "es": "Otros países",
+                  "en": "Other countries",
+                  "pt": "Outros países",
+                  "fr": "Autres pays",
+                  "de": "Andere Länder",
+                  "uk": "Інші країни",
+                  "ru": "Другие страны"
+                }
+              }
+            ],
+            "facet_order": 10
+          },
+          {
+            "key": "procedure_type",
+            "type": "multi_enum",
+            "label": {
+              "es": "Trámite",
+              "en": "Procedure",
+              "pt": "Procedimento",
+              "fr": "Démarche",
+              "de": "Verfahren",
+              "uk": "Тип процедури",
+              "ru": "Тип процедуры"
+            },
+            "options": [
+              {
+                "value": "residence",
+                "label": {
+                  "es": "Residencia, NIE y TIE",
+                  "en": "Residence, NIE and TIE",
+                  "pt": "Residência, NIE e TIE",
+                  "fr": "Séjour, NIE et TIE",
+                  "de": "Aufenthalt, NIE und TIE",
+                  "uk": "Посвідка, NIE і TIE",
+                  "ru": "ВНЖ, NIE и TIE"
+                }
+              },
+              {
+                "value": "work_permit",
+                "label": {
+                  "es": "Permiso de trabajo",
+                  "en": "Work permit",
+                  "pt": "Autorização de trabalho",
+                  "fr": "Permis de travail",
+                  "de": "Arbeitserlaubnis",
+                  "uk": "Дозвіл на роботу",
+                  "ru": "Разрешение на работу"
+                }
+              },
+              {
+                "value": "nationality",
+                "label": {
+                  "es": "Nacionalidad española",
+                  "en": "Spanish citizenship",
+                  "pt": "Nacionalidade espanhola",
+                  "fr": "Nationalité espagnole",
+                  "de": "Spanische Staatsbürgerschaft",
+                  "uk": "Іспанське громадянство",
+                  "ru": "Испанское гражданство"
+                }
+              },
+              {
+                "value": "family_reunification",
+                "label": {
+                  "es": "Reagrupación familiar",
+                  "en": "Family reunification",
+                  "pt": "Reagrupamento familiar",
+                  "fr": "Regroupement familial",
+                  "de": "Familiennachzug",
+                  "uk": "Возз'єднання родини",
+                  "ru": "Воссоединение семьи"
+                }
+              },
+              {
+                "value": "international_protection",
+                "label": {
+                  "es": "Protección internacional",
+                  "en": "International protection",
+                  "pt": "Proteção internacional",
+                  "fr": "Protection internationale",
+                  "de": "Internationaler Schutz",
+                  "uk": "Міжнародний захист",
+                  "ru": "Международная защита"
+                }
+              },
+              {
+                "value": "other",
+                "label": {
+                  "es": "Otros trámites",
+                  "en": "Other procedures",
+                  "pt": "Outros procedimentos",
+                  "fr": "Autres démarches",
+                  "de": "Andere Verfahren",
+                  "uk": "Інші процедури",
+                  "ru": "Другие процедуры"
+                }
+              }
+            ],
+            "facet_order": 11
+          },
+          {
+            "key": "permit_type",
+            "type": "multi_enum",
+            "label": {
+              "es": "Tipo de autorización",
+              "en": "Type of permit",
+              "pt": "Tipo de autorização",
+              "fr": "Type de titre",
+              "de": "Art der Erlaubnis",
+              "uk": "Дозвіл на проживання",
+              "ru": "Вид на жительство"
+            },
+            "options": [
+              {
+                "value": "arraigo",
+                "label": {
+                  "es": "Arraigo",
+                  "en": "Arraigo (settlement)",
+                  "pt": "Arraigo",
+                  "fr": "Arraigo",
+                  "de": "Arraigo",
+                  "uk": "Арайго",
+                  "ru": "Арайго"
+                }
+              },
+              {
+                "value": "eu_family",
+                "label": {
+                  "es": "Familiar de ciudadano de la UE",
+                  "en": "EU citizen's family member",
+                  "pt": "Familiar de cidadão da UE",
+                  "fr": "Membre de famille d'un citoyen UE",
+                  "de": "Familienangehöriger von EU-Bürgern",
+                  "uk": "Родич громадянина ЄС",
+                  "ru": "Родственник гражданина ЕС"
+                }
+              },
+              {
+                "value": "non_lucrative",
+                "label": {
+                  "es": "Residencia no lucrativa",
+                  "en": "Non-lucrative residence",
+                  "pt": "Residência não lucrativa",
+                  "fr": "Résidence non lucrative",
+                  "de": "Aufenthalt ohne Erwerbstätigkeit",
+                  "uk": "Резиденція без права на роботу",
+                  "ru": "Резиденция без права на работу"
+                }
+              },
+              {
+                "value": "student",
+                "label": {
+                  "es": "Estudios",
+                  "en": "Studies",
+                  "pt": "Estudos",
+                  "fr": "Études",
+                  "de": "Studium",
+                  "uk": "Навчання",
+                  "ru": "Учёба"
+                }
+              },
+              {
+                "value": "digital_nomad",
+                "label": {
+                  "es": "Nómada digital",
+                  "en": "Digital nomad",
+                  "pt": "Nómada digital",
+                  "fr": "Nomade numérique",
+                  "de": "Digitaler Nomade",
+                  "uk": "Цифровий кочівник",
+                  "ru": "Цифровой кочевник"
+                }
+              },
+              {
+                "value": "highly_qualified",
+                "label": {
+                  "es": "Profesional altamente cualificado",
+                  "en": "Highly qualified professional",
+                  "pt": "Profissional altamente qualificado",
+                  "fr": "Profil hautement qualifié",
+                  "de": "Hochqualifizierte Fachkraft",
+                  "uk": "Висококваліфікований фахівець",
+                  "ru": "Высококвалифицированный специалист"
+                }
+              },
+              {
+                "value": "temporary_protection",
+                "label": {
+                  "es": "Protección temporal",
+                  "en": "Temporary protection",
+                  "pt": "Proteção temporária",
+                  "fr": "Protection temporaire",
+                  "de": "Vorübergehender Schutz",
+                  "uk": "Тимчасовий захист",
+                  "ru": "Временная защита"
+                }
+              }
+            ],
+            "facet_order": 12
+          },
+          {
+            "key": "application",
+            "type": "multi_enum",
+            "label": {
+              "es": "Solicitud",
+              "en": "Application",
+              "pt": "Pedido",
+              "fr": "Demande",
+              "de": "Antrag",
+              "uk": "Заявка",
+              "ru": "Заявка"
+            },
+            "options": [
+              {
+                "value": "first",
+                "label": {
+                  "es": "Primera solicitud",
+                  "en": "First application",
+                  "pt": "Primeiro pedido",
+                  "fr": "Première demande",
+                  "de": "Erstantrag",
+                  "uk": "Перша заявка",
+                  "ru": "Первичная заявка"
+                }
+              },
+              {
+                "value": "renewal",
+                "label": {
+                  "es": "Renovación",
+                  "en": "Renewal",
+                  "pt": "Renovação",
+                  "fr": "Renouvellement",
+                  "de": "Verlängerung",
+                  "uk": "Продовження",
+                  "ru": "Продление"
+                }
+              }
+            ],
+            "facet_order": 13
+          }
+        ],
+        "tax": [
+          {
+            "key": "tax_client",
+            "type": "multi_enum",
+            "label": {
+              "es": "Para",
+              "en": "For",
+              "pt": "Para",
+              "fr": "Pour",
+              "de": "Für",
+              "uk": "Для кого",
+              "ru": "Для кого"
+            },
+            "options": [
+              {
+                "value": "individual",
+                "label": {
+                  "es": "Particular",
+                  "en": "Individual",
+                  "pt": "Particular",
+                  "fr": "Particulier",
+                  "de": "Privatperson",
+                  "uk": "Фізична особа",
+                  "ru": "Физическое лицо"
+                }
+              },
+              {
+                "value": "autonomo",
+                "label": {
+                  "es": "Autónomo",
+                  "en": "Self-employed",
+                  "pt": "Trabalhador independente",
+                  "fr": "Indépendant",
+                  "de": "Selbstständiger",
+                  "uk": "Autónomo (ФОП)",
+                  "ru": "Autónomo (ИП)"
+                }
+              },
+              {
+                "value": "company",
+                "label": {
+                  "es": "Empresa",
+                  "en": "Company",
+                  "pt": "Empresa",
+                  "fr": "Entreprise",
+                  "de": "Unternehmen",
+                  "uk": "Компанія",
+                  "ru": "Компания"
+                }
+              }
+            ],
+            "facet_order": 10
+          },
+          {
+            "key": "tax_residence",
+            "type": "multi_enum",
+            "label": {
+              "es": "Residencia fiscal",
+              "en": "Tax residence",
+              "pt": "Residência fiscal",
+              "fr": "Résidence fiscale",
+              "de": "Steuerlicher Wohnsitz",
+              "uk": "Податкова резиденція",
+              "ru": "Налоговое резидентство"
+            },
+            "options": [
+              {
+                "value": "resident",
+                "label": {
+                  "es": "Residente",
+                  "en": "Resident",
+                  "pt": "Residente",
+                  "fr": "Résident",
+                  "de": "Ansässig",
+                  "uk": "Резидент",
+                  "ru": "Резидент"
+                }
+              },
+              {
+                "value": "non_resident",
+                "label": {
+                  "es": "No residente",
+                  "en": "Non-resident",
+                  "pt": "Não residente",
+                  "fr": "Non-résident",
+                  "de": "Nicht ansässig",
+                  "uk": "Нерезидент",
+                  "ru": "Нерезидент"
+                }
+              }
+            ],
+            "facet_order": 11
+          },
+          {
+            "key": "international_tax",
+            "type": "bool",
+            "label": {
+              "es": "Fiscalidad internacional",
+              "en": "International tax",
+              "pt": "Fiscalidade internacional",
+              "fr": "Fiscalité internationale",
+              "de": "Internationales Steuerrecht",
+              "uk": "Міжнародне оподаткування",
+              "ru": "Международное налогообложение"
+            },
+            "facet_order": 12
+          }
+        ],
+        "dgt": [
+          {
+            "key": "licence_country",
+            "type": "multi_enum",
+            "label": {
+              "es": "País del permiso",
+              "en": "Licence issued in",
+              "pt": "País da carta",
+              "fr": "Pays du permis",
+              "de": "Ausstellungsland des Führerscheins",
+              "uk": "Країна видачі прав",
+              "ru": "Страна выдачи прав"
+            },
+            "options": [
+              {
+                "value": "espana",
+                "label": {
+                  "es": "España",
+                  "en": "Spain",
+                  "pt": "Espanha",
+                  "fr": "Espagne",
+                  "de": "Spanien",
+                  "uk": "Іспанія",
+                  "ru": "Испания"
+                }
+              },
+              {
+                "value": "ucrania",
+                "label": {
+                  "es": "Ucrania",
+                  "en": "Ukraine",
+                  "pt": "Ucrânia",
+                  "fr": "Ukraine",
+                  "de": "Ukraine",
+                  "uk": "Україна",
+                  "ru": "Украина"
+                }
+              },
+              {
+                "value": "rusia",
+                "label": {
+                  "es": "Rusia",
+                  "en": "Russia",
+                  "pt": "Rússia",
+                  "fr": "Russie",
+                  "de": "Russland",
+                  "uk": "Росія",
+                  "ru": "Россия"
+                }
+              },
+              {
+                "value": "bielorrusia",
+                "label": {
+                  "es": "Bielorrusia",
+                  "en": "Belarus",
+                  "pt": "Bielorrússia",
+                  "fr": "Biélorussie",
+                  "de": "Belarus",
+                  "uk": "Білорусь",
+                  "ru": "Беларусь"
+                }
+              },
+              {
+                "value": "moldavia",
+                "label": {
+                  "es": "Moldavia",
+                  "en": "Moldova",
+                  "pt": "Moldávia",
+                  "fr": "Moldavie",
+                  "de": "Moldau",
+                  "uk": "Молдова",
+                  "ru": "Молдова"
+                }
+              },
+              {
+                "value": "georgia",
+                "label": {
+                  "es": "Georgia",
+                  "en": "Georgia",
+                  "pt": "Geórgia",
+                  "fr": "Géorgie",
+                  "de": "Georgien",
+                  "uk": "Грузія",
+                  "ru": "Грузия"
+                }
+              },
+              {
+                "value": "kazajistan",
+                "label": {
+                  "es": "Kazajistán",
+                  "en": "Kazakhstan",
+                  "pt": "Cazaquistão",
+                  "fr": "Kazakhstan",
+                  "de": "Kasachstan",
+                  "uk": "Казахстан",
+                  "ru": "Казахстан"
+                }
+              },
+              {
+                "value": "rumania",
+                "label": {
+                  "es": "Rumanía",
+                  "en": "Romania",
+                  "pt": "Roménia",
+                  "fr": "Roumanie",
+                  "de": "Rumänien",
+                  "uk": "Румунія",
+                  "ru": "Румыния"
+                }
+              },
+              {
+                "value": "bulgaria",
+                "label": {
+                  "es": "Bulgaria",
+                  "en": "Bulgaria",
+                  "pt": "Bulgária",
+                  "fr": "Bulgarie",
+                  "de": "Bulgarien",
+                  "uk": "Болгарія",
+                  "ru": "Болгария"
+                }
+              },
+              {
+                "value": "polonia",
+                "label": {
+                  "es": "Polonia",
+                  "en": "Poland",
+                  "pt": "Polónia",
+                  "fr": "Pologne",
+                  "de": "Polen",
+                  "uk": "Польща",
+                  "ru": "Польша"
+                }
+              },
+              {
+                "value": "portugal",
+                "label": {
+                  "es": "Portugal",
+                  "en": "Portugal",
+                  "pt": "Portugal",
+                  "fr": "Portugal",
+                  "de": "Portugal",
+                  "uk": "Португалія",
+                  "ru": "Португалия"
+                }
+              },
+              {
+                "value": "francia",
+                "label": {
+                  "es": "Francia",
+                  "en": "France",
+                  "pt": "França",
+                  "fr": "France",
+                  "de": "Frankreich",
+                  "uk": "Франція",
+                  "ru": "Франция"
+                }
+              },
+              {
+                "value": "italia",
+                "label": {
+                  "es": "Italia",
+                  "en": "Italy",
+                  "pt": "Itália",
+                  "fr": "Italie",
+                  "de": "Italien",
+                  "uk": "Італія",
+                  "ru": "Италия"
+                }
+              },
+              {
+                "value": "alemania",
+                "label": {
+                  "es": "Alemania",
+                  "en": "Germany",
+                  "pt": "Alemanha",
+                  "fr": "Allemagne",
+                  "de": "Deutschland",
+                  "uk": "Німеччина",
+                  "ru": "Германия"
+                }
+              },
+              {
+                "value": "reino-unido",
+                "label": {
+                  "es": "Reino Unido",
+                  "en": "United Kingdom",
+                  "pt": "Reino Unido",
+                  "fr": "Royaume-Uni",
+                  "de": "Vereinigtes Königreich",
+                  "uk": "Велика Британія",
+                  "ru": "Великобритания"
+                }
+              },
+              {
+                "value": "marruecos",
+                "label": {
+                  "es": "Marruecos",
+                  "en": "Morocco",
+                  "pt": "Marrocos",
+                  "fr": "Maroc",
+                  "de": "Marokko",
+                  "uk": "Марокко",
+                  "ru": "Марокко"
+                }
+              },
+              {
+                "value": "argelia",
+                "label": {
+                  "es": "Argelia",
+                  "en": "Algeria",
+                  "pt": "Argélia",
+                  "fr": "Algérie",
+                  "de": "Algerien",
+                  "uk": "Алжир",
+                  "ru": "Алжир"
+                }
+              },
+              {
+                "value": "senegal",
+                "label": {
+                  "es": "Senegal",
+                  "en": "Senegal",
+                  "pt": "Senegal",
+                  "fr": "Sénégal",
+                  "de": "Senegal",
+                  "uk": "Сенегал",
+                  "ru": "Сенегал"
+                }
+              },
+              {
+                "value": "nigeria",
+                "label": {
+                  "es": "Nigeria",
+                  "en": "Nigeria",
+                  "pt": "Nigéria",
+                  "fr": "Nigeria",
+                  "de": "Nigeria",
+                  "uk": "Нігерія",
+                  "ru": "Нигерия"
+                }
+              },
+              {
+                "value": "colombia",
+                "label": {
+                  "es": "Colombia",
+                  "en": "Colombia",
+                  "pt": "Colômbia",
+                  "fr": "Colombie",
+                  "de": "Kolumbien",
+                  "uk": "Колумбія",
+                  "ru": "Колумбия"
+                }
+              },
+              {
+                "value": "venezuela",
+                "label": {
+                  "es": "Venezuela",
+                  "en": "Venezuela",
+                  "pt": "Venezuela",
+                  "fr": "Venezuela",
+                  "de": "Venezuela",
+                  "uk": "Венесуела",
+                  "ru": "Венесуэла"
+                }
+              },
+              {
+                "value": "ecuador",
+                "label": {
+                  "es": "Ecuador",
+                  "en": "Ecuador",
+                  "pt": "Equador",
+                  "fr": "Équateur",
+                  "de": "Ecuador",
+                  "uk": "Еквадор",
+                  "ru": "Эквадор"
+                }
+              },
+              {
+                "value": "peru",
+                "label": {
+                  "es": "Perú",
+                  "en": "Peru",
+                  "pt": "Peru",
+                  "fr": "Pérou",
+                  "de": "Peru",
+                  "uk": "Перу",
+                  "ru": "Перу"
+                }
+              },
+              {
+                "value": "argentina",
+                "label": {
+                  "es": "Argentina",
+                  "en": "Argentina",
+                  "pt": "Argentina",
+                  "fr": "Argentine",
+                  "de": "Argentinien",
+                  "uk": "Аргентина",
+                  "ru": "Аргентина"
+                }
+              },
+              {
+                "value": "bolivia",
+                "label": {
+                  "es": "Bolivia",
+                  "en": "Bolivia",
+                  "pt": "Bolívia",
+                  "fr": "Bolivie",
+                  "de": "Bolivien",
+                  "uk": "Болівія",
+                  "ru": "Боливия"
+                }
+              },
+              {
+                "value": "paraguay",
+                "label": {
+                  "es": "Paraguay",
+                  "en": "Paraguay",
+                  "pt": "Paraguai",
+                  "fr": "Paraguay",
+                  "de": "Paraguay",
+                  "uk": "Парагвай",
+                  "ru": "Парагвай"
+                }
+              },
+              {
+                "value": "honduras",
+                "label": {
+                  "es": "Honduras",
+                  "en": "Honduras",
+                  "pt": "Honduras",
+                  "fr": "Honduras",
+                  "de": "Honduras",
+                  "uk": "Гондурас",
+                  "ru": "Гондурас"
+                }
+              },
+              {
+                "value": "cuba",
+                "label": {
+                  "es": "Cuba",
+                  "en": "Cuba",
+                  "pt": "Cuba",
+                  "fr": "Cuba",
+                  "de": "Kuba",
+                  "uk": "Куба",
+                  "ru": "Куба"
+                }
+              },
+              {
+                "value": "republica-dominicana",
+                "label": {
+                  "es": "República Dominicana",
+                  "en": "Dominican Republic",
+                  "pt": "República Dominicana",
+                  "fr": "République dominicaine",
+                  "de": "Dominikanische Republik",
+                  "uk": "Домініканська Республіка",
+                  "ru": "Доминиканская Республика"
+                }
+              },
+              {
+                "value": "mexico",
+                "label": {
+                  "es": "México",
+                  "en": "Mexico",
+                  "pt": "México",
+                  "fr": "Mexique",
+                  "de": "Mexiko",
+                  "uk": "Мексика",
+                  "ru": "Мексика"
+                }
+              },
+              {
+                "value": "brasil",
+                "label": {
+                  "es": "Brasil",
+                  "en": "Brazil",
+                  "pt": "Brasil",
+                  "fr": "Brésil",
+                  "de": "Brasilien",
+                  "uk": "Бразилія",
+                  "ru": "Бразилия"
+                }
+              },
+              {
+                "value": "estados-unidos",
+                "label": {
+                  "es": "Estados Unidos",
+                  "en": "United States",
+                  "pt": "Estados Unidos",
+                  "fr": "États-Unis",
+                  "de": "USA",
+                  "uk": "США",
+                  "ru": "США"
+                }
+              },
+              {
+                "value": "china",
+                "label": {
+                  "es": "China",
+                  "en": "China",
+                  "pt": "China",
+                  "fr": "Chine",
+                  "de": "China",
+                  "uk": "Китай",
+                  "ru": "Китай"
+                }
+              },
+              {
+                "value": "india",
+                "label": {
+                  "es": "India",
+                  "en": "India",
+                  "pt": "Índia",
+                  "fr": "Inde",
+                  "de": "Indien",
+                  "uk": "Індія",
+                  "ru": "Индия"
+                }
+              },
+              {
+                "value": "pakistan",
+                "label": {
+                  "es": "Pakistán",
+                  "en": "Pakistan",
+                  "pt": "Paquistão",
+                  "fr": "Pakistan",
+                  "de": "Pakistan",
+                  "uk": "Пакистан",
+                  "ru": "Пакистан"
+                }
+              },
+              {
+                "value": "filipinas",
+                "label": {
+                  "es": "Filipinas",
+                  "en": "Philippines",
+                  "pt": "Filipinas",
+                  "fr": "Philippines",
+                  "de": "Philippinen",
+                  "uk": "Філіппіни",
+                  "ru": "Филиппины"
+                }
+              },
+              {
+                "value": "otros",
+                "label": {
+                  "es": "Otros países",
+                  "en": "Other countries",
+                  "pt": "Outros países",
+                  "fr": "Autres pays",
+                  "de": "Andere Länder",
+                  "uk": "Інші країни",
+                  "ru": "Другие страны"
+                }
+              }
+            ],
+            "facet_order": 10
+          },
+          {
+            "key": "licence_category",
+            "type": "multi_enum",
+            "label": {
+              "es": "Permiso",
+              "en": "Licence",
+              "pt": "Carta de condução",
+              "fr": "Permis",
+              "de": "Führerscheinklasse",
+              "uk": "Категорія прав",
+              "ru": "Категория прав"
+            },
+            "options": [
+              {
+                "value": "am",
+                "label": {
+                  "es": "Permiso AM",
+                  "en": "AM licence",
+                  "pt": "Carta AM",
+                  "fr": "Permis AM",
+                  "de": "Klasse AM",
+                  "uk": "Категорія AM",
+                  "ru": "Категория AM"
+                }
+              },
+              {
+                "value": "a1",
+                "label": {
+                  "es": "Permiso A1",
+                  "en": "A1 licence",
+                  "pt": "Carta A1",
+                  "fr": "Permis A1",
+                  "de": "Klasse A1",
+                  "uk": "Категорія A1",
+                  "ru": "Категория A1"
+                }
+              },
+              {
+                "value": "a2",
+                "label": {
+                  "es": "Permiso A2",
+                  "en": "A2 licence",
+                  "pt": "Carta A2",
+                  "fr": "Permis A2",
+                  "de": "Klasse A2",
+                  "uk": "Категорія A2",
+                  "ru": "Категория A2"
+                }
+              },
+              {
+                "value": "a",
+                "label": {
+                  "es": "Permiso A",
+                  "en": "A licence",
+                  "pt": "Carta A",
+                  "fr": "Permis A",
+                  "de": "Klasse A",
+                  "uk": "Категорія A",
+                  "ru": "Категория A"
+                }
+              },
+              {
+                "value": "b",
+                "label": {
+                  "es": "Permiso B",
+                  "en": "B licence",
+                  "pt": "Carta B",
+                  "fr": "Permis B",
+                  "de": "Führerschein B",
+                  "uk": "Категорія B",
+                  "ru": "Категория B"
+                }
+              },
+              {
+                "value": "be",
+                "label": {
+                  "es": "B+E",
+                  "en": "B+E",
+                  "pt": "B+E",
+                  "fr": "B+E",
+                  "de": "B+E",
+                  "uk": "B+E",
+                  "ru": "B+E"
+                }
+              },
+              {
+                "value": "c1",
+                "label": {
+                  "es": "C1",
+                  "en": "C1",
+                  "pt": "C1",
+                  "fr": "C1",
+                  "de": "C1",
+                  "uk": "C1",
+                  "ru": "C1"
+                }
+              },
+              {
+                "value": "c1e",
+                "label": {
+                  "es": "C1+E",
+                  "en": "C1+E",
+                  "pt": "C1+E",
+                  "fr": "C1+E",
+                  "de": "C1+E",
+                  "uk": "C1+E",
+                  "ru": "C1+E"
+                }
+              },
+              {
+                "value": "c",
+                "label": {
+                  "es": "C",
+                  "en": "C",
+                  "pt": "C",
+                  "fr": "C",
+                  "de": "C",
+                  "uk": "C",
+                  "ru": "C"
+                }
+              },
+              {
+                "value": "ce",
+                "label": {
+                  "es": "C+E",
+                  "en": "C+E",
+                  "pt": "C+E",
+                  "fr": "C+E",
+                  "de": "C+E",
+                  "uk": "C+E",
+                  "ru": "C+E"
+                }
+              },
+              {
+                "value": "d1",
+                "label": {
+                  "es": "D1",
+                  "en": "D1",
+                  "pt": "D1",
+                  "fr": "D1",
+                  "de": "D1",
+                  "uk": "D1",
+                  "ru": "D1"
+                }
+              },
+              {
+                "value": "d1e",
+                "label": {
+                  "es": "D1+E",
+                  "en": "D1+E",
+                  "pt": "D1+E",
+                  "fr": "D1+E",
+                  "de": "D1+E",
+                  "uk": "D1+E",
+                  "ru": "D1+E"
+                }
+              },
+              {
+                "value": "d",
+                "label": {
+                  "es": "D",
+                  "en": "D",
+                  "pt": "D",
+                  "fr": "D",
+                  "de": "D",
+                  "uk": "D",
+                  "ru": "D"
+                }
+              },
+              {
+                "value": "de",
+                "label": {
+                  "es": "D+E",
+                  "en": "D+E",
+                  "pt": "D+E",
+                  "fr": "D+E",
+                  "de": "D+E",
+                  "uk": "D+E",
+                  "ru": "D+E"
+                }
+              }
+            ],
+            "facet_order": 11
+          },
+          {
+            "key": "vehicle_kind",
+            "type": "multi_enum",
+            "label": {
+              "es": "Vehículo",
+              "en": "Vehicle",
+              "pt": "Veículo",
+              "fr": "Véhicule",
+              "de": "Fahrzeug",
+              "uk": "Тип транспорту",
+              "ru": "Тип транспорта"
+            },
+            "options": [
+              {
+                "value": "car",
+                "label": {
+                  "es": "Coche",
+                  "en": "Car",
+                  "pt": "Carro",
+                  "fr": "Voiture",
+                  "de": "Pkw",
+                  "uk": "Легкове авто",
+                  "ru": "Легковое авто"
+                }
+              },
+              {
+                "value": "motorbike",
+                "label": {
+                  "es": "Moto",
+                  "en": "Motorbike",
+                  "pt": "Mota",
+                  "fr": "Moto",
+                  "de": "Motorrad",
+                  "uk": "Мотоцикл",
+                  "ru": "Мотоцикл"
+                }
+              },
+              {
+                "value": "van",
+                "label": {
+                  "es": "Furgoneta",
+                  "en": "Van",
+                  "pt": "Carrinha",
+                  "fr": "Fourgon",
+                  "de": "Transporter",
+                  "uk": "Фургон",
+                  "ru": "Фургон"
+                }
+              },
+              {
+                "value": "truck",
+                "label": {
+                  "es": "Camión",
+                  "en": "Truck",
+                  "pt": "Camião",
+                  "fr": "Camion",
+                  "de": "Lkw",
+                  "uk": "Вантажівка",
+                  "ru": "Грузовик"
+                }
+              },
+              {
+                "value": "trailer",
+                "label": {
+                  "es": "Tráiler",
+                  "en": "Articulated lorry",
+                  "pt": "Semirreboque",
+                  "fr": "Semi-remorque",
+                  "de": "Sattelzug",
+                  "uk": "Тягач із причепом",
+                  "ru": "Фура"
+                }
+              },
+              {
+                "value": "bus",
+                "label": {
+                  "es": "Autobús",
+                  "en": "Bus",
+                  "pt": "Autocarro",
+                  "fr": "Autocar",
+                  "de": "Bus",
+                  "uk": "Автобус",
+                  "ru": "Автобус"
+                }
+              },
+              {
+                "value": "motorhome",
+                "label": {
+                  "es": "Autocaravana",
+                  "en": "Motorhome",
+                  "pt": "Autocaravana",
+                  "fr": "Camping-car",
+                  "de": "Wohnmobil",
+                  "uk": "Автобудинок",
+                  "ru": "Автодом"
+                }
+              }
+            ],
+            "facet_order": 12
+          },
+          {
+            "key": "dgt_procedure",
+            "type": "multi_enum",
+            "label": {
+              "es": "Trámite",
+              "en": "Procedure",
+              "pt": "Procedimento",
+              "fr": "Démarche",
+              "de": "Verfahren",
+              "uk": "Вид процедури",
+              "ru": "Вид процедуры"
+            },
+            "options": [
+              {
+                "value": "licence_exchange",
+                "label": {
+                  "es": "Canje del permiso",
+                  "en": "Licence exchange",
+                  "pt": "Troca da carta",
+                  "fr": "Échange de permis",
+                  "de": "Führerscheinumschreibung",
+                  "uk": "Обмін прав",
+                  "ru": "Обмен прав"
+                }
+              },
+              {
+                "value": "transfer",
+                "label": {
+                  "es": "Transferencia de vehículo",
+                  "en": "Vehicle transfer",
+                  "pt": "Transferência de veículo",
+                  "fr": "Transfert de véhicule",
+                  "de": "Fahrzeugummeldung",
+                  "uk": "Переоформлення авто",
+                  "ru": "Переоформление авто"
+                }
+              },
+              {
+                "value": "registration",
+                "label": {
+                  "es": "Matriculación e importación",
+                  "en": "Registration and import",
+                  "pt": "Matrícula e importação",
+                  "fr": "Immatriculation et import",
+                  "de": "Zulassung und Import",
+                  "uk": "Реєстрація й ввезення",
+                  "ru": "Регистрация и ввоз"
+                }
+              },
+              {
+                "value": "professional_cards",
+                "label": {
+                  "es": "CAP y tarjeta de tacógrafo",
+                  "en": "CAP and tachograph card",
+                  "pt": "CAP e cartão tacógrafo",
+                  "fr": "CAP et carte chronotachygraphe",
+                  "de": "Fahrerqualifizierung und Fahrerkarte",
+                  "uk": "CAP і картка тахографа",
+                  "ru": "CAP и карта тахографа"
+                }
+              },
+              {
+                "value": "fines_points",
+                "label": {
+                  "es": "Multas y puntos",
+                  "en": "Fines and points",
+                  "pt": "Multas e pontos",
+                  "fr": "Amendes et points",
+                  "de": "Bußgelder und Punkte",
+                  "uk": "Штрафи й бали",
+                  "ru": "Штрафы и баллы"
+                }
+              },
+              {
+                "value": "other",
+                "label": {
+                  "es": "Otros trámites",
+                  "en": "Other procedures",
+                  "pt": "Outros procedimentos",
+                  "fr": "Autres démarches",
+                  "de": "Andere Verfahren",
+                  "uk": "Інші процедури",
+                  "ru": "Другие процедуры"
+                }
+              }
+            ],
+            "facet_order": 13
+          }
+        ],
+        "translation": [
+          {
+            "key": "source_language",
+            "type": "multi_enum",
+            "label": {
+              "es": "Idioma de origen",
+              "en": "From",
+              "pt": "Idioma de origem",
+              "fr": "Langue source",
+              "de": "Ausgangssprache",
+              "uk": "Мова оригіналу",
+              "ru": "Язык оригинала"
+            },
+            "options": [
+              {
+                "value": "es",
+                "label": {
+                  "es": "Español",
+                  "en": "Spanish",
+                  "pt": "Espanhol",
+                  "fr": "Espagnol",
+                  "de": "Spanisch",
+                  "uk": "Іспанською",
+                  "ru": "По-испански"
+                }
+              },
+              {
+                "value": "en",
+                "label": {
+                  "es": "Inglés",
+                  "en": "English",
+                  "pt": "Inglês",
+                  "fr": "Anglais",
+                  "de": "Englisch",
+                  "uk": "Англійською",
+                  "ru": "По-английски"
+                }
+              },
+              {
+                "value": "pt",
+                "label": {
+                  "es": "Portugués",
+                  "en": "Portuguese",
+                  "pt": "Português",
+                  "fr": "Portugais",
+                  "de": "Portugiesisch",
+                  "uk": "Португальською",
+                  "ru": "По-португальски"
+                }
+              },
+              {
+                "value": "fr",
+                "label": {
+                  "es": "Francés",
+                  "en": "French",
+                  "pt": "Francês",
+                  "fr": "Français",
+                  "de": "Französisch",
+                  "uk": "Французькою",
+                  "ru": "По-французски"
+                }
+              },
+              {
+                "value": "de",
+                "label": {
+                  "es": "Alemán",
+                  "en": "German",
+                  "pt": "Alemão",
+                  "fr": "Allemand",
+                  "de": "Deutsch",
+                  "uk": "Німецькою",
+                  "ru": "По-немецки"
+                }
+              },
+              {
+                "value": "ru",
+                "label": {
+                  "es": "Ruso",
+                  "en": "Russian",
+                  "pt": "Russo",
+                  "fr": "Russe",
+                  "de": "Russisch",
+                  "uk": "Російською",
+                  "ru": "По-русски"
+                }
+              },
+              {
+                "value": "uk",
+                "label": {
+                  "es": "Ucraniano",
+                  "en": "Ukrainian",
+                  "pt": "Ucraniano",
+                  "fr": "Ukrainien",
+                  "de": "Ukrainisch",
+                  "uk": "Українською",
+                  "ru": "По-украински"
+                }
+              },
+              {
+                "value": "ro",
+                "label": {
+                  "es": "Rumano",
+                  "en": "Romanian",
+                  "pt": "Romeno",
+                  "fr": "Roumain",
+                  "de": "Rumänisch",
+                  "uk": "Румунською",
+                  "ru": "По-румынски"
+                }
+              },
+              {
+                "value": "pl",
+                "label": {
+                  "es": "Polaco",
+                  "en": "Polish",
+                  "pt": "Polaco",
+                  "fr": "Polonais",
+                  "de": "Polnisch",
+                  "uk": "Польською",
+                  "ru": "По-польски"
+                }
+              },
+              {
+                "value": "it",
+                "label": {
+                  "es": "Italiano",
+                  "en": "Italian",
+                  "pt": "Italiano",
+                  "fr": "Italien",
+                  "de": "Italienisch",
+                  "uk": "Італійською",
+                  "ru": "По-итальянски"
+                }
+              }
+            ],
+            "facet_order": 10
+          },
+          {
+            "key": "target_language",
+            "type": "multi_enum",
+            "label": {
+              "es": "Idioma de destino",
+              "en": "Into",
+              "pt": "Idioma de destino",
+              "fr": "Langue cible",
+              "de": "Zielsprache",
+              "uk": "Мова перекладу",
+              "ru": "Язык перевода"
+            },
+            "options": [
+              {
+                "value": "es",
+                "label": {
+                  "es": "Español",
+                  "en": "Spanish",
+                  "pt": "Espanhol",
+                  "fr": "Espagnol",
+                  "de": "Spanisch",
+                  "uk": "Іспанською",
+                  "ru": "По-испански"
+                }
+              },
+              {
+                "value": "en",
+                "label": {
+                  "es": "Inglés",
+                  "en": "English",
+                  "pt": "Inglês",
+                  "fr": "Anglais",
+                  "de": "Englisch",
+                  "uk": "Англійською",
+                  "ru": "По-английски"
+                }
+              },
+              {
+                "value": "pt",
+                "label": {
+                  "es": "Portugués",
+                  "en": "Portuguese",
+                  "pt": "Português",
+                  "fr": "Portugais",
+                  "de": "Portugiesisch",
+                  "uk": "Португальською",
+                  "ru": "По-португальски"
+                }
+              },
+              {
+                "value": "fr",
+                "label": {
+                  "es": "Francés",
+                  "en": "French",
+                  "pt": "Francês",
+                  "fr": "Français",
+                  "de": "Französisch",
+                  "uk": "Французькою",
+                  "ru": "По-французски"
+                }
+              },
+              {
+                "value": "de",
+                "label": {
+                  "es": "Alemán",
+                  "en": "German",
+                  "pt": "Alemão",
+                  "fr": "Allemand",
+                  "de": "Deutsch",
+                  "uk": "Німецькою",
+                  "ru": "По-немецки"
+                }
+              },
+              {
+                "value": "ru",
+                "label": {
+                  "es": "Ruso",
+                  "en": "Russian",
+                  "pt": "Russo",
+                  "fr": "Russe",
+                  "de": "Russisch",
+                  "uk": "Російською",
+                  "ru": "По-русски"
+                }
+              },
+              {
+                "value": "uk",
+                "label": {
+                  "es": "Ucraniano",
+                  "en": "Ukrainian",
+                  "pt": "Ucraniano",
+                  "fr": "Ukrainien",
+                  "de": "Ukrainisch",
+                  "uk": "Українською",
+                  "ru": "По-украински"
+                }
+              },
+              {
+                "value": "ro",
+                "label": {
+                  "es": "Rumano",
+                  "en": "Romanian",
+                  "pt": "Romeno",
+                  "fr": "Roumain",
+                  "de": "Rumänisch",
+                  "uk": "Румунською",
+                  "ru": "По-румынски"
+                }
+              },
+              {
+                "value": "pl",
+                "label": {
+                  "es": "Polaco",
+                  "en": "Polish",
+                  "pt": "Polaco",
+                  "fr": "Polonais",
+                  "de": "Polnisch",
+                  "uk": "Польською",
+                  "ru": "По-польски"
+                }
+              },
+              {
+                "value": "it",
+                "label": {
+                  "es": "Italiano",
+                  "en": "Italian",
+                  "pt": "Italiano",
+                  "fr": "Italien",
+                  "de": "Italienisch",
+                  "uk": "Італійською",
+                  "ru": "По-итальянски"
+                }
+              }
+            ],
+            "facet_order": 11
+          },
+          {
+            "key": "sworn",
+            "type": "bool",
+            "label": {
+              "es": "Traducción jurada",
+              "en": "Sworn translation",
+              "pt": "Tradução ajuramentada",
+              "fr": "Traduction assermentée",
+              "de": "Beglaubigte Übersetzung",
+              "uk": "Присяжний переклад",
+              "ru": "Присяжный перевод"
+            },
+            "facet_order": 12
+          },
+          {
+            "key": "delivery_format",
+            "type": "multi_enum",
+            "label": {
+              "es": "Formato",
+              "en": "Format",
+              "pt": "Formato",
+              "fr": "Format",
+              "de": "Format",
+              "uk": "Формат",
+              "ru": "Формат"
+            },
+            "options": [
+              {
+                "value": "digital",
+                "label": {
+                  "es": "Digital",
+                  "en": "Digital",
+                  "pt": "Digital",
+                  "fr": "Numérique",
+                  "de": "Digital",
+                  "uk": "Цифровий",
+                  "ru": "Цифровой"
+                }
+              },
+              {
+                "value": "paper",
+                "label": {
+                  "es": "En papel",
+                  "en": "On paper",
+                  "pt": "Em papel",
+                  "fr": "Papier",
+                  "de": "Auf Papier",
+                  "uk": "Паперовий",
+                  "ru": "Бумажный"
+                }
+              }
+            ],
+            "facet_order": 13
+          }
+        ],
+        "legalisation": [
+          {
+            "key": "origin_country",
+            "type": "multi_enum",
+            "label": {
+              "es": "País de origen",
+              "en": "Country of origin",
+              "pt": "País de origem",
+              "fr": "Pays d'origine",
+              "de": "Herkunftsland",
+              "uk": "Країна походження",
+              "ru": "Страна происхождения"
+            },
+            "options": [
+              {
+                "value": "espana",
+                "label": {
+                  "es": "España",
+                  "en": "Spain",
+                  "pt": "Espanha",
+                  "fr": "Espagne",
+                  "de": "Spanien",
+                  "uk": "Іспанія",
+                  "ru": "Испания"
+                }
+              },
+              {
+                "value": "ucrania",
+                "label": {
+                  "es": "Ucrania",
+                  "en": "Ukraine",
+                  "pt": "Ucrânia",
+                  "fr": "Ukraine",
+                  "de": "Ukraine",
+                  "uk": "Україна",
+                  "ru": "Украина"
+                }
+              },
+              {
+                "value": "rusia",
+                "label": {
+                  "es": "Rusia",
+                  "en": "Russia",
+                  "pt": "Rússia",
+                  "fr": "Russie",
+                  "de": "Russland",
+                  "uk": "Росія",
+                  "ru": "Россия"
+                }
+              },
+              {
+                "value": "bielorrusia",
+                "label": {
+                  "es": "Bielorrusia",
+                  "en": "Belarus",
+                  "pt": "Bielorrússia",
+                  "fr": "Biélorussie",
+                  "de": "Belarus",
+                  "uk": "Білорусь",
+                  "ru": "Беларусь"
+                }
+              },
+              {
+                "value": "moldavia",
+                "label": {
+                  "es": "Moldavia",
+                  "en": "Moldova",
+                  "pt": "Moldávia",
+                  "fr": "Moldavie",
+                  "de": "Moldau",
+                  "uk": "Молдова",
+                  "ru": "Молдова"
+                }
+              },
+              {
+                "value": "georgia",
+                "label": {
+                  "es": "Georgia",
+                  "en": "Georgia",
+                  "pt": "Geórgia",
+                  "fr": "Géorgie",
+                  "de": "Georgien",
+                  "uk": "Грузія",
+                  "ru": "Грузия"
+                }
+              },
+              {
+                "value": "kazajistan",
+                "label": {
+                  "es": "Kazajistán",
+                  "en": "Kazakhstan",
+                  "pt": "Cazaquistão",
+                  "fr": "Kazakhstan",
+                  "de": "Kasachstan",
+                  "uk": "Казахстан",
+                  "ru": "Казахстан"
+                }
+              },
+              {
+                "value": "rumania",
+                "label": {
+                  "es": "Rumanía",
+                  "en": "Romania",
+                  "pt": "Roménia",
+                  "fr": "Roumanie",
+                  "de": "Rumänien",
+                  "uk": "Румунія",
+                  "ru": "Румыния"
+                }
+              },
+              {
+                "value": "bulgaria",
+                "label": {
+                  "es": "Bulgaria",
+                  "en": "Bulgaria",
+                  "pt": "Bulgária",
+                  "fr": "Bulgarie",
+                  "de": "Bulgarien",
+                  "uk": "Болгарія",
+                  "ru": "Болгария"
+                }
+              },
+              {
+                "value": "polonia",
+                "label": {
+                  "es": "Polonia",
+                  "en": "Poland",
+                  "pt": "Polónia",
+                  "fr": "Pologne",
+                  "de": "Polen",
+                  "uk": "Польща",
+                  "ru": "Польша"
+                }
+              },
+              {
+                "value": "portugal",
+                "label": {
+                  "es": "Portugal",
+                  "en": "Portugal",
+                  "pt": "Portugal",
+                  "fr": "Portugal",
+                  "de": "Portugal",
+                  "uk": "Португалія",
+                  "ru": "Португалия"
+                }
+              },
+              {
+                "value": "francia",
+                "label": {
+                  "es": "Francia",
+                  "en": "France",
+                  "pt": "França",
+                  "fr": "France",
+                  "de": "Frankreich",
+                  "uk": "Франція",
+                  "ru": "Франция"
+                }
+              },
+              {
+                "value": "italia",
+                "label": {
+                  "es": "Italia",
+                  "en": "Italy",
+                  "pt": "Itália",
+                  "fr": "Italie",
+                  "de": "Italien",
+                  "uk": "Італія",
+                  "ru": "Италия"
+                }
+              },
+              {
+                "value": "alemania",
+                "label": {
+                  "es": "Alemania",
+                  "en": "Germany",
+                  "pt": "Alemanha",
+                  "fr": "Allemagne",
+                  "de": "Deutschland",
+                  "uk": "Німеччина",
+                  "ru": "Германия"
+                }
+              },
+              {
+                "value": "reino-unido",
+                "label": {
+                  "es": "Reino Unido",
+                  "en": "United Kingdom",
+                  "pt": "Reino Unido",
+                  "fr": "Royaume-Uni",
+                  "de": "Vereinigtes Königreich",
+                  "uk": "Велика Британія",
+                  "ru": "Великобритания"
+                }
+              },
+              {
+                "value": "marruecos",
+                "label": {
+                  "es": "Marruecos",
+                  "en": "Morocco",
+                  "pt": "Marrocos",
+                  "fr": "Maroc",
+                  "de": "Marokko",
+                  "uk": "Марокко",
+                  "ru": "Марокко"
+                }
+              },
+              {
+                "value": "argelia",
+                "label": {
+                  "es": "Argelia",
+                  "en": "Algeria",
+                  "pt": "Argélia",
+                  "fr": "Algérie",
+                  "de": "Algerien",
+                  "uk": "Алжир",
+                  "ru": "Алжир"
+                }
+              },
+              {
+                "value": "senegal",
+                "label": {
+                  "es": "Senegal",
+                  "en": "Senegal",
+                  "pt": "Senegal",
+                  "fr": "Sénégal",
+                  "de": "Senegal",
+                  "uk": "Сенегал",
+                  "ru": "Сенегал"
+                }
+              },
+              {
+                "value": "nigeria",
+                "label": {
+                  "es": "Nigeria",
+                  "en": "Nigeria",
+                  "pt": "Nigéria",
+                  "fr": "Nigeria",
+                  "de": "Nigeria",
+                  "uk": "Нігерія",
+                  "ru": "Нигерия"
+                }
+              },
+              {
+                "value": "colombia",
+                "label": {
+                  "es": "Colombia",
+                  "en": "Colombia",
+                  "pt": "Colômbia",
+                  "fr": "Colombie",
+                  "de": "Kolumbien",
+                  "uk": "Колумбія",
+                  "ru": "Колумбия"
+                }
+              },
+              {
+                "value": "venezuela",
+                "label": {
+                  "es": "Venezuela",
+                  "en": "Venezuela",
+                  "pt": "Venezuela",
+                  "fr": "Venezuela",
+                  "de": "Venezuela",
+                  "uk": "Венесуела",
+                  "ru": "Венесуэла"
+                }
+              },
+              {
+                "value": "ecuador",
+                "label": {
+                  "es": "Ecuador",
+                  "en": "Ecuador",
+                  "pt": "Equador",
+                  "fr": "Équateur",
+                  "de": "Ecuador",
+                  "uk": "Еквадор",
+                  "ru": "Эквадор"
+                }
+              },
+              {
+                "value": "peru",
+                "label": {
+                  "es": "Perú",
+                  "en": "Peru",
+                  "pt": "Peru",
+                  "fr": "Pérou",
+                  "de": "Peru",
+                  "uk": "Перу",
+                  "ru": "Перу"
+                }
+              },
+              {
+                "value": "argentina",
+                "label": {
+                  "es": "Argentina",
+                  "en": "Argentina",
+                  "pt": "Argentina",
+                  "fr": "Argentine",
+                  "de": "Argentinien",
+                  "uk": "Аргентина",
+                  "ru": "Аргентина"
+                }
+              },
+              {
+                "value": "bolivia",
+                "label": {
+                  "es": "Bolivia",
+                  "en": "Bolivia",
+                  "pt": "Bolívia",
+                  "fr": "Bolivie",
+                  "de": "Bolivien",
+                  "uk": "Болівія",
+                  "ru": "Боливия"
+                }
+              },
+              {
+                "value": "paraguay",
+                "label": {
+                  "es": "Paraguay",
+                  "en": "Paraguay",
+                  "pt": "Paraguai",
+                  "fr": "Paraguay",
+                  "de": "Paraguay",
+                  "uk": "Парагвай",
+                  "ru": "Парагвай"
+                }
+              },
+              {
+                "value": "honduras",
+                "label": {
+                  "es": "Honduras",
+                  "en": "Honduras",
+                  "pt": "Honduras",
+                  "fr": "Honduras",
+                  "de": "Honduras",
+                  "uk": "Гондурас",
+                  "ru": "Гондурас"
+                }
+              },
+              {
+                "value": "cuba",
+                "label": {
+                  "es": "Cuba",
+                  "en": "Cuba",
+                  "pt": "Cuba",
+                  "fr": "Cuba",
+                  "de": "Kuba",
+                  "uk": "Куба",
+                  "ru": "Куба"
+                }
+              },
+              {
+                "value": "republica-dominicana",
+                "label": {
+                  "es": "República Dominicana",
+                  "en": "Dominican Republic",
+                  "pt": "República Dominicana",
+                  "fr": "République dominicaine",
+                  "de": "Dominikanische Republik",
+                  "uk": "Домініканська Республіка",
+                  "ru": "Доминиканская Республика"
+                }
+              },
+              {
+                "value": "mexico",
+                "label": {
+                  "es": "México",
+                  "en": "Mexico",
+                  "pt": "México",
+                  "fr": "Mexique",
+                  "de": "Mexiko",
+                  "uk": "Мексика",
+                  "ru": "Мексика"
+                }
+              },
+              {
+                "value": "brasil",
+                "label": {
+                  "es": "Brasil",
+                  "en": "Brazil",
+                  "pt": "Brasil",
+                  "fr": "Brésil",
+                  "de": "Brasilien",
+                  "uk": "Бразилія",
+                  "ru": "Бразилия"
+                }
+              },
+              {
+                "value": "estados-unidos",
+                "label": {
+                  "es": "Estados Unidos",
+                  "en": "United States",
+                  "pt": "Estados Unidos",
+                  "fr": "États-Unis",
+                  "de": "USA",
+                  "uk": "США",
+                  "ru": "США"
+                }
+              },
+              {
+                "value": "china",
+                "label": {
+                  "es": "China",
+                  "en": "China",
+                  "pt": "China",
+                  "fr": "Chine",
+                  "de": "China",
+                  "uk": "Китай",
+                  "ru": "Китай"
+                }
+              },
+              {
+                "value": "india",
+                "label": {
+                  "es": "India",
+                  "en": "India",
+                  "pt": "Índia",
+                  "fr": "Inde",
+                  "de": "Indien",
+                  "uk": "Індія",
+                  "ru": "Индия"
+                }
+              },
+              {
+                "value": "pakistan",
+                "label": {
+                  "es": "Pakistán",
+                  "en": "Pakistan",
+                  "pt": "Paquistão",
+                  "fr": "Pakistan",
+                  "de": "Pakistan",
+                  "uk": "Пакистан",
+                  "ru": "Пакистан"
+                }
+              },
+              {
+                "value": "filipinas",
+                "label": {
+                  "es": "Filipinas",
+                  "en": "Philippines",
+                  "pt": "Filipinas",
+                  "fr": "Philippines",
+                  "de": "Philippinen",
+                  "uk": "Філіппіни",
+                  "ru": "Филиппины"
+                }
+              },
+              {
+                "value": "otros",
+                "label": {
+                  "es": "Otros países",
+                  "en": "Other countries",
+                  "pt": "Outros países",
+                  "fr": "Autres pays",
+                  "de": "Andere Länder",
+                  "uk": "Інші країни",
+                  "ru": "Другие страны"
+                }
+              }
+            ],
+            "facet_order": 10
+          },
+          {
+            "key": "destination_country",
+            "type": "multi_enum",
+            "label": {
+              "es": "País de destino",
+              "en": "Destination country",
+              "pt": "País de destino",
+              "fr": "Pays de destination",
+              "de": "Zielland",
+              "uk": "Країна призначення",
+              "ru": "Страна назначения"
+            },
+            "options": [
+              {
+                "value": "espana",
+                "label": {
+                  "es": "España",
+                  "en": "Spain",
+                  "pt": "Espanha",
+                  "fr": "Espagne",
+                  "de": "Spanien",
+                  "uk": "Іспанія",
+                  "ru": "Испания"
+                }
+              },
+              {
+                "value": "ucrania",
+                "label": {
+                  "es": "Ucrania",
+                  "en": "Ukraine",
+                  "pt": "Ucrânia",
+                  "fr": "Ukraine",
+                  "de": "Ukraine",
+                  "uk": "Україна",
+                  "ru": "Украина"
+                }
+              },
+              {
+                "value": "rusia",
+                "label": {
+                  "es": "Rusia",
+                  "en": "Russia",
+                  "pt": "Rússia",
+                  "fr": "Russie",
+                  "de": "Russland",
+                  "uk": "Росія",
+                  "ru": "Россия"
+                }
+              },
+              {
+                "value": "bielorrusia",
+                "label": {
+                  "es": "Bielorrusia",
+                  "en": "Belarus",
+                  "pt": "Bielorrússia",
+                  "fr": "Biélorussie",
+                  "de": "Belarus",
+                  "uk": "Білорусь",
+                  "ru": "Беларусь"
+                }
+              },
+              {
+                "value": "moldavia",
+                "label": {
+                  "es": "Moldavia",
+                  "en": "Moldova",
+                  "pt": "Moldávia",
+                  "fr": "Moldavie",
+                  "de": "Moldau",
+                  "uk": "Молдова",
+                  "ru": "Молдова"
+                }
+              },
+              {
+                "value": "georgia",
+                "label": {
+                  "es": "Georgia",
+                  "en": "Georgia",
+                  "pt": "Geórgia",
+                  "fr": "Géorgie",
+                  "de": "Georgien",
+                  "uk": "Грузія",
+                  "ru": "Грузия"
+                }
+              },
+              {
+                "value": "kazajistan",
+                "label": {
+                  "es": "Kazajistán",
+                  "en": "Kazakhstan",
+                  "pt": "Cazaquistão",
+                  "fr": "Kazakhstan",
+                  "de": "Kasachstan",
+                  "uk": "Казахстан",
+                  "ru": "Казахстан"
+                }
+              },
+              {
+                "value": "rumania",
+                "label": {
+                  "es": "Rumanía",
+                  "en": "Romania",
+                  "pt": "Roménia",
+                  "fr": "Roumanie",
+                  "de": "Rumänien",
+                  "uk": "Румунія",
+                  "ru": "Румыния"
+                }
+              },
+              {
+                "value": "bulgaria",
+                "label": {
+                  "es": "Bulgaria",
+                  "en": "Bulgaria",
+                  "pt": "Bulgária",
+                  "fr": "Bulgarie",
+                  "de": "Bulgarien",
+                  "uk": "Болгарія",
+                  "ru": "Болгария"
+                }
+              },
+              {
+                "value": "polonia",
+                "label": {
+                  "es": "Polonia",
+                  "en": "Poland",
+                  "pt": "Polónia",
+                  "fr": "Pologne",
+                  "de": "Polen",
+                  "uk": "Польща",
+                  "ru": "Польша"
+                }
+              },
+              {
+                "value": "portugal",
+                "label": {
+                  "es": "Portugal",
+                  "en": "Portugal",
+                  "pt": "Portugal",
+                  "fr": "Portugal",
+                  "de": "Portugal",
+                  "uk": "Португалія",
+                  "ru": "Португалия"
+                }
+              },
+              {
+                "value": "francia",
+                "label": {
+                  "es": "Francia",
+                  "en": "France",
+                  "pt": "França",
+                  "fr": "France",
+                  "de": "Frankreich",
+                  "uk": "Франція",
+                  "ru": "Франция"
+                }
+              },
+              {
+                "value": "italia",
+                "label": {
+                  "es": "Italia",
+                  "en": "Italy",
+                  "pt": "Itália",
+                  "fr": "Italie",
+                  "de": "Italien",
+                  "uk": "Італія",
+                  "ru": "Италия"
+                }
+              },
+              {
+                "value": "alemania",
+                "label": {
+                  "es": "Alemania",
+                  "en": "Germany",
+                  "pt": "Alemanha",
+                  "fr": "Allemagne",
+                  "de": "Deutschland",
+                  "uk": "Німеччина",
+                  "ru": "Германия"
+                }
+              },
+              {
+                "value": "reino-unido",
+                "label": {
+                  "es": "Reino Unido",
+                  "en": "United Kingdom",
+                  "pt": "Reino Unido",
+                  "fr": "Royaume-Uni",
+                  "de": "Vereinigtes Königreich",
+                  "uk": "Велика Британія",
+                  "ru": "Великобритания"
+                }
+              },
+              {
+                "value": "marruecos",
+                "label": {
+                  "es": "Marruecos",
+                  "en": "Morocco",
+                  "pt": "Marrocos",
+                  "fr": "Maroc",
+                  "de": "Marokko",
+                  "uk": "Марокко",
+                  "ru": "Марокко"
+                }
+              },
+              {
+                "value": "argelia",
+                "label": {
+                  "es": "Argelia",
+                  "en": "Algeria",
+                  "pt": "Argélia",
+                  "fr": "Algérie",
+                  "de": "Algerien",
+                  "uk": "Алжир",
+                  "ru": "Алжир"
+                }
+              },
+              {
+                "value": "senegal",
+                "label": {
+                  "es": "Senegal",
+                  "en": "Senegal",
+                  "pt": "Senegal",
+                  "fr": "Sénégal",
+                  "de": "Senegal",
+                  "uk": "Сенегал",
+                  "ru": "Сенегал"
+                }
+              },
+              {
+                "value": "nigeria",
+                "label": {
+                  "es": "Nigeria",
+                  "en": "Nigeria",
+                  "pt": "Nigéria",
+                  "fr": "Nigeria",
+                  "de": "Nigeria",
+                  "uk": "Нігерія",
+                  "ru": "Нигерия"
+                }
+              },
+              {
+                "value": "colombia",
+                "label": {
+                  "es": "Colombia",
+                  "en": "Colombia",
+                  "pt": "Colômbia",
+                  "fr": "Colombie",
+                  "de": "Kolumbien",
+                  "uk": "Колумбія",
+                  "ru": "Колумбия"
+                }
+              },
+              {
+                "value": "venezuela",
+                "label": {
+                  "es": "Venezuela",
+                  "en": "Venezuela",
+                  "pt": "Venezuela",
+                  "fr": "Venezuela",
+                  "de": "Venezuela",
+                  "uk": "Венесуела",
+                  "ru": "Венесуэла"
+                }
+              },
+              {
+                "value": "ecuador",
+                "label": {
+                  "es": "Ecuador",
+                  "en": "Ecuador",
+                  "pt": "Equador",
+                  "fr": "Équateur",
+                  "de": "Ecuador",
+                  "uk": "Еквадор",
+                  "ru": "Эквадор"
+                }
+              },
+              {
+                "value": "peru",
+                "label": {
+                  "es": "Perú",
+                  "en": "Peru",
+                  "pt": "Peru",
+                  "fr": "Pérou",
+                  "de": "Peru",
+                  "uk": "Перу",
+                  "ru": "Перу"
+                }
+              },
+              {
+                "value": "argentina",
+                "label": {
+                  "es": "Argentina",
+                  "en": "Argentina",
+                  "pt": "Argentina",
+                  "fr": "Argentine",
+                  "de": "Argentinien",
+                  "uk": "Аргентина",
+                  "ru": "Аргентина"
+                }
+              },
+              {
+                "value": "bolivia",
+                "label": {
+                  "es": "Bolivia",
+                  "en": "Bolivia",
+                  "pt": "Bolívia",
+                  "fr": "Bolivie",
+                  "de": "Bolivien",
+                  "uk": "Болівія",
+                  "ru": "Боливия"
+                }
+              },
+              {
+                "value": "paraguay",
+                "label": {
+                  "es": "Paraguay",
+                  "en": "Paraguay",
+                  "pt": "Paraguai",
+                  "fr": "Paraguay",
+                  "de": "Paraguay",
+                  "uk": "Парагвай",
+                  "ru": "Парагвай"
+                }
+              },
+              {
+                "value": "honduras",
+                "label": {
+                  "es": "Honduras",
+                  "en": "Honduras",
+                  "pt": "Honduras",
+                  "fr": "Honduras",
+                  "de": "Honduras",
+                  "uk": "Гондурас",
+                  "ru": "Гондурас"
+                }
+              },
+              {
+                "value": "cuba",
+                "label": {
+                  "es": "Cuba",
+                  "en": "Cuba",
+                  "pt": "Cuba",
+                  "fr": "Cuba",
+                  "de": "Kuba",
+                  "uk": "Куба",
+                  "ru": "Куба"
+                }
+              },
+              {
+                "value": "republica-dominicana",
+                "label": {
+                  "es": "República Dominicana",
+                  "en": "Dominican Republic",
+                  "pt": "República Dominicana",
+                  "fr": "République dominicaine",
+                  "de": "Dominikanische Republik",
+                  "uk": "Домініканська Республіка",
+                  "ru": "Доминиканская Республика"
+                }
+              },
+              {
+                "value": "mexico",
+                "label": {
+                  "es": "México",
+                  "en": "Mexico",
+                  "pt": "México",
+                  "fr": "Mexique",
+                  "de": "Mexiko",
+                  "uk": "Мексика",
+                  "ru": "Мексика"
+                }
+              },
+              {
+                "value": "brasil",
+                "label": {
+                  "es": "Brasil",
+                  "en": "Brazil",
+                  "pt": "Brasil",
+                  "fr": "Brésil",
+                  "de": "Brasilien",
+                  "uk": "Бразилія",
+                  "ru": "Бразилия"
+                }
+              },
+              {
+                "value": "estados-unidos",
+                "label": {
+                  "es": "Estados Unidos",
+                  "en": "United States",
+                  "pt": "Estados Unidos",
+                  "fr": "États-Unis",
+                  "de": "USA",
+                  "uk": "США",
+                  "ru": "США"
+                }
+              },
+              {
+                "value": "china",
+                "label": {
+                  "es": "China",
+                  "en": "China",
+                  "pt": "China",
+                  "fr": "Chine",
+                  "de": "China",
+                  "uk": "Китай",
+                  "ru": "Китай"
+                }
+              },
+              {
+                "value": "india",
+                "label": {
+                  "es": "India",
+                  "en": "India",
+                  "pt": "Índia",
+                  "fr": "Inde",
+                  "de": "Indien",
+                  "uk": "Індія",
+                  "ru": "Индия"
+                }
+              },
+              {
+                "value": "pakistan",
+                "label": {
+                  "es": "Pakistán",
+                  "en": "Pakistan",
+                  "pt": "Paquistão",
+                  "fr": "Pakistan",
+                  "de": "Pakistan",
+                  "uk": "Пакистан",
+                  "ru": "Пакистан"
+                }
+              },
+              {
+                "value": "filipinas",
+                "label": {
+                  "es": "Filipinas",
+                  "en": "Philippines",
+                  "pt": "Filipinas",
+                  "fr": "Philippines",
+                  "de": "Philippinen",
+                  "uk": "Філіппіни",
+                  "ru": "Филиппины"
+                }
+              },
+              {
+                "value": "otros",
+                "label": {
+                  "es": "Otros países",
+                  "en": "Other countries",
+                  "pt": "Outros países",
+                  "fr": "Autres pays",
+                  "de": "Andere Länder",
+                  "uk": "Інші країни",
+                  "ru": "Другие страны"
+                }
+              }
+            ],
+            "facet_order": 11
+          },
+          {
+            "key": "document_type",
+            "type": "multi_enum",
+            "label": {
+              "es": "Documento",
+              "en": "Document",
+              "pt": "Documento",
+              "fr": "Document",
+              "de": "Dokument",
+              "uk": "Тип документа",
+              "ru": "Тип документа"
+            },
+            "options": [
+              {
+                "value": "birth",
+                "label": {
+                  "es": "Nacimiento",
+                  "en": "Birth certificate",
+                  "pt": "Certidão de nascimento",
+                  "fr": "Acte de naissance",
+                  "de": "Geburtsurkunde",
+                  "uk": "Свідоцтво про народження",
+                  "ru": "Свидетельство о рождении"
+                }
+              },
+              {
+                "value": "marriage",
+                "label": {
+                  "es": "Matrimonio",
+                  "en": "Marriage certificate",
+                  "pt": "Certidão de casamento",
+                  "fr": "Acte de mariage",
+                  "de": "Heiratsurkunde",
+                  "uk": "Свідоцтво про шлюб",
+                  "ru": "Свидетельство о браке"
+                }
+              },
+              {
+                "value": "criminal_record",
+                "label": {
+                  "es": "Antecedentes penales",
+                  "en": "Criminal record",
+                  "pt": "Registo criminal",
+                  "fr": "Casier judiciaire",
+                  "de": "Führungszeugnis",
+                  "uk": "Довідка про несудимість",
+                  "ru": "Справка о несудимости"
+                }
+              },
+              {
+                "value": "education",
+                "label": {
+                  "es": "Títulos y estudios",
+                  "en": "Diplomas and transcripts",
+                  "pt": "Diplomas e certificados",
+                  "fr": "Diplômes",
+                  "de": "Zeugnisse und Diplome",
+                  "uk": "Дипломи й атестати",
+                  "ru": "Дипломы и аттестаты"
+                }
+              },
+              {
+                "value": "power_of_attorney",
+                "label": {
+                  "es": "Poderes notariales",
+                  "en": "Powers of attorney",
+                  "pt": "Procurações",
+                  "fr": "Procurations",
+                  "de": "Vollmachten",
+                  "uk": "Довіреності",
+                  "ru": "Доверенности"
+                }
+              },
+              {
+                "value": "company",
+                "label": {
+                  "es": "Documentos de empresa",
+                  "en": "Company documents",
+                  "pt": "Documentos de empresa",
+                  "fr": "Documents d'entreprise",
+                  "de": "Firmenunterlagen",
+                  "uk": "Документи компанії",
+                  "ru": "Документы компании"
+                }
+              },
+              {
+                "value": "other",
+                "label": {
+                  "es": "Otros documentos",
+                  "en": "Other documents",
+                  "pt": "Outros documentos",
+                  "fr": "Autres documents",
+                  "de": "Andere Dokumente",
+                  "uk": "Інші документи",
+                  "ru": "Другие документы"
+                }
+              }
+            ],
+            "facet_order": 12
+          },
+          {
+            "key": "legalisation_kind",
+            "type": "multi_enum",
+            "label": {
+              "es": "Tipo",
+              "en": "Kind",
+              "pt": "Tipo",
+              "fr": "Type",
+              "de": "Art",
+              "uk": "Вид",
+              "ru": "Вид"
+            },
+            "options": [
+              {
+                "value": "apostille",
+                "label": {
+                  "es": "Apostilla de La Haya",
+                  "en": "Hague apostille",
+                  "pt": "Apostila da Haia",
+                  "fr": "Apostille de La Haye",
+                  "de": "Haager Apostille",
+                  "uk": "Апостиль",
+                  "ru": "Апостиль"
+                }
+              },
+              {
+                "value": "consular",
+                "label": {
+                  "es": "Legalización consular",
+                  "en": "Consular legalisation",
+                  "pt": "Legalização consular",
+                  "fr": "Légalisation consulaire",
+                  "de": "Konsularische Legalisation",
+                  "uk": "Консульська легалізація",
+                  "ru": "Консульская легализация"
+                }
+              }
+            ],
+            "facet_order": 13
+          }
+        ],
+        "labour": [
+          {
+            "key": "labour_client",
+            "type": "multi_enum",
+            "label": {
+              "es": "Para",
+              "en": "For",
+              "pt": "Para",
+              "fr": "Pour",
+              "de": "Für",
+              "uk": "Для кого",
+              "ru": "Для кого"
+            },
+            "options": [
+              {
+                "value": "worker",
+                "label": {
+                  "es": "Trabajador",
+                  "en": "Employee",
+                  "pt": "Trabalhador",
+                  "fr": "Salarié",
+                  "de": "Arbeitnehmer",
+                  "uk": "Працівник",
+                  "ru": "Работник"
+                }
+              },
+              {
+                "value": "autonomo",
+                "label": {
+                  "es": "Autónomo",
+                  "en": "Self-employed",
+                  "pt": "Trabalhador independente",
+                  "fr": "Indépendant",
+                  "de": "Selbstständiger",
+                  "uk": "Autónomo (ФОП)",
+                  "ru": "Autónomo (ИП)"
+                }
+              },
+              {
+                "value": "company",
+                "label": {
+                  "es": "Empresa",
+                  "en": "Company",
+                  "pt": "Empresa",
+                  "fr": "Entreprise",
+                  "de": "Unternehmen",
+                  "uk": "Компанія",
+                  "ru": "Компания"
+                }
+              }
+            ],
+            "facet_order": 10
+          },
+          {
+            "key": "labour_services",
+            "type": "multi_enum",
+            "label": {
+              "es": "Servicios",
+              "en": "Services",
+              "pt": "Serviços",
+              "fr": "Services",
+              "de": "Leistungen",
+              "uk": "Послуги",
+              "ru": "Услуги"
+            },
+            "options": [
+              {
+                "value": "payroll",
+                "label": {
+                  "es": "Nóminas",
+                  "en": "Payslips",
+                  "pt": "Recibos de vencimento",
+                  "fr": "Fiches de paie",
+                  "de": "Lohnabrechnung",
+                  "uk": "Розрахункові листки",
+                  "ru": "Расчётные листы"
+                }
+              },
+              {
+                "value": "hiring",
+                "label": {
+                  "es": "Contratación",
+                  "en": "Hiring",
+                  "pt": "Contratação",
+                  "fr": "Embauche",
+                  "de": "Einstellung",
+                  "uk": "Найм",
+                  "ru": "Наём"
+                }
+              },
+              {
+                "value": "social_security",
+                "label": {
+                  "es": "Seguridad Social",
+                  "en": "Social security",
+                  "pt": "Segurança Social",
+                  "fr": "Sécurité sociale",
+                  "de": "Sozialversicherung",
+                  "uk": "Соціальне страхування",
+                  "ru": "Социальное страхование"
+                }
+              }
+            ],
+            "facet_order": 11
+          }
+        ],
+        "paperwork": [
+          {
+            "key": "paperwork_procedure",
+            "type": "multi_enum",
+            "label": {
+              "es": "Trámite",
+              "en": "Procedure",
+              "pt": "Procedimento",
+              "fr": "Démarche",
+              "de": "Verfahren",
+              "uk": "Тип процедури",
+              "ru": "Тип процедуры"
+            },
+            "options": [
+              {
+                "value": "certificates",
+                "label": {
+                  "es": "Certificados y empadronamiento",
+                  "en": "Certificates and town registration",
+                  "pt": "Certidões e recenseamento",
+                  "fr": "Certificats et inscription municipale",
+                  "de": "Bescheinigungen und Anmeldung",
+                  "uk": "Довідки й емпадронаменто",
+                  "ru": "Справки и эмпадронаменто"
+                }
+              },
+              {
+                "value": "vehicles",
+                "label": {
+                  "es": "Vehículos",
+                  "en": "Vehicles",
+                  "pt": "Veículos",
+                  "fr": "Véhicules",
+                  "de": "Fahrzeuge",
+                  "uk": "Транспорт",
+                  "ru": "Транспорт"
+                }
+              },
+              {
+                "value": "tax_forms",
+                "label": {
+                  "es": "Declaraciones e impuestos",
+                  "en": "Tax forms",
+                  "pt": "Declarações e impostos",
+                  "fr": "Déclarations et impôts",
+                  "de": "Steuererklärungen",
+                  "uk": "Декларації й податки",
+                  "ru": "Декларации и налоги"
+                }
+              },
+              {
+                "value": "licences",
+                "label": {
+                  "es": "Licencias y permisos",
+                  "en": "Licences and permits",
+                  "pt": "Licenças e autorizações",
+                  "fr": "Licences et autorisations",
+                  "de": "Genehmigungen",
+                  "uk": "Ліцензії й дозволи",
+                  "ru": "Лицензии и разрешения"
+                }
+              },
+              {
+                "value": "inheritance",
+                "label": {
+                  "es": "Herencias",
+                  "en": "Inheritance",
+                  "pt": "Heranças",
+                  "fr": "Successions",
+                  "de": "Erbschaften",
+                  "uk": "Спадщина",
+                  "ru": "Наследство"
+                }
+              },
+              {
+                "value": "other",
+                "label": {
+                  "es": "Otros trámites",
+                  "en": "Other procedures",
+                  "pt": "Outros procedimentos",
+                  "fr": "Autres démarches",
+                  "de": "Andere Verfahren",
+                  "uk": "Інші процедури",
+                  "ru": "Другие процедуры"
+                }
+              }
+            ],
+            "facet_order": 10
+          },
+          {
+            "key": "public_body",
+            "type": "multi_enum",
+            "label": {
+              "es": "Organismo",
+              "en": "Public body",
+              "pt": "Organismo",
+              "fr": "Organisme",
+              "de": "Behörde",
+              "uk": "Державний орган",
+              "ru": "Госорган"
+            },
+            "options": [
+              {
+                "value": "agencia_tributaria",
+                "label": {
+                  "es": "Agencia Tributaria",
+                  "en": "Tax Agency",
+                  "pt": "Agencia Tributaria",
+                  "fr": "Agencia Tributaria (impôts)",
+                  "de": "Steuerbehörde",
+                  "uk": "Податкова (Agencia Tributaria)",
+                  "ru": "Налоговая (Agencia Tributaria)"
+                }
+              },
+              {
+                "value": "seguridad_social",
+                "label": {
+                  "es": "Seguridad Social",
+                  "en": "Social Security",
+                  "pt": "Segurança Social",
+                  "fr": "Sécurité sociale",
+                  "de": "Sozialversicherung",
+                  "uk": "Соцстрах (Seguridad Social)",
+                  "ru": "Соцстрах (Seguridad Social)"
+                }
+              },
+              {
+                "value": "dgt",
+                "label": {
+                  "es": "DGT (Tráfico)",
+                  "en": "DGT (traffic)",
+                  "pt": "DGT (trânsito)",
+                  "fr": "DGT (circulation)",
+                  "de": "DGT (Verkehrsbehörde)",
+                  "uk": "DGT (транспорт)",
+                  "ru": "DGT (транспорт)"
+                }
+              },
+              {
+                "value": "extranjeria",
+                "label": {
+                  "es": "Oficina de Extranjería",
+                  "en": "Immigration office",
+                  "pt": "Serviço de estrangeiros",
+                  "fr": "Bureau des étrangers",
+                  "de": "Ausländerbehörde",
+                  "uk": "Офіс у справах іноземців",
+                  "ru": "Офис по делам иностранцев"
+                }
+              },
+              {
+                "value": "ayuntamiento",
+                "label": {
+                  "es": "Ayuntamiento",
+                  "en": "Town hall",
+                  "pt": "Câmara municipal",
+                  "fr": "Mairie",
+                  "de": "Rathaus",
+                  "uk": "Аюнтаміенто (мерія)",
+                  "ru": "Аюнтамьенто (мэрия)"
+                }
+              },
+              {
+                "value": "registro_civil",
+                "label": {
+                  "es": "Registro Civil",
+                  "en": "Civil Registry",
+                  "pt": "Registo Civil",
+                  "fr": "État civil",
+                  "de": "Standesamt",
+                  "uk": "Реєстр актів цивільного стану",
+                  "ru": "ЗАГС (Registro Civil)"
+                }
+              },
+              {
+                "value": "registro_mercantil",
+                "label": {
+                  "es": "Registro Mercantil",
+                  "en": "Companies Registry",
+                  "pt": "Registo Comercial",
+                  "fr": "Registre du commerce",
+                  "de": "Handelsregister",
+                  "uk": "Торговий реєстр",
+                  "ru": "Торговый реестр"
+                }
+              },
+              {
+                "value": "sepe",
+                "label": {
+                  "es": "SEPE (empleo)",
+                  "en": "SEPE (employment)",
+                  "pt": "SEPE (emprego)",
+                  "fr": "SEPE (emploi)",
+                  "de": "SEPE (Arbeitsamt)",
+                  "uk": "SEPE (служба зайнятості)",
+                  "ru": "SEPE (служба занятости)"
+                }
+              }
+            ],
+            "facet_order": 11
+          },
+          {
+            "key": "represents_client",
+            "type": "bool",
+            "label": {
+              "es": "Representa al cliente",
+              "en": "Acts on the client's behalf",
+              "pt": "Representa o cliente",
+              "fr": "Représente le client",
+              "de": "Vertritt den Kunden",
+              "uk": "Представництво клієнта",
+              "ru": "Представительство клиента"
+            },
+            "facet_order": 12
+          }
+        ],
+        "business": [
+          {
+            "key": "legal_form",
+            "type": "multi_enum",
+            "label": {
+              "es": "Forma jurídica",
+              "en": "Legal form",
+              "pt": "Forma jurídica",
+              "fr": "Forme juridique",
+              "de": "Rechtsform",
+              "uk": "Юридична форма",
+              "ru": "Юридическая форма"
+            },
+            "options": [
+              {
+                "value": "autonomo",
+                "label": {
+                  "es": "Autónomo",
+                  "en": "Self-employed",
+                  "pt": "Trabalhador independente",
+                  "fr": "Indépendant",
+                  "de": "Selbstständiger",
+                  "uk": "Autónomo (ФОП)",
+                  "ru": "Autónomo (ИП)"
+                }
+              },
+              {
+                "value": "sl",
+                "label": {
+                  "es": "Sociedad limitada (S.L.)",
+                  "en": "Limited company (S.L.)",
+                  "pt": "Sociedade limitada (S.L.)",
+                  "fr": "SARL (S.L.)",
+                  "de": "GmbH (S.L.)",
+                  "uk": "ТОВ (S.L.)",
+                  "ru": "ООО (S.L.)"
+                }
+              },
+              {
+                "value": "sa",
+                "label": {
+                  "es": "Sociedad anónima (S.A.)",
+                  "en": "Public company (S.A.)",
+                  "pt": "Sociedade anónima (S.A.)",
+                  "fr": "SA (S.A.)",
+                  "de": "AG (S.A.)",
+                  "uk": "АТ (S.A.)",
+                  "ru": "АО (S.A.)"
+                }
+              },
+              {
+                "value": "cooperative",
+                "label": {
+                  "es": "Cooperativa",
+                  "en": "Cooperative",
+                  "pt": "Cooperativa",
+                  "fr": "Coopérative",
+                  "de": "Genossenschaft",
+                  "uk": "Кооператив",
+                  "ru": "Кооператив"
+                }
+              },
+              {
+                "value": "cb",
+                "label": {
+                  "es": "Comunidad de bienes",
+                  "en": "Joint ownership (C.B.)",
+                  "pt": "Comunhão de bens (C.B.)",
+                  "fr": "Indivision (C.B.)",
+                  "de": "Gütergemeinschaft (C.B.)",
+                  "uk": "Спільна власність (C.B.)",
+                  "ru": "Совместная собственность (C.B.)"
+                }
+              }
+            ],
+            "facet_order": 10
+          },
+          {
+            "key": "business_activity",
+            "type": "multi_enum",
+            "label": {
+              "es": "Actividad",
+              "en": "Line of business",
+              "pt": "Atividade",
+              "fr": "Activité",
+              "de": "Branche",
+              "uk": "Вид діяльності",
+              "ru": "Вид деятельности"
+            },
+            "options": [
+              {
+                "value": "trade",
+                "label": {
+                  "es": "Comercio",
+                  "en": "Retail and trade",
+                  "pt": "Comércio",
+                  "fr": "Commerce",
+                  "de": "Handel",
+                  "uk": "Торгівля",
+                  "ru": "Торговля"
+                }
+              },
+              {
+                "value": "hospitality",
+                "label": {
+                  "es": "Hostelería",
+                  "en": "Hospitality",
+                  "pt": "Hotelaria e restauração",
+                  "fr": "Hôtellerie-restauration",
+                  "de": "Gastronomie",
+                  "uk": "Ресторани й готелі",
+                  "ru": "Рестораны и гостиницы"
+                }
+              },
+              {
+                "value": "transport",
+                "label": {
+                  "es": "Transporte",
+                  "en": "Transport",
+                  "pt": "Transportes",
+                  "fr": "Transport",
+                  "de": "Transport",
+                  "uk": "Транспорт",
+                  "ru": "Транспорт"
+                }
+              },
+              {
+                "value": "construction",
+                "label": {
+                  "es": "Construcción y reformas",
+                  "en": "Construction",
+                  "pt": "Construção",
+                  "fr": "Bâtiment",
+                  "de": "Bau",
+                  "uk": "Будівництво й ремонт",
+                  "ru": "Строительство и ремонт"
+                }
+              },
+              {
+                "value": "services",
+                "label": {
+                  "es": "Servicios profesionales",
+                  "en": "Professional services",
+                  "pt": "Serviços profissionais",
+                  "fr": "Services professionnels",
+                  "de": "Dienstleistungen",
+                  "uk": "Професійні послуги",
+                  "ru": "Профессиональные услуги"
+                }
+              },
+              {
+                "value": "online",
+                "label": {
+                  "es": "Comercio online",
+                  "en": "Online business",
+                  "pt": "Comércio online",
+                  "fr": "Commerce en ligne",
+                  "de": "Onlinehandel",
+                  "uk": "Онлайн-бізнес",
+                  "ru": "Онлайн-бизнес"
+                }
+              },
+              {
+                "value": "other",
+                "label": {
+                  "es": "Otras actividades",
+                  "en": "Other",
+                  "pt": "Outras atividades",
+                  "fr": "Autres activités",
+                  "de": "Andere",
+                  "uk": "Інше",
+                  "ru": "Другое"
+                }
+              }
+            ],
+            "facet_order": 11
+          },
+          {
+            "key": "business_services",
+            "type": "multi_enum",
+            "label": {
+              "es": "Servicios",
+              "en": "Services",
+              "pt": "Serviços",
+              "fr": "Services",
+              "de": "Leistungen",
+              "uk": "Послуги",
+              "ru": "Услуги"
+            },
+            "options": [
+              {
+                "value": "company_setup",
+                "label": {
+                  "es": "Creación de empresa",
+                  "en": "Company setup",
+                  "pt": "Criação de empresa",
+                  "fr": "Création d'entreprise",
+                  "de": "Firmengründung",
+                  "uk": "Створення компанії",
+                  "ru": "Создание компании"
+                }
+              },
+              {
+                "value": "bookkeeping",
+                "label": {
+                  "es": "Contabilidad",
+                  "en": "Bookkeeping",
+                  "pt": "Contabilidade",
+                  "fr": "Comptabilité",
+                  "de": "Buchhaltung",
+                  "uk": "Бухгалтерія",
+                  "ru": "Бухгалтерия"
+                }
+              },
+              {
+                "value": "consulting",
+                "label": {
+                  "es": "Asesoramiento",
+                  "en": "Advice",
+                  "pt": "Consultoria",
+                  "fr": "Conseil",
+                  "de": "Beratung",
+                  "uk": "Консультації",
+                  "ru": "Консультации"
+                }
+              }
+            ],
+            "facet_order": 12
+          }
+        ]
+      }
     }
   ]
 }
