@@ -120,17 +120,26 @@ async def _prune(
     listings: ColumnElement[bool],
     where: str,
     inherited: frozenset[str] = frozenset(),
-) -> None:
+    below: frozenset[str] = frozenset(),
+) -> list[str]:
     """An attribute taken out of the seed goes from the site too, and its value from the ads that had
     it: a key no definition knows would block every later save of those ads ("attr_foreign").
     A key defined higher up now (a profession's field moved to its sector, a category's field to the
-    whole section) still has a definition, so the ads keep their values and only the lower copy goes."""
+    whole section) still has a definition, so the ads keep their values and only the lower copy goes.
+    A section's field moved down to some of its kinds (`below`) keeps its values for now too; the keys
+    are returned, and _drop_moved_down() clears them from the ads of the other kinds once they are in."""
     gone = (
         await session.scalars(
             select(AttributeDefinition.key).where(owner, AttributeDefinition.key.not_in(keep or {""}))
         )
     ).all()
+    moved_down = []
     for key in gone:
+        if key in below:
+            await session.execute(delete(AttributeDefinition).where(owner, AttributeDefinition.key == key))
+            report.warnings.append(f"{where}: attribute {key!r} now belongs to the kinds that use it")
+            moved_down.append(key)
+            continue
         if key in inherited:
             await session.execute(delete(AttributeDefinition).where(owner, AttributeDefinition.key == key))
             report.warnings.append(f"{where}: attribute {key!r} now comes from higher up")
@@ -142,6 +151,54 @@ async def _prune(
         )
         await session.execute(delete(AttributeDefinition).where(owner, AttributeDefinition.key == key))
         report.warnings.append(f"{where}: attribute {key!r} removed (no longer in the seed)")
+    return moved_down
+
+
+def _keys_below(categories: list[dict[str, Any]]) -> frozenset[str]:
+    """Every attribute key the seed gives a section's kinds, sectors and professions alike."""
+    return frozenset(
+        attribute["key"]
+        for category in categories
+        for node in (category, *category.get("children", []))
+        for attribute in node.get("attributes", [])
+    )
+
+
+async def _drop_moved_down(
+    session: AsyncSession, report: SeedReport, section: Section, keys: list[str]
+) -> None:
+    """A section's field that now belongs to some of its kinds only (real estate's rooms: homes, not land)
+    goes from the ads of the kinds without it, or they could not be saved again ("attr_foreign").
+    One statement per field."""
+    # a profession's fields include its sector's
+    sector = (
+        select(Category.parent_id)
+        .where(Category.id == Listing.category_id)
+        .correlate(Listing)
+        .scalar_subquery()
+    )
+    for key in keys:
+        defined_here = (
+            select(AttributeDefinition.id)
+            .where(
+                AttributeDefinition.key == key,
+                or_(
+                    AttributeDefinition.category_id == Listing.category_id,
+                    AttributeDefinition.category_id == sector,
+                ),
+            )
+            .correlate(Listing)
+            .exists()
+        )
+        result = await session.execute(
+            update(Listing)
+            .where(Listing.section_id == section.id, Listing.attributes.has_key(key), not_(defined_here))
+            .values(attributes=Listing.attributes - key)
+        )
+        if result.rowcount:
+            report.warnings.append(
+                f"section {section.key}: {result.rowcount} ads lost {key!r}, their kind has none"
+            )
 
 
 async def _drop_retired_options(session: AsyncSession, report: SeedReport) -> None:
@@ -325,18 +382,21 @@ async def seed_taxonomy(session: AsyncSession, path: Path = SEED_FILE) -> SeedRe
             await _upsert_attribute(session, attribute, section=section)
             section_keys.add(attribute["key"])
             report.attributes += 1
-        await _prune(
+        moved_down = await _prune(
             session,
             report,
             AttributeDefinition.section_id == section.id,
             section_keys,
             Listing.section_id == section.id,
             f"section {section.key}",
+            below=_keys_below(item.get("categories", [])),
         )
 
         await _apply_renames(session, section, item.get("categories", []))
         for j, category in enumerate(item.get("categories", []), start=1):
             await _upsert_category(session, report, section, None, category, j, section_keys, slang)
+        await session.flush()
+        await _drop_moved_down(session, report, section, moved_down)
 
     for unused in sorted(slang):
         report.warnings.append(f"search_slang.json: no category {unused!r}")

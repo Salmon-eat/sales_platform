@@ -137,3 +137,51 @@ async def test_a_value_taken_out_of_a_list_goes_from_the_ads(db: AsyncSession, t
     assert tipper.attributes == {"extras": ["rack"]}
     assert box.attributes == {"body": "box"}
     assert any("no longer offered in 'body'" in w for w in report.warnings)
+
+
+async def test_a_section_field_moved_down_stays_only_with_the_kinds_that_have_it(
+    db: AsyncSession, tmp_path: Path
+) -> None:
+    """Real estate: rooms went from the whole section to the homes; land has no rooms."""
+
+    def seed(name: str, section_attrs: list[dict], home_attrs: list[dict]) -> Path:
+        kinds = [
+            {"slug": _all("test-home"), "name": _all("Home"), "attributes": home_attrs},
+            {"slug": _all("test-land"), "name": _all("Land")},
+        ]
+        section = {
+            "key": "test-moves",
+            "slug": _all("test-moves"),
+            "name": _all("Moves"),
+            "attributes": section_attrs,
+            "categories": kinds,
+        }
+        path = tmp_path / name
+        path.write_text(json.dumps({"sections": [section]}), encoding="utf-8")
+        return path
+
+    await seed_taxonomy(db, seed("a.json", [ADR], []))
+    ads = {}
+    for slug in ("test-home", "test-land"):
+        kind = await db.scalar(select(Category).where(Category.slug["es"].astext == slug))
+        ads[slug] = Listing(
+            section_id=kind.section_id,
+            category_id=kind.id,
+            location_scope="spain_wide",
+            status="draft",
+            original_lang="es",
+            source="private",
+            contact={"phone": "+34600000000"},
+            attributes={"adr": True},
+        )
+        db.add(ads[slug])
+    await db.flush()
+
+    report = await seed_taxonomy(db, seed("b.json", [], [ADR]))
+
+    for ad in ads.values():
+        await db.refresh(ad)
+    assert ads["test-home"].attributes == {"adr": True}
+    assert ads["test-land"].attributes == {}
+    assert await _owners(db) == {"test-home"}
+    assert any("now belongs to the kinds that use it" in w for w in report.warnings)
