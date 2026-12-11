@@ -89,8 +89,8 @@ export type SectionUi = {
 /** Families of kinds by Spanish slug, in their order; the names in messages menu.groups.<key>. */
 export type Families = { key: FamilyKey; kinds: string[] }[];
 
-/** A short card: it opens a kind (its Spanish slug) or switches a filter on; a filter card may show the
- * photo of a kind it is about (transfers: the businesses for transfer). */
+/** A short card: it opens a kind (its Spanish slug) or switches a filter on; a filter card may name a photo
+ * of the section's tilePhotos folder: a kind's (transfers: the businesses for transfer) or its own. */
 export type QuickTile = { key: QuickKey; icon: string } & ({ type: "kind"; kind: string } | { type: "filter"; choice: FilterChoice; photo?: string });
 
 export type SectionRail =
@@ -381,7 +381,7 @@ export const SECTION_UI: Record<string, SectionUi> = {
       { type: "kind", key: "chalets", kind: "chalets", icon: "tree-palm" },
       { type: "kind", key: "aticos", kind: "aticos", icon: "sun" },
       { type: "kind", key: "habitaciones", kind: "habitaciones", icon: "bed-double" },
-      { type: "filter", key: "obraNueva", choice: ["a.new_build", "1"], icon: "hard-hat" },
+      { type: "filter", key: "obraNueva", choice: ["a.new_build", "1"], icon: "hard-hat", photo: "obra-nueva" },
       { type: "kind", key: "locales", kind: "locales", icon: "store" },
       { type: "kind", key: "oficinas", kind: "oficinas", icon: "briefcase" },
       { type: "kind", key: "navesLogisticas", kind: "naves-logisticas", icon: "container" },

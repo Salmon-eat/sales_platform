@@ -83,7 +83,7 @@ export function buildKindTiles({ ui, categories, level, data, pairs, state, link
   const facets = makeFacetLinks(link, state, pairs);
 
   const kindPhoto = (key: string) => (tilePhotos?.kinds.includes(key) ? photo(key) : undefined);
-  const filterTile = (key: string, value: string, icon: string, label?: string, photoOf?: string): Tile[] => {
+  const filterTile = (key: string, value: string, icon: string, label?: string, photoName?: string): Tile[] => {
     const group = data.facets.find((g) => g.key === key);
     const option = group?.values.find((v) => v.value === value);
     if (!group || !option) return [];
@@ -93,7 +93,7 @@ export function buildKindTiles({ ui, categories, level, data, pairs, state, link
         href: facets.href(key, value, group.type),
         label: label ?? labels.facetValue(group, value, option.label),
         icon,
-        photo: photoOf ? kindPhoto(photoOf) : undefined,
+        photo: photoName ? photo(photoName) : undefined,
         on: facets.active(key, value, group.type),
         nofollow: true,
         count: counted ? option.count : undefined,

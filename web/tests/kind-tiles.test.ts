@@ -181,20 +181,21 @@ test("a section's kind link drops the speciality chosen under another kind", () 
   assert.ok(!a.href.includes("b1-loc"));
 });
 
-test("real estate's photos: on the kinds' cards, on a filter card that names a kind, and in the catalogue", () => {
+test("real estate's photos: on the kinds' cards, on the filter cards that name one, and in the catalogue", () => {
   const ui: SectionUi = {
     ...estate,
     tilePhotos: { dir: "estate", all: true, kinds: ["habitaciones", "individual"] },
     quickTiles: [
       { type: "kind", key: "habitaciones", kind: "habitaciones", icon: "bed" },
       { type: "filter", key: "traspasos", choice: ["a.operation", "transfer"], icon: "deal", photo: "individual" },
-      { type: "filter", key: "obraNueva", choice: ["a.new_build", "1"], icon: "hat" },
+      { type: "filter", key: "obraNueva", choice: ["a.new_build", "1"], icon: "hat", photo: "new" },
+      { type: "filter", key: "comprar", choice: ["a.operation", "sale"], icon: "key" },
     ],
   };
   const model = build({
     ui,
     categories: [rooms],
-    data: response({ facets: [facet("a.operation", [["transfer", 3]]), facet("a.new_build", [["1", 7]])] }),
+    data: response({ facets: [facet("a.operation", [["transfer", 3], ["sale", 4]]), facet("a.new_build", [["1", 7]])] }),
   });
   assert.deepEqual(
     model!.tiles.map((t) => [t.key, t.photo]),
@@ -202,8 +203,10 @@ test("real estate's photos: on the kinds' cards, on a filter card that names a k
       ["all", "/kinds/estate/todos.webp"],
       ["habitaciones", "/kinds/estate/habitaciones.webp"],
       ["a.operation:transfer", "/kinds/estate/individual.webp"],
+      // a filter card's own photo, not a kind's
+      ["a.new_build:1", "/kinds/estate/new.webp"],
       // a filter card without a photo keeps its icon
-      ["a.new_build:1", undefined],
+      ["a.operation:sale", undefined],
     ],
   );
   assert.deepEqual(
