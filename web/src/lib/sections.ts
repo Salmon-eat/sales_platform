@@ -81,8 +81,9 @@ export type SectionUi = {
 /** Families of kinds by Spanish slug, in their order; the names in messages menu.groups.<key>. */
 export type Families = { key: FamilyKey; kinds: string[] }[];
 
-/** A short card: it opens a kind (its Spanish slug) or switches a filter on. */
-export type QuickTile = { key: QuickKey; icon: string } & ({ type: "kind"; kind: string } | { type: "filter"; choice: FilterChoice });
+/** A short card: it opens a kind (its Spanish slug) or switches a filter on; a filter card may show the
+ * photo of a kind it is about (transfers: the businesses for transfer). */
+export type QuickTile = { key: QuickKey; icon: string } & ({ type: "kind"; kind: string } | { type: "filter"; choice: FilterChoice; photo?: string });
 
 export type SectionRail =
   | { pitch: "agency"; services: { key: string; icon: string }[] }
@@ -350,6 +351,13 @@ export const SECTION_UI: Record<string, SectionUi> = {
       ["a.operation", "transfer"],
     ],
     kindTiles: [],
+    // the client's photos of every kind and of "all" (2026-12-11); rooms and land, split further, show
+    // one of their kinds' photos
+    tilePhotos: {
+      dir: "inmobiliaria",
+      all: true,
+      kinds: ["pisos", "apartamentos", "estudios", "aticos", "duplex", "casas", "chalets", "chalets-adosados", "villas-de-lujo", "casas-rurales", "fincas-rusticas", "casas-prefabricadas", "habitaciones", "habitaciones-individuales", "habitaciones-compartidas", "alojamiento-estudiantes", "alojamiento-trabajadores", "alojamiento-conductores", "alojamiento-turistico", "locales", "oficinas", "despachos-profesionales", "negocios-traspaso", "restaurantes-cafeterias", "hoteles-hostales", "naves-industriales", "naves-logisticas", "almacenes", "centros-distribucion", "aparcamientos-camiones", "campas-vehiculos", "terrenos", "terrenos-urbanos", "terrenos-urbanizables", "terrenos-rusticos", "garajes", "trasteros", "edificios-completos"],
+    },
     quickTiles: [
       { type: "kind", key: "pisos", kind: "pisos", icon: "building-2" },
       { type: "kind", key: "casas", kind: "casas", icon: "house" },
@@ -362,7 +370,7 @@ export const SECTION_UI: Record<string, SectionUi> = {
       { type: "kind", key: "navesLogisticas", kind: "naves-logisticas", icon: "container" },
       { type: "kind", key: "parkingCamiones", kind: "aparcamientos-camiones", icon: "truck" },
       { type: "kind", key: "terrenos", kind: "terrenos", icon: "land-plot" },
-      { type: "filter", key: "traspasos", choice: ["a.operation", "transfer"], icon: "handshake" },
+      { type: "filter", key: "traspasos", choice: ["a.operation", "transfer"], icon: "handshake", photo: "negocios-traspaso" },
     ],
     menuGroups: [
       {

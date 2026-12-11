@@ -25,6 +25,7 @@ export type CatalogueKind = {
   href: string;
   name: string;
   icon: string | null;
+  photo?: string;
   count: number;
   on: boolean;
   /** a kind inside a kind split further (single rooms under rooms): shown a step in */
@@ -81,7 +82,8 @@ export function buildKindTiles({ ui, categories, level, data, pairs, state, link
   const countOf = (key: string) => (counted ? (counts.get(key) ?? 0) : undefined);
   const facets = makeFacetLinks(link, state, pairs);
 
-  const filterTile = (key: string, value: string, icon: string, label?: string): Tile[] => {
+  const kindPhoto = (key: string) => (tilePhotos?.kinds.includes(key) ? photo(key) : undefined);
+  const filterTile = (key: string, value: string, icon: string, label?: string, photoOf?: string): Tile[] => {
     const group = data.facets.find((g) => g.key === key);
     const option = group?.values.find((v) => v.value === value);
     if (!group || !option) return [];
@@ -91,6 +93,7 @@ export function buildKindTiles({ ui, categories, level, data, pairs, state, link
         href: facets.href(key, value, group.type),
         label: label ?? labels.facetValue(group, value, option.label),
         icon,
+        photo: photoOf ? kindPhoto(photoOf) : undefined,
         on: facets.active(key, value, group.type),
         nofollow: true,
         count: counted ? option.count : undefined,
@@ -118,7 +121,7 @@ export function buildKindTiles({ ui, categories, level, data, pairs, state, link
     href: kindHref(kind),
     label: label ?? kind.node.name,
     icon: icon ?? kind.node.icon,
-    photo: tilePhotos?.kinds.includes(categoryKey(kind.node)) ? photo(categoryKey(kind.node)) : undefined,
+    photo: kindPhoto(categoryKey(kind.node)),
     on: kindOn(kind),
     count: countOf(categoryKey(kind.node)),
   });
@@ -127,7 +130,7 @@ export function buildKindTiles({ ui, categories, level, data, pairs, state, link
   if (quickTiles) {
     kinds = quickTiles.flatMap((q) => {
       const label = labels.quick(q.key);
-      if (q.type === "filter") return filterTile(q.choice[0], q.choice[1], q.icon, label);
+      if (q.type === "filter") return filterTile(q.choice[0], q.choice[1], q.icon, label, q.photo);
       const kind = kindsByKey.get(q.kind);
       return kind ? [{ ...kindTile(kind, label, q.icon), key: q.key }] : [];
     });
@@ -179,6 +182,7 @@ export function buildKindTiles({ ui, categories, level, data, pairs, state, link
           href: kindHref(kind),
           name: kind.node.name,
           icon: kind.node.icon,
+          photo: kindPhoto(categoryKey(kind.node)),
           count: counts.get(categoryKey(kind.node)) ?? 0,
           on: kindOn(kind),
           inside: Boolean(kind.parent),

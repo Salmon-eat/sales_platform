@@ -3,7 +3,8 @@ import Link from "next/link";
 import { iconByName } from "@/lib/category-icons";
 import type { KindTilesModel } from "@/lib/kind-tiles";
 
-/** Every kind of the page under its family, folded under "All categories (36)", each with its count. */
+/** Every kind of the page under its family, folded under "All categories (36)", each with its count and,
+ * where the client gave one, its photo in place of the icon. */
 export function KindCatalogue({ catalogue, summary }: { catalogue: NonNullable<KindTilesModel["catalogue"]>; summary: string }) {
   return (
     <details className="kind-catalogue">
@@ -18,7 +19,11 @@ export function KindCatalogue({ catalogue, summary }: { catalogue: NonNullable<K
                 return (
                   <li key={kind.key} className={kind.inside ? "kind-catalogue__inside" : undefined}>
                     <Link href={kind.href} className={kind.on ? "kind-catalogue__link kind-catalogue__link--on" : "kind-catalogue__link"}>
-                      <Icon size={18} strokeWidth={1.8} aria-hidden />
+                      {kind.photo ? (
+                        <img src={kind.photo} alt="" width={72} height={48} loading="lazy" className="kind-catalogue__photo" />
+                      ) : (
+                        <Icon size={18} strokeWidth={1.8} aria-hidden />
+                      )}
                       <span>{kind.name}</span>
                       <small>{kind.count}</small>
                     </Link>

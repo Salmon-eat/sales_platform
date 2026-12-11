@@ -3109,6 +3109,13 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
   flex: none;
   color: var(--accent);
 }
+.kind-catalogue__photo {
+  flex: none;
+  width: 60px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 6px;
+}
 .kind-catalogue__link small {
   margin-left: auto;
   color: var(--muted);
