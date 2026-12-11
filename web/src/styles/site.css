@@ -6248,3 +6248,48 @@ button.contact-channel {
   color: var(--muted);
   font-size: 14px;
 }
+
+/* a filter of photo cards (Motor's vehicle types): two to a row in the panel, the words under the photo;
+   a value without a photo keeps its words alone */
+.facet-group--photos ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.facet--photos {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  align-items: baseline;
+  gap: 2px 6px;
+  height: 100%;
+  padding: 3px 3px 5px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.25;
+}
+.facet--photos .facet-photo {
+  width: 100%;
+  height: auto;
+  margin-bottom: 2px;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 7px;
+}
+/* the words take the card's width; the count follows them, or the next line when they fill it, and a
+   word is cut only when it is wider than the card ("Portacontenedores") */
+.facet--photos .facet-label {
+  max-width: 100%;
+  padding-left: 1px;
+  overflow-wrap: break-word;
+}
+.facet--photos .facet-count {
+  margin-left: auto;
+  font-size: 11px;
+}
+.facet--photos.facet--active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+  background: var(--peach-bg);
+}

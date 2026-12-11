@@ -5,6 +5,7 @@ import { Fragment, type ReactNode } from "react";
 
 import { iconByName } from "@/lib/category-icons";
 import { facetTitle, facetValueLabel, NEW_PERIOD, onValue } from "@/lib/facets";
+import { valuePhotos } from "@/lib/filter-photos";
 import { clearAllHref, type Linker, type ListState, makeFacetLinks } from "@/lib/list-url";
 import { clearKeepsCategory, type FilterBlock, isJobsSection, sectionUi } from "@/lib/sections";
 import { get, type Pairs, setParam } from "@/lib/search-url";
@@ -62,13 +63,15 @@ export async function FiltersPanel({ data, pairs, state, link, uiKey }: Props) {
     count,
     look,
     icon,
+    photo,
   }: {
     group: FacetGroup;
     value: string;
     label: string;
     count: number;
-    look?: ReturnType<typeof variant>;
+    look?: ReturnType<typeof variant> | "photos";
     icon?: string;
+    photo?: string;
   }) {
     const on = active(group.key, value, group.type);
     const kind = look ?? variant(group);
@@ -83,6 +86,7 @@ export async function FiltersPanel({ data, pairs, state, link, uiKey }: Props) {
           rel={group.key === "housing" ? undefined : "nofollow"}
         >
           {kind === "check" && <span className="facet-mark" aria-hidden />}
+          {photo && <img src={photo} alt="" width={240} height={160} loading="lazy" className="facet-photo" />}
           {Icon && <Icon size={15} aria-hidden />}
           <span className="facet-label">{label}</span>
           <span className="facet-count">{count}</span>
@@ -114,11 +118,13 @@ export async function FiltersPanel({ data, pairs, state, link, uiKey }: Props) {
     group,
     look,
     icons,
+    photo,
     bare = false,
   }: {
     group: FacetGroup;
     look?: FilterBlock["look"] | ReturnType<typeof variant>;
     icons?: Record<string, string>;
+    photo?: (value: string) => string | undefined;
     bare?: boolean;
   }) {
     if (group.type === "range") {
@@ -163,7 +169,7 @@ export async function FiltersPanel({ data, pairs, state, link, uiKey }: Props) {
       key: v.value,
       zero: v.count === 0 && !active(group.key, v.value, group.type),
       node: (
-        <Item group={group} value={v.value} label={valueLabel(group, v.value, v.label)} count={v.count} look={look} icon={icons?.[v.value]} />
+        <Item group={group} value={v.value} label={valueLabel(group, v.value, v.label)} count={v.count} look={look} icon={icons?.[v.value]} photo={photo?.(v.value)} />
       ),
     }));
     if (items.every((i) => i.zero)) return null; // nothing to pick here right now
@@ -347,20 +353,20 @@ export async function FiltersPanel({ data, pairs, state, link, uiKey }: Props) {
         return {
           title: tAll(block.titleKey),
           on: extra.some((g) => get(pairs, g.key)),
-          node: extra.map((g) => <Group key={g.key} group={g} look={block.look} />),
+          node: extra.map((g) => <Group key={g.key} group={g} look={block.look} photo={valuePhotos(block, g.key)} />),
         };
       }
       if (extra.length > 0) {
         return {
           title: block.titleKey ? tAll(block.titleKey) : facetTitle(group, t),
           on: [group, ...extra].some((g) => get(pairs, g.key)),
-          node: [group, ...extra].map((g) => <Group key={g.key} group={g} look={block.look} />),
+          node: [group, ...extra].map((g) => <Group key={g.key} group={g} look={block.look} photo={valuePhotos(block, g.key)} />),
         };
       }
       return {
         title: facetTitle(group, t),
         on: Boolean(get(pairs, group.key)),
-        node: <Group group={group} look={block.look} icons={block.valueIcons} bare />,
+        node: <Group group={group} look={block.look} icons={block.valueIcons} photo={valuePhotos(block, group.key)} bare />,
       };
     };
     return (

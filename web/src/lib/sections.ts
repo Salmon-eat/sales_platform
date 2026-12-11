@@ -98,8 +98,12 @@ export type FilterBlock = {
   keys?: string[];
   open?: boolean;
   titleKey?: BlockTitleKey;
-  look?: "pills" | "select";
+  /** "photos": each value a card with its photo (`photos`), the words under it */
+  look?: "pills" | "select" | "photos";
   valueIcons?: Record<string, string>;
+  /** the values' photos: public/kinds/<dir>/<attribute>/<value>.webp (lib/filter-photos); a group named
+   * in `partial` has photos only for the values listed */
+  photos?: { dir: string; partial?: Record<string, string[]> };
 };
 
 /** A field of the head form: a drop-down of a filter's values, words looked for in the title (a car's
@@ -413,6 +417,11 @@ export const SECTION_UI: Record<string, SectionUi> = {
     keepsCategory: true,
     // the client's page (2026-12-03): the kinds of vehicle as tiles, the cars as a grid of cards
     kindTiles: [],
+    // the client's photos of the nine kinds (2026-12-11)
+    tilePhotos: {
+      dir: "motor",
+      kinds: ["coches", "furgonetas", "camiones", "motos", "remolques", "caravanas-y-autocaravanas", "maquinaria-agricola", "maquinaria-industrial", "recambios"],
+    },
     // the client's car search (2026-12-03): one field per thing a buyer asks; the model is looked for in
     // the titles ("BMW Serie 3 320d"), as the board has no list of models
     headForm: {
@@ -442,6 +451,14 @@ export const SECTION_UI: Record<string, SectionUi> = {
         icon: "car-front",
         open: true,
         titleKey: "search.motorBlocks.type",
+        // the client's photos of every type (2026-12-11), of spare parts only the main kinds
+        look: "photos",
+        photos: {
+          dir: "motor",
+          partial: {
+            "a.part_kind": ["axles", "bodywork", "brakes", "clutches", "complete_engines", "cooling", "differentials", "drivetrain", "engine_parts", "exhaust", "fuel_systems", "gearboxes", "injection", "steering", "suspension", "turbochargers"],
+          },
+        },
         keys: ["a.van_body", "a.truck_type", "a.moto_type", "a.trailer_type", "a.caravan_type", "a.agri_type", "a.machine_type", "a.part_kind"],
       },
       {
