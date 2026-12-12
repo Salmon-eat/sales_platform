@@ -8,7 +8,8 @@
  *   - anything that is not a plain GET is never touched.
  */
 
-const VERSION = "v3";
+// v4: pages are cached only when they are real pages (the browser check answers 401, a busy site 503)
+const VERSION = "v4";
 // local dev: /_next/static names don't change between edits, so caching them would freeze the site
 const DEV = ["localhost", "127.0.0.1"].includes(self.location.hostname);
 const STATIC = `citobazar-static-${VERSION}`;
@@ -73,6 +74,8 @@ self.addEventListener("fetch", (event) => {
     fetch(request)
       .then((response) => {
         if (SERVER_DOWN.includes(response.status)) return fallback(request);
+        // a browser check, an error or a redirect is never kept as the page's offline copy
+        if (!response.ok || response.redirected) return response;
         const copy = response.clone();
         caches.open(PAGES).then((cache) => cache.put(request, copy));
         return response;

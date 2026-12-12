@@ -34,6 +34,33 @@ services:
     depends_on:
       - web
       - api
+      - anubis
+
+  # The browser check in front of the pages (infra/anubis/bot-policy.yaml): Caddy -> anubis -> Caddy's
+  # inner listener (:8081) -> web. No ports of its own; only Caddy talks to it.
+  anubis:
+    <<: *restart
+    image: ghcr.io/techarohq/anubis:v1.29.0@sha256:cb7de96564da9b3f9de363af9f931ac7cb4cbc02243befc58387e31745b96e27
+    environment:
+      BIND: ":8923"
+      TARGET: http://caddy:8081
+      POLICY_FNAME: /data/cfg/bot-policy.yaml
+      # the same key across restarts, or every visitor's pass breaks on each deploy:
+      # openssl rand -hex 32 into ANUBIS_KEY in .env
+      ED25519_PRIVATE_KEY_HEX: ${ANUBIS_KEY:?ANUBIS_KEY is required}
+      COOKIE_DOMAIN: ${DOMAIN:?DOMAIN is required}
+      # after the check, send people back only to our own site
+      REDIRECT_DOMAINS: ${DOMAIN:?DOMAIN is required}
+      COOKIE_EXPIRATION_TIME: 24h
+      METRICS_BIND: ":9090"
+    volumes:
+      - ./infra/anubis/bot-policy.yaml:/data/cfg/bot-policy.yaml:ro
+    healthcheck:
+      test: ["CMD", "anubis", "--healthcheck"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    mem_limit: 128m
 
   web:
     <<: *restart
@@ -53,6 +80,11 @@ services:
       # pushed the box into swap; a capped heap makes it collect garbage early instead
       NODE_OPTIONS: --max-old-space-size=384
     mem_limit: 640m
+    networks:
+      default:
+        # Caddy's capped listener reaches pages under this second name (infra/caddy/Caddyfile)
+        aliases:
+          - web-pages
     depends_on:
       api:
         condition: service_healthy

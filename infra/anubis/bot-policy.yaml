@@ -1,0 +1,88 @@
+# Anubis in front of the site's pages (docs: https://anubis.techaro.lol/docs/admin/policies).
+#
+# Why: on 2026-12-12 a scraper using thousands of home-internet addresses and ordinary browser names walked
+# every filter combination and took the site down. Per-address limits cannot see it, so a browser proves
+# it runs JavaScript once (a tiny proof of work, a second at most), gets a cookie and browses as usual.
+#
+# Based on the release's default policy (data/botPolicies.yaml of v1.29.0), with these changes:
+#   - no country/network weights: they need Techaro's paid lookup service;
+#   - no honeypot: nothing reads its hits here, and it adds a link to every page;
+#   - the challenge answers 401, not 200, so the app's service worker never caches it as a page.
+# Paths that must work without a browser (robots.txt, sitemaps, static files, photos, the API) never
+# reach Anubis: Caddy sends them on directly (infra/caddy/Caddyfile).
+
+bots:
+  - import: (data)/bots/_deny-pathological.yaml
+  - import: (data)/bots/aggressive-brazilian-scrapers.yaml
+  - import: (data)/common/domain-fronting.yaml
+  - import: (data)/meta/ai-block-aggressive.yaml
+  # search engines, checked by their published address ranges as well as their name
+  - import: (data)/crawlers/_allow-good.yaml
+  - import: (data)/clients/x-firefox-ai.yaml
+  - import: (data)/crawlers/xai.yaml
+  - import: (data)/common/keep-internet-working.yaml
+  # anything calling itself a browser must show it is one
+  - name: generic-browser
+    user_agent_regex: >-
+      Mozilla|Opera
+    action: WEIGH
+    weight:
+      adjust: 10
+
+dnsbl: false
+
+honeypot:
+  enabled: false
+
+# link previews (WhatsApp, Telegram, Facebook) do not call themselves browsers, so they are not
+# challenged; the passthrough would fetch pages before any challenge, which is what we are stopping
+openGraph:
+  enabled: false
+  considerHost: false
+  ttl: 24h
+
+status_codes:
+  CHALLENGE: 401
+  DENY: 403
+
+store:
+  backend: memory
+  parameters: {}
+
+thresholds:
+  - name: minimal-suspicion
+    expression: weight <= 0
+    action: ALLOW
+  - name: mild-suspicion
+    expression:
+      all:
+        - weight > 0
+        - weight < 10
+    action: CHALLENGE
+    challenge:
+      algorithm: metarefresh
+      difficulty: 1
+  - name: moderate-suspicion
+    expression:
+      all:
+        - weight >= 10
+        - weight < 20
+    action: CHALLENGE
+    challenge:
+      algorithm: fast
+      difficulty: 2
+  - name: mild-proof-of-work
+    expression:
+      all:
+        - weight >= 20
+        - weight < 30
+    action: CHALLENGE
+    challenge:
+      algorithm: fast
+      difficulty: 4
+  - name: extreme-suspicion
+    expression: weight >= 30
+    action: CHALLENGE
+    challenge:
+      algorithm: fast
+      difficulty: 6
