@@ -1138,7 +1138,6 @@
       "hint": "Welchen Behördengang brauchen Sie?",
       "kind": "Anliegen",
       "submit": "Suchen",
-      "note": "Die Fachleute helfen beim Antrag; entscheiden muss die Behörde.",
       "countSpain": "{count, plural, one {# Anbieter} other {# Anbieter}} in ganz Spanien",
       "countIn": "{count, plural, one {# Anbieter} other {# Anbieter}} in {where}",
       "countWhat": "{name}: {count, plural, one {# Anbieter} other {# Anbieter}}"

@@ -1138,7 +1138,6 @@
       "hint": "¿Qué trámite necesitas?",
       "kind": "Trámite",
       "submit": "Buscar",
-      "note": "El profesional te ayuda con la solicitud; la resolución corresponde a la administración.",
       "countSpain": "{count, plural, one {# profesional} other {# profesionales}} en toda España",
       "countIn": "{count, plural, one {# profesional} other {# profesionales}} en {where}",
       "countWhat": "{name}: {count, plural, one {# profesional} other {# profesionales}}"

@@ -1138,7 +1138,6 @@
       "hint": "What paperwork do you need?",
       "kind": "Paperwork",
       "submit": "Search",
-      "note": "The professional helps you with the application; the decision is up to the authorities.",
       "countSpain": "{count, plural, one {# professional} other {# professionals}} all over Spain",
       "countIn": "{count, plural, one {# professional} other {# professionals}} in {where}",
       "countWhat": "{name}: {count, plural, one {# professional} other {# professionals}}"

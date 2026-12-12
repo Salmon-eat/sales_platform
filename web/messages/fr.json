@@ -1138,7 +1138,6 @@
       "hint": "De quelle démarche avez-vous besoin ?",
       "kind": "Démarche",
       "submit": "Rechercher",
-      "note": "Le professionnel vous aide pour la demande ; la décision revient à l’administration.",
       "countSpain": "{count, plural, one {# professionnel} other {# professionnels}} dans toute l’Espagne",
       "countIn": "{count, plural, one {# professionnel} other {# professionnels}} à {where}",
       "countWhat": "{name} : {count, plural, one {# professionnel} other {# professionnels}}"

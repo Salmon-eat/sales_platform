@@ -1138,7 +1138,6 @@
       "hint": "De que trâmite precisa?",
       "kind": "Trâmite",
       "submit": "Procurar",
-      "note": "O profissional ajuda-o com o pedido; a decisão cabe à administração.",
       "countSpain": "{count, plural, one {# profissional} other {# profissionais}} em toda a Espanha",
       "countIn": "{count, plural, one {# profissional} other {# profissionais}} em {where}",
       "countWhat": "{name}: {count, plural, one {# profissional} other {# profissionais}}"
