@@ -326,6 +326,16 @@ export const SECTION_UI: Record<string, SectionUi> = {
       "servicios-empresas", "reparaciones", "servicios-animales", "otros-servicios",
     ],
     notInRow: ["juridico"],
+    // the client's photos for all 21 (2026-12-12), placed by the number in their README
+    tilePhotos: {
+      dir: "servicios",
+      kinds: [
+        "reformas", "mudanzas", "limpieza", "electricidad", "fontaneria-climatizacion", "carpinteria-cerrajeria",
+        "automocion-talleres", "traducciones", "salud", "belleza", "informatica-tecnologia", "marketing-publicidad",
+        "formacion-educacion", "jardineria-piscinas", "seguridad", "seguros-finanzas", "eventos-celebraciones",
+        "servicios-empresas", "reparaciones", "servicios-animales", "otros-servicios",
+      ],
+    },
   },
   [JOBS_SECTION]: {
     picker: ["housing", "no_experience", "a.official", "schedule", "contract", "a.work_mode", "a.suitable_for", "a.benefits", "salary_min"],
