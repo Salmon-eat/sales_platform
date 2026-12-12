@@ -29,6 +29,8 @@ services:
       - ./infra/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
       # photos of ads: Caddy serves the files directly, read-only, without going through the API
       - media:/srv/media:ro
+      # the logo on Anubis' check page, in place of its mascot
+      - ./infra/anubis/img:/srv/anubis:ro
       - caddy_data:/data
       - caddy_config:/config
     depends_on:

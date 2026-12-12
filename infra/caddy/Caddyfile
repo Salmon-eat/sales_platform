@@ -71,11 +71,13 @@
 	# a page with 150 photo tiles would otherwise queue behind the cap on pages below.
 	# (lines inside one matcher must all hold, hence two matchers; the check's own scripts, styles and
 	# pictures live under /.within.website/ and belong to Anubis, so they are left out)
-	# The check page shows the Citobazar logo instead of Anubis' mascot (web/public/anubis/).
+	# The check page shows the Citobazar logo instead of Anubis' mascot (infra/anubis/img/).
 	@anubis_pictures path_regexp anubis_img ^/\.within\.website/x/cmd/anubis/static/img/(pensive|happy|reject)\.webp$
 	handle @anubis_pictures {
-		rewrite * /anubis/{re.anubis_img.1}.webp
-		reverse_proxy web:3000
+		root * /srv/anubis
+		rewrite * /{re.anubis_img.1}.webp
+		header Cache-Control "public, max-age=86400"
+		file_server
 	}
 
 	@app_files {
@@ -97,17 +99,19 @@
 	# The 2026-12-12 scraper: thousands of addresses, each asking once for a deep jobs page
 	# (/lang/jobs/category/profession...) with the same English-only language header, none ever
 	# solving the check. Turned away here, before Anubis spends work on a check page for each.
-	# Anyone holding the check's cookie is never matched; a person caught by mistake gets a link
-	# to the home page, which is not matched either, and comes back with the cookie.
+	# Anyone holding the check's cookie is never matched. A person caught by mistake gets a link to
+	# the same page with ?go=1, which is not matched, so the usual check runs and leads back to it
+	# (a relative link: nothing from the request is written into the page).
 	@scraper {
 		header Accept-Language "en-US,en;q=0.9"
 		path_regexp ^/[a-z]{2}/(?:empleo|jobs|emprego|emploi|robota|rabota)/[^/]+/[^/]+
 		not header_regexp Cookie techaro\.lol-anubis-auth
+		not query go=1
 	}
 	handle @scraper {
 		header Cache-Control "no-store"
 		header Content-Type "text/html; charset=utf-8"
-		respond `<!doctype html><meta name="robots" content="noindex"><title>Citobazar</title><p><a href="/">citobazar.com</a></p>` 403
+		respond `<!doctype html><meta name="robots" content="noindex"><title>Citobazar</title><p><a href="?go=1">Continuar / Continue</a></p>` 403
 	}
 
 	# Pages: Anubis first (a browser proves itself once and gets a cookie; search engines are let
