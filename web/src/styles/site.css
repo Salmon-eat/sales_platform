@@ -5182,16 +5182,6 @@ button.contact-channel {
     margin-inline: 10px;
   }
 }
-/* a page's word of caution under its tiles ("the decision is the authorities'") */
-.section-note {
-  margin: 4px 0 12px;
-  padding: 10px 14px;
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 14px;
-}
 .search-box--panel {
   display: flex;
   gap: 0;

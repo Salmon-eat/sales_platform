@@ -342,12 +342,6 @@ export async function ListPage({
         state={state}
         link={link}
       />
-      {/* what the professionals of a page can and cannot promise ("the decision is the authorities'") */}
-      {tb.has("note") && (
-        <div className="container">
-          <p className="section-note">{tb("note")}</p>
-        </div>
-      )}
 
       <Catalog
         locale={locale}
