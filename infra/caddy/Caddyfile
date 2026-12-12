@@ -94,6 +94,22 @@
 		reverse_proxy web:3000
 	}
 
+	# The 2026-12-12 scraper: thousands of addresses, each asking once for a deep jobs page
+	# (/lang/jobs/category/profession...) with the same English-only language header, none ever
+	# solving the check. Turned away here, before Anubis spends work on a check page for each.
+	# Anyone holding the check's cookie is never matched; a person caught by mistake gets a link
+	# to the home page, which is not matched either, and comes back with the cookie.
+	@scraper {
+		header Accept-Language "en-US,en;q=0.9"
+		path_regexp ^/[a-z]{2}/(?:empleo|jobs|emprego|emploi|robota|rabota)/[^/]+/[^/]+
+		not header_regexp Cookie techaro\.lol-anubis-auth
+	}
+	handle @scraper {
+		header Cache-Control "no-store"
+		header Content-Type "text/html; charset=utf-8"
+		respond `<!doctype html><meta name="robots" content="noindex"><title>Citobazar</title><p><a href="/">citobazar.com</a></p>` 403
+	}
+
 	# Pages: Anubis first (a browser proves itself once and gets a cookie; search engines are let
 	# through by their published addresses), then the capped listener below.
 	handle {
