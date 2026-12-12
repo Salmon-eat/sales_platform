@@ -77,6 +77,17 @@ test("chosen kinds lead, the rest follow, and the section's filters close the ro
   assert.equal(model!.catalogue, null);
 });
 
+test("a kind with a tab of its own stays out of the row, even when it is not among the chosen", () => {
+  const model = build({
+    ui: { kindTiles: [], tileKinds: ["c"], notInRow: ["b"] },
+    categories: [kind("a"), kind("b"), kind("c")],
+  });
+  assert.deepEqual(
+    model?.tiles.map((t) => t.key),
+    ["all", "c", "a"],
+  );
+});
+
 test("a long row stands in two rows when the section asks, in one otherwise", () => {
   const categories = [kind("a"), kind("b"), kind("c")];
   assert.equal(build({ ui: { kindTiles: [], tileRows: 2 }, categories })?.rows, 2);

@@ -39,6 +39,8 @@ export type SectionUi = {
   kindTiles?: { choice: FilterChoice; icon: string }[];
   /** the categories that lead that row, by their Spanish slug, in this order; the rest follow */
   tileKinds?: string[];
+  /** kinds left out of the row: they have a header tab of their own (the lawyers' Legalización) */
+  notInRow?: string[];
   /** the row's tiles stand in two rows that scroll sideways together (one unless said): a long list */
   tileRows?: 1 | 2;
   /** photos in place of the tiles' icons: public/kinds/<dir>/<Spanish slug>.webp (480×320) for the kinds
@@ -150,7 +152,7 @@ export const SECTION_UI: Record<string, SectionUi> = {
     tilePhotos: {
       dir: "asesoria",
       all: true,
-      kinds: ["abogados", "extranjeria", "impuestos", "dgt-transporte", "traducciones", "legalizacion-apostillas", "asesoria-laboral", "gestoria", "autonomos-empresas"],
+      kinds: ["abogados", "extranjeria", "impuestos", "dgt-transporte", "legalizacion-apostillas", "asesoria-laboral", "gestoria", "autonomos-empresas"],
     },
   },
   // the drivers' job search (CATEGORY_PAGES, client's spec 2026-12-08): the search asks the speciality
@@ -316,8 +318,14 @@ export const SECTION_UI: Record<string, SectionUi> = {
   "servicios-sec": {
     headSearch: { selects: [{ param: "category", icon: "layout-grid" }] },
     kindTiles: [],
-    // translations are one of the lawyers' and paperwork kinds since 2026-12-11
-    tileKinds: ["mudanzas", "salud", "juridico", "reformas", "limpieza", "belleza"],
+    // the client's 21 categories in their order (2026-12-12); the lawyers have their own tab
+    tileKinds: [
+      "reformas", "mudanzas", "limpieza", "electricidad", "fontaneria-climatizacion", "carpinteria-cerrajeria",
+      "automocion-talleres", "traducciones", "salud", "belleza", "informatica-tecnologia", "marketing-publicidad",
+      "formacion-educacion", "jardineria-piscinas", "seguridad", "seguros-finanzas", "eventos-celebraciones",
+      "servicios-empresas", "reparaciones", "servicios-animales", "otros-servicios",
+    ],
+    notInRow: ["juridico"],
   },
   [JOBS_SECTION]: {
     picker: ["housing", "no_experience", "a.official", "schedule", "contract", "a.work_mode", "a.suitable_for", "a.benefits", "salary_min"],

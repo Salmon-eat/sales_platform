@@ -73,7 +73,7 @@ type Kind = { node: CategoryNode; parent: CategoryNode | null };
  * family below. Null when the section has no row.
  */
 export function buildKindTiles({ ui, categories, level, data, pairs, state, link, labels }: KindTilesInput): KindTilesModel | null {
-  const { kindTiles: extras, tileKinds, tileRows, tilePhotos, quickTiles, menuGroups: families } = ui;
+  const { kindTiles: extras, tileKinds, notInRow, tileRows, tilePhotos, quickTiles, menuGroups: families } = ui;
   if (!extras) return null;
   const photo = (name: string) => (tilePhotos ? `/kinds/${tilePhotos.dir}/${name}.webp` : undefined);
   // the offers of each kind, by its key: every kind of the section, and those the filters show on top (a
@@ -138,8 +138,9 @@ export function buildKindTiles({ ui, categories, level, data, pairs, state, link
     });
   } else {
     // the section's chosen kinds lead in their order; every other kind follows, so none is missing
-    const first = (tileKinds ?? []).flatMap((slug) => categories.filter((c) => categoryKey(c) === slug));
-    kinds = [...first, ...categories.filter((c) => !first.includes(c))].map((c) => kindTile({ node: c, parent: null }));
+    const inRow = categories.filter((c) => !notInRow?.includes(categoryKey(c)));
+    const first = (tileKinds ?? []).flatMap((slug) => inRow.filter((c) => categoryKey(c) === slug));
+    kinds = [...first, ...inRow.filter((c) => !first.includes(c))].map((c) => kindTile({ node: c, parent: null }));
   }
 
   const chosen = level === "sector" ? state.sector : state.profession;
