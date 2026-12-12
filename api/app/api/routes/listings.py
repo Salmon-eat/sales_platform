@@ -9,6 +9,8 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.orm import selectinload
 
 from app.api.deps import RedisDep, SessionDep
+from app.core.busy import Gate
+from app.core.config import settings
 from app.models import Category, Listing
 from app.models.listing import is_on_offer, owner_still_here
 from app.schemas.common import Lang
@@ -28,6 +30,8 @@ MADRID = ZoneInfo("Europe/Madrid")
 TIER1_KEYS = {"lang", "section", "category", "location", "per_page"}
 # a town's radius and the sort mean nothing around the visitor's own spot: nearest first, always
 NEAR_UNUSED = {"radius", "sort"}
+# list searches are the heaviest public work (filters, facets, counts): a few at a time per process
+SEARCHES = Gate(settings.search_concurrency)
 
 
 @router.get("/listings", response_model=SearchResponse)
@@ -49,16 +53,17 @@ async def listings(
     `canonical_query` is the normalized query string: pages redirect when it differs from the request.
     """
     raw = raw_params([(k, v) for k, v in request.query_params.multi_items() if k not in TIER1_KEYS])
-    return await search_listings(
-        session,
-        redis,
-        lang=lang,
-        section_key=section,
-        category_slug=category,
-        location_slug=location,
-        raw=raw,
-        per_page=per_page,
-    )
+    async with SEARCHES.enter():
+        return await search_listings(
+            session,
+            redis,
+            lang=lang,
+            section_key=section,
+            category_slug=category,
+            location_slug=location,
+            raw=raw,
+            per_page=per_page,
+        )
 
 
 @router.post("/listings/nearby", response_model=SearchResponse)
@@ -71,17 +76,18 @@ async def nearby(body: NearbyIn, response: Response, session: SessionDep, redis:
     response.headers["Cache-Control"] = "private, no-store"
     response.headers["X-Robots-Tag"] = "noindex"
     raw = {k: v for k, v in body.params.items() if k not in TIER1_KEYS and k not in NEAR_UNUSED}
-    return await search_listings(
-        session,
-        redis,
-        lang=body.lang,
-        section_key=body.section,
-        category_slug=body.category,
-        location_slug=None,
-        raw=raw,
-        per_page=body.per_page,
-        near=Near(lat=body.lat, lon=body.lon, radius_m=body.radius_m),
-    )
+    async with SEARCHES.enter():
+        return await search_listings(
+            session,
+            redis,
+            lang=body.lang,
+            section_key=body.section,
+            category_slug=body.category,
+            location_slug=None,
+            raw=raw,
+            per_page=body.per_page,
+            near=Near(lat=body.lat, lon=body.lon, radius_m=body.radius_m),
+        )
 
 
 @router.get("/listings/stats", response_model=ListingStats)

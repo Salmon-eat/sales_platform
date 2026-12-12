@@ -49,6 +49,10 @@ services:
         NEXT_PUBLIC_BING_SITE_VERIFICATION: ${BING_SITE_VERIFICATION:-}
     environment:
       API_INTERNAL_URL: http://api:8000
+      # the server has 1.6 GB for everything: on 2026-12-12 Next grew to ~800 MB under a scraper flood and
+      # pushed the box into swap; a capped heap makes it collect garbage early instead
+      NODE_OPTIONS: --max-old-space-size=384
+    mem_limit: 640m
     depends_on:
       api:
         condition: service_healthy

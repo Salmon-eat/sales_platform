@@ -61,6 +61,15 @@ class Settings(BaseSettings):
     turnstile_secret_key: str = ""
     public_site_url: str = "http://localhost:3000"
 
+    # Database connections per API process, and how long a request may wait for one before the answer
+    # is "busy" (503). Small on purpose: the server is small, and a long queue of waiting requests is
+    # what took the site down on 2026-12-12.
+    db_pool_size: int = 5
+    db_max_overflow: int = 3
+    db_pool_timeout: float = 2.0
+    # list searches running at once per API process; more are refused at once with 503
+    search_concurrency: int = 4
+
     # TTLs from the spec (section 7, 9)
     facets_cache_ttl: int = 60
     suggest_cache_ttl: int = 600
