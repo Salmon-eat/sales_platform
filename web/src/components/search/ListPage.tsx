@@ -15,7 +15,7 @@ import { SaveSearchButton } from "@/components/search/SaveSearchButton";
 import { KindTiles } from "@/components/search/KindTiles";
 import { SectionBanner } from "@/components/search/SectionBanner";
 import { getAccount } from "@/lib/account";
-import { ApiError, getTaxonomy, orFallback, resolvePath, searchListings } from "@/lib/api";
+import { ApiError, getTaxonomy, isBusy, orFallback, resolvePath, searchListings } from "@/lib/api";
 import { getApplicationOptions } from "@/lib/application-options";
 import { clearAllHref, FEATURE_SLUGS, type Linker, type ListState, listPath, makeLinker, pathFilters } from "@/lib/list-url";
 import { LIST_PAGES, localizedPath, loginPath, prefixed } from "@/lib/routes";
@@ -44,6 +44,7 @@ import { LinkSelect } from "./LinkSelect";
 import { NearMe } from "./NearMe";
 import { QuickFilters } from "./QuickFilters";
 import { SearchBox } from "./SearchBox";
+import { SearchUnavailable } from "./SearchUnavailable";
 import { SectionRail } from "./SectionRail";
 
 // yes/no filters: the chip says the filter's own name
@@ -91,8 +92,14 @@ async function names(locale: Locale, resolved: ResolveOut) {
 }
 
 export async function listMetadata(locale: Locale, resolved: ResolveOut, searchParams: RawSearchParams): Promise<Metadata> {
-  const { data, canonical } = await load(locale, resolved, searchParams);
+  const loaded = await load(locale, resolved, searchParams).catch((error: unknown) => {
+    if (isBusy(error)) return null;
+    throw error;
+  });
   const { what, where, t } = await names(locale, resolved);
+  // the search failed for now (busy server): a plain title, and nothing for search engines to keep
+  if (!loaded) return { title: what, robots: { index: false, follow: false } };
+  const { data, canonical } = loaded;
   const page = Number(get(canonical, "page") ?? 1);
   // spec §6: query filters -> noindex, follow + canonical without query; page=2+ -> self canonical, indexed
   const filtered = canonical.some(([k]) => k !== "page");
@@ -120,8 +127,20 @@ export async function ListPage({
   const [t, account, loaded] = await Promise.all([
     getTranslations("search"),
     getAccount(),
-    load(locale, resolved, searchParams),
+    load(locale, resolved, searchParams).catch((error: unknown) => {
+      if (isBusy(error)) return null;
+      throw error;
+    }),
   ]);
+  if (!loaded) {
+    // the same address again: the path and the query the visitor asked for
+    const retry = withQueryString(listPath(locale, stateOf(resolved)), pairsFromSearchParams(searchParams));
+    return (
+      <div className="container">
+        <SearchUnavailable retryHref={retry} />
+      </div>
+    );
+  }
   const { state, data, canonical } = loaded;
   // ad tags (utm_*) survive the canonical redirects: the site tracker reads them on the landing page
   const utm = loaded.current.filter(([k]) => k.startsWith("utm_"));

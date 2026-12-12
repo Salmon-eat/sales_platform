@@ -14,6 +14,7 @@ import { companyPath } from "@/lib/routes";
 import type { CompanyCard } from "@/lib/types";
 import type { Locale } from "@/i18n/routing";
 import { getHome, orFallback, searchCompanies, searchEverything } from "@/lib/api";
+import { SearchUnavailable } from "./SearchUnavailable";
 import { localizedPath, prefixed } from "@/lib/routes";
 import type { RawSearchParams } from "@/lib/search-url";
 import type { Home, SearchResponse } from "@/lib/types";
@@ -142,10 +143,10 @@ export async function SearchAll({
           </section>
         )}
 
-        {q && <TrackSearch q={q} found={data?.total ?? 0} />}
+        {q && data && <TrackSearch q={q} found={data.total} />}
         <section className="home-block">
           <div className="home-block__head">
-            <h2>{t("foundAds", { count: data?.total ?? 0 })}</h2>
+            {data && <h2>{t("foundAds", { count: data.total })}</h2>}
             {q && (
               <SaveSearchButton
                 title={q}
@@ -170,14 +171,8 @@ export async function SearchAll({
           )}
 
           {data === null ? (
-            // the search itself failed (an overloaded or restarting server): "nothing found" would be a lie
-            <div className="search-empty">
-              <h2>{t("unavailableTitle")}</h2>
-              <p className="muted">{t("unavailableHint")}</p>
-              <Link href={pageHref(page)} className="search-empty__link" prefetch={false}>
-                {t("retry")}
-              </Link>
-            </div>
+            // the same request again, on the page the visitor asked for (there is no answer to read it from)
+            <SearchUnavailable retryHref={pageHref(Number(one(searchParams.page)) || 1)} />
           ) : items.length === 0 ? (
             <div className="search-empty">
               <h2>{q ? t("noExactMatch", { q }) : t("emptyTitle")}</h2>

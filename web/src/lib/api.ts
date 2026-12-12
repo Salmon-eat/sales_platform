@@ -150,6 +150,11 @@ export function getPopularLocations(lang: string, limit = 50) {
 }
 
 /** For pages that must still render (build time, API hiccup); ISR refreshes them later. */
+/** The API said "busy, try again" (503): the server is overloaded or restarting, nothing is broken. */
+export function isBusy(error: unknown): boolean {
+  return error instanceof ApiError && error.status === 503;
+}
+
 export async function orFallback<T>(promise: Promise<T>, fallback: T): Promise<T> {
   try {
     return await promise;

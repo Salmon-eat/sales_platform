@@ -73,6 +73,9 @@ cd web && npm run check:messages && npm run typecheck && npm run build
 
 ```bash
 cp .env.example .env   # DOMAIN, POSTGRES_PASSWORD, SECRET_KEY=$(openssl rand -hex 32), DEFAULT_LOCALE=es
+# обов'язково, і на наявному сервері перед оновленням теж: ключ перевірки браузера (Anubis),
+# один і той самий між деплоями — інакше кожного відвідувача перевірятиме заново
+grep -q '^ANUBIS_KEY=.' .env || echo "ANUBIS_KEY=$(openssl rand -hex 32)" >> .env
 docker compose -f docker-compose.prod.yml up -d --build
 docker compose -f docker-compose.prod.yml exec api python -m app.cli create-staff --email перша.пошта.адміна@gmail.com
 ```
