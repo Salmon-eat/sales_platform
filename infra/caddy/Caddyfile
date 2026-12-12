@@ -100,8 +100,10 @@
 	# (/lang/jobs/category/profession...) with the same English-only language header, none ever
 	# solving the check. Turned away here, before Anubis spends work on a check page for each.
 	# Anyone holding the check's cookie is never matched. A person caught by mistake gets a link to
-	# the same page with ?go=1, which is not matched, so the usual check runs and leads back to it
-	# (a relative link: nothing from the request is written into the page).
+	# the same address plus go=1, which is not matched, so the usual check runs and leads back to it
+	# with its filters. The link is built in the browser from location, so nothing from the request
+	# is written into the page by the server. (Matching only query-less addresses was tried: the
+	# scraper sends queries too, and checks went from ~17 to ~450 per 30 s.)
 	@scraper {
 		header Accept-Language "en-US,en;q=0.9"
 		path_regexp ^/[a-z]{2}/(?:empleo|jobs|emprego|emploi|robota|rabota)/[^/]+/[^/]+
@@ -111,7 +113,7 @@
 	handle @scraper {
 		header Cache-Control "no-store"
 		header Content-Type "text/html; charset=utf-8"
-		respond `<!doctype html><meta name="robots" content="noindex"><title>Citobazar</title><p><a href="?go=1">Continuar / Continue</a></p>` 403
+		respond `<!doctype html><meta name="robots" content="noindex"><title>Citobazar</title><p><a id="go" href="?go=1">Continuar / Continue</a></p><script>document.getElementById("go").href=location.pathname+(location.search?location.search+"&":"?")+"go=1"</script>` 403
 	}
 
 	# Pages: Anubis first (a browser proves itself once and gets a cookie; search engines are let
