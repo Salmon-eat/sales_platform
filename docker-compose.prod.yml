@@ -106,6 +106,8 @@ services:
       # while the site is being built: /admin by ADMIN_LOGIN + this password (16+ chars); empty = off
       ADMIN_LOGIN: ${ADMIN_LOGIN:-admin}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      # false = no new visitor accounts (existing ones and the team still sign in)
+      REGISTRATION_OPEN: ${REGISTRATION_OPEN:-true}
       TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
       INDEXNOW_KEY: ${INDEXNOW_KEY:-}
       RESEND_API_KEY: ${RESEND_API_KEY:-}

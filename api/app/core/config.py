@@ -28,6 +28,10 @@ class Settings(BaseSettings):
     admin_login: str = "admin"
     admin_password: str = ""
 
+    # New visitor accounts (sign-in by email code or Google). Off = only existing accounts and the team
+    # sign in; the owner closed sign-ups while the site is protected against bots (2026-12-12).
+    registration_open: bool = True
+
     # Applications (spec §9, §10)
     privacy_policy_version: str = "2026-09-19"
     applications_per_ip_per_hour: int = 5

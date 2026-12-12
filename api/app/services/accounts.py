@@ -16,6 +16,7 @@ from redis.exceptions import RedisError
 from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.config import settings
 from app.models import Company, Resume, SavedSearch, User
 from app.models.enums import UserRole
 from app.services import mail
@@ -115,6 +116,8 @@ async def get_or_create(
     email = email.lower().strip()
     user = await session.scalar(select(User).where(User.email == email))
     if user is None:
+        if not settings.registration_open:
+            raise HTTPException(status.HTTP_403_FORBIDDEN, "registration_closed")
         user = User(
             email=email,
             name=name,

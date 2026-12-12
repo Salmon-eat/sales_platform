@@ -652,6 +652,7 @@
       "google_not_configured": "El acceso con Google aún no está configurado.",
       "invalid_token": "No se ha podido entrar con Google. Inténtalo de nuevo.",
       "not_allowed": "Esta cuenta está bloqueada.",
+      "registration_closed": "Ahora mismo no se pueden crear cuentas nuevas. Si ya tienes una, entra con tu correo.",
       "signed_out": "La sesión ha terminado. Entra de nuevo.",
       "generic": "Algo ha salido mal. Inténtalo de nuevo.",
       "captcha": "No hemos podido confirmar que no eres un robot. Recarga la página e inténtalo de nuevo."

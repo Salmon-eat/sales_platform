@@ -652,6 +652,7 @@
       "google_not_configured": "Google sign-in is not set up yet.",
       "invalid_token": "Google sign-in failed. Try again.",
       "not_allowed": "This account is blocked.",
+      "registration_closed": "New accounts cannot be created right now. If you already have one, sign in with your email.",
       "signed_out": "Your session ended. Sign in again.",
       "generic": "Something went wrong. Try again.",
       "captcha": "We could not confirm you are not a robot. Reload the page and try again."
