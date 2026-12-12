@@ -71,6 +71,13 @@
 	# a page with 150 photo tiles would otherwise queue behind the cap on pages below.
 	# (lines inside one matcher must all hold, hence two matchers; the check's own scripts, styles and
 	# pictures live under /.within.website/ and belong to Anubis, so they are left out)
+	# The check page shows the Citobazar logo instead of Anubis' mascot (web/public/anubis/).
+	@anubis_pictures path_regexp anubis_img ^/\.within\.website/x/cmd/anubis/static/img/(pensive|happy|reject)\.webp$
+	handle @anubis_pictures {
+		rewrite * /anubis/{re.anubis_img.1}.webp
+		reverse_proxy web:3000
+	}
+
 	@app_files {
 		method GET HEAD
 		path /manifest/* /offline.html
