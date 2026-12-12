@@ -329,6 +329,7 @@ export const SECTION_UI: Record<string, SectionUi> = {
     // the client's photos for all 21 (2026-12-12), placed by the number in their README
     tilePhotos: {
       dir: "servicios",
+      all: true,
       kinds: [
         "reformas", "mudanzas", "limpieza", "electricidad", "fontaneria-climatizacion", "carpinteria-cerrajeria",
         "automocion-talleres", "traducciones", "salud", "belleza", "informatica-tecnologia", "marketing-publicidad",
