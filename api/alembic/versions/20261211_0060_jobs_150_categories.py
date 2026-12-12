@@ -83,13 +83,13 @@ def _move_seo_pages(bind: sa.Connection, old_slug: str, new_slug: str) -> None:
     bind.execute(
         sa.text("""
             UPDATE seo_pages p
-            SET category_key = :new,
-                path_key = concat_ws('|', p.lang, p.section_key, :new,
+            SET category_key = CAST(:new AS text),
+                path_key = concat_ws('|', p.lang, p.section_key, CAST(:new AS text),
                                      coalesce(p.feature, '-'), coalesce(p.location_slug, '-'))
             WHERE p.section_key = :section AND p.category_key = :old
               AND NOT EXISTS (
                   SELECT 1 FROM seo_pages n
-                  WHERE n.path_key = concat_ws('|', p.lang, p.section_key, :new,
+                  WHERE n.path_key = concat_ws('|', p.lang, p.section_key, CAST(:new AS text),
                                                coalesce(p.feature, '-'), coalesce(p.location_slug, '-'))
               )
         """),
