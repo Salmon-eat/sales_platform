@@ -92,10 +92,10 @@ services:
   api:
     <<: *restart
     build: ./api
-    command: >
-      sh -c "alembic upgrade head &&
-             uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 2
-             --proxy-headers --forwarded-allow-ips '*'"
+    # One line on purpose: in a folded block, deeper-indented lines keep their line breaks,
+    # and sh would then run the proxy flags as a separate command.
+    command: >-
+      sh -c "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 2 --proxy-headers --forwarded-allow-ips '*'"
     environment:
       ENV: production
       DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
