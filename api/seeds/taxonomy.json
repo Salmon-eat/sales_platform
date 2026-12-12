@@ -38972,13 +38972,13 @@
             "ru": "remont"
           },
           "name": {
-            "es": "Reformas y obras",
-            "en": "Renovations",
-            "pt": "Remodelações e obras",
-            "fr": "Rénovation et travaux",
-            "de": "Renovierung und Bau",
-            "uk": "Ремонт і будівництво",
-            "ru": "Ремонт и строительство"
+            "es": "Construcción y reformas",
+            "en": "Construction and renovation",
+            "pt": "Construção e remodelações",
+            "fr": "Construction et rénovation",
+            "de": "Bau und Renovierung",
+            "uk": "Будівництво й ремонт",
+            "ru": "Строительство и ремонт"
           },
           "icon": "hammer",
           "synonyms": {
@@ -39044,13 +39044,13 @@
             "ru": "perevozki"
           },
           "name": {
-            "es": "Mudanzas y transporte",
-            "en": "Moving and transport",
-            "pt": "Mudanças e transportes",
-            "fr": "Déménagement et transport",
-            "de": "Umzüge und Transport",
-            "uk": "Перевезення",
-            "ru": "Перевозки"
+            "es": "Mudanzas y portes",
+            "en": "Moving and delivery",
+            "pt": "Mudanças e fretes",
+            "fr": "Déménagement et livraison",
+            "de": "Umzüge und Transporte",
+            "uk": "Переїзди й перевезення речей",
+            "ru": "Переезды и перевозка вещей"
           },
           "icon": "truck",
           "synonyms": {
@@ -39104,13 +39104,13 @@
             "ru": "uborka"
           },
           "name": {
-            "es": "Limpieza",
-            "en": "Cleaning",
-            "pt": "Limpeza",
-            "fr": "Nettoyage",
-            "de": "Reinigung",
-            "uk": "Прибирання",
-            "ru": "Уборка"
+            "es": "Limpieza y mantenimiento",
+            "en": "Cleaning and maintenance",
+            "pt": "Limpeza e manutenção",
+            "fr": "Nettoyage et entretien",
+            "de": "Reinigung und Instandhaltung",
+            "uk": "Прибирання й обслуговування",
+            "ru": "Уборка и обслуживание"
           },
           "icon": "sparkles",
           "synonyms": {
@@ -39155,6 +39155,307 @@
         },
         {
           "slug": {
+            "es": "electricidad",
+            "en": "electrical-work",
+            "pt": "eletricidade",
+            "fr": "electricite",
+            "de": "elektrik",
+            "uk": "elektryka",
+            "ru": "elektrika"
+          },
+          "name": {
+            "es": "Electricidad",
+            "en": "Electrical work",
+            "pt": "Eletricidade",
+            "fr": "Électricité",
+            "de": "Elektrik",
+            "uk": "Електрика",
+            "ru": "Электрика"
+          },
+          "icon": "zap",
+          "synonyms": {
+            "es": [
+              "electricista",
+              "instalación eléctrica",
+              "boletín eléctrico"
+            ],
+            "uk": [
+              "електрик",
+              "електромонтаж"
+            ],
+            "ru": [
+              "электрик",
+              "электромонтаж"
+            ],
+            "en": [
+              "electrician"
+            ]
+          }
+        },
+        {
+          "slug": {
+            "es": "fontaneria-climatizacion",
+            "en": "plumbing-air-conditioning",
+            "pt": "canalizacao-climatizacao",
+            "fr": "plomberie-climatisation",
+            "de": "sanitaer-klimatechnik",
+            "uk": "santekhnika-klimat",
+            "ru": "santekhnika-klimat"
+          },
+          "name": {
+            "es": "Fontanería y climatización",
+            "en": "Plumbing and air conditioning",
+            "pt": "Canalização e climatização",
+            "fr": "Plomberie et climatisation",
+            "de": "Sanitär und Klimatechnik",
+            "uk": "Сантехніка й кліматичні системи",
+            "ru": "Сантехника и климатические системы"
+          },
+          "icon": "droplets",
+          "synonyms": {
+            "es": [
+              "fontanero",
+              "aire acondicionado",
+              "calefacción",
+              "caldera"
+            ],
+            "uk": [
+              "сантехнік",
+              "кондиціонер",
+              "опалення"
+            ],
+            "ru": [
+              "сантехник",
+              "кондиционер",
+              "отопление"
+            ],
+            "en": [
+              "plumber",
+              "air conditioning",
+              "heating"
+            ]
+          }
+        },
+        {
+          "slug": {
+            "es": "carpinteria-cerrajeria",
+            "en": "carpentry-locksmiths",
+            "pt": "carpintaria-serralharia",
+            "fr": "menuiserie-serrurerie",
+            "de": "tischlerei-schluesseldienst",
+            "uk": "stoliarni-roboty-zamky",
+            "ru": "stolyarnye-raboty-zamki"
+          },
+          "name": {
+            "es": "Carpintería y cerrajería",
+            "en": "Carpentry and locksmiths",
+            "pt": "Carpintaria e serralharia",
+            "fr": "Menuiserie et serrurerie",
+            "de": "Tischlerei und Schlüsseldienst",
+            "uk": "Столярні роботи й замки",
+            "ru": "Столярные работы и замки"
+          },
+          "icon": "key-round",
+          "synonyms": {
+            "es": [
+              "carpintero",
+              "cerrajero",
+              "puertas",
+              "cerraduras"
+            ],
+            "uk": [
+              "столяр",
+              "слюсар",
+              "замки",
+              "двері"
+            ],
+            "ru": [
+              "столяр",
+              "слесарь",
+              "замки",
+              "двери"
+            ],
+            "en": [
+              "carpenter",
+              "locksmith"
+            ]
+          }
+        },
+        {
+          "slug": {
+            "es": "automocion-talleres",
+            "en": "car-services-garages",
+            "pt": "automovel-oficinas",
+            "fr": "automobile-garages",
+            "de": "kfz-werkstaetten",
+            "uk": "avtoservisy",
+            "ru": "avtoservisy"
+          },
+          "name": {
+            "es": "Automoción y talleres",
+            "en": "Car services and garages",
+            "pt": "Automóvel e oficinas",
+            "fr": "Automobile et garages",
+            "de": "Kfz-Service und Werkstätten",
+            "uk": "Автосервіси й ремонт транспортних засобів",
+            "ru": "Автосервисы и ремонт транспорта"
+          },
+          "icon": "car",
+          "synonyms": {
+            "es": [
+              "taller mecánico",
+              "mecánico",
+              "chapa y pintura",
+              "neumáticos"
+            ],
+            "uk": [
+              "автосервіс",
+              "автомеханік",
+              "СТО",
+              "шиномонтаж"
+            ],
+            "ru": [
+              "автосервис",
+              "автомеханик",
+              "СТО",
+              "шиномонтаж"
+            ],
+            "en": [
+              "mechanic",
+              "car repair",
+              "garage"
+            ]
+          }
+        },
+        {
+          "slug": {
+            "es": "traducciones",
+            "en": "translations",
+            "pt": "traducoes",
+            "fr": "traductions",
+            "de": "uebersetzungen",
+            "uk": "pereklady",
+            "ru": "perevody"
+          },
+          "name": {
+            "es": "Traducciones",
+            "en": "Translations",
+            "pt": "Traduções",
+            "fr": "Traductions",
+            "de": "Übersetzungen",
+            "uk": "Переклади",
+            "ru": "Переводы"
+          },
+          "icon": "languages",
+          "synonyms": {
+            "uk": [
+              "переклад",
+              "перекладач",
+              "присяжний переклад"
+            ],
+            "ru": [
+              "перевод",
+              "переводчик",
+              "присяжный перевод"
+            ],
+            "es": [
+              "traducción",
+              "traductor jurado",
+              "traducciones"
+            ],
+            "en": [
+              "translation",
+              "sworn translation"
+            ],
+            "pt": [
+              "tradução",
+              "tradutor ajuramentado",
+              "traductor jurado",
+              "tradução certificada"
+            ],
+            "fr": [
+              "traduction",
+              "traducteur assermenté",
+              "traduction assermentée"
+            ],
+            "de": [
+              "Übersetzung",
+              "Übersetzer",
+              "beeidigter Übersetzer",
+              "traductor jurado"
+            ]
+          },
+          "field_sets": [
+            "translation"
+          ]
+        },
+        {
+          "slug": {
+            "es": "salud",
+            "en": "health",
+            "pt": "saude",
+            "fr": "sante",
+            "de": "gesundheit",
+            "uk": "zdorovia",
+            "ru": "zdorove"
+          },
+          "name": {
+            "es": "Salud y bienestar",
+            "en": "Health and wellbeing",
+            "pt": "Saúde e bem-estar",
+            "fr": "Santé et bien-être",
+            "de": "Gesundheit und Wohlbefinden",
+            "uk": "Здоров’я й добробут",
+            "ru": "Здоровье и благополучие"
+          },
+          "icon": "stethoscope",
+          "synonyms": {
+            "uk": [
+              "лікар",
+              "стоматолог",
+              "масаж",
+              "фізіотерапевт"
+            ],
+            "ru": [
+              "врач",
+              "стоматолог",
+              "массаж",
+              "физиотерапевт"
+            ],
+            "es": [
+              "médico",
+              "dentista",
+              "masaje",
+              "fisioterapeuta"
+            ],
+            "en": [
+              "doctor",
+              "dentist",
+              "massage"
+            ],
+            "pt": [
+              "médico",
+              "dentista",
+              "massagem",
+              "fisioterapeuta"
+            ],
+            "fr": [
+              "médecin",
+              "dentiste",
+              "massage",
+              "kinésithérapeute"
+            ],
+            "de": [
+              "Arzt",
+              "Zahnarzt",
+              "Massage",
+              "Physiotherapeut",
+              "Physiotherapie"
+            ]
+          }
+        },
+        {
+          "slug": {
             "es": "belleza",
             "en": "beauty",
             "pt": "beleza",
@@ -39164,13 +39465,13 @@
             "ru": "krasota"
           },
           "name": {
-            "es": "Belleza",
-            "en": "Beauty",
-            "pt": "Beleza",
-            "fr": "Beauté",
-            "de": "Beauty",
-            "uk": "Краса",
-            "ru": "Красота"
+            "es": "Belleza y estética",
+            "en": "Beauty and aesthetics",
+            "pt": "Beleza e estética",
+            "fr": "Beauté et esthétique",
+            "de": "Schönheit und Kosmetik",
+            "uk": "Краса й естетика",
+            "ru": "Красота и эстетика"
           },
           "icon": "scissors",
           "synonyms": {
@@ -39216,66 +39517,495 @@
         },
         {
           "slug": {
-            "es": "salud",
-            "en": "health",
-            "pt": "saude",
-            "fr": "sante",
-            "de": "gesundheit",
-            "uk": "zdorovia",
-            "ru": "zdorove"
+            "es": "informatica-tecnologia",
+            "en": "it-technology",
+            "pt": "informatica-tecnologia",
+            "fr": "informatique-technologie",
+            "de": "it-technik",
+            "uk": "it-tekhnolohii",
+            "ru": "it-tekhnologii"
           },
           "name": {
-            "es": "Salud",
-            "en": "Health",
-            "pt": "Saúde",
-            "fr": "Santé",
-            "de": "Gesundheit",
-            "uk": "Здоров'я",
-            "ru": "Здоровье"
+            "es": "Informática y tecnología",
+            "en": "IT and technology",
+            "pt": "Informática e tecnologia",
+            "fr": "Informatique et technologie",
+            "de": "IT und Technik",
+            "uk": "ІТ і технології",
+            "ru": "ИТ и технологии"
           },
-          "icon": "stethoscope",
+          "icon": "laptop",
           "synonyms": {
+            "es": [
+              "informático",
+              "reparación de ordenadores",
+              "páginas web",
+              "programador"
+            ],
             "uk": [
-              "лікар",
-              "стоматолог",
-              "масаж",
-              "фізіотерапевт"
+              "айтішник",
+              "ремонт комп'ютерів",
+              "сайти",
+              "програміст"
             ],
             "ru": [
-              "врач",
-              "стоматолог",
-              "массаж",
-              "физиотерапевт"
-            ],
-            "es": [
-              "médico",
-              "dentista",
-              "masaje",
-              "fisioterapeuta"
+              "айтишник",
+              "ремонт компьютеров",
+              "сайты",
+              "программист"
             ],
             "en": [
-              "doctor",
-              "dentist",
-              "massage"
+              "IT support",
+              "computer repair",
+              "web developer"
+            ]
+          }
+        },
+        {
+          "slug": {
+            "es": "marketing-publicidad",
+            "en": "marketing-advertising",
+            "pt": "marketing-publicidade",
+            "fr": "marketing-publicite",
+            "de": "marketing-werbung",
+            "uk": "marketynh-reklama",
+            "ru": "marketing-reklama"
+          },
+          "name": {
+            "es": "Marketing y publicidad",
+            "en": "Marketing and advertising",
+            "pt": "Marketing e publicidade",
+            "fr": "Marketing et publicité",
+            "de": "Marketing und Werbung",
+            "uk": "Маркетинг і реклама",
+            "ru": "Маркетинг и реклама"
+          },
+          "icon": "megaphone",
+          "synonyms": {
+            "es": [
+              "publicidad",
+              "redes sociales",
+              "diseño gráfico",
+              "SEO"
             ],
-            "pt": [
-              "médico",
-              "dentista",
-              "massagem",
-              "fisioterapeuta"
+            "uk": [
+              "реклама",
+              "SMM",
+              "соцмережі",
+              "дизайн"
             ],
-            "fr": [
-              "médecin",
-              "dentiste",
-              "massage",
-              "kinésithérapeute"
+            "ru": [
+              "реклама",
+              "SMM",
+              "соцсети",
+              "дизайн"
             ],
-            "de": [
-              "Arzt",
-              "Zahnarzt",
-              "Massage",
-              "Physiotherapeut",
-              "Physiotherapie"
+            "en": [
+              "advertising",
+              "social media",
+              "SEO"
+            ]
+          }
+        },
+        {
+          "slug": {
+            "es": "formacion-educacion",
+            "en": "training-education",
+            "pt": "formacao-educacao",
+            "fr": "formation-education",
+            "de": "bildung",
+            "uk": "navchannia-osvita",
+            "ru": "obuchenie-obrazovanie"
+          },
+          "name": {
+            "es": "Formación y educación",
+            "en": "Training and education",
+            "pt": "Formação e educação",
+            "fr": "Formation et éducation",
+            "de": "Aus- und Weiterbildung",
+            "uk": "Навчання й освіта",
+            "ru": "Обучение и образование"
+          },
+          "icon": "graduation-cap",
+          "synonyms": {
+            "es": [
+              "clases particulares",
+              "profesor",
+              "academia",
+              "clases de español"
+            ],
+            "uk": [
+              "репетитор",
+              "уроки",
+              "курси",
+              "іспанська мова"
+            ],
+            "ru": [
+              "репетитор",
+              "уроки",
+              "курсы",
+              "испанский язык"
+            ],
+            "en": [
+              "tutor",
+              "lessons",
+              "courses"
+            ]
+          }
+        },
+        {
+          "slug": {
+            "es": "jardineria-piscinas",
+            "en": "gardening-pools",
+            "pt": "jardinagem-piscinas",
+            "fr": "jardinage-piscines",
+            "de": "garten-pool",
+            "uk": "sadivnytstvo-baseiny",
+            "ru": "sadovodstvo-basseyny"
+          },
+          "name": {
+            "es": "Jardinería y piscinas",
+            "en": "Gardening and pools",
+            "pt": "Jardinagem e piscinas",
+            "fr": "Jardinage et piscines",
+            "de": "Garten und Pool",
+            "uk": "Садівництво й басейни",
+            "ru": "Садоводство и бассейны"
+          },
+          "icon": "flower-2",
+          "synonyms": {
+            "es": [
+              "jardinero",
+              "mantenimiento de piscinas",
+              "poda"
+            ],
+            "uk": [
+              "садівник",
+              "догляд за басейном",
+              "газон"
+            ],
+            "ru": [
+              "садовник",
+              "обслуживание бассейна",
+              "газон"
+            ],
+            "en": [
+              "gardener",
+              "pool maintenance"
+            ]
+          }
+        },
+        {
+          "slug": {
+            "es": "seguridad",
+            "en": "security",
+            "pt": "seguranca",
+            "fr": "securite",
+            "de": "sicherheit",
+            "uk": "bezpeka",
+            "ru": "bezopasnost"
+          },
+          "name": {
+            "es": "Seguridad",
+            "en": "Security",
+            "pt": "Segurança",
+            "fr": "Sécurité",
+            "de": "Sicherheit",
+            "uk": "Безпека",
+            "ru": "Безопасность"
+          },
+          "icon": "shield-check",
+          "synonyms": {
+            "es": [
+              "vigilante",
+              "alarmas",
+              "cámaras de seguridad",
+              "videovigilancia"
+            ],
+            "uk": [
+              "охорона",
+              "сигналізація",
+              "відеоспостереження"
+            ],
+            "ru": [
+              "охрана",
+              "сигнализация",
+              "видеонаблюдение"
+            ],
+            "en": [
+              "security guard",
+              "alarms",
+              "CCTV"
+            ]
+          }
+        },
+        {
+          "slug": {
+            "es": "seguros-finanzas",
+            "en": "insurance-finance",
+            "pt": "seguros-financas",
+            "fr": "assurances-finances",
+            "de": "versicherungen-finanzen",
+            "uk": "strakhuvannia-finansy",
+            "ru": "strakhovanie-finansy"
+          },
+          "name": {
+            "es": "Seguros y finanzas",
+            "en": "Insurance and finance",
+            "pt": "Seguros e finanças",
+            "fr": "Assurances et finances",
+            "de": "Versicherungen und Finanzen",
+            "uk": "Страхування й фінансові послуги",
+            "ru": "Страхование и финансовые услуги"
+          },
+          "icon": "landmark",
+          "synonyms": {
+            "es": [
+              "seguro",
+              "seguro de coche",
+              "hipoteca",
+              "préstamo",
+              "asesor financiero"
+            ],
+            "uk": [
+              "страховка",
+              "автострахування",
+              "іпотека",
+              "кредит"
+            ],
+            "ru": [
+              "страховка",
+              "автостраховка",
+              "ипотека",
+              "кредит"
+            ],
+            "en": [
+              "insurance",
+              "mortgage",
+              "loan"
+            ]
+          }
+        },
+        {
+          "slug": {
+            "es": "eventos-celebraciones",
+            "en": "events-celebrations",
+            "pt": "eventos-celebracoes",
+            "fr": "evenements-fetes",
+            "de": "events-feiern",
+            "uk": "podii-sviatkuvannia",
+            "ru": "sobytiya-prazdniki"
+          },
+          "name": {
+            "es": "Eventos y celebraciones",
+            "en": "Events and celebrations",
+            "pt": "Eventos e celebrações",
+            "fr": "Événements et fêtes",
+            "de": "Events und Feiern",
+            "uk": "Події та святкування",
+            "ru": "События и праздники"
+          },
+          "icon": "party-popper",
+          "synonyms": {
+            "es": [
+              "bodas",
+              "fotógrafo",
+              "catering",
+              "animación infantil",
+              "DJ"
+            ],
+            "uk": [
+              "весілля",
+              "фотограф",
+              "кейтеринг",
+              "аніматор",
+              "ведучий"
+            ],
+            "ru": [
+              "свадьба",
+              "фотограф",
+              "кейтеринг",
+              "аниматор",
+              "ведущий"
+            ],
+            "en": [
+              "weddings",
+              "photographer",
+              "catering",
+              "DJ"
+            ]
+          }
+        },
+        {
+          "slug": {
+            "es": "servicios-empresas",
+            "en": "business-services",
+            "pt": "servicos-empresas",
+            "fr": "services-entreprises",
+            "de": "unternehmensdienste",
+            "uk": "posluhy-dlia-biznesu",
+            "ru": "uslugi-dlya-biznesa"
+          },
+          "name": {
+            "es": "Servicios para empresas",
+            "en": "Business services",
+            "pt": "Serviços para empresas",
+            "fr": "Services aux entreprises",
+            "de": "Dienstleistungen für Unternehmen",
+            "uk": "Послуги для бізнесу",
+            "ru": "Услуги для бизнеса"
+          },
+          "icon": "briefcase",
+          "synonyms": {
+            "es": [
+              "outsourcing",
+              "consultoría",
+              "contabilidad para empresas",
+              "mensajería"
+            ],
+            "uk": [
+              "аутсорсинг",
+              "консалтинг",
+              "послуги для компаній"
+            ],
+            "ru": [
+              "аутсорсинг",
+              "консалтинг",
+              "услуги для компаний"
+            ],
+            "en": [
+              "outsourcing",
+              "consulting",
+              "B2B"
+            ]
+          }
+        },
+        {
+          "slug": {
+            "es": "reparaciones",
+            "en": "repairs",
+            "pt": "reparacoes",
+            "fr": "reparations",
+            "de": "reparaturen",
+            "uk": "remont-tekhniky",
+            "ru": "remont-tekhniki"
+          },
+          "name": {
+            "es": "Reparaciones",
+            "en": "Appliance and equipment repairs",
+            "pt": "Reparações",
+            "fr": "Réparations",
+            "de": "Reparaturen",
+            "uk": "Ремонт техніки й обладнання",
+            "ru": "Ремонт техники и оборудования"
+          },
+          "icon": "wrench",
+          "synonyms": {
+            "es": [
+              "reparación de electrodomésticos",
+              "reparación de móviles",
+              "técnico"
+            ],
+            "uk": [
+              "ремонт техніки",
+              "ремонт телефонів",
+              "майстер",
+              "ремонт пральних машин"
+            ],
+            "ru": [
+              "ремонт техники",
+              "ремонт телефонов",
+              "мастер",
+              "ремонт стиральных машин"
+            ],
+            "en": [
+              "appliance repair",
+              "phone repair",
+              "handyman"
+            ]
+          }
+        },
+        {
+          "slug": {
+            "es": "servicios-animales",
+            "en": "pet-services",
+            "pt": "servicos-animais",
+            "fr": "services-animaux",
+            "de": "tierservice",
+            "uk": "posluhy-dlia-tvaryn",
+            "ru": "uslugi-dlya-zhivotnykh"
+          },
+          "name": {
+            "es": "Servicios para animales",
+            "en": "Pet services",
+            "pt": "Serviços para animais",
+            "fr": "Services pour animaux",
+            "de": "Tierservice",
+            "uk": "Послуги для тварин",
+            "ru": "Услуги для животных"
+          },
+          "icon": "paw-print",
+          "synonyms": {
+            "es": [
+              "peluquería canina",
+              "paseador de perros",
+              "guardería de mascotas",
+              "adiestrador"
+            ],
+            "uk": [
+              "грумінг",
+              "вигул собак",
+              "перетримка тварин",
+              "кінолог"
+            ],
+            "ru": [
+              "груминг",
+              "выгул собак",
+              "передержка животных",
+              "кинолог"
+            ],
+            "en": [
+              "dog grooming",
+              "dog walker",
+              "pet sitting"
+            ]
+          }
+        },
+        {
+          "slug": {
+            "es": "otros-servicios",
+            "en": "other-services",
+            "pt": "outros-servicos",
+            "fr": "autres-services",
+            "de": "sonstige-dienste",
+            "uk": "inshi-posluhy",
+            "ru": "drugie-uslugi"
+          },
+          "name": {
+            "es": "Otros servicios",
+            "en": "Other services",
+            "pt": "Outros serviços",
+            "fr": "Autres services",
+            "de": "Sonstige Dienste",
+            "uk": "Інші послуги",
+            "ru": "Другие услуги"
+          },
+          "icon": "ellipsis",
+          "synonyms": {
+            "es": [
+              "otros",
+              "servicios varios"
+            ],
+            "uk": [
+              "інше",
+              "різні послуги"
+            ],
+            "ru": [
+              "другое",
+              "разные услуги"
+            ],
+            "en": [
+              "other"
             ]
           }
         },
@@ -39567,68 +40297,6 @@
               },
               "field_sets": [
                 "dgt"
-              ]
-            },
-            {
-              "slug": {
-                "es": "traducciones",
-                "en": "translations",
-                "pt": "traducoes",
-                "fr": "traductions",
-                "de": "uebersetzungen",
-                "uk": "pereklady",
-                "ru": "perevody"
-              },
-              "name": {
-                "es": "Traducciones",
-                "en": "Translations",
-                "pt": "Traduções",
-                "fr": "Traductions",
-                "de": "Übersetzungen",
-                "uk": "Переклади",
-                "ru": "Переводы"
-              },
-              "icon": "languages",
-              "synonyms": {
-                "uk": [
-                  "переклад",
-                  "перекладач",
-                  "присяжний переклад"
-                ],
-                "ru": [
-                  "перевод",
-                  "переводчик",
-                  "присяжный перевод"
-                ],
-                "es": [
-                  "traducción",
-                  "traductor jurado",
-                  "traducciones"
-                ],
-                "en": [
-                  "translation",
-                  "sworn translation"
-                ],
-                "pt": [
-                  "tradução",
-                  "tradutor ajuramentado",
-                  "traductor jurado",
-                  "tradução certificada"
-                ],
-                "fr": [
-                  "traduction",
-                  "traducteur assermenté",
-                  "traduction assermentée"
-                ],
-                "de": [
-                  "Übersetzung",
-                  "Übersetzer",
-                  "beeidigter Übersetzer",
-                  "traductor jurado"
-                ]
-              },
-              "field_sets": [
-                "translation"
               ]
             },
             {
