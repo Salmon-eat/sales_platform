@@ -196,13 +196,6 @@ async def resolve_path(session: AsyncSession, lang: str, path: str) -> Resolved:
         return Resolved(type="not_found")
     for slug in rest:
         category, moved = await _category(session, section, lang, slug, profession=sector is not None)
-        if category is None and sector is not None and profession is None:
-            # a kind that became a category of its own (translations, 2026-12-12): its old address under
-            # the former parent leads to the category
-            promoted, _ = await _category(session, section, lang, slug)
-            if promoted is not None and promoted.parent_id is None:
-                sector, redirect = promoted, True
-                continue
         if category is None:
             return Resolved(type="not_found")
         redirect = redirect or moved

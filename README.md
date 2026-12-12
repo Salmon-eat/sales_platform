@@ -80,7 +80,7 @@ docker compose -f docker-compose.prod.yml up -d --build
 docker compose -f docker-compose.prod.yml exec api python -m app.cli create-staff --email перша.пошта.адміна@gmail.com
 ```
 
-Міграції застосовуються під час старту `api`, Caddy сам випускає TLS-сертифікат. `seed-taxonomy` і `import-locations --download` запускаються один раз після першого деплою; повторний запуск безпечний.
+Міграції застосовуються під час старту `api`, Caddy сам випускає TLS-сертифікат. `import-locations --download` запускається один раз після першого деплою. `seed-taxonomy` — після першого деплою **і після кожного деплою, що змінює `api/seeds/taxonomy.json`**, одразу після міграцій: нові категорії створює саме він. Повторний запуск безпечний.
 
 ## Дані (етап 1)
 
