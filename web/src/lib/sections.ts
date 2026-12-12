@@ -345,6 +345,8 @@ export const SECTION_UI: Record<string, SectionUi> = {
     kindTiles: [],
     // all 150 categories of the jobs checklist (2026-12-11) in two rows; the client's accents lead
     tileRows: 2,
+    // the client's photos arrive in parts of 50 (2026-12-12: 001-050); the rest keep their icons meanwhile
+    tilePhotos: { dir: "empleo", kinds: ["hosteleria", "turismo-alojamiento", "comercio", "ventas", "oficina", "direccion", "recursos-humanos", "contabilidad", "atencion-cliente", "construccion", "inmobiliaria", "oficios-instalaciones", "industria", "ingenieria", "calidad-investigacion", "compras-almacenes", "transporte", "agricultura", "limpieza", "automocion", "sanidad", "farmacia", "cuidados", "servicio-domestico", "educacion", "informatica", "marketing-publicidad", "diseno-grafico", "periodismo", "belleza", "moda", "deporte", "seguridad", "derecho", "eventos", "arte-cultura", "veterinaria", "traduccion", "administracion-publica", "energias-renovables", "otros", "fabricas-produccion", "cadenas-montaje", "envasado-empaquetado", "industria-alimentaria", "industria-carnica", "industria-pescado", "fabricas-frutas-verduras", "panaderia-industrial", "industria-bebidas"] },
     tileKinds: ["fabricas-produccion", "compras-almacenes", "envasado-empaquetado", "agricultura", "industria-alimentaria", "cadenas-montaje", "construccion", "limpieza", "hosteleria", "metalurgia-soldadura", "oficina", "industria-textil", "comercio", "sanidad", "automocion"],
     // the 150 categories grouped into families for browsing
     menuGroups: [

@@ -3065,6 +3065,11 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
 .kind-tiles--rows-2 .kind-tile:first-child {
   grid-row: 1 / -1;
   justify-content: center;
+  aspect-ratio: auto;
+}
+/* with photos, about six wide cards across the page, as in a single row */
+.kind-tiles--photos.kind-tiles--rows-2 {
+  grid-auto-columns: max(150px, calc((100% - 50px) / 6));
 }
 @media (max-width: 640px) {
   .kind-tiles--rows-2 {
