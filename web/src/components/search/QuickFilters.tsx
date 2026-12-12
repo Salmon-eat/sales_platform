@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { CrawlLink as Link } from "@/components/CrawlLink";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { facetValueLabel } from "@/lib/facets";

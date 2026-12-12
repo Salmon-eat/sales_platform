@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { CrawlLink as Link } from "@/components/CrawlLink";
 
 import { iconByName } from "@/lib/category-icons";
 import type { KindTilesModel } from "@/lib/kind-tiles";

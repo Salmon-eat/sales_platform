@@ -1,6 +1,6 @@
 import { X } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { CrawlLink as Link } from "@/components/CrawlLink";
 import { notFound, permanentRedirect, redirect, unstable_rethrow } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { CrawlLink as Link } from "@/components/CrawlLink";
 import { getTranslations } from "next-intl/server";
 
 import { iconByName } from "@/lib/category-icons";

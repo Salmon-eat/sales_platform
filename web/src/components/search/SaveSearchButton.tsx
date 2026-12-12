@@ -1,7 +1,7 @@
 "use client";
 
 import { BellPlus, Check } from "lucide-react";
-import Link from "next/link";
+import { CrawlLink as Link } from "@/components/CrawlLink";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 

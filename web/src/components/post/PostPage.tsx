@@ -1,5 +1,5 @@
 import { LogIn } from "lucide-react";
-import Link from "next/link";
+import { CrawlLink as Link } from "@/components/CrawlLink";
 import { getTranslations } from "next-intl/server";
 
 import { PageHero } from "@/components/content/PageHero";

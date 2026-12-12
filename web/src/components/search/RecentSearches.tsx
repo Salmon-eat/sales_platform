@@ -1,7 +1,7 @@
 "use client";
 
 import { Clock, X } from "lucide-react";
-import Link from "next/link";
+import { CrawlLink as Link } from "@/components/CrawlLink";
 import { useTranslations } from "next-intl";
 
 import { clearSearches, forgetSearch, useRecentSearches } from "@/lib/saved";

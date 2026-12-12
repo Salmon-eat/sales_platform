@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { CrawlLink as Link } from "@/components/CrawlLink";
 import { getTranslations } from "next-intl/server";
 
 import { Building2 } from "lucide-react";
