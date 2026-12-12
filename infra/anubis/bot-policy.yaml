@@ -7,7 +7,9 @@
 # Based on the release's default policy (data/botPolicies.yaml of v1.29.0), with these changes:
 #   - no country/network weights: they need Techaro's paid lookup service;
 #   - no honeypot: nothing reads its hits here, and it adds a link to every page;
-#   - the challenge answers 401, not 200, so the app's service worker never caches it as a page.
+#   - the challenge answers 401, not 200, so the app's service worker never caches it as a page;
+#   - every client is checked, not only those calling themselves browsers (else a scraper just changes
+#     its name); only search engines (by address) and link previews are let through without it.
 # Paths that must work without a browser (robots.txt, sitemaps, static files, photos, the API) never
 # reach Anubis: Caddy sends them on directly (infra/caddy/Caddyfile).
 
@@ -21,10 +23,17 @@ bots:
   - import: (data)/clients/x-firefox-ai.yaml
   - import: (data)/crawlers/xai.yaml
   - import: (data)/common/keep-internet-working.yaml
-  # anything calling itself a browser must show it is one
-  - name: generic-browser
+  # link previews when an ad is shared: Telegram's is checked by its servers' reverse DNS
+  - import: (data)/clients/telegram-preview.yaml
+  # the others have no published addresses, so they go by name only; a scraper borrowing one of these
+  # names still meets the cap of 8 pages at once behind Anubis
+  - name: link-previews
     user_agent_regex: >-
-      Mozilla|Opera
+      facebookexternalhit|Facebot|WhatsApp|Twitterbot|LinkedInBot|Slackbot|Discordbot|Viber|SkypeUriPreview
+    action: ALLOW
+  # everyone else proves to be a browser: the lightest proof of work, a fraction of a second
+  - name: everyone-else
+    path_regex: .*
     action: WEIGH
     weight:
       adjust: 10
@@ -34,8 +43,8 @@ dnsbl: false
 honeypot:
   enabled: false
 
-# link previews (WhatsApp, Telegram, Facebook) do not call themselves browsers, so they are not
-# challenged; the passthrough would fetch pages before any challenge, which is what we are stopping
+# off: the passthrough fetches pages before any check, which is what we are stopping; previews are
+# let through by name above instead
 openGraph:
   enabled: false
   considerHost: false

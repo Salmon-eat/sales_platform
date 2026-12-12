@@ -169,7 +169,16 @@ export async function SearchAll({
             <p className="search-hint">{t("closeEnough", { q, category: data.close_enough.category })}</p>
           )}
 
-          {items.length === 0 ? (
+          {data === null ? (
+            // the search itself failed (an overloaded or restarting server): "nothing found" would be a lie
+            <div className="search-empty">
+              <h2>{t("unavailableTitle")}</h2>
+              <p className="muted">{t("unavailableHint")}</p>
+              <Link href={pageHref(page)} className="search-empty__link" prefetch={false}>
+                {t("retry")}
+              </Link>
+            </div>
+          ) : items.length === 0 ? (
             <div className="search-empty">
               <h2>{q ? t("noExactMatch", { q }) : t("emptyTitle")}</h2>
               {/* the word was recognised even though no ad carries it: send the visitor to the
