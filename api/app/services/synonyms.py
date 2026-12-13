@@ -102,6 +102,7 @@ async def collect(session: AsyncSession) -> tuple[int, int]:
     }
     # everything the loop below needs, read in two queries rather than two per word
     categories = await _categories(session, {c for c, _ in winners.values() if c is not None})
+    # the words here are folded already, so they are their own keys
     proposals = await proposals_for(session, list(strong))
 
     written = 0
@@ -116,7 +117,7 @@ async def collect(session: AsyncSession) -> tuple[int, int]:
             continue
         proposal = proposals.get((word, lang))
         if proposal is None:
-            proposal = SynonymProposal(word=word, lang=lang)
+            proposal = new_proposal(word, lang)
             session.add(proposal)
             written += 1
         elif proposal.status != "new" or proposal.source == SOURCE_OFFLINE:
@@ -129,7 +130,7 @@ async def collect(session: AsyncSession) -> tuple[int, int]:
             sure[category.id][lang].append(word)
             decided.append(proposal)
 
-    await add_words_to(session, sure, categories)
+    await add_words_to(session, sure)
     now = datetime.now(UTC)
     for proposal in decided:
         proposal.status = "added"
@@ -138,23 +139,33 @@ async def collect(session: AsyncSession) -> tuple[int, int]:
     return written, len(decided)
 
 
-async def _categories(session: AsyncSession, ids: set[int]) -> dict[int, Category]:
+async def _categories(session: AsyncSession, ids: set[int], *, lock: bool = False) -> dict[int, Category]:
     if not ids:
         return {}
-    rows = await session.scalars(select(Category).where(Category.id.in_(ids)))
+    stmt = select(Category).where(Category.id.in_(ids))
+    if lock:
+        # in id order, so two writers wait for each other instead of deadlocking; populate_existing
+        # rereads rows the session already holds, or a list written meanwhile would be overwritten
+        stmt = stmt.order_by(Category.id).with_for_update().execution_options(populate_existing=True)
+    rows = await session.scalars(stmt)
     return {c.id: c for c in rows}
+
+
+def new_proposal(word: str, lang: str, **fields: object) -> SynonymProposal:
+    """A proposal row with its key: the word folded the way the search folds what visitors type."""
+    return SynonymProposal(word=word, key=normalize(word), lang=lang, **fields)
 
 
 async def proposals_for(
     session: AsyncSession, keys: list[tuple[str, str]]
 ) -> dict[tuple[str, str], SynonymProposal]:
-    """The proposals already recorded for these (word, language) pairs."""
+    """The proposals already recorded for these (folded word, language) pairs, whatever their spelling."""
     if not keys:
         return {}
     rows = await session.scalars(
-        select(SynonymProposal).where(tuple_(SynonymProposal.word, SynonymProposal.lang).in_(keys))
+        select(SynonymProposal).where(tuple_(SynonymProposal.key, SynonymProposal.lang).in_(keys))
     )
-    return {(p.word, p.lang): p for p in rows}
+    return {(p.key, p.lang): p for p in rows}
 
 
 def knows(category: Category, lang: str, word: str) -> bool:
@@ -164,18 +175,16 @@ def knows(category: Category, lang: str, word: str) -> bool:
     )
 
 
-async def add_words_to(
-    session: AsyncSession, wanted: Wanted, loaded: dict[int, Category] | None = None
-) -> int:
+async def add_words_to(session: AsyncSession, wanted: Wanted) -> int:
     """Add synonyms to several categories at once; returns how many were new.
 
     Each category is written once whatever the number of words: the database trigger rebuilds the
-    search documents of all its ads on every write. Words are kept as they are written ("portátil", not
-    "portatil"): the index strips accents itself, and the seed files hold natural spellings too.
+    search documents of all its ads on every write. The categories are locked while their lists are
+    merged: two admins approving words for one category at once would otherwise both read the old list,
+    and the later write would drop the earlier words. Words are kept as they are written ("portátil",
+    not "portatil"): the index strips accents itself, and the seed files hold natural spellings too.
     """
-    loaded = dict(loaded or {})
-    missing = set(wanted) - set(loaded)
-    loaded.update(await _categories(session, missing))
+    loaded = await _categories(session, set(wanted), lock=True)
     added = 0
     for category_id, by_lang in wanted.items():
         category = loaded.get(category_id)

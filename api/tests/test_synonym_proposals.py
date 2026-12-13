@@ -4,7 +4,7 @@ import json
 from collections import defaultdict
 from uuid import uuid4
 
-from sqlalchemy import event, select
+from sqlalchemy import event, func, select
 
 from app.importers.synonym_proposals import Batch, BatchError, import_batches, read_batch, read_batches
 from app.models import AnalyticsEvent, Category, Section, SynonymProposal, UserRole
@@ -12,6 +12,7 @@ from app.models.search import SOURCE_OFFLINE, SOURCE_SEARCH
 from app.search.text import normalize
 from app.search.understanding import CategoryEntry, Dictionary, PlaceEntry
 from app.services import synonyms
+from app.services.synonyms import new_proposal
 
 MADRID = PlaceEntry(1, "municipio", "madrid", {"es": "Madrid"}, 3_000_000)
 
@@ -94,7 +95,8 @@ async def test_words_that_already_mean_something_else_are_left_out_with_the_reas
                 # another category's synonym, a town (in another language too), too long a phrase
                 "es": ["cacharro", "Madrid", "uno dos tres cuatro cinco seis", "ruta"],
             },
-            key(thing, sections[thing.id]): {"es": ["ruta"]},
+            # the same phrase for another category, in Spanish and (folded alike) in Portuguese
+            key(thing, sections[thing.id]): {"es": ["ruta"], "pt": ["Rúta"]},
             "nope/missing": {"es": ["algo"]},
         },
     )
@@ -106,14 +108,14 @@ async def test_words_that_already_mean_something_else_are_left_out_with_the_reas
     reasons = " | ".join(report.clashes)
     assert f"already means {key(thing, sections[thing.id])}" in reasons
     assert "already means town madrid" in reasons
-    assert "written for two categories" in reasons
+    assert reasons.count("written for two categories") == 2
 
 
 async def test_deciding_a_batch_writes_each_category_once_and_costs_the_same_for_one_or_many(db, make, login):
     thing, job, _ = await two_categories(make, db)
     admin = await login.user(UserRole.MANAGER)
     rows = [
-        SynonymProposal(word=word, lang=lang, category_id=category.id, source=SOURCE_OFFLINE, batch="b")
+        new_proposal(word, lang, category_id=category.id, source=SOURCE_OFFLINE, batch="b")
         for word, lang, category in (
             ("trasto", "es", thing),
             ("штука", "uk", thing),
@@ -121,7 +123,7 @@ async def test_deciding_a_batch_writes_each_category_once_and_costs_the_same_for
             ("шофер", "uk", job),
         )
     ]
-    one = SynonymProposal(word="cosa", lang="es", category_id=thing.id, source=SOURCE_OFFLINE, batch="b")
+    one = new_proposal("cosa", "es", category_id=thing.id, source=SOURCE_OFFLINE, batch="b")
     db.add_all([*rows, one])
     await db.commit()
 
@@ -147,10 +149,8 @@ async def test_deciding_a_batch_writes_each_category_once_and_costs_the_same_for
 async def test_the_admin_decides_a_batch_and_filters_the_queue_by_source(api, db, make, login):
     thing = await make.category()
     manager = await login.headers(await login.user(UserRole.MANAGER))
-    offline = SynonymProposal(
-        word="trasto", lang="es", category_id=thing.id, source=SOURCE_OFFLINE, batch="b"
-    )
-    learned = SynonymProposal(word="cachivache", lang="es", category_id=thing.id, searches=4)
+    offline = new_proposal("trasto", "es", category_id=thing.id, source=SOURCE_OFFLINE, batch="b")
+    learned = new_proposal("cachivache", "es", category_id=thing.id, searches=4)
     db.add_all([offline, learned])
     await db.commit()
 
@@ -177,9 +177,8 @@ async def test_the_nightly_job_never_applies_or_retargets_a_word_written_ahead(d
     other = await make.profession()
     ad = await make.listing(None)
     ad.section_id, ad.category_id = other.section_id, other.id
-    written = SynonymProposal(
-        word="trasto", lang="es", category_id=thing.id, source=SOURCE_OFFLINE, batch="b"
-    )
+    # written ahead with its accent and a capital; visitors type it folded
+    written = new_proposal("Trastó", "es", category_id=thing.id, source=SOURCE_OFFLINE, batch="b")
     db.add(written)
     # seven visits searched "trasto", found nothing, then opened an ad of the other category
     for _ in range(7):
@@ -198,6 +197,8 @@ async def test_the_nightly_job_never_applies_or_retargets_a_word_written_ahead(d
     await db.refresh(written)
     await db.refresh(other)
     assert written.status == "new" and written.category_id == thing.id
+    # no second row for the folded spelling either
+    assert (await db.scalar(select(func.count()).select_from(SynonymProposal))) == 1
     assert not other.extra_synonyms
 
 

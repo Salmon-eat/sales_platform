@@ -23,12 +23,11 @@ from pathlib import Path
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import SynonymProposal
 from app.models.i18n import LANGS
 from app.models.search import SOURCE_OFFLINE
 from app.search.text import normalize
 from app.search.understanding import Dictionary
-from app.services.synonyms import proposals_for, vet
+from app.services.synonyms import new_proposal, proposals_for, vet
 
 BATCH_DIR = Path(__file__).resolve().parents[2] / "seeds" / "search_synonym_proposals"
 MAX_BATCH_NAME = 40
@@ -86,8 +85,11 @@ async def import_batches(
     # the dictionary already holds every enabled category: no query needed to resolve the keys
     by_key = {f"{e.section_key}/{e.slug['es']}": e.id for e in dictionary.by_category_id.values()}
 
-    # (word, language) -> (category id, batch): one row per pair, as the table allows
-    wanted: dict[tuple[str, str], tuple[int, str]] = {}
+    # the search keeps the phrases of every language in one index, so one folded phrase may lead to one
+    # category only, whatever language each batch wrote it in
+    meaning: dict[str, int] = {}
+    # (folded word, language) -> the first spelling written, its category and batch: one row per key
+    wanted: dict[tuple[str, str], tuple[str, int, str]] = {}
     for batch in batches:
         for key, by_lang in batch.categories.items():
             category_id = by_key.get(key)
@@ -99,31 +101,26 @@ async def import_batches(
                     verdict = vet(dictionary, category_id, word)
                     if verdict.type == "invalid":
                         report.invalid.append(f"{key} {lang}: {word!r}")
-                    elif verdict.type == "known":
+                        continue
+                    if verdict.type == "known":
                         report.known += 1
-                    elif verdict.type == "clash":
+                        continue
+                    if verdict.type == "clash":
                         report.clashes.append(f"{key} {lang}: {word!r} already means {verdict.clash_with}")
-                    else:
-                        pair = (word, lang)
-                        earlier = wanted.get(pair)
-                        if earlier is not None and earlier[0] != category_id:
-                            report.clashes.append(f"{key} {lang}: {word!r} is written for two categories")
-                        else:
-                            wanted.setdefault(pair, (category_id, batch.name))
+                        continue
+                    folded = normalize(word)
+                    if meaning.setdefault(folded, category_id) != category_id:
+                        report.clashes.append(f"{key} {lang}: {word!r} is written for two categories")
+                        continue
+                    wanted.setdefault((folded, lang), (word, category_id, batch.name))
 
-    # one word, two spellings ("portátil", "portatil"): the first one written is queued
-    seen: set[tuple[str, str]] = set()
     existing = await proposals_for(session, list(wanted))
-    for (word, lang), (category_id, batch_name) in wanted.items():
-        folded = (normalize(word), lang)
-        if (word, lang) in existing or folded in seen:
+    for (folded, lang), (word, category_id, batch_name) in wanted.items():
+        if (folded, lang) in existing:
             report.proposed += 1
             continue
-        seen.add(folded)
         session.add(
-            SynonymProposal(
-                word=word, lang=lang, category_id=category_id, source=SOURCE_OFFLINE, batch=batch_name
-            )
+            new_proposal(word, lang, category_id=category_id, source=SOURCE_OFFLINE, batch=batch_name)
         )
         report.queued += 1
         report.queued_by_lang[lang] += 1

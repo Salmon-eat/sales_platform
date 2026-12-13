@@ -52,7 +52,11 @@ class SynonymProposal(Base):
     __tablename__ = "synonym_proposals"
 
     id: Mapped[int] = mapped_column(primary_key=True)
+    # as written: shown to the admin and added to the category
     word: Mapped[str] = mapped_column(String(60))
+    # the word folded as the search folds it (search.text.normalize): one row per key and language,
+    # whichever spelling came first
+    key: Mapped[str] = mapped_column(String(60))
     lang: Mapped[str] = mapped_column(String(2))
     category_id: Mapped[int | None] = mapped_column(ForeignKey("categories.id", ondelete="CASCADE"))
     searches: Mapped[int] = mapped_column(default=0, server_default="0")
