@@ -69,6 +69,20 @@ export function accountTitle(account: MeAccount, fallback: string): string {
   return account.name?.trim() || account.email || fallback;
 }
 
+/** What the header's account button says and where it leads. `returning`: the server has not answered
+ * yet, but this browser was signed in last time: a neutral word, no identity, instead of "Sign in". */
+export function accountButton(
+  account: MeAccount | null,
+  returning: boolean,
+  words: { account: string; signIn: string },
+): { label: string; title: string; toAccount: boolean } {
+  if (account) {
+    return { label: accountLabel(account, words.account), title: accountTitle(account, words.account), toAccount: true };
+  }
+  const label = returning ? words.account : words.signIn;
+  return { label, title: label, toAccount: returning };
+}
+
 /** The number on the messages badge; nothing at zero, and no wide badge for a huge count. */
 export function unreadBadge(unread: number): string | null {
   if (unread <= 0) return null;

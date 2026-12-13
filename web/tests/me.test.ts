@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import {
+  accountButton,
   accountLabel,
   accountTitle,
   GUEST,
@@ -76,6 +77,14 @@ test("accountTitle shows the full name, else the email, else the fallback", () =
   assert.equal(accountTitle(ana, "Account"), "Ana María López");
   assert.equal(accountTitle({ ...ana, name: null }, "Account"), "ana@example.com");
   assert.equal(accountTitle({ ...ana, name: null, email: null }, "Account"), "Account");
+});
+
+test("accountButton: guest, returning visitor, signed in", () => {
+  const words = { account: "Account", signIn: "Sign in" };
+  assert.deepEqual(accountButton(null, false, words), { label: "Sign in", title: "Sign in", toAccount: false });
+  assert.deepEqual(accountButton(null, true, words), { label: "Account", title: "Account", toAccount: true });
+  assert.deepEqual(accountButton(ana, false, words), { label: "Ana", title: "Ana María López", toAccount: true });
+  assert.deepEqual(accountButton(ana, true, words), { label: "Ana", title: "Ana María López", toAccount: true });
 });
 
 test("unreadBadge hides zero and caps big counts", () => {

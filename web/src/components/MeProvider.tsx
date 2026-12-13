@@ -8,68 +8,62 @@ import { GUEST, type Me, ME_PATH, ME_RESUME_PATH, type MeResume, parseMe, parseM
 /**
  * The visitor's own state for every page, asked once per page after it has loaded. The server renders
  * every public page as for a guest, so the HTML is the same for everybody (a CDN can keep it); this
- * provider then fills in the account. The last answer is kept in this browser so that a returning
- * visitor sees their name right after hydration instead of "Sign in" for a moment.
+ * provider then fills in the account.
  */
 
-/** "known" = the server has answered for this page; until then `me` may be the cached copy. */
-type MeContext = Me & { known: boolean; refresh: () => void };
+/** `known`: the server has answered at least once. `returning`: not known yet, but this browser was
+ * signed in last time, so the account button can say "Account" instead of flashing "Sign in". */
+type MeContext = Me & { known: boolean; returning: boolean; refresh: () => void };
 
-const Context = createContext<MeContext>({ ...GUEST, known: false, refresh: () => {} });
+const Context = createContext<MeContext>({ ...GUEST, known: false, returning: false, refresh: () => {} });
 
-const CACHE_KEY = "bazarcito:me";
+/** Only a flag: no name or email stays in the browser, so a shared computer shows nobody's identity
+ * before the server has confirmed the session. */
+const SIGNED_IN_FLAG = "bazarcito:signed-in";
 
-function readCache(): Me {
+function readFlag(): boolean {
   try {
-    return parseMe(JSON.parse(localStorage.getItem(CACHE_KEY) ?? "null"));
+    return localStorage.getItem(SIGNED_IN_FLAG) === "1";
   } catch {
-    return GUEST; // storage blocked or a broken value
+    return false; // storage blocked
   }
 }
 
-function writeCache(me: Me) {
+function writeFlag(signedIn: boolean) {
   try {
-    // only what the button shows before the server answers: no email, no message count
-    if (me.account) localStorage.setItem(CACHE_KEY, JSON.stringify({ account: { id: me.account.id, name: me.account.name } }));
-    else localStorage.removeItem(CACHE_KEY);
+    if (signedIn) localStorage.setItem(SIGNED_IN_FLAG, "1");
+    else localStorage.removeItem(SIGNED_IN_FLAG);
   } catch {
-    /* storage blocked: the next page asks the server again anyway */
+    /* storage blocked: the button just says "Sign in" until the server answers */
   }
 }
 
 export function MeProvider({ children }: { children: ReactNode }) {
-  // the first render matches the server's guest HTML; the cached copy comes in right after hydration
+  // the first render matches the server's guest HTML
   const [me, setMe] = useState<Me>(GUEST);
   const [known, setKnown] = useState(false);
+  const [flagged, setFlagged] = useState(false);
   const pathname = usePathname();
   // only the newest request may write: an older, slower answer must not undo a sign-out
   const latest = useRef(0);
-
-  const apply = useCallback((next: Me) => {
-    setMe((current) => (sameMe(current, next) ? current : next));
-    writeCache(next);
-  }, []);
 
   const refresh = useCallback(() => {
     const ticket = ++latest.current;
     fetch(ME_PATH, { cache: "no-store", credentials: "same-origin" })
       .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
-      .then((body: unknown) => {
+      .then((body: unknown) => parseMe(body))
+      // unconfirmed is a guest: never keep an account on screen the server did not confirm
+      .catch(() => GUEST)
+      .then((next) => {
         if (ticket !== latest.current) return;
-        apply(parseMe(body));
-        setKnown(true);
-      })
-      .catch(() => {
-        // unconfirmed: never keep showing a cached account (a shared computer, an ended session)
-        if (ticket !== latest.current) return;
-        apply(GUEST);
+        setMe((current) => (sameMe(current, next) ? current : next));
+        writeFlag(next.account !== null);
         setKnown(true);
       });
-  }, [apply]);
+  }, []);
 
   useEffect(() => {
-    const cached = readCache();
-    setMe((current) => (sameMe(current, cached) ? current : cached));
+    setFlagged(readFlag());
   }, []);
 
   // once per page: the unread count changes, and signing in or out ends on another page
@@ -78,15 +72,18 @@ export function MeProvider({ children }: { children: ReactNode }) {
   }, [pathname, refresh]);
 
   useEffect(() => {
+    // another tab signed in or out: ask the server, the flag only says that something changed
     const onStorage = (event: StorageEvent) => {
-      // another tab signed in or out: follow it
-      if (event.key === CACHE_KEY || event.key === null) setMe(readCache());
+      if (event.key === SIGNED_IN_FLAG || event.key === null) refresh();
     };
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
-  }, []);
+  }, [refresh]);
 
-  const value = useMemo(() => ({ ...me, known, refresh }), [me, known, refresh]);
+  const value = useMemo(
+    () => ({ ...me, known, returning: !known && flagged, refresh }),
+    [me, known, flagged, refresh],
+  );
   return <Context.Provider value={value}>{children}</Context.Provider>;
 }
 

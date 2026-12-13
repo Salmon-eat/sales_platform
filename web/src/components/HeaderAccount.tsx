@@ -4,7 +4,7 @@ import { MessageSquare, UserRound } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
-import { accountLabel, accountTitle, unreadBadge } from "@/lib/me";
+import { accountButton, unreadBadge } from "@/lib/me";
 
 import { useMe } from "./MeProvider";
 
@@ -27,15 +27,12 @@ export function HeaderMessages({ chatsHref }: Pick<Props, "chatsHref">) {
 
 export function HeaderAccountButton({ accountHref, loginHref }: Omit<Props, "chatsHref">) {
   const t = useTranslations("header");
-  const { account } = useMe();
+  const { account, returning } = useMe();
+  const { label, title, toAccount } = accountButton(account, returning, { account: t("account"), signIn: t("signIn") });
   return (
-    <Link
-      href={account ? accountHref : loginHref}
-      className="btn btn--outline header-account"
-      title={account ? accountTitle(account, t("account")) : t("signIn")}
-    >
+    <Link href={toAccount ? accountHref : loginHref} className="btn btn--outline header-account" title={title}>
       <UserRound size={17} aria-hidden />
-      <span>{account ? accountLabel(account, t("account")) : t("signIn")}</span>
+      <span>{label}</span>
     </Link>
   );
 }
