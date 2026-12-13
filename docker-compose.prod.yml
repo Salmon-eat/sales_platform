@@ -21,6 +21,10 @@ services:
       DOMAIN: ${DOMAIN:?DOMAIN is required}
       # temporary plain-HTTP access by IP while the domain is moving to its new DNS
       SERVER_IP: ${SERVER_IP:-127.0.0.1}
+      # shared secret CloudFront adds to every request (infra/caddy/Caddyfile): only then is its
+      # visitor address trusted. ORIGIN_ONLY=1 refuses requests that skip CloudFront.
+      ORIGIN_SECRET: ${ORIGIN_SECRET:?ORIGIN_SECRET is required}
+      ORIGIN_ONLY: ${ORIGIN_ONLY:-0}
     ports:
       - "80:80"
       - "443:443"

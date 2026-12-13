@@ -7,9 +7,6 @@
 			write 60s
 			idle 2m
 		}
-		# Behind Cloudflare, uncomment so the real visitor IP (not Cloudflare's) reaches the rate limits:
-		# trusted_proxies static 173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18 190.93.240.0/20 188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 104.24.0.0/14 172.64.0.0/13 131.0.72.0/22
-		# client_ip_headers CF-Connecting-IP
 	}
 	# the inner listener below only ever hears Anubis: keep the visitor's address and https it passes on
 	servers :8081 {
@@ -19,6 +16,29 @@
 
 (site) {
 	encode zstd gzip
+
+	# Behind Amazon CloudFront the connection comes from an edge server; the visitor's address arrives
+	# in CloudFront-Viewer-Address ("ip:port"). It is trusted only together with the shared secret
+	# CloudFront adds (ORIGIN_SECRET), so nobody can claim an address by sending the header directly.
+	# Rate limits, Anubis' cookie and the API all key on this one value.
+	@via_cloudfront {
+		header X-Origin-Verify {$ORIGIN_SECRET}
+		header_regexp viewer CloudFront-Viewer-Address ^(.+):[0-9]+$
+	}
+	vars client_ip {remote_host}
+	vars @via_cloudfront client_ip {re.viewer.1}
+
+	# Once DNS points at CloudFront (ORIGIN_ONLY=1), requests that skip it are refused: bots that find
+	# the server's address directly would otherwise bypass the edge's firewall and cache.
+	@direct {
+		expression {env.ORIGIN_ONLY} == "1"
+		not header X-Origin-Verify {$ORIGIN_SECRET}
+	}
+	handle @direct {
+		respond "Not found" 404 {
+			close
+		}
+	}
 
 	header {
 		X-Content-Type-Options "nosniff"
@@ -49,8 +69,11 @@
 	@probes {
 		path /.env* /.git* /.svn* /.hg* /.DS_Store *.php /wp-* /wp/* /xmlrpc* /phpmyadmin* /server-status* /cgi-bin/* /.aws/* /.ssh/* *.sql *.bak /config.json /actuator*
 	}
-	respond @probes 404 {
-		close
+	# (inside handle: a bare respond runs after the handle blocks below, so it never fired)
+	handle @probes {
+		respond 404 {
+			close
+		}
 	}
 
 	# Photos of ads: files with random names, written once and never changed, so they may be cached for
@@ -63,7 +86,9 @@
 	}
 
 	handle /v1/* {
-		reverse_proxy api:8000
+		reverse_proxy api:8000 {
+			header_up X-Forwarded-For {vars.client_ip}
+		}
 	}
 
 	# What must work without a browser goes straight to Next: robots.txt, sitemaps, the app manifest and
@@ -90,10 +115,14 @@
 		path_regexp \.(?:js|css|map|json|webmanifest|txt|xml|webp|png|jpe?g|gif|svg|ico|woff2?)$
 	}
 	handle @app_files {
-		reverse_proxy web:3000
+		reverse_proxy web:3000 {
+			header_up X-Forwarded-For {vars.client_ip}
+		}
 	}
 	handle @page_files {
-		reverse_proxy web:3000
+		reverse_proxy web:3000 {
+			header_up X-Forwarded-For {vars.client_ip}
+		}
 	}
 
 	# The 2026-12-12 scraper: thousands of addresses, each asking once for a deep jobs page
@@ -120,7 +149,8 @@
 	# through by their published addresses), then the capped listener below.
 	handle {
 		reverse_proxy anubis:8923 {
-			header_up X-Real-IP {remote_host}
+			header_up X-Real-IP {vars.client_ip}
+			header_up X-Forwarded-For {vars.client_ip}
 		}
 	}
 }
