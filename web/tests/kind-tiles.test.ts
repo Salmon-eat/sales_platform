@@ -40,9 +40,12 @@ const response = (over: Partial<SearchResponse> = {}): SearchResponse =>
 function build(over: Partial<Omit<KindTilesInput, "link" | "labels">> & { ui: SectionUi; categories: CategoryNode[] }) {
   const state: ListState = over.state ?? { section: named("sec"), sector: null, profession: null, feature: null, location: null };
   const pairs: Pairs = over.pairs ?? [];
+  // every kind has an ad unless the test says otherwise: a kind without any is left out of the row
+  const everyKind = (nodes: CategoryNode[]): string[] => nodes.flatMap((c) => [c.slugs.es, ...everyKind(c.children)]);
+  const counts = Object.fromEntries(everyKind(over.categories).map((key) => [key, 1]));
+  const data = over.data ?? response();
   return buildKindTiles({
     level: "sector",
-    data: response(),
     pairs,
     state,
     link: makeLinker("es", state),
@@ -53,6 +56,7 @@ function build(over: Partial<Omit<KindTilesInput, "link" | "labels">> & { ui: Se
       facetValue: (group, value) => `${group.key}=${value}`,
     },
     ...over,
+    data: { ...data, category_counts: { ...counts, ...data.category_counts } },
   });
 }
 
@@ -102,7 +106,7 @@ test("the drivers' specialities show photos, counts and their families", () => {
     categories: [kind("p1"), kind("p2")],
     level: "profession",
     state,
-    data: response({ category_counts: { p1: 3, p2: 0 } }),
+    data: response({ category_counts: { p1: 3, p2: 1 } }),
   });
   assert.ok(model);
   assert.equal(model.withPhotos, true);
@@ -110,7 +114,7 @@ test("the drivers' specialities show photos, counts and their families", () => {
   assert.equal(all.photo, "/kinds/conductores/todos.webp");
   assert.equal(p1.photo, "/kinds/conductores/p1.webp");
   assert.equal(p2.photo, undefined);
-  assert.deepEqual([p1.count, p2.count], [3, 0]);
+  assert.deepEqual([p1.count, p2.count], [3, 1]);
   assert.deepEqual([all.on, p1.on, p2.on], [false, true, false]);
   assert.deepEqual(model.catalogue, {
     total: 2,
@@ -120,7 +124,7 @@ test("the drivers' specialities show photos, counts and their families", () => {
         title: "family:transport",
         kinds: [
           { key: "p1", choice: "kind:p1", href: p1.href, name: "P1", icon: null, photo: "/kinds/conductores/p1.webp", count: 3, on: true, inside: false },
-          { key: "p2", choice: "kind:p2", href: p2.href, name: "P2", icon: null, photo: undefined, count: 0, on: false, inside: false },
+          { key: "p2", choice: "kind:p2", href: p2.href, name: "P2", icon: null, photo: undefined, count: 1, on: false, inside: false },
         ],
       },
     ],
@@ -306,4 +310,27 @@ test("a short card is searched by its own words and its kind's; the catalogue li
   assert.deepEqual(Object.keys(index).sort(), ["a.new_build:1", "casas", "habitaciones", "individual"]);
   assert.deepEqual(index.casas, ["quick:casas", "individual"]);
   assert.deepEqual(index["a.new_build:1"], ["quick:obranueva"]);
+});
+
+test("a kind without ads is left out of the row and the catalogue, unless it is chosen", () => {
+  const model = build({
+    ui: { kindTiles: [], tileKinds: ["p1"], tilePhotos: { dir: "d", kinds: [] }, menuGroups: [{ key: "driversGeneral", kinds: ["p1", "p2", "p3"] }] },
+    categories: [kind("p1"), kind("p2"), kind("p3")],
+    level: "profession",
+    data: response({ category_counts: { p1: 3, p2: 0, p3: 0 } }),
+    state: { section: named("sec"), sector: named("transport"), profession: named("p3"), feature: null, location: null },
+  });
+  // p2 has no ads; p3 has none either but is the one chosen
+  assert.deepEqual(model?.tiles.map((t) => t.key), ["all", "p1", "p3"]);
+  assert.deepEqual(model?.catalogue?.groups.flatMap((g) => g.kinds.map((k) => k.key)), ["p1", "p3"]);
+  assert.equal(model?.catalogue?.total, 2);
+});
+
+test("a filter tile with no ads is left out too", () => {
+  const model = build({
+    ui: { kindTiles: [{ choice: ["a.extra", "1"], icon: "star" }, { choice: ["a.extra", "2"], icon: "star" }] },
+    categories: [kind("a")],
+    data: response({ facets: [facet("a.extra", [["1", 4], ["2", 0]])] }),
+  });
+  assert.deepEqual(model?.tiles.map((t) => t.key), ["all", "a", "a.extra:1"]);
 });

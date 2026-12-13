@@ -5,7 +5,7 @@ import { type Linker, type ListState, makeFacetLinks } from "@/lib/list-url";
 import type { DirectionKey } from "@/lib/message-keys";
 import { get, type Pairs, setParam } from "@/lib/search-url";
 import type { Direction, Directions, SectionUi } from "@/lib/sections";
-import { categoryKey } from "@/lib/taxonomy";
+import { categoryKey, offersKind } from "@/lib/taxonomy";
 import type { CategoryNode, FacetGroup, SearchResponse } from "@/lib/types";
 
 /** One of the big cards: a direction of the catalogue, open (its row shown under it) or not. */
@@ -71,7 +71,7 @@ export function buildDirections({ ui, categories, data, pairs, state, link, labe
   const places = kindPlaces(categories, "sector");
   // the words, the place and the sort stay; the page number does not, nor the kinds chosen before
   const rest = setParam(setParam(pairs, KINDS_PARAM, null), "page", null);
-  const shown = (d: Direction) => d.kinds.filter((k) => byKey.has(k) && ((counts[k] ?? 0) > 0 || kinds.includes(k)));
+  const shown = (d: Direction) => d.kinds.filter((k) => byKey.has(k) && offersKind(counts[k], kinds.includes(k)));
   const scope = (keys: string[]) => {
     const alone = keys.length === 1 ? places.get(keys[0])?.alone : undefined;
     if (alone) return link(alone, rest);
@@ -110,7 +110,7 @@ export function buildDirections({ ui, categories, data, pairs, state, link, labe
     const attribute = open.filter.replace(/^a\./, "");
     tiles = (group?.values ?? []).flatMap((v): Tile[] => {
       const on = facets.active(group!.key, v.value, group!.type);
-      if (v.count === 0 && !on) return [];
+      if (!offersKind(v.count, on)) return [];
       const label = labels.facetValue(group!, v.value, v.label);
       searchIndex[`${group!.key}:${v.value}`] = foldWords([label]);
       return [

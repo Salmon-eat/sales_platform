@@ -1,6 +1,7 @@
 import type { FormField, HeadSelect } from "@/lib/sections";
 import { splitRange } from "@/lib/range-value";
 import { get, type Pairs } from "@/lib/search-url";
+import { categoryKey, offersKind } from "@/lib/taxonomy";
 import type { AttributeDef, CategoryNode, LocationRef, SearchResponse } from "@/lib/types";
 
 import type { FormFieldView } from "./HeadForm";
@@ -24,7 +25,11 @@ export function headSelects(
 ): SearchSelect[] {
   return selects.flatMap((select): SearchSelect[] => {
     if (select.param === "category") {
-      const options = categories.map((c) => ({ value: c.slug, label: c.name }));
+      // a kind without ads is not offered (lib/taxonomy offersKind), the chosen one always
+      const counts = data.category_counts ?? {};
+      const options = categories
+        .filter((c) => offersKind(counts[categoryKey(c)], c.slug === sectorSlug))
+        .map((c) => ({ value: c.slug, label: c.name }));
       return [{ type: "choice", param: "category", label: words.kind, icon: select.icon, anyLabel: words.anyKind, options, value: sectorSlug }];
     }
     if (select.param === "price") {
