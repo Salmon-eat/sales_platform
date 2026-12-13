@@ -21,7 +21,14 @@ export const routing = defineRouting({
   // uk while developing, es in production (see .env.example).
   defaultLocale: isLocale(envDefault) ? envDefault : X_DEFAULT_LOCALE,
   localePrefix: { mode: "always", prefixes: { uk: "/ua" } },
+  // The language comes from the URL alone. No cookie on page responses: a Set-Cookie would make every
+  // public page uncacheable for a CDN. The language menu stores the visitor's choice itself (NEXT_LOCALE),
+  // and the proxy reads it for "/".
+  localeCookie: false,
 });
+
+/** The language the visitor picked in the language menu; the proxy sends "/" there. */
+export const LOCALE_COOKIE = "NEXT_LOCALE";
 
 export const LOCALE_LABELS: Record<Locale, string> = { es: "ES", en: "EN", pt: "PT", fr: "FR", de: "DE", uk: "UA", ru: "RU" };
 

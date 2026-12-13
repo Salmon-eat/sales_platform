@@ -91,9 +91,10 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 
 export default async function ResolvedPage(props: Props) {
+  // the language comes from the URL, set before anything translates (never from a cookie or header)
+  setRequestLocale(asLocale((await props.params).locale));
   const target = await resolve(props);
   const { locale } = target;
-  setRequestLocale(locale);
 
   if (target.kind === "api") {
     const { resolved } = target;

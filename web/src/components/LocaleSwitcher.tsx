@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { ChevronDown } from "lucide-react";
 import { type MouseEvent, useEffect, useRef, useState } from "react";
 
-import { LOCALE_LABELS, LOCALE_NAMES, LOCALES, type Locale, asLocale, localeFromPrefix } from "@/i18n/routing";
+import { LOCALE_COOKIE, LOCALE_LABELS, LOCALE_NAMES, LOCALES, type Locale, asLocale, localeFromPrefix } from "@/i18n/routing";
 import { localizedPath, resolveSegments } from "@/lib/routes";
 import { LOCALE_PATH_META } from "@/lib/seo";
 import { usePendingRouter } from "@/lib/use-pending-router";
@@ -109,7 +109,7 @@ export function LocaleSwitcher() {
 
   function onClick(event: MouseEvent<HTMLAnchorElement>, locale: Locale) {
     setOpen(false);
-    document.cookie = `NEXT_LOCALE=${locale}; path=/; max-age=31536000; samesite=lax`;
+    document.cookie = `${LOCALE_COOKIE}=${locale}; path=/; max-age=31536000; samesite=lax`;
     if (resolved || event.metaKey || event.ctrlKey || event.shiftKey) return;
     const alternate = alternateFromHead(locale);
     if (!alternate) return;

@@ -1,12 +1,11 @@
 import { type NextRequest, NextResponse } from "next/server";
 import createMiddleware from "next-intl/middleware";
 
-import { isLocale, type Locale, localePrefix, routing, X_DEFAULT_LOCALE } from "@/i18n/routing";
+import { isLocale, type Locale, LOCALE_COOKIE, localePrefix, routing, X_DEFAULT_LOCALE } from "@/i18n/routing";
 import { AUTH_COOKIE } from "@/lib/auth-constants";
 
 const intl = createMiddleware(routing);
 
-const LOCALE_COOKIE = "NEXT_LOCALE";
 const BOT_RE = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|lighthouse/i;
 
 /** The first of the browser's languages (by their q weight) that the site has, e.g. "uk-UA" -> "uk". */
