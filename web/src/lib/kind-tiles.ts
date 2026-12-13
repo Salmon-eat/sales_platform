@@ -116,10 +116,9 @@ export function buildKindTiles({ ui, categories, level, data, pairs, state, link
   // several kinds can be chosen at once; a second click lets one go (lib/kind-choice)
   const places = kindPlaces(categories, level);
   const none = level === "sector" ? { sector: null } : { profession: null };
-  // the path's most exact kind: single rooms, not all rooms; a speciality chosen under a kind of the row
-  // (not a tile of its own) narrows that kind, it is no tile choice
+  // a speciality chosen under a kind of the row (not a tile of its own) narrows that kind, it is no tile choice
   const profession = state.profession && places.has(state.profession.key) ? state.profession.key : null;
-  const chosen = chosenKinds([profession ?? (level === "sector" ? state.sector?.key : null)], pairs);
+  const chosen = chosenKinds(level === "sector" ? [state.sector?.key, profession] : [profession], pairs, places);
   const kindLinks = makeKindLinks({ link, pairs, chosen, places, none });
   const kindHref = ({ node }: Kind) => kindLinks.href(categoryKey(node));
   const kindOn = ({ node }: Kind) => kindLinks.on(categoryKey(node));

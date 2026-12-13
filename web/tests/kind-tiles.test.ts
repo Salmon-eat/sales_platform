@@ -280,3 +280,13 @@ test("the kinds beside the results: the chips name those chosen together, a clic
   assert.equal(kinds.href("cars"), "/es/sec-loc/bikes-loc");
   assert.equal(kinds.href("vans"), "/es/sec-loc?kinds=bikes,cars,vans");
 });
+
+test("a kind whose own kinds are ticked only holds them: rooms with single and shared rooms is no choice", () => {
+  const ui: SectionUi = { kindTiles: [] };
+  const rooms = kind("rooms", { children: [kind("single"), kind("shared")] });
+  const state: ListState = { section: named("sec"), sector: named("rooms"), profession: null, feature: null, location: null };
+  const model = build({ ui, categories: [rooms, kind("flats")], state, pairs: [["kinds", "shared,single"]] });
+  const tile = (key: string) => model!.tiles.find((t) => t.key === key)!;
+  assert.equal(tile("rooms").on, false);
+  assert.equal(tile("flats").href, "/es/sec-loc?kinds=flats,shared,single");
+});

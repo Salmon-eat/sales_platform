@@ -169,8 +169,8 @@ export async function ListPage({
     const moved = ["housing", "category", "location", ...(get(current, "category") ? [KINDS_PARAM] : [])];
     permanentRedirect(withQuery(prefixed(locale, target), canonical.filter(([k]) => !moved.includes(k))));
   }
-  // (not while kinds are chosen together: the path takes one kind, the others would be lost)
-  if (data.understood?.complete && !state.sector && !state.location && !get(canonical, KINDS_PARAM)) {
+  // a kind is not moved into the path while kinds are chosen together (the others would be lost); a town is
+  if (data.understood?.complete && !state.sector && !state.location && !(data.understood.category && get(canonical, KINDS_PARAM))) {
     const segments = [state.section.slug, data.understood.category?.slug, data.understood.location?.slug].filter(Boolean);
     redirect(withQuery(prefixed(locale, segments.join("/")), setParam(canonical, "q", null)));
   }
@@ -238,7 +238,9 @@ export async function ListPage({
     const section = taxonomy.sections.find((s) => s.key === state.section.key);
     const tAll = await getTranslations();
     // the form's own fields: on a search they are taken from the form; every other filter is kept
-    const formParams = new Set<string>([...fields.map((f) => (f.look === "place" ? "location" : f.param)), KINDS_PARAM]);
+    // several kinds chosen together: the form searches the section and keeps them; else its one category
+    const several = Boolean(get(canonical, KINDS_PARAM));
+    const formParams = new Set<string>([...fields.map((f) => (f.look === "place" ? "location" : f.param)), ...(several ? [] : [KINDS_PARAM])]);
     headSearch = target && (
       <HeadForm
         // the filters live in the query: a new query ("clear filters") starts the form afresh
@@ -250,7 +252,7 @@ export async function ListPage({
           words: { price: t("price"), place: t("panelWhere"), placeHint: t("placeHint"), from: t("rangeFrom"), upTo: t("rangeTo") },
           label: (key) => tAll(key as "search.price"),
         })}
-        action={prefixed(locale, `${state.section.slug}/${target.slug}`)}
+        action={prefixed(locale, several ? state.section.slug : `${state.section.slug}/${target.slug}`)}
         keep={canonical.filter(([k]) => k !== "page" && !formParams.has(k))}
         clearHref={clearAllHref(link, clearKeepsCategory(state.section.key, categoryPage))}
         placeScope={{ section: state.section.key, category: target.slug }}

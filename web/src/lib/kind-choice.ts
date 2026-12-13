@@ -12,10 +12,12 @@ export const KINDS_PARAM = "kinds";
 export type KindPlace = { alone: ListPatch; parent: string | null };
 type NamedPlace = KindPlace & { name: string };
 
-/** The kinds chosen now: those in the path, and those in the query. */
-export function chosenKinds(inPath: (string | null | undefined)[], pairs: Pairs): string[] {
+/** The kinds chosen now: those in the path and those in the query, the most exact winning: a kind whose
+ * own kinds are chosen (rooms, with single and shared rooms ticked) only holds them, it is no choice. */
+export function chosenKinds(inPath: (string | null | undefined)[], pairs: Pairs, places: Map<string, KindPlace>): string[] {
   const listed = get(pairs, KINDS_PARAM)?.split(",").filter(Boolean) ?? [];
-  return [...new Set([...inPath.filter((k): k is string => Boolean(k)), ...listed])];
+  const all = [...new Set([...inPath.filter((k): k is string => Boolean(k)), ...listed])];
+  return all.filter((k) => !all.some((other) => places.get(other)?.parent === k));
 }
 
 /** The kinds after one click: on goes off (with the kinds inside it), off goes on; a kind inside a chosen
@@ -71,11 +73,11 @@ export function listedKindLinks(categories: CategoryNode[], state: ListState, li
   const sector = state.sector && categories.find((c) => categoryKey(c) === state.sector?.key);
   // every kind the search may list, a retired one with older ads too
   const places = sector ? kindPlaces(sector.children ?? [], "profession") : kindPlaces(categories, "sector");
-  const chosen = chosenKinds([state.profession?.key], pairs);
+  const chosen = chosenKinds([state.profession?.key], pairs, places);
   const links = makeKindLinks({ link, pairs, chosen, places, none: state.sector ? { profession: null } : { sector: null } });
   return {
     /** the kinds chosen together in the query, with their names */
-    listed: chosenKinds([], pairs).flatMap((key) => {
+    listed: chosenKinds([], pairs, places).flatMap((key) => {
       const place = places.get(key);
       return place ? [{ key, name: place.name }] : [];
     }),

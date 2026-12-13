@@ -19,7 +19,14 @@ async def test_several_kinds_list_the_ads_of_each(api, db, make):
     )
     db.add(scooters)
     await db.flush()
-    elsewhere = await make.category()  # a kind of another section
+    other = Section(key="test-other-goods", slug=everywhere("test-other-goods"), name=everywhere("Other"))
+    db.add(other)
+    await db.flush()
+    elsewhere = Category(section_id=other.id, slug=everywhere("test-elsewhere"), name=everywhere("e"))
+    db.add(elsewhere)
+    await db.flush()
+    stray = await make.listing(None)  # an ad of the other section's kind: never in this list
+    stray.category_id, stray.section_id = elsewhere.id, other.id
     ads = {}
     for category in (cars, bikes, scooters, vans):
         ad = await make.listing(None)
@@ -34,6 +41,7 @@ async def test_several_kinds_list_the_ads_of_each(api, db, make):
     assert {item["id"] for item in page["items"]} == {ads[c].id for c in (cars.id, bikes.id, scooters.id)}
     assert ("kinds=" + ",".join(sorted([cars_key, "test-bikes"]))) in page["canonical_query"]
     assert {c["key"] for c in page["categories"] if c["selected"]} == {cars_key, "test-bikes"}
+    assert "test-elsewhere" not in page["canonical_query"]
     # the counts of the kinds not chosen stay, so their tiles keep their numbers
     assert page["category_counts"]["test-vans"] == 1
 
