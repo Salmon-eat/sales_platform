@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, useState } from "react";
 
 import { writeToSeller } from "@/app/[locale]/chat-actions";
+import { useMe } from "@/components/MeProvider";
 import { asLocale } from "@/i18n/routing";
 import { track } from "@/lib/analytics";
 import type { ContactWay, SellerContact as Contact } from "@/lib/types";
@@ -18,7 +19,6 @@ type Props = {
   ways: ContactWay[];
   /** the site's contact page, for an ad the team posted without contacts of its own */
   agencyHref: string;
-  signedIn: boolean;
   /** where to send a guest who wants to write to the seller */
   loginHref: string;
   chatsHref: string;
@@ -28,7 +28,9 @@ type Props = {
  * How a buyer reaches the seller: the number is not in the page, it is asked for on a press, and the
  * message goes through the site so neither side has to give out an address to start talking.
  */
-export function SellerContact({ listingId, ways, agencyHref, signedIn, loginHref, chatsHref }: Props) {
+export function SellerContact({ listingId, ways, agencyHref, loginHref, chatsHref }: Props) {
+  // the server draws the guest version; the browser opens the message form for a signed-in visitor
+  const signedIn = useMe().account !== null;
   const t = useTranslations("seller");
   const locale = asLocale(useLocale());
   const [contact, setContact] = useState<Contact | null>(null);

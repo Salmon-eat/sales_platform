@@ -16,8 +16,6 @@ import { SellerContact } from "@/components/listing/SellerContact";
 import { AppliedNotice } from "@/components/saved/AppliedNotice";
 import { FavoriteButton } from "@/components/saved/FavoriteButton";
 import { asLocale, type Locale, LOCALE_LABELS } from "@/i18n/routing";
-import { getResume } from "@/app/[locale]/resume-actions";
-import { getAccount } from "@/lib/account";
 import { ApiError, getListingDetail } from "@/lib/api";
 import { getApplicationOptions } from "@/lib/application-options";
 import { listingJsonLd } from "@/lib/listing-jsonld";
@@ -83,9 +81,6 @@ export async function ListingPage({ locale, resolved }: { locale: Locale; resolv
   const reachable = applies || listing.contact_ways.length > 0;
   const seller = sellerKind(listing);
   const jobs = isJobsSection(listing.section_key);
-  const account = await getAccount();
-  // for a vacancy: the CV in the account, so answering is one press
-  const resume = applies && account ? await getResume(locale) : null;
   const where = place(listing, t("spainWide"));
   const salary = salaryText(listing, locale, tl);
   // outside jobs the number people look for is the price, not a salary
@@ -262,7 +257,6 @@ export async function ListingPage({ locale, resolved }: { locale: Locale; resolv
                 listingId={listing.id}
                 ways={listing.contact_ways}
                 agencyHref={localizedPath(locale, { type: "static", key: "contact" })}
-                signedIn={Boolean(account)}
                 loginHref={loginPath(locale, prefixed(locale, listing.path))}
                 chatsHref={`${localizedPath(locale, { type: "static", key: "account" })}?tab=chats`}
               />
@@ -272,15 +266,8 @@ export async function ListingPage({ locale, resolved }: { locale: Locale; resolv
             <>
               <AppliedNotice id={listing.id} />
               <TrackListingView listingId={listing.id} />
-              {/* a CV already in the account: one press instead of the whole form */}
-              {resume && (
-                <QuickApply
-                  listingId={listing.id}
-                  title={resume.title}
-                  hasFile={Boolean(resume.file_name)}
-                  accountHref={localizedPath(locale, { type: "static", key: "account" })}
-                />
-              )}
+              {/* a CV already in the account: one press instead of the whole form (loaded in the browser) */}
+              <QuickApply listingId={listing.id} accountHref={localizedPath(locale, { type: "static", key: "account" })} />
               <ApplicationForm
                 sectors={options.sectors}
                 cities={options.cities}

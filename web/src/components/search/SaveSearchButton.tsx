@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { saveSearch } from "@/app/[locale]/search-actions";
+import { useMe } from "@/components/MeProvider";
 import { asLocale } from "@/i18n/routing";
 
 type Props = {
@@ -14,7 +15,6 @@ type Props = {
   categorySlug?: string | null;
   locationSlug?: string | null;
   params?: Record<string, string>;
-  signedIn: boolean;
   loginHref: string;
 };
 
@@ -25,9 +25,10 @@ export function SaveSearchButton({
   categorySlug,
   locationSlug,
   params,
-  signedIn,
   loginHref,
 }: Props) {
+  // the server draws the guest link; the browser swaps in the button for a signed-in visitor
+  const signedIn = useMe().account !== null;
   const t = useTranslations("savedSearch");
   const locale = asLocale(useLocale());
   const [busy, setBusy] = useState(false);

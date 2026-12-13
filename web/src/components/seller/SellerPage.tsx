@@ -4,9 +4,8 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
 import { AdCard } from "@/components/home/AdCard";
-import { ReviewForm } from "@/components/seller/ReviewForm";
+import { SellerReview } from "@/components/seller/SellerReview";
 import type { Locale } from "@/i18n/routing";
-import { getAccount } from "@/lib/account";
 import { ApiError, REVIEWS_TAG, apiFetch } from "@/lib/api";
 import type { ListingCard, SellerPageData } from "@/lib/types";
 
@@ -42,9 +41,7 @@ function Stars({ rating }: { rating: number }) {
 export async function SellerPage({ locale, id }: { locale: Locale; id: number }) {
   const t = await getTranslations("seller");
   const seller = await load(id, locale);
-  const account = await getAccount();
   const date = new Intl.DateTimeFormat(locale, { year: "numeric", month: "long", timeZone: "Europe/Madrid" });
-  const mine = account?.id === seller.id;
 
   return (
     <div className="container static-page">
@@ -109,8 +106,7 @@ export async function SellerPage({ locale, id }: { locale: Locale; id: number })
           </ul>
         )}
 
-        {account && !mine && <ReviewForm sellerId={seller.id} />}
-        {!account && <p className="muted small">{t("signInToReview")}</p>}
+        <SellerReview sellerId={seller.id} />
       </section>
     </div>
   );

@@ -9,7 +9,6 @@ import { TrackSearch } from "@/components/Analytics";
 import { AdCard } from "@/components/home/AdCard";
 import { AdSearch } from "@/components/home/AdSearch";
 import { SaveSearchButton } from "@/components/search/SaveSearchButton";
-import { getAccount } from "@/lib/account";
 import { companyPath } from "@/lib/routes";
 import type { CompanyCard } from "@/lib/types";
 import type { Locale } from "@/i18n/routing";
@@ -64,7 +63,6 @@ export async function SearchAll({
   const t = await getTranslations("search");
   const tc = await getTranslations("companies");
   const th = await getTranslations("home");
-  const account = await getAccount();
   const params = apiParams(searchParams);
   const q = one(searchParams.q);
   const [home, data, firms] = await Promise.all([
@@ -151,7 +149,6 @@ export async function SearchAll({
               <SaveSearchButton
                 title={q}
                 params={Object.fromEntries(params)}
-                signedIn={Boolean(account)}
                 loginHref={localizedPath(locale, { type: "static", key: "login" })}
               />
             )}

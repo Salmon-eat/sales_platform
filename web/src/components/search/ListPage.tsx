@@ -14,7 +14,6 @@ import type { Locale } from "@/i18n/routing";
 import { SaveSearchButton } from "@/components/search/SaveSearchButton";
 import { KindTiles } from "@/components/search/KindTiles";
 import { SectionBanner } from "@/components/search/SectionBanner";
-import { getAccount } from "@/lib/account";
 import { ApiError, getTaxonomy, isBusy, orFallback, resolvePath, searchListings } from "@/lib/api";
 import { getApplicationOptions } from "@/lib/application-options";
 import { clearAllHref, FEATURE_SLUGS, type Linker, type ListState, listPath, makeLinker, pathFilters } from "@/lib/list-url";
@@ -125,9 +124,8 @@ export async function ListPage({
   searchParams: RawSearchParams;
 }) {
   // independent: asked at once, not one after another
-  const [t, account, loaded] = await Promise.all([
+  const [t, loaded] = await Promise.all([
     getTranslations("search"),
-    getAccount(),
     load(locale, resolved, searchParams).catch((error: unknown) => {
       if (isBusy(error)) return null;
       throw error;
@@ -363,7 +361,6 @@ export async function ListPage({
               categorySlug={state.profession?.slug ?? state.sector?.slug ?? null}
               locationSlug={state.location}
               params={Object.fromEntries(canonical)}
-              signedIn={Boolean(account)}
               loginHref={loginPath(locale, link({}, canonical))}
             />
           </>

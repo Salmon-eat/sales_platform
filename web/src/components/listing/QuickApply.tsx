@@ -6,21 +6,21 @@ import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { applyWithResume } from "@/app/[locale]/resume-actions";
+import { useMeResume } from "@/components/MeProvider";
 import { asLocale } from "@/i18n/routing";
 import { markApplied } from "@/lib/saved";
 
 type Props = {
   listingId: number;
-  /** the candidate's headline, so they see what they are sending */
-  title: string;
-  hasFile: boolean;
   accountHref: string;
 };
 
-/** "Apply": one press for somebody whose CV is already in their account. */
-export function QuickApply({ listingId, title, hasFile, accountHref }: Props) {
+/** "Apply": one press for somebody whose CV is already in their account. Nothing for a guest or
+ * without a CV; the CV is loaded in the browser, so the page's HTML is the same for everybody. */
+export function QuickApply({ listingId, accountHref }: Props) {
   const t = useTranslations("resume");
   const locale = asLocale(useLocale());
+  const resume = useMeResume(locale);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState<"sent" | "duplicate" | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -39,6 +39,8 @@ export function QuickApply({ listingId, title, hasFile, accountHref }: Props) {
     }
   }
 
+  if (!resume) return null;
+
   if (done) {
     return (
       <div className="quick-apply quick-apply--done">
@@ -54,8 +56,8 @@ export function QuickApply({ listingId, title, hasFile, accountHref }: Props) {
   return (
     <div className="quick-apply">
       <p className="quick-apply__who">
-        <FileText size={15} aria-hidden /> {title}
-        {hasFile && <span className="badge">{t("withFile")}</span>}
+        <FileText size={15} aria-hidden /> {resume.title}
+        {resume.hasFile && <span className="badge">{t("withFile")}</span>}
       </p>
       <label className="field">
         <span>{t("comment")}</span>
