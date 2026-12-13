@@ -38131,6 +38131,694 @@
               ]
             },
             {
+              "key": "compat_brand",
+              "type": "enum",
+              "facet_order": 35,
+              "label": {
+                "es": "Marca compatible",
+                "en": "Fits make",
+                "pt": "Marca compatível",
+                "fr": "Marque compatible",
+                "de": "Passend für Marke",
+                "uk": "Сумісна марка",
+                "ru": "Совместимая марка"
+              },
+              "options": [
+                {
+                  "value": "seat",
+                  "label": {
+                    "es": "Seat",
+                    "en": "Seat",
+                    "pt": "Seat",
+                    "fr": "Seat",
+                    "de": "Seat",
+                    "uk": "Seat",
+                    "ru": "Seat"
+                  }
+                },
+                {
+                  "value": "volkswagen",
+                  "label": {
+                    "es": "Volkswagen",
+                    "en": "Volkswagen",
+                    "pt": "Volkswagen",
+                    "fr": "Volkswagen",
+                    "de": "Volkswagen",
+                    "uk": "Volkswagen",
+                    "ru": "Volkswagen"
+                  }
+                },
+                {
+                  "value": "renault",
+                  "label": {
+                    "es": "Renault",
+                    "en": "Renault",
+                    "pt": "Renault",
+                    "fr": "Renault",
+                    "de": "Renault",
+                    "uk": "Renault",
+                    "ru": "Renault"
+                  }
+                },
+                {
+                  "value": "peugeot",
+                  "label": {
+                    "es": "Peugeot",
+                    "en": "Peugeot",
+                    "pt": "Peugeot",
+                    "fr": "Peugeot",
+                    "de": "Peugeot",
+                    "uk": "Peugeot",
+                    "ru": "Peugeot"
+                  }
+                },
+                {
+                  "value": "toyota",
+                  "label": {
+                    "es": "Toyota",
+                    "en": "Toyota",
+                    "pt": "Toyota",
+                    "fr": "Toyota",
+                    "de": "Toyota",
+                    "uk": "Toyota",
+                    "ru": "Toyota"
+                  }
+                },
+                {
+                  "value": "citroen",
+                  "label": {
+                    "es": "Citroën",
+                    "en": "Citroën",
+                    "pt": "Citroën",
+                    "fr": "Citroën",
+                    "de": "Citroën",
+                    "uk": "Citroën",
+                    "ru": "Citroën"
+                  }
+                },
+                {
+                  "value": "ford",
+                  "label": {
+                    "es": "Ford",
+                    "en": "Ford",
+                    "pt": "Ford",
+                    "fr": "Ford",
+                    "de": "Ford",
+                    "uk": "Ford",
+                    "ru": "Ford"
+                  }
+                },
+                {
+                  "value": "opel",
+                  "label": {
+                    "es": "Opel",
+                    "en": "Opel",
+                    "pt": "Opel",
+                    "fr": "Opel",
+                    "de": "Opel",
+                    "uk": "Opel",
+                    "ru": "Opel"
+                  }
+                },
+                {
+                  "value": "kia",
+                  "label": {
+                    "es": "Kia",
+                    "en": "Kia",
+                    "pt": "Kia",
+                    "fr": "Kia",
+                    "de": "Kia",
+                    "uk": "Kia",
+                    "ru": "Kia"
+                  }
+                },
+                {
+                  "value": "hyundai",
+                  "label": {
+                    "es": "Hyundai",
+                    "en": "Hyundai",
+                    "pt": "Hyundai",
+                    "fr": "Hyundai",
+                    "de": "Hyundai",
+                    "uk": "Hyundai",
+                    "ru": "Hyundai"
+                  }
+                },
+                {
+                  "value": "dacia",
+                  "label": {
+                    "es": "Dacia",
+                    "en": "Dacia",
+                    "pt": "Dacia",
+                    "fr": "Dacia",
+                    "de": "Dacia",
+                    "uk": "Dacia",
+                    "ru": "Dacia"
+                  }
+                },
+                {
+                  "value": "nissan",
+                  "label": {
+                    "es": "Nissan",
+                    "en": "Nissan",
+                    "pt": "Nissan",
+                    "fr": "Nissan",
+                    "de": "Nissan",
+                    "uk": "Nissan",
+                    "ru": "Nissan"
+                  }
+                },
+                {
+                  "value": "bmw",
+                  "label": {
+                    "es": "BMW",
+                    "en": "BMW",
+                    "pt": "BMW",
+                    "fr": "BMW",
+                    "de": "BMW",
+                    "uk": "BMW",
+                    "ru": "BMW"
+                  }
+                },
+                {
+                  "value": "mercedes",
+                  "label": {
+                    "es": "Mercedes-Benz",
+                    "en": "Mercedes-Benz",
+                    "pt": "Mercedes-Benz",
+                    "fr": "Mercedes-Benz",
+                    "de": "Mercedes-Benz",
+                    "uk": "Mercedes-Benz",
+                    "ru": "Mercedes-Benz"
+                  }
+                },
+                {
+                  "value": "audi",
+                  "label": {
+                    "es": "Audi",
+                    "en": "Audi",
+                    "pt": "Audi",
+                    "fr": "Audi",
+                    "de": "Audi",
+                    "uk": "Audi",
+                    "ru": "Audi"
+                  }
+                },
+                {
+                  "value": "skoda",
+                  "label": {
+                    "es": "Škoda",
+                    "en": "Škoda",
+                    "pt": "Škoda",
+                    "fr": "Škoda",
+                    "de": "Škoda",
+                    "uk": "Škoda",
+                    "ru": "Škoda"
+                  }
+                },
+                {
+                  "value": "fiat",
+                  "label": {
+                    "es": "Fiat",
+                    "en": "Fiat",
+                    "pt": "Fiat",
+                    "fr": "Fiat",
+                    "de": "Fiat",
+                    "uk": "Fiat",
+                    "ru": "Fiat"
+                  }
+                },
+                {
+                  "value": "mazda",
+                  "label": {
+                    "es": "Mazda",
+                    "en": "Mazda",
+                    "pt": "Mazda",
+                    "fr": "Mazda",
+                    "de": "Mazda",
+                    "uk": "Mazda",
+                    "ru": "Mazda"
+                  }
+                },
+                {
+                  "value": "volvo",
+                  "label": {
+                    "es": "Volvo",
+                    "en": "Volvo",
+                    "pt": "Volvo",
+                    "fr": "Volvo",
+                    "de": "Volvo",
+                    "uk": "Volvo",
+                    "ru": "Volvo"
+                  }
+                },
+                {
+                  "value": "mini",
+                  "label": {
+                    "es": "Mini",
+                    "en": "Mini",
+                    "pt": "Mini",
+                    "fr": "Mini",
+                    "de": "Mini",
+                    "uk": "Mini",
+                    "ru": "Mini"
+                  }
+                },
+                {
+                  "value": "cupra",
+                  "label": {
+                    "es": "Cupra",
+                    "en": "Cupra",
+                    "pt": "Cupra",
+                    "fr": "Cupra",
+                    "de": "Cupra",
+                    "uk": "Cupra",
+                    "ru": "Cupra"
+                  }
+                },
+                {
+                  "value": "tesla",
+                  "label": {
+                    "es": "Tesla",
+                    "en": "Tesla",
+                    "pt": "Tesla",
+                    "fr": "Tesla",
+                    "de": "Tesla",
+                    "uk": "Tesla",
+                    "ru": "Tesla"
+                  }
+                },
+                {
+                  "value": "mg",
+                  "label": {
+                    "es": "MG",
+                    "en": "MG",
+                    "pt": "MG",
+                    "fr": "MG",
+                    "de": "MG",
+                    "uk": "MG",
+                    "ru": "MG"
+                  }
+                },
+                {
+                  "value": "jeep",
+                  "label": {
+                    "es": "Jeep",
+                    "en": "Jeep",
+                    "pt": "Jeep",
+                    "fr": "Jeep",
+                    "de": "Jeep",
+                    "uk": "Jeep",
+                    "ru": "Jeep"
+                  }
+                },
+                {
+                  "value": "land_rover",
+                  "label": {
+                    "es": "Land Rover",
+                    "en": "Land Rover",
+                    "pt": "Land Rover",
+                    "fr": "Land Rover",
+                    "de": "Land Rover",
+                    "uk": "Land Rover",
+                    "ru": "Land Rover"
+                  }
+                },
+                {
+                  "value": "suzuki",
+                  "label": {
+                    "es": "Suzuki",
+                    "en": "Suzuki",
+                    "pt": "Suzuki",
+                    "fr": "Suzuki",
+                    "de": "Suzuki",
+                    "uk": "Suzuki",
+                    "ru": "Suzuki"
+                  }
+                },
+                {
+                  "value": "honda",
+                  "label": {
+                    "es": "Honda",
+                    "en": "Honda",
+                    "pt": "Honda",
+                    "fr": "Honda",
+                    "de": "Honda",
+                    "uk": "Honda",
+                    "ru": "Honda"
+                  }
+                },
+                {
+                  "value": "mitsubishi",
+                  "label": {
+                    "es": "Mitsubishi",
+                    "en": "Mitsubishi",
+                    "pt": "Mitsubishi",
+                    "fr": "Mitsubishi",
+                    "de": "Mitsubishi",
+                    "uk": "Mitsubishi",
+                    "ru": "Mitsubishi"
+                  }
+                },
+                {
+                  "value": "lexus",
+                  "label": {
+                    "es": "Lexus",
+                    "en": "Lexus",
+                    "pt": "Lexus",
+                    "fr": "Lexus",
+                    "de": "Lexus",
+                    "uk": "Lexus",
+                    "ru": "Lexus"
+                  }
+                },
+                {
+                  "value": "alfa_romeo",
+                  "label": {
+                    "es": "Alfa Romeo",
+                    "en": "Alfa Romeo",
+                    "pt": "Alfa Romeo",
+                    "fr": "Alfa Romeo",
+                    "de": "Alfa Romeo",
+                    "uk": "Alfa Romeo",
+                    "ru": "Alfa Romeo"
+                  }
+                },
+                {
+                  "value": "porsche",
+                  "label": {
+                    "es": "Porsche",
+                    "en": "Porsche",
+                    "pt": "Porsche",
+                    "fr": "Porsche",
+                    "de": "Porsche",
+                    "uk": "Porsche",
+                    "ru": "Porsche"
+                  }
+                },
+                {
+                  "value": "byd",
+                  "label": {
+                    "es": "BYD",
+                    "en": "BYD",
+                    "pt": "BYD",
+                    "fr": "BYD",
+                    "de": "BYD",
+                    "uk": "BYD",
+                    "ru": "BYD"
+                  }
+                },
+                {
+                  "value": "smart",
+                  "label": {
+                    "es": "Smart",
+                    "en": "Smart",
+                    "pt": "Smart",
+                    "fr": "Smart",
+                    "de": "Smart",
+                    "uk": "Smart",
+                    "ru": "Smart"
+                  }
+                },
+                {
+                  "value": "ds",
+                  "label": {
+                    "es": "DS",
+                    "en": "DS",
+                    "pt": "DS",
+                    "fr": "DS",
+                    "de": "DS",
+                    "uk": "DS",
+                    "ru": "DS"
+                  }
+                },
+                {
+                  "value": "subaru",
+                  "label": {
+                    "es": "Subaru",
+                    "en": "Subaru",
+                    "pt": "Subaru",
+                    "fr": "Subaru",
+                    "de": "Subaru",
+                    "uk": "Subaru",
+                    "ru": "Subaru"
+                  }
+                },
+                {
+                  "value": "jaguar",
+                  "label": {
+                    "es": "Jaguar",
+                    "en": "Jaguar",
+                    "pt": "Jaguar",
+                    "fr": "Jaguar",
+                    "de": "Jaguar",
+                    "uk": "Jaguar",
+                    "ru": "Jaguar"
+                  }
+                },
+                {
+                  "value": "otra",
+                  "label": {
+                    "es": "Otra marca",
+                    "en": "Other make",
+                    "pt": "Outra marca",
+                    "fr": "Autre marque",
+                    "de": "Andere Marke",
+                    "uk": "Інша марка",
+                    "ru": "Другая марка"
+                  }
+                },
+                {
+                  "value": "iveco",
+                  "label": {
+                    "es": "Iveco",
+                    "en": "Iveco",
+                    "pt": "Iveco",
+                    "fr": "Iveco",
+                    "de": "Iveco",
+                    "uk": "Iveco",
+                    "ru": "Iveco"
+                  }
+                },
+                {
+                  "value": "scania",
+                  "label": {
+                    "es": "Scania",
+                    "en": "Scania",
+                    "pt": "Scania",
+                    "fr": "Scania",
+                    "de": "Scania",
+                    "uk": "Scania",
+                    "ru": "Scania"
+                  }
+                },
+                {
+                  "value": "man",
+                  "label": {
+                    "es": "MAN",
+                    "en": "MAN",
+                    "pt": "MAN",
+                    "fr": "MAN",
+                    "de": "MAN",
+                    "uk": "MAN",
+                    "ru": "MAN"
+                  }
+                },
+                {
+                  "value": "daf",
+                  "label": {
+                    "es": "DAF",
+                    "en": "DAF",
+                    "pt": "DAF",
+                    "fr": "DAF",
+                    "de": "DAF",
+                    "uk": "DAF",
+                    "ru": "DAF"
+                  }
+                },
+                {
+                  "value": "ford_trucks",
+                  "label": {
+                    "es": "Ford Trucks",
+                    "en": "Ford Trucks",
+                    "pt": "Ford Trucks",
+                    "fr": "Ford Trucks",
+                    "de": "Ford Trucks",
+                    "uk": "Ford Trucks",
+                    "ru": "Ford Trucks"
+                  }
+                },
+                {
+                  "value": "fuso",
+                  "label": {
+                    "es": "Fuso",
+                    "en": "Fuso",
+                    "pt": "Fuso",
+                    "fr": "Fuso",
+                    "de": "Fuso",
+                    "uk": "Fuso",
+                    "ru": "Fuso"
+                  }
+                },
+                {
+                  "value": "isuzu",
+                  "label": {
+                    "es": "Isuzu",
+                    "en": "Isuzu",
+                    "pt": "Isuzu",
+                    "fr": "Isuzu",
+                    "de": "Isuzu",
+                    "uk": "Isuzu",
+                    "ru": "Isuzu"
+                  }
+                },
+                {
+                  "value": "yamaha",
+                  "label": {
+                    "es": "Yamaha",
+                    "en": "Yamaha",
+                    "pt": "Yamaha",
+                    "fr": "Yamaha",
+                    "de": "Yamaha",
+                    "uk": "Yamaha",
+                    "ru": "Yamaha"
+                  }
+                },
+                {
+                  "value": "kawasaki",
+                  "label": {
+                    "es": "Kawasaki",
+                    "en": "Kawasaki",
+                    "pt": "Kawasaki",
+                    "fr": "Kawasaki",
+                    "de": "Kawasaki",
+                    "uk": "Kawasaki",
+                    "ru": "Kawasaki"
+                  }
+                },
+                {
+                  "value": "ktm",
+                  "label": {
+                    "es": "KTM",
+                    "en": "KTM",
+                    "pt": "KTM",
+                    "fr": "KTM",
+                    "de": "KTM",
+                    "uk": "KTM",
+                    "ru": "KTM"
+                  }
+                },
+                {
+                  "value": "ducati",
+                  "label": {
+                    "es": "Ducati",
+                    "en": "Ducati",
+                    "pt": "Ducati",
+                    "fr": "Ducati",
+                    "de": "Ducati",
+                    "uk": "Ducati",
+                    "ru": "Ducati"
+                  }
+                },
+                {
+                  "value": "harley_davidson",
+                  "label": {
+                    "es": "Harley-Davidson",
+                    "en": "Harley-Davidson",
+                    "pt": "Harley-Davidson",
+                    "fr": "Harley-Davidson",
+                    "de": "Harley-Davidson",
+                    "uk": "Harley-Davidson",
+                    "ru": "Harley-Davidson"
+                  }
+                },
+                {
+                  "value": "triumph",
+                  "label": {
+                    "es": "Triumph",
+                    "en": "Triumph",
+                    "pt": "Triumph",
+                    "fr": "Triumph",
+                    "de": "Triumph",
+                    "uk": "Triumph",
+                    "ru": "Triumph"
+                  }
+                },
+                {
+                  "value": "piaggio",
+                  "label": {
+                    "es": "Piaggio",
+                    "en": "Piaggio",
+                    "pt": "Piaggio",
+                    "fr": "Piaggio",
+                    "de": "Piaggio",
+                    "uk": "Piaggio",
+                    "ru": "Piaggio"
+                  }
+                },
+                {
+                  "value": "vespa",
+                  "label": {
+                    "es": "Vespa",
+                    "en": "Vespa",
+                    "pt": "Vespa",
+                    "fr": "Vespa",
+                    "de": "Vespa",
+                    "uk": "Vespa",
+                    "ru": "Vespa"
+                  }
+                },
+                {
+                  "value": "kymco",
+                  "label": {
+                    "es": "Kymco",
+                    "en": "Kymco",
+                    "pt": "Kymco",
+                    "fr": "Kymco",
+                    "de": "Kymco",
+                    "uk": "Kymco",
+                    "ru": "Kymco"
+                  }
+                },
+                {
+                  "value": "sym",
+                  "label": {
+                    "es": "SYM",
+                    "en": "SYM",
+                    "pt": "SYM",
+                    "fr": "SYM",
+                    "de": "SYM",
+                    "uk": "SYM",
+                    "ru": "SYM"
+                  }
+                },
+                {
+                  "value": "aprilia",
+                  "label": {
+                    "es": "Aprilia",
+                    "en": "Aprilia",
+                    "pt": "Aprilia",
+                    "fr": "Aprilia",
+                    "de": "Aprilia",
+                    "uk": "Aprilia",
+                    "ru": "Aprilia"
+                  }
+                },
+                {
+                  "value": "royal_enfield",
+                  "label": {
+                    "es": "Royal Enfield",
+                    "en": "Royal Enfield",
+                    "pt": "Royal Enfield",
+                    "fr": "Royal Enfield",
+                    "de": "Royal Enfield",
+                    "uk": "Royal Enfield",
+                    "ru": "Royal Enfield"
+                  }
+                }
+              ]
+            },
+            {
               "key": "in_stock",
               "type": "enum",
               "facet_order": 40,

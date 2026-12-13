@@ -579,6 +579,8 @@ export const SECTION_UI: Record<string, SectionUi> = {
       // a part's own condition (new OEM, compatible, used, rebuilt, from a breaker's yard): the spec asks it
       // of every part, so it stands out instead of waiting among the technical details
       { key: "a.part_condition", icon: "sparkles" },
+      // which make a part fits: the spec's compatibility, the make first (model stays free text for now)
+      { key: "a.compat_brand", icon: "car", look: "select" },
       {
         key: "warranty",
         icon: "shield-check",
