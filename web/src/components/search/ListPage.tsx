@@ -246,7 +246,8 @@ export async function ListPage({
         // the filters live in the query: a new query ("clear filters") starts the form afresh
         key={withQueryString(path, canonical)}
         fields={headFormFields(fields, {
-          attributes: [...(section?.attributes ?? []), ...(target.attributes ?? [])],
+          // the section's page filters by the section's fields only: a car make would be dropped there
+          attributes: [...(section?.attributes ?? []), ...(several ? [] : (target.attributes ?? []))],
           pairs: canonical,
           place: resolved.location,
           words: { price: t("price"), place: t("panelWhere"), placeHint: t("placeHint"), from: t("rangeFrom"), upTo: t("rangeTo") },
