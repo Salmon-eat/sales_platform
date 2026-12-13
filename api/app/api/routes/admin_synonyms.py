@@ -8,12 +8,13 @@ is worse than a missing one.
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, Query
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 
 from app.api.deps import AdminLang, RedisDep, SessionDep, require_staff
 from app.models import Category, Section, SynonymProposal, User
 from app.models.i18n import tr
+from app.models.search import SOURCE_OFFLINE, SOURCE_SEARCH
 from app.services import synonyms, wikidata
 from app.services.cache import bump_cache_version
 
@@ -30,25 +31,44 @@ class DecideIn(BaseModel):
     words: dict[str, list[str]] | None = None
 
 
+# one admin page of proposals; a batch decision never takes more than that
+PAGE = 200
+
+
+class DecideManyIn(BaseModel):
+    action: Literal["add", "ignore"]
+    # each to the category it names; rows already decided are left as they are
+    ids: list[int] = Field(min_length=1, max_length=PAGE)
+
+
 @router.get("/proposals")
 async def proposals(
     session: SessionDep,
     user: Staff,
     lang: AdminLang,
     status: Annotated[Literal["new", "added", "ignored"], Query()] = "new",
-    limit: Annotated[int, Query(ge=1, le=200)] = 100,
-) -> list[dict]:
-    rows = (
-        await session.execute(
-            select(SynonymProposal, Category, Section)
-            .outerjoin(Category, Category.id == SynonymProposal.category_id)
-            .outerjoin(Section, Section.id == Category.section_id)
-            .where(SynonymProposal.status == status)
-            .order_by(SynonymProposal.opened.desc(), SynonymProposal.searches.desc())
-            .limit(limit)
-        )
-    ).all()
-    return [
+    source: Annotated[Literal["search", "offline"] | None, Query()] = None,
+    limit: Annotated[int, Query(ge=1, le=PAGE)] = 100,
+    offset: Annotated[int, Query(ge=0)] = 0,
+) -> dict[str, Any]:
+    where = [SynonymProposal.status == status]
+    if source is not None:
+        where.append(SynonymProposal.source == source)
+    stmt = (
+        select(SynonymProposal, Category, Section)
+        .outerjoin(Category, Category.id == SynonymProposal.category_id)
+        .outerjoin(Section, Section.id == Category.section_id)
+        .where(*where)
+    )
+    # visitors' words: the best evidence first; a batch: grouped by category, as it was written
+    order = (
+        (Section.sort, Category.sort, Category.id, SynonymProposal.lang, SynonymProposal.id)
+        if source == SOURCE_OFFLINE
+        else (SynonymProposal.opened.desc(), SynonymProposal.searches.desc(), SynonymProposal.id)
+    )
+    rows = (await session.execute(stmt.order_by(*order).limit(limit).offset(offset))).all()
+    total = await session.scalar(select(func.count()).select_from(SynonymProposal).where(*where))
+    items = [
         {
             "id": p.id,
             "word": p.word,
@@ -56,26 +76,45 @@ async def proposals(
             "searches": p.searches,
             "opened": p.opened,
             "status": p.status,
+            "source": p.source,
+            "batch": p.batch,
             "category_id": p.category_id,
             "category": tr(c.name, lang) if c else None,
             "section": tr(s.name, lang) if s else None,
         }
         for p, c, s in rows
     ]
+    return {"items": items, "total": total or 0}
 
 
 @router.get("/count")
 async def count(session: SessionDep, user: Staff) -> dict[str, int]:
-    waiting = await session.scalar(
-        select(func.count()).select_from(SynonymProposal).where(SynonymProposal.status == "new")
+    rows = await session.execute(
+        select(SynonymProposal.source, func.count())
+        .where(SynonymProposal.status == "new")
+        .group_by(SynonymProposal.source)
     )
-    return {"waiting": waiting or 0}
+    by_source = dict(rows.all())
+    return {
+        "waiting": sum(by_source.values()),
+        SOURCE_SEARCH: by_source.get(SOURCE_SEARCH, 0),
+        SOURCE_OFFLINE: by_source.get(SOURCE_OFFLINE, 0),
+    }
+
+
+@router.post("/decide")
+async def decide_many(
+    body: DecideManyIn, session: SessionDep, redis: RedisDep, user: Staff
+) -> dict[str, int]:
+    decided = await synonyms.decide_many(session, body.ids, accept=body.action == "add", user_id=user.id)
+    if decided and body.action == "add":
+        # the ads of those categories now match the new words
+        await bump_cache_version(redis, taxonomy=True)
+    return {"decided": decided}
 
 
 @router.post("/proposals/{proposal_id}", status_code=204)
-async def decide(
-    proposal_id: int, body: DecideIn, session: SessionDep, redis: RedisDep, user: Staff
-) -> None:
+async def decide(proposal_id: int, body: DecideIn, session: SessionDep, redis: RedisDep, user: Staff) -> None:
     await synonyms.decide(
         session,
         proposal_id,

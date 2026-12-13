@@ -2,6 +2,7 @@
 
 python -m app.cli create-staff --email admin@example.com [--role manager]
 python -m app.cli seed-taxonomy
+python -m app.cli import-synonym-proposals
 python -m app.cli import-locations [--download]
 python -m app.cli import-postal-codes [--download]
 python -m app.cli drop-sections articulos negocios [--yes]
@@ -28,11 +29,13 @@ from app.importers.loadtest_data import (
 )
 from app.importers.locations import import_locations
 from app.importers.postal_codes import import_postal_codes
+from app.importers.synonym_proposals import import_batches, read_batches
 from app.importers.taxonomy import seed_taxonomy
 from app.importers.top_demo import seed_demo_top
 from app.models import User, UserRole
 from app.models.i18n import LANGS
 from app.search.spelling import refresh as refresh_search_words
+from app.search.understanding import get_dictionary
 from app.seo.counts import recount_seo_pages
 from app.services.cache import bump_cache_version
 from app.services.category_move import SPLITS, move_listings
@@ -65,6 +68,26 @@ async def seed_taxonomy_cmd() -> None:
     )
     for warning in report.warnings:
         print(f"  ! {warning}")
+
+
+async def import_synonym_proposals_cmd() -> None:
+    batches = read_batches()
+    async with SessionLocal() as session:
+        report = await import_batches(session, await get_dictionary(session, redis), batches)
+    by_lang = ", ".join(f"{lang} {n}" for lang, n in sorted(report.queued_by_lang.items())) or "none"
+    print(
+        f"{len(batches)} batches: {report.queued} words queued for review ({by_lang}); "
+        f"{report.known} already understood, {report.proposed} proposed before"
+    )
+    for title, items in (
+        ("unknown categories", report.unknown_keys),
+        ("left out: the word already means something else", report.clashes),
+        ("left out: not a word to search", report.invalid),
+    ):
+        if items:
+            print(f"  {title} ({len(items)}):")
+            for item in items:
+                print(f"    {item}")
 
 
 async def import_postal_codes_cmd(download: bool) -> None:
@@ -277,6 +300,8 @@ async def run(args: argparse.Namespace) -> None:
                 await create_staff(args.email, UserRole(args.role))
             case "seed-taxonomy":
                 await seed_taxonomy_cmd()
+            case "import-synonym-proposals":
+                await import_synonym_proposals_cmd()
             case "import-locations":
                 await import_locations_cmd(args.download)
             case "import-postal-codes":
@@ -335,6 +360,10 @@ def main() -> None:
     staff.add_argument("--role", choices=[UserRole.ADMIN, UserRole.MANAGER], default=UserRole.ADMIN)
 
     sub.add_parser("seed-taxonomy", help="create/update sections, categories and attributes from seeds/")
+    sub.add_parser(
+        "import-synonym-proposals",
+        help="queue the slang batches of seeds/search_synonym_proposals/ for review in the admin",
+    )
 
     locations = sub.add_parser("import-locations", help="import Spain locations from INE + GeoNames")
     locations.add_argument("--download", action="store_true", help="download missing source files")

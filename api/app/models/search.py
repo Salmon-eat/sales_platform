@@ -36,6 +36,10 @@ class SearchWord(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 
+SOURCE_SEARCH = "search"
+SOURCE_OFFLINE = "offline"
+
+
 class SynonymProposal(Base):
     """A word that found nothing, and the category people opened after searching for it.
 
@@ -55,6 +59,10 @@ class SynonymProposal(Base):
     # how many of those searches ended with somebody opening an ad of that category
     opened: Mapped[int] = mapped_column(default=0, server_default="0")
     status: Mapped[str] = mapped_column(String(10), default="new", server_default="new")
+    # "search": learned from visitors (the nightly job); "offline": a batch of slang written ahead
+    # (seeds/search_synonym_proposals/), which only a person may apply
+    source: Mapped[str] = mapped_column(String(12), default=SOURCE_SEARCH, server_default=SOURCE_SEARCH)
+    batch: Mapped[str | None] = mapped_column(String(40))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     decided_by: Mapped[int | None]
