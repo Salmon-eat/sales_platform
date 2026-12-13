@@ -1,10 +1,9 @@
-import { Heart, MessageSquare, Plus, UserRound } from "lucide-react";
+import { Heart, Plus } from "lucide-react";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
 import { asLocale } from "@/i18n/routing";
-import { accountFetch, getAccount } from "@/lib/account";
 import { getTaxonomy, orFallback } from "@/lib/api";
 import type { FamilyKey } from "@/lib/message-keys";
 import { localizedPath } from "@/lib/routes";
@@ -12,6 +11,7 @@ import { categoryMenuGroups, menuGroups, type MenuSection } from "@/lib/side-men
 import { categoryKey } from "@/lib/taxonomy";
 
 import { cardTarget, MAIN_CARDS } from "./home/main-cards";
+import { HeaderAccountButton, HeaderMessages } from "./HeaderAccount";
 import { HeaderScroll } from "./HeaderScroll";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { MobileMenu } from "./MobileMenu";
@@ -23,16 +23,13 @@ import { ThemeToggle } from "./ThemeToggle";
 /** Light header (spec §11): logo, section links, language, saved, "post a job". Search lives on the pages. */
 export async function Header() {
   const locale = asLocale(await getLocale());
-  // the badge next to the messages icon; a guest has no conversations to count
-  const unreadOf = async () =>
-    (await getAccount()) ? ((await accountFetch<{ messages: number }>("/my/unread").catch(() => null))?.messages ?? 0) : 0;
   // the same directions as the photo cards on the home page, in their order (the client's six);
   // the sections' addresses come from the taxonomy. All of it is independent: asked at once.
-  const [t, tCards, account, unread, taxonomy] = await Promise.all([
+  // Nothing about the visitor is read here: the header is the same for everybody (CDN), the account
+  // button and the messages badge fill in in the browser.
+  const [t, tCards, taxonomy] = await Promise.all([
     getTranslations("header"),
     getTranslations("home.cards"),
-    getAccount(),
-    unreadOf(),
     orFallback(getTaxonomy(locale), { sections: [] }),
   ]);
   // no "everything" tab: the logo leads home, and the search there already covers the whole board
@@ -40,6 +37,8 @@ export async function Header() {
     const target = cardTarget(card, locale, taxonomy.sections);
     return target ? [{ key: card.key, href: target.href, label: tCards(`${card.key}.tab` as "choferes.tab") }] : [];
   });
+
+  const accountHref = localizedPath(locale, { type: "static", key: "account" });
 
   // the companies' service; until it has its own page the button leads to its banner on the home page
   const pro = { href: localizedPath(locale, { type: "agency", key: "pro" }), label: t("pro") };
@@ -86,29 +85,13 @@ export async function Header() {
             <LocaleSwitcher />
           </Suspense>
           <ThemeToggle />
-          {account && (
-            <Link
-              href={`${localizedPath(locale, { type: "static", key: "account" })}?tab=chats`}
-              className="icon-button"
-              aria-label={t("messages")}
-            >
-              <MessageSquare size={19} />
-              {unread > 0 && <span className="icon-badge">{unread}</span>}
-            </Link>
-          )}
+          <HeaderMessages chatsHref={`${accountHref}?tab=chats`} />
           {/* "header-extra": on phones the bottom menu already has Saved and Help */}
-          <Link href={`${localizedPath(locale, { type: "static", key: "account" })}?tab=saved`} className="icon-button header-extra" aria-label={t("favorites")}>
+          <Link href={`${accountHref}?tab=saved`} className="icon-button header-extra" aria-label={t("favorites")}>
             <Heart size={20} />
             <SavedCount />
           </Link>
-          <Link
-            href={localizedPath(locale, { type: "static", key: account ? "account" : "login" })}
-            className="btn btn--outline header-account"
-            title={account ? (account.name ?? account.email ?? t("account")) : t("signIn")}
-          >
-            <UserRound size={17} aria-hidden />
-            <span>{account ? (account.name?.split(" ")[0] ?? t("account")) : t("signIn")}</span>
-          </Link>
+          <HeaderAccountButton accountHref={accountHref} loginHref={localizedPath(locale, { type: "static", key: "login" })} />
           <Link href={localizedPath(locale, { type: "static", key: "publish" })} className="btn btn--primary header-post">
             <Plus size={16} aria-hidden />
             <span>{t("post")}</span>
