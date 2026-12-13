@@ -142,7 +142,7 @@ async def queue(session: AsyncSession, lang: str) -> list[dict]:
     ]
 
 
-async def approve(session: AsyncSession, company_id: int, staff: User, verified: bool) -> None:
+async def approve(session: AsyncSession, company_id: int, staff: User) -> None:
     company = await session.get(Company, company_id)
     if company is None:
         raise _not_found()
@@ -150,8 +150,6 @@ async def approve(session: AsyncSession, company_id: int, staff: User, verified:
     company.status = "active"
     company.reject_reason = company.reject_note = None
     company.moderated_by, company.moderated_at = staff.id, now
-    if verified:
-        company.is_verified, company.verified_at = True, now
     await session.commit()
 
 
@@ -167,6 +165,9 @@ async def firms(session: AsyncSession, verified: bool | None, q: str | None, pag
     if q:
         conds.append(Company.name.ilike(f"%{q}%"))
     total = await session.scalar(select(func.count()).select_from(Company).where(*conds)) or 0
+    pages = -(-total // FIRMS_PER_PAGE)
+    # a page past the end (the last firm of page 2 was just verified away) shows the last one there is
+    page = max(1, min(page, pages))
     rows = (
         await session.scalars(
             select(Company)
@@ -195,7 +196,7 @@ async def firms(session: AsyncSession, verified: bool | None, q: str | None, pag
         ],
         "total": total,
         "page": page,
-        "pages": -(-total // FIRMS_PER_PAGE),
+        "pages": pages,
     }
 
 

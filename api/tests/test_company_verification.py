@@ -65,3 +65,13 @@ async def test_the_journal_tells_verifying_from_taking_back(api, db, login, make
         )
     ).all()
     assert routes[-2:] == ["/admin/companies/{company_id}/verify", "/admin/companies/{company_id}/unverify"]
+
+
+async def test_a_page_past_the_end_shows_the_last_one(api, login, make, monkeypatch) -> None:
+    monkeypatch.setattr("app.services.companies.FIRMS_PER_PAGE", 1)
+    first = await make.company(await login.user())
+    second = await make.company(await login.user())
+    staff = await login.headers(await login.user(UserRole.MANAGER))
+    got = (await api.get("/v1/admin/companies?page=9", headers=staff)).json()
+    assert got["page"] == got["pages"] >= 2
+    assert len(got["items"]) == 1 and got["items"][0]["id"] in {first.id, second.id}

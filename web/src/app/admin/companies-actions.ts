@@ -11,15 +11,19 @@ function back(params?: Record<string, string>): never {
   redirect(`/admin/moderation${qs.size ? `?${qs}` : ""}`);
 }
 
-/** Approve the company page; "verified" means staff have checked its documents. */
+/** Approve the company page; "verified" (staff have checked its documents) is a second step of its
+ * own, so the staff journal tells the two apart. */
 export async function approveCompany(form: FormData): Promise<void> {
   const id = String(form.get("id") ?? "");
   const verified = form.get("verified") !== null;
   try {
-    await adminFetch(`/admin/companies/${id}/approve?verified=${verified}`, { method: "POST" });
+    await adminFetch(`/admin/companies/${id}/approve`, { method: "POST" });
+    if (verified) await adminFetch(`/admin/companies/${id}/verify`, { method: "POST" });
   } catch {
     back({ error: "failed" });
   }
+  // a new firm in the directory, and maybe a business badge on its ads: public pages cached by Next too
+  revalidatePath("/", "layout");
   back({ ok: "company" });
 }
 

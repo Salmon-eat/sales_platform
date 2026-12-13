@@ -41,7 +41,9 @@ export default async function CompaniesPage({
   const query = new URLSearchParams();
   if (filter !== "all") query.set("verified", String(filter === "verified"));
   if (q) query.set("q", q);
-  const current = Math.max(1, Number(page) || 1);
+  // only a whole page number reaches the API; anything else is the first page
+  const asked = Number(page);
+  const current = Number.isSafeInteger(asked) && asked > 0 ? asked : 1;
   query.set("page", String(current));
   const data = await adminFetch<FirmsPage>(`/admin/companies?${query}`);
   const firms = data.items;

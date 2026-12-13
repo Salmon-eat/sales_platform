@@ -54,10 +54,10 @@ async def approve(
     session: SessionDep,
     redis: RedisDep,
     user: Staff,
-    verified: bool = False,
 ) -> None:
-    """`verified=true` means a staff member has checked the firm's documents."""
-    await companies.approve(session, company_id, user, verified)
+    """The page may appear in the directory. Checking the papers is a step of its own (/verify), so the
+    journal tells the two apart."""
+    await companies.approve(session, company_id, user)
     await bump_cache_version(redis)
 
 
