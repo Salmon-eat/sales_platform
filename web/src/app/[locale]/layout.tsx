@@ -11,6 +11,7 @@ import { ContactWidget } from "@/components/ContactWidget";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { InstallApp } from "@/components/InstallApp";
+import { MeProvider } from "@/components/MeProvider";
 import { NavigationFeedback } from "@/components/NavigationFeedback";
 import { PressFeedback } from "@/components/PressFeedback";
 import { ThemeScript } from "@/components/ThemeScript";
@@ -93,22 +94,25 @@ export default async function LocaleLayout({ children, params }: Props) {
       </head>
       <body>
         <NextIntlClientProvider messages={messages}>
-          <Header />
-          <main>{children}</main>
-          <Footer />
-          <BottomNav />
-          <ContactWidget
-            whatsapp={contact.whatsapp}
-            viber={contact.viber}
-            hours={contact.hours}
-            requestHref={localizedPath(locale, { type: "static", key: "request" })}
-          />
-          <InstallApp />
-          <Analytics />
-          <Suspense fallback={null}>
-            <PressFeedback />
-            <NavigationFeedback />
-          </Suspense>
+          {/* the visitor's own state is loaded in the browser: this HTML is the same for everybody */}
+          <MeProvider>
+            <Header />
+            <main>{children}</main>
+            <Footer />
+            <BottomNav />
+            <ContactWidget
+              whatsapp={contact.whatsapp}
+              viber={contact.viber}
+              hours={contact.hours}
+              requestHref={localizedPath(locale, { type: "static", key: "request" })}
+            />
+            <InstallApp />
+            <Analytics />
+            <Suspense fallback={null}>
+              <PressFeedback />
+              <NavigationFeedback />
+            </Suspense>
+          </MeProvider>
         </NextIntlClientProvider>
       </body>
     </html>

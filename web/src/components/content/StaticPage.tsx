@@ -10,6 +10,7 @@ import { myCandidates } from "@/app/[locale]/employer-actions";
 import { getResume } from "@/app/[locale]/resume-actions";
 import { mySearches } from "@/app/[locale]/search-actions";
 import { AccountPanel } from "@/components/account/AccountPanel";
+import { MeSync } from "@/components/MeProvider";
 import { Candidates } from "@/components/account/Candidates";
 import { Chats } from "@/components/account/Chats";
 import { CompanyForm } from "@/components/account/CompanyForm";
@@ -53,6 +54,8 @@ export async function StaticPage({ locale, page, title, tab, edit, next }: Props
       <>
         <PageHero crumbs={crumbs} title={title} />
         <div className="container static-page">
+          {/* the header loads the visitor in the browser: sign-out and a new name here must reach it */}
+          <MeSync accountId={account?.id ?? null} name={account?.name || null} />
           <AccountPanel account={account} locale={locale} />
           {account && <Chats initial={await myChats(locale)} />}
           {account && <Candidates initial={await myCandidates(locale)} />}

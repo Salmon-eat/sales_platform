@@ -1,0 +1,82 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+import {
+  accountLabel,
+  accountTitle,
+  GUEST,
+  parseMe,
+  parseMeResume,
+  sameMe,
+  toMeAccount,
+  unreadBadge,
+} from "@/lib/me";
+
+const ana = { id: 7, name: "Ana María López", email: "ana@example.com" };
+
+test("toMeAccount keeps only what pages show", () => {
+  const full = { ...ana, phone: "+34 600 000 000", role: "user", lang: "es", avatar: null, created_at: "x" };
+  assert.deepEqual(toMeAccount(full), ana);
+  assert.deepEqual(toMeAccount({ id: 3, name: "", email: null }), { id: 3, name: null, email: null });
+});
+
+test("toMeAccount turns anything malformed into a guest", () => {
+  for (const value of [null, undefined, "ana", 7, {}, { id: "7" }, { id: 1.5 }]) {
+    assert.equal(toMeAccount(value), null);
+  }
+});
+
+test("parseMe reads a signed-in answer", () => {
+  assert.deepEqual(parseMe({ account: ana, unread: 4 }), { account: ana, unread: 4 });
+});
+
+test("parseMe: a guest never has unread messages, odd counts become zero", () => {
+  assert.deepEqual(parseMe({ account: null, unread: 5 }), GUEST);
+  assert.deepEqual(parseMe({ account: ana, unread: -2 }), { account: ana, unread: 0 });
+  assert.deepEqual(parseMe({ account: ana, unread: "3" }), { account: ana, unread: 0 });
+  assert.deepEqual(parseMe({ account: ana }), { account: ana, unread: 0 });
+});
+
+test("parseMe: broken or empty answers are a guest", () => {
+  for (const value of [null, undefined, "x", [], {}, { account: { name: "no id" } }]) {
+    assert.deepEqual(parseMe(value), GUEST);
+  }
+});
+
+test("parseMeResume needs a headline", () => {
+  assert.deepEqual(parseMeResume({ title: "Driver C+E", hasFile: true }), { title: "Driver C+E", hasFile: true });
+  assert.deepEqual(parseMeResume({ title: "Driver" }), { title: "Driver", hasFile: false });
+  assert.equal(parseMeResume({ title: "" }), null);
+  assert.equal(parseMeResume(null), null);
+  assert.equal(parseMeResume({ hasFile: true }), null);
+});
+
+test("sameMe compares what is drawn", () => {
+  assert.equal(sameMe(GUEST, { account: null, unread: 0 }), true);
+  assert.equal(sameMe({ account: ana, unread: 1 }, { account: { ...ana }, unread: 1 }), true);
+  assert.equal(sameMe({ account: ana, unread: 1 }, { account: ana, unread: 2 }), false);
+  assert.equal(sameMe({ account: ana, unread: 0 }, { account: { ...ana, name: "Ana" }, unread: 0 }), false);
+  assert.equal(sameMe({ account: ana, unread: 0 }, { account: { ...ana, id: 8 }, unread: 0 }), false);
+  assert.equal(sameMe(GUEST, { account: ana, unread: 0 }), false);
+});
+
+test("accountLabel shows the first name, else the fallback", () => {
+  assert.equal(accountLabel(ana, "Account"), "Ana");
+  assert.equal(accountLabel({ ...ana, name: "  Olena  Petrenko " }, "Account"), "Olena");
+  assert.equal(accountLabel({ ...ana, name: null }, "Account"), "Account");
+  assert.equal(accountLabel({ ...ana, name: "   " }, "Account"), "Account");
+});
+
+test("accountTitle shows the full name, else the email, else the fallback", () => {
+  assert.equal(accountTitle(ana, "Account"), "Ana María López");
+  assert.equal(accountTitle({ ...ana, name: null }, "Account"), "ana@example.com");
+  assert.equal(accountTitle({ ...ana, name: null, email: null }, "Account"), "Account");
+});
+
+test("unreadBadge hides zero and caps big counts", () => {
+  assert.equal(unreadBadge(0), null);
+  assert.equal(unreadBadge(-1), null);
+  assert.equal(unreadBadge(3), "3");
+  assert.equal(unreadBadge(99), "99");
+  assert.equal(unreadBadge(100), "99+");
+});
