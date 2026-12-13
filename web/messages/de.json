@@ -551,7 +551,10 @@
     "errorPhone": "Bitte prüfen Sie die Telefonnummer",
     "errorGeneric": "Senden fehlgeschlagen. Versuchen Sie es erneut oder schreiben Sie uns eine E-Mail.",
     "unavailable": "Das Formular konnte seine Listen nicht laden. Bitte laden Sie die Seite in einer Minute neu.",
-    "reload": "Neu laden"
+    "reload": "Neu laden",
+    "typeToFind": "Zum Suchen tippen…",
+    "pickFromList": "Bitte eine Option aus der Liste wählen",
+    "noMatches": "Keine Treffer"
   },
   "contactPage": {
     "email": "E-Mail",

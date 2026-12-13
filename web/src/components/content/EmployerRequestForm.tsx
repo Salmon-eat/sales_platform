@@ -7,6 +7,7 @@ import { type FormEvent, useState } from "react";
 
 import { Honeypot, honeypotValue, useHumanCheck } from "@/components/antibot";
 import { PhoneInput } from "@/components/PhoneInput";
+import { SearchSelect } from "@/components/SearchSelect";
 import { asLocale } from "@/i18n/routing";
 import { localizedPath } from "@/lib/routes";
 import type { EmployerRequestOptions } from "@/lib/types";
@@ -143,16 +144,14 @@ export function EmployerRequestForm({ options }: { options: EmployerRequestOptio
       <div className="field-row">
         <label className="field">
           <span>{t("profession")}</span>
-          <select name="category_id" required defaultValue="">
-            <option value="" disabled>
-              {t("pick")}
-            </option>
-            {options.professions.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.name}
-              </option>
-            ))}
-          </select>
+          <SearchSelect
+            name="category_id"
+            options={options.professions}
+            placeholder={t("typeToFind")}
+            pickFromList={t("pickFromList")}
+            noMatches={t("noMatches")}
+            required
+          />
         </label>
         <label className="field">
           <span>{t("headcount")}</span>
@@ -162,16 +161,14 @@ export function EmployerRequestForm({ options }: { options: EmployerRequestOptio
       <div className="field-row">
         <label className="field">
           <span>{t("province")}</span>
-          <select name="province_id" required defaultValue="">
-            <option value="" disabled>
-              {t("pick")}
-            </option>
-            {options.provinces.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.name}
-              </option>
-            ))}
-          </select>
+          <SearchSelect
+            name="province_id"
+            options={options.provinces}
+            placeholder={t("typeToFind")}
+            pickFromList={t("pickFromList")}
+            noMatches={t("noMatches")}
+            required
+          />
         </label>
         <label className="field">
           <span>

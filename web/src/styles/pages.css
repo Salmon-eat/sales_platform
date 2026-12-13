@@ -94,6 +94,53 @@
   outline-offset: -1px;
   border-color: transparent;
 }
+/* a long list chosen by a few letters (components/SearchSelect) */
+.search-select {
+  position: relative;
+}
+.field .search-select input {
+  padding-right: 40px;
+}
+.search-select__arrow {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.search-select__list {
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  max-height: 280px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 12px 28px rgba(22, 24, 29, 0.14);
+}
+.search-select__option,
+.search-select__none {
+  padding: 9px 12px;
+  border-radius: 8px;
+}
+.search-select__option {
+  cursor: pointer;
+}
+.search-select__option--active {
+  background: var(--chip-bg);
+}
+.search-select__option[aria-selected="true"] {
+  font-weight: 600;
+}
+.search-select__none {
+  color: var(--muted);
+}
 .field input[aria-invalid="true"] {
   border-color: #d64545;
 }

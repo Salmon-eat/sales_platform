@@ -551,7 +551,10 @@
     "errorPhone": "Please check the phone number",
     "errorGeneric": "Could not send. Try again or write to us by email.",
     "unavailable": "The form could not load its lists. Please reload the page in a minute.",
-    "reload": "Reload"
+    "reload": "Reload",
+    "typeToFind": "Type to search…",
+    "pickFromList": "Choose an option from the list",
+    "noMatches": "No matches"
   },
   "contactPage": {
     "email": "Email",

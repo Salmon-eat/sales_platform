@@ -551,7 +551,10 @@
     "errorPhone": "Verifique o número de telefone",
     "errorGeneric": "Não foi possível enviar. Tente novamente ou escreva-nos por e-mail.",
     "unavailable": "O formulário não conseguiu carregar as listas. Recarregue a página dentro de um minuto.",
-    "reload": "Recarregar"
+    "reload": "Recarregar",
+    "typeToFind": "Escreva para procurar…",
+    "pickFromList": "Escolha uma opção da lista",
+    "noMatches": "Sem resultados"
   },
   "contactPage": {
     "email": "Email",
