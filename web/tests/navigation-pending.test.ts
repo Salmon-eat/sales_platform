@@ -64,4 +64,6 @@ test("a waiting choice looks switched after an odd number of clicks; every click
   assert.equal(looksSwitched(["tile"], "tile"), true);
   assert.equal(looksSwitched(["tile", "a.fuel:diesel", "tile"], "tile"), false);
   assert.equal(looksSwitched(["a.fuel:diesel"], "tile"), false);
+  // the click whose page is coming counts too: three clicks on one choice end switched
+  assert.equal(looksSwitched(["tile", "tile", "tile"], "tile"), true);
 });

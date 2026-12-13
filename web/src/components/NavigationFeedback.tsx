@@ -61,9 +61,13 @@ export function NavigationFeedback() {
   const waiting = useRef<string[]>([]);
   // the page they wait for: another one started meanwhile (clear all, a form, Back) lets them go
   const waitingFor = useRef(0);
+  // the choice whose page is coming now: its click counts in how the waiting ones look
+  const coming = useRef<string | null>(null);
   // the clicks still waiting keep their new look
-  const markWaiting = () =>
-    new Set(waiting.current).forEach((key) => toggleLinks(key).forEach((link) => link.toggleAttribute("data-picking", looksSwitched(waiting.current, key))));
+  const markWaiting = () => {
+    const clicks = [...(coming.current === null ? [] : [coming.current]), ...waiting.current];
+    new Set(clicks).forEach((key) => toggleLinks(key).forEach((link) => link.toggleAttribute("data-picking", looksSwitched(clicks, key))));
+  };
 
   // the start: a click on a link to another page of the site, or Back/Forward
   useEffect(() => {
@@ -85,6 +89,7 @@ export function NavigationFeedback() {
       // a choice shows its new look at once (styles in site.css/base.css), before the list comes
       unpick();
       if (toggle !== null) anchor.setAttribute("data-picking", "");
+      coming.current = toggle;
       navStore.start(scopeOf(anchor));
     };
     const onHistory = () => {
@@ -105,6 +110,7 @@ export function NavigationFeedback() {
     shown.current = pathname + (search ? `?${search}` : "");
     const landed = navStore.get();
     navStore.finish();
+    coming.current = null;
     if (landed.id !== waitingFor.current) waiting.current = [];
     // the next waiting choice, on the page that came: its link now knows the earlier clicks (one the new
     // page no longer has, or one that leads nowhere now, is let go)

@@ -21,6 +21,8 @@ export function KindCatalogue({ catalogue, summary }: { catalogue: NonNullable<K
                   <li key={kind.key} className={kind.inside ? "kind-catalogue__inside" : undefined}>
                     <Link
                       href={kind.href}
+                      // a choice of the list, as a tile: the page stays where it is
+                      scroll={false}
                       className={kind.on ? "kind-catalogue__link kind-catalogue__link--on" : "kind-catalogue__link"}
                       {...toggleMark(kind.choice)}
                     >
