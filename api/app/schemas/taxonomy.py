@@ -46,6 +46,9 @@ class CategoryNode(BaseModel):
     )
     asks_name: bool = Field(False, description="the ad names its own trade here (other_profession)")
     open_for_posts: bool = Field(True, description="false: a retired kind, no new ads; old ones stay")
+    section_fields: list[str] | None = Field(
+        None, description="the section's fields an ad here carries; null: all of them (spare parts: few)"
+    )
     children: list["CategoryNode"] = Field(default_factory=list)
 
 

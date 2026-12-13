@@ -36338,6 +36338,21 @@
               "сельхозтехника"
             ]
           },
+          "section_fields": [
+            "year",
+            "fuel",
+            "gearbox",
+            "power_cv",
+            "engine_cc",
+            "condition",
+            "warranty",
+            "warranty_months",
+            "service_history",
+            "vat",
+            "financing",
+            "renting",
+            "leasing"
+          ],
           "attributes": [
             {
               "key": "agri_type",
@@ -36801,6 +36816,21 @@
               "спецтехника"
             ]
           },
+          "section_fields": [
+            "year",
+            "fuel",
+            "gearbox",
+            "power_cv",
+            "engine_cc",
+            "condition",
+            "warranty",
+            "warranty_months",
+            "service_history",
+            "vat",
+            "financing",
+            "renting",
+            "leasing"
+          ],
           "attributes": [
             {
               "key": "machine_type",
@@ -37406,6 +37436,11 @@
               "Batterie"
             ]
           },
+          "section_fields": [
+            "warranty",
+            "warranty_months",
+            "vat"
+          ],
           "attributes": [
             {
               "key": "part_kind",

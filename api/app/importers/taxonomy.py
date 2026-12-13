@@ -304,6 +304,10 @@ async def _upsert_category(
     category.is_enabled = data.get("is_enabled", True)
     category.asks_name = data.get("asks_name", False)
     category.open_for_posts = data.get("open_for_posts", True)
+    category.section_fields = data.get("section_fields")
+    unknown = sorted(set(category.section_fields or []) - section_keys)
+    if unknown:
+        raise SeedError(f"{where}: section_fields {unknown} are not fields of {section.key}")
     category.seo_text = data.get("seo_text", {})
     await session.flush()
     report.categories += 1
@@ -338,7 +342,8 @@ async def _upsert_category(
     )
 
     # what an ad here must fill can only name fields that exist here
-    known = section_keys | {a["key"] for a in data.get("attributes", [])}
+    taken = section_keys if category.section_fields is None else set(category.section_fields)
+    known = taken | {a["key"] for a in data.get("attributes", [])}
     known |= parent_keys
     required = data.get("required", [])
     if unknown := sorted(set(required) - known):

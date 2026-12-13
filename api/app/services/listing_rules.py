@@ -38,6 +38,8 @@ class AttributeSpec:
     type: str  # bool | enum | multi_enum | int_range | int
     options: tuple[str, ...]
     required: bool
+    # a section field the category no longer takes: an older ad may still send it, it is dropped quietly
+    offered: bool = True
 
 
 def validate_attributes(
@@ -54,6 +56,8 @@ def validate_attributes(
             errors.append(f"attr_foreign:{key}")
 
     for spec in specs:
+        if not spec.offered:
+            continue
         value = values.get(spec.key)
         empty = value is None or value == [] or value == "" or value == {}
         if empty:

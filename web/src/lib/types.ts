@@ -70,6 +70,8 @@ export type CategoryNode = {
   asks_name?: boolean;
   /** false: a retired kind, still holding its old ads but offered nowhere for new ones */
   open_for_posts?: boolean;
+  /** the section's fields an ad here carries; null or missing: all of them (spare parts take few) */
+  section_fields?: string[] | null;
   children: CategoryNode[];
 };
 

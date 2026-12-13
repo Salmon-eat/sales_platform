@@ -35,7 +35,7 @@ import {
 import { formatFilterNumber } from "@/lib/listing-format";
 import { categoryPageKey, clearKeepsCategory, isJobsSection, offeredKinds, sectionUi } from "@/lib/sections";
 import { absoluteUrl, apiAlternates, jsonLd, localePathMeta } from "@/lib/seo";
-import { categoryKey } from "@/lib/taxonomy";
+import { categoryKey, sectionFieldsOf } from "@/lib/taxonomy";
 import type { ResolveOut, SearchResponse } from "@/lib/types";
 
 import { FiltersPanel } from "./FiltersPanel";
@@ -253,7 +253,7 @@ export async function ListPage({
         key={withQueryString(path, canonical)}
         fields={headFormFields(fields, {
           // the section's page filters by the section's fields only: a car make would be dropped there
-          attributes: [...(section?.attributes ?? []), ...(several ? [] : (target.attributes ?? []))],
+          attributes: several ? (section?.attributes ?? []) : [...sectionFieldsOf(section?.attributes ?? [], target), ...(target.attributes ?? [])],
           pairs: canonical,
           place: resolved.location,
           words: { price: t("price"), place: t("panelWhere"), placeHint: t("placeHint"), from: t("rangeFrom"), upTo: t("rangeTo") },

@@ -74,7 +74,7 @@ async def build_taxonomy(session: AsyncSession, lang: str) -> TaxonomyOut:
         own = [_attribute_out(a, lang) for a in attrs[category.id]]
         effective = sorted([*inherited, *own], key=lambda a: a.facet_order)
         # a field required everywhere (on its definition) or required in this category
-        flagged = {a.key for a in section_attrs[category.section_id] if a.required}
+        flagged = {a.key for a in section_attrs[category.section_id] if a.required and category.takes(a)}
         flagged |= {a.key for a in effective if a.required}
         return CategoryNode(
             id=category.id,
@@ -88,6 +88,7 @@ async def build_taxonomy(session: AsyncSession, lang: str) -> TaxonomyOut:
             required=sorted(flagged | required_keys(category, parent)),
             asks_name=category.asks_name,
             open_for_posts=category.open_for_posts,
+            section_fields=category.section_fields,
             children=[node(child, effective, category) for child in children[category.id]],
         )
 

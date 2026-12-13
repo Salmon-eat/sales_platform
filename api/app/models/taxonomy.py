@@ -61,9 +61,19 @@ class Category(Base):
     # a retired kind takes no new ads but keeps its old ones, its page and its search: the client's catalogue
     # replaced it, and its ads are moved only after a check (the drivers' 36 specialities, 2026-12-09)
     open_for_posts: Mapped[bool] = mapped_column(default=True, server_default="true")
+    # the section-wide fields an ad here carries; none named: all of them. Spare parts and machines have no
+    # mileage, fuel label or upholstery (master spec 1.2: no car fields for parts or machines)
+    section_fields: Mapped[list[str] | None] = mapped_column(ARRAY(String(50)))
 
     section: Mapped[Section] = relationship(back_populates="categories", lazy="raise")
     attributes: Mapped[list["AttributeDefinition"]] = relationship(lazy="raise")
+
+    def takes(self, attribute: "AttributeDefinition") -> bool:
+        """Whether an ad here carries this field: its own and its sector's always, a section-wide one
+        unless the category lists the section fields it takes."""
+        if attribute.section_id is None or self.section_fields is None:
+            return True
+        return attribute.key in self.section_fields
 
     def written_words(self) -> list[tuple[str, str]]:
         """Every (language, phrase) that means this category: its names, then the seeded and the learned

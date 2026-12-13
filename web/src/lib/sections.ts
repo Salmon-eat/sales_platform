@@ -576,6 +576,9 @@ export const SECTION_UI: Record<string, SectionUi> = {
       { key: "a.power_cv", icon: "zap", titleKey: "search.motorBlocks.power", keys: ["a.engine_cc"] },
       { key: "seller", icon: "store" },
       { key: "a.condition", icon: "sparkles" },
+      // a part's own condition (new OEM, compatible, used, rebuilt, from a breaker's yard): the spec asks it
+      // of every part, so it stands out instead of waiting among the technical details
+      { key: "a.part_condition", icon: "sparkles" },
       {
         key: "warranty",
         icon: "shield-check",

@@ -15,7 +15,17 @@ async def attribute_definitions(
     category: Category | None,
     filterable_only: bool = False,
 ) -> list[AttributeDefinition]:
-    """Section tags first (tier 2), then category attributes (tier 3), each by facet_order."""
+    """Section tags first (tier 2), then category attributes (tier 3), each by facet_order; of the
+    section's, only those the category takes (spare parts have no mileage)."""
+    rows = await _all_definitions(
+        session, section_id=section_id, category=category, filterable_only=filterable_only
+    )
+    return [a for a in rows if category is None or category.takes(a)]
+
+
+async def _all_definitions(
+    session: AsyncSession, *, section_id: int | None, category: Category | None, filterable_only: bool = False
+) -> list[AttributeDefinition]:
     owners = []
     if section_id is not None:
         owners.append(AttributeDefinition.section_id == section_id)
@@ -38,10 +48,16 @@ def required_keys(category: Category, parent: Category | None) -> set[str]:
 
 async def attribute_specs(session: AsyncSession, category: Category) -> list[AttributeSpec]:
     """What an ad in the category may and must carry, for validating it."""
-    rows = await attribute_definitions(session, section_id=category.section_id, category=category)
+    rows = await _all_definitions(session, section_id=category.section_id, category=category)
     parent = await session.get(Category, category.parent_id) if category.parent_id else None
     required = required_keys(category, parent)
     return [
-        AttributeSpec(a.key, a.type, tuple(o["value"] for o in a.options), a.required or a.key in required)
+        AttributeSpec(
+            a.key,
+            a.type,
+            tuple(o["value"] for o in a.options),
+            category.takes(a) and (a.required or a.key in required),
+            offered=category.takes(a),
+        )
         for a in rows
     ]

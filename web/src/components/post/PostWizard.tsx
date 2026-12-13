@@ -9,6 +9,7 @@ import { actOnAd, type AdInput, saveAd } from "@/app/[locale]/my-actions";
 import { asLocale } from "@/i18n/routing";
 import { localizedPath } from "@/lib/routes";
 import { offeredKinds } from "@/lib/sections";
+import { sectionFieldsOf } from "@/lib/taxonomy";
 import type { AttributeDef, CategoryNode, MyListingDetail, Taxonomy } from "@/lib/types";
 
 import { AdPreview } from "./AdPreview";
@@ -120,7 +121,7 @@ export function PostWizard({ taxonomy, defaults, maxPhotos, days, initial }: Pro
   const options = useMemo(() => (section ? leaves(section.categories, savedCategory) : []), [section, savedCategory]);
   const category = section && draft.categoryId ? findCategory(section.categories, draft.categoryId) : null;
   // the category's own fields first: a car's make comes before the year and mileage every vehicle has
-  const fields: AttributeDef[] = [...(category?.attributes ?? []), ...(section?.attributes ?? [])];
+  const fields: AttributeDef[] = [...(category?.attributes ?? []), ...sectionFieldsOf(section?.attributes ?? [], category)];
   const required = category?.required ?? [];
   const steps = stepsFor(fields);
   const step: StepKey = steps[Math.min(stepIndex, steps.length - 1)];
