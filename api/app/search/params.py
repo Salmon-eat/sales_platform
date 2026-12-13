@@ -42,8 +42,9 @@ def is_explicit_sort(sort: str) -> bool:
 
 MAX_PAGE = 100
 MAX_Q = 200
-# several kinds chosen at once ("cars and motorbikes"): their Spanish slugs, each checked by the search
-MAX_KINDS = 20
+# several kinds chosen at once ("cars and motorbikes"): their Spanish slugs, each checked by the search;
+# the cap only stops abuse, it is above any section's count of kinds (jobs have 150)
+MAX_KINDS = 300
 MAX_KIND_LEN = 120
 
 

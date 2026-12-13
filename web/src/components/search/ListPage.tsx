@@ -16,7 +16,7 @@ import { KindTiles } from "@/components/search/KindTiles";
 import { SectionBanner } from "@/components/search/SectionBanner";
 import { ApiError, getTaxonomy, isBusy, orFallback, resolvePath, searchListings } from "@/lib/api";
 import { getApplicationOptions } from "@/lib/application-options";
-import { KINDS_PARAM, listedKindLinks } from "@/lib/kind-choice";
+import { KINDS_PARAM, type ListedKinds, listedKindLinks } from "@/lib/kind-choice";
 import { clearAllHref, FEATURE_SLUGS, type Linker, type ListState, listPath, makeLinker, pathFilters } from "@/lib/list-url";
 import { LIST_ITEMS_MARK, LIST_PAGE_MARK } from "@/lib/navigation-pending";
 import { LIST_PAGES, localizedPath, loginPath, prefixed } from "@/lib/routes";
@@ -169,7 +169,8 @@ export async function ListPage({
     const moved = ["housing", "category", "location", ...(get(current, "category") ? [KINDS_PARAM] : [])];
     permanentRedirect(withQuery(prefixed(locale, target), canonical.filter(([k]) => !moved.includes(k))));
   }
-  if (data.understood?.complete && !state.sector && !state.location) {
+  // (not while kinds are chosen together: the path takes one kind, the others would be lost)
+  if (data.understood?.complete && !state.sector && !state.location && !get(canonical, KINDS_PARAM)) {
     const segments = [state.section.slug, data.understood.category?.slug, data.understood.location?.slug].filter(Boolean);
     redirect(withQuery(prefixed(locale, segments.join("/")), setParam(canonical, "q", null)));
   }
@@ -407,11 +408,17 @@ type CatalogProps = {
 
 /** Filters panel (desktop) / bottom sheet (mobile) + results; used by list pages and the home page. */
 export async function Catalog({ locale, data, canonical, state, path, head, countTitle, rail, uiKey }: CatalogProps) {
-  const [t, tn] = await Promise.all([getTranslations("search"), getTranslations("navigation")]);
+  const [t, tn, taxonomy] = await Promise.all([
+    getTranslations("search"),
+    getTranslations("navigation"),
+    orFallback(getTaxonomy(locale), { sections: [] }),
+  ]);
   const link = makeLinker(locale, state);
+  const categories = taxonomy.sections.find((s) => s.key === state.section.key)?.categories ?? [];
   // a category page (the drivers) is its category: clearing keeps it and only drops what is inside
   const onCategoryPage = Boolean(uiKey && uiKey !== state.section.key);
-  const chips = activeChips(data, canonical, state, link, t, locale, onCategoryPage);
+  const kindLinks = listedKindLinks(categories, state, link, canonical);
+  const chips = activeChips(data, canonical, state, link, kindLinks, t, locale, onCategoryPage);
   // jobs are compared by salary and shown as job cards; everything else by price, with its photo
   const jobs = isJobsSection(state.section.key);
   const Card = jobs ? ListingCard : AdRow;
@@ -446,7 +453,7 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
         activeCount={chips.length}
         labels={{ filters: t("filters"), close: t("close"), show: showLabel }}
       >
-        <FiltersPanel data={data} pairs={canonical} state={state} link={link} uiKey={uiKey} />
+        <FiltersPanel data={data} pairs={canonical} state={state} link={link} kinds={kindLinks} uiKey={uiKey} />
       </FiltersSheet>
 
       <section className="search-results">
@@ -650,18 +657,24 @@ function withQueryString(path: string, pairs: Pairs): string {
 
 type Translate = Awaited<ReturnType<typeof getTranslations<"search">>>;
 
-function activeChips(data: SearchResponse, pairs: Pairs, state: ListState, link: Linker, t: Translate, locale: Locale, onCategoryPage = false) {
+function activeChips(
+  data: SearchResponse,
+  pairs: Pairs,
+  state: ListState,
+  link: Linker,
+  kinds: ListedKinds,
+  t: Translate,
+  locale: Locale,
+  onCategoryPage = false,
+) {
   const chips: { key: string; label: string; href: string }[] = [];
   const q = get(pairs, "q");
   if (q) chips.push({ key: "q", label: `«${q}»`, href: link({}, setParam(pairs, "q", null)) });
   if (state.profession) chips.push({ key: "profession", label: state.profession.name, href: link({ profession: null }, pairs) });
   // on a category page the sector is the page itself, not a filter to take away
   else if (state.sector && !onCategoryPage) chips.push({ key: "sector", label: state.sector.name, href: link({ sector: null }, pairs) });
-  // several kinds chosen together: a chip each, the kinds the search lists name them
-  if (get(pairs, KINDS_PARAM)) {
-    const toggle = listedKindLinks(data.categories, state, link, pairs);
-    for (const c of data.categories.filter((c) => c.selected && c.key !== state.sector?.key)) chips.push({ key: `kind:${c.key}`, label: c.name, href: toggle(c.key) });
-  }
+  // several kinds chosen together: a chip each
+  for (const kind of kinds.listed) chips.push({ key: `kind:${kind.key}`, label: kind.name, href: kinds.href(kind.key) });
   if (state.feature) chips.push({ key: "housing", label: t("housing"), href: link({ feature: null }, pairs) });
   if (data.location) chips.push({ key: "location", label: data.location.name, href: link({ location: null }, setParam(pairs, "radius", null)) });
   for (const key of TIER2_CHIP_KEYS) {

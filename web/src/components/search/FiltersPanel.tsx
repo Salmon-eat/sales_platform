@@ -4,7 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Fragment, type ReactNode } from "react";
 
 import { iconByName } from "@/lib/category-icons";
-import { listedKindLinks } from "@/lib/kind-choice";
+import type { ListedKinds } from "@/lib/kind-choice";
 import { facetTitle, facetValueLabel, NEW_PERIOD, onValue } from "@/lib/facets";
 import { valuePhotos } from "@/lib/filter-photos";
 import { clearAllHref, type Linker, type ListState, makeFacetLinks } from "@/lib/list-url";
@@ -37,11 +37,13 @@ type Props = {
   pairs: Pairs;
   state: ListState;
   link: Linker;
+  /** the kinds listed beside the results, switched on or off (lib/kind-choice) */
+  kinds: ListedKinds;
   /** the SECTION_UI entry whose filter blocks are shown: the section's, or a category page's */
   uiKey?: string;
 };
 
-export async function FiltersPanel({ data, pairs, state, link, uiKey }: Props) {
+export async function FiltersPanel({ data, pairs, state, link, kinds, uiKey }: Props) {
   const t = await getTranslations("search");
   const locale = await getLocale();
   const tier2 = data.facets.filter((g) => g.tier === 2);
@@ -237,12 +239,7 @@ export async function FiltersPanel({ data, pairs, state, link, uiKey }: Props) {
 
   // tier 1: which categories are listed depends on what is selected
   const selected = state.profession ?? state.sector;
-  const categoryLink = listedKindLinks(
-    data.categories.map((c) => ({ key: c.key, slug: c.slug, name: c.name })),
-    state,
-    link,
-    pairs,
-  );
+
 
   const places = (
     <>
@@ -280,7 +277,7 @@ export async function FiltersPanel({ data, pairs, state, link, uiKey }: Props) {
         node: (
           <li>
             <Link
-              href={categoryLink(c.key)}
+              href={kinds.href(c.key)}
               scroll={false}
               className={`facet facet--check ${c.selected ? "facet--active" : ""} ${c.count === 0 && !c.selected ? "facet--zero" : ""}`}
             >

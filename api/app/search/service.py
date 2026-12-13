@@ -182,6 +182,8 @@ async def _category_facets(
         shown = children.get(selected.id, []) or [selected]  # professions of the sector
     else:
         shown = children.get(selected.parent_id, [])  # sibling professions
+    # a kind chosen with others from deeper down (single rooms beside flats) is listed too, to be let go
+    shown = [*shown, *(c for c in categories if c.id in chosen and c not in shown)]
     facets_shown = [
         CategoryFacet(
             id=c.id,

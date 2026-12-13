@@ -1,4 +1,4 @@
-import { chosenKinds, type KindPlace, KINDS_PARAM, makeKindLinks } from "@/lib/kind-choice";
+import { chosenKinds, kindPlaces, KINDS_PARAM, makeKindLinks } from "@/lib/kind-choice";
 import { type Linker, type ListState, makeFacetLinks } from "@/lib/list-url";
 import type { Pairs } from "@/lib/search-url";
 import type { FamilyKey, QuickKey } from "@/lib/message-keys";
@@ -114,19 +114,12 @@ export function buildKindTiles({ ui, categories, level, data, pairs, state, link
     ]),
   );
   // several kinds can be chosen at once; a second click lets one go (lib/kind-choice)
-  const places = new Map<string, KindPlace>(
-    [...kindsByKey].map(([key, { node, parent }]) => [
-      key,
-      {
-        alone: parent ? { sector: named(parent), profession: named(node) } : level === "sector" ? { sector: named(node), profession: null } : { profession: named(node) },
-        parent: parent && categoryKey(parent),
-      },
-    ]),
-  );
+  const places = kindPlaces(categories, level);
   const none = level === "sector" ? { sector: null } : { profession: null };
-  // a speciality chosen under a kind of the row (not a tile of its own) narrows that kind, it is no tile choice
+  // the path's most exact kind: single rooms, not all rooms; a speciality chosen under a kind of the row
+  // (not a tile of its own) narrows that kind, it is no tile choice
   const profession = state.profession && places.has(state.profession.key) ? state.profession.key : null;
-  const chosen = chosenKinds(level === "sector" ? [state.sector?.key, profession] : [profession], pairs);
+  const chosen = chosenKinds([profession ?? (level === "sector" ? state.sector?.key : null)], pairs);
   const kindLinks = makeKindLinks({ link, pairs, chosen, places, none });
   const kindHref = ({ node }: Kind) => kindLinks.href(categoryKey(node));
   const kindOn = ({ node }: Kind) => kindLinks.on(categoryKey(node));

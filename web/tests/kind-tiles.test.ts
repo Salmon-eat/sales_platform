@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
+import { kindPlaces, listedKindLinks, toggleKind } from "@/lib/kind-choice";
 import { buildKindTiles, type KindTilesInput } from "@/lib/kind-tiles";
 import { type ListState, makeLinker } from "@/lib/list-url";
 import type { Pairs } from "@/lib/search-url";
@@ -253,12 +254,29 @@ test("tiles add kinds: one alone in the path, two or more in the query, a second
   assert.equal(hrefs(two).all, "/es/sec-loc");
 });
 
-test("a kind inside a chosen one adds nothing; letting the outer one go lets the inner go too", () => {
+test("the path's most exact kind is the one chosen: single rooms beside flats, not every room", () => {
   const ui: SectionUi = { kindTiles: [] };
   const rooms = kind("rooms", { children: [kind("single")] });
   const state: ListState = { section: named("sec"), sector: named("rooms"), profession: named("single"), feature: null, location: null };
   const model = build({ ui, categories: [rooms, kind("flats")], state });
   const href = (key: string) => model!.tiles.find((t) => t.key === key)!.href;
-  assert.equal(href("flats"), "/es/sec-loc?kinds=flats,rooms");
-  assert.equal(href("rooms"), "/es/sec-loc");
+  assert.equal(href("flats"), "/es/sec-loc?kinds=flats,single");
+  // all rooms hold the single ones: choosing them replaces the narrower choice
+  assert.equal(href("rooms"), "/es/sec-loc/rooms-loc");
+});
+
+test("a kind inside a chosen one adds nothing; letting the outer one go lets the inner go too", () => {
+  const places = kindPlaces([kind("rooms", { children: [kind("single")] }), kind("flats")], "sector");
+  assert.deepEqual(toggleKind(["rooms", "flats"], "single", places), ["rooms", "flats"]);
+  assert.deepEqual(toggleKind(["single", "flats"], "rooms", places), ["flats", "rooms"]);
+  assert.deepEqual(toggleKind(["rooms", "single"], "rooms", places), []);
+});
+
+test("the kinds beside the results: the chips name those chosen together, a click lets one go", () => {
+  const categories = [kind("cars"), kind("bikes"), kind("vans")];
+  const state: ListState = { section: named("sec"), sector: null, profession: null, feature: null, location: null };
+  const kinds = listedKindLinks(categories, state, makeLinker("es", state), [["kinds", "bikes,cars"]]);
+  assert.deepEqual(kinds.listed, [{ key: "bikes", name: "BIKES" }, { key: "cars", name: "CARS" }]);
+  assert.equal(kinds.href("cars"), "/es/sec-loc/bikes-loc");
+  assert.equal(kinds.href("vans"), "/es/sec-loc?kinds=bikes,cars,vans");
 });

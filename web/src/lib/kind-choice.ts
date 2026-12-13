@@ -2,12 +2,15 @@
  * two or more in the query (?kinds=, by Spanish slug). A second click lets a kind go. */
 import type { ListPatch, Linker, ListState } from "./list-url";
 import { get, type Pairs, setParam } from "./search-url";
-import type { NamedSlug } from "./types";
+import { offeredKinds } from "./sections";
+import { categoryKey } from "./taxonomy";
+import type { CategoryNode } from "./types";
 
 export const KINDS_PARAM = "kinds";
 
 /** Where a kind goes when it is the only one chosen, and the kind it sits inside (rooms for single rooms). */
 export type KindPlace = { alone: ListPatch; parent: string | null };
+type NamedPlace = KindPlace & { name: string };
 
 /** The kinds chosen now: those in the path, and those in the query. */
 export function chosenKinds(inPath: (string | null | undefined)[], pairs: Pairs): string[] {
@@ -47,17 +50,36 @@ export function makeKindLinks({ link, pairs, chosen, places, none }: KindLinksIn
   };
 }
 
-/** The kinds the search lists beside the results (the sectors, or the chosen sector's professions), each
+/** Every kind a visitor can choose on a list page, by key: the section's kinds and the kinds inside them
+ * (single rooms under rooms), or a category page's own kinds (the drivers' specialities). */
+export function kindPlaces(categories: CategoryNode[], level: "sector" | "profession"): Map<string, NamedPlace> {
+  const named = (c: CategoryNode) => ({ key: categoryKey(c), slug: c.slug, name: c.name });
+  const place = (c: CategoryNode, alone: ListPatch, parent: string | null): [string, NamedPlace] => [categoryKey(c), { alone, parent, name: c.name }];
+  return new Map(
+    categories.flatMap((c) => [
+      place(c, level === "sector" ? { sector: named(c), profession: null } : { profession: named(c) }, null),
+      ...(level === "sector" ? offeredKinds(c.children ?? []).map((k) => place(k, { sector: named(c), profession: named(k) }, categoryKey(c))) : []),
+    ]),
+  );
+}
+
+/** The kinds the search lists beside the results (the section's kinds, or the chosen kind's own), each
  * switched on or off: shared by the filters panel and the chips above the results. */
-export function listedKindLinks(listed: NamedSlug[], state: ListState, link: Linker, pairs: Pairs) {
-  const bySector = !state.sector;
-  const links = makeKindLinks({
-    link,
-    pairs,
-    chosen: chosenKinds([state.profession?.key], pairs),
-    places: new Map(listed.map((c) => [c.key, { alone: bySector ? { sector: c, profession: null } : { profession: c }, parent: null }])),
-    none: bySector ? { sector: null } : { profession: null },
-  });
-  // a sector with no professions lists itself: a click lets it go
-  return (key: string) => (state.sector?.key === key && !state.profession ? link({ sector: null }, pairs) : links.href(key));
+export type ListedKinds = ReturnType<typeof listedKindLinks>;
+
+export function listedKindLinks(categories: CategoryNode[], state: ListState, link: Linker, pairs: Pairs) {
+  const sector = state.sector && categories.find((c) => categoryKey(c) === state.sector?.key);
+  // every kind the search may list, a retired one with older ads too
+  const places = sector ? kindPlaces(sector.children ?? [], "profession") : kindPlaces(categories, "sector");
+  const chosen = chosenKinds([state.profession?.key], pairs);
+  const links = makeKindLinks({ link, pairs, chosen, places, none: state.sector ? { profession: null } : { sector: null } });
+  return {
+    /** the kinds chosen together in the query, with their names */
+    listed: chosenKinds([], pairs).flatMap((key) => {
+      const place = places.get(key);
+      return place ? [{ key, name: place.name }] : [];
+    }),
+    // a kind with no kinds inside lists itself: a click lets it go
+    href: (key: string) => (state.sector?.key === key && !state.profession ? link({ sector: null }, pairs) : links.href(key)),
+  };
 }

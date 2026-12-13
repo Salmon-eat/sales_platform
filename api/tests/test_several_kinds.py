@@ -37,6 +37,10 @@ async def test_several_kinds_list_the_ads_of_each(api, db, make):
     # the counts of the kinds not chosen stay, so their tiles keep their numbers
     assert page["category_counts"]["test-vans"] == 1
 
+    # a kind from deeper down chosen with others is listed beside the results too, to be let go
+    deeper = (await api.get(f"{base}&kinds=test-scooters,{cars_key}")).json()
+    assert {c["key"] for c in deeper["categories"] if c["selected"]} == {cars_key, "test-scooters"}
+
     unknown = (await api.get(f"{base}&kinds=nope")).json()
     assert "kinds" not in unknown["canonical_query"]
     assert unknown["total"] == 4
