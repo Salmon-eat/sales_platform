@@ -5,6 +5,7 @@ import { ChevronDown } from "lucide-react";
 import { type KeyboardEvent, useEffect, useId, useMemo, useRef, useState } from "react";
 
 import { exactOption, matchOptions } from "@/lib/option-search";
+import { revealInList } from "@/lib/popup-scroll";
 
 type Option = { id: number | string; name: string };
 
@@ -46,10 +47,10 @@ export function SearchSelect({ name, options, placeholder, pickFromList, noMatch
     input.current?.setCustomValidity(query.trim() && !chosen ? pickFromList : "");
   }, [query, chosen, pickFromList]);
 
-  // the arrows walk a long list: keep the highlighted option in sight
+  // the arrows walk a long list: keep the highlighted option in sight (the list scrolls, never the page)
   useEffect(() => {
-    if (open) document.getElementById(`${listId}-${active}`)?.scrollIntoView({ block: "nearest" });
-  }, [open, active, listId]);
+    revealInList(document.getElementById(listId), document.getElementById(`${listId}-${active}`));
+  }, [active, listId]);
 
   // the name typed in full counts as picked; true when that changed the choice
   const pickTyped = () => {

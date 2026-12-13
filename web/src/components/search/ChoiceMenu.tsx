@@ -4,6 +4,8 @@ import { PopupTop } from "@/components/PopupTop";
 import { Check } from "lucide-react";
 import { type KeyboardEvent, type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 
+import { revealInList } from "@/lib/popup-scroll";
+
 export type Choice = { value: string; label: string };
 
 type Props = {
@@ -58,8 +60,8 @@ export function ChoiceMenu({ value, options, onChange, trigger, label, className
 
   // keep the highlighted choice in view while moving through a long list (car makes)
   useEffect(() => {
-    if (open) list.current?.querySelectorAll('[role="option"]')[active]?.scrollIntoView({ block: "nearest" });
-  }, [open, active]);
+    revealInList(list.current, list.current?.querySelectorAll('[role="option"]')[active]);
+  }, [active]);
 
   function openList() {
     setActive(Math.max(0, options.findIndex((o) => o.value === value)));

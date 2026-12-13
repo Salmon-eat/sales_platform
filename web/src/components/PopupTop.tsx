@@ -4,8 +4,9 @@ import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 
-/** the height of the top row: the bar runs below it */
-const HEAD_PX = 34;
+import { POPUP_TOP_PX as HEAD_PX } from "@/lib/popup-scroll";
+
+/** the scroll bar never gets shorter than this; it runs below the top row (HEAD_PX) */
 const MIN_BAR_PX = 24;
 
 /**
