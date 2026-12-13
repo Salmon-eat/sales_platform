@@ -2,6 +2,7 @@ import { CrawlLink as Link } from "@/components/CrawlLink";
 
 import { iconByName } from "@/lib/category-icons";
 import type { KindTilesModel } from "@/lib/kind-tiles";
+import { toggleMark } from "@/lib/navigation-pending";
 
 /** Every kind of the page under its family, folded under "All categories (36)", each with its count and,
  * where the client gave one, its photo in place of the icon. */
@@ -18,7 +19,11 @@ export function KindCatalogue({ catalogue, summary }: { catalogue: NonNullable<K
                 const Icon = iconByName(kind.icon);
                 return (
                   <li key={kind.key} className={kind.inside ? "kind-catalogue__inside" : undefined}>
-                    <Link href={kind.href} className={kind.on ? "kind-catalogue__link kind-catalogue__link--on" : "kind-catalogue__link"}>
+                    <Link
+                      href={kind.href}
+                      className={kind.on ? "kind-catalogue__link kind-catalogue__link--on" : "kind-catalogue__link"}
+                      {...toggleMark(`catalogue:${kind.key}`)}
+                    >
                       {kind.photo ? (
                         <img src={kind.photo} alt="" width={72} height={48} loading="lazy" className="kind-catalogue__photo" />
                       ) : (

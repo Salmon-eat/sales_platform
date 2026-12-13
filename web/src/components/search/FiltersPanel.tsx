@@ -5,6 +5,7 @@ import { Fragment, type ReactNode } from "react";
 
 import { iconByName } from "@/lib/category-icons";
 import type { ListedKinds } from "@/lib/kind-choice";
+import { toggleMark } from "@/lib/navigation-pending";
 import { facetTitle, facetValueLabel, NEW_PERIOD, onValue } from "@/lib/facets";
 import { valuePhotos } from "@/lib/filter-photos";
 import { clearAllHref, type Linker, type ListState, makeFacetLinks } from "@/lib/list-url";
@@ -84,6 +85,7 @@ export async function FiltersPanel({ data, pairs, state, link, kinds, uiKey }: P
         <Link
           href={facetLink(group.key, value, group.type)}
           scroll={false}
+          {...toggleMark(`${group.key}:${value}`)}
           className={`facet facet--${kind} ${on ? "facet--active" : ""} ${count === 0 && !on ? "facet--zero" : ""}`}
           aria-current={on ? "true" : undefined}
           rel={group.key === "housing" ? undefined : "nofollow"}
@@ -255,6 +257,7 @@ export async function FiltersPanel({ data, pairs, state, link, kinds, uiKey }: P
           <li key={p.slug}>
             <Link
               href={link({ location: p.selected ? null : p.slug }, noLocation)}
+              {...toggleMark(`place:${p.slug}`)}
               scroll={false}
               className={`facet facet--check ${p.selected ? "facet--active" : ""}`}
             >
@@ -278,6 +281,7 @@ export async function FiltersPanel({ data, pairs, state, link, kinds, uiKey }: P
           <li>
             <Link
               href={kinds.href(c.key)}
+              {...toggleMark(`kind:${c.key}`)}
               scroll={false}
               className={`facet facet--check ${c.selected ? "facet--active" : ""} ${c.count === 0 && !c.selected ? "facet--zero" : ""}`}
             >

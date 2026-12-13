@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { leadsElsewhere, navStore, scopeOf, startsNavigation } from "@/lib/navigation-pending";
+import { leadsElsewhere, navStore, queueToggle, scopeOf, startsNavigation } from "@/lib/navigation-pending";
 
 const HERE = "https://citobazar.com/ua/transport/avto?a.fuel=diesel";
 const plain = { button: 0, ctrlKey: false, metaKey: false, shiftKey: false, altKey: false };
@@ -58,4 +58,11 @@ test("the store: a start is pending until its page comes; an old timer never end
   navStore.finish(); // nothing pending: no news
   stop();
   assert.deepEqual(seen, [true, true, false]);
+});
+
+test("clicks on choices while a page comes wait in order; a second click on one takes it back", () => {
+  let queue = queueToggle([], "tile:cars");
+  queue = queueToggle(queue, "a.fuel:diesel");
+  assert.deepEqual(queue, ["tile:cars", "a.fuel:diesel"]);
+  assert.deepEqual(queueToggle(queue, "tile:cars"), ["a.fuel:diesel"]);
 });

@@ -23,6 +23,19 @@ export const LIST_ITEMS_ATTR = "data-list-items";
 export const LIST_PAGE_MARK = { [LIST_PAGE_ATTR]: "" } as const;
 export const LIST_ITEMS_MARK = { [LIST_ITEMS_ATTR]: "" } as const;
 
+/**
+ * A link that switches one choice on or off (a filter, a kind's tile), named the same on every page: a
+ * click on it while a page is still coming waits, then clicks it again on the page that came, so two quick
+ * clicks both count (each link is built from the page it sits on and knows nothing of the other click).
+ */
+export const TOGGLE_ATTR = "data-toggle";
+export const toggleMark = (key: string) => ({ [TOGGLE_ATTR]: key });
+
+/** The waiting clicks after one more: a second click on the same choice takes the first back. */
+export function queueToggle(queue: string[], key: string): string[] {
+  return queue.includes(key) ? queue.filter((k) => k !== key) : [...queue, key];
+}
+
 type Click = { button: number; ctrlKey: boolean; metaKey: boolean; shiftKey: boolean; altKey: boolean };
 type Anchor = { href: string; target: string; hasDownload: boolean };
 

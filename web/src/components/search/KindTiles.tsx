@@ -5,7 +5,7 @@ import { iconByName } from "@/lib/category-icons";
 import { facetValueLabel } from "@/lib/facets";
 import { buildKindTiles } from "@/lib/kind-tiles";
 import type { Linker, ListState } from "@/lib/list-url";
-import { LIST_PAGE_MARK } from "@/lib/navigation-pending";
+import { LIST_PAGE_MARK, toggleMark } from "@/lib/navigation-pending";
 import type { Pairs } from "@/lib/search-url";
 import { isJobsSection, sectionUi } from "@/lib/sections";
 import type { CategoryNode, SearchResponse } from "@/lib/types";
@@ -65,6 +65,7 @@ export async function KindTiles({ uiKey, ...input }: Props) {
               rel={tile.nofollow ? "nofollow" : undefined}
               className={["kind-tile", tile.photo && "kind-tile--photo", tile.on && "kind-tile--on"].filter(Boolean).join(" ")}
               aria-current={tile.on ? "page" : undefined}
+              {...toggleMark(`tile:${tile.key}`)}
             >
               {tile.photo && <img src={tile.photo} alt="" width={240} height={160} loading="lazy" className="kind-tile__photo" />}
               {/* on a photo the icon sits small before the name, as in the client's mock-up */}

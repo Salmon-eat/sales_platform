@@ -4,7 +4,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
-import { IDLE, navStore, scopeOf, startsNavigation } from "@/lib/navigation-pending";
+import { IDLE, navStore, queueToggle, scopeOf, startsNavigation, TOGGLE_ATTR } from "@/lib/navigation-pending";
 
 /** a page that comes this fast needs no bar: it would only flicker */
 const SHOW_AFTER_MS = 150;
@@ -23,6 +23,7 @@ const serverSnapshot = () => IDLE;
 
 /** the filter shown as picked ahead of its page (data-picking) goes back to how the page drew it */
 const unpick = () => document.querySelectorAll("[data-picking]").forEach((el) => el.removeAttribute("data-picking"));
+const toggleLink = (key: string) => document.querySelector<HTMLAnchorElement>(`a[${TOGGLE_ATTR}="${CSS.escape(key)}"]`);
 
 function useOnline(): boolean {
   // the server cannot know; assume online, then ask the browser once it runs
@@ -55,6 +56,10 @@ export function NavigationFeedback() {
   const [slow, setSlow] = useState(false);
   // the page React shows now, to tell Back to another page from Back to a #spot on this one
   const shown = useRef("");
+  // choices clicked while a page was coming, to click again once it is in (lib/navigation-pending)
+  const waiting = useRef<string[]>([]);
+  // the clicks still waiting keep their new look
+  const markWaiting = () => waiting.current.forEach((key) => toggleLink(key)?.setAttribute("data-picking", ""));
 
   // the start: a click on a link to another page of the site, or Back/Forward
   useEffect(() => {
@@ -63,10 +68,18 @@ export function NavigationFeedback() {
       if (!anchor) return;
       const link = { href: anchor.href, target: anchor.target, hasDownload: anchor.hasAttribute("download") };
       if (!startsNavigation(e, link, window.location.href)) return;
-      // a filter shows its new tick at once (styles in site.css/base.css), before the list comes
-      // only the last one: the newer link was built without the earlier click, so it replaces it
+      const toggle = anchor.getAttribute(TOGGLE_ATTR);
+      if (toggle !== null && navStore.get().pending) {
+        // a page is still coming: this link knows nothing of the click before, so it waits for that page
+        e.preventDefault();
+        e.stopPropagation();
+        waiting.current = queueToggle(waiting.current, toggle);
+        anchor.toggleAttribute("data-picking");
+        return;
+      }
+      // a choice shows its new look at once (styles in site.css/base.css), before the list comes
       unpick();
-      if (anchor.classList.contains("facet")) anchor.setAttribute("data-picking", "");
+      if (toggle !== null) anchor.setAttribute("data-picking", "");
       navStore.start(scopeOf(anchor));
     };
     const onHistory = () => {
@@ -86,6 +99,17 @@ export function NavigationFeedback() {
   useEffect(() => {
     shown.current = pathname + (search ? `?${search}` : "");
     navStore.finish();
+    // the next waiting choice, on the page that came: its link now knows the earlier clicks (one the new
+    // page no longer has is let go)
+    while (waiting.current.length) {
+      const [next, ...rest] = waiting.current;
+      waiting.current = rest;
+      const link = toggleLink(next);
+      if (!link) continue;
+      link.click();
+      markWaiting();
+      break;
+    }
   }, [pathname, search]);
 
   useEffect(() => {
@@ -93,11 +117,14 @@ export function NavigationFeedback() {
     if (!nav.pending) {
       root.removeAttribute("data-nav");
       unpick();
+      // a page that never came lets the waiting clicks go too
+      waiting.current = [];
       setSlow(false);
       setBar((current) => (current === "running" ? "done" : "idle"));
       const fade = window.setTimeout(() => setBar("idle"), DONE_MS);
       return () => window.clearTimeout(fade);
     }
+    markWaiting();
     const show = window.setTimeout(() => {
       setBar("running");
       root.setAttribute("data-nav", nav.scope);
