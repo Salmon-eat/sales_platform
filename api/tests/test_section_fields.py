@@ -62,26 +62,33 @@ async def test_a_kind_offers_only_the_section_fields_it_names(db: AsyncSession, 
     assert nodes["test-part"].section_fields == ["warranty"]
 
 
-async def test_a_field_left_out_keeps_the_values_already_in_old_ads(db: AsyncSession, tmp_path: Path) -> None:
+async def test_a_field_left_out_goes_from_that_kinds_ads_only(db: AsyncSession, tmp_path: Path) -> None:
     await seed_taxonomy(db, _seed(tmp_path / "a.json", {}))
-    part = await _kind(db, "test-part")
-    listing = Listing(
-        section_id=part.section_id,
-        category_id=part.id,
-        location_scope="spain_wide",
-        status="draft",
-        original_lang="es",
-        source="private",
-        contact={"phone": "+34600000000"},
-        attributes={"km": 1200, "warranty": True},
-    )
-    db.add(listing)
+    car, part = await _kind(db, "test-car"), await _kind(db, "test-part")
+    ads = []
+    for kind in (car, part):
+        listing = Listing(
+            section_id=kind.section_id,
+            category_id=kind.id,
+            location_scope="spain_wide",
+            status="draft",
+            original_lang="es",
+            source="private",
+            contact={"phone": "+34600000000"},
+            attributes={"km": 1200, "warranty": True},
+        )
+        db.add(listing)
+        ads.append(listing)
     await db.flush()
 
-    await seed_taxonomy(db, _seed(tmp_path / "b.json", {"section_fields": ["warranty"]}))
+    report = await seed_taxonomy(db, _seed(tmp_path / "b.json", {"section_fields": ["warranty"]}))
 
-    await db.refresh(listing)
-    assert listing.attributes == {"km": 1200, "warranty": True}
+    for listing in ads:
+        await db.refresh(listing)
+    # an old part's mileage would still be filtered and counted where parts have none
+    assert ads[0].attributes == {"km": 1200, "warranty": True}
+    assert ads[1].attributes == {"warranty": True}
+    assert any("lost 'km'" in w for w in report.warnings)
     km = await db.scalar(select(AttributeDefinition).where(AttributeDefinition.key == "km"))
     assert not part.takes(km)
 

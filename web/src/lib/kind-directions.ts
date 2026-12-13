@@ -71,7 +71,10 @@ export function buildDirections({ ui, categories, data, pairs, state, link, labe
   const places = kindPlaces(categories, "sector");
   // the words, the place and the sort stay; the page number does not, nor the kinds chosen before
   const rest = setParam(setParam(pairs, KINDS_PARAM, null), "page", null);
-  const shown = (d: Direction) => d.kinds.filter((k) => byKey.has(k) && offersKind(counts[k], kinds.includes(k)));
+  // a kind's own filter (a car make) counts the other kinds as empty although it would not apply to them:
+  // while one is on, the counts do not hide a way to another kind
+  const ownFilter = pairs.some(([k]) => k.startsWith("a."));
+  const shown = (d: Direction) => d.kinds.filter((k) => byKey.has(k) && (ownFilter || offersKind(counts[k], kinds.includes(k))));
   const scope = (keys: string[]) => {
     const alone = keys.length === 1 ? places.get(keys[0])?.alone : undefined;
     if (alone) return link(alone, rest);

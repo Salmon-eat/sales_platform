@@ -82,7 +82,8 @@ test("a direction opens its kinds with ads; its card closes it, dropping a kind'
   assert.equal(model.cards[0].on, true);
   assert.equal(model.cards[0].href, "/es/motor-loc?sort=price_asc");
   assert.equal(model.open?.key, "vehiculos");
-  assert.deepEqual(model.open?.tiles.map((t) => [t.key, t.on, t.count]), [["coches", false, 5], ["motos", false, 2]]);
+  // a make is chosen, so the counts hide nothing (camiones has none)
+  assert.deepEqual(model.open?.tiles.map((t) => [t.key, t.on, t.count]), [["coches", false, 5], ["motos", false, 2], ["camiones", false, 0]]);
   assert.equal(model.open?.tiles[0].href, "/es/motor-loc/coches-loc?a.brand=bmw&sort=price_asc");
   assert.equal(model.open?.tiles[0].photo, "/kinds/motor/coches.webp");
   assert.equal(model.open?.tiles[1].photo, undefined);
@@ -133,4 +134,19 @@ test("a kind alone in its direction goes back to the section, not to itself", ()
   })!;
   assert.deepEqual(model.open?.tiles.map((t) => t.key), ["motos"]);
   assert.equal(model.open?.tiles[0].href, "/es/motor-loc");
+});
+
+test("a kind's own filter does not hide the ways to the other kinds", () => {
+  // a make chosen on Coches counts the parts as none, though the make would not apply to them
+  const model = buildDirections({
+    ui,
+    categories,
+    data: { categories: [], facets: [], category_counts: { coches: 2, motos: 0, camiones: 0, agricola: 0, recambios: 0 } } as unknown as SearchResponse,
+    pairs: [["a.brand", "bmw"]],
+    state: on("coches"),
+    link: makeLinker("es", on("coches")),
+    labels: { direction: (key) => `dir:${key}`, facetValue: (group, value) => `${group.key}=${value}` },
+  })!;
+  assert.deepEqual(model.cards.map((c) => c.key), ["vehiculos", "maquinaria", "recambios"]);
+  assert.deepEqual(model.open?.tiles.map((t) => t.key), ["coches", "motos", "camiones"]);
 });

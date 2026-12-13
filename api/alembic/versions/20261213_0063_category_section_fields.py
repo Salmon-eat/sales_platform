@@ -2,8 +2,8 @@
 
 Motor's fields of the whole section (mileage, fuel, DGT label, upholstery…) were offered for every kind,
 spare parts and machines included. The master spec 1.2 (2026-12-13) asks for no car fields there, so a
-category may now list the section fields it takes; none listed keeps all of them, as before. Values
-already stored in old ads stay in place: they are only no longer offered, filtered or shown.
+category may now list the section fields it takes; none listed keeps all of them, as before. The seed
+then takes those fields' values out of that kind's ads, as it does for any field taken out.
 
 Revision ID: 0063
 Revises: 0062

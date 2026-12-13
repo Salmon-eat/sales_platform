@@ -201,6 +201,31 @@ async def _drop_moved_down(
             )
 
 
+async def _drop_untaken_section_fields(
+    session: AsyncSession, report: SeedReport, section: Section, category: Category, section_keys: set[str]
+) -> None:
+    """A section field a kind no longer takes goes from that kind's ads, as a field taken out does: an
+    old part's mileage would otherwise still be filtered and counted where parts have no mileage. One
+    statement per field (a seed runs at deploy), never one per ad."""
+    if category.section_fields is None:
+        return
+    kind = or_(
+        Listing.category_id == category.id,
+        Listing.category_id.in_(select(Category.id).where(Category.parent_id == category.id)),
+    )
+    for key in sorted(section_keys - set(category.section_fields)):
+        result = await session.execute(
+            update(Listing)
+            .where(kind, Listing.attributes.has_key(key))
+            .values(attributes=Listing.attributes - key)
+        )
+        if result.rowcount:
+            report.warnings.append(
+                f"{section.key}/{category.slug['es']}: {result.rowcount} ads lost {key!r}, "
+                "the kind takes it no more"
+            )
+
+
 async def _drop_retired_options(session: AsyncSession, report: SeedReport) -> None:
     """A value taken out of a list ("tipper" vans) goes from the ads too, for the same reason a field
     does: the ad could not be saved again with a value its field no longer knows. Run once the whole
@@ -311,6 +336,7 @@ async def _upsert_category(
     category.seo_text = data.get("seo_text", {})
     await session.flush()
     report.categories += 1
+    await _drop_untaken_section_fields(session, report, section, category, section_keys)
 
     # the parent's fields are seeded before its professions, so a field moved up is already there
     parent_keys: frozenset[str] = frozenset()
