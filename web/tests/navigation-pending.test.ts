@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { leadsElsewhere, navStore, looksSwitched, scopeOf, startsNavigation } from "@/lib/navigation-pending";
+import { leadsElsewhere, navStore, looksSwitched, scopeOf, startsNavigation, waitsForPage } from "@/lib/navigation-pending";
 
 const HERE = "https://citobazar.com/ua/transport/avto?a.fuel=diesel";
 const plain = { button: 0, ctrlKey: false, metaKey: false, shiftKey: false, altKey: false };
@@ -66,4 +66,12 @@ test("a waiting choice looks switched after an odd number of clicks; every click
   assert.equal(looksSwitched(["a.fuel:diesel"], "tile"), false);
   // the click whose page is coming counts too: three clicks on one choice end switched
   assert.equal(looksSwitched(["tile", "tile", "tile"], "tile"), true);
+});
+
+test("a choice waits only for the same list on its way, never for another page", () => {
+  assert.equal(waitsForPage("kind:coches", { pending: true, scope: "list", id: 3 }), true);
+  // another section or an ad is coming: the click goes as a plain link
+  assert.equal(waitsForPage("kind:coches", { pending: true, scope: "page", id: 3 }), false);
+  assert.equal(waitsForPage("kind:coches", { pending: false, scope: "list", id: 3 }), false);
+  assert.equal(waitsForPage(null, { pending: true, scope: "list", id: 3 }), false);
 });

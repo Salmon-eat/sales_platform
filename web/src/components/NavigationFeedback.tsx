@@ -4,7 +4,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
-import { IDLE, looksSwitched, navStore, scopeOf, startsNavigation, TOGGLE_ATTR } from "@/lib/navigation-pending";
+import { IDLE, looksSwitched, navStore, scopeOf, startsNavigation, TOGGLE_ATTR, waitsForPage } from "@/lib/navigation-pending";
 
 /** a page that comes this fast needs no bar: it would only flicker */
 const SHOW_AFTER_MS = 150;
@@ -77,8 +77,8 @@ export function NavigationFeedback() {
       const link = { href: anchor.href, target: anchor.target, hasDownload: anchor.hasAttribute("download") };
       if (!startsNavigation(e, link, window.location.href)) return;
       const toggle = anchor.getAttribute(TOGGLE_ATTR);
-      if (toggle !== null && navStore.get().pending) {
-        // a page is still coming: this link knows nothing of the click before, so it waits for that page
+      if (waitsForPage(toggle, navStore.get())) {
+        // the list is still coming: this link knows nothing of the click before, so it waits for that list
         e.preventDefault();
         e.stopPropagation();
         waiting.current = [...waiting.current, toggle];

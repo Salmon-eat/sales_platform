@@ -31,6 +31,13 @@ export const LIST_ITEMS_MARK = { [LIST_ITEMS_ATTR]: "" } as const;
 export const TOGGLE_ATTR = "data-toggle";
 export const toggleMark = (key: string) => ({ [TOGGLE_ATTR]: key });
 
+/** A choice clicked while a page is coming waits for it only when that page is the same list, refined: on
+ * another page (another section, an ad) the same-named filter means something else, and replaying it there
+ * would change results the visitor never asked to change. Anything else navigates as usual. */
+export function waitsForPage(toggle: string | null, nav: NavState): toggle is string {
+  return toggle !== null && nav.pending && nav.scope === "list";
+}
+
 /** A waiting choice looks switched when it was clicked an odd number of times: clicks are kept in order and
  * all replayed, since cutting a pair out is wrong for a choice that replaces another (a town, a sort). */
 export function looksSwitched(waiting: string[], key: string): boolean {
