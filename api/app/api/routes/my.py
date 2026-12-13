@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field
 
 from app.api.deps import CurrentUser, RedisDep, SessionDep
 from app.core.config import settings
+from app.core.pro_directions import DIRECTIONS
 from app.models import Order, Resume
 from app.models.listing import MAX_PHOTOS
 from app.models.review import MAX_REPLY, MAX_REVIEW
@@ -444,6 +445,13 @@ async def checkout(order_id: int, user: CurrentUser, session: SessionDep) -> dic
 async def my_company(user: CurrentUser, session: SessionDep, lang: Lang = "es") -> MyCompanyOut | None:
     firm = await companies.get_own(session, user)
     return await companies.mine_out(session, firm, lang) if firm else None
+
+
+@router.get("/company/directions")
+async def company_directions(user: CurrentUser) -> dict[str, list[str]]:
+    """The directions a firm may choose and the needs of each, in order: the company form offers exactly
+    what PUT /company accepts. Here and not under /companies, where it would shadow a firm's slug."""
+    return {direction: list(needs) for direction, needs in DIRECTIONS.items()}
 
 
 @router.put("/company", response_model=MyCompanyOut)

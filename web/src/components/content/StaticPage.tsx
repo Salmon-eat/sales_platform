@@ -50,6 +50,10 @@ export async function StaticPage({ locale, page, title, tab, edit, next }: Props
   if (page === "account") {
     // signed in: the profile is on top; saved listings and applications still come from this browser
     const account = await getAccount();
+    // the firm and the choices its form offers come from two independent requests
+    const [firm, directionOptions] = account
+      ? await Promise.all([getMyCompany(locale), getProDirections()])
+      : [null, {}];
     return (
       <>
         <PageHero crumbs={crumbs} title={title} />
@@ -71,8 +75,8 @@ export async function StaticPage({ locale, page, title, tab, edit, next }: Props
                   .sort((a, b) => a.name.localeCompare(b.name, locale))}
               />
               <CompanyForm
-                initial={await getMyCompany(locale)}
-                directionOptions={await getProDirections()}
+                initial={firm}
+                directionOptions={directionOptions}
                 taxonomy={await orFallback(getTaxonomy(locale), { sections: [] })}
                 cities={(await orFallback(getPopularLocations(locale, 50), []))
                   .filter((place): place is typeof place & { id: number } => typeof place.id === "number")

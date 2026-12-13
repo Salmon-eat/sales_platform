@@ -372,8 +372,10 @@ async def _upsert_category(
     known = taken | {a["key"] for a in data.get("attributes", [])}
     known |= parent_keys
     category.compare_by = data.get("compare_by")
-    if category.compare_by is not None and category.compare_by not in known:
-        raise SeedError(f"{where}: compare_by {category.compare_by!r} is not an attribute of this category")
+    single_choices = {a["key"] for a in data.get("attributes", []) if a.get("type") == "enum"}
+    if category.compare_by is not None and category.compare_by not in single_choices:
+        # one value per ad, or an ad would sit in several groups at once
+        raise SeedError(f"{where}: compare_by {category.compare_by!r} is not a single-choice field of it")
     required = data.get("required", [])
     if unknown := sorted(set(required) - known):
         raise SeedError(f"{where}: required {unknown} are not attributes of this category")

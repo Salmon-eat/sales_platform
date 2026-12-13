@@ -80,8 +80,9 @@ class Category(Base):
 
     def compare_group(self, attributes: dict[str, Any] | None) -> str:
         """What an ad of this kind is compared within: the kind, and the value of its compare_by field."""
+        # the id: a Spanish slug can repeat in another section (maquinaria-agricola in jobs and in Motor)
         value = (attributes or {}).get(self.compare_by) if self.compare_by else None
-        return f"{self.slug['es']}:{value}" if value else self.slug["es"]
+        return f"{self.id}:{value}" if isinstance(value, str) and value else str(self.id)
 
     def written_words(self) -> list[tuple[str, str]]:
         """Every (language, phrase) that means this category: its names, then the seeded and the learned

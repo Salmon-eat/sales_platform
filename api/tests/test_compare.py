@@ -61,4 +61,17 @@ async def test_a_kind_compared_by_a_field_keeps_one_value_of_it(api, db, login, 
 
     got = (await api.get(f"/v1/listings/compare?ids={brakes.id},{tyres.id},{more_brakes.id}")).json()
     assert [item["card"]["id"] for item in got] == [brakes.id, more_brakes.id]
-    assert {item["card"]["compare_group"] for item in got} == {f"{parts.slug['es']}:frenos"}
+    assert {item["card"]["compare_group"] for item in got} == {f"{parts.id}:frenos"}
+
+
+async def test_kinds_with_one_slug_in_two_sections_are_not_compared(api, db, login, make):
+    owner = await login.user()
+    machine = await make.listing(owner)
+    namesake = await make.profession()
+    namesake.slug = (await make.category()).slug
+    job = await make.listing(owner)
+    job.category_id, job.section_id = namesake.id, namesake.section_id
+    await db.flush()
+
+    got = (await api.get(f"/v1/listings/compare?ids={machine.id},{job.id}")).json()
+    assert [item["card"]["id"] for item in got] == [machine.id]

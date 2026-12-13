@@ -39,7 +39,9 @@ function reason(error: unknown): string {
 
 /** What the company form offers: the API's own list of directions and needs. */
 export async function getProDirections(): Promise<ProOptions> {
-  return apiFetch<ProOptions>("/companies/directions").catch(() => ({}));
+  const token = await accountToken();
+  if (!token) return {};
+  return apiFetch<ProOptions>("/my/company/directions", { token }).catch(() => ({}));
 }
 
 export async function getMyCompany(lang: string): Promise<MyCompany | null> {

@@ -43,6 +43,7 @@ async def test_a_firm_that_chose_nothing_has_no_directions(api, login) -> None:
     assert saved["contact_name"] is None
 
 
-async def test_the_form_gets_the_list_the_api_checks(api):
-    got = (await api.get("/v1/companies/directions")).json()
+async def test_the_form_gets_the_list_the_api_checks(api, login):
+    headers = await login.headers(await login.user())
+    got = (await api.get("/v1/my/company/directions", headers=headers)).json()
     assert got == {direction: list(needs) for direction, needs in DIRECTIONS.items()}
