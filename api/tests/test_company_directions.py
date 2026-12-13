@@ -1,5 +1,6 @@
 """A firm ticks the directions it wants Citobazar for, and what it wants in each (master spec 1.2, 6.1)."""
 
+from app.core.pro_directions import DIRECTIONS
 from app.models import UserRole
 
 
@@ -40,3 +41,8 @@ async def test_a_firm_that_chose_nothing_has_no_directions(api, login) -> None:
     saved = (await api.put("/v1/my/company", json={"name": "Firma"}, headers=headers)).json()
     assert saved["directions"] == {}
     assert saved["contact_name"] is None
+
+
+async def test_the_form_gets_the_list_the_api_checks(api):
+    got = (await api.get("/v1/companies/directions")).json()
+    assert got == {direction: list(needs) for direction, needs in DIRECTIONS.items()}

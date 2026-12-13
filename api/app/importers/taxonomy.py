@@ -371,6 +371,9 @@ async def _upsert_category(
     taken = section_keys if category.section_fields is None else set(category.section_fields)
     known = taken | {a["key"] for a in data.get("attributes", [])}
     known |= parent_keys
+    category.compare_by = data.get("compare_by")
+    if category.compare_by is not None and category.compare_by not in known:
+        raise SeedError(f"{where}: compare_by {category.compare_by!r} is not an attribute of this category")
     required = data.get("required", [])
     if unknown := sorted(set(required) - known):
         raise SeedError(f"{where}: required {unknown} are not attributes of this category")

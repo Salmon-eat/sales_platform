@@ -5,7 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 
 import { myChats } from "@/app/[locale]/chat-actions";
-import { getMyCompany } from "@/app/[locale]/company-actions";
+import { getMyCompany, getProDirections } from "@/app/[locale]/company-actions";
 import { myCandidates } from "@/app/[locale]/employer-actions";
 import { getResume } from "@/app/[locale]/resume-actions";
 import { mySearches } from "@/app/[locale]/search-actions";
@@ -72,6 +72,7 @@ export async function StaticPage({ locale, page, title, tab, edit, next }: Props
               />
               <CompanyForm
                 initial={await getMyCompany(locale)}
+                directionOptions={await getProDirections()}
                 taxonomy={await orFallback(getTaxonomy(locale), { sections: [] })}
                 cities={(await orFallback(getPopularLocations(locale, 50), []))
                   .filter((place): place is typeof place & { id: number } => typeof place.id === "number")

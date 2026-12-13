@@ -12,7 +12,7 @@ import type { Locale } from "@/i18n/routing";
 import { cardFacts } from "@/lib/card-facts";
 import { iconByName } from "@/lib/category-icons";
 import { ago } from "@/lib/listing-format";
-import { compareGroup, sectionUi } from "@/lib/sections";
+import { sectionUi } from "@/lib/sections";
 import type { ListingCard as Card } from "@/lib/types";
 
 /** enough to tell one car from the next (fuel, gearbox, year...); the rest is on the ad's page */
@@ -224,7 +224,7 @@ function TileCard({ listing, locale, note, showKind }: { listing: Card; locale: 
           <span>{ago(listing.published_at, locale)}</span>
         </p>
         {note && <p className="listing-note">{note}</p>}
-        {sectionUi(listing.section_key).compare && <CompareToggle id={listing.id} kind={compareGroup(listing)} />}
+        {sectionUi(listing.section_key).compare && <CompareToggle id={listing.id} kind={listing.compare_group} />}
       </div>
     </article>
   );

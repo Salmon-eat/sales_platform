@@ -64,6 +64,9 @@ class Category(Base):
     # the section-wide fields an ad here carries; none named: all of them. Spare parts and machines have no
     # mileage, fuel label or upholstery (master spec 1.2: no car fields for parts or machines)
     section_fields: Mapped[list[str] | None] = mapped_column(ARRAY(String(50)))
+    # ads here are compared only with ads of the same value of this field: brakes with brakes, not with
+    # tyres (master spec 1.2); none: the whole kind compares together
+    compare_by: Mapped[str | None] = mapped_column(String(50))
 
     section: Mapped[Section] = relationship(back_populates="categories", lazy="raise")
     attributes: Mapped[list["AttributeDefinition"]] = relationship(lazy="raise")
@@ -74,6 +77,11 @@ class Category(Base):
         if attribute.section_id is None or self.section_fields is None:
             return True
         return attribute.key in self.section_fields
+
+    def compare_group(self, attributes: dict[str, Any] | None) -> str:
+        """What an ad of this kind is compared within: the kind, and the value of its compare_by field."""
+        value = (attributes or {}).get(self.compare_by) if self.compare_by else None
+        return f"{self.slug['es']}:{value}" if value else self.slug["es"]
 
     def written_words(self) -> list[tuple[str, str]]:
         """Every (language, phrase) that means this category: its names, then the seeded and the learned

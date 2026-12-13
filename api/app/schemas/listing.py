@@ -242,6 +242,7 @@ class ListingCard(BaseModel):
     section_key: str
     category: ListingCategoryRef
     sector: ListingCategoryRef | None
+    compare_group: str = Field(description="ads are compared side by side only within one group")
     location: LocationBrief | None
     location_scope: LocationScope
     salary_min: int | None

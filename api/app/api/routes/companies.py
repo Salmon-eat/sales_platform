@@ -5,6 +5,7 @@ from typing import Annotated, Any
 from fastapi import APIRouter, Query
 
 from app.api.deps import RedisDep, SessionDep
+from app.core.pro_directions import DIRECTIONS
 from app.schemas.common import Lang
 from app.schemas.company import CompanyContactOut
 from app.services import companies
@@ -27,6 +28,13 @@ async def catalogue(
     return await companies.catalogue(
         session, lang, q, category_id, city, page, per_page, redis=redis, section_key=section
     )
+
+
+@router.get("/directions")
+async def directions() -> dict[str, list[str]]:
+    """The directions a firm may choose and the needs of each, in order: the company form offers exactly
+    what the API accepts (declared before /{slug}, which would take the word for a firm's slug)."""
+    return {direction: list(needs) for direction, needs in DIRECTIONS.items()}
 
 
 @router.get("/{slug}")

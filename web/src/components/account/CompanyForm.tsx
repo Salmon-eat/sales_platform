@@ -7,7 +7,7 @@ import { type FormEvent, useState } from "react";
 
 import { actOnCompany, deleteCompany, saveCompany } from "@/app/[locale]/company-actions";
 import { asLocale } from "@/i18n/routing";
-import { PRO_DIRECTIONS, PRO_DIRECTION_KEYS, type ProChoice, toggleDirection } from "@/lib/pro-directions";
+import { type ProChoice, type ProOptions, toggleDirection } from "@/lib/pro-directions";
 import { companyPath } from "@/lib/routes";
 import type { CategoryNode, LocationRef, MyCompany, Taxonomy } from "@/lib/types";
 
@@ -15,6 +15,8 @@ type Props = {
   initial: MyCompany | null;
   cities: (LocationRef & { id: number })[];
   taxonomy: Taxonomy;
+  /** the directions and needs the API accepts (GET /companies/directions) */
+  directionOptions: ProOptions;
 };
 
 const MAX_CATEGORIES = 8;
@@ -35,7 +37,7 @@ function services(taxonomy: Taxonomy): { id: number; name: string }[] {
 }
 
 /** The firm's own page: written here, checked by the team, then it appears in the directory. */
-export function CompanyForm({ initial, cities, taxonomy }: Props) {
+export function CompanyForm({ initial, cities, taxonomy, directionOptions }: Props) {
   const t = useTranslations("myCompany");
   const locale = asLocale(useLocale());
   const [company, setCompany] = useState<MyCompany | null>(initial);
@@ -196,24 +198,24 @@ export function CompanyForm({ initial, cities, taxonomy }: Props) {
         <fieldset className="company-form__directions">
           <legend>{t("directions.title")}</legend>
           <p className="muted small">{t("directions.hint")}</p>
-          {PRO_DIRECTION_KEYS.map((key) => {
+          {Object.keys(directionOptions).map((key) => {
             const needs = directions[key];
             return (
               <div key={key} className="company-form__direction">
                 <label className="check">
-                  <input type="checkbox" checked={needs !== undefined} onChange={() => setDirections((c) => toggleDirection(c, key))} />
-                  <span>{t(`directions.${key}`)}</span>
+                  <input type="checkbox" checked={needs !== undefined} onChange={() => setDirections((c) => toggleDirection(directionOptions, c, key))} />
+                  <span>{t(`directions.${key}` as "directions.motor")}</span>
                 </label>
                 {needs !== undefined && (
                   <div className="company-form__needs">
-                    {PRO_DIRECTIONS[key].map((need) => (
+                    {directionOptions[key].map((need) => (
                       <label key={need} className="check">
                         <input
                           type="checkbox"
                           checked={needs.includes(need)}
-                          onChange={() => setDirections((c) => toggleDirection(c, key, need))}
+                          onChange={() => setDirections((c) => toggleDirection(directionOptions, c, key, need))}
                         />
-                        <span>{t(`needs.${need}`)}</span>
+                        <span>{t(`needs.${need}` as "needs.publish")}</span>
                       </label>
                     ))}
                   </div>

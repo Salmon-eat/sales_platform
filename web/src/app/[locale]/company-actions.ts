@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 
 import { accountToken } from "@/lib/account";
 import { ApiError, apiFetch } from "@/lib/api";
-import type { ProChoice } from "@/lib/pro-directions";
+import type { ProChoice, ProOptions } from "@/lib/pro-directions";
 import type { MyCompany } from "@/lib/types";
 
 export type CompanyInput = {
@@ -35,6 +35,11 @@ function reason(error: unknown): string {
     if (error.status === 401) return "signed_out";
   }
   return "generic";
+}
+
+/** What the company form offers: the API's own list of directions and needs. */
+export async function getProDirections(): Promise<ProOptions> {
+  return apiFetch<ProOptions>("/companies/directions").catch(() => ({}));
 }
 
 export async function getMyCompany(lang: string): Promise<MyCompany | null> {

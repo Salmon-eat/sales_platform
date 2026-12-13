@@ -98,6 +98,8 @@ def test_cars_and_flats_ask_for_their_key_facts() -> None:
     spare_parts = next(c for c in sections["motor"]["categories"] if c["slug"]["es"] == "recambios")
     # a spare part has no year or mileage; its own condition is asked of every one (master spec 1.2)
     assert spare_parts.get("required") == ["part_condition"]
+    # brakes are compared with brakes, not with tyres (the compare endpoint reads it)
+    assert spare_parts.get("compare_by") == "part_kind"
     operation = next(a for a in sections["inmobiliaria"]["attributes"] if a["key"] == "operation")
     assert operation.get("required") is True
 

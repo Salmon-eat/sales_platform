@@ -131,6 +131,8 @@ export type ListingCard = {
   section_key: string;
   category: ListingCategoryRef;
   sector: ListingCategoryRef | null;
+  /** ads are compared side by side only within one group (the API's rule: kind, for parts also the part kind) */
+  compare_group: string;
   location: LocationBrief | null;
   location_scope: "local" | "spain_wide";
   salary_min: number | null;

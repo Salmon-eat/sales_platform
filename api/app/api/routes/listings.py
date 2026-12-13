@@ -169,7 +169,8 @@ async def compare(
     lang: Lang = "es",
 ) -> list[CompareItem]:
     """Ads side by side (cars first of all): the cards and their characteristics, in the order given.
-    Only ads on show now and of the first one's category; the rest are left out, as in /listings/cards."""
+    Only ads on show now and of the first one's compare group (its kind; for spare parts also the kind
+    of part); the rest are left out, as in /listings/cards."""
     wanted = parse_ids(ids, MAX_COMPARE)
     if not wanted:
         return []
@@ -181,9 +182,10 @@ async def compare(
         )
     ).all()
     rows = sorted(rows, key=lambda row: wanted.index(row.id))
-    # one category side by side (cars with cars, as the client asks): the first pick sets which
-    rows = [row for row in rows if row.category_id == rows[0].category_id] if rows else rows
     cards = await public_cards(session, rows, lang)
+    # one group side by side (cars with cars, brakes with brakes): the first pick sets which
+    first = cards[0].compare_group if cards else None
+    kept = [(row, card) for row, card in zip(rows, cards, strict=True) if card.compare_group == first]
     return [
         CompareItem(
             card=card,
@@ -191,7 +193,7 @@ async def compare(
                 session, row, await session.get(Category, row.category_id), lang
             ),
         )
-        for row, card in zip(rows, cards, strict=True)
+        for row, card in kept
     ]
 
 

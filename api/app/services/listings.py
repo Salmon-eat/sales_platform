@@ -435,6 +435,7 @@ async def public_cards(session: AsyncSession, listings: list[Listing], lang: str
                 section_key=sections[item.section_id].key,
                 category=ref(category),
                 sector=ref(sector) if sector else None,
+                compare_group=category.compare_group(item.attributes),
                 location=locations.get(item.location_id) if item.location_id else None,
                 location_scope=item.location_scope,
                 salary_min=item.salary_min,

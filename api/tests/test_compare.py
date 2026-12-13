@@ -47,3 +47,18 @@ async def test_only_ads_of_the_first_ones_category(api, db, login, make):
 
     got = (await api.get(f"/v1/listings/compare?ids={car.id},{van.id},{second_car.id}")).json()
     assert [item["card"]["id"] for item in got] == [car.id, second_car.id]
+
+
+async def test_a_kind_compared_by_a_field_keeps_one_value_of_it(api, db, login, make):
+    # picks a browser kept from before the rule, or an ad whose part kind changed since, are left out too
+    owner = await login.user()
+    parts = await make.category()
+    parts.compare_by = "part_kind"
+    brakes = await make.listing(owner, attributes={"part_kind": "frenos"})
+    tyres = await make.listing(owner, attributes={"part_kind": "neumaticos"})
+    more_brakes = await make.listing(owner, attributes={"part_kind": "frenos"})
+    await db.flush()
+
+    got = (await api.get(f"/v1/listings/compare?ids={brakes.id},{tyres.id},{more_brakes.id}")).json()
+    assert [item["card"]["id"] for item in got] == [brakes.id, more_brakes.id]
+    assert {item["card"]["compare_group"] for item in got} == {f"{parts.slug['es']}:frenos"}

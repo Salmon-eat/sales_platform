@@ -37444,6 +37444,7 @@
           "required": [
             "part_condition"
           ],
+          "compare_by": "part_kind",
           "attributes": [
             {
               "key": "part_kind",
