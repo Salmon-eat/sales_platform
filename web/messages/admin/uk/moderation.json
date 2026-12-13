@@ -35,5 +35,18 @@
   "firm": "Фірма",
   "firmServices": "Напрямки",
   "firmWhere": "Де і коли",
-  "firmVerified": "Документи бачив(ла), позначити «перевірено»"
+  "firmVerified": "Документи бачив(ла), позначити «перевірено»",
+  "firmDirections": "Для чого Citobazar",
+  "dir_drivers": "Водії",
+  "dir_jobs": "Робота",
+  "dir_realestate": "Нерухомість",
+  "dir_motor": "Мотор",
+  "dir_legal": "Юристи",
+  "dir_services": "Послуги",
+  "need_publish": "оголошення",
+  "need_catalogue": "каталог",
+  "need_enquiries": "заявки",
+  "need_candidates": "кандидати",
+  "need_recruitment": "допомога з підбором",
+  "need_promote": "просування"
 }

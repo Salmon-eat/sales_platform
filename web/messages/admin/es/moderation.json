@@ -35,5 +35,18 @@
   "firm": "Empresa",
   "firmServices": "Actividades",
   "firmWhere": "Dónde y cuándo",
-  "firmVerified": "He visto los papeles, marcar «verificada»"
+  "firmVerified": "He visto los papeles, marcar «verificada»",
+  "firmDirections": "Usará Citobazar para",
+  "dir_drivers": "Conductores",
+  "dir_jobs": "Empleo",
+  "dir_realestate": "Inmobiliaria",
+  "dir_motor": "Motor",
+  "dir_legal": "Abogados",
+  "dir_services": "Servicios",
+  "need_publish": "anuncios",
+  "need_catalogue": "catálogo",
+  "need_enquiries": "solicitudes",
+  "need_candidates": "candidatos",
+  "need_recruitment": "ayuda con la selección",
+  "need_promote": "destacar"
 }

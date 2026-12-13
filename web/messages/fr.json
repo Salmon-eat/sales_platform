@@ -1040,6 +1040,26 @@
       "not_editable": "Modification impossible pour le moment.",
       "logo_failed": "Le logo n'a pas été envoyé.",
       "invalid": "Vérifiez les champs."
+    },
+    "contactName": "Personne à contacter",
+    "contactNamePlaceholder": "Prénom et nom",
+    "needs": {
+      "publish": "Publier des annonces",
+      "catalogue": "Catalogue de véhicules ou de pièces",
+      "enquiries": "Recevoir des demandes",
+      "candidates": "Trouver des candidats",
+      "recruitment": "Aide au recrutement",
+      "promote": "Mettre en avant les annonces"
+    },
+    "directions": {
+      "title": "Pour quoi utiliserez-vous Citobazar",
+      "hint": "Cochez les rubriques et ce dont vous avez besoin dans chacune. Nous vous montrerons les bons outils.",
+      "drivers": "Chauffeurs",
+      "jobs": "Emploi",
+      "realestate": "Immobilier",
+      "motor": "Auto-moto",
+      "legal": "Avocats et démarches",
+      "services": "Services"
     }
   },
   "promote": {

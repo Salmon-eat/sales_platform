@@ -1782,6 +1782,24 @@
 .company-form__services {
   min-height: 180px;
 }
+.company-form__directions {
+  display: grid;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 0;
+}
+.company-form__directions legend {
+  font-weight: 600;
+  padding: 0 4px;
+}
+.company-form__needs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding: 4px 0 6px 26px;
+}
 .company-form__side {
   display: flex;
   gap: 16px;

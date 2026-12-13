@@ -5,6 +5,7 @@ from typing import Literal
 
 from pydantic import BaseModel, EmailStr, Field, field_validator
 
+from app.core.pro_directions import clean_directions
 from app.models.company import MAX_ABOUT, MAX_CATEGORIES
 from app.models.i18n import Lang
 from app.schemas.application import normalize_phone
@@ -24,8 +25,13 @@ class CompanyIn(BaseModel):
     whatsapp: str | None = Field(None, max_length=30)
     email: EmailStr | None = None
     site: str | None = Field(None, max_length=200)
+    directions: dict[str, list[str]] = Field(
+        default_factory=dict,
+        description="what the firm wants Citobazar for: direction -> needs (app/core/pro_directions)",
+    )
+    contact_name: str | None = Field(None, max_length=120)
 
-    @field_validator("name", "about", "address", "hours", "site")
+    @field_validator("name", "about", "address", "hours", "site", "contact_name")
     @classmethod
     def _strip(cls, value: str | None) -> str | None:
         return (value or "").strip() or None if value is not None else None
@@ -40,6 +46,11 @@ class CompanyIn(BaseModel):
     @classmethod
     def _unique(cls, value: list[int]) -> list[int]:
         return sorted(set(value))
+
+    @field_validator("directions")
+    @classmethod
+    def _directions(cls, value: dict[str, list[str]]) -> dict[str, list[str]]:
+        return clean_directions(value)
 
     @field_validator("site")
     @classmethod
@@ -89,6 +100,8 @@ class MyCompanyOut(CompanyOut):
     phone: str | None
     whatsapp: str | None
     email: str | None
+    directions: dict[str, list[str]]
+    contact_name: str | None
     updated_at: datetime
 
 

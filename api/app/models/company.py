@@ -3,7 +3,7 @@
 from datetime import datetime
 
 from sqlalchemy import Boolean, ColumnElement, DateTime, ForeignKey, Integer, String, Text, and_
-from sqlalchemy.dialects.postgresql import ARRAY
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.models.base import Base, TimestampMixin
@@ -44,6 +44,11 @@ class Company(TimestampMixin, Base):
     verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     moderated_by: Mapped[int | None]
     moderated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # what the firm wants Citobazar for: direction -> its needs (app/core/pro_directions); the manager reads
+    # it while checking the firm. It verifies nothing and buys nothing
+    directions: Mapped[dict[str, list[str]]] = mapped_column(JSONB, default=dict, server_default="{}")
+    # who the manager talks to about the firm
+    contact_name: Mapped[str | None] = mapped_column(String(120))
     # paid placement: the firm sits at the top of the directory until this moment
     promoted_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 

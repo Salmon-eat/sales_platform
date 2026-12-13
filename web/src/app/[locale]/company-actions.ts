@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 
 import { accountToken } from "@/lib/account";
 import { ApiError, apiFetch } from "@/lib/api";
+import type { ProChoice } from "@/lib/pro-directions";
 import type { MyCompany } from "@/lib/types";
 
 export type CompanyInput = {
@@ -18,6 +19,8 @@ export type CompanyInput = {
   whatsapp: string | null;
   email: string | null;
   site: string | null;
+  directions: ProChoice;
+  contact_name: string | null;
 };
 
 export type CompanyResult = { ok: true; company: MyCompany } | { ok: false; error: string };

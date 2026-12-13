@@ -131,6 +131,8 @@ async def queue(session: AsyncSession, lang: str) -> list[dict]:
             "phone": company.phone,
             "email": company.email,
             "site": company.site,
+            "directions": company.directions or {},
+            "contact_name": company.contact_name,
             "updated_at": company.updated_at,
         }
         for company, company_card in zip(rows, await cards(session, list(rows), lang), strict=True)
@@ -246,6 +248,8 @@ async def mine_out(session: AsyncSession, company: Company, lang: str) -> MyComp
         phone=company.phone,
         whatsapp=company.whatsapp,
         email=company.email,
+        directions=dict(company.directions or {}),
+        contact_name=company.contact_name,
         updated_at=company.updated_at,
     )
 

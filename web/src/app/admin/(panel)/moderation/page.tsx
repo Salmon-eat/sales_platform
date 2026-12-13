@@ -1,6 +1,7 @@
 import { AlertTriangle } from "lucide-react";
 
 import { adminT, getAdminLocale } from "@/lib/admin-locale";
+import { PRO_DIRECTION_KEYS, type ProChoice } from "@/lib/pro-directions";
 import { adminFetch } from "@/lib/auth";
 
 import { approveCompany, rejectCompany } from "../../companies-actions";
@@ -20,6 +21,8 @@ type CompanyInQueue = {
   phone: string | null;
   email: string | null;
   site: string | null;
+  directions: ProChoice;
+  contact_name: string | null;
   updated_at: string;
 };
 
@@ -127,12 +130,23 @@ export default async function ModerationPage({
                       <dd>{firm.categories.join(" · ") || "—"}</dd>
                     </div>
                     <div>
+                      <dt>{t("firmDirections")}</dt>
+                      <dd>
+                        {PRO_DIRECTION_KEYS.filter((key) => firm.directions?.[key])
+                          .map((key) => {
+                            const needs = (firm.directions[key] ?? []).map((need) => t(`need_${need}`));
+                            return needs.length ? `${t(`dir_${key}`)}: ${needs.join(", ")}` : t(`dir_${key}`);
+                          })
+                          .join(" · ") || "—"}
+                      </dd>
+                    </div>
+                    <div>
                       <dt>{t("firmWhere")}</dt>
                       <dd>{[firm.city_name, firm.address, firm.hours].filter(Boolean).join(" · ") || "—"}</dd>
                     </div>
                     <div>
                       <dt>{t("contact")}</dt>
-                      <dd>{[firm.phone, firm.email, firm.site].filter(Boolean).join(" · ") || "—"}</dd>
+                      <dd>{[firm.contact_name, firm.phone, firm.email, firm.site].filter(Boolean).join(" · ") || "—"}</dd>
                     </div>
                   </dl>
                 </div>

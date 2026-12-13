@@ -1,3 +1,4 @@
+import type { ProChoice } from "./pro-directions";
 // Mirrors api/app/schemas.
 
 import type { Locale } from "@/i18n/routing";
@@ -344,6 +345,9 @@ export type MyCompany = CompanyPageData & {
   phone: string | null;
   whatsapp: string | null;
   email: string | null;
+  /** what the firm wants Citobazar for: direction -> needs (lib/pro-directions) */
+  directions: ProChoice;
+  contact_name: string | null;
   updated_at: string;
 };
 
