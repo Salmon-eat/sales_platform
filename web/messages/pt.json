@@ -1174,20 +1174,36 @@
       }
     },
     "motor": {
-      "title": "Encontre o <accent>carro</accent> que procura",
-      "lead": "Compre e venda veículos em toda a Espanha",
+      "title": "Tudo para <accent>Motor</accent> e Automóvel",
+      "lead": "Veículos, maquinaria e peças em toda a Espanha",
       "ticks": {
-        "many": "Milhares de anúncios",
-        "safe": "Compra segura",
-        "price": "Ao melhor preço"
+        "trade": "Compre e venda",
+        "range": "Ampla oferta",
+        "spain": "Em toda a Espanha"
       },
-      "kind": "Tipo de veículo",
-      "submit": "Procurar carros",
-      "countSpain": "Veículos usados em Espanha",
-      "countIn": "Veículos usados em {where}",
-      "countWhat": "{name} usados em {where}",
+      "kind": "Categoria",
+      "hint": "Carro, peça, trator…",
+      "submit": "Pesquisar em Motor",
+      "countSpain": "Anúncios de Motor em toda a Espanha",
+      "countIn": "Anúncios de Motor em {where}",
+      "countWhat": "{name} em {where}",
       "model": "Modelo",
-      "modelHint": "Série 3, Golf, Corolla…"
+      "modelHint": "Série 3, Golf, Corolla…",
+      "dirHead": "Subcategorias de {name}",
+      "directions": {
+        "vehiculos": {
+          "name": "Veículos",
+          "hint": "Escolha o tipo de veículo que procura"
+        },
+        "maquinaria": {
+          "name": "Maquinaria",
+          "hint": "Escolha o tipo de maquinaria que procura"
+        },
+        "recambios": {
+          "name": "Peças",
+          "hint": "Escolha o tipo de peça que procura"
+        }
+      }
     },
     "conductores": {
       "title": "Emprego para <accent>Motoristas Profissionais</accent><line>Transporte e Logística</line>",
@@ -1229,10 +1245,10 @@
       }
     },
     "motor": {
-      "title": "Publique o anúncio do seu carro grátis",
+      "title": "Publique o seu anúncio em Motor",
       "points": {
         "fast": "Rápido e simples",
-        "buyers": "Milhares de compradores",
+        "kinds": "Veículos, maquinaria e peças",
         "spain": "Em toda a Espanha"
       },
       "cta": "Publicar anúncio",

@@ -23,9 +23,9 @@ const MAX_TAGS = 5;
  * main facts under it, where and when at the bottom, the price on the right. Jobs keep their own card
  * (salary, "apply"); this one is for things, cars, flats, services.
  */
-export function AdRow({ listing, locale, note }: { listing: Card; locale: Locale; note?: string }) {
+export function AdRow({ listing, locale, note, showKind }: { listing: Card; locale: Locale; note?: string; showKind?: boolean }) {
   const ui = sectionUi(listing.section_key);
-  if (ui.cardLook === "tile") return <TileCard listing={listing} locale={locale} note={note} />;
+  if (ui.cardLook === "tile") return <TileCard listing={listing} locale={locale} note={note} showKind={showKind} />;
   if (ui.cardFacts) return <FactsRow listing={listing} locale={locale} note={note} />;
   return <PlainRow listing={listing} locale={locale} note={note} />;
 }
@@ -186,7 +186,7 @@ function FactsRow({ listing, locale, note }: { listing: Card; locale: Locale; no
  * top with "featured" and the heart over it, then the title, the price, the facts with icons, where
  * and when.
  */
-function TileCard({ listing, locale, note }: { listing: Card; locale: Locale; note?: string }) {
+function TileCard({ listing, locale, note, showKind }: { listing: Card; locale: Locale; note?: string; showKind?: boolean }) {
   const t = useTranslations("listing");
   const { href, place, viewed } = useCardBasics(listing, locale);
   const { money, per } = useAdPrice(listing, locale);
@@ -198,6 +198,8 @@ function TileCard({ listing, locale, note }: { listing: Card; locale: Locale; no
       <div className="ad-tile__photo">
         {listing.photo ? <img src={listing.photo} alt="" loading="lazy" decoding="async" /> : <Camera size={32} aria-hidden />}
         {featured && <span className="featured-badge">{t("featured")}</span>}
+        {/* a list of several kinds (cars beside parts and tractors) says what each ad is */}
+        {showKind && <span className="kind-badge">{(listing.sector ?? listing.category).name}</span>}
         <FavoriteButton id={listing.id} />
       </div>
       <div className="ad-tile__body">

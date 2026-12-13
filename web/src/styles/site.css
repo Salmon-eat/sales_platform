@@ -3191,6 +3191,144 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
   color: inherit;
   opacity: 0.85;
 }
+/* a section's directions (Motor, the owner's mock-up of 2026-12-13): three big photo cards side by side;
+   the open one framed in orange with a check mark, its kinds in a framed panel under the cards */
+.kind-directions {
+  margin-top: 18px;
+  margin-bottom: 18px;
+}
+.kind-directions__cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.direction-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 16 / 5;
+  min-height: 96px;
+  padding: 16px 20px;
+  overflow: hidden;
+  border: 3px solid transparent;
+  border-radius: 14px;
+  background: #3a3f48;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(22, 24, 29, 0.12);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.direction-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to right, rgba(10, 14, 22, 0.78), rgba(10, 14, 22, 0.2) 60%, transparent);
+}
+.direction-card__photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s;
+}
+.direction-card:hover .direction-card__photo {
+  transform: scale(1.04);
+}
+.direction-card__name {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 24px;
+  font-weight: 800;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.direction-card--on {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255, 98, 0, 0.18);
+}
+.direction-card__check {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+}
+.direction-panel {
+  position: relative;
+  margin-top: 14px;
+  padding: 14px 16px 16px;
+  border: 1.5px solid var(--accent);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.direction-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 14px;
+  row-gap: 2px;
+  margin-bottom: 12px;
+}
+.direction-panel__head svg {
+  color: var(--accent);
+}
+.direction-panel__head h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.direction-panel__head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.direction-panel .kind-search {
+  margin-top: 0;
+}
+@media (max-width: 640px) {
+  /* on a phone the three cards scroll sideways, as the kinds do */
+  .kind-directions__cards {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .direction-card {
+    flex: 0 0 72%;
+    aspect-ratio: 16 / 7;
+    scroll-snap-align: start;
+  }
+  .direction-card__name {
+    font-size: 20px;
+  }
+  .direction-panel {
+    padding: 12px;
+  }
+}
+/* a card in a list of several kinds names its kind over the photo (Motor's section page) */
+.kind-badge {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: rgba(16, 24, 40, 0.82);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
 /* every kind of a page under its family (the drivers' six groups), folded under the tiles */
 .kind-catalogue {
   margin: 8px 0 4px;

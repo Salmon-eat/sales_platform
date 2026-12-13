@@ -27,8 +27,8 @@ export const SECTION_BANNERS: Record<string, SectionBanner> = {
   // a category page (lib/sections CATEGORY_PAGES): the advisers' catalogue
   asesoria: { icon: Scale, big: true },
   inmobiliaria: { icon: House, big: true, kinds: ["casas", "pisos", "chalets", "locales", "terrenos", "oficinas"] },
-  // the kinds of vehicle are the tiles right under it, so the banner promises instead
-  motor: { icon: Car, big: true, ticks: [{ key: "many" }, { key: "safe" }, { key: "price" }] },
+  // the directions are the cards right under it, so the banner promises instead (master spec 1.2)
+  motor: { icon: Car, big: true, ticks: [{ key: "trade" }, { key: "range" }, { key: "spain" }] },
   // a category page: the drivers' job search, with the drivers' photo; "checked" is the pre-moderation
   // every offer and company goes through, not a verification badge
   conductores: {

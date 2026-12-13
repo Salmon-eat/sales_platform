@@ -5,6 +5,7 @@ import { Fragment, type ReactNode } from "react";
 
 import { iconByName } from "@/lib/category-icons";
 import { kindChoice, type ListedKinds } from "@/lib/kind-choice";
+import { shownBlocks } from "@/lib/kind-directions";
 import { toggleMark } from "@/lib/navigation-pending";
 import { facetTitle, facetValueLabel, NEW_PERIOD, onValue } from "@/lib/facets";
 import { valuePhotos } from "@/lib/filter-photos";
@@ -295,7 +296,10 @@ export async function FiltersPanel({ data, pairs, state, link, kinds, uiKey }: P
     />
   );
 
-  const blockSpec = sectionUi(uiKey ?? state.section.key).filterBlocks;
+  const blockUi = sectionUi(uiKey ?? state.section.key);
+  // a section of directions (Motor) shows a kind's fields only once that kind is chosen
+  const allowed = shownBlocks(blockUi, state, pairs);
+  const blockSpec = blockUi.filterBlocks?.filter((b) => !allowed || allowed.has(b.key));
   // a category page (the drivers) is its category: clearing keeps it
   const onCategoryPage = Boolean(uiKey && uiKey !== state.section.key);
   const clearHref = clearAllHref(link, clearKeepsCategory(state.section.key, uiKey));

@@ -1174,20 +1174,36 @@
       }
     },
     "motor": {
-      "title": "Finden Sie das <accent>Auto</accent>, das Sie suchen",
-      "lead": "Fahrzeuge in ganz Spanien kaufen und verkaufen",
+      "title": "Alles für <accent>Motor</accent> und Automobil",
+      "lead": "Fahrzeuge, Maschinen und Ersatzteile in ganz Spanien",
       "ticks": {
-        "many": "Tausende Anzeigen",
-        "safe": "Sicher kaufen",
-        "price": "Zum besten Preis"
+        "trade": "Kaufen und verkaufen",
+        "range": "Große Auswahl",
+        "spain": "In ganz Spanien"
       },
-      "kind": "Fahrzeugart",
-      "submit": "Autos suchen",
-      "countSpain": "Gebrauchtfahrzeuge in Spanien",
-      "countIn": "Gebrauchtfahrzeuge in {where}",
-      "countWhat": "{name} gebraucht in {where}",
+      "kind": "Kategorie",
+      "hint": "Auto, Ersatzteil, Traktor…",
+      "submit": "In Motor suchen",
+      "countSpain": "Motor-Anzeigen in ganz Spanien",
+      "countIn": "Motor-Anzeigen in {where}",
+      "countWhat": "{name} in {where}",
       "model": "Modell",
-      "modelHint": "3er, Golf, Corolla…"
+      "modelHint": "3er, Golf, Corolla…",
+      "dirHead": "Unterkategorien: {name}",
+      "directions": {
+        "vehiculos": {
+          "name": "Fahrzeuge",
+          "hint": "Wählen Sie die gesuchte Fahrzeugart"
+        },
+        "maquinaria": {
+          "name": "Maschinen",
+          "hint": "Wählen Sie die gesuchte Maschinenart"
+        },
+        "recambios": {
+          "name": "Ersatzteile",
+          "hint": "Wählen Sie die gesuchte Teileart"
+        }
+      }
     },
     "conductores": {
       "title": "Jobs für <accent>Berufskraftfahrer</accent><line>Transport und Logistik</line>",
@@ -1229,10 +1245,10 @@
       }
     },
     "motor": {
-      "title": "Inserieren Sie Ihr Auto kostenlos",
+      "title": "Inserieren Sie in Motor",
       "points": {
         "fast": "Schnell und einfach",
-        "buyers": "Tausende Käufer",
+        "kinds": "Fahrzeuge, Maschinen und Ersatzteile",
         "spain": "In ganz Spanien"
       },
       "cta": "Anzeige aufgeben",

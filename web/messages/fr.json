@@ -1174,20 +1174,36 @@
       }
     },
     "motor": {
-      "title": "Trouvez la <accent>voiture</accent> qu'il vous faut",
-      "lead": "Achetez et vendez des véhicules partout en Espagne",
+      "title": "Tout pour le <accent>Motor</accent> et l'automobile",
+      "lead": "Véhicules, machines et pièces détachées dans toute l'Espagne",
       "ticks": {
-        "many": "Des milliers d'annonces",
-        "safe": "Achat sécurisé",
-        "price": "Au meilleur prix"
+        "trade": "Achetez et vendez",
+        "range": "Large choix",
+        "spain": "Dans toute l'Espagne"
       },
-      "kind": "Type de véhicule",
-      "submit": "Chercher des voitures",
-      "countSpain": "Véhicules d'occasion en Espagne",
-      "countIn": "Véhicules d'occasion à {where}",
-      "countWhat": "{name} d'occasion à {where}",
+      "kind": "Catégorie",
+      "hint": "Voiture, pièce, tracteur…",
+      "submit": "Rechercher dans Motor",
+      "countSpain": "Annonces Motor dans toute l'Espagne",
+      "countIn": "Annonces Motor à {where}",
+      "countWhat": "{name} à {where}",
       "model": "Modèle",
-      "modelHint": "Série 3, Golf, Corolla…"
+      "modelHint": "Série 3, Golf, Corolla…",
+      "dirHead": "Sous-catégories : {name}",
+      "directions": {
+        "vehiculos": {
+          "name": "Véhicules",
+          "hint": "Choisissez le type de véhicule recherché"
+        },
+        "maquinaria": {
+          "name": "Machines",
+          "hint": "Choisissez le type de machine recherché"
+        },
+        "recambios": {
+          "name": "Pièces détachées",
+          "hint": "Choisissez le type de pièce recherché"
+        }
+      }
     },
     "conductores": {
       "title": "Emploi de <accent>Chauffeurs Professionnels</accent><line>Transport et Logistique</line>",
@@ -1229,10 +1245,10 @@
       }
     },
     "motor": {
-      "title": "Publiez votre annonce auto gratuitement",
+      "title": "Publiez votre annonce dans Motor",
       "points": {
         "fast": "Rapide et simple",
-        "buyers": "Des milliers d'acheteurs",
+        "kinds": "Véhicules, machines et pièces",
         "spain": "Partout en Espagne"
       },
       "cta": "Publier une annonce",

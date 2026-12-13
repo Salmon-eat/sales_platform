@@ -1174,20 +1174,36 @@
       }
     },
     "motor": {
-      "title": "Find the <accent>car</accent> you are looking for",
-      "lead": "Buy and sell vehicles all over Spain",
+      "title": "Everything for <accent>Motor</accent> and automotive",
+      "lead": "Vehicles, machinery and spare parts all over Spain",
       "ticks": {
-        "many": "Thousands of ads",
-        "safe": "Safe buying",
-        "price": "At the best price"
+        "trade": "Buy and sell",
+        "range": "Wide choice",
+        "spain": "All over Spain"
       },
-      "kind": "Vehicle type",
-      "submit": "Search cars",
-      "countSpain": "Used vehicles in Spain",
-      "countIn": "Used vehicles in {where}",
-      "countWhat": "Used {name} in {where}",
+      "kind": "Category",
+      "hint": "Car, spare part, tractor…",
+      "submit": "Search Motor",
+      "countSpain": "Motor ads all over Spain",
+      "countIn": "Motor ads in {where}",
+      "countWhat": "{name} in {where}",
       "model": "Model",
-      "modelHint": "3 Series, Golf, Corolla…"
+      "modelHint": "3 Series, Golf, Corolla…",
+      "dirHead": "{name}: subcategories",
+      "directions": {
+        "vehiculos": {
+          "name": "Vehicles",
+          "hint": "Choose the type of vehicle you are looking for"
+        },
+        "maquinaria": {
+          "name": "Machinery",
+          "hint": "Choose the type of machinery you are looking for"
+        },
+        "recambios": {
+          "name": "Spare parts",
+          "hint": "Choose the type of part you are looking for"
+        }
+      }
     },
     "conductores": {
       "title": "Jobs for <accent>Professional Drivers</accent><line>Transport and Logistics</line>",
@@ -1229,10 +1245,10 @@
       }
     },
     "motor": {
-      "title": "Post your car ad for free",
+      "title": "Post your ad in Motor",
       "points": {
         "fast": "Quick and easy",
-        "buyers": "Thousands of buyers",
+        "kinds": "Vehicles, machinery and spare parts",
         "spain": "All over Spain"
       },
       "cta": "Post an ad",

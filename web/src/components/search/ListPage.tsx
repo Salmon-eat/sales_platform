@@ -12,11 +12,13 @@ import { ListingCard } from "@/components/home/ListingCard";
 import { CompareBar } from "@/components/saved/CompareBar";
 import type { Locale } from "@/i18n/routing";
 import { SaveSearchButton } from "@/components/search/SaveSearchButton";
+import { KindDirections } from "@/components/search/KindDirections";
 import { KindTiles } from "@/components/search/KindTiles";
 import { SectionBanner } from "@/components/search/SectionBanner";
 import { ApiError, getTaxonomy, isBusy, orFallback, resolvePath, searchListings } from "@/lib/api";
 import { getApplicationOptions } from "@/lib/application-options";
 import { KINDS_PARAM, type ListedKinds, listedKindLinks } from "@/lib/kind-choice";
+import { listMixesKinds, pageKinds } from "@/lib/kind-directions";
 import { clearAllHref, FEATURE_SLUGS, type Linker, type ListState, listPath, makeLinker, pathFilters } from "@/lib/list-url";
 import { LIST_ITEMS_MARK, LIST_PAGE_MARK } from "@/lib/navigation-pending";
 import { LIST_PAGES, localizedPath, loginPath, prefixed } from "@/lib/routes";
@@ -229,7 +231,11 @@ export async function ListPage({
   let headSearch: ReactNode = null;
   let countTitle: string | undefined;
   const tb = await getTranslations(`banners.${pageKey}` as "banners.asesoria");
-  if (headUi.headForm) {
+  // a form for some kinds only (Motor's car search) stands in for the head search while one of them is shown
+  const formKinds = headUi.headForm?.kinds;
+  const shownAlone = pageKinds(state, canonical);
+  const formShown = Boolean(headUi.headForm) && (!formKinds || (shownAlone.length === 1 && formKinds.includes(shownAlone[0])));
+  if (headUi.headForm && formShown) {
     const { category: formCategory, fields } = headUi.headForm;
     // the form searches the category on show (Motos: motorbike makes); the section's page, its default one
     const target =
@@ -338,15 +344,19 @@ export async function ListPage({
       </section>
       <SectionBanner sectionKey={pageKey} sectionName={categoryPage ? state.sector!.name : state.section.name} kinds={kinds} />
       {headSearch && <div className="container section-search">{headSearch}</div>}
-      <KindTiles
-        uiKey={pageKey}
-        categories={tileCategories}
-        level={categoryPage ? "profession" : "sector"}
-        data={data}
-        pairs={canonical}
-        state={state}
-        link={link}
-      />
+      {headUi.directions ? (
+        <KindDirections uiKey={pageKey} categories={tileCategories} data={data} pairs={canonical} state={state} link={link} />
+      ) : (
+        <KindTiles
+          uiKey={pageKey}
+          categories={tileCategories}
+          level={categoryPage ? "profession" : "sector"}
+          data={data}
+          pairs={canonical}
+          state={state}
+          link={link}
+        />
+      )}
 
       <Catalog
         locale={locale}
@@ -393,6 +403,13 @@ export async function HomeCatalog({ locale }: { locale: Locale }) {
   }
 }
 
+type CardProps = Parameters<typeof AdRow>[0];
+
+/** A result: a job card in the jobs section (no kind badge there, the profession is its title), else an ad. */
+function ResultCard({ jobs, showKind, ...props }: CardProps & { jobs: boolean }) {
+  return jobs ? <ListingCard {...props} /> : <AdRow {...props} showKind={showKind} />;
+}
+
 type CatalogProps = {
   locale: Locale;
   data: SearchResponse;
@@ -424,7 +441,8 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
   const chips = activeChips(data, canonical, state, link, kindLinks, t, locale, onCategoryPage);
   // jobs are compared by salary and shown as job cards; everything else by price, with its photo
   const jobs = isJobsSection(state.section.key);
-  const Card = jobs ? ListingCard : AdRow;
+  // a list mixing kinds (Motor's section page) names each card's kind; the newest ads offered instead too
+  const mixes = !jobs && listMixesKinds(sectionUi(state.section.key), state, canonical);
   const foundKey = jobs ? "found" : "foundAds"; // "3 вакансії" ("3 vacancies") / "3 оголошення" ("3 ads")
   // "we will find you a job" only fits the jobs section, not a page of sofas
   const applyOptions = data.total === 0 && jobs ? await getApplicationOptions(locale) : null;
@@ -590,7 +608,7 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
                 <ul className={listClass} {...LIST_ITEMS_MARK}>
                   {instead.items.slice(0, 6).map((item) => (
                     <li key={item.id}>
-                      <Card listing={item} locale={locale} />
+                      <ResultCard jobs={jobs} listing={item} locale={locale} showKind={Boolean(sectionUi(state.section.key).directions)} />
                     </li>
                   ))}
                 </ul>
@@ -606,9 +624,11 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
           <ul className={listClass} {...LIST_ITEMS_MARK}>
             {data.items.map((item) => (
               <li key={item.id}>
-                <Card
+                <ResultCard
+                  jobs={jobs}
                   listing={item}
                   locale={locale}
+                  showKind={mixes}
                   note={
                     item.distance_km !== null && data.location && item.location?.slug !== data.location.slug
                       ? t("distance", { km: Math.round(item.distance_km), city: data.location.name })

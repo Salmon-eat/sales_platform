@@ -1,4 +1,4 @@
-import type { BlockTitleKey, FamilyKey, QuickKey } from "./message-keys";
+import type { BlockTitleKey, DirectionKey, FamilyKey, QuickKey } from "./message-keys";
 
 /** The jobs section is the one that differs from the rest of the board: a salary instead of a price, job
  * cards with "apply", professions instead of categories, filters for housing, experience and contract.
@@ -51,8 +51,13 @@ export type SectionUi = {
   /** the search panel under the section's banner: its drop-downs after "what" and "where"; `advanced`
    * adds an "advanced filters" link that opens the full filters */
   headSearch?: { selects: HeadSelect[]; advanced?: boolean };
-  /** or, in its place, a form of separate fields that searches one category ("Make, Model, Fuel…") */
-  headForm?: { category: string; fields: FormField[] };
+  /** or, in its place, a form of separate fields that searches one category ("Make, Model, Fuel…"); with
+   * `kinds` it stands in for the head search only while one of those kinds is shown (Motor: a car's form
+   * once Coches is chosen, the plain "what, kind, where" on the section's page) */
+  headForm?: { category: string; fields: FormField[]; kinds?: string[] };
+  /** big photo cards over the kinds, each a direction of the catalogue holding some of them (Motor,
+   * 2026-12-13): one is open at a time, its kinds below it as a row of photo cards */
+  directions?: Directions;
   /** the filters as folding blocks with icons, in this order: "place" (the town), "category", filter
    * groups (a.<key>, price) and "more" (every group not listed). titleKey names the block when its
    * own name would not fit (a message key); "pills" shows short values side by side */
@@ -84,6 +89,16 @@ export type SectionUi = {
    * with the agency's services, or an invitation to post an ad with a few promises */
   rail?: SectionRail;
 };
+
+/** A direction of a section's catalogue (Motor's Vehículos, Maquinaria, Recambios): its kinds by Spanish
+ * slug; a direction of one kind lists that kind's values of `filter` instead (the kinds of part). Its
+ * words are in messages banners.<page>.directions.<key>, its photo public/kinds/<dir>/directions/<key>.webp.
+ * `blocks` are the filter blocks shown while the direction is chosen but none of its kinds alone. */
+export type Direction = { key: DirectionKey; icon: string; kinds: string[]; filter?: `a.${string}`; blocks?: string[] };
+
+/** The directions and the filter blocks of the section's page while none is chosen: only what every ad
+ * of the section shares (the client's spec: no car fields for parts or machines). */
+export type Directions = { dir: string; list: Direction[]; blocks: string[] };
 
 /** Families of kinds by Spanish slug, in their order; the names in messages menu.groups.<key>. */
 export type Families = { key: FamilyKey; kinds: string[] }[];
@@ -475,18 +490,40 @@ export const SECTION_UI: Record<string, SectionUi> = {
   motor: {
     compare: true,
     keepsCategory: true,
-    // the client's page (2026-12-03): the kinds of vehicle as tiles, the cars as a grid of cards
-    kindTiles: [],
+    // the owner's chosen mock-up (master spec 1.2, 2026-12-13): three big cards over the nine kinds; the
+    // section's page filters by what every ad shares, a direction adds what its kinds share
+    directions: {
+      dir: "motor",
+      blocks: ["place", "seller", "posted"],
+      list: [
+        {
+          key: "vehiculos",
+          icon: "car",
+          kinds: ["coches", "furgonetas", "camiones", "motos", "remolques", "caravanas-y-autocaravanas"],
+          blocks: ["a.brand", "price", "place", "a.year", "a.km", "a.fuel", "a.gearbox", "a.power_cv", "seller", "a.condition", "a.dgt_label", "a.colour", "posted"],
+        },
+        {
+          key: "maquinaria",
+          icon: "tractor",
+          kinds: ["maquinaria-agricola", "maquinaria-industrial"],
+          blocks: ["a.brand", "price", "place", "a.year", "seller", "a.condition", "posted"],
+        },
+        { key: "recambios", icon: "cog", kinds: ["recambios"], filter: "a.part_kind" },
+      ],
+    },
     // the client's photos of the nine kinds (2026-12-11)
     tilePhotos: {
       dir: "motor",
       all: true,
       kinds: ["coches", "furgonetas", "camiones", "motos", "remolques", "caravanas-y-autocaravanas", "maquinaria-agricola", "maquinaria-industrial", "recambios"],
     },
-    // the client's car search (2026-12-03): one field per thing a buyer asks; the model is looked for in
+    // the section's page asks what, which kind and where (master spec 1.2); a vehicle's page keeps the
+    // client's car search (2026-12-03): one field per thing a buyer asks; the model is looked for in
     // the titles ("BMW Serie 3 320d"), as the board has no list of models
+    headSearch: { selects: [{ param: "category", icon: "car" }] },
     headForm: {
       category: "coches",
+      kinds: ["coches", "furgonetas", "camiones", "motos", "remolques", "caravanas-y-autocaravanas"],
       fields: [
         { param: "a.brand", look: "select" },
         { param: "q", look: "text", labelKey: "banners.motor.model", hintKey: "banners.motor.modelHint" },
@@ -597,7 +634,7 @@ export const SECTION_UI: Record<string, SectionUi> = {
     ],
     cardLook: "tile",
     countBadge: true,
-    rail: { pitch: "publish", points: ["fast", "buyers", "spain"] },
+    rail: { pitch: "publish", points: ["fast", "kinds", "spain"] },
   },
 };
 
