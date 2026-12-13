@@ -3794,6 +3794,7 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
 }
 
 /* mobile: filters are a bottom sheet with "Show N" (spec §5, §11) */
+.sheet-handle,
 .sheet-head,
 .sheet-foot,
 .sheet-backdrop {
@@ -3833,11 +3834,22 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
     flex-direction: column;
     animation: sheet-up 0.2s ease-out;
   }
+  /* the bar phones' sheets have on top: pull it down to close */
+  .sheet-handle {
+    display: block;
+    flex: none;
+    width: 40px;
+    height: 5px;
+    margin: 8px auto 0;
+    border-radius: 999px;
+    background: var(--muted);
+    opacity: 0.45;
+  }
   .sheet-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 14px 16px 10px;
+    padding: 6px 16px 10px;
     border-bottom: 1px solid var(--line);
     font-size: 17px;
   }

@@ -4,6 +4,7 @@ import { SlidersHorizontal, X } from "lucide-react";
 import { type MouseEvent, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { whenNearMeStarts } from "@/lib/near-me";
+import { followSwipeDown } from "@/lib/swipe-down";
 
 const KEY = "bazarcito:filters-sheet";
 const OPEN_EVENT = "bazarcito:open-filters";
@@ -70,6 +71,12 @@ export function FiltersSheet({ children, total, activeCount, labels }: Props) {
     tapped.current = link ? { el: link, top: link.getBoundingClientRect().top, at: Date.now() } : null;
   }
 
+  // pulled down by its handle (or by its body at the top), the sheet closes
+  useEffect(() => {
+    if (!open || !panel.current) return;
+    return followSwipeDown(panel.current, body.current, () => setOpen(false));
+  }, [open]);
+
   // "near me" chosen in the sheet's own "where" menu: the sheet steps aside for the results
   useEffect(() => whenNearMeStarts(() => setOpen(false)), []);
 
@@ -118,6 +125,7 @@ export function FiltersSheet({ children, total, activeCount, labels }: Props) {
         aria-label={labels.filters}
         onClickCapture={remember}
       >
+        <span className="sheet-handle" aria-hidden />
         <div className="sheet-head">
           <strong>{labels.filters}</strong>
           <button type="button" className="icon-btn" aria-label={labels.close} onClick={() => setOpen(false)}>
