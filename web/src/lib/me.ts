@@ -15,8 +15,9 @@ export type MeAccount = { id: number; name: string | null; email: string | null 
 
 export type Me = { account: MeAccount | null; unread: number };
 
-/** A CV kept in the account, as the quick "apply" box shows it. */
-export type MeResume = { title: string; hasFile: boolean };
+/** A CV kept in the account, as the quick "apply" box shows it. `ownerId` is the account the server
+ * found by the same cookie, so a page never shows a CV of an account it does not show. */
+export type MeResume = { ownerId: number; title: string; hasFile: boolean };
 
 export const GUEST: Me = { account: null, unread: 0 };
 
@@ -43,8 +44,9 @@ export function parseMe(value: unknown): Me {
 
 /** Reads the answer of GET /api/me/resume; null when there is no usable CV. */
 export function parseMeResume(value: unknown): MeResume | null {
-  if (!isObject(value) || typeof value.title !== "string" || value.title === "") return null;
-  return { title: value.title, hasFile: value.hasFile === true };
+  if (!isObject(value) || !Number.isInteger(value.ownerId)) return null;
+  if (typeof value.title !== "string" || value.title === "") return null;
+  return { ownerId: value.ownerId as number, title: value.title, hasFile: value.hasFile === true };
 }
 
 /** Whether two states would draw the same: saves a re-render and a write to storage. */

@@ -43,12 +43,17 @@ test("parseMe: broken or empty answers are a guest", () => {
   }
 });
 
-test("parseMeResume needs a headline", () => {
-  assert.deepEqual(parseMeResume({ title: "Driver C+E", hasFile: true }), { title: "Driver C+E", hasFile: true });
-  assert.deepEqual(parseMeResume({ title: "Driver" }), { title: "Driver", hasFile: false });
-  assert.equal(parseMeResume({ title: "" }), null);
+test("parseMeResume needs the owner and a headline", () => {
+  assert.deepEqual(parseMeResume({ ownerId: 7, title: "Driver C+E", hasFile: true }), {
+    ownerId: 7,
+    title: "Driver C+E",
+    hasFile: true,
+  });
+  assert.deepEqual(parseMeResume({ ownerId: 7, title: "Driver" }), { ownerId: 7, title: "Driver", hasFile: false });
+  assert.equal(parseMeResume({ title: "Driver", hasFile: true }), null);
+  assert.equal(parseMeResume({ ownerId: "7", title: "Driver" }), null);
+  assert.equal(parseMeResume({ ownerId: 7, title: "" }), null);
   assert.equal(parseMeResume(null), null);
-  assert.equal(parseMeResume({ hasFile: true }), null);
 });
 
 test("sameMe compares what is drawn", () => {

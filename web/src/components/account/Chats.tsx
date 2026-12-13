@@ -7,6 +7,7 @@ import { type FormEvent, useEffect, useRef, useState } from "react";
 
 import { hideChat, openChat, replyInChat, setChatBlock } from "@/app/[locale]/chat-actions";
 import { ReportMessage } from "@/components/account/ReportMessage";
+import { useMe } from "@/components/MeProvider";
 import { asLocale } from "@/i18n/routing";
 import { prefixed } from "@/lib/routes";
 import type { Chat, ChatDetail } from "@/lib/types";
@@ -15,6 +16,7 @@ import type { Chat, ChatDetail } from "@/lib/types";
 export function Chats({ initial }: { initial: Chat[] }) {
   const t = useTranslations("chats");
   const locale = asLocale(useLocale());
+  const { refresh: refreshMe } = useMe();
   const [list, setList] = useState(initial);
   const [open, setOpen] = useState<ChatDetail | null>(null);
   const [busy, setBusy] = useState(false);
@@ -42,6 +44,8 @@ export function Chats({ initial }: { initial: Chat[] }) {
     if (!chat) return;
     setOpen(chat);
     setList((current) => current.map((item) => (item.id === id ? { ...item, unread: 0 } : item)));
+    // the chat is read now: the header's badge (loaded in the browser) counts again
+    refreshMe();
   }
 
   async function send(event: FormEvent<HTMLFormElement>) {

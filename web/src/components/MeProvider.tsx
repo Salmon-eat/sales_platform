@@ -29,7 +29,8 @@ function readCache(): Me {
 
 function writeCache(me: Me) {
   try {
-    if (me.account) localStorage.setItem(CACHE_KEY, JSON.stringify(me));
+    // only what the button shows before the server answers: no email, no message count
+    if (me.account) localStorage.setItem(CACHE_KEY, JSON.stringify({ account: { id: me.account.id, name: me.account.name } }));
     else localStorage.removeItem(CACHE_KEY);
   } catch {
     /* storage blocked: the next page asks the server again anyway */
@@ -59,8 +60,10 @@ export function MeProvider({ children }: { children: ReactNode }) {
         setKnown(true);
       })
       .catch(() => {
-        // the server is unreachable: keep what is shown (cached or guest) rather than flicker
-        if (ticket === latest.current) setKnown(true);
+        // unconfirmed: never keep showing a cached account (a shared computer, an ended session)
+        if (ticket !== latest.current) return;
+        apply(GUEST);
+        setKnown(true);
       });
   }, [apply]);
 
@@ -110,20 +113,20 @@ export function MeSync({ accountId, name }: { accountId: number | null; name: st
  * or until it has loaded. Asked only by the pages that use it (vacancies). */
 export function useMeResume(lang: string): MeResume | null {
   const id = useMe().account?.id ?? null;
-  // remembers whose CV it is: after a switch of account the old one is never shown
-  const [loaded, setLoaded] = useState<{ owner: number; resume: MeResume | null } | null>(null);
+  const [resume, setResume] = useState<MeResume | null>(null);
   useEffect(() => {
     if (id === null) return;
     let live = true;
     fetch(`${ME_RESUME_PATH}?lang=${encodeURIComponent(lang)}`, { cache: "no-store", credentials: "same-origin" })
       .then((response) => (response.ok ? response.json() : null))
       .then((body: unknown) => {
-        if (live) setLoaded({ owner: id, resume: parseMeResume(body) });
+        if (live) setResume(parseMeResume(body));
       })
       .catch(() => undefined);
     return () => {
       live = false;
     };
   }, [id, lang]);
-  return id !== null && loaded?.owner === id ? loaded.resume : null;
+  // the server says whose CV it is: after a switch of account the other one's is never shown
+  return id !== null && resume?.ownerId === id ? resume : null;
 }
