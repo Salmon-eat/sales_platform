@@ -2,10 +2,10 @@
 
 import { ChevronDown } from "lucide-react";
 import { CrawlLink as Link } from "@/components/CrawlLink";
-import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
 
 import type { LocationRef } from "@/lib/types";
+import { usePendingRouter } from "@/lib/use-pending-router";
 
 import { ChoiceMenu } from "./ChoiceMenu";
 import { PlacePicker } from "./PlaceFilter";
@@ -39,7 +39,7 @@ type Props = {
  * opens the category's list with the same filters the left panel sets, so both stay in step.
  */
 export function HeadForm({ fields, action, keep, clearHref, placeScope, anyLabel, submit, clear }: Props) {
-  const router = useRouter();
+  const router = usePendingRouter();
   const [values, setValues] = useState<Record<string, string>>(() =>
     Object.fromEntries(fields.flatMap((f) => (f.look === "place" ? [] : [[f.param, f.value]]))),
   );
@@ -67,7 +67,7 @@ export function HeadForm({ fields, action, keep, clearHref, placeScope, anyLabel
       if (value) params.set(field.param, value);
     }
     const query = params.toString().replace(/%2C/g, ",");
-    router.push(query ? `${action}?${query}` : action);
+    router.push(query ? `${action}?${query}` : action, { list: true });
   }
 
   return (

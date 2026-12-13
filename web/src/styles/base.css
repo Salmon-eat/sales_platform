@@ -117,7 +117,8 @@
 :root[data-theme="dark"] .contact-channel--chat .contact-channel__icon {
   color: var(--on-solid);
 }
-:root[data-theme="dark"] .facet--active .facet-mark {
+:root[data-theme="dark"] .facet--active .facet-mark,
+:root[data-theme="dark"] .facet--check[data-picking] .facet-mark {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%2316181d' stroke-width='2'/%3E%3C/svg%3E");
 }
 :root[data-theme="dark"] img:not([src$=".svg"]) {
@@ -440,4 +441,110 @@ a.logo {
 }
 .logo--dark {
   color: var(--ink);
+}
+
+/* ---- loading feedback (NavigationFeedback.tsx): the bar, the dimmed list, the notices ---- */
+.nav-bar {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 90;
+  width: 0;
+  height: 3px;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgb(255 98 0 / 0.5);
+  opacity: 0;
+  pointer-events: none;
+}
+/* it creeps towards the end and never claims to be done before the page is */
+.nav-bar[data-state="running"] {
+  opacity: 1;
+  animation: nav-bar-run 12s cubic-bezier(0.1, 0.6, 0.2, 1) forwards;
+}
+.nav-bar[data-state="done"] {
+  width: 100%;
+  opacity: 0;
+  transition:
+    width 0.2s ease-out,
+    opacity 0.3s ease 0.1s;
+}
+@keyframes nav-bar-run {
+  from {
+    width: 0;
+  }
+  to {
+    width: 90%;
+  }
+}
+
+.nav-notices {
+  position: fixed;
+  left: 50%;
+  bottom: calc(80px + env(safe-area-inset-bottom));
+  z-index: 90;
+  translate: -50% 0;
+  pointer-events: none;
+}
+.nav-notice {
+  margin: 0;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+}
+.nav-notice--offline {
+  background: #b42318;
+  color: #fff;
+}
+
+/* a filter, the sort or the page changed: the cards in view are the old ones until the new come */
+.results-updating {
+  display: none;
+}
+html[data-nav="list"] [data-list-items] {
+  opacity: 0.45;
+  transition: opacity 0.2s;
+}
+html[data-nav="list"] .results-updating {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+.results-updating::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--line-strong);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: results-spin 0.8s linear infinite;
+}
+@keyframes results-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+/* the filter clicked shows its new state at once (a tick comes with .facet--active's rule in site.css,
+   a tick going is drawn here); the list follows */
+.facet--check.facet--active[data-picking] .facet-mark {
+  border-color: var(--line-strong);
+  background: var(--surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-bar[data-state="running"] {
+    width: 90%;
+    animation: none;
+  }
+  .results-updating::before {
+    animation: none;
+  }
 }

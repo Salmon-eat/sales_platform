@@ -18,6 +18,7 @@ import { getAccount } from "@/lib/account";
 import { ApiError, getTaxonomy, isBusy, orFallback, resolvePath, searchListings } from "@/lib/api";
 import { getApplicationOptions } from "@/lib/application-options";
 import { clearAllHref, FEATURE_SLUGS, type Linker, type ListState, listPath, makeLinker, pathFilters } from "@/lib/list-url";
+import { LIST_ITEMS_MARK, LIST_PAGE_MARK } from "@/lib/navigation-pending";
 import { LIST_PAGES, localizedPath, loginPath, prefixed } from "@/lib/routes";
 import {
   get,
@@ -407,7 +408,7 @@ type CatalogProps = {
 
 /** Filters panel (desktop) / bottom sheet (mobile) + results; used by list pages and the home page. */
 export async function Catalog({ locale, data, canonical, state, path, head, countTitle, rail, uiKey }: CatalogProps) {
-  const t = await getTranslations("search");
+  const [t, tn] = await Promise.all([getTranslations("search"), getTranslations("navigation")]);
   const link = makeLinker(locale, state);
   // a category page (the drivers) is its category: clearing keeps it and only drops what is inside
   const onCategoryPage = Boolean(uiKey && uiKey !== state.section.key);
@@ -436,7 +437,10 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
   const showLabel = tb?.has("submit") ? `${tb("submit")} (${data.total})` : t("showResults", { count: data.total });
 
   return (
-    <div className={["container search-layout", head ? "search-layout--head" : "", rail ? "search-layout--rail" : ""].filter(Boolean).join(" ")}>
+    <div
+      className={["container search-layout", head ? "search-layout--head" : "", rail ? "search-layout--rail" : ""].filter(Boolean).join(" ")}
+      {...LIST_PAGE_MARK}
+    >
       {head && <div className="search-head">{head}</div>}
       <FiltersSheet
         total={data.total}
@@ -574,7 +578,7 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
             {instead && instead.items.length > 0 && (
               <>
                 <h3>{t("insteadTitle", { section: state.section.name })}</h3>
-                <ul className={listClass}>
+                <ul className={listClass} {...LIST_ITEMS_MARK}>
                   {instead.items.slice(0, 6).map((item) => (
                     <li key={item.id}>
                       <Card listing={item} locale={locale} />
@@ -585,7 +589,12 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
             )}
           </div>
         ) : (
-          <ul className={listClass}>
+          <>
+          {/* shown while a filter, the sort or the page is changing (base.css, html[data-nav="list"]) */}
+          <p className="results-updating" aria-hidden="true">
+            {tn("updating")}
+          </p>
+          <ul className={listClass} {...LIST_ITEMS_MARK}>
             {data.items.map((item) => (
               <li key={item.id}>
                 <Card
@@ -600,6 +609,7 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
               </li>
             ))}
           </ul>
+          </>
         )}
 
         {data.pages > 1 && (

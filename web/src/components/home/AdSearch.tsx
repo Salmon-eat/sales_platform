@@ -1,7 +1,6 @@
 "use client";
 
 import { MapPin, Search } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from "react";
 
@@ -13,6 +12,7 @@ import { track } from "@/lib/analytics";
 import { localizedPath, prefixed } from "@/lib/routes";
 import { RADII_KM } from "@/lib/search-url";
 import type { HomeSection, LocationRef, SuggestWord } from "@/lib/types";
+import { usePendingRouter } from "@/lib/use-pending-router";
 
 type Props = {
   sections: HomeSection[];
@@ -27,7 +27,7 @@ export function AdSearch({ sections, initialQuery = "", initialCity = null, init
   const t = useTranslations("home");
   const ts = useTranslations("search");
   const locale = asLocale(useLocale());
-  const router = useRouter();
+  const router = usePendingRouter();
   const [section, setSection] = useState("");
   const hint = useSearchHint(sections.find((s) => s.slug === section)?.key);
   const [place, setPlace] = useState<LocationRef | null>(null);

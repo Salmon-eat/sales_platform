@@ -1272,5 +1272,10 @@
       "estateLogistics": "Industrial and logistics property",
       "estateLand": "Land and other property"
     }
+  },
+  "navigation": {
+    "slow": "Slow connection, still loading…",
+    "offline": "No internet connection",
+    "updating": "Updating results…"
   }
 }

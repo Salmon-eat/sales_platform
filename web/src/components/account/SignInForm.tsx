@@ -1,7 +1,6 @@
 "use client";
 
 import { Mail } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 
@@ -10,6 +9,7 @@ import { useHumanCheck } from "@/components/antibot";
 import { asLocale } from "@/i18n/routing";
 import { localizedPath } from "@/lib/routes";
 import { useFavorites } from "@/lib/saved";
+import { usePendingRouter } from "@/lib/use-pending-router";
 
 const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? "";
 
@@ -19,7 +19,7 @@ type Step = "email" | "code";
 export function SignInForm({ next }: { next?: string }) {
   const t = useTranslations("signIn");
   const locale = asLocale(useLocale());
-  const router = useRouter();
+  const router = usePendingRouter();
   const favorites = useFavorites();
   const [step, setStep] = useState<Step>("email");
   const [email, setEmail] = useState("");

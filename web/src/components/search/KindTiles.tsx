@@ -5,6 +5,7 @@ import { iconByName } from "@/lib/category-icons";
 import { facetValueLabel } from "@/lib/facets";
 import { buildKindTiles } from "@/lib/kind-tiles";
 import type { Linker, ListState } from "@/lib/list-url";
+import { LIST_PAGE_MARK } from "@/lib/navigation-pending";
 import type { Pairs } from "@/lib/search-url";
 import { isJobsSection, sectionUi } from "@/lib/sections";
 import type { CategoryNode, SearchResponse } from "@/lib/types";
@@ -48,7 +49,8 @@ export async function KindTiles({ uiKey, ...input }: Props) {
   const countKey = isJobsSection(input.state.section.key) ? "found" : "foundAds";
 
   return (
-    <div className="container">
+    // a tile changes the list below it: the list dims while it comes
+    <div className="container" {...LIST_PAGE_MARK}>
       <ScrollRow
         className={["kind-tiles", model.withPhotos && "kind-tiles--photos", model.rows === 2 && "kind-tiles--rows-2"].filter(Boolean).join(" ")}
         label={t("categoriesAds")}

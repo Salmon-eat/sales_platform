@@ -1,11 +1,11 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { type FormEvent, useState } from "react";
 
 import { formatFilterNumber } from "@/lib/listing-format";
 import { joinRange } from "@/lib/range-value";
+import { usePendingRouter } from "@/lib/use-pending-router";
 
 type Props = {
   /** query key: "price", "a.year", "a.km" */
@@ -30,7 +30,7 @@ type Props = {
  */
 export function RangeFilter({ param, label, unit, min, max, from, to, base, locale, bare = false }: Props) {
   const t = useTranslations("search");
-  const router = useRouter();
+  const router = usePendingRouter();
   const [lo, setLo] = useState(from === null ? "" : String(from));
   const [hi, setHi] = useState(to === null ? "" : String(to));
   const hint = (n: number | null) => (n === null ? "" : formatFilterNumber(param, n, locale));
@@ -44,7 +44,7 @@ export function RangeFilter({ param, label, unit, min, max, from, to, base, loca
     params.delete("page");
     if (range) params.set(param, range);
     const rest = params.toString().replace(/%2C/g, ",");
-    router.push(rest ? `${url}?${rest}` : url, { scroll: false });
+    router.push(rest ? `${url}?${rest}` : url, { scroll: false, list: true });
   }
 
   return (

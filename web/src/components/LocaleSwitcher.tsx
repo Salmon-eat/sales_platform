@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { ChevronDown } from "lucide-react";
 import { type MouseEvent, useEffect, useRef, useState } from "react";
@@ -9,6 +9,7 @@ import { type MouseEvent, useEffect, useRef, useState } from "react";
 import { LOCALE_LABELS, LOCALE_NAMES, LOCALES, type Locale, asLocale, localeFromPrefix } from "@/i18n/routing";
 import { localizedPath, resolveSegments } from "@/lib/routes";
 import { LOCALE_PATH_META } from "@/lib/seo";
+import { usePendingRouter } from "@/lib/use-pending-router";
 
 /** The equivalent page an API-resolved page names in <head> (see localePathMeta). */
 function alternateFromHead(locale: Locale): string | null {
@@ -81,7 +82,7 @@ export function LocaleSwitcher() {
   const t = useTranslations("header");
   const current = asLocale(useLocale());
   const pathname = usePathname();
-  const router = useRouter();
+  const router = usePendingRouter();
   const search = useSearchParams().toString();
   const query = search ? `?${search}` : "";
   // one "flag ES ⌄" button opens the list of languages

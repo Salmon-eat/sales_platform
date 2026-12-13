@@ -11,6 +11,7 @@ import { ContactWidget } from "@/components/ContactWidget";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { InstallApp } from "@/components/InstallApp";
+import { NavigationFeedback } from "@/components/NavigationFeedback";
 import { PressFeedback } from "@/components/PressFeedback";
 import { ThemeScript } from "@/components/ThemeScript";
 import { routing } from "@/i18n/routing";
@@ -106,6 +107,7 @@ export default async function LocaleLayout({ children, params }: Props) {
           <Analytics />
           <Suspense fallback={null}>
             <PressFeedback />
+            <NavigationFeedback />
           </Suspense>
         </NextIntlClientProvider>
       </body>

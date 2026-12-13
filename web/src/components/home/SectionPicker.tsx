@@ -2,7 +2,6 @@
 
 import { X } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { Fragment, type MouseEvent, type ReactNode, useEffect, useRef, useState } from "react";
 
@@ -11,6 +10,7 @@ import { facetTitle, facetValueLabel } from "@/lib/facets";
 import { isActive, type Pairs, toggleValue } from "@/lib/search-url";
 import { isJobsSection, sectionUi } from "@/lib/sections";
 import type { CategoryFacet, FacetGroup, SearchResponse } from "@/lib/types";
+import { usePendingRouter } from "@/lib/use-pending-router";
 
 /** A card of the grid: a section key (its panel, if it has one) and where the card leads. */
 type Section = { key: string; href: string; name: string };
@@ -144,7 +144,7 @@ function SectionPickerPanel({ section, onClose }: { section: Section; onClose: (
   const t = useTranslations("search");
   const tHome = useTranslations("home");
   const locale = asLocale(useLocale());
-  const router = useRouter();
+  const router = usePendingRouter();
   const jobs = isJobsSection(section.key);
   const ui = sectionUi(section.key);
 

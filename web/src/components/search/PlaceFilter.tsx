@@ -1,10 +1,10 @@
 "use client";
 
 import { MapPin } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import type { LocationRef } from "@/lib/types";
+import { usePendingRouter } from "@/lib/use-pending-router";
 
 import { PlaceMenu, type PlaceScope } from "./PlaceMenu";
 
@@ -60,7 +60,7 @@ type Props = {
 
 /** The town in the filters: picking one opens the list there. */
 export function PlaceFilter({ base, hint, current, scope }: Props) {
-  const router = useRouter();
+  const router = usePendingRouter();
   return (
     <PlacePicker
       hint={hint}
@@ -72,7 +72,7 @@ export function PlaceFilter({ base, hint, current, scope }: Props) {
         const params = new URLSearchParams(query);
         if (place) params.set("location", place.slug);
         const rest = params.toString().replace(/%2C/g, ",");
-        router.push(rest ? `${path}?${rest}` : path, { scroll: false });
+        router.push(rest ? `${path}?${rest}` : path, { scroll: false, list: true });
       }}
     />
   );

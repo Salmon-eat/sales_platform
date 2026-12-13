@@ -1,7 +1,6 @@
 "use client";
 
 import { ChevronDown, MapPin, Search, SlidersHorizontal } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, type ReactNode, useEffect, useRef, useState } from "react";
 
@@ -10,6 +9,7 @@ import { iconByName } from "@/lib/category-icons";
 import { formatFilterNumber } from "@/lib/listing-format";
 import { describeRange } from "@/lib/range-value";
 import type { LocationRef, SuggestResponse } from "@/lib/types";
+import { usePendingRouter } from "@/lib/use-pending-router";
 
 import { ChoiceMenu } from "./ChoiceMenu";
 import { openFilters } from "./FiltersSheet";
@@ -79,7 +79,7 @@ export function SearchBox({
 }: Props) {
   const t = useTranslations();
   const locale = useLocale();
-  const router = useRouter();
+  const router = usePendingRouter();
   const sectionHint = useSearchHint(sectionKey);
   const hint = panel?.whatHint ?? sectionHint;
 
@@ -131,7 +131,7 @@ export function SearchBox({
     const search = qs.toString().replace(/%2C/gi, ",");
     setOpen(false);
     setCityMenu(false);
-    router.push(search ? `${path}?${search}` : path);
+    router.push(search ? `${path}?${search}` : path, { list: true });
   }
 
   function onSubmit(e: FormEvent) {

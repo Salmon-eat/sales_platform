@@ -1272,5 +1272,10 @@
       "estateLogistics": "Industrie- und Logistikimmobilien",
       "estateLand": "Grundstücke und weitere Immobilien"
     }
+  },
+  "navigation": {
+    "slow": "Langsame Verbindung, wird noch geladen…",
+    "offline": "Keine Internetverbindung",
+    "updating": "Ergebnisse werden aktualisiert…"
   }
 }

@@ -1272,5 +1272,10 @@
       "estateLogistics": "Imobiliário industrial e logístico",
       "estateLand": "Terrenos e outros imóveis"
     }
+  },
+  "navigation": {
+    "slow": "Ligação lenta, ainda a carregar…",
+    "offline": "Sem ligação à internet",
+    "updating": "A atualizar resultados…"
   }
 }
