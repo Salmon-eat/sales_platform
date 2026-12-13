@@ -18,5 +18,13 @@
   "addAll": "Add in all four languages to “{category}”",
   "add": "Add",
   "ignore": "Dismiss",
+  "source_all": "All",
+  "source_search": "From searches",
+  "source_offline": "From AI",
+  "offline": "written ahead · {batch}",
+  "selectAll": "Select all on this page",
+  "addChosen": "Add selected",
+  "ignoreChosen": "Reject selected",
+  "decided": "Decided: {count}",
   "note": "An added word is kept in the category's own list and survives a taxonomy update. You can remove it from the category itself."
 }

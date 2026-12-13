@@ -32,6 +32,26 @@ export async function decideWord(form: FormData): Promise<void> {
   back({ ok: "1" });
 }
 
+/** Approve or reject the ticked proposals, each to the category it names (a page of a slang batch). */
+export async function decideWords(form: FormData): Promise<void> {
+  const ids = form.getAll("ids").map(Number).filter(Number.isInteger);
+  const source = String(form.get("source") ?? "");
+  // the admin stays on the list they were working through
+  const keep = source ? { source } : undefined;
+  if (ids.length === 0) back(keep);
+  let decided = 0;
+  try {
+    const r = await adminFetch<{ decided: number }>("/admin/search-words/decide", {
+      method: "POST",
+      body: { action: String(form.get("action") ?? "ignore"), ids },
+    });
+    decided = r.decided;
+  } catch {
+    back({ ...keep, error: "failed" });
+  }
+  back({ ...keep, decided: String(decided) });
+}
+
 /** Run the nightly collection now instead of waiting for the 03:20 run. */
 export async function collectWords(): Promise<void> {
   try {

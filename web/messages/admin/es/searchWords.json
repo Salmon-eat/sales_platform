@@ -18,5 +18,13 @@
   "addAll": "Añadir en los cuatro idiomas a «{category}»",
   "add": "Añadir",
   "ignore": "Descartar",
+  "source_all": "Todas",
+  "source_search": "De búsquedas",
+  "source_offline": "De IA",
+  "offline": "escrita de antemano · {batch}",
+  "selectAll": "Elegir todas en esta página",
+  "addChosen": "Añadir elegidas",
+  "ignoreChosen": "Rechazar elegidas",
+  "decided": "Decididas: {count}",
   "note": "La palabra añadida se guarda en una lista propia de la categoría y no se pierde al actualizar el catálogo. Puedes quitarla desde la categoría."
 }
