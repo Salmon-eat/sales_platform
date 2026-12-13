@@ -35,9 +35,13 @@ const NEAR_MAX_M = 50_000; // must match NEAR_MAX_M in api/app/schemas/search.py
 
 export const allowedRadius = (r: unknown): r is number => typeof r === "number" && r >= NEAR_MIN_M && r <= NEAR_MAX_M;
 
-/** "7.5" or "7,5" km as metres, held within the radii the API takes; null for anything that is no distance */
+/** "7.5" or "7,5" km as metres, to a tenth of a km (what the page shows is what is searched), held within
+ * the radii the API takes; null for anything that is no distance */
 export function typedRadius(text: string): number | null {
   const km = Number(text.trim().replace(",", "."));
   if (!text.trim() || !Number.isFinite(km) || km <= 0) return null;
-  return Math.min(NEAR_MAX_M, Math.max(NEAR_MIN_M, Math.round(km * 1000)));
+  return Math.min(NEAR_MAX_M, Math.max(NEAR_MIN_M, Math.round(km * 10) * 100));
 }
+
+/** whether a radius is one of those offered at a tap, or one the visitor typed */
+export const offeredRadius = (r: number) => (NEAR_RADII_M as readonly number[]).includes(r);
