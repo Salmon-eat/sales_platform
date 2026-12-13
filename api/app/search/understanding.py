@@ -81,6 +81,8 @@ class Dictionary:
     display: dict[str, str] = field(default_factory=dict)
     # the order words were written in the seed files: the common word comes before the slang for it
     phrase_order: dict[str, int] = field(default_factory=dict)
+    # the languages each phrase is written in, so autocomplete offers the visitor's own words first
+    phrase_langs: dict[str, frozenset[str]] = field(default_factory=dict)
     sections: dict[int, SectionEntry] = field(default_factory=dict)
     # the same words grouped by their first letters, so a word with a different ending can be found
     # without walking the whole dictionary: {"вале": ["валенсія", "валенсії"…]}
@@ -109,6 +111,7 @@ async def get_dictionary(session: AsyncSession, redis: Redis) -> Dictionary:
     by_id: dict[int, CategoryEntry] = {}
     display: dict[str, str] = {}
     phrase_order: dict[str, int] = {}
+    phrase_langs: dict[str, set[str]] = defaultdict(set)
     for c in (await session.scalars(select(Category).where(Category.is_enabled))).all():
         section = sections[c.section_id]
         if not section.is_enabled:
@@ -119,11 +122,12 @@ async def get_dictionary(session: AsyncSession, redis: Redis) -> Dictionary:
         for lang, words in (c.extra_synonyms or {}).items():
             known_words[lang] = [*known_words.get(lang, []), *words]
 
-        written_in = [*c.name.values(), *(w for words in known_words.values() for w in words)]
-        for written in written_in:
+        written_in = [*c.name.items(), *((lang, w) for lang, words in known_words.items() for w in words)]
+        for lang, written in written_in:
             phrase = normalize(written)
             display.setdefault(phrase, written)
             phrase_order.setdefault(phrase, len(phrase_order))
+            phrase_langs[phrase].add(lang)
         base = dict(
             id=c.id,
             section_id=c.section_id,
@@ -167,10 +171,9 @@ async def get_dictionary(session: AsyncSession, redis: Redis) -> Dictionary:
         time.monotonic(),
         display=display,
         phrase_order=phrase_order,
+        phrase_langs={phrase: frozenset(langs) for phrase, langs in phrase_langs.items()},
         sections={
-            s.id: SectionEntry(s.id, s.key, s.slug, s.name, s.kind)
-            for s in sections.values()
-            if s.is_enabled
+            s.id: SectionEntry(s.id, s.key, s.slug, s.name, s.kind) for s in sections.values() if s.is_enabled
         },
         places_by_stem=_by_stem(places, FUZZY_MIN_POPULATION),
         categories_by_stem=_by_stem(categories),

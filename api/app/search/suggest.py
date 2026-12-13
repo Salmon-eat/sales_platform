@@ -40,7 +40,19 @@ async def _category_counts(session: AsyncSession) -> dict[int, int]:
     return dict(rows.all())
 
 
-def _match_professions(d: Dictionary, prefix: str, counts: dict[int, int]) -> list[tuple[CategoryEntry, int]]:
+def with_children(d: Dictionary, counts: dict[int, int]) -> dict[int, int]:
+    """Ads of each category together with its professions': what a category's page lists.
+
+    Counted once per request in one pass, instead of walking every category for each candidate.
+    """
+    totals = dict(counts)
+    for entry in d.by_category_id.values():
+        if entry.parent_id is not None:
+            totals[entry.parent_id] = totals.get(entry.parent_id, 0) + counts.get(entry.id, 0)
+    return totals
+
+
+def _match_professions(d: Dictionary, prefix: str, totals: dict[int, int]) -> list[tuple[CategoryEntry, int]]:
     best: dict[int, tuple[int, CategoryEntry]] = {}
     for phrase, entries in d.categories.items():
         if phrase.startswith(prefix):
@@ -54,13 +66,8 @@ def _match_professions(d: Dictionary, prefix: str, counts: dict[int, int]) -> li
             if entry.id not in best or best[entry.id][0] < score_e:
                 best[entry.id] = (score_e, d.by_category_id.get(entry.id, entry))
 
-    def total(entry: CategoryEntry) -> int:
-        own = counts.get(entry.id, 0)
-        children = sum(counts.get(e.id, 0) for e in d.by_category_id.values() if e.parent_id == entry.id)
-        return own + children
-
-    ranked = sorted(best.values(), key=lambda s: (-s[0], -total(s[1]), s[1].parent_id is None))
-    return [(entry, total(entry)) for _, entry in ranked[:LIMIT]]
+    ranked = sorted(best.values(), key=lambda s: (-s[0], -totals.get(s[1].id, 0), s[1].parent_id is None))
+    return [(entry, totals.get(entry.id, 0)) for _, entry in ranked[:LIMIT]]
 
 
 WORDS = 8
@@ -70,7 +77,7 @@ WORDS = 8
 PER_CATEGORY = 2
 
 
-def _words(d: Dictionary, prefix: str, counts: dict[int, int], lang: str) -> list[SuggestWord]:
+def _words(d: Dictionary, prefix: str, totals: dict[int, int], lang: str) -> list[SuggestWord]:
     """Complete the word being typed, and show which category it belongs to.
 
     "ноут" should complete to "ноутбук" (laptop), not to a section name: the visitor is in the middle
@@ -89,17 +96,17 @@ def _words(d: Dictionary, prefix: str, counts: dict[int, int], lang: str) -> lis
             rank = 1
         else:
             continue
-        for entry in entries:
-            best = found.get(phrase)
-            if best is None or rank < best[0]:
-                found[phrase] = (rank, entry)
+        # one phrase, several categories: the one it names beats one it is slang for, then the fuller one
+        entry = min(entries, key=lambda e: (not e.is_name, -totals.get(e.id, 0), e.id))
+        found[phrase] = (rank, entry)
 
-    def total(entry: CategoryEntry) -> int:
-        return counts.get(entry.id, 0) + sum(
-            counts.get(e.id, 0) for e in d.by_category_id.values() if e.parent_id == entry.id
-        )
+    # among equal matches the visitor's own language comes first; words of other languages still show
+    def order(item: tuple[str, tuple[int, CategoryEntry]]) -> tuple[int, bool, int, int]:
+        phrase, (rank, entry) = item
+        foreign = lang not in d.phrase_langs.get(phrase, frozenset())
+        return rank, foreign, -totals.get(entry.id, 0), d.phrase_order.get(phrase, 0)
 
-    ordered = sorted(found.items(), key=lambda kv: (kv[1][0], -total(kv[1][1]), d.phrase_order.get(kv[0], 0)))
+    ordered = sorted(found.items(), key=order)
     out: list[SuggestWord] = []
     shown_per_category: dict[int, int] = {}
     for phrase, (_, entry) in ordered:
@@ -119,7 +126,7 @@ def _words(d: Dictionary, prefix: str, counts: dict[int, int], lang: str) -> lis
                 section=tr(section.name, lang),
                 section_slug=section.slug.get(lang, section.slug["es"]),
                 category_slug=entry.slug.get(lang, entry.slug["es"]),
-                count=total(entry),
+                count=totals.get(entry.id, 0),
             )
         )
     return out
@@ -173,14 +180,15 @@ async def _places(
 async def build_suggestions(session: AsyncSession, redis: Redis, q: str, lang: str) -> SuggestResponse:
     d = await get_dictionary(session, redis)
     counts = await _category_counts(session)
+    totals = with_children(d, counts)
     text = normalize(q)
     last = text.split()[-1] if text else ""
 
     understood = understand(d, q)
-    professions = _match_professions(d, text, counts)
+    professions = _match_professions(d, text, totals)
     if not professions and understood.category:
         entry = d.by_category_id.get(understood.category.id, understood.category)
-        professions = [(entry, counts.get(entry.id, 0))]
+        professions = [(entry, totals.get(entry.id, 0))]
 
     places = await _places(session, text, lang)
     if not places and last and last != text:
@@ -194,7 +202,7 @@ async def build_suggestions(session: AsyncSession, redis: Redis, q: str, lang: s
     )
     if top is not None:
         ids = [top.id] + [e.id for e in d.by_category_id.values() if e.parent_id == top.id]
-        profession = _profession(top, lang, sum(counts.get(i, 0) for i in ids))
+        profession = _profession(top, lang, totals.get(top.id, 0))
         if understood.place and understood.place.level == "municipio":
             chosen = await _places(session, normalize(tr(understood.place.names, "es")), lang, ids)
             candidates = [p for p in chosen if p.slug == understood.place.slug][:1]
@@ -206,7 +214,7 @@ async def build_suggestions(session: AsyncSession, redis: Redis, q: str, lang: s
         professions=[_profession(e, lang, n) for e, n in professions],
         places=places,
         combos=combos,
-        words=_words(d, text, counts, lang),
+        words=_words(d, text, totals, lang),
     )
 
 
