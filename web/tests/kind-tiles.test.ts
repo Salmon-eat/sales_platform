@@ -119,8 +119,8 @@ test("the drivers' specialities show photos, counts and their families", () => {
         key: "transport",
         title: "family:transport",
         kinds: [
-          { key: "p1", href: p1.href, name: "P1", icon: null, photo: "/kinds/conductores/p1.webp", count: 3, on: true, inside: false },
-          { key: "p2", href: p2.href, name: "P2", icon: null, photo: undefined, count: 0, on: false, inside: false },
+          { key: "p1", choice: "kind:p1", href: p1.href, name: "P1", icon: null, photo: "/kinds/conductores/p1.webp", count: 3, on: true, inside: false },
+          { key: "p2", choice: "kind:p2", href: p2.href, name: "P2", icon: null, photo: undefined, count: 0, on: false, inside: false },
         ],
       },
     ],

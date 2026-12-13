@@ -1,4 +1,4 @@
-import { chosenKinds, kindPlaces, KINDS_PARAM, makeKindLinks } from "@/lib/kind-choice";
+import { chosenKinds, kindChoice, kindPlaces, KINDS_PARAM, makeKindLinks } from "@/lib/kind-choice";
 import { type Linker, type ListState, makeFacetLinks } from "@/lib/list-url";
 import type { Pairs } from "@/lib/search-url";
 import type { FamilyKey, QuickKey } from "@/lib/message-keys";
@@ -10,6 +10,8 @@ import type { CategoryNode, FacetGroup, SearchResponse } from "@/lib/types";
 /** One tile of the row under a section's head: "all", a kind, or a filter (new builds). */
 export type Tile = {
   key: string;
+  /** the choice it switches, named as everywhere on the page (lib/navigation-pending: toggleMark); none for "all" */
+  choice?: string;
   href: string;
   label: string;
   icon: string | null;
@@ -23,6 +25,7 @@ export type Tile = {
 /** A kind in the families' catalogue below the row. */
 export type CatalogueKind = {
   key: string;
+  choice: string;
   href: string;
   name: string;
   icon: string | null;
@@ -93,6 +96,7 @@ export function buildKindTiles({ ui, categories, level, data, pairs, state, link
     return [
       {
         key: `${key}:${value}`,
+        choice: `${key}:${value}`,
         href: facets.href(key, value, group.type),
         label: label ?? labels.facetValue(group, value, option.label),
         icon,
@@ -124,6 +128,7 @@ export function buildKindTiles({ ui, categories, level, data, pairs, state, link
   const kindOn = ({ node }: Kind) => kindLinks.on(categoryKey(node));
   const kindTile = (kind: Kind, label?: string, icon?: string): Tile => ({
     key: categoryKey(kind.node),
+    choice: kindChoice(categoryKey(kind.node)),
     href: kindHref(kind),
     label: label ?? kind.node.name,
     icon: icon ?? kind.node.icon,
@@ -186,6 +191,7 @@ export function buildKindTiles({ ui, categories, level, data, pairs, state, link
         title: g.title,
         kinds: g.kinds.map((kind) => ({
           key: categoryKey(kind.node),
+          choice: kindChoice(categoryKey(kind.node)),
           href: kindHref(kind),
           name: kind.node.name,
           icon: kind.node.icon,

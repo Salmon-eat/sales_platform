@@ -22,7 +22,7 @@ export function KindCatalogue({ catalogue, summary }: { catalogue: NonNullable<K
                     <Link
                       href={kind.href}
                       className={kind.on ? "kind-catalogue__link kind-catalogue__link--on" : "kind-catalogue__link"}
-                      {...toggleMark(`catalogue:${kind.key}`)}
+                      {...toggleMark(kind.choice)}
                     >
                       {kind.photo ? (
                         <img src={kind.photo} alt="" width={72} height={48} loading="lazy" className="kind-catalogue__photo" />

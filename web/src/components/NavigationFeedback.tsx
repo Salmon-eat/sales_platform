@@ -4,7 +4,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
-import { IDLE, navStore, queueToggle, scopeOf, startsNavigation, TOGGLE_ATTR } from "@/lib/navigation-pending";
+import { IDLE, looksSwitched, navStore, scopeOf, startsNavigation, TOGGLE_ATTR } from "@/lib/navigation-pending";
 
 /** a page that comes this fast needs no bar: it would only flicker */
 const SHOW_AFTER_MS = 150;
@@ -23,7 +23,8 @@ const serverSnapshot = () => IDLE;
 
 /** the filter shown as picked ahead of its page (data-picking) goes back to how the page drew it */
 const unpick = () => document.querySelectorAll("[data-picking]").forEach((el) => el.removeAttribute("data-picking"));
-const toggleLink = (key: string) => document.querySelector<HTMLAnchorElement>(`a[${TOGGLE_ATTR}="${CSS.escape(key)}"]`);
+/** the links of one choice: a kind can have a tile and a line in the catalogue */
+const toggleLinks = (key: string) => [...document.querySelectorAll<HTMLAnchorElement>(`a[${TOGGLE_ATTR}="${CSS.escape(key)}"]`)];
 
 function useOnline(): boolean {
   // the server cannot know; assume online, then ask the browser once it runs
@@ -58,8 +59,11 @@ export function NavigationFeedback() {
   const shown = useRef("");
   // choices clicked while a page was coming, to click again once it is in (lib/navigation-pending)
   const waiting = useRef<string[]>([]);
+  // the page they wait for: another one started meanwhile (clear all, a form, Back) lets them go
+  const waitingFor = useRef(0);
   // the clicks still waiting keep their new look
-  const markWaiting = () => waiting.current.forEach((key) => toggleLink(key)?.setAttribute("data-picking", ""));
+  const markWaiting = () =>
+    new Set(waiting.current).forEach((key) => toggleLinks(key).forEach((link) => link.toggleAttribute("data-picking", looksSwitched(waiting.current, key))));
 
   // the start: a click on a link to another page of the site, or Back/Forward
   useEffect(() => {
@@ -73,8 +77,9 @@ export function NavigationFeedback() {
         // a page is still coming: this link knows nothing of the click before, so it waits for that page
         e.preventDefault();
         e.stopPropagation();
-        waiting.current = queueToggle(waiting.current, toggle);
-        anchor.toggleAttribute("data-picking");
+        waiting.current = [...waiting.current, toggle];
+        waitingFor.current = navStore.get().id;
+        markWaiting();
         return;
       }
       // a choice shows its new look at once (styles in site.css/base.css), before the list comes
@@ -98,15 +103,17 @@ export function NavigationFeedback() {
   // the end: the new address is in
   useEffect(() => {
     shown.current = pathname + (search ? `?${search}` : "");
+    const landed = navStore.get();
     navStore.finish();
+    if (landed.id !== waitingFor.current) waiting.current = [];
     // the next waiting choice, on the page that came: its link now knows the earlier clicks (one the new
-    // page no longer has is let go)
+    // page no longer has, or one that leads nowhere now, is let go)
     while (waiting.current.length) {
       const [next, ...rest] = waiting.current;
       waiting.current = rest;
-      const link = toggleLink(next);
-      if (!link) continue;
-      link.click();
+      toggleLinks(next)[0]?.click();
+      if (!navStore.get().pending) continue;
+      waitingFor.current = navStore.get().id;
       markWaiting();
       break;
     }

@@ -31,9 +31,10 @@ export const LIST_ITEMS_MARK = { [LIST_ITEMS_ATTR]: "" } as const;
 export const TOGGLE_ATTR = "data-toggle";
 export const toggleMark = (key: string) => ({ [TOGGLE_ATTR]: key });
 
-/** The waiting clicks after one more: a second click on the same choice takes the first back. */
-export function queueToggle(queue: string[], key: string): string[] {
-  return queue.includes(key) ? queue.filter((k) => k !== key) : [...queue, key];
+/** A waiting choice looks switched when it was clicked an odd number of times: clicks are kept in order and
+ * all replayed, since cutting a pair out is wrong for a choice that replaces another (a town, a sort). */
+export function looksSwitched(waiting: string[], key: string): boolean {
+  return waiting.filter((k) => k === key).length % 2 === 1;
 }
 
 type Click = { button: number; ctrlKey: boolean; metaKey: boolean; shiftKey: boolean; altKey: boolean };

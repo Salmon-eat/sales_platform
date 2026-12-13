@@ -8,6 +8,9 @@ import type { CategoryNode } from "./types";
 
 export const KINDS_PARAM = "kinds";
 
+/** A kind as a choice switched on the page: its tile, its line in the catalogue and in the filters panel. */
+export const kindChoice = (key: string) => `kind:${key}`;
+
 /** Where a kind goes when it is the only one chosen, and the kind it sits inside (rooms for single rooms). */
 export type KindPlace = { alone: ListPatch; parent: string | null };
 type NamedPlace = KindPlace & { name: string };

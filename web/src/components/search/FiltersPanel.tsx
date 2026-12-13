@@ -4,7 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Fragment, type ReactNode } from "react";
 
 import { iconByName } from "@/lib/category-icons";
-import type { ListedKinds } from "@/lib/kind-choice";
+import { kindChoice, type ListedKinds } from "@/lib/kind-choice";
 import { toggleMark } from "@/lib/navigation-pending";
 import { facetTitle, facetValueLabel, NEW_PERIOD, onValue } from "@/lib/facets";
 import { valuePhotos } from "@/lib/filter-photos";
@@ -281,7 +281,7 @@ export async function FiltersPanel({ data, pairs, state, link, kinds, uiKey }: P
           <li>
             <Link
               href={kinds.href(c.key)}
-              {...toggleMark(`kind:${c.key}`)}
+              {...toggleMark(kindChoice(c.key))}
               scroll={false}
               className={`facet facet--check ${c.selected ? "facet--active" : ""} ${c.count === 0 && !c.selected ? "facet--zero" : ""}`}
             >
