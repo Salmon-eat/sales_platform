@@ -1,0 +1,67 @@
+"use client";
+
+import { X } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { useEffect, useRef } from "react";
+
+/** the height of the top row: the bar runs below it */
+const HEAD_PX = 34;
+const MIN_BAR_PX = 24;
+
+/**
+ * The top of a drop-down (a place menu, suggestions, a list to choose from): a × that closes it, and a
+ * thin bar along the right edge showing how far a long list is scrolled, which phones do not show on
+ * their own. Placed as the drop-down's first child, it stays on top while the list scrolls under it.
+ * In a list (<ul>) it is an <li> with no role of its own.
+ */
+export function PopupTop({ onClose, as: Tag = "div" }: { onClose?: () => void; as?: "div" | "li" }) {
+  const t = useTranslations("search");
+  const top = useRef<HTMLElement | null>(null);
+  const bar = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const scroller = top.current?.parentElement;
+    const thumb = bar.current;
+    if (!scroller || !thumb) return;
+    const update = () => {
+      const { scrollTop, scrollHeight, clientHeight } = scroller;
+      const room = scrollHeight - clientHeight;
+      thumb.hidden = room < 2;
+      if (room < 2) return;
+      const track = clientHeight - HEAD_PX - 8;
+      const height = Math.max(MIN_BAR_PX, (track * clientHeight) / scrollHeight);
+      thumb.style.height = `${height}px`;
+      thumb.style.transform = `translateY(${((track - height) * scrollTop) / room}px)`;
+    };
+    update();
+    scroller.addEventListener("scroll", update, { passive: true });
+    // the list grows and shrinks as the letters change: the bar follows
+    const changes = new MutationObserver(update);
+    changes.observe(scroller, { childList: true, subtree: true });
+    const sizes = new ResizeObserver(update);
+    sizes.observe(scroller);
+    return () => {
+      scroller.removeEventListener("scroll", update);
+      changes.disconnect();
+      sizes.disconnect();
+    };
+  }, []);
+
+  return (
+    <Tag ref={(node: HTMLElement | null) => void (top.current = node)} className="popup-top" role={Tag === "li" ? "presentation" : undefined}>
+      {onClose && (
+        <button
+          type="button"
+          className="popup-top__close"
+          aria-label={t("close")}
+          // mousedown, not click: a field that closes its list on blur must not lose the click first
+          onMouseDown={(e) => e.preventDefault()}
+          onClick={onClose}
+        >
+          <X size={18} aria-hidden />
+        </button>
+      )}
+      <span ref={bar} className="popup-top__bar" style={{ top: HEAD_PX }} hidden aria-hidden />
+    </Tag>
+  );
+}

@@ -1,7 +1,8 @@
 "use client";
 
+import { PopupTop } from "@/components/PopupTop";
 import { Check } from "lucide-react";
-import { type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
+import { type KeyboardEvent, type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 
 export type Choice = { value: string; label: string };
 
@@ -40,9 +41,24 @@ export function ChoiceMenu({ value, options, onChange, trigger, label, className
     return () => document.removeEventListener("mousedown", close);
   }, [open]);
 
+  // a list wider than the room right of its field (a phone, the right half of a row) moves left to stay on
+  // the screen, instead of pushing the page sideways
+  useLayoutEffect(() => {
+    const el = list.current;
+    if (!open || !el) return;
+    el.style.translate = "";
+    const margin = 8;
+    const { left, right } = el.getBoundingClientRect();
+    const past = right - (document.documentElement.clientWidth - margin);
+    // past the right edge: move left as far as the left edge allows; past the left edge (a list opening
+    // along its field's right side): move right
+    if (past > 0) el.style.translate = `${-Math.min(past, left - margin)}px 0`;
+    else if (left < margin) el.style.translate = `${margin - left}px 0`;
+  }, [open]);
+
   // keep the highlighted choice in view while moving through a long list (car makes)
   useEffect(() => {
-    if (open) list.current?.children[active]?.scrollIntoView({ block: "nearest" });
+    if (open) list.current?.querySelectorAll('[role="option"]')[active]?.scrollIntoView({ block: "nearest" });
   }, [open, active]);
 
   function openList() {
@@ -93,6 +109,7 @@ export function ChoiceMenu({ value, options, onChange, trigger, label, className
       </button>
       {open && (
         <ul ref={list} id={id} role="listbox" aria-label={label} className={`choice-menu choice-menu--${align}`}>
+          <PopupTop as="li" onClose={() => setOpen(false)} />
           {options.map((option, i) => {
             const chosen = option.value === value;
             return (

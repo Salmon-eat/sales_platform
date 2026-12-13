@@ -1,5 +1,6 @@
 "use client";
 
+import { PopupTop } from "@/components/PopupTop";
 import { ChevronDown, MapPin, Search, SlidersHorizontal } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, type ReactNode, useEffect, useRef, useState } from "react";
@@ -260,6 +261,7 @@ export function SearchBox({
       {open && query.trim().length < 2 && <RecentSearches onChoose={() => setOpen(false)} />}
       {open && has ? (
         <div className="suggest" role="listbox">
+          <PopupTop onClose={() => setOpen(false)} />
           {suggestions.combos.length > 0 && (
             <SuggestGroup title={t("search.suggestCombos")}>
               {suggestions.combos.map((c) => (

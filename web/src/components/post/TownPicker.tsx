@@ -48,6 +48,7 @@ export function TownPicker({ value, onChange, invalid }: Props) {
       {open && (
         <PlaceMenu
           anywhere={false}
+          onClose={() => setOpen(false)}
           onPick={(town) => {
             if (town) onChange(town);
             setOpen(false);

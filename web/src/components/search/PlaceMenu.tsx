@@ -1,5 +1,6 @@
 "use client";
 
+import { PopupTop } from "@/components/PopupTop";
 import { LocateFixed } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useMemo, useState } from "react";
@@ -198,6 +199,7 @@ export function PlaceMenu({ onPick, anywhere = true, scope, onClose }: Props) {
 
   return (
     <div className="suggest suggest--cities">
+      <PopupTop onClose={onClose} />
       {nearMe && (
         <button
           type="button"

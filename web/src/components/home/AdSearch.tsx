@@ -1,5 +1,6 @@
 "use client";
 
+import { PopupTop } from "@/components/PopupTop";
 import { MapPin, Search } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from "react";
@@ -202,6 +203,7 @@ export function AdSearch({ sections, initialQuery = "", initialCity = null, init
       )}
       {wordMenu && words.length > 0 && (
         <div className="suggest suggest--words" id="search-suggestions" role="listbox">
+          <PopupTop onClose={() => setWordMenu(false)} />
           <div className="suggest-group">
             <div className="suggest-title">{ts("suggestTitle")}</div>
             {words.map((word, i) => {
@@ -240,6 +242,7 @@ export function AdSearch({ sections, initialQuery = "", initialCity = null, init
       {cityMenu && (
         <PlaceMenu
           scope={{ section: sections.find((s) => s.slug === section)?.key ?? null }}
+          onClose={() => setCityMenu(false)}
           onPick={(chosen) => {
             setPlace(chosen);
             setCityMenu(false);

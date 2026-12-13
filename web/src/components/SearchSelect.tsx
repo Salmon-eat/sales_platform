@@ -1,5 +1,6 @@
 "use client";
 
+import { PopupTop } from "@/components/PopupTop";
 import { ChevronDown } from "lucide-react";
 import { type KeyboardEvent, useId, useMemo, useRef, useState } from "react";
 
@@ -90,6 +91,7 @@ export function SearchSelect({ name, options, placeholder, pickFromList, noMatch
       <input type="hidden" name={name} value={chosen?.id ?? ""} />
       {open && (
         <ul id={listId} role="listbox" className="search-select__list">
+          <PopupTop as="li" onClose={() => setOpen(false)} />
           {found.length === 0 && <li className="search-select__none">{noMatches}</li>}
           {found.map((option, i) => (
             <li

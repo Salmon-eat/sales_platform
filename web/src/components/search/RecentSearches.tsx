@@ -1,5 +1,6 @@
 "use client";
 
+import { PopupTop } from "@/components/PopupTop";
 import { Clock, X } from "lucide-react";
 import { CrawlLink as Link } from "@/components/CrawlLink";
 import { useTranslations } from "next-intl";
@@ -25,6 +26,7 @@ export function RecentSearches({ className = "suggest", onChoose }: Props) {
 
   return (
     <div className={className} role="listbox" aria-label={t("recentTitle")}>
+      <PopupTop onClose={onChoose} />
       <div className="suggest-group">
         <div className="suggest-title suggest-title--row">
           <span>{t("recentTitle")}</span>
