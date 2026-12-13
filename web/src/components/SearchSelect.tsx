@@ -2,7 +2,7 @@
 
 import { PopupTop } from "@/components/PopupTop";
 import { ChevronDown } from "lucide-react";
-import { type KeyboardEvent, useId, useMemo, useRef, useState } from "react";
+import { type KeyboardEvent, useEffect, useId, useMemo, useRef, useState } from "react";
 
 import { exactOption, matchOptions } from "@/lib/option-search";
 
@@ -38,7 +38,24 @@ export function SearchSelect({ name, options, placeholder, pickFromList, noMatch
     setChosen(option);
     setQuery(option.name);
     setOpen(false);
-    input.current?.setCustomValidity("");
+  };
+
+  // Words that are no option make the field invalid at once, not only on blur: Enter sends the form
+  // without leaving the field, and the hidden id would go out empty.
+  useEffect(() => {
+    input.current?.setCustomValidity(query.trim() && !chosen ? pickFromList : "");
+  }, [query, chosen, pickFromList]);
+
+  // the arrows walk a long list: keep the highlighted option in sight
+  useEffect(() => {
+    if (open) document.getElementById(`${listId}-${active}`)?.scrollIntoView({ block: "nearest" });
+  }, [open, active, listId]);
+
+  // the name typed in full counts as picked; true when that changed the choice
+  const pickTyped = () => {
+    const typed = chosen ? undefined : exactOption(options, query);
+    if (typed) pick(typed);
+    return typed !== undefined;
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -51,6 +68,9 @@ export function SearchSelect({ name, options, placeholder, pickFromList, noMatch
       // Enter picks the option, it does not send the form yet
       e.preventDefault();
       pick(found[active]);
+    } else if (e.key === "Enter" && pickTyped()) {
+      // picked just now: the next Enter sends the form, with the id in it
+      e.preventDefault();
     } else if (e.key === "Escape") {
       setOpen(false);
     }
@@ -75,15 +95,11 @@ export function SearchSelect({ name, options, placeholder, pickFromList, noMatch
           setChosen(null);
           setActive(0);
           setOpen(true);
-          e.target.setCustomValidity("");
         }}
         onFocus={() => setOpen(true)}
         onBlur={() => {
           setOpen(false);
-          // the name typed in full counts as picked; any other words are no choice
-          const typed = chosen ?? exactOption(options, query);
-          if (typed) pick(typed);
-          else if (query.trim()) input.current?.setCustomValidity(pickFromList);
+          pickTyped();
         }}
         onKeyDown={onKeyDown}
       />

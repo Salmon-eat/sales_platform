@@ -373,6 +373,10 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
 .popup-top .popup-top__close:focus-visible {
   background: var(--line);
 }
+/* a row scrolled into view from below the sticky top stays clear of it */
+.popup-top ~ * {
+  scroll-margin-top: 40px;
+}
 .popup-top__bar {
   position: absolute;
   right: -4px;
