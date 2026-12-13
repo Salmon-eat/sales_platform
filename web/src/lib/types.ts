@@ -61,6 +61,8 @@ export type CategoryNode = {
   name: string;
   icon: string | null;
   synonyms: string[];
+  /** every name and synonym in every language, learned slang too: the quick filter of a page's kinds */
+  search_words?: string[];
   attributes?: AttributeDef[];
   /** attribute keys an ad here must fill (section tags included); may be missing from an older API */
   required?: string[];

@@ -33,6 +33,9 @@ export function ScrollRow({ className, label, children }: Props) {
     measure();
     const watch = new ResizeObserver(measure);
     watch.observe(el);
+    // tiles hidden or shown again (the quick filter of the kinds) change what is left to scroll to
+    const tiles = new MutationObserver(measure);
+    tiles.observe(el, { childList: true, subtree: true });
     // a mouse wheel turns the row sideways; at either end the page scrolls on as usual
     const wheel = (e: WheelEvent) => {
       if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
@@ -44,6 +47,7 @@ export function ScrollRow({ className, label, children }: Props) {
     el.addEventListener("wheel", wheel, { passive: false });
     return () => {
       watch.disconnect();
+      tiles.disconnect();
       el.removeEventListener("wheel", wheel);
     };
   }, [measure]);

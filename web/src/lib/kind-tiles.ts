@@ -1,4 +1,5 @@
 import { chosenKinds, kindChoice, kindPlaces, KINDS_PARAM, makeKindLinks } from "@/lib/kind-choice";
+import { foldWords, type KindIndex, kindWords } from "@/lib/kind-search";
 import { type Linker, type ListState, makeFacetLinks } from "@/lib/list-url";
 import type { Pairs } from "@/lib/search-url";
 import type { FamilyKey, QuickKey } from "@/lib/message-keys";
@@ -43,6 +44,8 @@ export type KindTilesModel = {
   rows: 1 | 2;
   /** every kind under its family, and how many kinds there are (a split kind's own link not counted) */
   catalogue: { total: number; groups: { key: string; title: string | null; kinds: CatalogueKind[] }[] } | null;
+  /** the words of each tile and catalogue line, by key, for the quick filter ("all" is never filtered out) */
+  searchIndex: KindIndex;
 };
 
 /** The words the model needs; the component reads them from the messages. */
@@ -180,7 +183,20 @@ export function buildKindTiles({ ui, categories, level, data, pairs, state, link
         }))
       : null;
 
+  // a kind answers for itself and the kinds inside it; a filter or a short card, for its words on the page
+  const searchIndex: KindIndex = {};
+  for (const tile of [...kinds, ...filters]) searchIndex[tile.key] = foldWords([tile.label]);
+  for (const kind of [...kindsByKey.values()]) {
+    const key = categoryKey(kind.node);
+    searchIndex[key] = foldWords([...(searchIndex[key] ?? []), ...kindWords(kind.node)]);
+  }
+  for (const q of quickTiles ?? []) {
+    const kind = q.type === "kind" ? kindsByKey.get(q.kind) : undefined;
+    if (kind) searchIndex[q.key] = foldWords([...searchIndex[q.key], ...kindWords(kind.node)]);
+  }
+
   return {
+    searchIndex,
     tiles: [all, ...kinds, ...filters],
     withPhotos: Boolean(tilePhotos),
     rows: tileRows ?? 1,
