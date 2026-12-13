@@ -5,7 +5,7 @@ import { useEffect } from "react";
 
 /** what counts as a button: these get the pressed look (styles in base.css, [data-pressed]) */
 const PRESSABLE =
-  'button, .btn, .chip, .kind-tile, .picker-tile, .tab, .icon-button, .bottom-nav-item, [role="button"]';
+  'button, .btn, .chip, .kind-tile, .tab, .icon-button, .bottom-nav-item, [role="button"]';
 /** long enough to see a press that starts no work */
 const BRIEF_MS = 180;
 /** a link whose page never comes (an error, a download) lets go after this */

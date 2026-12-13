@@ -22,11 +22,6 @@ export function sellerKind(listing: { section_key: string; professional: boolean
 export type FilterChoice = [key: string, value: string];
 
 export type SectionUi = {
-  /** the "what are you looking for?" panel on the home page: its groups, in this order.
-   * Yes/no filters among them go together into the first row. */
-  picker?: string[];
-  /** groups the panel keeps folded at its end: open to everyone, needed by some */
-  pickerMore?: string[];
   /** one-click buttons above the list, the way Jobtoday does it */
   quick?: FilterChoice[];
   /** a quick button's own words ("key:value" -> banners.<section>.quick.<word>) in place of the filter
@@ -339,8 +334,6 @@ export const SECTION_UI: Record<string, SectionUi> = {
     },
   },
   [JOBS_SECTION]: {
-    picker: ["housing", "no_experience", "a.official", "schedule", "contract", "a.work_mode", "a.suitable_for", "a.benefits", "salary_min"],
-    pickerMore: ["no_language", "a.team_language", "a.documents"],
     // the client's twelve "modalidades de empleo", in their order (2026-12-05)
     quick: [
       ["contract", "indefinido"],

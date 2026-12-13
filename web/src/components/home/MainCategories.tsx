@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@/i18n/routing";
@@ -6,9 +7,8 @@ import { getTaxonomy, orFallback } from "@/lib/api";
 import type { Taxonomy } from "@/lib/types";
 
 import { cardTarget, MAIN_CARDS, type MainCard, PHOTO_WIDTHS } from "./main-cards";
-import { SectionGridList } from "./SectionPicker";
 
-type Resolved = { card: MainCard; href: string; name: string; panelKey: string };
+type Resolved = { card: MainCard; href: string; name: string };
 
 /** Where a card leads and what it is called: the card has its own name (the client's wording, not the
  * section's menu name). A card of a section the board no longer has is dropped. */
@@ -33,14 +33,12 @@ export async function MainCategories({ locale }: { locale: Locale }) {
         <h2 id="main-categories">{t("mainTitle")}</h2>
         <p>{t("mainLead")}</p>
       </div>
-      <SectionGridList
-        cards={cards.map(({ card, href, name, panelKey }) => {
+      <ul className="section-grid">
+        {cards.map(({ card, href, name }) => {
           const Icon = card.icon;
-          return {
-            section: { key: panelKey, href, name },
-            className: `section-card section-card--${card.tone}`,
-            inside: (
-              <>
+          return (
+            <li key={card.key}>
+              <Link href={href} className={`section-card section-card--${card.tone}`}>
                 <img
                   className="section-card__photo"
                   src={`/home/${card.key}-${largest}.webp`}
@@ -58,11 +56,11 @@ export async function MainCategories({ locale }: { locale: Locale }) {
                 <span className="section-card__go" aria-hidden>
                   <ArrowRight size={18} strokeWidth={2.5} />
                 </span>
-              </>
-            ),
-          };
+              </Link>
+            </li>
+          );
         })}
-      />
+      </ul>
     </section>
   );
 }

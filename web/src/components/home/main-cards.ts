@@ -32,18 +32,18 @@ export const MAIN_CARDS: MainCard[] = [
 
 type SectionRef = { key: string; slug: string; categories: { slug: string; slugs: Partial<Record<string, string>> }[] };
 
-/** Where a card leads, and the key of its panel: a section's own, or the card's for a category and for
- * our pages. A card of a section or category the board no longer has leads nowhere (null). */
-export function cardTarget(card: MainCard, locale: Locale, sections: SectionRef[]): { href: string; panelKey: string } | null {
+/** Where a card leads: a section, a category in it, or one of our pages. A card of a section or category
+ * the board no longer has leads nowhere (null). */
+export function cardTarget(card: MainCard, locale: Locale, sections: SectionRef[]): { href: string } | null {
   if ("section" in card.to) {
     const { section: key, category } = card.to;
     const section = sections.find((s) => s.key === key);
     if (!section) return null;
-    if (!category) return { href: prefixed(locale, section.slug), panelKey: section.key };
+    if (!category) return { href: prefixed(locale, section.slug) };
     const found = section.categories.find((c) => categoryKey(c) === category);
-    return found ? { href: prefixed(locale, `${section.slug}/${found.slug}`), panelKey: card.key } : null;
+    return found ? { href: prefixed(locale, `${section.slug}/${found.slug}`) } : null;
   }
-  return { href: localizedPath(locale, card.to), panelKey: card.key };
+  return { href: localizedPath(locale, card.to) };
 }
 
 /** The photo widths on disk; the browser picks one by the card's width and the screen's density. */
