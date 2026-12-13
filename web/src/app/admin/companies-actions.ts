@@ -42,10 +42,11 @@ export async function rejectCompany(form: FormData): Promise<void> {
 /** Mark a firm as checked, or take the check back: its ads show as a business's only while it holds. */
 export async function setCompanyVerified(form: FormData): Promise<void> {
   const id = String(form.get("id") ?? "");
-  const verified = form.get("verified") === "true";
-  const ok = await adminFetch(`/admin/companies/${id}/verification`, { method: "POST", body: { verified } })
+  const action = form.get("verified") === "true" ? "verify" : "unverify";
+  const ok = await adminFetch(`/admin/companies/${id}/${action}`, { method: "POST" })
     .then(() => true)
     .catch(() => false);
-  revalidatePath("/admin/companies");
+  // the business badge is on public cards and listing pages too, cached by Next for a minute
+  revalidatePath("/", "layout");
   redirect(`/admin/companies?${String(form.get("back") ?? "")}${ok ? "" : "&error=failed"}`);
 }

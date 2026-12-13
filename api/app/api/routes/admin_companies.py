@@ -3,7 +3,6 @@
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, Query
-from pydantic import BaseModel
 
 from app.api.deps import AdminLang, RedisDep, SessionDep, require_staff
 from app.models import User
@@ -27,21 +26,25 @@ async def firms(
     user: Staff,
     verified: bool | None = None,
     q: Annotated[str | None, Query(max_length=100)] = None,
-) -> list[dict[str, Any]]:
-    return await companies.firms(session, verified, q)
+    page: Annotated[int, Query(ge=1)] = 1,
+) -> dict[str, Any]:
+    return await companies.firms(session, verified, q, page)
 
 
-class VerificationIn(BaseModel):
-    verified: bool
-
-
-@router.post("/{company_id}/verification", status_code=204)
-async def verification(
-    company_id: int, body: VerificationIn, session: SessionDep, redis: RedisDep, user: Staff
-) -> None:
-    """Mark the firm as checked, or take the check back; the journal records who did it."""
-    await companies.set_verified(session, company_id, user, body.verified)
+# two routes, not one with a flag: the staff journal keeps the route, not the body's values, so it
+# shows who verified and who took the check back
+@router.post("/{company_id}/verify", status_code=204)
+async def verify(company_id: int, session: SessionDep, redis: RedisDep, user: Staff) -> None:
+    """A staff member has checked the firm's papers."""
+    await companies.set_verified(session, company_id, True)
     # cards and the seller filter read the check: cached lists must not keep the old badge
+    await bump_cache_version(redis)
+
+
+@router.post("/{company_id}/unverify", status_code=204)
+async def unverify(company_id: int, session: SessionDep, redis: RedisDep, user: Staff) -> None:
+    """The check is taken back: the firm's ads stop showing as a business's."""
+    await companies.set_verified(session, company_id, False)
     await bump_cache_version(redis)
 
 

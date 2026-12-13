@@ -6,6 +6,7 @@ import { directionsLine, type ProChoice } from "@/lib/pro-directions";
 import { companyPath } from "@/lib/routes";
 
 import { setCompanyVerified } from "../../companies-actions";
+import { AdminPager } from "../AdminPager";
 
 type Firm = {
   id: number;
@@ -20,6 +21,8 @@ type Firm = {
   updated_at: string;
 };
 
+type FirmsPage = { items: Firm[]; total: number; page: number; pages: number };
+
 const FILTERS = ["all", "unverified", "verified"] as const;
 type Filter = (typeof FILTERS)[number];
 
@@ -28,9 +31,9 @@ type Filter = (typeof FILTERS)[number];
 export default async function CompaniesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ show?: string; q?: string; error?: string }>;
+  searchParams: Promise<{ show?: string; q?: string; page?: string; error?: string }>;
 }) {
-  const { show, q, error } = await searchParams;
+  const { show, q, page, error } = await searchParams;
   const filter: Filter = FILTERS.includes(show as Filter) ? (show as Filter) : "all";
   const t = await adminT("companies");
   const tm = await adminT("moderation");
@@ -38,9 +41,14 @@ export default async function CompaniesPage({
   const query = new URLSearchParams();
   if (filter !== "all") query.set("verified", String(filter === "verified"));
   if (q) query.set("q", q);
-  const firms = await adminFetch<Firm[]>(`/admin/companies?${query}`);
+  const current = Math.max(1, Number(page) || 1);
+  query.set("page", String(current));
+  const data = await adminFetch<FirmsPage>(`/admin/companies?${query}`);
+  const firms = data.items;
   const day = new Intl.DateTimeFormat(locale, { dateStyle: "short", timeZone: "Europe/Madrid" });
-  const back = new URLSearchParams({ ...(filter !== "all" && { show: filter }), ...(q && { q }) }).toString();
+  const kept = { ...(filter !== "all" && { show: filter }), ...(q && { q }) };
+  const pageLink = (n: number) => `/admin/companies?${new URLSearchParams({ ...kept, page: String(n) })}`;
+  const back = new URLSearchParams({ ...kept, page: String(current) }).toString();
 
   return (
     <section className="admin-section">
@@ -49,7 +57,7 @@ export default async function CompaniesPage({
           <h1>{t("title")}</h1>
           <p className="muted">{t("subtitle")}</p>
         </div>
-        <span className="admin-count">{t("total", { count: firms.length })}</span>
+        <span className="admin-count">{t("total", { count: data.total })}</span>
       </header>
 
       {error && <p className="notice notice--error">{t("failed")}</p>}
@@ -126,6 +134,7 @@ export default async function CompaniesPage({
           </tbody>
         </table>
       )}
+      <AdminPager page={data.page} pages={data.pages} link={pageLink} />
     </section>
   );
 }

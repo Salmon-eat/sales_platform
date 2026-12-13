@@ -108,6 +108,14 @@ async def remove(session: AsyncSession, user: User) -> None:
 # ---------------------------------------------------------------------------- moderation
 
 
+async def _owner_names(session: AsyncSession, owner_ids: set[int]) -> dict[int, str]:
+    """The team's name for each firm owner, their name or else their email: one query for a whole list."""
+    if not owner_ids:
+        return {}
+    users = await session.scalars(select(User).where(User.id.in_(owner_ids)))
+    return {user.id: user.name or user.email for user in users}
+
+
 async def queue(session: AsyncSession, lang: str) -> list[dict]:
     rows = (
         await session.scalars(
@@ -115,16 +123,11 @@ async def queue(session: AsyncSession, lang: str) -> list[dict]:
         )
     ).all()
     # the whole queue in a few queries: the cards together, the owners together
-    owner_ids = {company.owner_id for company in rows}
-    owners = (
-        {user.id: user for user in await session.scalars(select(User).where(User.id.in_(owner_ids)))}
-        if owner_ids
-        else {}
-    )
+    owners = await _owner_names(session, {company.owner_id for company in rows})
     return [
         {
             **company_card.model_dump(),
-            "owner_name": (owner.name or owner.email) if (owner := owners.get(company.owner_id)) else None,
+            "owner_name": owners.get(company.owner_id),
             "owner_id": company.owner_id,
             "address": company.address,
             "hours": company.hours,
@@ -152,51 +155,60 @@ async def approve(session: AsyncSession, company_id: int, staff: User, verified:
     await session.commit()
 
 
-FIRMS_PAGE = 200
+FIRMS_PER_PAGE = 50
 
 
-async def firms(session: AsyncSession, verified: bool | None, q: str | None) -> list[dict]:
+async def firms(session: AsyncSession, verified: bool | None, q: str | None, page: int) -> dict:
     """Every firm that has asked for a page (drafts aside), for the team to verify or to take the check
-    back: newest change first, the owner's name read in one query for the whole page."""
-    query = select(Company).where(Company.status != "draft")
+    back: newest change first, a page at a time, with the total of matches."""
+    conds = [Company.status != "draft"]
     if verified is not None:
-        query = query.where(Company.is_verified.is_(verified))
+        conds.append(Company.is_verified.is_(verified))
     if q:
-        query = query.where(Company.name.ilike(f"%{q}%"))
-    rows = (await session.scalars(query.order_by(Company.updated_at.desc()).limit(FIRMS_PAGE))).all()
-    owner_ids = {company.owner_id for company in rows}
-    owners = (
-        {user.id: user for user in await session.scalars(select(User).where(User.id.in_(owner_ids)))}
-        if owner_ids
-        else {}
-    )
-    return [
-        {
-            "id": company.id,
-            "name": company.name,
-            "slug": company.slug,
-            "status": company.status,
-            "is_verified": company.is_verified,
-            "verified_at": company.verified_at,
-            "owner_name": (owner.name or owner.email) if (owner := owners.get(company.owner_id)) else None,
-            "directions": company.directions or {},
-            "contact_name": company.contact_name,
-            "updated_at": company.updated_at,
-        }
-        for company in rows
-    ]
+        conds.append(Company.name.ilike(f"%{q}%"))
+    total = await session.scalar(select(func.count()).select_from(Company).where(*conds)) or 0
+    rows = (
+        await session.scalars(
+            select(Company)
+            .where(*conds)
+            .order_by(Company.updated_at.desc(), Company.id.desc())
+            .limit(FIRMS_PER_PAGE)
+            .offset((page - 1) * FIRMS_PER_PAGE)
+        )
+    ).all()
+    owners = await _owner_names(session, {company.owner_id for company in rows})
+    return {
+        "items": [
+            {
+                "id": company.id,
+                "name": company.name,
+                "slug": company.slug,
+                "status": company.status,
+                "is_verified": company.is_verified,
+                "verified_at": company.verified_at,
+                "owner_name": owners.get(company.owner_id),
+                "directions": company.directions or {},
+                "contact_name": company.contact_name,
+                "updated_at": company.updated_at,
+            }
+            for company in rows
+        ],
+        "total": total,
+        "page": page,
+        "pages": -(-total // FIRMS_PER_PAGE),
+    }
 
 
-async def set_verified(session: AsyncSession, company_id: int, staff: User, verified: bool) -> None:
+async def set_verified(session: AsyncSession, company_id: int, verified: bool) -> None:
     """A staff member has checked the firm's documents, or takes the check back (papers expired, a
     complaint). Its ads count as a business's only while it holds (models.listing.professional_seller),
-    so taking it back stops new and old ads alike from showing as professional at once."""
+    so taking it back stops new and old ads alike from showing as professional at once. Who did it is in
+    the staff journal; the page's moderator stays as it was."""
     company = await session.get(Company, company_id)
     if company is None:
         raise _not_found()
     company.is_verified = verified
     company.verified_at = datetime.now(UTC) if verified else None
-    company.moderated_by = staff.id
     await session.commit()
 
 
