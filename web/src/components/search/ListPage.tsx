@@ -16,6 +16,7 @@ import { KindTiles } from "@/components/search/KindTiles";
 import { SectionBanner } from "@/components/search/SectionBanner";
 import { ApiError, getTaxonomy, isBusy, orFallback, resolvePath, searchListings } from "@/lib/api";
 import { getApplicationOptions } from "@/lib/application-options";
+import { KINDS_PARAM, listedKindLinks } from "@/lib/kind-choice";
 import { clearAllHref, FEATURE_SLUGS, type Linker, type ListState, listPath, makeLinker, pathFilters } from "@/lib/list-url";
 import { LIST_ITEMS_MARK, LIST_PAGE_MARK } from "@/lib/navigation-pending";
 import { LIST_PAGES, localizedPath, loginPath, prefixed } from "@/lib/routes";
@@ -165,7 +166,8 @@ export async function ListPage({
     let target = segments.filter(Boolean).join("/");
     const checked = await resolvePath(locale, target).catch(() => null);
     if (checked?.type === "redirect" && checked.redirect) target = checked.redirect;
-    permanentRedirect(withQuery(prefixed(locale, target), canonical.filter(([k]) => !["housing", "category", "location"].includes(k))));
+    const moved = ["housing", "category", "location", ...(get(current, "category") ? [KINDS_PARAM] : [])];
+    permanentRedirect(withQuery(prefixed(locale, target), canonical.filter(([k]) => !moved.includes(k))));
   }
   if (data.understood?.complete && !state.sector && !state.location) {
     const segments = [state.section.slug, data.understood.category?.slug, data.understood.location?.slug].filter(Boolean);
@@ -235,7 +237,7 @@ export async function ListPage({
     const section = taxonomy.sections.find((s) => s.key === state.section.key);
     const tAll = await getTranslations();
     // the form's own fields: on a search they are taken from the form; every other filter is kept
-    const formParams = new Set<string>(fields.map((f) => (f.look === "place" ? "location" : f.param)));
+    const formParams = new Set<string>([...fields.map((f) => (f.look === "place" ? "location" : f.param)), KINDS_PARAM]);
     headSearch = target && (
       <HeadForm
         // the filters live in the query: a new query ("clear filters") starts the form afresh
@@ -655,6 +657,11 @@ function activeChips(data: SearchResponse, pairs: Pairs, state: ListState, link:
   if (state.profession) chips.push({ key: "profession", label: state.profession.name, href: link({ profession: null }, pairs) });
   // on a category page the sector is the page itself, not a filter to take away
   else if (state.sector && !onCategoryPage) chips.push({ key: "sector", label: state.sector.name, href: link({ sector: null }, pairs) });
+  // several kinds chosen together: a chip each, the kinds the search lists name them
+  if (get(pairs, KINDS_PARAM)) {
+    const toggle = listedKindLinks(data.categories, state, link, pairs);
+    for (const c of data.categories.filter((c) => c.selected && c.key !== state.sector?.key)) chips.push({ key: `kind:${c.key}`, label: c.name, href: toggle(c.key) });
+  }
   if (state.feature) chips.push({ key: "housing", label: t("housing"), href: link({ feature: null }, pairs) });
   if (data.location) chips.push({ key: "location", label: data.location.name, href: link({ location: null }, setParam(pairs, "radius", null)) });
   for (const key of TIER2_CHIP_KEYS) {

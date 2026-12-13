@@ -194,8 +194,8 @@ test("a section's kind link drops the speciality chosen under another kind", () 
   const state: ListState = { section: named("sec"), sector: named("b"), profession: named("b1"), feature: null, location: null };
   const model = build({ ui: { kindTiles: [] }, categories: [kind("a"), kind("b")], state });
   const a = model!.tiles.find((t) => t.key === "a")!;
-  assert.ok(a.href.includes("a-loc"));
-  assert.ok(!a.href.includes("b1-loc"));
+  // the two kinds together; the speciality under b is let go
+  assert.equal(a.href, "/es/sec-loc?kinds=a,b");
 });
 
 test("real estate's photos: on the kinds' cards, on the filter cards that name one, and in the catalogue", () => {
@@ -230,4 +230,35 @@ test("real estate's photos: on the kinds' cards, on the filter cards that name o
     model!.catalogue!.groups[0].kinds.map((k) => k.photo),
     ["/kinds/estate/habitaciones.webp", "/kinds/estate/individual.webp"],
   );
+});
+
+test("tiles add kinds: one alone in the path, two or more in the query, a second click lets one go", () => {
+  const ui: SectionUi = { kindTiles: [] };
+  const categories = [kind("cars"), kind("bikes"), kind("vans")];
+  const hrefs = (model: ReturnType<typeof build>) => Object.fromEntries(model!.tiles.map((t) => [t.key, t.href]));
+  const on = (model: ReturnType<typeof build>) => model!.tiles.filter((t) => t.on).map((t) => t.key);
+
+  const nothing = build({ ui, categories });
+  assert.equal(hrefs(nothing).cars, "/es/sec-loc/cars-loc");
+
+  const cars = build({ ui, categories, state: { section: named("sec"), sector: named("cars"), profession: null, feature: null, location: null } });
+  assert.deepEqual(on(cars), ["cars"]);
+  assert.equal(hrefs(cars).bikes, "/es/sec-loc?kinds=bikes,cars");
+  assert.equal(hrefs(cars).cars, "/es/sec-loc");
+
+  const two = build({ ui, categories, pairs: [["kinds", "bikes,cars"]] });
+  assert.deepEqual(on(two), ["cars", "bikes"]);
+  assert.equal(hrefs(two).vans, "/es/sec-loc?kinds=bikes,cars,vans");
+  assert.equal(hrefs(two).bikes, "/es/sec-loc/cars-loc");
+  assert.equal(hrefs(two).all, "/es/sec-loc");
+});
+
+test("a kind inside a chosen one adds nothing; letting the outer one go lets the inner go too", () => {
+  const ui: SectionUi = { kindTiles: [] };
+  const rooms = kind("rooms", { children: [kind("single")] });
+  const state: ListState = { section: named("sec"), sector: named("rooms"), profession: named("single"), feature: null, location: null };
+  const model = build({ ui, categories: [rooms, kind("flats")], state });
+  const href = (key: string) => model!.tiles.find((t) => t.key === key)!.href;
+  assert.equal(href("flats"), "/es/sec-loc?kinds=flats,rooms");
+  assert.equal(href("rooms"), "/es/sec-loc");
 });

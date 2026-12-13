@@ -38,8 +38,13 @@ def attr_sort(sort: str | None) -> tuple[str, bool] | None:
 
 def is_explicit_sort(sort: str) -> bool:
     return sort in EXPLICIT_SORTS or attr_sort(sort) is not None
+
+
 MAX_PAGE = 100
 MAX_Q = 200
+# several kinds chosen at once ("cars and motorbikes"): their Spanish slugs, each checked by the search
+MAX_KINDS = 20
+MAX_KIND_LEN = 120
 
 
 MAX_NUMBER = 100_000_000  # a price, a year, kilometres: anything bigger is a typo
@@ -90,6 +95,8 @@ class Filters:
     seller: str | None = None  # "pro" | "private": who sells, in every section
     rated: bool = False
     urgent: bool = False
+    # several kinds of the section at once, by Spanish slug (one kind alone lives in the path)
+    kinds: tuple[str, ...] = ()
     attrs: dict[str, tuple[str, ...] | bool] = field(default_factory=dict)
     # "from–to" filters: "price" and the number attributes as "a.year", "a.km"
     ranges: dict[str, Range] = field(default_factory=dict)
@@ -112,7 +119,7 @@ class Filters:
                 copy.ranges.pop(group, None)
             elif group in BOOL_KEYS or group in SERVICE_KEYS:
                 setattr(copy, group, False)
-            elif group in {"schedule", "contract"}:
+            elif group in {"schedule", "contract", "kinds"}:
                 setattr(copy, group, ())
             else:
                 setattr(copy, group, None)
@@ -170,6 +177,8 @@ def parse_filters(
             setattr(f, key, "1" in _values(raw.get(key)))
         f.schedule = tuple(sorted({v for v in _values(raw.get("schedule")) if v in SCHEDULES}))
         f.contract = tuple(sorted({v for v in _values(raw.get("contract")) if v in CONTRACTS}))
+    # only the form here; which kinds exist is the search's to check (the categories are in the database)
+    f.kinds = tuple(sorted({v for v in _values(raw.get("kinds")) if len(v) <= MAX_KIND_LEN}))[:MAX_KINDS]
     if (vals := _values(raw.get("posted"))) and vals[0] in POSTED_DAYS:
         f.posted = vals[0]
     # a business or a private person sells things; a job always has an employer behind it
@@ -225,6 +234,8 @@ def canonical_query(f: Filters) -> str:
         pairs.append(("schedule", ",".join(f.schedule)))
     if f.contract:
         pairs.append(("contract", ",".join(f.contract)))
+    if f.kinds:
+        pairs.append(("kinds", ",".join(f.kinds)))
     if f.posted:
         pairs.append(("posted", f.posted))
     if f.radius:

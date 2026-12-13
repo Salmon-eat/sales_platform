@@ -84,6 +84,21 @@ async def resolve_category(session: AsyncSession, section: Section | None, slug:
     return category
 
 
+async def resolve_kinds(
+    session: AsyncSession, section: Section | None, category: Category | None, keys: tuple[str, ...]
+) -> list[Category]:
+    """Several kinds chosen together, by Spanish slug: kinds of the section, or inside the category in the
+    path (a category page's own kinds). Unknown ones are dropped, as any unknown filter value is."""
+    if not keys or section is None:
+        return []
+    stmt = select(Category).where(
+        Category.section_id == section.id, Category.is_enabled, Category.slug["es"].astext.in_(keys)
+    )
+    if category:
+        stmt = stmt.where(Category.parent_id == category.id)
+    return list((await session.scalars(stmt.order_by(Category.id))).all())
+
+
 async def resolve_place(session: AsyncSession, slug: str) -> tuple[Location, PlaceRef]:
     geom = func.ST_GeomFromWKB(func.ST_AsBinary(Location.geog))
     row = (
@@ -140,7 +155,12 @@ async def _selected_place(session: AsyncSession, loc: Location, lang: str) -> Se
 
 
 async def _category_facets(
-    session: AsyncSession, section_id: int | None, selected: Category | None, facets: FacetResult, lang: str
+    session: AsyncSession,
+    section_id: int | None,
+    selected: Category | None,
+    chosen: set[int],
+    facets: FacetResult,
+    lang: str,
 ) -> tuple[list[CategoryFacet], dict[str, int]]:
     """The kinds the filters offer (the sectors; a chosen sector's professions; a profession's siblings),
     and the count of every kind of the section by its Spanish slug."""
@@ -169,7 +189,7 @@ async def _category_facets(
             key=c.slug["es"],
             name=tr(c.name, lang),
             count=total(c),
-            selected=selected is not None and c.id == selected.id,
+            selected=(selected is not None and c.id == selected.id) or c.id in chosen,
         )
         for c in shown
     ]
@@ -298,10 +318,14 @@ async def search_listings(
 
     category = await resolve_category(session, section, category_slug, lang) if category_slug else None
     parent = await session.get(Category, category.parent_id) if category and category.parent_id else None
+    kinds = await resolve_kinds(session, section, category, parse_filters(raw).kinds)
+    kind_keys = tuple(sorted(k.slug["es"] for k in kinds))
+    # the kinds chosen together narrow the list instead of the path's category; each brings its own kinds
+    narrowed = [k.id for k in kinds] or ([category.id] if category else [])
     category_ids: tuple[int, ...] = ()
-    if category:
-        children = await session.scalars(select(Category.id).where(Category.parent_id == category.id))
-        category_ids = (category.id, *children.all())
+    if narrowed:
+        children = await session.scalars(select(Category.id).where(Category.parent_id.in_(narrowed)))
+        category_ids = (*narrowed, *children.all())
 
     location, place = (await resolve_place(session, location_slug)) if location_slug else (None, None)
     definitions = await filterable_definitions(session, section, category)
@@ -309,9 +333,10 @@ async def search_listings(
     rules = SectionRules.for_section(section_key)
 
     def read(params: Mapping[str, list[str]]) -> Filters:
-        return parse_filters(
+        parsed = parse_filters(
             params, specs, radius_allowed=place is not None and place.level == "municipio", rules=rules
         )
+        return replace(parsed, kinds=kind_keys)
 
     filters = read(raw)
 
@@ -427,7 +452,9 @@ async def search_listings(
         category_keys = {d.key for d in definitions if d.category_id is not None}
         relaxations = await _relaxations(session, backend, query, location, category_keys)
 
-    categories, category_counts = await _category_facets(session, query.section_id, category, facets, lang)
+    categories, category_counts = await _category_facets(
+        session, query.section_id, category, {k.id for k in kinds}, facets, lang
+    )
     return SearchResponse(
         items=cards,
         total=page.total,
