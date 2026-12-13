@@ -93,7 +93,8 @@ async def test_words_that_already_mean_something_else_are_left_out_with_the_reas
         {
             key(job, sections[job.id]): {
                 # another category's synonym, a town (in another language too), too long a phrase
-                "es": ["cacharro", "Madrid", "uno dos tres cuatro cinco seis", "ruta"],
+                # and a word folding longer than its column (each ligature becomes three letters)
+                "es": ["cacharro", "Madrid", "uno dos tres cuatro cinco seis", "ruta", "\ufb03" * 21],
             },
             # the same phrase for another category, in Spanish and (folded alike) in Portuguese
             key(thing, sections[thing.id]): {"es": ["ruta"], "pt": ["Rúta"]},
@@ -104,7 +105,7 @@ async def test_words_that_already_mean_something_else_are_left_out_with_the_reas
     report = await import_batches(db, d, [batch])
     assert report.queued == 1  # "ruta", for the job: the first category that wrote it
     assert report.unknown_keys == ["ai-002: nope/missing"]
-    assert len(report.invalid) == 1 and "cinco" in report.invalid[0]
+    assert len(report.invalid) == 2 and "cinco" in report.invalid[0]
     reasons = " | ".join(report.clashes)
     assert f"already means {key(thing, sections[thing.id])}" in reasons
     assert "already means town madrid" in reasons

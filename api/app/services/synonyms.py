@@ -102,8 +102,9 @@ async def collect(session: AsyncSession) -> tuple[int, int]:
     }
     # everything the loop below needs, read in two queries rather than two per word
     categories = await _categories(session, {c for c, _ in winners.values() if c is not None})
-    # the words here are folded already, so they are their own keys
-    proposals = await proposals_for(session, list(strong))
+    # the words here are folded already, so they are their own keys; locked before the categories, the
+    # same order as an admin's decision takes
+    proposals = await proposals_for(session, list(strong), lock=True)
 
     written = 0
     sure: Wanted = defaultdict(lambda: defaultdict(list))
@@ -157,14 +158,19 @@ def new_proposal(word: str, lang: str, **fields: object) -> SynonymProposal:
 
 
 async def proposals_for(
-    session: AsyncSession, keys: list[tuple[str, str]]
+    session: AsyncSession, keys: list[tuple[str, str]], *, lock: bool = False
 ) -> dict[tuple[str, str], SynonymProposal]:
-    """The proposals already recorded for these (folded word, language) pairs, whatever their spelling."""
+    """The proposals already recorded for these (folded word, language) pairs, whatever their spelling.
+
+    Whoever changes proposals and categories in one transaction locks the proposals first, in id order,
+    then the categories (add_words_to): one order everywhere, so concurrent writers never deadlock.
+    """
     if not keys:
         return {}
-    rows = await session.scalars(
-        select(SynonymProposal).where(tuple_(SynonymProposal.key, SynonymProposal.lang).in_(keys))
-    )
+    stmt = select(SynonymProposal).where(tuple_(SynonymProposal.key, SynonymProposal.lang).in_(keys))
+    if lock:
+        stmt = stmt.order_by(SynonymProposal.id).with_for_update()
+    rows = await session.scalars(stmt)
     return {(p.key, p.lang): p for p in rows}
 
 
@@ -223,7 +229,9 @@ def vet(dictionary: Dictionary, category_id: int, word: str) -> Vetting:
     query would start landing somewhere new. Such words are left out for a person to sort out.
     """
     phrase = normalize(word)
-    if not phrase or len(word) > MAX_WORD or len(phrase.split()) > MAX_NGRAM:
+    # folding can lengthen a word (a ligature becomes letters): the key has to fit its column too
+    too_long = max(len(word), len(phrase)) > MAX_WORD
+    if not phrase or too_long or len(phrase.split()) > MAX_NGRAM:
         return Vetting("invalid")
     entries = dictionary.categories.get(phrase, [])
     if any(e.id == category_id for e in entries):
@@ -283,7 +291,10 @@ async def decide(
     "Yes" may name a different category than the guessed one and may include the word in the other
     languages, so Spanish visitors find the ads too.
     """
-    proposal = await session.get(SynonymProposal, proposal_id)
+    # the proposal is locked before its category, as in decide_many
+    proposal = await session.scalar(
+        select(SynonymProposal).where(SynonymProposal.id == proposal_id).with_for_update()
+    )
     if proposal is None or proposal.status != "new":
         return proposal
     if accept:
