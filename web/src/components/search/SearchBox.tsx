@@ -9,8 +9,9 @@ import { track } from "@/lib/analytics";
 import { iconByName } from "@/lib/category-icons";
 import { formatFilterNumber } from "@/lib/listing-format";
 import { describeRange } from "@/lib/range-value";
-import type { LocationRef, SuggestResponse } from "@/lib/types";
+import type { LocationRef } from "@/lib/types";
 import { usePendingRouter } from "@/lib/use-pending-router";
+import { useSuggest } from "@/lib/use-suggest";
 
 import { ChoiceMenu } from "./ChoiceMenu";
 import { openFilters } from "./FiltersSheet";
@@ -60,7 +61,6 @@ export type SearchSelect = {
 /** whatHint replaces the section's examples in the text field when a page searches something narrower */
 export type SearchPanelWords = { what: string; whatHint?: string; where: string; whereHint: string; submit: string; advanced?: string };
 
-const DEBOUNCE_MS = 150; // spec §7
 
 /**
  * "What + where + Search" block of a list page (spec §11). Links use ?category=&location=; the list page
@@ -86,34 +86,13 @@ export function SearchBox({
 
   const [query, setQuery] = useState(initialQuery || categoryName);
   const [place, setPlace] = useState<LocationRef | null>(initialPlace);
-  const [suggestions, setSuggestions] = useState<SuggestResponse | null>(null);
+  const suggestions = useSuggest(query, locale);
   const [open, setOpen] = useState(false);
   const [cityMenu, setCityMenu] = useState(false);
   const [chosen, setChosen] = useState<Record<string, string>>(() =>
     Object.fromEntries(selects.map((s) => [s.param, s.value ?? ""])),
   );
   const box = useRef<HTMLFormElement>(null);
-
-  useEffect(() => {
-    const q = query.trim();
-    if (q.length < 2) {
-      setSuggestions(null);
-      return;
-    }
-    const controller = new AbortController();
-    const timer = setTimeout(async () => {
-      try {
-        const res = await fetch(`/v1/suggest?q=${encodeURIComponent(q)}&lang=${locale}`, { signal: controller.signal });
-        if (res.ok) setSuggestions(await res.json());
-      } catch {
-        /* aborted */
-      }
-    }, DEBOUNCE_MS);
-    return () => {
-      clearTimeout(timer);
-      controller.abort();
-    };
-  }, [query, locale]);
 
   useEffect(() => {
     function close(e: MouseEvent) {

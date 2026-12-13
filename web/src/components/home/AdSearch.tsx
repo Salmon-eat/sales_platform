@@ -14,6 +14,7 @@ import { localizedPath, prefixed } from "@/lib/routes";
 import { RADII_KM } from "@/lib/search-url";
 import type { HomeSection, LocationRef, SuggestWord } from "@/lib/types";
 import { usePendingRouter } from "@/lib/use-pending-router";
+import { useSuggest } from "@/lib/use-suggest";
 
 type Props = {
   sections: HomeSection[];
@@ -38,31 +39,16 @@ export function AdSearch({ sections, initialQuery = "", initialCity = null, init
 
   // what is being typed, and the autocomplete suggestions for it
   const [query, setQuery] = useState(initialQuery);
-  const [words, setWords] = useState<SuggestWord[]>([]);
   const [wordMenu, setWordMenu] = useState(false);
   const [active, setActive] = useState(-1);
 
   // going back, or landing on another results page, must not leave the previous word in the box
   useEffect(() => setQuery(initialQuery), [initialQuery]);
 
-  useEffect(() => {
-    const text = query.trim();
-    if (text.length < 2) {
-      setWords([]);
-      return;
-    }
-    // don't send a request on every keystroke; wait until the typing pauses
-    const timer = setTimeout(() => {
-      fetch(`/v1/suggest?lang=${locale}&q=${encodeURIComponent(text)}`)
-        .then((r) => (r.ok ? r.json() : null))
-        .then((data: { words?: SuggestWord[] } | null) => {
-          setWords(data?.words ?? []);
-          setActive(-1);
-        })
-        .catch(() => undefined);
-    }, 150);
-    return () => clearTimeout(timer);
-  }, [query, locale]);
+  const suggested = useSuggest(query, locale);
+  const words: SuggestWord[] = suggested?.words ?? [];
+  // new hints: nothing is highlighted until the arrows move
+  useEffect(() => setActive(-1), [suggested]);
 
   // the town that was searched for keeps its name in the button, not just in the address
   const searchedPlace = useInitialPlace(initialCity);
