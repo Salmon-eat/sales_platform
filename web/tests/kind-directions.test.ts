@@ -119,3 +119,18 @@ test("cards name their kind while the list mixes kinds", () => {
   assert.equal(listMixesKinds(ui, on("coches"), []), false);
   assert.equal(listMixesKinds({}, section, []), false);
 });
+
+test("a kind alone in its direction goes back to the section, not to itself", () => {
+  // camiones has no ads and coches is the only other kind: with coches gone too, motos is all there is
+  const model = buildDirections({
+    ui,
+    categories,
+    data: { categories: [], facets: [], category_counts: { ...counts, coches: 0 } } as unknown as SearchResponse,
+    pairs: [],
+    state: on("motos"),
+    link: makeLinker("es", on("motos")),
+    labels: { direction: (key) => `dir:${key}`, facetValue: (group, value) => `${group.key}=${value}` },
+  })!;
+  assert.deepEqual(model.open?.tiles.map((t) => t.key), ["motos"]);
+  assert.equal(model.open?.tiles[0].href, "/es/motor-loc");
+});

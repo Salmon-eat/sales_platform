@@ -8,11 +8,12 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.importers.taxonomy import SeedError, seed_taxonomy
-from app.models import AttributeDefinition, Category, Listing
+from app.models import AttributeDefinition, Category, Listing, Section
 from app.models.i18n import LANGS
 from app.services.attributes import attribute_definitions, attribute_specs
 from app.services.listing_rules import validate_attributes
 from app.services.taxonomy import build_taxonomy
+from tests.factories import everywhere
 
 
 def _all(text: str) -> dict[str, str]:
@@ -113,3 +114,31 @@ async def test_an_old_ad_sending_a_field_left_out_is_saved_without_it(
     # a field nobody defines is still refused
     _, errors = validate_attributes(await attribute_specs(db, part), {"colour": "red"})
     assert errors == ["attr_foreign:colour"]
+
+
+async def test_kinds_chosen_together_filter_by_the_section_fields_one_of_them_takes(api, db, make) -> None:
+    first = await make.category()
+    section = await db.get(Section, first.section_id)
+    flag = AttributeDefinition(section_id=section.id, key="test_flag", type="bool", label=everywhere("Flag"))
+    db.add(flag)
+    first.section_fields = []
+    second = Category(
+        section_id=section.id, slug=everywhere("test-second"), name=everywhere("s"), section_fields=[]
+    )
+    taker = Category(section_id=section.id, slug=everywhere("test-taker"), name=everywhere("t"))
+    db.add_all([second, taker])
+    await db.flush()
+    ad = await make.listing(None)
+    ad.category_id, ad.attributes = first.id, {"test_flag": True}
+    await db.commit()
+    base = f"/v1/listings?lang=es&section={section.key}&a.test_flag=1"
+
+    # neither kind takes the flag: the filter is no filter, and the old ad's card does not show it
+    page = (await api.get(f"{base}&kinds={first.slug['es']},test-second")).json()
+    assert "test_flag" not in page["canonical_query"]
+    assert [item["id"] for item in page["items"]] == [ad.id]
+    assert all(not tag["key"].startswith("test_flag") for tag in page["items"][0]["tags"])
+
+    # one kind that takes it keeps the filter
+    kept = (await api.get(f"{base}&kinds={first.slug['es']},test-taker")).json()
+    assert "a.test_flag=1" in kept["canonical_query"]

@@ -136,8 +136,8 @@ export function buildDirections({ ui, categories, data, pairs, state, link, labe
       return {
         key: k,
         choice: kindChoice(k),
-        // the kind shown alone goes back to its whole direction
-        href: alone === k ? scope(keys) : scope([k]),
+        // the kind shown alone goes back to its whole direction, or to the section when it is all there is
+        href: alone === k ? (keys.length > 1 ? scope(keys) : section) : scope([k]),
         label: node.name,
         icon: node.icon,
         photo: photo(k),

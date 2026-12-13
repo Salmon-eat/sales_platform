@@ -1,6 +1,6 @@
 """Search orchestration for GET /v1/listings: tier 1, filters, backend, facets cache, relaxations."""
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import replace
 
 from fastapi import HTTPException, status
@@ -115,12 +115,17 @@ async def resolve_place(session: AsyncSession, slug: str) -> tuple[Location, Pla
 
 
 async def filterable_definitions(
-    session: AsyncSession, section: Section | None, category: Category | None
+    session: AsyncSession, section: Section | None, category: Category | None, kinds: Sequence[Category] = ()
 ) -> list[AttributeDefinition]:
-    """Section tags are filters in the whole section; category attributes only once it is chosen."""
-    return await attribute_definitions(
+    """Section tags are filters in the whole section; category attributes only once it is chosen. With
+    several kinds chosen together, a section tag stays while one of them takes it (two kinds of machine:
+    no mileage)."""
+    definitions = await attribute_definitions(
         session, section_id=section.id if section else None, category=category, filterable_only=True
     )
+    if not kinds:
+        return definitions
+    return [d for d in definitions if d.section_id is None or any(k.takes(d) for k in kinds)]
 
 
 def attribute_specs(definitions: list[AttributeDefinition]) -> dict[str, AttrSpec]:
@@ -330,7 +335,7 @@ async def search_listings(
         category_ids = (*narrowed, *children.all())
 
     location, place = (await resolve_place(session, location_slug)) if location_slug else (None, None)
-    definitions = await filterable_definitions(session, section, category)
+    definitions = await filterable_definitions(session, section, category, kinds)
     specs = attribute_specs(definitions)
     rules = SectionRules.for_section(section_key)
 

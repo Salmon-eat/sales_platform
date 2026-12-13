@@ -466,7 +466,7 @@ async def public_cards(session: AsyncSession, listings: list[Listing], lang: str
                         d
                         for d in definitions
                         if (d.section_id == item.section_id and category.takes(d))
-                        or d.category_id in (category.id, category.parent_id)
+                        or (d.category_id is not None and d.category_id in (category.id, category.parent_id))
                     ],
                     lang,
                 ),
