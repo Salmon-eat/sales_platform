@@ -117,8 +117,8 @@
 :root[data-theme="dark"] .contact-channel--chat .contact-channel__icon {
   color: var(--on-solid);
 }
-:root[data-theme="dark"] .facet--active .facet-mark,
-:root[data-theme="dark"] .facet--check[data-picking] .facet-mark {
+:root[data-theme="dark"] .facet--active:not([data-picking]) .facet-mark,
+:root[data-theme="dark"] .facet--check[data-picking]:not(.facet--active) .facet-mark {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%2316181d' stroke-width='2'/%3E%3C/svg%3E");
 }
 :root[data-theme="dark"] img:not([src$=".svg"]) {

@@ -61,6 +61,8 @@ export function NavigationFeedback() {
       const link = { href: anchor.href, target: anchor.target, hasDownload: anchor.hasAttribute("download") };
       if (!startsNavigation(e, link, window.location.href)) return;
       // a filter shows its new tick at once (styles in site.css/base.css), before the list comes
+      // only the last one: the newer link was built without the earlier click, so it replaces it
+      document.querySelectorAll("[data-picking]").forEach((el) => el.removeAttribute("data-picking"));
       if (anchor.classList.contains("facet")) anchor.setAttribute("data-picking", "");
       navStore.start(scopeOf(anchor));
     };

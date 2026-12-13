@@ -9,6 +9,7 @@ import { ListingCard } from "@/components/home/ListingCard";
 import { LazyMap } from "@/components/map/LazyMap";
 import { inSpain, type MapPoint, SPAIN_CENTRE } from "@/components/map/map-types";
 import type { Locale } from "@/i18n/routing";
+import { LIST_ITEMS_MARK } from "@/lib/navigation-pending";
 import { listenForNearMe } from "@/lib/near-me";
 import { prefixed } from "@/lib/routes";
 import type { Pairs } from "@/lib/search-url";
@@ -275,7 +276,7 @@ export function NearMe({ locale, sectionKey, category, categoryKey, pairs, jobs,
           {found.total === 0 ? (
             <p className="muted">{t("empty")}</p>
           ) : (
-            <ul className={listClass}>
+            <ul className={listClass} {...LIST_ITEMS_MARK}>
               {found.items.map((item) => (
                 <li key={item.id}>
                   <CardView listing={item} locale={locale} note={distance(item)} />
