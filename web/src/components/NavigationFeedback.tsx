@@ -21,6 +21,9 @@ const subscribe = navStore.subscribe;
 const snapshot = navStore.get;
 const serverSnapshot = () => IDLE;
 
+/** the filter shown as picked ahead of its page (data-picking) goes back to how the page drew it */
+const unpick = () => document.querySelectorAll("[data-picking]").forEach((el) => el.removeAttribute("data-picking"));
+
 function useOnline(): boolean {
   // the server cannot know; assume online, then ask the browser once it runs
   const [online, setOnline] = useState(true);
@@ -62,7 +65,7 @@ export function NavigationFeedback() {
       if (!startsNavigation(e, link, window.location.href)) return;
       // a filter shows its new tick at once (styles in site.css/base.css), before the list comes
       // only the last one: the newer link was built without the earlier click, so it replaces it
-      document.querySelectorAll("[data-picking]").forEach((el) => el.removeAttribute("data-picking"));
+      unpick();
       if (anchor.classList.contains("facet")) anchor.setAttribute("data-picking", "");
       navStore.start(scopeOf(anchor));
     };
@@ -89,7 +92,7 @@ export function NavigationFeedback() {
     const root = document.documentElement;
     if (!nav.pending) {
       root.removeAttribute("data-nav");
-      document.querySelectorAll("[data-picking]").forEach((el) => el.removeAttribute("data-picking"));
+      unpick();
       setSlow(false);
       setBar((current) => (current === "running" ? "done" : "idle"));
       const fade = window.setTimeout(() => setBar("idle"), DONE_MS);
