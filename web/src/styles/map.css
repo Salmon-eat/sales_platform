@@ -202,14 +202,36 @@
   gap: 4px;
 }
 
+/* empty, it reads "other" in a dashed chip: a field to type in; the unit shows once a number is typed */
+.near-me__own:not(.chip--on) {
+  background: transparent;
+  color: inherit;
+  border: 1.5px dashed currentColor;
+}
+
+.near-me__own.chip--on {
+  border: 1.5px solid var(--accent);
+}
+
+.near-me__own input:placeholder-shown + span {
+  display: none;
+}
+
 .near-me__own input {
   width: 6ch;
+  text-align: center;
   padding: 0;
   border: 0;
   background: transparent;
   color: inherit;
   font: inherit;
   outline: none;
+}
+
+/* a typed number sits right by its unit: "7,5 km", not "7,5    km" */
+.near-me__own input:not(:placeholder-shown) {
+  width: 4ch;
+  text-align: right;
 }
 
 .near-me__own input::placeholder {
@@ -249,9 +271,12 @@
     top: 130px;
   }
 
-  /* the title and "back to the list" on one line, the radii on the next */
+  /* the title and "back to the list" on one line, the radii on the next, wrapping rather than hiding the
+     last ones (the distance of one's own) off the screen */
   .near-me__bar .chips-row {
     order: 3;
     flex: 1 1 100%;
+    flex-wrap: wrap;
+    overflow-x: visible;
   }
 }
