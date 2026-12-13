@@ -18,3 +18,16 @@ export function toggleDirection(options: ProOptions, choice: ProChoice, directio
   next[direction] = (options[direction] ?? []).filter((n) => wanted.includes(n));
   return next;
 }
+
+/** "Motor: ads, promotion · Jobs" for the team's lists: each direction with the needs ticked in it. */
+export function directionsLine(
+  choice: ProChoice,
+  name: (direction: string) => string,
+  needName: (need: string) => string,
+): string {
+  return Object.entries(choice)
+    .map(([direction, needs]) =>
+      needs.length ? `${name(direction)}: ${needs.map(needName).join(", ")}` : name(direction),
+    )
+    .join(" · ");
+}

@@ -152,6 +152,54 @@ async def approve(session: AsyncSession, company_id: int, staff: User, verified:
     await session.commit()
 
 
+FIRMS_PAGE = 200
+
+
+async def firms(session: AsyncSession, verified: bool | None, q: str | None) -> list[dict]:
+    """Every firm that has asked for a page (drafts aside), for the team to verify or to take the check
+    back: newest change first, the owner's name read in one query for the whole page."""
+    query = select(Company).where(Company.status != "draft")
+    if verified is not None:
+        query = query.where(Company.is_verified.is_(verified))
+    if q:
+        query = query.where(Company.name.ilike(f"%{q}%"))
+    rows = (await session.scalars(query.order_by(Company.updated_at.desc()).limit(FIRMS_PAGE))).all()
+    owner_ids = {company.owner_id for company in rows}
+    owners = (
+        {user.id: user for user in await session.scalars(select(User).where(User.id.in_(owner_ids)))}
+        if owner_ids
+        else {}
+    )
+    return [
+        {
+            "id": company.id,
+            "name": company.name,
+            "slug": company.slug,
+            "status": company.status,
+            "is_verified": company.is_verified,
+            "verified_at": company.verified_at,
+            "owner_name": (owner.name or owner.email) if (owner := owners.get(company.owner_id)) else None,
+            "directions": company.directions or {},
+            "contact_name": company.contact_name,
+            "updated_at": company.updated_at,
+        }
+        for company in rows
+    ]
+
+
+async def set_verified(session: AsyncSession, company_id: int, staff: User, verified: bool) -> None:
+    """A staff member has checked the firm's documents, or takes the check back (papers expired, a
+    complaint). Its ads count as a business's only while it holds (models.listing.professional_seller),
+    so taking it back stops new and old ads alike from showing as professional at once."""
+    company = await session.get(Company, company_id)
+    if company is None:
+        raise _not_found()
+    company.is_verified = verified
+    company.verified_at = datetime.now(UTC) if verified else None
+    company.moderated_by = staff.id
+    await session.commit()
+
+
 async def reject(
     session: AsyncSession, company_id: int, staff: User, reason: str, note: str | None
 ) -> None:

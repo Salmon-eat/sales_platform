@@ -38,3 +38,14 @@ export async function rejectCompany(form: FormData): Promise<void> {
   }
   back({ ok: "company" });
 }
+
+/** Mark a firm as checked, or take the check back: its ads show as a business's only while it holds. */
+export async function setCompanyVerified(form: FormData): Promise<void> {
+  const id = String(form.get("id") ?? "");
+  const verified = form.get("verified") === "true";
+  const ok = await adminFetch(`/admin/companies/${id}/verification`, { method: "POST", body: { verified } })
+    .then(() => true)
+    .catch(() => false);
+  revalidatePath("/admin/companies");
+  redirect(`/admin/companies?${String(form.get("back") ?? "")}${ok ? "" : "&error=failed"}`);
+}

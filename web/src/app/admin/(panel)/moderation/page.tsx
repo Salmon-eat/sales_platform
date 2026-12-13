@@ -1,7 +1,7 @@
 import { AlertTriangle } from "lucide-react";
 
 import { adminT, getAdminLocale } from "@/lib/admin-locale";
-import type { ProChoice } from "@/lib/pro-directions";
+import { directionsLine, type ProChoice } from "@/lib/pro-directions";
 import { adminFetch } from "@/lib/auth";
 
 import { approveCompany, rejectCompany } from "../../companies-actions";
@@ -132,12 +132,11 @@ export default async function ModerationPage({
                     <div>
                       <dt>{t("firmDirections")}</dt>
                       <dd>
-                        {Object.entries(firm.directions ?? {})
-                          .map(([key, chosen]) => {
-                            const needs = chosen.map((need) => t(`need_${need}` as "need_publish"));
-                            return needs.length ? `${t(`dir_${key}` as "dir_motor")}: ${needs.join(", ")}` : t(`dir_${key}` as "dir_motor");
-                          })
-                          .join(" · ") || "—"}
+                        {directionsLine(
+                          firm.directions ?? {},
+                          (key) => t(`dir_${key}` as "dir_motor"),
+                          (need) => t(`need_${need}` as "need_publish"),
+                        ) || "—"}
                       </dd>
                     </div>
                     <div>

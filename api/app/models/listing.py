@@ -170,9 +170,10 @@ class ListingTranslation(TimestampMixin, Base):
 
 def professional_seller() -> ColumnElement[bool]:
     """The one rule for "sold by a business": the team, a partner or an employer posted it, or the
-    visitor who posted it runs a firm in our directory. Cards, the listing page and the search filter
-    all use this, so the badge and the filter can never disagree."""
-    firms = select(Company.owner_id).where(shown_publicly())
+    visitor who posted it runs a firm in our directory whose papers the team has checked (master spec
+    1.2, 12.5: professional publishing only with a valid check; taking it back ends it at once). Cards,
+    the listing page and the search filter all use this, so the badge and the filter never disagree."""
+    firms = select(Company.owner_id).where(shown_publicly(), Company.is_verified)
     return or_(Listing.source != "private", Listing.owner_id.in_(firms))
 
 

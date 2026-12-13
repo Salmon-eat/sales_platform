@@ -12,6 +12,7 @@ type Key =
   | "applications"
   | "employerRequests"
   | "moderation"
+  | "companies"
   | "reports"
   | "reviews"
   | "orders"
@@ -32,6 +33,7 @@ const ITEMS: Item[] = [
   { href: "/admin/applications", label: "applications", area: "staff" },
   { href: "/admin/employer-requests", label: "employerRequests", area: "staff" },
   { href: "/admin/moderation", label: "moderation", area: "team" },
+  { href: "/admin/companies", label: "companies", area: "staff" },
   { href: "/admin/reports", label: "reports", area: "team" },
   { href: "/admin/reviews", label: "reviews", area: "team" },
   { href: "/admin/listings", label: "listings", area: "staff" },

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { toggleDirection } from "@/lib/pro-directions";
+import { directionsLine, toggleDirection } from "@/lib/pro-directions";
 
 const OPTIONS = { motor: ["publish", "catalogue", "enquiries", "promote"], jobs: ["publish", "candidates"] };
 
@@ -20,4 +20,10 @@ test("a direction goes on and off; its needs keep the direction's order", () => 
 
 test("a need the API does not offer for the direction is not kept", () => {
   assert.deepEqual(toggleDirection(OPTIONS, {}, "jobs", "catalogue"), { jobs: [] });
+});
+
+test("the team reads each direction with its needs", () => {
+  const line = directionsLine({ motor: ["publish", "promote"], jobs: [] }, (d) => d.toUpperCase(), (n) => n[0]);
+  assert.equal(line, "MOTOR: p, p · JOBS");
+  assert.equal(directionsLine({}, String, String), "");
 });
