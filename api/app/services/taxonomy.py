@@ -56,6 +56,15 @@ def _attribute_out(attr: AttributeDefinition, lang: str) -> AttributeOut:
     )
 
 
+def _one_spelling_each(words: list[tuple[str, str]]) -> list[str]:
+    """Case aside, one spelling of each word, the first written: the name "Camarero" before the synonym
+    "camarero"."""
+    kept: dict[str, str] = {}
+    for _, word in words:
+        kept.setdefault(word.casefold(), word)
+    return list(kept.values())
+
+
 async def build_taxonomy(session: AsyncSession, lang: str) -> TaxonomyOut:
     sections, children, attrs, section_attrs = await _load(session, enabled_only=True)
 
@@ -74,6 +83,7 @@ async def build_taxonomy(session: AsyncSession, lang: str) -> TaxonomyOut:
             name=tr(category.name, lang),
             icon=category.icon,
             synonyms=category.synonyms.get(lang, []),
+            search_words=_one_spelling_each(category.written_words()),
             attributes=effective,
             required=sorted(flagged | required_keys(category, parent)),
             asks_name=category.asks_name,

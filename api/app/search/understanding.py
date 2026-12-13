@@ -116,13 +116,7 @@ async def get_dictionary(session: AsyncSession, redis: Redis) -> Dictionary:
         section = sections[c.section_id]
         if not section.is_enabled:
             continue
-        # seeded and learned synonyms are treated the same: a learned word has to work both in
-        # autocomplete and in query understanding
-        known_words = {**c.synonyms}
-        for lang, words in (c.extra_synonyms or {}).items():
-            known_words[lang] = [*known_words.get(lang, []), *words]
-
-        written_in = [*c.name.items(), *((lang, w) for lang, words in known_words.items() for w in words)]
+        written_in = c.written_words()
         for lang, written in written_in:
             phrase = normalize(written)
             display.setdefault(phrase, written)
@@ -138,9 +132,10 @@ async def get_dictionary(session: AsyncSession, redis: Redis) -> Dictionary:
             open_for_posts=c.open_for_posts,
         )
         by_id[c.id] = CategoryEntry(**base, is_name=True)
-        for phrase in {normalize(n) for n in c.name.values()}:
+        names = {normalize(n) for n in c.name.values()}
+        for phrase in names:
             categories[phrase].append(CategoryEntry(**base, is_name=True))
-        for phrase in {normalize(s) for words in known_words.values() for s in words}:
+        for phrase in {normalize(w) for _, w in written_in} - names:
             categories[phrase].append(CategoryEntry(**base, is_name=False))
 
     places: dict[str, PlaceEntry] = {}

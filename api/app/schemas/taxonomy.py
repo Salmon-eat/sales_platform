@@ -35,6 +35,11 @@ class CategoryNode(BaseModel):
     name: str
     icon: str | None
     synonyms: list[str]
+    search_words: list[str] = Field(
+        default_factory=list,
+        description="every name and synonym in every language, learned ones too: a page's quick filter of "
+        "its kinds finds them by what visitors type, whatever their language",
+    )
     attributes: list[AttributeOut] = Field(description="own + inherited from the parent sector")
     required: list[str] = Field(
         default_factory=list, description="attribute keys an ad here must fill, section tags included"

@@ -65,6 +65,14 @@ class Category(Base):
     section: Mapped[Section] = relationship(back_populates="categories", lazy="raise")
     attributes: Mapped[list["AttributeDefinition"]] = relationship(lazy="raise")
 
+    def written_words(self) -> list[tuple[str, str]]:
+        """Every (language, phrase) that means this category: its names, then the seeded and the learned
+        synonyms. The search treats them all alike: a learned word must work wherever a seeded one does."""
+        words = [*self.name.items()]
+        for known in (self.synonyms or {}, self.extra_synonyms or {}):
+            words += [(lang, word) for lang, items in known.items() for word in items]
+        return words
+
 
 class AttributeDefinition(Base):
     """Listing attribute defined either on a category (tier-3 filter, inherited by child categories)
