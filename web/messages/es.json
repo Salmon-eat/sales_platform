@@ -1073,7 +1073,7 @@
     "add": "Comparar",
     "added": "En comparación",
     "full": "Puedes comparar hasta {count} anuncios.",
-    "otherKind": "Solo se comparan anuncios de la misma categoría: vacía la comparación para empezar otra.",
+    "otherKind": "Solo se comparan anuncios del mismo tipo (coches con coches, frenos con frenos): vacía la comparación para empezar otra.",
     "open": "Comparar ({count})",
     "title": "Comparación",
     "clear": "Vaciar",

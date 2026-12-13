@@ -37441,6 +37441,9 @@
             "warranty_months",
             "vat"
           ],
+          "required": [
+            "part_condition"
+          ],
           "attributes": [
             {
               "key": "part_kind",
@@ -38165,6 +38168,30 @@
                   }
                 }
               ]
+            },
+            {
+              "key": "quantity",
+              "type": "int",
+              "facet_order": 45,
+              "filterable": false,
+              "label": {
+                "es": "Cantidad",
+                "en": "Quantity",
+                "pt": "Quantidade",
+                "fr": "Quantité",
+                "de": "Menge",
+                "uk": "Кількість",
+                "ru": "Количество"
+              },
+              "unit": {
+                "es": "uds.",
+                "en": "pcs",
+                "pt": "un.",
+                "fr": "pcs",
+                "de": "Stk.",
+                "uk": "шт.",
+                "ru": "шт."
+              }
             },
             {
               "key": "shipping",

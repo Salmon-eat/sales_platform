@@ -1073,7 +1073,7 @@
     "add": "Comparar",
     "added": "Em comparação",
     "full": "Pode comparar até {count} anúncios.",
-    "otherKind": "Só se comparam anúncios da mesma categoria: esvazie a comparação para começar outra.",
+    "otherKind": "Só se comparam anúncios do mesmo tipo (carros com carros, travões com travões): esvazie a comparação para começar outra.",
     "open": "Comparar ({count})",
     "title": "Comparação",
     "clear": "Limpar",

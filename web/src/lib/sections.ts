@@ -18,6 +18,14 @@ export function sellerKind(listing: { section_key: string; professional: boolean
   return listing.professional ? "pro" : "private";
 }
 
+/** What an ad is compared within: its kind, and for a kind compared by a field (SECTION_UI.compareBy) that
+ * field's value too; ads of another group are refused. */
+export function compareGroup(listing: { section_key: string; category: { key: string }; tags?: { key: string; value?: string | null }[] }): string {
+  const field = sectionUi(listing.section_key).compareBy?.[listing.category.key];
+  const value = field ? listing.tags?.find((tag) => tag.key === field)?.value : null;
+  return value ? `${listing.category.key}:${value}` : listing.category.key;
+}
+
 /** A filter as it sits in the address: its key and one value ("housing", "1"; "schedule", "part"). */
 export type FilterChoice = [key: string, value: string];
 
@@ -78,6 +86,9 @@ export type SectionUi = {
   viewSwitch?: boolean;
   /** the cards can be picked and compared side by side in a table (cars) */
   compare?: boolean;
+  /** kinds compared only within one value of a field, by Spanish slug -> attribute key: parts are compared
+   * with parts of the same kind (brakes with brakes), whose fields match (master spec 1.2) */
+  compareBy?: Record<string, string>;
   /** each category is a page of its own (Coches, Motos…): "clear all filters" stays inside the chosen one
    * (the client's Motor spec), where elsewhere the category is one more filter that goes too */
   keepsCategory?: boolean;
@@ -489,6 +500,7 @@ export const SECTION_UI: Record<string, SectionUi> = {
   },
   motor: {
     compare: true,
+    compareBy: { recambios: "part_kind" },
     keepsCategory: true,
     // the owner's chosen mock-up (master spec 1.2, 2026-12-13): three big cards over the nine kinds; the
     // section's page filters by what every ad shares, a direction adds what its kinds share
