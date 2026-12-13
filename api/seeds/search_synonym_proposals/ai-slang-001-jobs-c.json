@@ -1,0 +1,4979 @@
+{
+  "batch": "ai-slang-001-jobs-c",
+  "categories": {
+    "empleo/contabilidad": {
+      "es": [
+        "finanzas",
+        "sector financiero"
+      ],
+      "en": [
+        "finance",
+        "banking"
+      ],
+      "pt": [
+        "finanças",
+        "banca"
+      ],
+      "fr": [
+        "finance",
+        "banque"
+      ],
+      "de": [
+        "Finanzen",
+        "Bankwesen"
+      ],
+      "uk": [
+        "фінанси",
+        "фінансова сфера"
+      ],
+      "ru": [
+        "финансы",
+        "финансовая сфера"
+      ]
+    },
+    "empleo/contable": {
+      "es": [
+        "contador",
+        "tenedor de libros"
+      ],
+      "en": [
+        "CPA",
+        "accounting"
+      ],
+      "pt": [
+        "contabilista",
+        "contador"
+      ],
+      "fr": [
+        "expert-comptable"
+      ],
+      "de": [
+        "Bilanzbuchhalter"
+      ],
+      "uk": [
+        "бухгалтерка",
+        "головбух",
+        "бух"
+      ],
+      "ru": [
+        "бухгалтерша",
+        "главбух",
+        "бух"
+      ]
+    },
+    "empleo/auxiliar-contable": {
+      "es": [
+        "ayudante contable",
+        "auxiliar de contabilidad"
+      ],
+      "en": [
+        "accounts clerk",
+        "junior accountant",
+        "bookkeeping assistant"
+      ],
+      "pt": [
+        "assistente de contabilidade",
+        "auxiliar de contabilidade"
+      ],
+      "fr": [
+        "assistant comptable"
+      ],
+      "de": [
+        "Buchhaltungshelfer",
+        "Buchhaltungsassistenz"
+      ],
+      "uk": [
+        "помбух",
+        "помічниця бухгалтера",
+        "молодший бухгалтер"
+      ],
+      "ru": [
+        "помощник бухгалтера",
+        "помбух",
+        "младший бухгалтер"
+      ]
+    },
+    "empleo/asesor-fiscal": {
+      "es": [
+        "fiscalista",
+        "asesoría fiscal"
+      ],
+      "en": [
+        "tax consultant",
+        "tax accountant"
+      ],
+      "pt": [
+        "consultor fiscal",
+        "consultor tributário"
+      ],
+      "fr": [
+        "conseiller fiscal",
+        "fiscaliste"
+      ],
+      "de": [
+        "Steuerberater"
+      ],
+      "uk": [
+        "податковий радник",
+        "консультант з податків"
+      ],
+      "ru": [
+        "налоговый консультант",
+        "консультант по налогам"
+      ]
+    },
+    "empleo/auditor": {
+      "es": [
+        "auditoría",
+        "auditor de cuentas"
+      ],
+      "en": [
+        "audit",
+        "external auditor"
+      ],
+      "pt": [
+        "auditoria",
+        "auditor de contas"
+      ],
+      "fr": [
+        "audit",
+        "commissaire aux comptes"
+      ],
+      "de": [
+        "Wirtschaftsprüfer",
+        "Revisor"
+      ],
+      "uk": [
+        "аудит",
+        "ревізор"
+      ],
+      "ru": [
+        "аудит",
+        "ревизор"
+      ]
+    },
+    "empleo/tecnico-tributario": {
+      "es": [
+        "técnico fiscal",
+        "técnico de impuestos"
+      ],
+      "en": [
+        "tax technician",
+        "tax analyst"
+      ],
+      "pt": [
+        "técnico fiscal"
+      ],
+      "fr": [
+        "technicien fiscal"
+      ],
+      "de": [
+        "Steuersachbearbeiter"
+      ],
+      "uk": [
+        "податківець",
+        "спеціаліст з податків"
+      ],
+      "ru": [
+        "специалист по налогам",
+        "налоговик"
+      ]
+    },
+    "empleo/controller-financiero": {
+      "es": [
+        "controller",
+        "control de gestión",
+        "controlador financiero"
+      ],
+      "en": [
+        "controller",
+        "financial control"
+      ],
+      "pt": [
+        "controller financeiro",
+        "controlo de gestão"
+      ],
+      "fr": [
+        "contrôleur de gestion",
+        "contrôleur financier"
+      ],
+      "de": [
+        "Controller",
+        "Controlling"
+      ],
+      "uk": [
+        "фінконтролер"
+      ],
+      "ru": [
+        "финансовый контролер",
+        "финконтролер"
+      ]
+    },
+    "empleo/responsable-de-facturacion": {
+      "es": [
+        "facturación",
+        "facturista",
+        "jefe de facturación"
+      ],
+      "en": [
+        "billing",
+        "invoicing"
+      ],
+      "pt": [
+        "faturação",
+        "faturamento"
+      ],
+      "fr": [
+        "facturation"
+      ],
+      "de": [
+        "Fakturierung",
+        "Rechnungsstellung"
+      ],
+      "uk": [
+        "білінг",
+        "виставлення рахунків"
+      ],
+      "ru": [
+        "биллинг",
+        "выставление счетов"
+      ]
+    },
+    "empleo/gestor-administrativo": {
+      "es": [
+        "gestoría",
+        "gestor de trámites"
+      ],
+      "en": [],
+      "pt": [
+        "despachante"
+      ],
+      "fr": [],
+      "de": [],
+      "uk": [
+        "гестор",
+        "гесторія",
+        "оформлення документів"
+      ],
+      "ru": [
+        "гестор",
+        "гестория",
+        "оформление документов"
+      ]
+    },
+    "empleo/empleado-de-banca": {
+      "es": [
+        "bancario",
+        "cajero de banco"
+      ],
+      "en": [
+        "bank teller",
+        "bank cashier"
+      ],
+      "pt": [
+        "bancário",
+        "caixa de banco"
+      ],
+      "fr": [
+        "employé de banque",
+        "guichetier"
+      ],
+      "de": [
+        "Bankkaufmann",
+        "Bankangestellter"
+      ],
+      "uk": [
+        "банківський службовець",
+        "касир банку",
+        "операціоніст"
+      ],
+      "ru": [
+        "банковский служащий",
+        "операционист",
+        "кассир в банке"
+      ]
+    },
+    "empleo/analista-financiero": {
+      "es": [],
+      "en": [
+        "finance analyst",
+        "FP&A"
+      ],
+      "pt": [
+        "analista de finanças"
+      ],
+      "fr": [],
+      "de": [
+        "Finanzanalyst"
+      ],
+      "uk": [
+        "фінаналітик"
+      ],
+      "ru": [
+        "финансовый аналитик",
+        "финаналитик"
+      ]
+    },
+    "empleo/gestor-bancario": {
+      "es": [
+        "gestor de banca",
+        "asesor bancario"
+      ],
+      "en": [
+        "relationship manager",
+        "bank advisor"
+      ],
+      "pt": [
+        "gestor de conta",
+        "gerente de conta"
+      ],
+      "fr": [
+        "conseiller bancaire",
+        "chargé de clientèle"
+      ],
+      "de": [
+        "Bankberater",
+        "Kundenberater Bank"
+      ],
+      "uk": [
+        "менеджер банку",
+        "банківський менеджер"
+      ],
+      "ru": [
+        "менеджер банка",
+        "банковский менеджер",
+        "клиентский менеджер"
+      ]
+    },
+    "empleo/asesor-financiero": {
+      "es": [
+        "planificador financiero",
+        "consultor financiero"
+      ],
+      "en": [
+        "financial planner",
+        "wealth advisor"
+      ],
+      "pt": [
+        "consultor financeiro"
+      ],
+      "fr": [
+        "conseiller financier",
+        "conseiller en patrimoine"
+      ],
+      "de": [
+        "Finanzberater",
+        "Vermögensberater"
+      ],
+      "uk": [
+        "фінконсультант",
+        "фінансовий радник"
+      ],
+      "ru": [
+        "финансовый консультант",
+        "финансовый советник"
+      ]
+    },
+    "empleo/analista-de-riesgos": {
+      "es": [
+        "analista de crédito",
+        "riesgos"
+      ],
+      "en": [
+        "credit risk analyst"
+      ],
+      "pt": [
+        "analista de risco"
+      ],
+      "fr": [
+        "analyste risques",
+        "analyste crédit"
+      ],
+      "de": [
+        "Risikoanalyst",
+        "Risikomanager"
+      ],
+      "uk": [
+        "ризик-менеджер",
+        "кредитний аналітик"
+      ],
+      "ru": [
+        "риск-менеджер",
+        "кредитный аналитик"
+      ]
+    },
+    "empleo/gestor-de-inversiones": {
+      "es": [
+        "gestor de patrimonios",
+        "gestor de fondos",
+        "banca privada"
+      ],
+      "en": [
+        "portfolio manager",
+        "fund manager",
+        "asset manager"
+      ],
+      "pt": [
+        "gestor de investimentos",
+        "gestor de património"
+      ],
+      "fr": [
+        "gérant de portefeuille",
+        "gestionnaire d'actifs"
+      ],
+      "de": [
+        "Portfoliomanager",
+        "Fondsmanager",
+        "Vermögensverwalter"
+      ],
+      "uk": [
+        "портфельний менеджер",
+        "інвест-менеджер"
+      ],
+      "ru": [
+        "портфельный управляющий",
+        "управляющий активами"
+      ]
+    },
+    "empleo/responsable-de-tesoreria": {
+      "es": [
+        "tesorero",
+        "tesorería"
+      ],
+      "en": [
+        "treasurer",
+        "treasury"
+      ],
+      "pt": [
+        "tesoureiro",
+        "tesouraria"
+      ],
+      "fr": [
+        "trésorier",
+        "trésorerie"
+      ],
+      "de": [
+        "Treasurer",
+        "Treasury"
+      ],
+      "uk": [
+        "казначейство",
+        "скарбник"
+      ],
+      "ru": [
+        "казначейство"
+      ]
+    },
+    "empleo/agente-de-seguros": {
+      "es": [
+        "vendedor de seguros",
+        "comercial de seguros"
+      ],
+      "en": [
+        "insurance sales",
+        "insurance salesman"
+      ],
+      "pt": [
+        "mediador de seguros",
+        "vendedor de seguros"
+      ],
+      "fr": [
+        "agent d'assurance",
+        "commercial assurance"
+      ],
+      "de": [
+        "Versicherungsvertreter",
+        "Versicherungskaufmann"
+      ],
+      "uk": [
+        "страховик",
+        "продаж страховок"
+      ],
+      "ru": [
+        "страховщик",
+        "продажа страховок"
+      ]
+    },
+    "empleo/corredor-de-seguros": {
+      "es": [
+        "correduría de seguros",
+        "bróker de seguros"
+      ],
+      "en": [
+        "insurance brokerage"
+      ],
+      "pt": [
+        "corretor de seguros"
+      ],
+      "fr": [
+        "courtier en assurance"
+      ],
+      "de": [
+        "Versicherungsmakler"
+      ],
+      "uk": [
+        "брокер зі страхування"
+      ],
+      "ru": [
+        "страховой брокер"
+      ]
+    },
+    "empleo/perito-de-seguros": {
+      "es": [
+        "perito",
+        "perito tasador",
+        "tasador de seguros"
+      ],
+      "en": [
+        "claims adjuster",
+        "insurance assessor"
+      ],
+      "pt": [
+        "avaliador de sinistros"
+      ],
+      "fr": [
+        "expert d'assurance",
+        "expert sinistre"
+      ],
+      "de": [
+        "Versicherungsgutachter",
+        "Schadensgutachter"
+      ],
+      "uk": [
+        "аварійний комісар",
+        "оцінювач збитків"
+      ],
+      "ru": [
+        "аварийный комиссар",
+        "оценщик ущерба"
+      ]
+    },
+    "empleo/tramitador-de-siniestros": {
+      "es": [
+        "gestor de siniestros",
+        "tramitador de seguros",
+        "siniestros"
+      ],
+      "en": [
+        "claims processor",
+        "claims officer"
+      ],
+      "pt": [
+        "gestor de sinistros"
+      ],
+      "fr": [
+        "gestionnaire sinistres"
+      ],
+      "de": [
+        "Schadenregulierer",
+        "Schadensachbearbeiter"
+      ],
+      "uk": [
+        "урегулювання збитків"
+      ],
+      "ru": [
+        "урегулирование убытков",
+        "специалист по убыткам"
+      ]
+    },
+    "empleo/asesor-de-seguros": {
+      "es": [
+        "consultor de seguros"
+      ],
+      "en": [
+        "insurance consultant"
+      ],
+      "pt": [
+        "consultor de seguros"
+      ],
+      "fr": [
+        "conseiller en assurance"
+      ],
+      "de": [
+        "Versicherungsberater"
+      ],
+      "uk": [
+        "страховий консультант"
+      ],
+      "ru": [
+        "консультант по страхованию"
+      ]
+    },
+    "empleo/inspector-de-riesgos": {
+      "es": [
+        "inspector de seguros",
+        "técnico de riesgos"
+      ],
+      "en": [
+        "risk inspector",
+        "insurance surveyor"
+      ],
+      "pt": [
+        "inspetor de riscos"
+      ],
+      "fr": [
+        "inspecteur risques",
+        "préventeur"
+      ],
+      "de": [
+        "Risikoingenieur",
+        "Risikobesichtiger"
+      ],
+      "uk": [
+        "інспектор ризиків"
+      ],
+      "ru": [
+        "инспектор по рискам"
+      ]
+    },
+    "empleo/sanidad": {
+      "es": [
+        "sanidad",
+        "hospital",
+        "clínica",
+        "sanitario"
+      ],
+      "en": [
+        "medical",
+        "hospital"
+      ],
+      "pt": [
+        "saúde",
+        "hospital",
+        "clínica"
+      ],
+      "fr": [
+        "santé",
+        "hôpital",
+        "clinique"
+      ],
+      "de": [
+        "Gesundheitswesen",
+        "Krankenhaus",
+        "Klinik"
+      ],
+      "uk": [
+        "лікарня",
+        "клініка",
+        "медик"
+      ],
+      "ru": [
+        "медицина",
+        "больница",
+        "клиника",
+        "медик"
+      ]
+    },
+    "empleo/medico": {
+      "es": [
+        "médico de familia",
+        "médico general"
+      ],
+      "en": [
+        "GP",
+        "medical doctor"
+      ],
+      "pt": [
+        "doutor",
+        "médico de família"
+      ],
+      "fr": [],
+      "de": [],
+      "uk": [
+        "доктор",
+        "медико"
+      ],
+      "ru": [
+        "врач",
+        "терапевт",
+        "медико"
+      ]
+    },
+    "empleo/medico-especialista": {
+      "es": [
+        "FEA",
+        "facultativo especialista",
+        "MIR"
+      ],
+      "en": [
+        "consultant doctor",
+        "specialist doctor"
+      ],
+      "pt": [],
+      "fr": [
+        "médecin spécialiste",
+        "spécialiste"
+      ],
+      "de": [
+        "Facharzt",
+        "Fachärztin"
+      ],
+      "uk": [
+        "вузький спеціаліст",
+        "лікар-фахівець"
+      ],
+      "ru": [
+        "врач-специалист",
+        "узкий специалист"
+      ]
+    },
+    "empleo/enfermero": {
+      "es": [
+        "ATS",
+        "DUE",
+        "enfermería"
+      ],
+      "en": [
+        "nursing",
+        "RN"
+      ],
+      "pt": [],
+      "fr": [],
+      "de": [
+        "Pflegekraft"
+      ],
+      "uk": [
+        "медсестричка",
+        "енфермера"
+      ],
+      "ru": [
+        "медсестричка",
+        "энфермера"
+      ]
+    },
+    "empleo/auxiliar-enfermeria": {
+      "es": [
+        "técnico en cuidados auxiliares",
+        "auxiliar sanitario"
+      ],
+      "en": [
+        "nursing aide",
+        "HCA"
+      ],
+      "pt": [
+        "auxiliar de enfermagem",
+        "técnico de enfermagem"
+      ],
+      "fr": [
+        "auxiliaire de soins"
+      ],
+      "de": [],
+      "uk": [
+        "помічник медсестри"
+      ],
+      "ru": [
+        "младшая медсестра",
+        "помощник медсестры"
+      ]
+    },
+    "empleo/celador": {
+      "es": [
+        "camillero",
+        "celadora"
+      ],
+      "en": [
+        "porter",
+        "hospital orderly"
+      ],
+      "pt": [
+        "auxiliar de ação médica"
+      ],
+      "fr": [
+        "agent hospitalier"
+      ],
+      "de": [
+        "Patiententransport",
+        "Hol- und Bringdienst"
+      ],
+      "uk": [
+        "селадор",
+        "санітар-носильник"
+      ],
+      "ru": [
+        "селадор",
+        "санитар-носильщик"
+      ]
+    },
+    "empleo/fisioterapeuta": {
+      "es": [
+        "fisio",
+        "fisioterapia",
+        "kinesiólogo"
+      ],
+      "en": [
+        "physio",
+        "physical therapist"
+      ],
+      "pt": [
+        "fisio",
+        "fisioterapia"
+      ],
+      "fr": [
+        "kiné",
+        "kinésithérapeute"
+      ],
+      "de": [
+        "Physiotherapeut",
+        "Krankengymnast",
+        "Physio"
+      ],
+      "uk": [
+        "фізіо",
+        "реабілітолог",
+        "фізіотерапія"
+      ],
+      "ru": [
+        "реабилитолог",
+        "физио"
+      ]
+    },
+    "empleo/matrona": {
+      "es": [
+        "comadrona",
+        "partera"
+      ],
+      "en": [
+        "midwifery"
+      ],
+      "pt": [
+        "parteira",
+        "enfermeira obstetra"
+      ],
+      "fr": [
+        "sage-femme"
+      ],
+      "de": [
+        "Hebamme"
+      ],
+      "uk": [
+        "акушер",
+        "повитуха"
+      ],
+      "ru": [
+        "акушер",
+        "повитуха"
+      ]
+    },
+    "empleo/terapeuta-ocupacional": {
+      "es": [
+        "TO",
+        "terapia ocupacional"
+      ],
+      "en": [
+        "OT"
+      ],
+      "pt": [],
+      "fr": [
+        "ergothérapeute"
+      ],
+      "de": [
+        "Ergotherapeut"
+      ],
+      "uk": [
+        "ерготерапія"
+      ],
+      "ru": [
+        "эрготерапевт",
+        "эрготерапия"
+      ]
+    },
+    "empleo/nutricionista": {
+      "es": [
+        "dietista",
+        "nutriólogo"
+      ],
+      "en": [
+        "dietitian",
+        "dietician"
+      ],
+      "pt": [
+        "dietista"
+      ],
+      "fr": [
+        "diététicien",
+        "nutritionniste"
+      ],
+      "de": [
+        "Ernährungsberater",
+        "Diätassistent"
+      ],
+      "uk": [
+        "дієтолог"
+      ],
+      "ru": [
+        "диетолог",
+        "нутрициолог"
+      ]
+    },
+    "empleo/psicologo": {
+      "es": [
+        "psicóloga",
+        "psicoterapeuta"
+      ],
+      "en": [
+        "psychotherapist",
+        "therapist"
+      ],
+      "pt": [
+        "psicóloga",
+        "psicoterapeuta"
+      ],
+      "fr": [
+        "psy",
+        "psychothérapeute"
+      ],
+      "de": [
+        "Psychotherapeut"
+      ],
+      "uk": [
+        "психотерапевт",
+        "психологиня"
+      ],
+      "ru": [
+        "психотерапевт"
+      ]
+    },
+    "empleo/psicologo-sanitario": {
+      "es": [
+        "psicólogo clínico",
+        "psicólogo general sanitario",
+        "PIR"
+      ],
+      "en": [],
+      "pt": [
+        "psicólogo clínico"
+      ],
+      "fr": [
+        "psychologue clinicien"
+      ],
+      "de": [
+        "klinischer Psychologe"
+      ],
+      "uk": [],
+      "ru": [
+        "клинический психолог"
+      ]
+    },
+    "empleo/neuropsicologo": {
+      "es": [
+        "neuropsicología"
+      ],
+      "en": [
+        "neuropsychology"
+      ],
+      "pt": [],
+      "fr": [
+        "neuropsychologue"
+      ],
+      "de": [
+        "Neuropsychologe"
+      ],
+      "uk": [
+        "нейропсихологія"
+      ],
+      "ru": []
+    },
+    "empleo/logopeda": {
+      "es": [
+        "fonoaudiólogo",
+        "terapeuta del lenguaje"
+      ],
+      "en": [
+        "speech and language therapist",
+        "SLT",
+        "speech pathologist"
+      ],
+      "pt": [
+        "terapeuta da fala",
+        "fonoaudiólogo"
+      ],
+      "fr": [
+        "orthophoniste"
+      ],
+      "de": [
+        "Logopäde",
+        "Sprachtherapeut"
+      ],
+      "uk": [
+        "дефектолог",
+        "логопедка"
+      ],
+      "ru": [
+        "дефектолог"
+      ]
+    },
+    "empleo/terapeuta-familiar": {
+      "es": [
+        "terapia familiar",
+        "terapia de pareja",
+        "terapeuta de pareja"
+      ],
+      "en": [
+        "couples therapist",
+        "marriage counsellor"
+      ],
+      "pt": [
+        "terapeuta de casal",
+        "terapia familiar"
+      ],
+      "fr": [
+        "thérapeute de couple",
+        "thérapie familiale"
+      ],
+      "de": [
+        "Paartherapeut",
+        "Familientherapeut"
+      ],
+      "uk": [
+        "сімейний психолог",
+        "сімейна терапія"
+      ],
+      "ru": [
+        "семейный психолог",
+        "семейная терапия"
+      ]
+    },
+    "empleo/psicopedagogo": {
+      "es": [
+        "psicopedagogía",
+        "orientador escolar"
+      ],
+      "en": [
+        "school psychologist",
+        "learning support"
+      ],
+      "pt": [],
+      "fr": [
+        "psychopédagogue",
+        "psychologue scolaire"
+      ],
+      "de": [
+        "Schulpsychologe",
+        "Lerntherapeut"
+      ],
+      "uk": [
+        "шкільний психолог",
+        "дитячий психолог"
+      ],
+      "ru": [
+        "школьный психолог",
+        "детский психолог"
+      ]
+    },
+    "empleo/direccion": {
+      "es": [
+        "directivo",
+        "alta dirección"
+      ],
+      "en": [
+        "executive",
+        "senior management"
+      ],
+      "pt": [
+        "gestão",
+        "direção"
+      ],
+      "fr": [
+        "direction",
+        "cadre dirigeant"
+      ],
+      "de": [
+        "Geschäftsleitung",
+        "Führungskraft"
+      ],
+      "uk": [
+        "топменеджер",
+        "керівна посада"
+      ],
+      "ru": [
+        "руководство",
+        "топ-менеджер",
+        "руководящая должность"
+      ]
+    },
+    "empleo/director-general": {
+      "es": [
+        "CEO",
+        "consejero delegado",
+        "DG"
+      ],
+      "en": [
+        "CEO",
+        "general manager"
+      ],
+      "pt": [
+        "CEO",
+        "diretor-geral"
+      ],
+      "fr": [
+        "PDG",
+        "directeur général"
+      ],
+      "de": [
+        "Geschäftsführer",
+        "CEO"
+      ],
+      "uk": [
+        "гендиректор",
+        "CEO"
+      ],
+      "ru": [
+        "гендиректор",
+        "генеральный директор",
+        "CEO"
+      ]
+    },
+    "empleo/gerente": {
+      "es": [
+        "administrador de empresa"
+      ],
+      "en": [],
+      "pt": [],
+      "fr": [
+        "gérant"
+      ],
+      "de": [
+        "Betriebsleiter"
+      ],
+      "uk": [
+        "управляючий",
+        "керуюча"
+      ],
+      "ru": [
+        "управляющий"
+      ]
+    },
+    "empleo/director-de-operaciones": {
+      "es": [
+        "COO",
+        "jefe de operaciones"
+      ],
+      "en": [
+        "COO",
+        "head of operations",
+        "operations manager"
+      ],
+      "pt": [
+        "diretor de operações",
+        "COO"
+      ],
+      "fr": [
+        "directeur des opérations"
+      ],
+      "de": [
+        "COO",
+        "Leiter Operations"
+      ],
+      "uk": [
+        "COO",
+        "операційний менеджер"
+      ],
+      "ru": [
+        "операционный директор",
+        "COO"
+      ]
+    },
+    "empleo/director-financiero": {
+      "es": [
+        "CFO",
+        "jefe financiero"
+      ],
+      "en": [
+        "CFO"
+      ],
+      "pt": [
+        "CFO",
+        "diretor financeiro"
+      ],
+      "fr": [
+        "DAF",
+        "directeur financier"
+      ],
+      "de": [
+        "CFO",
+        "Finanzchef",
+        "kaufmännischer Leiter"
+      ],
+      "uk": [
+        "CFO",
+        "фіндиректор"
+      ],
+      "ru": [
+        "финдиректор",
+        "CFO"
+      ]
+    },
+    "empleo/director-comercial-corporativo": {
+      "es": [
+        "director comercial",
+        "CCO"
+      ],
+      "en": [
+        "CCO",
+        "sales director"
+      ],
+      "pt": [
+        "diretor comercial"
+      ],
+      "fr": [
+        "directeur commercial"
+      ],
+      "de": [
+        "Vertriebsleiter",
+        "Vertriebsdirektor"
+      ],
+      "uk": [
+        "комдиректор"
+      ],
+      "ru": [
+        "коммерческий директор",
+        "комдир"
+      ]
+    },
+    "empleo/director-de-logistica": {
+      "es": [
+        "jefe de logística",
+        "responsable de logística"
+      ],
+      "en": [
+        "head of logistics",
+        "logistics manager"
+      ],
+      "pt": [
+        "diretor de logística"
+      ],
+      "fr": [
+        "directeur logistique"
+      ],
+      "de": [
+        "Logistikleiter"
+      ],
+      "uk": [
+        "керівник логістики"
+      ],
+      "ru": [
+        "директор по логистике",
+        "руководитель логистики"
+      ]
+    },
+    "empleo/project-manager": {
+      "es": [
+        "jefe de proyecto",
+        "PM",
+        "gestor de proyectos"
+      ],
+      "en": [
+        "PM",
+        "project lead"
+      ],
+      "pt": [
+        "gestor de projetos",
+        "gerente de projetos"
+      ],
+      "fr": [
+        "chef de projet"
+      ],
+      "de": [
+        "Projektleiter",
+        "Projektmanager"
+      ],
+      "uk": [
+        "PM",
+        "проджект",
+        "проджект-менеджер"
+      ],
+      "ru": [
+        "проджект",
+        "PM",
+        "руководитель проекта"
+      ]
+    },
+    "empleo/business-manager": {
+      "es": [
+        "gestor de negocio"
+      ],
+      "en": [],
+      "pt": [
+        "gestor de negócios"
+      ],
+      "fr": [
+        "chargé d'affaires"
+      ],
+      "de": [],
+      "uk": [],
+      "ru": [
+        "бизнес-менеджер"
+      ]
+    },
+    "empleo/responsable-de-departamento": {
+      "es": [
+        "jefe de departamento",
+        "jefe de área",
+        "mando intermedio"
+      ],
+      "en": [
+        "department manager"
+      ],
+      "pt": [
+        "chefe de departamento"
+      ],
+      "fr": [
+        "chef de service",
+        "responsable de service"
+      ],
+      "de": [
+        "Abteilungsleiter"
+      ],
+      "uk": [
+        "начальник відділу",
+        "завідувач відділу"
+      ],
+      "ru": [
+        "начальник отдела",
+        "руководитель отдела"
+      ]
+    },
+    "empleo/director-de-expansion": {
+      "es": [
+        "expansión",
+        "responsable de expansión"
+      ],
+      "en": [
+        "head of expansion",
+        "business development director"
+      ],
+      "pt": [
+        "diretor de expansão"
+      ],
+      "fr": [
+        "directeur du développement"
+      ],
+      "de": [
+        "Expansionsleiter"
+      ],
+      "uk": [
+        "директор з експансії"
+      ],
+      "ru": [
+        "директор по развитию"
+      ]
+    },
+    "empleo/oficina": {
+      "es": [
+        "oficina",
+        "oficinista"
+      ],
+      "en": [
+        "office",
+        "clerical"
+      ],
+      "pt": [
+        "escritório"
+      ],
+      "fr": [
+        "bureau"
+      ],
+      "de": [
+        "Büro"
+      ],
+      "uk": [
+        "офіс",
+        "офісіна"
+      ],
+      "ru": [
+        "офис",
+        "офисина"
+      ]
+    },
+    "empleo/administrativo": {
+      "es": [
+        "oficial administrativo"
+      ],
+      "en": [
+        "admin assistant",
+        "admin"
+      ],
+      "pt": [],
+      "fr": [],
+      "de": [],
+      "uk": [
+        "адміністратіво"
+      ],
+      "ru": [
+        "администратор офиса",
+        "административный работник"
+      ]
+    },
+    "empleo/auxiliar-administrativo": {
+      "es": [
+        "aux administrativo",
+        "auxiliar de oficina"
+      ],
+      "en": [
+        "office clerk",
+        "clerical assistant"
+      ],
+      "pt": [
+        "auxiliar de escritório",
+        "empregado de escritório"
+      ],
+      "fr": [
+        "employé de bureau",
+        "agent administratif"
+      ],
+      "de": [
+        "Bürohilfe",
+        "Bürokaufmann"
+      ],
+      "uk": [
+        "помічник адміністратора",
+        "офісний помічник"
+      ],
+      "ru": [
+        "офисный работник",
+        "помощник администратора"
+      ]
+    },
+    "empleo/secretario": {
+      "es": [
+        "secretaria",
+        "secretariado"
+      ],
+      "en": [
+        "secretarial"
+      ],
+      "pt": [
+        "secretária",
+        "secretariado"
+      ],
+      "fr": [
+        "secrétariat"
+      ],
+      "de": [
+        "Sekretärin",
+        "Sekretariat"
+      ],
+      "uk": [
+        "секретарка",
+        "секретарша"
+      ],
+      "ru": [
+        "секретарша",
+        "секретарка"
+      ]
+    },
+    "empleo/recepcionista": {
+      "es": [
+        "azafata de recepción"
+      ],
+      "en": [],
+      "pt": [],
+      "fr": [],
+      "de": [],
+      "uk": [
+        "рецепшн",
+        "ресепсіоністка"
+      ],
+      "ru": [
+        "рецепшн",
+        "ресепшионистка",
+        "администратор ресепшн"
+      ]
+    },
+    "empleo/asistente-personal-de-direccion": {
+      "es": [
+        "asistente de dirección",
+        "secretaria de dirección",
+        "EA"
+      ],
+      "en": [
+        "PA",
+        "personal assistant",
+        "EA"
+      ],
+      "pt": [
+        "assistente de direção",
+        "assistente executiva"
+      ],
+      "fr": [
+        "assistante de direction"
+      ],
+      "de": [
+        "Assistenz der Geschäftsführung",
+        "Chefsekretärin"
+      ],
+      "uk": [
+        "асистент керівника",
+        "особистий помічник"
+      ],
+      "ru": [
+        "помощник руководителя",
+        "личный помощник",
+        "ассистент руководителя"
+      ]
+    },
+    "empleo/gestor-documental": {
+      "es": [
+        "documentalista",
+        "archivista",
+        "gestión documental"
+      ],
+      "en": [
+        "records manager",
+        "archivist"
+      ],
+      "pt": [
+        "arquivista",
+        "gestão documental"
+      ],
+      "fr": [
+        "documentaliste",
+        "archiviste"
+      ],
+      "de": [
+        "Archivar",
+        "Dokumentenmanagement"
+      ],
+      "uk": [
+        "документознавець",
+        "архіваріус",
+        "діловод"
+      ],
+      "ru": [
+        "делопроизводитель",
+        "архивариус",
+        "документовед"
+      ]
+    },
+    "empleo/administrativo-de-logistica": {
+      "es": [
+        "administrativo de almacén",
+        "administrativo de tráfico"
+      ],
+      "en": [
+        "logistics clerk",
+        "shipping clerk"
+      ],
+      "pt": [],
+      "fr": [
+        "assistant logistique"
+      ],
+      "de": [
+        "Speditionskaufmann",
+        "Logistiksachbearbeiter"
+      ],
+      "uk": [
+        "оператор логістики"
+      ],
+      "ru": [
+        "оператор логистики"
+      ]
+    },
+    "empleo/administrativo-comercial": {
+      "es": [
+        "administrativo de ventas",
+        "back office comercial"
+      ],
+      "en": [
+        "sales support",
+        "sales coordinator"
+      ],
+      "pt": [],
+      "fr": [
+        "assistant commercial",
+        "ADV"
+      ],
+      "de": [
+        "Vertriebsassistent",
+        "Vertriebsinnendienst"
+      ],
+      "uk": [
+        "помічник менеджера з продажу"
+      ],
+      "ru": [
+        "помощник менеджера по продажам"
+      ]
+    },
+    "empleo/responsable-de-oficina": {
+      "es": [
+        "jefe de oficina"
+      ],
+      "en": [
+        "office supervisor"
+      ],
+      "pt": [
+        "gestor de escritório"
+      ],
+      "fr": [
+        "responsable de bureau"
+      ],
+      "de": [
+        "Büroleiter"
+      ],
+      "uk": [
+        "керівник офісу"
+      ],
+      "ru": [
+        "руководитель офиса"
+      ]
+    },
+    "empleo/marketing-publicidad": {
+      "es": [
+        "publicidad",
+        "agencia de publicidad",
+        "publicista"
+      ],
+      "en": [
+        "advertising",
+        "ad agency"
+      ],
+      "pt": [
+        "publicidade"
+      ],
+      "fr": [
+        "publicité",
+        "pub"
+      ],
+      "de": [
+        "Werbung",
+        "Werbeagentur"
+      ],
+      "uk": [
+        "рекламна агенція"
+      ],
+      "ru": [
+        "реклама",
+        "рекламное агентство"
+      ]
+    },
+    "empleo/marketing": {
+      "es": [
+        "marketing digital"
+      ],
+      "en": [],
+      "pt": [
+        "marketing digital"
+      ],
+      "fr": [
+        "marketing digital"
+      ],
+      "de": [],
+      "uk": [
+        "маркетинг"
+      ],
+      "ru": [
+        "маркетолог",
+        "маркетинг"
+      ]
+    },
+    "empleo/social-media-manager": {
+      "es": [
+        "gestor de redes sociales",
+        "CM"
+      ],
+      "en": [
+        "social media executive"
+      ],
+      "pt": [],
+      "fr": [
+        "CM"
+      ],
+      "de": [],
+      "uk": [
+        "смм",
+        "SMM-ник"
+      ],
+      "ru": [
+        "смм",
+        "сммщик",
+        "эсэмэмщик"
+      ]
+    },
+    "empleo/especialista-seo": {
+      "es": [
+        "SEO",
+        "posicionamiento web"
+      ],
+      "en": [
+        "SEO"
+      ],
+      "pt": [
+        "SEO"
+      ],
+      "fr": [
+        "référenceur",
+        "SEO"
+      ],
+      "de": [
+        "SEO",
+        "Suchmaschinenoptimierung"
+      ],
+      "uk": [
+        "SEO",
+        "сеошник",
+        "сео"
+      ],
+      "ru": [
+        "сеошник",
+        "SEO-оптимизатор",
+        "сео"
+      ]
+    },
+    "empleo/especialista-sem": {
+      "es": [
+        "SEM",
+        "Google Ads",
+        "PPC"
+      ],
+      "en": [
+        "PPC",
+        "paid search"
+      ],
+      "pt": [
+        "SEM",
+        "Google Ads"
+      ],
+      "fr": [
+        "SEA",
+        "Google Ads"
+      ],
+      "de": [
+        "SEA",
+        "Google Ads"
+      ],
+      "uk": [
+        "контекстна реклама",
+        "контекстолог",
+        "Google Ads"
+      ],
+      "ru": [
+        "контекстолог",
+        "контекстная реклама",
+        "директолог"
+      ]
+    },
+    "empleo/especialista-en-publicidad-digital": {
+      "es": [
+        "trafficker",
+        "paid media",
+        "publicidad online"
+      ],
+      "en": [
+        "paid media",
+        "media buyer"
+      ],
+      "pt": [
+        "gestor de tráfego"
+      ],
+      "fr": [
+        "media buyer",
+        "traffic manager"
+      ],
+      "de": [
+        "Performance Marketing"
+      ],
+      "uk": [
+        "трафік-менеджер",
+        "медіабаєр"
+      ],
+      "ru": [
+        "трафик-менеджер",
+        "медиабайер"
+      ]
+    },
+    "empleo/responsable-de-marketing": {
+      "es": [
+        "jefe de marketing"
+      ],
+      "en": [
+        "marketing lead"
+      ],
+      "pt": [
+        "gestor de marketing"
+      ],
+      "fr": [
+        "responsable marketing"
+      ],
+      "de": [
+        "Marketingmanager"
+      ],
+      "uk": [
+        "маркетинг-менеджер"
+      ],
+      "ru": [
+        "менеджер по маркетингу",
+        "маркетинг-менеджер"
+      ]
+    },
+    "empleo/especialista-en-marca": {
+      "es": [
+        "brand manager",
+        "branding"
+      ],
+      "en": [
+        "brand manager",
+        "branding"
+      ],
+      "pt": [
+        "gestor de marca",
+        "branding"
+      ],
+      "fr": [
+        "chef de marque",
+        "branding"
+      ],
+      "de": [
+        "Markenmanager",
+        "Brand Manager"
+      ],
+      "uk": [
+        "брендинг"
+      ],
+      "ru": [
+        "брендинг"
+      ]
+    },
+    "empleo/copywriter": {
+      "es": [
+        "redactor publicitario",
+        "redactor creativo",
+        "copy"
+      ],
+      "en": [],
+      "pt": [
+        "redator publicitário",
+        "copy"
+      ],
+      "fr": [
+        "concepteur-rédacteur",
+        "rédacteur publicitaire"
+      ],
+      "de": [
+        "Werbetexter",
+        "Texter"
+      ],
+      "uk": [
+        "копірайтинг",
+        "рерайтер"
+      ],
+      "ru": [
+        "копирайтер",
+        "копирайтинг",
+        "рерайтер"
+      ]
+    },
+    "empleo/director-de-marketing": {
+      "es": [
+        "CMO"
+      ],
+      "en": [
+        "CMO",
+        "head of marketing"
+      ],
+      "pt": [
+        "CMO",
+        "diretor de marketing"
+      ],
+      "fr": [
+        "directeur marketing"
+      ],
+      "de": [
+        "CMO",
+        "Marketingleiter",
+        "Marketingdirektor"
+      ],
+      "uk": [
+        "CMO",
+        "маркетинг-директор"
+      ],
+      "ru": [
+        "CMO",
+        "директор по маркетингу"
+      ]
+    },
+    "empleo/oficios-instalaciones": {
+      "es": [
+        "chapuzas",
+        "manitas"
+      ],
+      "en": [
+        "handyman",
+        "renovation work"
+      ],
+      "pt": [
+        "biscates",
+        "obras",
+        "faz-tudo"
+      ],
+      "fr": [
+        "bricoleur",
+        "homme toutes mains"
+      ],
+      "de": [
+        "Handwerker",
+        "Renovierung"
+      ],
+      "uk": [
+        "майстер на всі руки",
+        "шабашка",
+        "реформа"
+      ],
+      "ru": [
+        "ремонт квартир",
+        "мастер на все руки",
+        "шабашка",
+        "реформа"
+      ]
+    },
+    "empleo/electricista-industrial": {
+      "es": [
+        "electricista de fábrica",
+        "electricista de planta"
+      ],
+      "en": [
+        "plant electrician",
+        "industrial electrical technician"
+      ],
+      "pt": [
+        "eletricista industrial"
+      ],
+      "fr": [
+        "électricien industriel",
+        "électrotechnicien"
+      ],
+      "de": [
+        "Industrieelektriker",
+        "Betriebselektriker",
+        "Elektroniker für Betriebstechnik"
+      ],
+      "uk": [
+        "електрик на завод",
+        "заводський електрик"
+      ],
+      "ru": [
+        "электрик на завод",
+        "электрик на производство",
+        "заводской электрик"
+      ]
+    },
+    "empleo/electricista-residencial": {
+      "es": [
+        "electricista de viviendas",
+        "electricista a domicilio"
+      ],
+      "en": [
+        "house electrician",
+        "home electrician"
+      ],
+      "pt": [
+        "eletricista residencial",
+        "eletricista ao domicílio"
+      ],
+      "fr": [
+        "électricien à domicile"
+      ],
+      "de": [
+        "Hauselektriker"
+      ],
+      "uk": [
+        "електрик по квартирах",
+        "домашній електрик"
+      ],
+      "ru": [
+        "электрик на дом",
+        "квартирный электрик",
+        "электрик по квартирам"
+      ]
+    },
+    "empleo/electricista": {
+      "es": [
+        "electricidad",
+        "electrisista"
+      ],
+      "en": [],
+      "pt": [
+        "eletricidade"
+      ],
+      "fr": [
+        "électricité"
+      ],
+      "de": [
+        "Elektrik"
+      ],
+      "uk": [
+        "електрісіста",
+        "електрика"
+      ],
+      "ru": [
+        "электрисиста",
+        "электрика"
+      ]
+    },
+    "empleo/tecnico-de-baja-tension": {
+      "es": [
+        "baja tensión",
+        "instalador de baja tensión"
+      ],
+      "en": [
+        "low voltage",
+        "LV technician"
+      ],
+      "pt": [
+        "baixa tensão",
+        "técnico de baixa tensão"
+      ],
+      "fr": [
+        "courant faible",
+        "basse tension"
+      ],
+      "de": [
+        "Niederspannung",
+        "Schwachstrom"
+      ],
+      "uk": [
+        "слабкострумовик",
+        "слабкі струми"
+      ],
+      "ru": [
+        "слаботочник",
+        "слаботочка",
+        "слаботочные системы"
+      ]
+    },
+    "empleo/tecnico-de-alta-tension": {
+      "es": [
+        "alta tensión",
+        "media tensión",
+        "liniero"
+      ],
+      "en": [
+        "high voltage",
+        "HV engineer",
+        "lineman"
+      ],
+      "pt": [
+        "alta tensão",
+        "técnico de alta tensão"
+      ],
+      "fr": [
+        "haute tension",
+        "monteur de lignes"
+      ],
+      "de": [
+        "Hochspannung",
+        "Freileitungsmonteur"
+      ],
+      "uk": [
+        "високовольтник",
+        "лінійник",
+        "ЛЕП"
+      ],
+      "ru": [
+        "высоковольтник",
+        "электромонтер ЛЭП",
+        "линейщик"
+      ]
+    },
+    "empleo/bobinador": {
+      "es": [
+        "rebobinador",
+        "bobinado de motores",
+        "bobinadora"
+      ],
+      "en": [
+        "motor rewinder",
+        "winder"
+      ],
+      "pt": [
+        "rebobinador"
+      ],
+      "fr": [
+        "bobinier"
+      ],
+      "de": [
+        "Wickler",
+        "Elektromaschinenbauer"
+      ],
+      "uk": [
+        "перемотка двигунів",
+        "перемотка моторів"
+      ],
+      "ru": [
+        "обмотчик",
+        "перемотка двигателей",
+        "мотальщик"
+      ]
+    },
+    "empleo/montador-de-cuadros-electricos": {
+      "es": [
+        "cuadrista",
+        "cableador de cuadros",
+        "montador de armarios eléctricos"
+      ],
+      "en": [
+        "panel wirer",
+        "control panel wirer"
+      ],
+      "pt": [
+        "montador de quadros elétricos"
+      ],
+      "fr": [
+        "câbleur",
+        "câbleur de tableaux"
+      ],
+      "de": [
+        "Schaltanlagenbauer",
+        "Schaltschrankmonteur"
+      ],
+      "uk": [
+        "збирач щитів",
+        "монтаж електрощитів",
+        "шафи керування"
+      ],
+      "ru": [
+        "сборщик щитов",
+        "сборка электрощитов",
+        "монтажник щитов"
+      ]
+    },
+    "empleo/tecnico-de-automatizacion": {
+      "es": [
+        "automatista",
+        "PLC",
+        "programador de autómatas"
+      ],
+      "en": [
+        "PLC technician",
+        "controls technician"
+      ],
+      "pt": [
+        "técnico de automação",
+        "automação"
+      ],
+      "fr": [
+        "automaticien"
+      ],
+      "de": [
+        "Automatisierungstechniker",
+        "SPS-Programmierer"
+      ],
+      "uk": [
+        "автоматник",
+        "КВПіА",
+        "програміст ПЛК"
+      ],
+      "ru": [
+        "асушник",
+        "КИПиА",
+        "программист ПЛК"
+      ]
+    },
+    "empleo/moda": {
+      "es": [
+        "textil",
+        "sector textil"
+      ],
+      "en": [
+        "fashion",
+        "clothing industry"
+      ],
+      "pt": [
+        "têxtil",
+        "moda"
+      ],
+      "fr": [
+        "mode",
+        "textile"
+      ],
+      "de": [
+        "Mode",
+        "Textil"
+      ],
+      "uk": [
+        "швейний цех",
+        "швейка",
+        "текстиль"
+      ],
+      "ru": [
+        "швейный цех",
+        "швейка",
+        "текстиль"
+      ]
+    },
+    "empleo/costurera": {
+      "es": [
+        "maquinista de confección",
+        "costura",
+        "coser"
+      ],
+      "en": [
+        "sewer",
+        "sewing"
+      ],
+      "pt": [
+        "costureira"
+      ],
+      "fr": [
+        "couturière",
+        "piqueuse"
+      ],
+      "de": [
+        "Näherin"
+      ],
+      "uk": [
+        "швея",
+        "шиття"
+      ],
+      "ru": [
+        "швея",
+        "шитье"
+      ]
+    },
+    "empleo/sastre": {
+      "es": [
+        "sastrería",
+        "sastre a medida"
+      ],
+      "en": [
+        "tailoring",
+        "bespoke tailor"
+      ],
+      "pt": [
+        "alfaiataria"
+      ],
+      "fr": [
+        "tailleur"
+      ],
+      "de": [
+        "Herrenschneider",
+        "Maßschneider"
+      ],
+      "uk": [
+        "ательє",
+        "пошиття костюмів"
+      ],
+      "ru": [
+        "портной",
+        "ателье"
+      ]
+    },
+    "empleo/modista": {
+      "es": [
+        "arreglos de ropa",
+        "modistería"
+      ],
+      "en": [
+        "dressmaking",
+        "alterations"
+      ],
+      "pt": [
+        "arranjos de costura"
+      ],
+      "fr": [
+        "retouches"
+      ],
+      "de": [
+        "Damenschneiderin",
+        "Änderungsschneiderei"
+      ],
+      "uk": [
+        "ремонт одягу",
+        "модистка"
+      ],
+      "ru": [
+        "модистка",
+        "ремонт одежды"
+      ]
+    },
+    "empleo/patronista": {
+      "es": [
+        "patronaje",
+        "patronista escalador"
+      ],
+      "en": [
+        "pattern cutter",
+        "patternmaker"
+      ],
+      "pt": [
+        "modelista",
+        "modelagem"
+      ],
+      "fr": [
+        "modéliste",
+        "patronnier"
+      ],
+      "de": [
+        "Schnittmacher",
+        "Directrice"
+      ],
+      "uk": [
+        "конструктор-модельєр",
+        "лекала"
+      ],
+      "ru": [
+        "конструктор-модельер",
+        "лекальщик"
+      ]
+    },
+    "empleo/disenador-de-moda": {
+      "es": [
+        "diseñador textil",
+        "diseño de moda"
+      ],
+      "en": [
+        "fashion design",
+        "clothing designer"
+      ],
+      "pt": [
+        "designer de moda"
+      ],
+      "fr": [
+        "créateur de mode",
+        "designer de mode"
+      ],
+      "de": [
+        "Modedesigner"
+      ],
+      "uk": [
+        "модельєр",
+        "фешн-дизайнер"
+      ],
+      "ru": [
+        "модельер",
+        "дизайнер одежды"
+      ]
+    },
+    "empleo/bordador": {
+      "es": [
+        "bordadora",
+        "bordado",
+        "bordados a máquina"
+      ],
+      "en": [
+        "embroidery"
+      ],
+      "pt": [
+        "bordadeira",
+        "bordado"
+      ],
+      "fr": [
+        "brodeuse",
+        "broderie"
+      ],
+      "de": [
+        "Stickerin",
+        "Stickerei"
+      ],
+      "uk": [
+        "вишивка",
+        "вишивальник"
+      ],
+      "ru": [
+        "вышивальщица",
+        "вышивка"
+      ]
+    },
+    "empleo/estilista-de-moda": {
+      "es": [
+        "personal shopper",
+        "asesor de imagen",
+        "estilismo"
+      ],
+      "en": [
+        "stylist",
+        "personal shopper",
+        "image consultant"
+      ],
+      "pt": [
+        "personal stylist",
+        "consultor de imagem"
+      ],
+      "fr": [
+        "conseiller en image",
+        "personal shopper"
+      ],
+      "de": [
+        "Stylist",
+        "Stilberater"
+      ],
+      "uk": [
+        "іміджмейкер",
+        "персональний шопер"
+      ],
+      "ru": [
+        "стилист",
+        "имиджмейкер",
+        "шопер"
+      ]
+    },
+    "empleo/tecnico-de-confeccion": {
+      "es": [
+        "técnico textil",
+        "encargado de taller de costura"
+      ],
+      "en": [
+        "garment technologist",
+        "production technician"
+      ],
+      "pt": [
+        "técnico têxtil"
+      ],
+      "fr": [
+        "technicien textile"
+      ],
+      "de": [
+        "Bekleidungstechniker"
+      ],
+      "uk": [
+        "технолог-швейник",
+        "технолог одягу"
+      ],
+      "ru": [
+        "технолог швейного производства",
+        "технолог-швейник"
+      ]
+    },
+    "empleo/fontaneria-climatizacion": {
+      "es": [
+        "instalaciones térmicas"
+      ],
+      "en": [],
+      "pt": [],
+      "fr": [],
+      "de": [
+        "Kälte- und Klimatechnik"
+      ],
+      "uk": [],
+      "ru": []
+    },
+    "empleo/fontanero": {
+      "es": [
+        "plomero",
+        "gasfiter"
+      ],
+      "en": [],
+      "pt": [
+        "encanador"
+      ],
+      "fr": [
+        "plombier-chauffagiste"
+      ],
+      "de": [
+        "Anlagenmechaniker SHK",
+        "SHK"
+      ],
+      "uk": [
+        "фонтанеро",
+        "сантехніка"
+      ],
+      "ru": [
+        "фонтанеро",
+        "сантехника"
+      ]
+    },
+    "empleo/frigorista": {
+      "es": [
+        "frío industrial",
+        "cámaras frigoríficas",
+        "técnico de frío"
+      ],
+      "en": [
+        "refrigeration engineer",
+        "fridge technician"
+      ],
+      "pt": [
+        "técnico de frio",
+        "frio industrial"
+      ],
+      "fr": [
+        "froid industriel",
+        "technicien froid"
+      ],
+      "de": [
+        "Kälteanlagenbauer",
+        "Kältemonteur"
+      ],
+      "uk": [
+        "холодильщик",
+        "фрігорист"
+      ],
+      "ru": [
+        "холодильщик",
+        "фригорист",
+        "холодильные установки"
+      ]
+    },
+    "empleo/instalador-de-gas": {
+      "es": [
+        "gasista",
+        "instalación de gas"
+      ],
+      "en": [
+        "gas engineer",
+        "Gas Safe engineer"
+      ],
+      "pt": [
+        "técnico de gás",
+        "instalador de gás"
+      ],
+      "fr": [
+        "installateur gaz",
+        "gazier"
+      ],
+      "de": [
+        "Gasinstallateur",
+        "Gas-Wasser-Installateur"
+      ],
+      "uk": [
+        "газовик",
+        "газівник"
+      ],
+      "ru": [
+        "газовщик",
+        "газовик"
+      ]
+    },
+    "empleo/instalador-de-calefaccion": {
+      "es": [
+        "suelo radiante",
+        "instalador de radiadores"
+      ],
+      "en": [
+        "underfloor heating installer",
+        "radiator installer"
+      ],
+      "pt": [
+        "piso radiante"
+      ],
+      "fr": [
+        "plancher chauffant"
+      ],
+      "de": [
+        "Fußbodenheizung"
+      ],
+      "uk": [
+        "тепла підлога",
+        "монтаж радіаторів"
+      ],
+      "ru": [
+        "теплый пол",
+        "монтаж радиаторов",
+        "отопленец"
+      ]
+    },
+    "empleo/climatizacion": {
+      "es": [
+        "instalador de splits",
+        "técnico de clima"
+      ],
+      "en": [
+        "AC technician",
+        "aircon installer",
+        "HVAC"
+      ],
+      "pt": [
+        "técnico de AC",
+        "climatização"
+      ],
+      "fr": [
+        "technicien CVC",
+        "CVC"
+      ],
+      "de": [
+        "Klimatechniker",
+        "Klimaanlagenbauer"
+      ],
+      "uk": [
+        "кондиціонерник",
+        "монтаж кондиціонерів",
+        "спліт-системи"
+      ],
+      "ru": [
+        "кондиционерщик",
+        "монтажник кондиционеров",
+        "сплит-системы"
+      ]
+    },
+    "empleo/tecnico-de-calderas": {
+      "es": [
+        "reparación de calderas",
+        "calderista",
+        "mantenimiento de calderas"
+      ],
+      "en": [
+        "boiler engineer",
+        "boiler repair"
+      ],
+      "pt": [
+        "técnico de caldeiras",
+        "reparação de caldeiras"
+      ],
+      "fr": [
+        "technicien chaudière",
+        "chaudiériste"
+      ],
+      "de": [
+        "Heizungstechniker",
+        "Kundendiensttechniker Heizung"
+      ],
+      "uk": [
+        "котельник",
+        "ремонт котлів",
+        "оператор котельні"
+      ],
+      "ru": [
+        "котельщик",
+        "ремонт котлов",
+        "оператор котельной"
+      ]
+    },
+    "empleo/instalador-de-aerotermia": {
+      "es": [
+        "aerotermia",
+        "bomba de calor",
+        "geotermia"
+      ],
+      "en": [
+        "heat pump engineer",
+        "air source heat pump"
+      ],
+      "pt": [
+        "bomba de calor",
+        "aerotermia"
+      ],
+      "fr": [
+        "pompe à chaleur",
+        "PAC",
+        "aérothermie"
+      ],
+      "de": [
+        "Wärmepumpe",
+        "Wärmepumpeninstallateur"
+      ],
+      "uk": [
+        "теплові насоси",
+        "аеротермія"
+      ],
+      "ru": [
+        "тепловой насос",
+        "аэротермия"
+      ]
+    },
+    "empleo/tecnico-de-ventilacion": {
+      "es": [
+        "ventilación",
+        "conductos",
+        "instalador de conductos",
+        "extracción de humos"
+      ],
+      "en": [
+        "ductwork",
+        "ventilation engineer",
+        "duct installer"
+      ],
+      "pt": [
+        "ventilação",
+        "condutas"
+      ],
+      "fr": [
+        "ventilation",
+        "gainiste",
+        "VMC"
+      ],
+      "de": [
+        "Lüftungsbauer",
+        "Lüftungstechnik"
+      ],
+      "uk": [
+        "вентиляційник",
+        "вентиляція",
+        "повітроводи"
+      ],
+      "ru": [
+        "вентиляционщик",
+        "вентиляция",
+        "воздуховоды"
+      ]
+    },
+    "empleo/seguridad": {
+      "es": [
+        "seguridad privada",
+        "empresa de seguridad"
+      ],
+      "en": [
+        "private security"
+      ],
+      "pt": [
+        "segurança privada"
+      ],
+      "fr": [
+        "sécurité privée"
+      ],
+      "de": [
+        "Sicherheitsdienst"
+      ],
+      "uk": [
+        "охоронна фірма"
+      ],
+      "ru": [
+        "частная охрана",
+        "ЧОП",
+        "охранная фирма"
+      ]
+    },
+    "empleo/vigilante": {
+      "es": [
+        "segurata",
+        "guarda jurado"
+      ],
+      "en": [
+        "security officer",
+        "watchman"
+      ],
+      "pt": [
+        "vigilante",
+        "guarda-noturno"
+      ],
+      "fr": [
+        "agent de sécurité",
+        "APS"
+      ],
+      "de": [
+        "Sicherheitsmitarbeiter",
+        "Securitymitarbeiter"
+      ],
+      "uk": [
+        "охоронник",
+        "секьюріті",
+        "вігіланте",
+        "сторож"
+      ],
+      "ru": [
+        "охранник",
+        "секьюрити",
+        "вигиланте",
+        "сторож"
+      ]
+    },
+    "empleo/vigilante-de-explosivos": {
+      "es": [
+        "escolta de explosivos",
+        "transporte de explosivos"
+      ],
+      "en": [],
+      "pt": [],
+      "fr": [],
+      "de": [],
+      "uk": [
+        "охорона вибухівки"
+      ],
+      "ru": [
+        "охрана взрывчатки"
+      ]
+    },
+    "empleo/escolta-privado": {
+      "es": [
+        "guardaespaldas",
+        "escolta"
+      ],
+      "en": [
+        "close protection",
+        "CPO"
+      ],
+      "pt": [
+        "guarda-costas"
+      ],
+      "fr": [
+        "garde du corps"
+      ],
+      "de": [
+        "Personenschützer"
+      ],
+      "uk": [
+        "бодігард",
+        "тілоохоронець"
+      ],
+      "ru": [
+        "телохранитель",
+        "бодигард"
+      ]
+    },
+    "empleo/controlador-de-accesos": {
+      "es": [
+        "portero de discoteca",
+        "control de acceso"
+      ],
+      "en": [
+        "bouncer",
+        "doorman",
+        "door staff"
+      ],
+      "pt": [
+        "porteiro de discoteca",
+        "controlador de acessos"
+      ],
+      "fr": [
+        "videur",
+        "physionomiste"
+      ],
+      "de": [
+        "Türsteher",
+        "Einlasskontrolle"
+      ],
+      "uk": [
+        "вишибала",
+        "фейс-контроль"
+      ],
+      "ru": [
+        "вышибала",
+        "фейсконтроль",
+        "фейс-контроль"
+      ]
+    },
+    "empleo/operador-de-alarmas": {
+      "es": [
+        "CRA",
+        "operador de CRA",
+        "central receptora de alarmas"
+      ],
+      "en": [
+        "alarm receiving centre",
+        "CCTV operator",
+        "control room operator"
+      ],
+      "pt": [
+        "operador de central de alarmes",
+        "operador de CCTV"
+      ],
+      "fr": [
+        "opérateur télésurveillance",
+        "télésurveillance"
+      ],
+      "de": [
+        "Notrufzentrale",
+        "Leitstellenmitarbeiter"
+      ],
+      "uk": [
+        "оператор відеоспостереження",
+        "пульт охорони"
+      ],
+      "ru": [
+        "оператор видеонаблюдения",
+        "пультовая охрана",
+        "оператор пульта"
+      ]
+    },
+    "empleo/instalador-de-sistemas-de-seguridad": {
+      "es": [
+        "instalador de alarmas",
+        "instalador de cámaras",
+        "CCTV"
+      ],
+      "en": [
+        "alarm installer",
+        "CCTV installer"
+      ],
+      "pt": [
+        "instalador de alarmes",
+        "instalador de videovigilância"
+      ],
+      "fr": [
+        "installateur alarme",
+        "installateur vidéosurveillance"
+      ],
+      "de": [
+        "Sicherheitstechniker",
+        "Errichter Sicherheitstechnik",
+        "Alarmanlagen"
+      ],
+      "uk": [
+        "монтаж відеоспостереження",
+        "монтажник сигналізації",
+        "встановлення камер"
+      ],
+      "ru": [
+        "монтаж видеонаблюдения",
+        "монтажник сигнализации",
+        "установка камер"
+      ]
+    },
+    "empleo/jefe-de-seguridad": {
+      "es": [
+        "director de seguridad",
+        "jefe de equipo de seguridad"
+      ],
+      "en": [
+        "security manager",
+        "security supervisor"
+      ],
+      "pt": [
+        "chefe de segurança",
+        "diretor de segurança"
+      ],
+      "fr": [
+        "chef de sécurité",
+        "responsable sécurité"
+      ],
+      "de": [
+        "Sicherheitschef",
+        "Objektleiter"
+      ],
+      "uk": [
+        "начальник служби безпеки",
+        "начальник СБ"
+      ],
+      "ru": [
+        "начальник службы безопасности",
+        "начальник СБ"
+      ]
+    },
+    "empleo/comercio-electronico": {
+      "es": [
+        "ecommerce",
+        "comercio online"
+      ],
+      "en": [
+        "ecommerce",
+        "online retail"
+      ],
+      "pt": [
+        "comércio eletrónico",
+        "ecommerce"
+      ],
+      "fr": [
+        "commerce en ligne"
+      ],
+      "de": [
+        "Onlinehandel"
+      ],
+      "uk": [
+        "ecommerce",
+        "інтернет-торгівля"
+      ],
+      "ru": [
+        "интернет-торговля",
+        "ecommerce"
+      ]
+    },
+    "empleo/e-commerce-manager": {
+      "es": [
+        "responsable de ecommerce",
+        "ecommerce manager"
+      ],
+      "en": [
+        "ecommerce manager",
+        "head of ecommerce"
+      ],
+      "pt": [
+        "gestor de ecommerce"
+      ],
+      "fr": [
+        "responsable e-commerce"
+      ],
+      "de": [
+        "E-Commerce-Manager"
+      ],
+      "uk": [
+        "менеджер електронної комерції"
+      ],
+      "ru": [
+        "менеджер электронной коммерции"
+      ]
+    },
+    "empleo/gestor-de-marketplace": {
+      "es": [
+        "gestor de marketplaces"
+      ],
+      "en": [
+        "marketplace specialist"
+      ],
+      "pt": [
+        "gestor de marketplaces"
+      ],
+      "fr": [
+        "chef de projet marketplace"
+      ],
+      "de": [],
+      "uk": [
+        "менеджер маркетплейсу",
+        "маркетплейси"
+      ],
+      "ru": [
+        "менеджер маркетплейсов",
+        "маркетплейсы"
+      ]
+    },
+    "empleo/gestor-de-catalogo": {
+      "es": [
+        "catalogador",
+        "fichas de producto"
+      ],
+      "en": [
+        "catalog manager",
+        "product content",
+        "product listing"
+      ],
+      "pt": [],
+      "fr": [
+        "gestionnaire catalogue"
+      ],
+      "de": [
+        "Katalogmanager",
+        "Produktdatenpflege"
+      ],
+      "uk": [
+        "контент-менеджер",
+        "картки товарів"
+      ],
+      "ru": [
+        "контент-менеджер",
+        "карточки товаров"
+      ]
+    },
+    "empleo/especialista-en-ventas-online": {
+      "es": [
+        "venta online",
+        "vendedor online",
+        "ventas por internet"
+      ],
+      "en": [
+        "online sales",
+        "ecommerce sales"
+      ],
+      "pt": [
+        "vendas online",
+        "vendedor online"
+      ],
+      "fr": [
+        "vente en ligne",
+        "vendeur en ligne"
+      ],
+      "de": [
+        "Onlineverkauf",
+        "Online-Vertrieb"
+      ],
+      "uk": [
+        "онлайн-продажі",
+        "продажі в інтернеті"
+      ],
+      "ru": [
+        "онлайн-продажи",
+        "продажи в интернете"
+      ]
+    },
+    "empleo/gestor-de-tienda-digital": {
+      "es": [
+        "tienda online",
+        "gestor de tienda online"
+      ],
+      "en": [
+        "online shop manager",
+        "webshop manager"
+      ],
+      "pt": [
+        "loja online",
+        "gestor de loja online"
+      ],
+      "fr": [
+        "boutique en ligne"
+      ],
+      "de": [
+        "Onlineshop",
+        "Shopmanager"
+      ],
+      "uk": [
+        "інтернет-магазин"
+      ],
+      "ru": [
+        "интернет-магазин"
+      ]
+    },
+    "empleo/especialista-en-amazon": {
+      "es": [
+        "Amazon seller",
+        "FBA"
+      ],
+      "en": [
+        "Amazon seller",
+        "FBA",
+        "Amazon PPC"
+      ],
+      "pt": [
+        "Amazon seller"
+      ],
+      "fr": [],
+      "de": [
+        "Amazon Seller"
+      ],
+      "uk": [
+        "амазон селер",
+        "FBA"
+      ],
+      "ru": [
+        "амазон селлер",
+        "FBA"
+      ]
+    },
+    "empleo/responsable-de-operaciones-digitales": {
+      "es": [
+        "operaciones ecommerce",
+        "digital operations"
+      ],
+      "en": [
+        "ecommerce operations",
+        "digital ops"
+      ],
+      "pt": [],
+      "fr": [
+        "responsable des opérations e-commerce"
+      ],
+      "de": [],
+      "uk": [],
+      "ru": []
+    },
+    "empleo/veterinaria": {
+      "es": [
+        "animales",
+        "cuidado de animales"
+      ],
+      "en": [
+        "animal care",
+        "animals"
+      ],
+      "pt": [
+        "animais"
+      ],
+      "fr": [
+        "animaux",
+        "animalerie"
+      ],
+      "de": [
+        "Tierpflege",
+        "Tiere"
+      ],
+      "uk": [
+        "тварини",
+        "зоо"
+      ],
+      "ru": [
+        "животные",
+        "зоо"
+      ]
+    },
+    "empleo/veterinario": {
+      "es": [
+        "veterinaria",
+        "clínica veterinaria",
+        "vet"
+      ],
+      "en": [
+        "vet",
+        "veterinary surgeon"
+      ],
+      "pt": [
+        "veterinário",
+        "médico veterinário"
+      ],
+      "fr": [
+        "vétérinaire",
+        "véto"
+      ],
+      "de": [
+        "Tierarzt",
+        "Tierärztin"
+      ],
+      "uk": [
+        "ветлікар",
+        "ветеринарка"
+      ],
+      "ru": [
+        "ветврач",
+        "ветеринарка"
+      ]
+    },
+    "empleo/auxiliar-veterinario": {
+      "es": [
+        "ATV",
+        "auxiliar técnico veterinario",
+        "ayudante de veterinario"
+      ],
+      "en": [
+        "vet assistant",
+        "animal care assistant"
+      ],
+      "pt": [
+        "auxiliar de veterinária"
+      ],
+      "fr": [
+        "ASV",
+        "auxiliaire vétérinaire"
+      ],
+      "de": [
+        "Tiermedizinische Fachangestellte",
+        "TFA",
+        "Tierarzthelferin"
+      ],
+      "uk": [
+        "асистент ветеринара",
+        "ветсанітар"
+      ],
+      "ru": [
+        "ветсанитар",
+        "ассистент ветеринара"
+      ]
+    },
+    "empleo/tecnico-veterinario": {
+      "es": [
+        "técnico especialista veterinario"
+      ],
+      "en": [
+        "vet tech",
+        "veterinary nurse"
+      ],
+      "pt": [
+        "enfermeiro veterinário"
+      ],
+      "fr": [
+        "technicien vétérinaire"
+      ],
+      "de": [
+        "Veterinärtechniker"
+      ],
+      "uk": [
+        "ветфельдшер"
+      ],
+      "ru": [
+        "ветфельдшер",
+        "ветеринарный фельдшер"
+      ]
+    },
+    "empleo/cuidador-de-animales-de-compania": {
+      "es": [
+        "cuidador de perros",
+        "paseador de perros",
+        "pet sitter",
+        "cuidador de mascotas"
+      ],
+      "en": [
+        "dog walker",
+        "pet sitter",
+        "dog sitter"
+      ],
+      "pt": [
+        "pet sitter",
+        "passeador de cães"
+      ],
+      "fr": [
+        "promeneur de chiens",
+        "pet sitter",
+        "garde d'animaux"
+      ],
+      "de": [
+        "Hundesitter",
+        "Gassigeher",
+        "Tiersitter"
+      ],
+      "uk": [
+        "вигул собак",
+        "догсітер",
+        "пет-сітер"
+      ],
+      "ru": [
+        "выгул собак",
+        "догситтер",
+        "передержка"
+      ]
+    },
+    "empleo/peluquero-canino": {
+      "es": [
+        "peluquería canina",
+        "peluquero de perros",
+        "groomer"
+      ],
+      "en": [
+        "groomer",
+        "dog grooming",
+        "pet groomer"
+      ],
+      "pt": [
+        "tosquiador",
+        "banho e tosa",
+        "tosador"
+      ],
+      "fr": [
+        "toiletteur",
+        "toilettage"
+      ],
+      "de": [
+        "Hundefriseur",
+        "Hundesalon"
+      ],
+      "uk": [
+        "грумінг",
+        "грумерка",
+        "стрижка собак"
+      ],
+      "ru": [
+        "груминг",
+        "стрижка собак"
+      ]
+    },
+    "empleo/adiestrador-canino": {
+      "es": [
+        "educador canino",
+        "entrenador de perros",
+        "adiestramiento"
+      ],
+      "en": [
+        "dog behaviourist",
+        "dog training"
+      ],
+      "pt": [
+        "adestrador",
+        "treinador de cães"
+      ],
+      "fr": [
+        "éducateur canin",
+        "dresseur"
+      ],
+      "de": [
+        "Hundetrainer",
+        "Hundeschule"
+      ],
+      "uk": [
+        "дресирувальник",
+        "дресура собак"
+      ],
+      "ru": [
+        "кинолог",
+        "дрессировщик собак",
+        "дрессировка"
+      ]
+    },
+    "empleo/comercio": {
+      "es": [
+        "tienda",
+        "retail",
+        "tiendas"
+      ],
+      "en": [
+        "retail",
+        "shop"
+      ],
+      "pt": [
+        "loja",
+        "retalho"
+      ],
+      "fr": [
+        "magasin",
+        "commerce"
+      ],
+      "de": [
+        "Laden",
+        "Geschäft"
+      ],
+      "uk": [
+        "рітейл",
+        "крамниця",
+        "тієнда"
+      ],
+      "ru": [
+        "магазин",
+        "ритейл",
+        "тиенда"
+      ]
+    },
+    "empleo/dependiente": {
+      "es": [
+        "vendedora",
+        "tendero",
+        "empleado de tienda"
+      ],
+      "en": [
+        "retail assistant",
+        "shop worker"
+      ],
+      "pt": [
+        "empregado de balcão"
+      ],
+      "fr": [
+        "vendeur"
+      ],
+      "de": [
+        "Verkäufer"
+      ],
+      "uk": [
+        "продавчиня",
+        "продавщиця",
+        "депендьєнта"
+      ],
+      "ru": [
+        "продавщица",
+        "продавец-консультант",
+        "депендиента"
+      ]
+    },
+    "empleo/escaparatista": {
+      "es": [
+        "visual merchandiser",
+        "decorador de escaparates",
+        "visual merchandising"
+      ],
+      "en": [
+        "visual merchandiser",
+        "window display"
+      ],
+      "pt": [
+        "vitrinista",
+        "visual merchandiser"
+      ],
+      "fr": [
+        "étalagiste",
+        "visual merchandiser"
+      ],
+      "de": [
+        "Schaufenstergestalter",
+        "Visual Merchandiser"
+      ],
+      "uk": [
+        "візуальний мерчандайзер",
+        "оформлення вітрин"
+      ],
+      "ru": [
+        "визуальный мерчендайзер",
+        "оформитель витрин",
+        "декоратор витрин"
+      ]
+    },
+    "empleo/encargado-de-tienda": {
+      "es": [
+        "encargada",
+        "segundo de tienda",
+        "supervisor de tienda"
+      ],
+      "en": [
+        "assistant store manager",
+        "shift supervisor"
+      ],
+      "pt": [
+        "encarregado de loja",
+        "subgerente de loja"
+      ],
+      "fr": [
+        "adjoint de magasin",
+        "responsable adjoint"
+      ],
+      "de": [
+        "stellvertretender Filialleiter"
+      ],
+      "uk": [
+        "старший продавець",
+        "енкаргадо"
+      ],
+      "ru": [
+        "старший продавец",
+        "администратор магазина",
+        "энкаргадо"
+      ]
+    },
+    "empleo/gerente-de-establecimiento": {
+      "es": [
+        "jefe de tienda",
+        "director de tienda"
+      ],
+      "en": [
+        "shop manager",
+        "branch manager"
+      ],
+      "pt": [
+        "gerente de loja"
+      ],
+      "fr": [
+        "directeur de magasin",
+        "gérant de magasin"
+      ],
+      "de": [
+        "Filialleiter",
+        "Marktleiter"
+      ],
+      "uk": [
+        "керуючий магазином",
+        "директорка магазину"
+      ],
+      "ru": [
+        "директор магазина",
+        "управляющий магазином"
+      ]
+    },
+    "empleo/responsable-de-seccion": {
+      "es": [
+        "jefe de sección",
+        "jefe de planta"
+      ],
+      "en": [
+        "section manager",
+        "department supervisor"
+      ],
+      "pt": [
+        "chefe de secção"
+      ],
+      "fr": [
+        "chef de rayon",
+        "manager de rayon"
+      ],
+      "de": [
+        "Bereichsleiter Verkauf"
+      ],
+      "uk": [
+        "завідувачка секції"
+      ],
+      "ru": [
+        "заведующий секцией",
+        "начальник отдела магазина"
+      ]
+    },
+    "empleo/muebles-madera": {
+      "es": [
+        "madera",
+        "carpintería"
+      ],
+      "en": [
+        "woodwork",
+        "joinery workshop"
+      ],
+      "pt": [
+        "madeira",
+        "carpintaria"
+      ],
+      "fr": [
+        "bois",
+        "atelier bois"
+      ],
+      "de": [
+        "Holz",
+        "Tischlerei",
+        "Schreinerei"
+      ],
+      "uk": [
+        "столярка",
+        "деревообробка",
+        "столярний цех"
+      ],
+      "ru": [
+        "столярка",
+        "деревообработка",
+        "столярный цех"
+      ]
+    },
+    "empleo/carpintero": {
+      "es": [
+        "carpintería de madera",
+        "carpintero de taller"
+      ],
+      "en": [
+        "chippy",
+        "woodworker"
+      ],
+      "pt": [
+        "carpinteiro"
+      ],
+      "fr": [
+        "menuisier"
+      ],
+      "de": [
+        "Tischler"
+      ],
+      "uk": [
+        "карпінтеро",
+        "столяр-тесляр"
+      ],
+      "ru": [
+        "столяр",
+        "карпинтеро"
+      ]
+    },
+    "empleo/ebanista": {
+      "es": [
+        "ebanistería",
+        "restaurador de muebles",
+        "tallista"
+      ],
+      "en": [
+        "cabinet maker",
+        "furniture maker"
+      ],
+      "pt": [
+        "marcenaria"
+      ],
+      "fr": [
+        "ébénisterie"
+      ],
+      "de": [
+        "Kunsttischler",
+        "Möbelschreiner"
+      ],
+      "uk": [
+        "меблевик",
+        "реставратор меблів"
+      ],
+      "ru": [
+        "краснодеревщик",
+        "мебельщик",
+        "реставратор мебели"
+      ]
+    },
+    "empleo/instalador-de-cocinas": {
+      "es": [
+        "montador de cocinas",
+        "montaje de cocinas",
+        "cocinas a medida"
+      ],
+      "en": [
+        "kitchen installer",
+        "kitchen fitting"
+      ],
+      "pt": [
+        "montador de cozinhas"
+      ],
+      "fr": [
+        "poseur de cuisines",
+        "cuisiniste"
+      ],
+      "de": [
+        "Küchenmonteur",
+        "Küchenmontage"
+      ],
+      "uk": [
+        "збирач кухонь",
+        "монтаж кухонь"
+      ],
+      "ru": [
+        "сборщик кухонь",
+        "монтаж кухонь",
+        "установка кухонь"
+      ]
+    },
+    "empleo/montador-de-puertas": {
+      "es": [
+        "instalador de puertas",
+        "colocador de puertas"
+      ],
+      "en": [
+        "door installer",
+        "door hanger"
+      ],
+      "pt": [
+        "montador de portas",
+        "instalador de portas"
+      ],
+      "fr": [
+        "poseur de portes"
+      ],
+      "de": [
+        "Türmonteur",
+        "Türenmontage"
+      ],
+      "uk": [
+        "встановлення дверей",
+        "монтаж дверей"
+      ],
+      "ru": [
+        "установщик дверей",
+        "монтаж дверей"
+      ]
+    },
+    "empleo/barnizador": {
+      "es": [
+        "lacador",
+        "barnizado",
+        "pintor de muebles"
+      ],
+      "en": [
+        "wood finisher",
+        "french polisher",
+        "spray finisher"
+      ],
+      "pt": [
+        "envernizador",
+        "lacador"
+      ],
+      "fr": [
+        "vernisseur",
+        "laqueur"
+      ],
+      "de": [
+        "Holzlackierer",
+        "Oberflächenbeschichter"
+      ],
+      "uk": [
+        "маляр по дереву",
+        "лакування"
+      ],
+      "ru": [
+        "лакировщик",
+        "маляр по дереву"
+      ]
+    },
+    "empleo/calidad-investigacion": {
+      "es": [
+        "laboratorio",
+        "I+D"
+      ],
+      "en": [
+        "R&D",
+        "laboratory"
+      ],
+      "pt": [
+        "I&D",
+        "laboratório"
+      ],
+      "fr": [
+        "R&D",
+        "laboratoire"
+      ],
+      "de": [
+        "Forschung",
+        "Labor"
+      ],
+      "uk": [
+        "лабораторія",
+        "R&D"
+      ],
+      "ru": [
+        "лаборатория",
+        "R&D"
+      ]
+    },
+    "empleo/tecnico-de-calidad": {
+      "es": [
+        "control de calidad",
+        "inspector de calidad",
+        "calidad"
+      ],
+      "en": [
+        "quality control",
+        "QA",
+        "quality inspector"
+      ],
+      "pt": [
+        "controlo de qualidade",
+        "inspetor de qualidade"
+      ],
+      "fr": [
+        "contrôle qualité",
+        "qualiticien"
+      ],
+      "de": [
+        "Qualitätsprüfer",
+        "Qualitätskontrolle",
+        "QS"
+      ],
+      "uk": [
+        "контролер якості",
+        "ВТК",
+        "контроль якості"
+      ],
+      "ru": [
+        "контролер ОТК",
+        "ОТК",
+        "контроль качества"
+      ]
+    },
+    "empleo/investigador-cientifico": {
+      "es": [
+        "investigador",
+        "científico",
+        "doctorando"
+      ],
+      "en": [
+        "researcher",
+        "scientist",
+        "postdoc"
+      ],
+      "pt": [
+        "investigador",
+        "cientista",
+        "bolseiro"
+      ],
+      "fr": [
+        "chercheur",
+        "scientifique",
+        "post-doc"
+      ],
+      "de": [
+        "Wissenschaftler",
+        "Forscher",
+        "Doktorand"
+      ],
+      "uk": [
+        "науковець",
+        "дослідник",
+        "науковий співробітник"
+      ],
+      "ru": [
+        "ученый",
+        "исследователь",
+        "научный сотрудник"
+      ]
+    },
+    "empleo/industria-alimentaria": {
+      "es": [
+        "agroalimentaria",
+        "alimentación"
+      ],
+      "en": [
+        "food manufacturing",
+        "food factory"
+      ],
+      "pt": [
+        "indústria alimentar",
+        "fábrica alimentar"
+      ],
+      "fr": [
+        "agroalimentaire",
+        "agro"
+      ],
+      "de": [
+        "Lebensmittelproduktion",
+        "Lebensmittelfabrik"
+      ],
+      "uk": [
+        "харчовий завод",
+        "харчовка"
+      ],
+      "ru": [
+        "пищевое производство",
+        "пищевка",
+        "пищевой завод"
+      ]
+    },
+    "empleo/operario-de-industria-alimentaria": {
+      "es": [
+        "manipulador de alimentos",
+        "operaria de alimentación"
+      ],
+      "en": [
+        "food operative",
+        "food handler",
+        "food packer"
+      ],
+      "pt": [
+        "operador de produção alimentar",
+        "operário fabril alimentar"
+      ],
+      "fr": [
+        "opérateur agroalimentaire",
+        "ouvrier agroalimentaire"
+      ],
+      "de": [
+        "Produktionshelfer Lebensmittel",
+        "Lebensmittelhelfer"
+      ],
+      "uk": [
+        "працівник харчового цеху",
+        "пакувальник продуктів"
+      ],
+      "ru": [
+        "работник пищевого цеха",
+        "пищевой цех"
+      ]
+    },
+    "empleo/tecnico-de-seguridad-alimentaria": {
+      "es": [
+        "APPCC",
+        "técnico de calidad alimentaria",
+        "seguridad alimentaria"
+      ],
+      "en": [
+        "food safety",
+        "HACCP",
+        "food technologist"
+      ],
+      "pt": [
+        "HACCP",
+        "segurança alimentar",
+        "técnico de qualidade alimentar"
+      ],
+      "fr": [
+        "HACCP",
+        "technicien qualité agroalimentaire"
+      ],
+      "de": [
+        "HACCP",
+        "Lebensmittelsicherheit",
+        "Lebensmitteltechnologe"
+      ],
+      "uk": [
+        "HACCP",
+        "технолог харчового виробництва"
+      ],
+      "ru": [
+        "ХАССП",
+        "HACCP",
+        "технолог пищевого производства"
+      ]
+    },
+    "empleo/reciclaje-residuos": {
+      "es": [
+        "basuras",
+        "punto limpio",
+        "chatarrería"
+      ],
+      "en": [
+        "waste collection",
+        "scrap"
+      ],
+      "pt": [
+        "resíduos",
+        "sucata",
+        "reciclagem"
+      ],
+      "fr": [
+        "déchets",
+        "déchetterie"
+      ],
+      "de": [
+        "Müllabfuhr",
+        "Entsorgung",
+        "Wertstoffhof"
+      ],
+      "uk": [
+        "сміття",
+        "вивіз сміття",
+        "металобрухт"
+      ],
+      "ru": [
+        "мусор",
+        "вывоз мусора",
+        "металлолом"
+      ]
+    },
+    "empleo/gestor-de-residuos": {
+      "es": [
+        "técnico de medio ambiente",
+        "gestión de residuos",
+        "técnico de residuos"
+      ],
+      "en": [
+        "waste management officer",
+        "environmental officer"
+      ],
+      "pt": [
+        "gestor de resíduos",
+        "técnico de ambiente"
+      ],
+      "fr": [
+        "responsable déchets",
+        "technicien environnement"
+      ],
+      "de": [
+        "Abfallbeauftragter",
+        "Entsorgungsfachkraft"
+      ],
+      "uk": [
+        "еколог",
+        "спеціаліст з відходів"
+      ],
+      "ru": [
+        "эколог",
+        "специалист по отходам"
+      ]
+    },
+    "empleo/operario-de-reciclaje": {
+      "es": [
+        "triador",
+        "operario de planta de reciclaje",
+        "clasificador de residuos"
+      ],
+      "en": [
+        "waste sorter",
+        "recycling plant worker"
+      ],
+      "pt": [
+        "triador",
+        "operador de triagem"
+      ],
+      "fr": [
+        "agent de tri",
+        "trieur"
+      ],
+      "de": [
+        "Sortierer",
+        "Recyclinghelfer"
+      ],
+      "uk": [
+        "сортувальник сміття",
+        "сортування відходів"
+      ],
+      "ru": [
+        "сортировщик мусора",
+        "сортировщик отходов",
+        "сортировка мусора"
+      ]
+    },
+    "empleo/carpinteria-metalica-aluminio": {
+      "es": [
+        "aluminio",
+        "carpintería de aluminio",
+        "cerrajería metálica"
+      ],
+      "en": [
+        "aluminium",
+        "metalwork"
+      ],
+      "pt": [
+        "serralharia",
+        "alumínio"
+      ],
+      "fr": [
+        "menuiserie alu",
+        "serrurerie-métallerie"
+      ],
+      "de": [
+        "Metallbau",
+        "Alubau"
+      ],
+      "uk": [
+        "алюміній",
+        "металопластик"
+      ],
+      "ru": [
+        "алюминий",
+        "металлоконструкции",
+        "металлопластик"
+      ]
+    },
+    "empleo/carpintero-metalico": {
+      "es": [
+        "cerrajero metálico",
+        "cerrajero de obra",
+        "herrero"
+      ],
+      "en": [
+        "metalworker",
+        "steel fabricator"
+      ],
+      "pt": [
+        "serralheiro"
+      ],
+      "fr": [
+        "serrurier-métallier",
+        "métallier"
+      ],
+      "de": [
+        "Metallbauer",
+        "Schlosser"
+      ],
+      "uk": [
+        "серрахеро",
+        "коваль",
+        "металіст"
+      ],
+      "ru": [
+        "серрахеро",
+        "слесарь",
+        "кузнец"
+      ]
+    },
+    "empleo/instalador-de-ventanas": {
+      "es": [
+        "montador de ventanas",
+        "colocador de ventanas",
+        "ventanas de PVC"
+      ],
+      "en": [
+        "window installer"
+      ],
+      "pt": [
+        "instalador de janelas",
+        "montador de caixilharia"
+      ],
+      "fr": [
+        "poseur de fenêtres",
+        "poseur menuiserie"
+      ],
+      "de": [
+        "Fenstermonteur",
+        "Fensterbauer"
+      ],
+      "uk": [
+        "монтаж вікон",
+        "віконник",
+        "металопластикові вікна"
+      ],
+      "ru": [
+        "установщик окон",
+        "оконщик",
+        "монтаж окон"
+      ]
+    },
+    "empleo/residencias-centros-dia": {
+      "es": [
+        "residencia de ancianos",
+        "geriátrico",
+        "residencia de mayores"
+      ],
+      "en": [
+        "care home",
+        "nursing home",
+        "elderly care"
+      ],
+      "pt": [
+        "lar de idosos",
+        "centro de dia"
+      ],
+      "fr": [
+        "EHPAD",
+        "maison de retraite"
+      ],
+      "de": [
+        "Altenheim",
+        "Pflegeheim",
+        "Seniorenheim"
+      ],
+      "uk": [
+        "будинок престарілих",
+        "резіденсія"
+      ],
+      "ru": [
+        "дом престарелых",
+        "ресиденсия",
+        "пансионат для пожилых"
+      ]
+    },
+    "empleo/gerocultor": {
+      "es": [
+        "gerocultora",
+        "cuidador de residencia"
+      ],
+      "en": [
+        "care home worker",
+        "nursing home assistant"
+      ],
+      "pt": [
+        "ajudante de lar",
+        "auxiliar de lar"
+      ],
+      "fr": [
+        "agent de service hospitalier"
+      ],
+      "de": [
+        "Altenpfleger",
+        "Altenpflegerin"
+      ],
+      "uk": [
+        "херокультор",
+        "доглядальниця в резіденсії"
+      ],
+      "ru": [
+        "херокультор",
+        "сиделка в доме престарелых"
+      ]
+    },
+    "empleo/auxiliar": {
+      "es": [
+        "sociosanitario",
+        "sociosanitaria"
+      ],
+      "en": [
+        "carer",
+        "caregiver"
+      ],
+      "pt": [
+        "cuidador",
+        "cuidadora"
+      ],
+      "fr": [],
+      "de": [],
+      "uk": [
+        "соцробітниця",
+        "ауксільяр"
+      ],
+      "ru": [
+        "соцработница",
+        "ауксильяр"
+      ]
+    },
+    "empleo/mudanzas-montaje": {
+      "es": [
+        "mozo de mudanzas",
+        "porteador",
+        "empresa de mudanzas"
+      ],
+      "en": [
+        "movers",
+        "moving company",
+        "removal man"
+      ],
+      "pt": [
+        "mudanças",
+        "carregador de mudanças"
+      ],
+      "fr": [
+        "déménagement",
+        "déménageur"
+      ],
+      "de": [
+        "Umzug",
+        "Umzugshelfer",
+        "Möbelpacker"
+      ],
+      "uk": [
+        "вантажники",
+        "мудансас",
+        "перевезення меблів"
+      ],
+      "ru": [
+        "грузчики",
+        "переезд",
+        "мудансас"
+      ]
+    },
+    "empleo/montador-de-muebles": {
+      "es": [
+        "montaje de muebles",
+        "montador IKEA"
+      ],
+      "en": [
+        "flat pack assembler",
+        "furniture assembly"
+      ],
+      "pt": [
+        "montador de móveis"
+      ],
+      "fr": [
+        "monteur de meubles",
+        "montage de meubles"
+      ],
+      "de": [
+        "Möbelmonteur",
+        "Möbelmontage"
+      ],
+      "uk": [
+        "збирання меблів",
+        "складальник меблів"
+      ],
+      "ru": [
+        "сборщик мебели",
+        "сборка мебели"
+      ]
+    },
+    "empleo/acuicultura": {
+      "es": [
+        "bateas",
+        "granja de peces"
+      ],
+      "en": [
+        "fish farming",
+        "salmon farm"
+      ],
+      "pt": [
+        "aquacultura",
+        "piscicultura"
+      ],
+      "fr": [
+        "pisciculture",
+        "aquaculture",
+        "conchyliculture"
+      ],
+      "de": [
+        "Fischzucht",
+        "Aquakultur"
+      ],
+      "uk": [
+        "рибоферма",
+        "рибництво"
+      ],
+      "ru": [
+        "рыбная ферма",
+        "рыбоводство",
+        "рыбхоз"
+      ]
+    },
+    "empleo/trabajador-de-acuicultura": {
+      "es": [
+        "operario de piscifactoría",
+        "acuicultor",
+        "mejillonero"
+      ],
+      "en": [
+        "fish farm worker",
+        "fish farm technician"
+      ],
+      "pt": [
+        "piscicultor",
+        "operador de aquacultura"
+      ],
+      "fr": [
+        "pisciculteur",
+        "ouvrier aquacole"
+      ],
+      "de": [
+        "Fischwirt"
+      ],
+      "uk": [
+        "рибовод",
+        "працівник рибоферми"
+      ],
+      "ru": [
+        "рыбовод",
+        "работник рыбной фермы"
+      ]
+    },
+    "empleo/ascensores": {
+      "es": [
+        "elevadores",
+        "montacargas",
+        "escaleras mecánicas"
+      ],
+      "en": [
+        "elevators",
+        "escalators"
+      ],
+      "pt": [
+        "elevadores",
+        "escadas rolantes"
+      ],
+      "fr": [
+        "ascenseurs"
+      ],
+      "de": [
+        "Aufzüge",
+        "Fahrstuhl"
+      ],
+      "uk": [
+        "ліфтове обладнання"
+      ],
+      "ru": [
+        "лифты",
+        "подъемники"
+      ]
+    },
+    "empleo/tecnico-de-ascensores": {
+      "es": [
+        "ascensorista",
+        "montador de ascensores",
+        "técnico de elevadores"
+      ],
+      "en": [
+        "lift engineer",
+        "elevator mechanic",
+        "elevator technician"
+      ],
+      "pt": [
+        "técnico de elevadores",
+        "montador de elevadores"
+      ],
+      "fr": [
+        "ascensoriste",
+        "technicien ascenseur"
+      ],
+      "de": [
+        "Aufzugsmonteur",
+        "Aufzugstechniker"
+      ],
+      "uk": [
+        "ліфтер",
+        "електромеханік ліфтів"
+      ],
+      "ru": [
+        "лифтер",
+        "электромеханик по лифтам",
+        "монтажник лифтов"
+      ]
+    },
+    "empleo/lavado-vehiculos": {
+      "es": [
+        "túnel de lavado",
+        "lavado de camiones"
+      ],
+      "en": [
+        "truck wash"
+      ],
+      "pt": [],
+      "fr": [],
+      "de": [],
+      "uk": [
+        "мийка вантажівок"
+      ],
+      "ru": [
+        "мойка грузовиков"
+      ]
+    },
+    "empleo/lavado-coches": {
+      "es": [
+        "limpiador de coches",
+        "lavado a mano",
+        "detailing"
+      ],
+      "en": [
+        "car valeter",
+        "car detailer",
+        "valeting"
+      ],
+      "pt": [
+        "lavador de carros"
+      ],
+      "fr": [
+        "laveur auto",
+        "laveur de voitures"
+      ],
+      "de": [
+        "Autowäscher",
+        "Fahrzeugaufbereiter"
+      ],
+      "uk": [
+        "мийник машин",
+        "мийщик",
+        "лавадор"
+      ],
+      "ru": [
+        "мойщик",
+        "мойщик машин",
+        "лавадор"
+      ]
+    },
+    "empleo/servicios-nauticos": {
+      "es": [
+        "náutica",
+        "puerto deportivo",
+        "yates"
+      ],
+      "en": [
+        "yachting",
+        "marina",
+        "boats"
+      ],
+      "pt": [
+        "náutica",
+        "marina",
+        "iates"
+      ],
+      "fr": [
+        "nautisme",
+        "port de plaisance"
+      ],
+      "de": [
+        "Yachthafen",
+        "Wassersport"
+      ],
+      "uk": [
+        "яхтинг",
+        "марина"
+      ],
+      "ru": [
+        "яхтинг",
+        "марина",
+        "яхты"
+      ]
+    },
+    "empleo/patron-de-barco": {
+      "es": [
+        "patrón de yate",
+        "capitán de barco"
+      ],
+      "en": [
+        "yacht captain",
+        "boat captain"
+      ],
+      "pt": [
+        "capitão de iate"
+      ],
+      "fr": [
+        "capitaine de yacht"
+      ],
+      "de": [
+        "Bootsführer"
+      ],
+      "uk": [
+        "капітан яхти",
+        "капітан катера"
+      ],
+      "ru": [
+        "шкипер",
+        "капитан яхты",
+        "капитан катера"
+      ]
+    },
+    "empleo/fabricas-produccion": {
+      "es": [
+        "fábrica",
+        "operario de producción",
+        "nave industrial",
+        "cadena de montaje"
+      ],
+      "en": [
+        "factory",
+        "production line",
+        "factory worker"
+      ],
+      "pt": [
+        "fábrica",
+        "operador fabril",
+        "linha de produção"
+      ],
+      "fr": [
+        "usine",
+        "ouvrier d'usine",
+        "chaîne de production"
+      ],
+      "de": [
+        "Fabrik",
+        "Produktionshelfer",
+        "Fließband"
+      ],
+      "uk": [
+        "завод",
+        "фабрика",
+        "конвеєр",
+        "фабріка"
+      ],
+      "ru": [
+        "завод",
+        "фабрика",
+        "конвейер"
+      ]
+    },
+    "empleo/fabricas-frutas-verduras": {
+      "es": [
+        "almacén de fruta",
+        "almacén de naranjas",
+        "manipulado de fruta",
+        "envasado de fruta"
+      ],
+      "en": [
+        "fruit packing",
+        "fruit packhouse",
+        "vegetable packing"
+      ],
+      "pt": [
+        "embalagem de fruta",
+        "central de fruta"
+      ],
+      "fr": [
+        "conditionnement de fruits",
+        "station fruitière"
+      ],
+      "de": [
+        "Obstverpackung",
+        "Gemüseverpackung"
+      ],
+      "uk": [
+        "альмасен",
+        "склад фруктів",
+        "пакування фруктів"
+      ],
+      "ru": [
+        "альмасен",
+        "склад фруктов",
+        "сортировка фруктов"
+      ]
+    },
+    "empleo/industria-automovil": {
+      "es": [
+        "fábrica de coches",
+        "automoción"
+      ],
+      "en": [
+        "car factory",
+        "automotive"
+      ],
+      "pt": [
+        "indústria automóvel",
+        "fábrica de automóveis"
+      ],
+      "fr": [
+        "usine automobile",
+        "automobile"
+      ],
+      "de": [
+        "Automobilindustrie",
+        "Autowerk"
+      ],
+      "uk": [
+        "автозавод"
+      ],
+      "ru": [
+        "автозавод",
+        "автопром"
+      ]
+    },
+    "empleo/industria-ceramica-vidrio": {
+      "es": [
+        "azulejera",
+        "fábrica de azulejos",
+        "cerámica",
+        "vidrio"
+      ],
+      "en": [
+        "ceramics factory",
+        "glass factory",
+        "tile factory"
+      ],
+      "pt": [
+        "cerâmica",
+        "fábrica de vidro"
+      ],
+      "fr": [
+        "céramique",
+        "verrerie"
+      ],
+      "de": [
+        "Keramikindustrie",
+        "Glashütte",
+        "Fliesenwerk"
+      ],
+      "uk": [
+        "кераміка",
+        "плитковий завод",
+        "скляний завод"
+      ],
+      "ru": [
+        "керамика",
+        "плиточный завод",
+        "стекольный завод"
+      ]
+    },
+    "empleo/ferrocarril": {
+      "es": [
+        "tren",
+        "ferroviario",
+        "Renfe"
+      ],
+      "en": [
+        "railway",
+        "train",
+        "rail"
+      ],
+      "pt": [
+        "comboio",
+        "ferroviário"
+      ],
+      "fr": [
+        "ferroviaire",
+        "train"
+      ],
+      "de": [
+        "Bahn",
+        "Eisenbahner"
+      ],
+      "uk": [
+        "залізничник",
+        "поїзд"
+      ],
+      "ru": [
+        "железнодорожник",
+        "железка",
+        "поезда"
+      ]
+    },
+    "empleo/industria-electronica": {
+      "es": [
+        "electrónica",
+        "montaje electrónico",
+        "soldador de placas"
+      ],
+      "en": [
+        "electronics",
+        "PCB assembly"
+      ],
+      "pt": [
+        "eletrónica",
+        "montagem eletrónica"
+      ],
+      "fr": [
+        "électronique",
+        "câbleur électronique"
+      ],
+      "de": [
+        "Elektronikfertigung",
+        "Elektronik"
+      ],
+      "uk": [
+        "електроніка",
+        "монтажник плат",
+        "пайка плат"
+      ],
+      "ru": [
+        "электроника",
+        "монтажник РЭА",
+        "пайка плат"
+      ]
+    },
+    "empleo/fabricacion-pinturas": {
+      "es": [
+        "fábrica de pintura",
+        "fabricación de barnices"
+      ],
+      "en": [
+        "paint factory"
+      ],
+      "pt": [
+        "fábrica de tintas"
+      ],
+      "fr": [
+        "usine de peinture"
+      ],
+      "de": [
+        "Farbenfabrik",
+        "Lackfabrik"
+      ],
+      "uk": [
+        "лакофарбовий завод"
+      ],
+      "ru": [
+        "лакокрасочный завод",
+        "завод красок"
+      ]
+    },
+    "empleo/fabricacion-productos-limpieza": {
+      "es": [
+        "fábrica de detergentes",
+        "productos químicos"
+      ],
+      "en": [
+        "detergent factory"
+      ],
+      "pt": [
+        "fábrica de detergentes"
+      ],
+      "fr": [
+        "usine de détergents"
+      ],
+      "de": [
+        "Reinigungsmittelherstellung"
+      ],
+      "uk": [
+        "завод побутової хімії",
+        "побутова хімія"
+      ],
+      "ru": [
+        "завод бытовой химии",
+        "бытовая химия"
+      ]
+    },
+    "empleo/fabricas-conservas": {
+      "es": [
+        "conservera",
+        "conservas de pescado",
+        "enlatado"
+      ],
+      "en": [
+        "cannery",
+        "canning factory"
+      ],
+      "pt": [
+        "conserveira",
+        "fábrica de conservas"
+      ],
+      "fr": [
+        "conserverie"
+      ],
+      "de": [
+        "Konservenfabrik"
+      ],
+      "uk": [
+        "консервний цех",
+        "консервація"
+      ],
+      "ru": [
+        "консервный цех",
+        "консервное производство"
+      ]
+    },
+    "empleo/fabricas-piensos": {
+      "es": [
+        "fábrica de pienso",
+        "piensos compuestos",
+        "pienso"
+      ],
+      "en": [
+        "feed mill",
+        "animal feed"
+      ],
+      "pt": [
+        "fábrica de rações",
+        "rações"
+      ],
+      "fr": [
+        "fabrique d'aliments pour animaux"
+      ],
+      "de": [
+        "Futtermittelwerk",
+        "Mischfutterwerk"
+      ],
+      "uk": [
+        "комбікорм",
+        "комбікормовий цех"
+      ],
+      "ru": [
+        "комбикорм",
+        "комбикормовый цех"
+      ]
+    },
+    "empleo/produccion-ecologica": {
+      "es": [
+        "ecológico",
+        "agricultura ecológica",
+        "bio",
+        "orgánico"
+      ],
+      "en": [
+        "organic farming",
+        "organic"
+      ],
+      "pt": [
+        "agricultura biológica",
+        "biológico"
+      ],
+      "fr": [
+        "bio",
+        "agriculture biologique"
+      ],
+      "de": [
+        "Bio",
+        "ökologischer Landbau"
+      ],
+      "uk": [
+        "органіка",
+        "еко",
+        "біо"
+      ],
+      "ru": [
+        "органика",
+        "эко",
+        "био"
+      ]
+    },
+    "empleo/cristaleria": {
+      "es": [
+        "cristalero",
+        "vidriero",
+        "acristalamiento"
+      ],
+      "en": [
+        "glazier",
+        "glass fitter"
+      ],
+      "pt": [
+        "vidraceiro",
+        "vidraria"
+      ],
+      "fr": [
+        "vitrier",
+        "miroiterie"
+      ],
+      "de": [
+        "Glaser",
+        "Glaserei"
+      ],
+      "uk": [
+        "склар",
+        "склоріз"
+      ],
+      "ru": [
+        "стекольщик",
+        "остекление",
+        "стеклорез"
+      ]
+    },
+    "empleo/aparcamientos": {
+      "es": [
+        "parking",
+        "aparcacoches"
+      ],
+      "en": [
+        "parking attendant",
+        "valet parking"
+      ],
+      "pt": [
+        "parque de estacionamento",
+        "arrumador"
+      ],
+      "fr": [
+        "parking",
+        "voiturier"
+      ],
+      "de": [
+        "Parkhaus",
+        "Parkplatzwächter"
+      ],
+      "uk": [
+        "паркувальник",
+        "парковка"
+      ],
+      "ru": [
+        "парковщик",
+        "парковка",
+        "паркинг"
+      ]
+    },
+    "empleo/alquiler-vehiculos": {
+      "es": [
+        "rent a car",
+        "alquiler de coches",
+        "agente de alquiler"
+      ],
+      "en": [
+        "car hire",
+        "car rental",
+        "rental agent"
+      ],
+      "pt": [
+        "rent-a-car",
+        "aluguer de carros"
+      ],
+      "fr": [
+        "location de voitures",
+        "loueur"
+      ],
+      "de": [
+        "Autovermietung",
+        "Mietwagen"
+      ],
+      "uk": [
+        "прокат авто",
+        "рент а кар",
+        "оренда авто"
+      ],
+      "ru": [
+        "прокат авто",
+        "рент а кар",
+        "аренда авто"
+      ]
+    },
+    "empleo/correos": {
+      "es": [
+        "cartero",
+        "paquetería postal"
+      ],
+      "en": [
+        "postman",
+        "postal worker",
+        "mail carrier"
+      ],
+      "pt": [
+        "carteiro"
+      ],
+      "fr": [
+        "facteur",
+        "postier"
+      ],
+      "de": [
+        "Briefträger",
+        "Postbote",
+        "Zusteller"
+      ],
+      "uk": [
+        "листоноша",
+        "поштар",
+        "картеро"
+      ],
+      "ru": [
+        "почтальон",
+        "картеро",
+        "почтовый работник"
+      ]
+    }
+  }
+}

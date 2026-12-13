@@ -1,0 +1,2746 @@
+{
+  "batch": "ai-slang-001-other",
+  "categories": {
+    "inmobiliaria/pisos": {
+      "es": [
+        "departamento",
+        "depa"
+      ],
+      "en": [],
+      "pt": [
+        "apê",
+        "andar"
+      ],
+      "fr": [
+        "T2",
+        "F2"
+      ],
+      "de": [
+        "Etagenwohnung",
+        "Zweizimmerwohnung"
+      ],
+      "uk": [
+        "трикімнатна",
+        "однушка",
+        "двушка"
+      ],
+      "ru": [
+        "трёшка",
+        "трёхкомнатная",
+        "квартира в аренду"
+      ]
+    },
+    "inmobiliaria/apartamentos": {
+      "es": [
+        "apto"
+      ],
+      "en": [],
+      "pt": [],
+      "fr": [],
+      "de": [],
+      "uk": [
+        "апартамент",
+        "апарт"
+      ],
+      "ru": [
+        "апартамент",
+        "апарт"
+      ]
+    },
+    "inmobiliaria/estudios": {
+      "es": [
+        "estudio",
+        "monoambiente"
+      ],
+      "en": [
+        "studio apartment",
+        "bedsit"
+      ],
+      "pt": [
+        "kitnet",
+        "quitinete"
+      ],
+      "fr": [
+        "studette",
+        "F1"
+      ],
+      "de": [
+        "1-Zimmer-Wohnung",
+        "Studiowohnung"
+      ],
+      "uk": [
+        "гостинка",
+        "смарт-квартира",
+        "естудіо"
+      ],
+      "ru": [
+        "гостинка",
+        "смарт-квартира",
+        "эстудио"
+      ]
+    },
+    "inmobiliaria/aticos": {
+      "es": [
+        "sobreático",
+        "último piso"
+      ],
+      "en": [
+        "roof terrace flat"
+      ],
+      "pt": [
+        "cobertura",
+        "ático"
+      ],
+      "fr": [
+        "toit-terrasse"
+      ],
+      "de": [
+        "Dachgeschosswohnung",
+        "DG-Wohnung"
+      ],
+      "uk": [
+        "атіко",
+        "квартира з терасою",
+        "останній поверх"
+      ],
+      "ru": [
+        "атико",
+        "последний этаж",
+        "квартира с террасой"
+      ]
+    },
+    "inmobiliaria/duplex": {
+      "es": [
+        "piso de dos plantas"
+      ],
+      "en": [
+        "two-storey flat"
+      ],
+      "pt": [],
+      "fr": [],
+      "de": [],
+      "uk": [
+        "дюплекс",
+        "дворівнева"
+      ],
+      "ru": [
+        "дюплекс",
+        "двухуровневая",
+        "двухэтажная квартира"
+      ]
+    },
+    "inmobiliaria/casas": {
+      "es": [
+        "casa con jardín",
+        "casa con terreno"
+      ],
+      "en": [
+        "bungalow"
+      ],
+      "pt": [
+        "casa",
+        "casa independente"
+      ],
+      "fr": [
+        "maison avec jardin"
+      ],
+      "de": [
+        "freistehendes Haus"
+      ],
+      "uk": [
+        "приватний будинок",
+        "каса"
+      ],
+      "ru": [
+        "частный дом",
+        "каса",
+        "домик"
+      ]
+    },
+    "inmobiliaria/chalets": {
+      "es": [
+        "chalé",
+        "villa con piscina"
+      ],
+      "en": [
+        "chalet"
+      ],
+      "pt": [
+        "chalé",
+        "vila"
+      ],
+      "fr": [
+        "chalet"
+      ],
+      "de": [
+        "Villa mit Pool"
+      ],
+      "uk": [
+        "чалет",
+        "віла"
+      ],
+      "ru": [
+        "чалет",
+        "коттедж с бассейном"
+      ]
+    },
+    "inmobiliaria/chalets-adosados": {
+      "es": [
+        "adosado",
+        "adosados",
+        "casa adosada",
+        "pareado"
+      ],
+      "en": [
+        "townhouse",
+        "end of terrace",
+        "semi-detached"
+      ],
+      "pt": [
+        "moradia geminada",
+        "casa em banda"
+      ],
+      "fr": [
+        "maison mitoyenne",
+        "maison de ville"
+      ],
+      "de": [
+        "Reihenhaus",
+        "Doppelhaushälfte",
+        "Reihenendhaus"
+      ],
+      "uk": [
+        "адосадо",
+        "пареадо",
+        "зблокований будинок"
+      ],
+      "ru": [
+        "адосадо",
+        "пареадо",
+        "таунхаус"
+      ]
+    },
+    "inmobiliaria/villas-de-lujo": {
+      "es": [
+        "mansión",
+        "casa de lujo",
+        "chalet de lujo"
+      ],
+      "en": [
+        "mansion",
+        "luxury home"
+      ],
+      "pt": [
+        "mansão",
+        "moradia de luxo"
+      ],
+      "fr": [
+        "maison de luxe",
+        "propriété de prestige"
+      ],
+      "de": [
+        "Luxusvilla",
+        "Luxusimmobilie"
+      ],
+      "uk": [
+        "особняк",
+        "розкішна вілла",
+        "люкс вілла"
+      ],
+      "ru": [
+        "особняк",
+        "элитная вилла",
+        "люкс вилла"
+      ]
+    },
+    "inmobiliaria/casas-rurales": {
+      "es": [
+        "casa de campo",
+        "caserío"
+      ],
+      "en": [
+        "farmhouse",
+        "rural house"
+      ],
+      "pt": [
+        "casa de campo",
+        "casa rústica"
+      ],
+      "fr": [
+        "maison de campagne",
+        "mas"
+      ],
+      "de": [
+        "Bauernhaus"
+      ],
+      "uk": [
+        "будинок у селі",
+        "дача",
+        "каса рураль"
+      ],
+      "ru": [
+        "дом в деревне",
+        "дача",
+        "каса рураль"
+      ]
+    },
+    "inmobiliaria/fincas-rusticas": {
+      "es": [
+        "hacienda",
+        "finca agrícola",
+        "finca con casa"
+      ],
+      "en": [
+        "country estate",
+        "farm",
+        "ranch"
+      ],
+      "pt": [
+        "herdade",
+        "propriedade rural"
+      ],
+      "fr": [
+        "domaine",
+        "ferme",
+        "propriété rurale"
+      ],
+      "de": [
+        "Landgut",
+        "Bauernhof"
+      ],
+      "uk": [
+        "ферма",
+        "господарство",
+        "хутір"
+      ],
+      "ru": [
+        "ферма",
+        "поместье",
+        "хутор",
+        "усадьба"
+      ]
+    },
+    "inmobiliaria/casas-prefabricadas": {
+      "es": [
+        "casa modular",
+        "casa de madera",
+        "casa móvil",
+        "mobil home"
+      ],
+      "en": [
+        "modular home",
+        "mobile home",
+        "log cabin",
+        "prefab"
+      ],
+      "pt": [
+        "casa modular",
+        "casa pré-fabricada",
+        "casa de madeira"
+      ],
+      "fr": [
+        "maison modulaire",
+        "mobil-home",
+        "maison en bois"
+      ],
+      "de": [
+        "Fertighaus",
+        "Modulhaus",
+        "Tiny House",
+        "Mobilheim"
+      ],
+      "uk": [
+        "збірний будинок",
+        "каркасний будинок",
+        "мобільний будинок",
+        "дерев'яний будинок"
+      ],
+      "ru": [
+        "модульный дом",
+        "каркасный дом",
+        "сборный дом",
+        "мобильный дом"
+      ]
+    },
+    "inmobiliaria/habitaciones": {
+      "es": [
+        "cuarto en alquiler",
+        "pieza"
+      ],
+      "en": [
+        "houseshare",
+        "lodger"
+      ],
+      "pt": [
+        "quarto para alugar"
+      ],
+      "fr": [
+        "chambre chez l'habitant"
+      ],
+      "de": [
+        "Untermiete"
+      ],
+      "uk": [
+        "абітасьйон",
+        "кімната в квартирі"
+      ],
+      "ru": [
+        "абитасьон",
+        "комната в квартире"
+      ]
+    },
+    "inmobiliaria/alojamiento-estudiantes": {
+      "es": [
+        "residencia de estudiantes",
+        "colegio mayor",
+        "piso de estudiantes",
+        "residencia universitaria"
+      ],
+      "en": [
+        "student housing",
+        "student flat",
+        "halls of residence"
+      ],
+      "pt": [
+        "residência de estudantes",
+        "quarto para estudantes",
+        "república"
+      ],
+      "fr": [
+        "résidence étudiante",
+        "chambre étudiant"
+      ],
+      "de": [
+        "Studentenwohnheim",
+        "Studentenwohnung",
+        "Studenten-WG"
+      ],
+      "uk": [
+        "гуртожиток",
+        "студентська резиденція",
+        "кімната для студента"
+      ],
+      "ru": [
+        "общежитие",
+        "общага",
+        "студенческая резиденция",
+        "комната для студента"
+      ]
+    },
+    "inmobiliaria/alojamiento-trabajadores": {
+      "es": [
+        "alojamiento temporeros",
+        "piso para trabajadores",
+        "albergue para trabajadores"
+      ],
+      "en": [
+        "workers housing",
+        "staff accommodation",
+        "contractor accommodation"
+      ],
+      "pt": [
+        "alojamento para temporários",
+        "casa para trabalhadores"
+      ],
+      "fr": [
+        "logement ouvrier",
+        "hébergement saisonniers"
+      ],
+      "de": [
+        "Monteurzimmer",
+        "Monteurwohnung",
+        "Arbeiterunterkunft"
+      ],
+      "uk": [
+        "житло для робітників",
+        "житло від роботодавця",
+        "гуртожиток для робітників",
+        "житло для заробітчан"
+      ],
+      "ru": [
+        "жильё для рабочих",
+        "общежитие для рабочих",
+        "жильё от работодателя",
+        "жильё для заробитчан"
+      ]
+    },
+    "inmobiliaria/alojamiento-conductores": {
+      "es": [
+        "alojamiento camioneros",
+        "habitación para camioneros",
+        "hostal para camioneros"
+      ],
+      "en": [
+        "trucker accommodation",
+        "lorry driver room"
+      ],
+      "pt": [
+        "alojamento para camionistas"
+      ],
+      "fr": [
+        "logement routiers",
+        "chambre pour routiers"
+      ],
+      "de": [
+        "Fernfahrer Unterkunft",
+        "Lkw-Fahrer Zimmer"
+      ],
+      "uk": [
+        "житло для водіїв",
+        "житло для далекобійників",
+        "кімната для водія"
+      ],
+      "ru": [
+        "жильё для водителей",
+        "жильё для дальнобойщиков",
+        "комната для водителя"
+      ]
+    },
+    "inmobiliaria/alojamiento-turistico": {
+      "es": [
+        "alquiler vacacional",
+        "apartamento turístico",
+        "piso turístico",
+        "alquiler por días",
+        "casa vacacional"
+      ],
+      "en": [
+        "holiday rental",
+        "holiday let",
+        "short term rental",
+        "holiday home"
+      ],
+      "pt": [
+        "alojamento local",
+        "aluguer de férias",
+        "casa de férias"
+      ],
+      "fr": [
+        "location de vacances",
+        "location saisonnière",
+        "gîte"
+      ],
+      "de": [
+        "Ferienwohnung",
+        "Ferienhaus",
+        "FeWo",
+        "Ferienvermietung"
+      ],
+      "uk": [
+        "подобова оренда",
+        "квартира подобово",
+        "житло для відпочинку"
+      ],
+      "ru": [
+        "посуточно",
+        "посуточная аренда",
+        "квартира посуточно",
+        "жильё на отдых"
+      ]
+    },
+    "inmobiliaria/locales": {
+      "es": [
+        "local en alquiler",
+        "tienda"
+      ],
+      "en": [
+        "retail space",
+        "shop to let"
+      ],
+      "pt": [
+        "loja para arrendar",
+        "ponto comercial"
+      ],
+      "fr": [
+        "local à louer",
+        "rez-de-chaussée commercial"
+      ],
+      "de": [
+        "Laden mieten",
+        "Geschäftsraum"
+      ],
+      "uk": [
+        "торгове приміщення",
+        "локал"
+      ],
+      "ru": [
+        "торговое помещение",
+        "локал"
+      ]
+    },
+    "inmobiliaria/oficinas": {
+      "es": [
+        "local de oficina",
+        "espacio de trabajo"
+      ],
+      "en": [
+        "office to let",
+        "serviced office"
+      ],
+      "pt": [
+        "sala comercial",
+        "espaço de escritório"
+      ],
+      "fr": [
+        "espace de bureau",
+        "open space"
+      ],
+      "de": [
+        "Bürofläche",
+        "Büroetage"
+      ],
+      "uk": [
+        "офісне приміщення",
+        "офісіна"
+      ],
+      "ru": [
+        "офисное помещение",
+        "офисина"
+      ]
+    },
+    "inmobiliaria/despachos-profesionales": {
+      "es": [
+        "consulta",
+        "alquiler de consulta",
+        "despacho compartido",
+        "sala de consulta"
+      ],
+      "en": [
+        "consulting room",
+        "treatment room",
+        "private office"
+      ],
+      "pt": [
+        "consultório",
+        "gabinete"
+      ],
+      "fr": [
+        "cabinet",
+        "cabinet médical",
+        "salle de consultation"
+      ],
+      "de": [
+        "Praxisraum",
+        "Praxis mieten",
+        "Kanzleiraum"
+      ],
+      "uk": [
+        "кабінет для прийому",
+        "кабінет лікаря",
+        "оренда кабінету"
+      ],
+      "ru": [
+        "кабинет для приёма",
+        "кабинет врача",
+        "аренда кабинета"
+      ]
+    },
+    "inmobiliaria/negocios-traspaso": {
+      "es": [
+        "traspaso",
+        "se traspasa",
+        "traspaso de bar",
+        "traspaso de negocio",
+        "negocio en marcha"
+      ],
+      "en": [
+        "business for sale",
+        "going concern",
+        "leasehold business"
+      ],
+      "pt": [
+        "trespasse",
+        "passa-se",
+        "negócio para trespasse"
+      ],
+      "fr": [
+        "fonds de commerce",
+        "cession de bail",
+        "commerce à céder"
+      ],
+      "de": [
+        "Ablöse",
+        "Geschäftsübernahme",
+        "Firma zu verkaufen"
+      ],
+      "uk": [
+        "траспасо",
+        "продаж бізнесу",
+        "бізнес під ключ",
+        "передача бізнесу"
+      ],
+      "ru": [
+        "траспасо",
+        "готовый бизнес",
+        "продажа бизнеса",
+        "бизнес под ключ"
+      ]
+    },
+    "inmobiliaria/restaurantes-cafeterias": {
+      "es": [
+        "bar",
+        "bar restaurante",
+        "local de hostelería",
+        "chiringuito"
+      ],
+      "en": [
+        "bar",
+        "café premises",
+        "restaurant premises"
+      ],
+      "pt": [
+        "bar",
+        "pastelaria",
+        "snack-bar"
+      ],
+      "fr": [
+        "bar",
+        "brasserie",
+        "local restauration"
+      ],
+      "de": [
+        "Bar",
+        "Kneipe",
+        "Gastronomie"
+      ],
+      "uk": [
+        "кав'ярня",
+        "приміщення під кафе",
+        "чірінгіто"
+      ],
+      "ru": [
+        "кафе",
+        "ресторан",
+        "кофейня",
+        "помещение под кафе",
+        "общепит"
+      ]
+    },
+    "inmobiliaria/hoteles-hostales": {
+      "es": [
+        "pensión",
+        "hospedería",
+        "albergue",
+        "motel"
+      ],
+      "en": [
+        "guest house",
+        "B&B",
+        "motel"
+      ],
+      "pt": [
+        "hotel",
+        "pensão",
+        "hostel"
+      ],
+      "fr": [
+        "hôtel",
+        "auberge",
+        "chambre d'hôtes"
+      ],
+      "de": [
+        "Hotel",
+        "Pension",
+        "Hostel",
+        "Gasthaus"
+      ],
+      "uk": [
+        "гостьовий дім",
+        "мотель",
+        "хостал"
+      ],
+      "ru": [
+        "гостиница",
+        "хостел",
+        "мотель",
+        "гостевой дом",
+        "хостал"
+      ]
+    },
+    "inmobiliaria/naves-industriales": {
+      "es": [
+        "nave en polígono",
+        "local industrial"
+      ],
+      "en": [
+        "industrial building",
+        "workshop"
+      ],
+      "pt": [],
+      "fr": [
+        "local d'activité",
+        "atelier"
+      ],
+      "de": [
+        "Industriehalle",
+        "Produktionshalle"
+      ],
+      "uk": [
+        "наве",
+        "промприміщення",
+        "виробниче приміщення"
+      ],
+      "ru": [
+        "нава",
+        "производственное помещение",
+        "промпомещение"
+      ]
+    },
+    "inmobiliaria/naves-logisticas": {
+      "es": [
+        "almacén logístico",
+        "plataforma logística",
+        "nave con muelles"
+      ],
+      "en": [
+        "logistics unit",
+        "cross-dock"
+      ],
+      "pt": [
+        "armazém logístico",
+        "plataforma logística"
+      ],
+      "fr": [
+        "entrepôt logistique",
+        "plateforme logistique"
+      ],
+      "de": [
+        "Logistikhalle",
+        "Logistikimmobilie"
+      ],
+      "uk": [
+        "логістичний центр",
+        "склад з рампою"
+      ],
+      "ru": [
+        "логистический центр",
+        "склад с рампой",
+        "складской комплекс"
+      ]
+    },
+    "inmobiliaria/almacenes": {
+      "es": [
+        "minialmacén",
+        "almacén en alquiler"
+      ],
+      "en": [
+        "storage space",
+        "self storage"
+      ],
+      "pt": [
+        "espaço de armazenamento"
+      ],
+      "fr": [
+        "espace de stockage",
+        "local de stockage"
+      ],
+      "de": [
+        "Lagerfläche"
+      ],
+      "uk": [
+        "складське приміщення",
+        "альмасен"
+      ],
+      "ru": [
+        "складское помещение",
+        "альмасен"
+      ]
+    },
+    "inmobiliaria/centros-distribucion": {
+      "es": [
+        "centro logístico",
+        "hub logístico"
+      ],
+      "en": [
+        "distribution center",
+        "fulfilment centre"
+      ],
+      "pt": [
+        "centro logístico"
+      ],
+      "fr": [
+        "plateforme de distribution",
+        "hub logistique"
+      ],
+      "de": [
+        "Verteilzentrum",
+        "Distributionszentrum"
+      ],
+      "uk": [
+        "розподільчий склад",
+        "хаб",
+        "фулфілмент"
+      ],
+      "ru": [
+        "распределительный центр",
+        "РЦ",
+        "фулфилмент",
+        "хаб"
+      ]
+    },
+    "inmobiliaria/aparcamientos-camiones": {
+      "es": [
+        "parking de camiones",
+        "parking camiones",
+        "aparcamiento de tráilers",
+        "parking vigilado camiones"
+      ],
+      "en": [
+        "lorry park",
+        "truck stop",
+        "HGV parking"
+      ],
+      "pt": [
+        "parque de camiões",
+        "estacionamento para camiões"
+      ],
+      "fr": [
+        "parking poids lourds",
+        "parking camions"
+      ],
+      "de": [
+        "Lkw-Parkplatz",
+        "Autohof"
+      ],
+      "uk": [
+        "стоянка для фур",
+        "парковка для фур",
+        "паркінг для вантажівок"
+      ],
+      "ru": [
+        "стоянка для фур",
+        "стоянка грузовиков",
+        "парковка для фур"
+      ]
+    },
+    "inmobiliaria/campas-vehiculos": {
+      "es": [
+        "campa",
+        "campa de coches",
+        "explanada",
+        "depósito de vehículos"
+      ],
+      "en": [
+        "car compound",
+        "vehicle storage yard"
+      ],
+      "pt": [
+        "parque de viaturas"
+      ],
+      "fr": [
+        "parc véhicules",
+        "terrain pour véhicules"
+      ],
+      "de": [
+        "Abstellfläche",
+        "Fahrzeugstellplatz"
+      ],
+      "uk": [
+        "кампа",
+        "майданчик для машин",
+        "відкрита стоянка"
+      ],
+      "ru": [
+        "кампа",
+        "площадка для техники",
+        "открытая стоянка"
+      ]
+    },
+    "inmobiliaria/terrenos": {
+      "es": [
+        "lote"
+      ],
+      "en": [],
+      "pt": [],
+      "fr": [],
+      "de": [],
+      "uk": [
+        "терено",
+        "парсела",
+        "сотки"
+      ],
+      "ru": [
+        "терено",
+        "парсела",
+        "сотки"
+      ]
+    },
+    "inmobiliaria/garajes": {
+      "es": [
+        "cochera",
+        "estacionamiento"
+      ],
+      "en": [],
+      "pt": [
+        "vaga de garagem"
+      ],
+      "fr": [
+        "place de stationnement"
+      ],
+      "de": [],
+      "uk": [
+        "гарахе",
+        "плаза де гарахе"
+      ],
+      "ru": [
+        "гарахе",
+        "плаза де гарахе",
+        "место в паркинге"
+      ]
+    },
+    "inmobiliaria/trasteros": {
+      "es": [
+        "cuarto trastero",
+        "bodega"
+      ],
+      "en": [
+        "lock-up"
+      ],
+      "pt": [],
+      "fr": [],
+      "de": [
+        "Keller",
+        "Lagerbox"
+      ],
+      "uk": [
+        "трастеро",
+        "підсобка",
+        "комірка"
+      ],
+      "ru": [
+        "трастеро",
+        "подсобка",
+        "бокс для хранения"
+      ]
+    },
+    "inmobiliaria/edificios-completos": {
+      "es": [
+        "edificio",
+        "edificio entero",
+        "bloque de pisos",
+        "inmueble completo"
+      ],
+      "en": [
+        "block of flats",
+        "apartment building",
+        "entire building"
+      ],
+      "pt": [
+        "prédio",
+        "prédio inteiro",
+        "edifício"
+      ],
+      "fr": [
+        "immeuble",
+        "immeuble entier",
+        "immeuble de rapport"
+      ],
+      "de": [
+        "Mehrfamilienhaus",
+        "Zinshaus",
+        "Mietshaus"
+      ],
+      "uk": [
+        "будівля",
+        "будинок цілком",
+        "багатоквартирний будинок",
+        "едифісіо"
+      ],
+      "ru": [
+        "здание",
+        "здание целиком",
+        "многоквартирный дом",
+        "эдифисио"
+      ]
+    },
+    "inmobiliaria/habitaciones-individuales": {
+      "es": [
+        "habitación individual",
+        "habitación para una persona",
+        "cuarto individual"
+      ],
+      "en": [
+        "single room",
+        "box room"
+      ],
+      "pt": [
+        "quarto individual",
+        "quarto de solteiro"
+      ],
+      "fr": [
+        "chambre individuelle"
+      ],
+      "de": [
+        "Einzelzimmer"
+      ],
+      "uk": [
+        "кімната для одного",
+        "окрема кімната"
+      ],
+      "ru": [
+        "одноместная комната",
+        "комната для одного",
+        "отдельная комната"
+      ]
+    },
+    "inmobiliaria/habitaciones-compartidas": {
+      "es": [
+        "compartir habitación",
+        "plaza en habitación",
+        "cama en habitación"
+      ],
+      "en": [
+        "bed in shared room",
+        "twin share"
+      ],
+      "pt": [
+        "quarto partilhado",
+        "quarto compartilhado",
+        "partilhar quarto"
+      ],
+      "fr": [
+        "chambre partagée",
+        "partager chambre"
+      ],
+      "de": [
+        "Mehrbettzimmer",
+        "geteiltes Zimmer"
+      ],
+      "uk": [
+        "ліжко-місце",
+        "койко-місце",
+        "місце в кімнаті"
+      ],
+      "ru": [
+        "койко-место",
+        "место в комнате",
+        "общая комната"
+      ]
+    },
+    "inmobiliaria/terrenos-urbanos": {
+      "es": [
+        "solar",
+        "solar urbano",
+        "parcela urbana",
+        "suelo urbano"
+      ],
+      "en": [
+        "urban plot",
+        "town plot"
+      ],
+      "pt": [
+        "lote urbano"
+      ],
+      "fr": [
+        "parcelle urbaine"
+      ],
+      "de": [
+        "Baulücke"
+      ],
+      "uk": [
+        "ділянка в місті",
+        "солар"
+      ],
+      "ru": [
+        "участок в городе",
+        "городской участок",
+        "солар"
+      ]
+    },
+    "inmobiliaria/terrenos-urbanizables": {
+      "es": [
+        "terreno edificable",
+        "solar edificable",
+        "parcela edificable",
+        "suelo urbanizable"
+      ],
+      "en": [
+        "building plot",
+        "development land",
+        "plot with planning"
+      ],
+      "pt": [
+        "terreno para construção",
+        "lote para construção"
+      ],
+      "fr": [
+        "terrain constructible",
+        "terrain à bâtir"
+      ],
+      "de": [
+        "Bauland",
+        "Baugrundstück",
+        "Bauerwartungsland"
+      ],
+      "uk": [
+        "ділянка під будівництво",
+        "земля під забудову"
+      ],
+      "ru": [
+        "участок под застройку",
+        "участок под строительство",
+        "земля под ИЖС"
+      ]
+    },
+    "inmobiliaria/terrenos-rusticos": {
+      "es": [
+        "finca rústica",
+        "rústico",
+        "terreno agrícola",
+        "terreno de cultivo",
+        "huerta"
+      ],
+      "en": [
+        "agricultural land",
+        "farmland",
+        "smallholding"
+      ],
+      "pt": [
+        "terreno rústico",
+        "terreno agrícola",
+        "quinta"
+      ],
+      "fr": [
+        "terrain agricole",
+        "terre agricole",
+        "terrain rural"
+      ],
+      "de": [
+        "Ackerland",
+        "Agrarland",
+        "Finca rústica"
+      ],
+      "uk": [
+        "сільгоспземля",
+        "город",
+        "рустіко"
+      ],
+      "ru": [
+        "сельхозземля",
+        "земля под огород",
+        "огород",
+        "рустико"
+      ]
+    },
+    "motor/coches": {
+      "es": [
+        "carro",
+        "auto",
+        "coche usado"
+      ],
+      "en": [],
+      "pt": [
+        "auto"
+      ],
+      "fr": [
+        "caisse"
+      ],
+      "de": [
+        "Karre"
+      ],
+      "uk": [
+        "коче"
+      ],
+      "ru": [
+        "коче",
+        "тачила"
+      ]
+    },
+    "motor/furgonetas": {
+      "es": [
+        "furgo",
+        "camioneta",
+        "van"
+      ],
+      "en": [
+        "transit van"
+      ],
+      "pt": [
+        "furgoneta"
+      ],
+      "fr": [],
+      "de": [
+        "Bulli"
+      ],
+      "uk": [
+        "фургончик"
+      ],
+      "ru": [
+        "фургончик"
+      ]
+    },
+    "motor/camiones": {
+      "es": [
+        "camión basculante",
+        "camión caja"
+      ],
+      "en": [
+        "HGV",
+        "artic"
+      ],
+      "pt": [
+        "pesado"
+      ],
+      "fr": [
+        "gros-porteur",
+        "semi"
+      ],
+      "de": [
+        "Lkw",
+        "Brummi"
+      ],
+      "uk": [
+        "грузовик",
+        "камьон",
+        "самосвал"
+      ],
+      "ru": [
+        "камион",
+        "грузовичок"
+      ]
+    },
+    "motor/motos": {
+      "es": [
+        "moto 125",
+        "motocross"
+      ],
+      "en": [
+        "motocross bike",
+        "dirt bike"
+      ],
+      "pt": [
+        "moto",
+        "motorizada"
+      ],
+      "fr": [
+        "bécane",
+        "motocross"
+      ],
+      "de": [
+        "Motocross"
+      ],
+      "uk": [
+        "мотороллер",
+        "питбайк",
+        "кросовий мотоцикл"
+      ],
+      "ru": [
+        "мотороллер",
+        "питбайк",
+        "кроссовый мотоцикл"
+      ]
+    },
+    "motor/remolques": {
+      "es": [
+        "batea",
+        "góndola",
+        "cisterna"
+      ],
+      "en": [
+        "tanker trailer",
+        "box trailer"
+      ],
+      "pt": [
+        "cisterna"
+      ],
+      "fr": [
+        "citerne"
+      ],
+      "de": [
+        "Tankauflieger",
+        "Kofferauflieger"
+      ],
+      "uk": [
+        "причеп",
+        "полуприцеп",
+        "трал",
+        "цистерна"
+      ],
+      "ru": [
+        "прицепчик",
+        "трал",
+        "цистерна"
+      ]
+    },
+    "motor/caravanas-y-autocaravanas": {
+      "es": [
+        "perfilada",
+        "capuchina"
+      ],
+      "en": [
+        "RV",
+        "tourer"
+      ],
+      "pt": [
+        "rulote"
+      ],
+      "fr": [
+        "caravane pliante",
+        "roulotte"
+      ],
+      "de": [
+        "Reisemobil"
+      ],
+      "uk": [
+        "кемпервен",
+        "будинок на колесах"
+      ],
+      "ru": [
+        "кемпервэн",
+        "автокемпер"
+      ]
+    },
+    "motor/maquinaria-agricola": {
+      "es": [
+        "aperos",
+        "remolque agrícola",
+        "motocultor",
+        "sembradora",
+        "empacadora"
+      ],
+      "en": [
+        "plough",
+        "baler"
+      ],
+      "pt": [
+        "motocultivador",
+        "alfaias"
+      ],
+      "fr": [
+        "charrue",
+        "motoculteur"
+      ],
+      "de": [
+        "Landmaschinen",
+        "Pflug"
+      ],
+      "uk": [
+        "мінітрактор",
+        "мотоблок",
+        "плуг",
+        "сівалка"
+      ],
+      "ru": [
+        "минитрактор",
+        "мотоблок",
+        "плуг",
+        "сеялка"
+      ]
+    },
+    "motor/maquinaria-industrial": {
+      "es": [
+        "toro",
+        "maquinaria de obra",
+        "minicargadora",
+        "miniexcavadora",
+        "dumper"
+      ],
+      "en": [
+        "mini digger",
+        "telehandler",
+        "dumper"
+      ],
+      "pt": [
+        "mini escavadora",
+        "dumper"
+      ],
+      "fr": [
+        "engin de chantier",
+        "nacelle"
+      ],
+      "de": [
+        "Minibagger",
+        "Baumaschinen",
+        "Stapler"
+      ],
+      "uk": [
+        "бобкет",
+        "міні-екскаватор",
+        "кара",
+        "автонавантажувач",
+        "торо"
+      ],
+      "ru": [
+        "бобкэт",
+        "мини-экскаватор",
+        "кара",
+        "автопогрузчик",
+        "торо"
+      ]
+    },
+    "motor/recambios": {
+      "es": [
+        "piezas de coche",
+        "piezas de moto"
+      ],
+      "en": [
+        "car parts",
+        "scrapyard"
+      ],
+      "pt": [
+        "sucata",
+        "peças"
+      ],
+      "fr": [
+        "pièces détachées"
+      ],
+      "de": [
+        "Ersatzteile",
+        "Schrottplatz",
+        "Autoverwertung"
+      ],
+      "uk": [
+        "розборка",
+        "шрот",
+        "десгуасе",
+        "запчастини б/у"
+      ],
+      "ru": [
+        "разборка",
+        "шрот",
+        "десгуасе",
+        "запчасти бу"
+      ]
+    },
+    "servicios-sec/reformas": {
+      "es": [
+        "paleta",
+        "reformista",
+        "yesero",
+        "escayolista"
+      ],
+      "en": [
+        "refurbishment",
+        "decorator"
+      ],
+      "pt": [
+        "trolha"
+      ],
+      "fr": [
+        "plâtrier",
+        "plaquiste"
+      ],
+      "de": [
+        "Bauarbeiten",
+        "Malerarbeiten"
+      ],
+      "uk": [
+        "альбаніль",
+        "будівельник",
+        "оздоблення",
+        "реформа"
+      ],
+      "ru": [
+        "альбаниль",
+        "строитель",
+        "отделка",
+        "реформа"
+      ]
+    },
+    "servicios-sec/mudanzas": {
+      "es": [
+        "acarreo",
+        "flete",
+        "trasteo"
+      ],
+      "en": [
+        "movers",
+        "removal van"
+      ],
+      "pt": [
+        "frete",
+        "carreto"
+      ],
+      "fr": [],
+      "de": [
+        "Umzugshelfer",
+        "Möbeltaxi"
+      ],
+      "uk": [
+        "муданса",
+        "перевезти меблі",
+        "грузчики"
+      ],
+      "ru": [
+        "муданса",
+        "перевезти мебель",
+        "квартирный переезд"
+      ]
+    },
+    "servicios-sec/limpieza": {
+      "es": [
+        "asistenta",
+        "chica de la limpieza",
+        "señora de la limpieza",
+        "limpieza de oficinas"
+      ],
+      "en": [
+        "cleaner",
+        "office cleaning"
+      ],
+      "pt": [
+        "mulher-a-dias",
+        "faxina",
+        "diarista"
+      ],
+      "fr": [
+        "nettoyage",
+        "aide ménagère"
+      ],
+      "de": [
+        "Reinigung",
+        "Büroreinigung",
+        "Gebäudereinigung"
+      ],
+      "uk": [
+        "лімпьєса",
+        "клінер",
+        "прибирання квартир"
+      ],
+      "ru": [
+        "лимпиеса",
+        "клинер",
+        "уборка квартир"
+      ]
+    },
+    "servicios-sec/electricidad": {
+      "es": [
+        "avería eléctrica",
+        "cuadro eléctrico",
+        "certificado eléctrico"
+      ],
+      "en": [
+        "electrics",
+        "rewiring",
+        "electrical repairs"
+      ],
+      "pt": [
+        "eletricista",
+        "instalação elétrica"
+      ],
+      "fr": [
+        "électricien",
+        "dépannage électrique"
+      ],
+      "de": [
+        "Elektriker",
+        "Elektroinstallation"
+      ],
+      "uk": [
+        "електрисіста",
+        "проводка",
+        "заміна проводки"
+      ],
+      "ru": [
+        "электрисиста",
+        "проводка",
+        "замена проводки",
+        "электрика"
+      ]
+    },
+    "servicios-sec/fontaneria-climatizacion": {
+      "es": [
+        "plomero",
+        "desatascos",
+        "aerotermia",
+        "fuga de agua"
+      ],
+      "en": [
+        "boiler repair",
+        "AC installation",
+        "leak repair"
+      ],
+      "pt": [
+        "canalizador",
+        "encanador",
+        "ar condicionado",
+        "esquentador"
+      ],
+      "fr": [
+        "plombier",
+        "climatisation",
+        "chauffagiste"
+      ],
+      "de": [
+        "Klempner",
+        "Installateur",
+        "Klimaanlage",
+        "Heizung"
+      ],
+      "uk": [
+        "фонтанеро",
+        "кондей",
+        "бойлер",
+        "засмічення труб"
+      ],
+      "ru": [
+        "фонтанеро",
+        "кондей",
+        "бойлер",
+        "засор",
+        "сантехника"
+      ]
+    },
+    "servicios-sec/carpinteria-cerrajeria": {
+      "es": [
+        "ebanista",
+        "apertura de puertas",
+        "cambio de cerradura",
+        "carpintero metálico"
+      ],
+      "en": [
+        "joiner",
+        "lock change"
+      ],
+      "pt": [
+        "carpinteiro",
+        "serralheiro",
+        "marceneiro"
+      ],
+      "fr": [
+        "menuisier",
+        "serrurier",
+        "ébéniste"
+      ],
+      "de": [
+        "Tischler",
+        "Schreiner",
+        "Schlüsseldienst",
+        "Schlosser"
+      ],
+      "uk": [
+        "карпінтеро",
+        "серрахеро",
+        "відкрити двері",
+        "меблі на замовлення"
+      ],
+      "ru": [
+        "карпинтеро",
+        "серрахеро",
+        "вскрытие замков",
+        "мебель на заказ"
+      ]
+    },
+    "servicios-sec/automocion-talleres": {
+      "es": [
+        "taller",
+        "chapista",
+        "cambio de aceite",
+        "taller de coches"
+      ],
+      "en": [
+        "bodywork",
+        "car service"
+      ],
+      "pt": [
+        "oficina",
+        "mecânico",
+        "bate-chapas"
+      ],
+      "fr": [
+        "garagiste",
+        "mécanicien",
+        "carrosserie"
+      ],
+      "de": [
+        "Werkstatt",
+        "Autowerkstatt",
+        "Kfz-Mechaniker"
+      ],
+      "uk": [
+        "тальєр",
+        "механік",
+        "рихтування",
+        "автомайстерня"
+      ],
+      "ru": [
+        "тальер",
+        "механик",
+        "рихтовка",
+        "автомастерская"
+      ]
+    },
+    "servicios-sec/traducciones": {
+      "es": [
+        "traductor",
+        "traducción de documentos"
+      ],
+      "en": [
+        "translator"
+      ],
+      "pt": [
+        "tradutor"
+      ],
+      "fr": [
+        "traducteur"
+      ],
+      "de": [],
+      "uk": [
+        "традуктор",
+        "переклад документів"
+      ],
+      "ru": [
+        "традуктор",
+        "перевод документов"
+      ]
+    },
+    "servicios-sec/salud": {
+      "es": [
+        "fisio",
+        "quiromasaje",
+        "logopeda"
+      ],
+      "en": [
+        "physio",
+        "GP"
+      ],
+      "pt": [
+        "fisio",
+        "osteopata"
+      ],
+      "fr": [
+        "généraliste"
+      ],
+      "de": [
+        "Physio",
+        "Hausarzt"
+      ],
+      "uk": [
+        "масажист",
+        "фізіо",
+        "дантист"
+      ],
+      "ru": [
+        "массажист",
+        "физио",
+        "дантист"
+      ]
+    },
+    "servicios-sec/belleza": {
+      "es": [
+        "peluquera",
+        "esteticista",
+        "uñas de gel",
+        "lifting de pestañas"
+      ],
+      "en": [
+        "beautician",
+        "gel nails",
+        "lash extensions"
+      ],
+      "pt": [
+        "esteticista",
+        "unhas de gel"
+      ],
+      "fr": [
+        "coiffeur",
+        "esthéticienne",
+        "ongles en gel"
+      ],
+      "de": [
+        "Kosmetikerin",
+        "Gelnägel",
+        "Wimpernverlängerung"
+      ],
+      "uk": [
+        "нігті",
+        "бровист",
+        "лешмейкер",
+        "гель-лак"
+      ],
+      "ru": [
+        "ногти",
+        "бровист",
+        "лэшмейкер",
+        "гель-лак",
+        "шугаринг"
+      ]
+    },
+    "servicios-sec/informatica-tecnologia": {
+      "es": [
+        "técnico informático",
+        "diseño web",
+        "reparación de portátiles"
+      ],
+      "en": [
+        "computer technician",
+        "website design",
+        "laptop repair"
+      ],
+      "pt": [
+        "informático",
+        "reparação de computadores"
+      ],
+      "fr": [
+        "informaticien",
+        "dépannage informatique",
+        "création de site"
+      ],
+      "de": [
+        "IT-Service",
+        "Computerreparatur",
+        "Webdesign"
+      ],
+      "uk": [
+        "інформатіко",
+        "ремонт ноутбуків",
+        "налаштування комп'ютера"
+      ],
+      "ru": [
+        "информатико",
+        "ремонт ноутбуков",
+        "компьютерщик"
+      ]
+    },
+    "servicios-sec/marketing-publicidad": {
+      "es": [
+        "community manager",
+        "marketing digital",
+        "flyers"
+      ],
+      "en": [
+        "digital marketing",
+        "graphic design",
+        "flyers"
+      ],
+      "pt": [
+        "publicidade",
+        "marketing digital",
+        "redes sociais"
+      ],
+      "fr": [
+        "publicité",
+        "réseaux sociaux",
+        "graphiste"
+      ],
+      "de": [
+        "Werbung",
+        "Social Media",
+        "Grafikdesign"
+      ],
+      "uk": [
+        "таргет",
+        "таргетолог",
+        "смм",
+        "просування"
+      ],
+      "ru": [
+        "таргет",
+        "таргетолог",
+        "смм",
+        "продвижение"
+      ]
+    },
+    "servicios-sec/formacion-educacion": {
+      "es": [
+        "profe",
+        "clases de repaso",
+        "clases de inglés"
+      ],
+      "en": [
+        "private lessons",
+        "spanish lessons",
+        "teacher"
+      ],
+      "pt": [
+        "explicações",
+        "explicador",
+        "aulas particulares"
+      ],
+      "fr": [
+        "cours particuliers",
+        "soutien scolaire",
+        "prof"
+      ],
+      "de": [
+        "Nachhilfe",
+        "Sprachkurs",
+        "Spanischkurs"
+      ],
+      "uk": [
+        "курси іспанської",
+        "уроки іспанської",
+        "вчитель",
+        "англійська мова"
+      ],
+      "ru": [
+        "курсы испанского",
+        "уроки испанского",
+        "учитель",
+        "английский язык"
+      ]
+    },
+    "servicios-sec/jardineria-piscinas": {
+      "es": [
+        "piscinero",
+        "desbroce",
+        "mantenimiento de jardines",
+        "cortar césped"
+      ],
+      "en": [
+        "garden maintenance",
+        "lawn mowing",
+        "pool cleaning",
+        "hedge trimming"
+      ],
+      "pt": [
+        "jardineiro",
+        "manutenção de piscinas",
+        "limpeza de piscinas"
+      ],
+      "fr": [
+        "jardinier",
+        "entretien de jardin",
+        "pisciniste"
+      ],
+      "de": [
+        "Gärtner",
+        "Gartenpflege",
+        "Poolreinigung"
+      ],
+      "uk": [
+        "хардінеро",
+        "покос трави",
+        "чистка басейну"
+      ],
+      "ru": [
+        "хардинеро",
+        "покос травы",
+        "чистка бассейна",
+        "обрезка деревьев"
+      ]
+    },
+    "servicios-sec/seguridad": {
+      "es": [
+        "seguridad privada",
+        "escolta",
+        "instalación de alarmas"
+      ],
+      "en": [
+        "bodyguard",
+        "bouncer"
+      ],
+      "pt": [
+        "segurança",
+        "vigilante",
+        "alarmes"
+      ],
+      "fr": [
+        "agent de sécurité",
+        "vidéosurveillance",
+        "alarme"
+      ],
+      "de": [
+        "Sicherheitsdienst",
+        "Wachdienst",
+        "Alarmanlage"
+      ],
+      "uk": [
+        "охоронець",
+        "камери спостереження",
+        "віхіланте"
+      ],
+      "ru": [
+        "охранник",
+        "камеры наблюдения",
+        "вихиланте"
+      ]
+    },
+    "servicios-sec/seguros-finanzas": {
+      "es": [
+        "seguro de hogar",
+        "seguro médico",
+        "financiación"
+      ],
+      "en": [
+        "car insurance",
+        "health insurance",
+        "home insurance"
+      ],
+      "pt": [
+        "seguro",
+        "seguro automóvel",
+        "crédito habitação"
+      ],
+      "fr": [
+        "assurance",
+        "assurance auto",
+        "prêt immobilier"
+      ],
+      "de": [
+        "Versicherung",
+        "Kfz-Versicherung",
+        "Krankenversicherung",
+        "Hypothek"
+      ],
+      "uk": [
+        "сегуро",
+        "медична страховка",
+        "страховка на авто"
+      ],
+      "ru": [
+        "сегуро",
+        "медицинская страховка",
+        "страховка на авто"
+      ]
+    },
+    "servicios-sec/eventos-celebraciones": {
+      "es": [
+        "fiestas infantiles",
+        "cumpleaños",
+        "payaso",
+        "hinchables"
+      ],
+      "en": [
+        "party entertainer",
+        "kids party",
+        "event planner"
+      ],
+      "pt": [
+        "casamentos",
+        "fotógrafo",
+        "animação infantil"
+      ],
+      "fr": [
+        "mariage",
+        "photographe",
+        "animateur"
+      ],
+      "de": [
+        "Hochzeit",
+        "Fotograf",
+        "Partyservice"
+      ],
+      "uk": [
+        "тамада",
+        "відеограф",
+        "дитяче свято"
+      ],
+      "ru": [
+        "тамада",
+        "видеограф",
+        "детский праздник",
+        "день рождения"
+      ]
+    },
+    "servicios-sec/servicios-empresas": {
+      "es": [
+        "externalización",
+        "call center"
+      ],
+      "en": [
+        "call centre",
+        "virtual assistant"
+      ],
+      "pt": [
+        "consultoria",
+        "outsourcing"
+      ],
+      "fr": [
+        "externalisation",
+        "conseil aux entreprises"
+      ],
+      "de": [
+        "Unternehmensberatung",
+        "Outsourcing"
+      ],
+      "uk": [
+        "бізнес-послуги",
+        "віртуальний асистент"
+      ],
+      "ru": [
+        "бизнес-услуги",
+        "виртуальный ассистент"
+      ]
+    },
+    "servicios-sec/reparaciones": {
+      "es": [
+        "servicio técnico",
+        "reparación de lavadoras",
+        "reparación de neveras",
+        "arreglo de móviles"
+      ],
+      "en": [
+        "washing machine repair",
+        "fridge repair"
+      ],
+      "pt": [
+        "reparação de eletrodomésticos",
+        "assistência técnica",
+        "reparação de telemóveis"
+      ],
+      "fr": [
+        "réparation électroménager",
+        "dépannage",
+        "réparation téléphone"
+      ],
+      "de": [
+        "Reparaturservice",
+        "Handyreparatur"
+      ],
+      "uk": [
+        "ремонт холодильників",
+        "ремонт телевізорів",
+        "сервісний центр"
+      ],
+      "ru": [
+        "ремонт холодильников",
+        "ремонт телевизоров",
+        "сервисный центр"
+      ]
+    },
+    "servicios-sec/servicios-animales": {
+      "es": [
+        "peluquería de perros",
+        "guardería canina",
+        "residencia canina",
+        "cuidador de perros"
+      ],
+      "en": [
+        "pet grooming",
+        "dog sitter",
+        "dog training"
+      ],
+      "pt": [
+        "tosquias",
+        "passeador de cães",
+        "hotel para cães"
+      ],
+      "fr": [
+        "toilettage",
+        "promeneur de chiens",
+        "garde d'animaux"
+      ],
+      "de": [
+        "Hundefriseur",
+        "Hundesitter",
+        "Gassiservice"
+      ],
+      "uk": [
+        "грумер",
+        "догситер",
+        "стрижка собак"
+      ],
+      "ru": [
+        "грумер",
+        "догситтер",
+        "стрижка собак",
+        "зоогостиница"
+      ]
+    },
+    "servicios-sec/juridico": {
+      "es": [
+        "asesoría jurídica"
+      ],
+      "en": [],
+      "pt": [],
+      "fr": [],
+      "de": [],
+      "uk": [],
+      "ru": []
+    },
+    "servicios-sec/abogados": {
+      "es": [
+        "abogada",
+        "abogado penalista",
+        "abogado de divorcio"
+      ],
+      "en": [
+        "divorce lawyer",
+        "criminal lawyer"
+      ],
+      "pt": [
+        "advogado",
+        "advogada",
+        "escritório de advogados"
+      ],
+      "fr": [
+        "avocat",
+        "cabinet d'avocats"
+      ],
+      "de": [
+        "Anwalt",
+        "Rechtsanwalt",
+        "Anwaltskanzlei"
+      ],
+      "uk": [
+        "абогадо",
+        "адвокатка",
+        "розлучення"
+      ],
+      "ru": [
+        "абогадо",
+        "развод",
+        "адвокат по разводам"
+      ]
+    },
+    "servicios-sec/extranjeria": {
+      "es": [
+        "papeles",
+        "regularización",
+        "permiso de residencia",
+        "visado"
+      ],
+      "en": [
+        "visa",
+        "golden visa",
+        "digital nomad visa"
+      ],
+      "pt": [
+        "visto",
+        "residência",
+        "autorização de residência"
+      ],
+      "fr": [
+        "visa",
+        "titre de séjour",
+        "régularisation"
+      ],
+      "de": [
+        "Visum",
+        "Aufenthaltstitel",
+        "Einbürgerung"
+      ],
+      "uk": [
+        "віза",
+        "папери",
+        "екстранхерія"
+      ],
+      "ru": [
+        "виза",
+        "бумаги",
+        "экстранхерия",
+        "ВНЖ"
+      ]
+    },
+    "servicios-sec/impuestos": {
+      "es": [
+        "la renta",
+        "Hacienda",
+        "modelo 303",
+        "modelo 720"
+      ],
+      "en": [
+        "tax advisor",
+        "income tax",
+        "VAT"
+      ],
+      "pt": [
+        "declaração de rendimentos",
+        "contabilista",
+        "IRS"
+      ],
+      "fr": [
+        "déclaration d'impôts",
+        "comptable",
+        "conseiller fiscal"
+      ],
+      "de": [
+        "Steuererklärung",
+        "Steuerberater",
+        "Einkommensteuer"
+      ],
+      "uk": [
+        "рента",
+        "асьєнда",
+        "бухгалтер",
+        "податкова декларація"
+      ],
+      "ru": [
+        "рента",
+        "асьенда",
+        "бухгалтер",
+        "налоговая декларация"
+      ]
+    },
+    "servicios-sec/dgt-transporte": {
+      "es": [
+        "cambio de titular",
+        "matriculación",
+        "baja de vehículo",
+        "tarjeta de transporte",
+        "multas de tráfico"
+      ],
+      "en": [
+        "vehicle transfer",
+        "car registration",
+        "traffic fines"
+      ],
+      "pt": [
+        "transferência de propriedade",
+        "matrícula",
+        "multas"
+      ],
+      "fr": [
+        "changement de titulaire",
+        "immatriculation",
+        "carte grise"
+      ],
+      "de": [
+        "Fahrzeugummeldung",
+        "Kfz-Zulassung"
+      ],
+      "uk": [
+        "реєстрація авто",
+        "трафіко",
+        "розмитнення",
+        "штрафи"
+      ],
+      "ru": [
+        "регистрация авто",
+        "трафико",
+        "растаможка",
+        "штрафы",
+        "переоформление машины"
+      ]
+    },
+    "servicios-sec/legalizacion-apostillas": {
+      "es": [
+        "legalizar documentos",
+        "apostillar",
+        "legalización consular"
+      ],
+      "en": [
+        "document legalization",
+        "apostille stamp"
+      ],
+      "pt": [
+        "apostila",
+        "legalização"
+      ],
+      "fr": [
+        "apostille",
+        "légalisation"
+      ],
+      "de": [
+        "Apostille",
+        "Legalisation",
+        "Beglaubigung"
+      ],
+      "uk": [
+        "апостилювання",
+        "проставити апостиль",
+        "апостіль"
+      ],
+      "ru": [
+        "апостилирование",
+        "поставить апостиль",
+        "апостилль"
+      ]
+    },
+    "servicios-sec/asesoria-laboral": {
+      "es": [
+        "despido",
+        "finiquito",
+        "abogado laboralista",
+        "vida laboral"
+      ],
+      "en": [
+        "unfair dismissal",
+        "severance pay",
+        "employment contract"
+      ],
+      "pt": [
+        "despedimento",
+        "contrato de trabalho",
+        "indemnização"
+      ],
+      "fr": [
+        "licenciement",
+        "contrat de travail",
+        "fiche de paie"
+      ],
+      "de": [
+        "Arbeitsrecht",
+        "Kündigung",
+        "Arbeitsvertrag"
+      ],
+      "uk": [
+        "звільнення",
+        "номіна",
+        "фініквіто",
+        "віда лаборал"
+      ],
+      "ru": [
+        "увольнение",
+        "номина",
+        "финикито",
+        "вида лаборал"
+      ]
+    },
+    "servicios-sec/gestoria": {
+      "es": [
+        "gestor administrativo",
+        "papeleo",
+        "trámites administrativos",
+        "certificado digital"
+      ],
+      "en": [
+        "admin agency",
+        "digital certificate"
+      ],
+      "pt": [
+        "gestor",
+        "papelada",
+        "certificado digital"
+      ],
+      "fr": [
+        "gestor",
+        "certificat numérique"
+      ],
+      "de": [
+        "Gestor",
+        "digitales Zertifikat"
+      ],
+      "uk": [
+        "хестор",
+        "хесторія",
+        "цифровий сертифікат"
+      ],
+      "ru": [
+        "хестор",
+        "хестория",
+        "гестория",
+        "цифровой сертификат"
+      ]
+    },
+    "servicios-sec/autonomos-empresas": {
+      "es": [
+        "crear empresa",
+        "sociedad limitada",
+        "constituir SL",
+        "baja de autónomo"
+      ],
+      "en": [
+        "self-employed",
+        "sole trader",
+        "set up a company"
+      ],
+      "pt": [
+        "trabalhador independente",
+        "autónomo",
+        "abrir empresa"
+      ],
+      "fr": [
+        "auto-entrepreneur",
+        "indépendant",
+        "créer une société"
+      ],
+      "de": [
+        "selbstständig",
+        "Freiberufler",
+        "Firmengründung"
+      ],
+      "uk": [
+        "автоном",
+        "самозайнятий",
+        "відкрити фірму",
+        "реєстрація компанії"
+      ],
+      "ru": [
+        "автоном",
+        "самозанятый",
+        "открыть фирму",
+        "регистрация компании"
+      ]
+    },
+    "servicios/documentos": {
+      "es": [
+        "documentación"
+      ],
+      "en": [],
+      "pt": [
+        "documentos"
+      ],
+      "fr": [
+        "documents"
+      ],
+      "de": [
+        "Dokumente",
+        "Unterlagen"
+      ],
+      "uk": [],
+      "ru": []
+    },
+    "servicios/formacion": {
+      "es": [
+        "autoescuela",
+        "cursos para conductores"
+      ],
+      "en": [
+        "driving school",
+        "driving lessons"
+      ],
+      "pt": [
+        "escola de condução",
+        "aulas de condução"
+      ],
+      "fr": [
+        "auto-école"
+      ],
+      "de": [
+        "Fahrschule"
+      ],
+      "uk": [
+        "автошкола",
+        "курси водіїв"
+      ],
+      "ru": [
+        "автошкола",
+        "курсы водителей"
+      ]
+    },
+    "servicios/canje-permiso": {
+      "es": [
+        "canjear carnet",
+        "carnet de conducir",
+        "convalidar carnet",
+        "homologar carnet"
+      ],
+      "en": [
+        "convert driving licence",
+        "spanish driving licence"
+      ],
+      "pt": [
+        "carta de condução"
+      ],
+      "fr": [],
+      "de": [
+        "Führerschein"
+      ],
+      "uk": [
+        "обміняти права",
+        "водійське посвідчення",
+        "карнет",
+        "пермісо"
+      ],
+      "ru": [
+        "обменять права",
+        "водительское удостоверение",
+        "карнет",
+        "пермисо"
+      ]
+    },
+    "servicios/nie-tie": {
+      "es": [
+        "cita para huellas",
+        "tarjeta TIE",
+        "solicitud de NIE"
+      ],
+      "en": [
+        "NIE appointment",
+        "get NIE"
+      ],
+      "pt": [
+        "número de estrangeiro"
+      ],
+      "fr": [],
+      "de": [],
+      "uk": [
+        "ніє",
+        "тіє",
+        "номер ніе"
+      ],
+      "ru": [
+        "номер ние",
+        "карта тие"
+      ]
+    },
+    "servicios/empadronamiento": {
+      "es": [
+        "empadronarse",
+        "certificado de padrón"
+      ],
+      "en": [
+        "empadronamiento"
+      ],
+      "pt": [
+        "registo de morada"
+      ],
+      "fr": [
+        "empadronamiento",
+        "inscription mairie"
+      ],
+      "de": [
+        "Empadronamiento"
+      ],
+      "uk": [
+        "прописатися",
+        "западронитися",
+        "емпадронамієнто"
+      ],
+      "ru": [
+        "прописаться",
+        "эмпадронамиенто"
+      ]
+    },
+    "servicios/cap-95": {
+      "es": [
+        "CAP de mercancías",
+        "CAP de viajeros",
+        "curso CAP",
+        "renovar CAP"
+      ],
+      "en": [
+        "cpc course"
+      ],
+      "pt": [
+        "CAM",
+        "curso CAP"
+      ],
+      "fr": [],
+      "de": [
+        "Schlüsselzahl 95",
+        "Modulschulung"
+      ],
+      "uk": [
+        "кап",
+        "курси кап",
+        "95 код"
+      ],
+      "ru": [
+        "кап",
+        "курсы кап",
+        "95 код"
+      ]
+    },
+    "servicios/carnet-c-ce": {
+      "es": [
+        "carné C",
+        "carnet C+E",
+        "carnet de tráiler",
+        "permiso C"
+      ],
+      "en": [
+        "class 1 licence",
+        "C+E licence",
+        "lorry licence"
+      ],
+      "pt": [
+        "carta de camião",
+        "carta C+E"
+      ],
+      "fr": [
+        "permis camion",
+        "permis C+E"
+      ],
+      "de": [
+        "Führerschein C+E",
+        "Lkw-Schein",
+        "Klasse CE"
+      ],
+      "uk": [
+        "права на фуру",
+        "категорія Е",
+        "відкрити категорію",
+        "карнет се"
+      ],
+      "ru": [
+        "права на фуру",
+        "категория Е",
+        "открыть категорию",
+        "права на грузовик"
+      ]
+    }
+  }
+}
