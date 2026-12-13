@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { foldWords, kindWords, matchesKind, shownKinds } from "@/lib/kind-search";
+import { foldWords, kindWords, matchesKind, searchAdsHref, shownKinds } from "@/lib/kind-search";
 import type { CategoryNode } from "@/lib/types";
 
 const node = (name: string, search_words: string[], children: CategoryNode[] = []): CategoryNode =>
@@ -41,4 +41,9 @@ test("nothing typed keeps everything; otherwise only the matching keys", () => {
   assert.equal(shownKinds(index, "  "), null);
   assert.deepEqual([...(shownKinds(index, "бенз") ?? [])], ["cisterna"]);
   assert.equal(shownKinds(index, "xyz")?.size, 0);
+});
+
+test("the ads search keeps the list's filters as they were, spaces and plus signs too, in the list's order", () => {
+  const current: [string, string][] = [["sort", "old"], ["utm_campaign", "summer sale"], ["tag", "a+b"], ["page", "3"]];
+  assert.equal(searchAdsHref("/ua/posluhy", current, " abogado "), "/ua/posluhy?q=abogado&sort=old&tag=a%2Bb&utm_campaign=summer%20sale");
 });

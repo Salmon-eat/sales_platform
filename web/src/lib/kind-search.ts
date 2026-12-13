@@ -5,6 +5,7 @@
  * professions. A slip of one letter is forgiven once four letters are typed.
  */
 import { foldText } from "@/lib/option-search";
+import { href, type Pairs, setParam } from "@/lib/search-url";
 import type { CategoryNode } from "@/lib/types";
 
 /** key of a tile or a catalogue line -> its words, folded and each once */
@@ -76,4 +77,10 @@ export function matchesKind(words: string[], query: string): boolean {
 export function shownKinds(index: KindIndex, query: string): Set<string> | null {
   if (!foldText(query)) return null;
   return new Set(Object.keys(index).filter((key) => matchesKind(index[key], query)));
+}
+
+/** Nothing among the kinds: the same words as a search of the ads on this list, its other filters kept.
+ * The pairs come decoded (URLSearchParams.entries), so a space or a "+" in them stays what it was. */
+export function searchAdsHref(path: string, current: Iterable<[string, string]>, query: string): string {
+  return href(path, setParam([...current] as Pairs, "q", query.trim()));
 }

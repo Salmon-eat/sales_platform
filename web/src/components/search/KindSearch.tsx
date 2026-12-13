@@ -6,8 +6,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useRef, useState } from "react";
 
-import { type KindIndex, shownKinds } from "@/lib/kind-search";
-import { href, parsePairs, setParam } from "@/lib/search-url";
+import { type KindIndex, searchAdsHref, shownKinds } from "@/lib/kind-search";
 
 /** the keys the typed words keep; null while nothing is typed */
 const Shown = createContext<Set<string> | null>(null);
@@ -23,8 +22,7 @@ export function KindSearch({ index, children }: { index: KindIndex; children: Re
   const shown = useMemo(() => shownKinds(index, query), [index, query]);
   const pathname = usePathname();
   const params = useSearchParams();
-  // the list's own query with the words added, in the order the list keeps its query (no redirect)
-  const searchAll = () => href(pathname, setParam(parsePairs(params.toString()), "q", query.trim()));
+  const searchAll = () => searchAdsHref(pathname, params.entries(), query);
 
   return (
     <Shown.Provider value={shown}>
