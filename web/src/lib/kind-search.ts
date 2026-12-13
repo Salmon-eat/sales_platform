@@ -61,9 +61,7 @@ function oneSlip(a: string, b: string): boolean {
 function startsWord(typed: string, word: string): boolean {
   if (word.startsWith(typed)) return true;
   if (typed.length < FORGIVE_FROM) return false;
-  return [-1, 0, 1].some((d) =>
-    oneSlip(typed, word.slice(0, typed.length + d)),
-  );
+  return [-1, 0, 1].some((d) => oneSlip(typed, word.slice(0, typed.length + d)));
 }
 
 /** Every typed word starts a word of the kind's phrases: "водій реф" finds "водій рефрижератора". */
@@ -75,12 +73,7 @@ export function matchesKind(words: string[], query: string): boolean {
 }
 
 /** The keys the query keeps; null when nothing is typed (everything shows). */
-export function shownKinds(
-  index: KindIndex,
-  query: string,
-): Set<string> | null {
+export function shownKinds(index: KindIndex, query: string): Set<string> | null {
   if (!foldText(query)) return null;
-  return new Set(
-    Object.keys(index).filter((key) => matchesKind(index[key], query)),
-  );
+  return new Set(Object.keys(index).filter((key) => matchesKind(index[key], query)));
 }

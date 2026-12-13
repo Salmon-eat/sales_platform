@@ -183,17 +183,16 @@ export function buildKindTiles({ ui, categories, level, data, pairs, state, link
         }))
       : null;
 
-  // a kind answers for itself and the kinds inside it; a filter or a short card, for its words on the page
+  // Only what the page shows is searched (a kind kept out of the row is not), or a match nobody can see
+  // would hide the "nothing found" offer. A kind answers for itself and the kinds inside it; a filter or a
+  // short card for its words on the page too.
+  const quickKind = new Map<string, string>((quickTiles ?? []).flatMap((q) => (q.type === "kind" ? [[q.key, q.kind] as const] : [])));
   const searchIndex: KindIndex = {};
-  for (const tile of [...kinds, ...filters]) searchIndex[tile.key] = foldWords([tile.label]);
-  for (const kind of [...kindsByKey.values()]) {
-    const key = categoryKey(kind.node);
-    searchIndex[key] = foldWords([...(searchIndex[key] ?? []), ...kindWords(kind.node)]);
+  for (const tile of [...kinds, ...filters]) {
+    const kind = kindsByKey.get(quickKind.get(tile.key) ?? tile.key);
+    searchIndex[tile.key] = foldWords([tile.label, ...(kind ? kindWords(kind.node) : [])]);
   }
-  for (const q of quickTiles ?? []) {
-    const kind = q.type === "kind" ? kindsByKey.get(q.kind) : undefined;
-    if (kind) searchIndex[q.key] = foldWords([...searchIndex[q.key], ...kindWords(kind.node)]);
-  }
+  for (const kind of (groups ?? []).flatMap((g) => g.kinds)) searchIndex[categoryKey(kind.node)] ??= foldWords(kindWords(kind.node));
 
   return {
     searchIndex,

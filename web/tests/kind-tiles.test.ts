@@ -290,3 +290,20 @@ test("a kind whose own kinds are ticked only holds them: rooms with single and s
   assert.equal(tile("rooms").on, false);
   assert.equal(tile("flats").href, "/es/sec-loc?kinds=flats,shared,single");
 });
+
+test("the quick filter searches what the page shows: a kind kept out of the row is not in it", () => {
+  const cooks = kind("a", { search_words: ["Alfa", "альфа"], children: [kind("a1", { search_words: ["Кухар"] })] });
+  const model = build({ ui: { kindTiles: [], notInRow: ["b"] }, categories: [cooks, kind("b", { search_words: ["Beta"] })] });
+  // a match only the hidden kind had would leave nothing on screen and no "nothing found" offer
+  assert.deepEqual(Object.keys(model!.searchIndex), ["a"]);
+  // a sector answers for the kinds inside it, words folded
+  assert.ok(model!.searchIndex.a.includes("кухар"));
+});
+
+test("a short card is searched by its own words and its kind's; the catalogue lines by theirs", () => {
+  const model = build({ ui: estate, categories: [rooms], data: response({ facets: [facet("a.new_build", [["1", 7]])] }) });
+  const index = model!.searchIndex;
+  assert.deepEqual(Object.keys(index).sort(), ["a.new_build:1", "casas", "habitaciones", "individual"]);
+  assert.deepEqual(index.casas, ["quick:casas", "individual"]);
+  assert.deepEqual(index["a.new_build:1"], ["quick:obranueva"]);
+});
