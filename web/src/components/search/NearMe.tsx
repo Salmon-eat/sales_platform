@@ -5,21 +5,20 @@ import { useTranslations } from "next-intl";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { AdRow } from "@/components/home/AdRow";
+import { adPrice } from "@/components/home/card-basics";
 import { ListingCard } from "@/components/home/ListingCard";
 import { LazyMap } from "@/components/map/LazyMap";
 import { inSpain, type MapPoint, SPAIN_CENTRE } from "@/components/map/map-types";
 import type { Locale } from "@/i18n/routing";
 import { LIST_ITEMS_MARK } from "@/lib/navigation-pending";
-import { listenForNearMe } from "@/lib/near-me";
+import { allowedRadius, listenForNearMe, NEAR_RADII_M, typedRadius } from "@/lib/near-me";
 import { prefixed } from "@/lib/routes";
 import type { Pairs } from "@/lib/search-url";
 import type { SearchResponse } from "@/lib/types";
 
 type Card = SearchResponse["items"][number];
 
-/** the radii the API accepts (NearbyIn.radius_m) */
-export const NEAR_RADII_M = [300, 600, 1000, 2000, 5000] as const;
-type Radius = (typeof NEAR_RADII_M)[number];
+type Radius = number;
 const PER_PAGE = 50;
 // a town's radius and the sort mean nothing around one's own spot; the place is the spot itself
 const NOT_SENT = new Set(["radius", "sort", "page", "location"]);
@@ -50,7 +49,7 @@ type Kept = { page: string; spot: MapPoint; radius: Radius };
 function readKept(page: string): Kept | null {
   try {
     const kept = JSON.parse(sessionStorage.getItem(KEEP_KEY) ?? "null") as Kept | null;
-    return kept?.page === page && inSpain(kept.spot) && NEAR_RADII_M.includes(kept.radius) ? kept : null;
+    return kept?.page === page && inSpain(kept.spot) && allowedRadius(kept.radius) ? kept : null;
   } catch {
     return null;
   }
@@ -75,11 +74,14 @@ type Status = "idle" | "locating" | "denied" | "failed" | "loading" | "ready" | 
  */
 export function NearMe({ locale, sectionKey, category, categoryKey, pairs, jobs, listClass, enabled, children }: Props) {
   const t = useTranslations("search.near");
+  const tListing = useTranslations("listing");
   const [active, setActive] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
   const [spot, setSpot] = useState<MapPoint | null>(null);
   const [accuracy, setAccuracy] = useState<number | null>(null);
   const [radius, setRadius] = useState<Radius>(600);
+  // the distance the visitor types, as typed until it is taken
+  const [own, setOwn] = useState("");
   const [found, setFound] = useState<SearchResponse | null>(null);
   const [picking, setPicking] = useState(false);
   const [outside, setOutside] = useState(false);
@@ -191,19 +193,39 @@ export function NearMe({ locale, sectionKey, category, categoryKey, pairs, jobs,
     () =>
       (found?.pins ?? []).map((pin) => {
         const item = byId.get(pin.id);
-        return { id: pin.id, at: pin, label: item?.title, href: item ? prefixed(locale, item.path) : undefined };
+        const price = item && adPrice(item, locale, tListing);
+        return {
+          id: pin.id,
+          at: pin,
+          label: item?.title,
+          detail: price ? `${price.money}${price.per ?? ""}` : undefined,
+          href: item ? prefixed(locale, item.path) : undefined,
+          open: t("open"),
+        };
       }),
-    [found, byId, locale],
+    [found, byId, locale, tListing, t],
   );
   const circle = useMemo(() => (spot ? { at: spot, radiusM: radius } : undefined), [spot, radius]);
 
   if (!enabled || !active) return <>{children}</>;
 
+  // "7,5 km" in Spanish, "7.5 km" in English: the language's own decimal mark
+  const kmText = (m: number) => t("km", { km: (m / 1000).toLocaleString(locale, { maximumFractionDigits: 1 }) });
+  const radiusText = (r: Radius) => (r < 1000 ? t("metres", { m: r }) : kmText(r));
   const distance = (item: Card) => {
     const m = item.distance_km != null ? Math.round(item.distance_km * 1000) : null;
     if (m == null) return undefined;
-    return m < 1000 ? t("metres", { m: Math.max(50, Math.round(m / 50) * 50) }) : t("km", { km: (m / 1000).toFixed(1) });
+    return m < 1000 ? t("metres", { m: Math.max(50, Math.round(m / 50) * 50) }) : kmText(m);
   };
+  const custom = !(NEAR_RADII_M as readonly number[]).includes(radius);
+  const takeOwn = () => {
+    const typed = typedRadius(own);
+    if (typed === null) return;
+    setRadius(typed);
+    setOwn((typed / 1000).toLocaleString(locale, { maximumFractionDigits: 1, useGrouping: false }));
+  };
+
+
   const CardView = jobs ? ListingCard : AdRow;
   const problem = status === "denied" || status === "failed" || status === "error";
 
@@ -218,11 +240,33 @@ export function NearMe({ locale, sectionKey, category, categoryKey, pairs, jobs,
               type="button"
               aria-pressed={r === radius}
               className={r === radius ? "chip chip--on" : "chip"}
-              onClick={() => setRadius(r)}
+              onClick={() => {
+                setRadius(r);
+                setOwn("");
+              }}
             >
-              {r < 1000 ? t("metres", { m: r }) : t("km", { km: r / 1000 })}
+              {radiusText(r)}
             </button>
           ))}
+          <form
+            className={custom ? "chip chip--on near-me__own" : "chip near-me__own"}
+            onSubmit={(e) => {
+              e.preventDefault();
+              takeOwn();
+            }}
+          >
+            <input
+              type="text"
+              inputMode="decimal"
+              value={own}
+              onChange={(e) => setOwn(e.target.value)}
+              onBlur={takeOwn}
+              placeholder={t("own")}
+              aria-label={t("ownLabel")}
+              size={4}
+            />
+            <span aria-hidden>{t("kmUnit")}</span>
+          </form>
         </div>
         <button type="button" className="btn btn--outline btn--sm" onClick={leave}>
           <X size={16} aria-hidden />
@@ -272,7 +316,7 @@ export function NearMe({ locale, sectionKey, category, categoryKey, pairs, jobs,
       {status === "loading" && <p className="muted">{t("loading")}</p>}
       {status === "ready" && found && (
         <>
-          <p className="search-count">{t("found", { count: found.total, radius: radius < 1000 ? t("metres", { m: radius }) : t("km", { km: radius / 1000 }) })}</p>
+          <p className="search-count">{t("found", { count: found.total, radius: radiusText(radius) })}</p>
           {found.total === 0 ? (
             <p className="muted">{t("empty")}</p>
           ) : (

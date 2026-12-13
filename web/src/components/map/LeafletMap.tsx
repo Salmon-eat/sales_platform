@@ -5,7 +5,7 @@ import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { useEffect, useRef } from "react";
 
-import { MAP_ATTRIBUTION, MAP_TILES, type MapMarker, type MapPoint, type MapProps } from "./map-types";
+import { MAP_ATTRIBUTION, MAP_PREFIX, MAP_TILES, type MapMarker, type MapPoint, type MapProps } from "./map-types";
 
 // a CSS pin instead of Leaflet's image icons: the bundler does not ship those, and one look everywhere
 const pin = (active: boolean) =>
@@ -16,6 +16,24 @@ const pin = (active: boolean) =>
   });
 
 const latLng = (p: MapPoint): L.LatLngExpression => [p.lat, p.lon];
+
+/** A pin's card: the ad's name, its salary or price, and a link to it. Built from DOM nodes, so the
+ * words of an ad never run as HTML. */
+function pinCard(m: MapMarker & { href: string; open: string }): HTMLElement {
+  const card = document.createElement("div");
+  card.className = "map-card";
+  const add = (tag: string, className: string, text: string) => {
+    const node = document.createElement(tag);
+    node.className = className;
+    node.textContent = text;
+    card.append(node);
+    return node;
+  };
+  if (m.label) add("strong", "map-card__title", m.label);
+  if (m.detail) add("span", "map-card__detail", m.detail);
+  (add("a", "map-card__open", m.open) as HTMLAnchorElement).href = m.href;
+  return card;
+}
 
 /**
  * The one map of the site (posting form, "near me"). Loaded only when opened (LazyMap), so the
@@ -33,6 +51,7 @@ export function LeafletMap({ center, zoom = 14, markers = NO_MARKERS, circle, on
   useEffect(() => {
     if (!box.current) return;
     const created = L.map(box.current, { scrollWheelZoom: false }).setView(latLng(center), zoom);
+    created.attributionControl.setPrefix(MAP_PREFIX);
     L.tileLayer(MAP_TILES, { attribution: MAP_ATTRIBUTION, maxZoom: 19 }).addTo(created);
     created.on("click", (e: L.LeafletMouseEvent) => pickRef.current?.({ lat: e.latlng.lat, lon: e.latlng.lng }));
     layer.current = L.layerGroup().addTo(created);
@@ -63,7 +82,8 @@ export function LeafletMap({ center, zoom = 14, markers = NO_MARKERS, circle, on
         title: m.label,
         keyboard: Boolean(m.href),
       });
-      if (m.href) marker.on("click", () => window.location.assign(m.href as string));
+      if (m.href && m.open) marker.bindPopup(pinCard({ ...m, href: m.href, open: m.open }), { closeButton: true, maxWidth: 240 });
+      else if (m.href) marker.on("click", () => window.location.assign(m.href as string));
       marker.addTo(group);
     }
   }, [markers, circle]);

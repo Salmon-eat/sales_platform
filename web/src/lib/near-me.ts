@@ -27,3 +27,17 @@ export function askNearMe(): void {
   for (const step of watchers) step();
   for (const start of listeners) start();
 }
+
+/** the radii offered at a tap; any other the visitor types in km, within what the API takes (NearbyIn) */
+export const NEAR_RADII_M = [300, 600, 1000, 2000, 5000] as const;
+const NEAR_MIN_M = 100;
+const NEAR_MAX_M = 50_000; // must match NEAR_MAX_M in api/app/schemas/search.py
+
+export const allowedRadius = (r: unknown): r is number => typeof r === "number" && r >= NEAR_MIN_M && r <= NEAR_MAX_M;
+
+/** "7.5" or "7,5" km as metres, held within the radii the API takes; null for anything that is no distance */
+export function typedRadius(text: string): number | null {
+  const km = Number(text.trim().replace(",", "."));
+  if (!text.trim() || !Number.isFinite(km) || km <= 0) return null;
+  return Math.min(NEAR_MAX_M, Math.max(NEAR_MIN_M, Math.round(km * 1000)));
+}

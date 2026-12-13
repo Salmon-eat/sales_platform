@@ -22,11 +22,15 @@ export function useCardBasics(listing: ListingCard, locale: Locale) {
 
 /** What an ad costs, as the cards show it: the price (or a job's salary), "free", "negotiable"; and
  * "/month" when it is paid by the period; for a sale with an area, also "€2 400/m²". */
-export function useAdPrice(
-  listing: ListingCard,
-  locale: Locale,
-): { money: string; per: string | null; perMetre: string | null } {
-  const t = useTranslations("listing");
+export function useAdPrice(listing: ListingCard, locale: Locale): AdPrice {
+  return adPrice(listing, locale, useTranslations("listing"));
+}
+
+type AdPrice = { money: string; per: string | null; perMetre: string | null };
+type ListingWords = ReturnType<typeof useTranslations<"listing">>;
+
+/** The same, for many ads at once (the pins of a map): the words come from the caller. */
+export function adPrice(listing: ListingCard, locale: Locale, t: ListingWords): AdPrice {
   const salary = formatSalaryRange(listing.salary_min, listing.salary_max, locale);
   const price = listing.price !== null && listing.price !== undefined ? formatEuro(listing.price, locale) : null;
   const period = listing.price_period ?? listing.salary_period ?? null;

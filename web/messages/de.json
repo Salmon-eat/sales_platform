@@ -469,7 +469,11 @@
       "km": "{km} km",
       "here": "Von der Kartenmitte aus suchen",
       "outside": "Die Suche funktioniert nur in Spanien: Setzen Sie einen Punkt in Spanien.",
-      "menuHint": "In Ihrer Nähe, ab wenigen hundert Metern"
+      "menuHint": "In Ihrer Nähe, ab wenigen hundert Metern",
+      "own": "eigene Entfernung",
+      "ownLabel": "Eigene Entfernung in km",
+      "kmUnit": "km",
+      "open": "Anzeige ansehen"
     },
     "placeGroups": {
       "provinces": "Provinzen",

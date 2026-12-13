@@ -26,6 +26,29 @@
   background: #1d4ed8;
 }
 
+/* a pin's card: the ad's name, its salary or price, a link to it */
+.map-card {
+  display: grid;
+  gap: 4px;
+  min-width: 160px;
+  font: inherit;
+}
+
+.map-card__title {
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.map-card__detail {
+  color: var(--accent-text, var(--accent));
+  font-weight: 700;
+}
+
+.map-card__open {
+  justify-self: start;
+  font-weight: 600;
+}
+
 .map-circle {
   stroke: var(--accent);
   fill: var(--accent);
@@ -170,6 +193,33 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
+}
+
+/* a distance of one's own, typed in km, among the offered radii */
+.near-me__own {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.near-me__own input {
+  width: 6ch;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  outline: none;
+}
+
+.near-me__own input::placeholder {
+  color: inherit;
+  opacity: 0.7;
+}
+
+.near-me__own:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
 }
 
 .near-me__problem {

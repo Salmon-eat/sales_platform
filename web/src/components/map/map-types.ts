@@ -4,7 +4,11 @@ export type MapMarker = {
   id: string | number;
   at: MapPoint;
   label?: string;
+  /** a line under the name in the pin's card: the salary, the price */
+  detail?: string;
   href?: string;
+  /** the words of the card's link to the ad; a pin with a link opens a card on a tap */
+  open?: string;
   active?: boolean;
 };
 
@@ -29,6 +33,10 @@ export const MAP_TILES = process.env.NEXT_PUBLIC_MAP_TILES || "https://tile.open
 export const MAP_ATTRIBUTION =
   process.env.NEXT_PUBLIC_MAP_ATTRIBUTION ||
   '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+
+/** Leaflet's own credit, without the flag it puts before it by default: a board for everyone in Spain
+ * shows no country's flag on its maps */
+export const MAP_PREFIX = '<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>';
 
 /** what the API takes as a point (PointIn): mainland Spain, the Balearic and the Canary Islands */
 export const inSpain = (p: MapPoint) => p.lat >= 27 && p.lat <= 44 && p.lon >= -19 && p.lon <= 5;

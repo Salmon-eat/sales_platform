@@ -1,5 +1,3 @@
-from typing import Literal
-
 from pydantic import BaseModel, Field
 
 from app.schemas.common import Lang
@@ -97,12 +95,17 @@ class MapPin(BaseModel):
     lon: float
 
 
+NEAR_MIN_M = 100
+NEAR_MAX_M = 50_000  # must match NEAR_MAX_M in web/src/lib/near-me.ts
+
+
 class NearbyIn(BaseModel):
     """ "Near me": the visitor's spot travels in the body, never in a link, a log line or a cache key."""
 
     lat: float = Field(ge=27, le=44, description="Spain incl. the Canary Islands")
     lon: float = Field(ge=-19, le=5)
-    radius_m: Literal[300, 600, 1000, 2000, 5000] = 600
+    # the offered radii or one the visitor types in km; the cap keeps the search and its map local
+    radius_m: int = Field(600, ge=NEAR_MIN_M, le=NEAR_MAX_M)
     lang: Lang = "es"
     section: str | None = Field(None, max_length=50)
     category: str | None = Field(None, max_length=120)

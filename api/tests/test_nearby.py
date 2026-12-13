@@ -69,6 +69,11 @@ async def test_the_answer_carries_the_pins_and_is_never_cached(
     assert card["distance_km"] == 0.2
 
 
+async def test_a_radius_typed_in_km_is_taken(api: httpx.AsyncClient) -> None:
+    body = {"lat": HERE[0], "lon": HERE[1], "radius_m": 7_500}
+    assert (await api.post("/v1/listings/nearby", json=body)).status_code == 200
+
+
 async def test_a_bigger_radius_reaches_further(api: httpx.AsyncClient, db: AsyncSession, make: Make) -> None:
     far = await ad(make, north(1500))
     await db.flush()
@@ -78,7 +83,8 @@ async def test_a_bigger_radius_reaches_further(api: httpx.AsyncClient, db: Async
 
 async def test_odd_input_is_refused(api: httpx.AsyncClient) -> None:
     for body in (
-        {"lat": HERE[0], "lon": HERE[1], "radius_m": 650},  # not one of the offered radii
+        {"lat": HERE[0], "lon": HERE[1], "radius_m": 50},  # closer than any ad's point is told
+        {"lat": HERE[0], "lon": HERE[1], "radius_m": 60_000},  # beyond "near"
         {"lat": 48.85, "lon": 2.35},  # Paris: outside Spain
         {"lat": "abc", "lon": HERE[1]},
     ):
