@@ -41,14 +41,13 @@ function place(listing: ListingDetail, spainWide: string): string {
   return listing.location_scope === "spain_wide" ? spainWide : (listing.location?.name ?? "");
 }
 
-/** "€1 800–2 200 gross", "€16/h net": a monthly salary needs no suffix on the job page. */
+/** "€1 800–2 200/month gross", "€120/trip net": the period and gross/net are always said. */
 function salaryText(listing: ListingDetail, locale: Locale, t: (k: SalaryWord) => string) {
   const amount = listing.salary_min ?? listing.salary_max;
   if (amount === null) return null;
   const range = listing.salary_max && listing.salary_min && listing.salary_max !== listing.salary_min;
   const value = range ? `${formatEuro(listing.salary_min!, locale)}–${formatEuro(listing.salary_max!, locale).slice(1)}` : formatEuro(amount, locale);
-  const period = listing.salary_period ?? "month";
-  const suffix = period === "month" ? "" : t(PER_KEY[period]);
+  const suffix = t(PER_KEY[listing.salary_period ?? "month"]);
   const basis = listing.salary_basis ? ` ${t(BASIS_KEY[listing.salary_basis])}` : "";
   return `${value}${suffix}${basis}`;
 }

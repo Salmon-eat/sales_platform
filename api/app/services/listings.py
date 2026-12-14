@@ -199,6 +199,9 @@ PUBLISH_LANG = "es"  # admin spec §6: a draft can be saved any time, published 
 async def perform_action(session: AsyncSession, listing: Listing, action: str, days: int) -> Listing:
     if action == "publish" and not any(t.lang == PUBLISH_LANG for t in listing.translations):
         raise HTTPException(status.HTTP_409_CONFLICT, "publish_needs_es")
+    # an older draft may have a salary saved before gross/net was asked: it is stated before going out
+    if action == "publish" and listing.salary_period is not None and listing.salary_basis is None:
+        raise HTTPException(status.HTTP_409_CONFLICT, "salary_basis_required")
     try:
         change = apply_action(
             action,

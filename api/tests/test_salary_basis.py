@@ -2,10 +2,12 @@
 paid per trip; a per-trip pay is never turned into a made-up monthly figure."""
 
 import pytest
+from fastapi import HTTPException
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import Section
+from app.services.listings import perform_action
 from tests.factories import Make
 
 
@@ -33,3 +35,15 @@ async def test_a_card_says_gross_or_net_and_per_trip(api, db: AsyncSession, make
 async def test_gross_or_net_needs_a_salary(db: AsyncSession, make: Make) -> None:
     with pytest.raises(IntegrityError, match="ck_listings_salary_basis_pair"):
         await make.listing(None, salary_basis="gross")
+
+
+async def test_an_old_draft_states_gross_or_net_before_publishing(db: AsyncSession, make: Make) -> None:
+    draft = await make.listing(None, status="draft", salary_min=1500, salary_period="month")
+    await db.refresh(draft, ["translations"])
+    with pytest.raises(HTTPException) as refused:
+        await perform_action(db, draft, "publish", 30)
+    assert refused.value.detail == "salary_basis_required"
+
+    draft.salary_basis = "gross"
+    published = await perform_action(db, draft, "publish", 30)
+    assert published.published_at is not None

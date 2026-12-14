@@ -14,6 +14,7 @@ Revises: 0066
 Create Date: 2026-12-14
 """
 
+import json
 from collections.abc import Sequence
 
 import sqlalchemy as sa
@@ -23,6 +24,28 @@ revision: str = "0067"
 down_revision: str | None = "0066"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
+
+# the characteristic as the seed of 0066 defined it on the jobs' transport sector, so a rollback puts it
+# back with its values (an ad holding a key no definition knows could not be saved)
+OLD_LABEL = {
+    "es": "El salario indicado es", "en": "The salary shown is", "pt": "O salário indicado é",
+    "fr": "Le salaire indiqué est", "de": "Das angegebene Gehalt ist", "uk": "Вказана зарплата",
+    "ru": "Указанная зарплата",
+}  # fmt: skip
+OLD_OPTIONS = [
+    {"value": "gross", "label": {
+        "es": "Bruto", "en": "Gross", "pt": "Bruto", "fr": "Brut", "de": "Brutto",
+        "uk": "Брутто (до податків)", "ru": "Брутто (до налогов)",
+    }},
+    {"value": "net", "label": {
+        "es": "Neto orientativo", "en": "Approximate net", "pt": "Líquido aproximado", "fr": "Net indicatif",
+        "de": "Ungefähr netto", "uk": "Орієнтовно нетто", "ru": "Ориентировочно нетто",
+    }},
+]  # fmt: skip
+TRANSPORT = """
+    SELECT c.id FROM categories c JOIN sections s ON s.id = c.section_id
+    WHERE s.key = 'empleo' AND c.parent_id IS NULL AND c.slug->>'es' = 'transporte'
+"""
 
 
 def upgrade() -> None:
@@ -72,8 +95,17 @@ def downgrade() -> None:
         WHERE salary_period = 'trip'
         """
     )
-    # the jobs' transport sector and its kinds get their characteristic value back: the seed of that
-    # revision defines "salary_basis" there and nowhere else
+    # the jobs' transport sector and its kinds get their characteristic back, definition and values
+    op.execute(
+        sa.text(
+            f"""
+            INSERT INTO attribute_definitions (category_id, key, type, label, options, facet_order)
+            SELECT id, 'salary_basis', 'enum', CAST(:label AS jsonb), CAST(:options AS jsonb), 40
+            FROM ({TRANSPORT}) t
+            ON CONFLICT (category_id, key) DO NOTHING
+            """
+        ).bindparams(label=json.dumps(OLD_LABEL), options=json.dumps(OLD_OPTIONS))
+    )
     op.execute(
         """
         UPDATE listings l SET attributes = l.attributes || jsonb_build_object('salary_basis', l.salary_basis)
