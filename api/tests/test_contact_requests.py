@@ -224,3 +224,93 @@ def test_the_most_exact_category_decides_the_request() -> None:
     assert request_kind(section, [car, parts]) is None
     assert request_kind(section, [quote_here, parts]) is None
     assert request_kind(Section(key="x", request_kind=None), [quote_here]) == "quote"
+
+
+# ---------------------------------------------------------------------------- an agency's own ad
+
+
+def agency_form(**fields: object) -> dict[str, object]:
+    return {
+        "kind": "quote",
+        "description": "Renovate a kitchen",
+        "location": "Sevilla",
+        "name": "Lucía",
+        "phone": "612 345 678",
+        "lang": "es",
+        "consent": True,
+        **fields,
+    }
+
+
+async def an_agency_ad(db, make, kind: str):
+    category = await make.category()
+    (await db.get(Section, category.section_id)).request_kind = kind
+    listing = await make.listing(None, source="agency")
+    await db.commit()
+    return listing
+
+
+async def test_an_agency_ad_sends_the_request_to_the_managers(api, db, make, login):
+    from app.models import UserRole
+
+    listing = await an_agency_ad(db, make, "quote")
+    # signed-in or not, an agency ad has no author to chat with
+    direct = await api.post(
+        f"/v1/my/listings/{listing.id}/requests",
+        json={"kind": "quote", "description": "x", "location": "y"},
+        headers=await login.headers(await login.user()),
+    )
+    assert direct.status_code == 409
+
+    sent = await api.post(
+        f"/v1/listings/{listing.id}/agency-requests", json=agency_form(photos=[{"data": a_photo()}])
+    )
+    assert sent.status_code == 201, sent.text
+    application_id = sent.json()["application_id"]
+
+    staff = await login.headers(await login.user(UserRole.MANAGER))
+    quotes = (await api.get("/v1/admin/applications?kind=quote", headers=staff)).json()["items"]
+    assert [a["id"] for a in quotes] == [application_id]
+    assert quotes[0]["kind"] == "quote"
+    assert (await api.get("/v1/admin/applications?kind=viewing", headers=staff)).json()["items"] == []
+
+    card = (await api.get(f"/v1/admin/applications/{application_id}", headers=staff)).json()
+    assert card["phone"] == "+34612345678"
+    assert card["request"]["description"] == "Renovate a kitchen"
+    [photo] = card["request"]["photos"]
+    photo_path = f"request/photos/{photo['id']}"
+    got = await api.get(f"/v1/admin/applications/{application_id}/{photo_path}", headers=staff)
+    assert got.status_code == 200 and "no-store" in got.headers["cache-control"]
+    other = await api.get(f"/v1/admin/applications/{application_id + 1}/{photo_path}", headers=staff)
+    assert other.status_code == 404
+
+
+async def test_a_private_ad_takes_no_request_through_the_managers(api, db, make, login):
+    _, listing = await an_ad(db, make, login, "quote")
+    sent = await api.post(f"/v1/listings/{listing.id}/agency-requests", json=agency_form())
+    assert sent.status_code == 409 and sent.json()["detail"] == "request_not_offered"
+
+
+async def test_a_bot_filling_the_trap_gets_nothing_stored(api, db, make):
+    listing = await an_agency_ad(db, make, "quote")
+    sent = await api.post(f"/v1/listings/{listing.id}/agency-requests", json=agency_form(website="x"))
+    assert sent.status_code == 201 and sent.json()["application_id"] == 0
+    assert await db.scalar(select(ContactRequest.id)) is None
+
+
+async def test_erasing_the_person_removes_what_they_asked(db, make, api):
+    from app.models import Application, ContactRequestPhoto
+    from app.services.gdpr import anonymize, export_person
+
+    listing = await an_agency_ad(db, make, "quote")
+    sent = await api.post(
+        f"/v1/listings/{listing.id}/agency-requests", json=agency_form(photos=[{"data": a_photo()}])
+    )
+    application = await db.get(Application, sent.json()["application_id"])
+    exported = await export_person(db, application)
+    assert exported["applications"][0]["request"]["photos"] == 1
+
+    await anonymize(db, [application])
+    assert await db.scalar(select(ContactRequest.id)) is None
+    assert await db.scalar(select(ContactRequestPhoto.id)) is None
+    assert (await db.get(Application, application.id)).kind == "quote"

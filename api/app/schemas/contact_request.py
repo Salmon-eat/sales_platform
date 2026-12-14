@@ -7,10 +7,9 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 
 from app.models.chat import MAX_MESSAGE
 from app.models.contact_request import MAX_DESCRIPTION, MAX_LOCATION, MAX_REQUEST_PHOTOS
-from app.schemas.application import normalize_phone
-from app.schemas.common import Lang, base64_file
-from app.schemas.pages import RequestKind
+from app.schemas.common import Lang, base64_file, normalize_phone
 
+RequestKind = Literal["viewing", "quote"]
 RequestStatus = Literal["proposed", "countered", "confirmed", "submitted", "answered", "declined"]
 RequestStep = Literal["confirm", "counter", "decline", "answer"]
 
@@ -119,17 +118,22 @@ class RequestPhotoOut(BaseModel):
     height: int
 
 
-class RequestOut(BaseModel):
-    """A request as one side of the chat sees it, with the steps this person may take now."""
+class ManagersRequestOut(BaseModel):
+    """What was asked: the managers see it on the application card; the chat adds status and steps."""
 
     id: int
     kind: RequestKind
-    status: RequestStatus
-    version: int
     proposed_at: datetime | None
     description: str | None
     location: str | None
     photos: list[RequestPhotoOut] = Field(default_factory=list)
+
+
+class RequestOut(ManagersRequestOut):
+    """A request as one side of the chat sees it, with the steps this person may take now."""
+
+    status: RequestStatus
+    version: int
     actions: list[RequestStep] = Field(default_factory=list, description="what I may do now")
 
 

@@ -3,8 +3,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, EmailStr, Field, field_validator, model_validator
 
-from app.schemas.application import normalize_phone
-from app.schemas.common import Lang
+from app.schemas.common import Lang, normalize_phone
 
 ListingStatus = Literal["draft", "pending", "active", "paused", "expired", "closed", "rejected"]
 SalaryPeriod = Literal["hour", "day", "week", "month"]

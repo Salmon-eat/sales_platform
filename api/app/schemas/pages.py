@@ -3,8 +3,9 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, EmailStr, Field, field_validator, model_validator
 
-from app.schemas.application import Messenger, normalize_phone
-from app.schemas.common import Lang
+from app.schemas.application import Messenger
+from app.schemas.common import Lang, normalize_phone
+from app.schemas.contact_request import RequestKind
 from app.schemas.listing import Contract, ListingCard, LocationBrief, SalaryPeriod
 
 
@@ -82,7 +83,6 @@ class SellerBrief(BaseModel):
 # what the listing page offers (app.services.listing_contact decides)
 Action = Literal["apply", "contact"]
 Way = Literal["phone", "whatsapp", "email", "chat", "agency"]
-RequestKind = Literal["viewing", "quote"]
 
 
 class RequestAction(BaseModel):

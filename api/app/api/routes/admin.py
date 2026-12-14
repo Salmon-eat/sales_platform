@@ -27,6 +27,7 @@ from app.schemas.application import (
     AdminApplicationUpdate,
     AdminChatMessage,
     ApplicationFileOut,
+    ApplicationKind,
     ApplicationNoteOut,
     ApplicationStatus,
     AppliedListing,
@@ -35,7 +36,7 @@ from app.schemas.application import (
 from app.schemas.common import Page
 from app.schemas.location import AdminLocation
 from app.schemas.taxonomy import AdminSection
-from app.services import questions
+from app.services import contact_requests, questions
 from app.services.applications import chat_messages
 from app.services.dashboard import STALE_AFTER
 from app.services.gdpr import anonymize, export_person, person_applications
@@ -141,12 +142,15 @@ async def applications(
     lang: AdminLang,
     status_: Annotated[ApplicationStatus | None, Query(alias="status")] = None,
     stale: Annotated[bool, Query(description="new/in progress without changes for 48 h")] = False,
+    kind: Annotated[ApplicationKind | None, Query(description="viewing, quote or plain")] = None,
     page: Annotated[int, Query(ge=1)] = 1,
     per_page: Annotated[int, Query(ge=1, le=MAX_LIMIT)] = 50,
 ) -> Page[AdminApplication]:
     conds = []
     if status_:
         conds.append(Application.status == status_)
+    if kind:
+        conds.append(Application.kind == kind)
     if stale:
         conds += [
             Application.status.in_(OPEN_STATUSES),
@@ -217,6 +221,7 @@ async def application_detail(
         consent_version=application.consent_version,
         anonymized_at=application.anonymized_at,
         person_applications=len(history) + 1,
+        request=await contact_requests.request_of_application(session, application_id),
     )
 
 
@@ -251,6 +256,19 @@ async def download_file(application_id: int, file_id: int, session: SessionDep) 
             "Content-Security-Policy": "default-src 'none'; sandbox",
             "Cache-Control": "no-store",
         },
+    )
+
+
+@router.get(
+    "/applications/{application_id}/request/photos/{photo_id}", dependencies=[Depends(require_staff)]
+)
+async def request_photo(application_id: int, photo_id: int, session: SessionDep) -> Response:
+    """A photo of the work a quote request shows; private, so never cached on the way."""
+    data = await contact_requests.photo_of_application(session, application_id, photo_id)
+    return Response(
+        content=data,
+        media_type="image/jpeg",
+        headers={"Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff"},
     )
 
 
@@ -366,6 +384,7 @@ async def _application_items(
                 stale=a.status in OPEN_STATUSES and a.updated_at < stale_before,
                 unread=unread_count,
                 has_cv=cv_attached,
+                kind=a.kind,
             )
         )
     return items

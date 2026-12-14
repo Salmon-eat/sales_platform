@@ -15,6 +15,7 @@ confirmed, answered and declined are final. Each step raises the version; a step
 from datetime import UTC, datetime, timedelta
 
 from fastapi import HTTPException, status
+from redis.asyncio import Redis
 from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -35,6 +36,7 @@ from app.schemas.contact_request import (
     PHOTO_MAX_BYTES,
     AgencyRequestCreated,
     AgencyRequestIn,
+    ManagersRequestOut,
     RequestActionIn,
     RequestIn,
     RequestOut,
@@ -44,6 +46,7 @@ from app.schemas.contact_request import (
 from app.schemas.pages import RequestAction
 from app.services import chats
 from app.services import photos as photo_files
+from app.services.applications import check_rate_limit
 from app.services.listing_contact import request_action, request_kind
 
 # a proposed viewing is a real appointment: in the future, and not further than a season ahead
@@ -220,9 +223,11 @@ async def act(
 
 
 async def create_for_agency(
-    session: AsyncSession, listing_id: int, data: AgencyRequestIn, ip: str | None
+    session: AsyncSession, redis: Redis, listing_id: int, data: AgencyRequestIn, ip: str | None
 ) -> AgencyRequestCreated:
-    """An agency's own ad: the request becomes an application the managers answer by phone or email."""
+    """An agency's own ad: the request becomes an application the managers answer by phone. It counts
+    against the same hourly limit per address as any application."""
+    await check_rate_limit(redis, ip)
     listing = await _listing_for_request(session, listing_id, data.kind, "agency")
     photos = checked_photos(data)
     if data.kind == "viewing":
@@ -324,6 +329,23 @@ async def photo_of_chat(session: AsyncSession, chat: Conversation, request_id: i
     if data is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "not_found")
     return data
+
+
+async def request_of_application(session: AsyncSession, application_id: int) -> ManagersRequestOut | None:
+    request = await session.scalar(
+        select(ContactRequest).where(ContactRequest.application_id == application_id)
+    )
+    if request is None:
+        return None
+    photos = await photos_by_request(session, [request.id])
+    return ManagersRequestOut(
+        id=request.id,
+        kind=request.kind,  # type: ignore[arg-type]
+        proposed_at=request.proposed_at,
+        description=request.description,
+        location=request.location,
+        photos=photos[request.id],
+    )
 
 
 async def photo_of_application(session: AsyncSession, application_id: int, photo_id: int) -> bytes:

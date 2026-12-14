@@ -3,6 +3,7 @@ import binascii
 from math import ceil
 from typing import Generic, TypeVar
 
+import phonenumbers
 from pydantic import BaseModel, computed_field
 
 from app.models.i18n import LANGS, Lang  # noqa: F401  (re-exported: routes and schemas import them from here)
@@ -34,3 +35,14 @@ class Page(BaseModel, Generic[T]):
     @property
     def pages(self) -> int:
         return ceil(self.total / self.per_page) if self.total else 0
+
+
+def normalize_phone(value: str) -> str:
+    """Any common format -> E.164. Numbers without a country code are treated as Spanish."""
+    try:
+        number = phonenumbers.parse(value, "ES")
+    except phonenumbers.NumberParseException as exc:
+        raise ValueError("invalid phone number") from exc
+    if not phonenumbers.is_valid_number(number):
+        raise ValueError("invalid phone number")
+    return phonenumbers.format_number(number, phonenumbers.PhoneNumberFormat.E164)

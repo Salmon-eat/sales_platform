@@ -5,11 +5,18 @@ language, source, status, dates)."""
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
-from sqlalchemy import delete, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
-from app.models import Application, ApplicationFile, ApplicationMessage, ApplicationNote
+from app.models import (
+    Application,
+    ApplicationFile,
+    ApplicationMessage,
+    ApplicationNote,
+    ContactRequest,
+    ContactRequestPhoto,
+)
 from app.models.application import FINAL_STATUSES
 
 ERASED_NAME = "—"
@@ -29,8 +36,10 @@ async def person_applications(session: AsyncSession, application: Application) -
 
 async def export_person(session: AsyncSession, application: Application) -> dict[str, Any]:
     """Everything we hold about the person (right of access / portability)."""
+    applications = await person_applications(session, application)
+    requests = await _requests_of(session, [a.id for a in applications])
     items = []
-    for a in await person_applications(session, application):
+    for a in applications:
         messages = await session.scalars(
             select(ApplicationMessage)
             .where(ApplicationMessage.application_id == a.id)
@@ -67,9 +76,35 @@ async def export_person(session: AsyncSession, application: Application) -> dict
                 "cv_files": [
                     {"name": f.filename, "size": f.size, "at": f.created_at.isoformat()} for f in files
                 ],
+                "request": requests.get(a.id),
             }
         )
     return {"exported_at": datetime.now(UTC).isoformat(), "applications": items}
+
+
+async def _requests_of(session: AsyncSession, application_ids: list[int]) -> dict[int, dict[str, Any]]:
+    """The viewing or quote each application asked for, in one query; photos are counted, not copied."""
+    if not application_ids:
+        return {}
+    photos = (
+        select(func.count())
+        .select_from(ContactRequestPhoto)
+        .where(ContactRequestPhoto.request_id == ContactRequest.id)
+        .scalar_subquery()
+    )
+    rows = await session.execute(
+        select(ContactRequest, photos).where(ContactRequest.application_id.in_(application_ids))
+    )
+    return {
+        r.application_id: {
+            "kind": r.kind,
+            "proposed_at": r.proposed_at.isoformat() if r.proposed_at else None,
+            "description": r.description,
+            "location": r.location,
+            "photos": count,
+        }
+        for r, count in rows
+    }
 
 
 async def anonymize(session: AsyncSession, applications: list[Application]) -> int:
@@ -89,6 +124,8 @@ async def anonymize(session: AsyncSession, applications: list[Application]) -> i
         await session.execute(delete(ApplicationMessage).where(ApplicationMessage.application_id.in_(ids)))
         await session.execute(delete(ApplicationNote).where(ApplicationNote.application_id.in_(ids)))
         await session.execute(delete(ApplicationFile).where(ApplicationFile.application_id.in_(ids)))  # CVs
+        # what a viewing or quote asked, and its photos (cascade); the application keeps its kind
+        await session.execute(delete(ContactRequest).where(ContactRequest.application_id.in_(ids)))
     await session.commit()
     return len(ids)
 

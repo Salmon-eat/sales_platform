@@ -2,8 +2,7 @@ from datetime import datetime
 
 from pydantic import BaseModel, EmailStr, Field, field_validator
 
-from app.schemas.application import normalize_phone
-from app.schemas.common import Lang
+from app.schemas.common import Lang, normalize_phone
 
 
 class EmailIn(BaseModel):

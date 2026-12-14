@@ -5,11 +5,14 @@ from fastapi import APIRouter, Path, Request, status
 
 from app.api.deps import RedisDep, SessionDep
 from app.schemas.application import ApplicationCreated, ApplicationIn, ChatMessageIn, ChatMessageOut
-from app.services import antibot
+from app.schemas.contact_request import AgencyRequestCreated, AgencyRequestIn
+from app.services import antibot, contact_requests
 from app.services.applications import add_visitor_message, chat_by_token, chat_messages, create_application
 
 router = APIRouter(prefix="/applications", tags=["applications"])
 chat_router = APIRouter(prefix="/chat", tags=["site chat"])
+# a viewing or quote about an agency's own ad, which has no author account to chat with
+agency_request_router = APIRouter(prefix="/listings", tags=["applications"])
 
 Token = Annotated[str, Path(min_length=20, max_length=64, pattern=r"^[A-Za-z0-9_-]+$")]
 
@@ -50,3 +53,18 @@ async def submit_application(
         )
     await antibot.require_human(body.captcha, ip)
     return await create_application(session, redis, body, ip)
+
+
+@agency_request_router.post(
+    "/{listing_id}/agency-requests", response_model=AgencyRequestCreated, status_code=status.HTTP_201_CREATED
+)
+async def request_managers(
+    listing_id: int, body: AgencyRequestIn, request: Request, session: SessionDep, redis: RedisDep
+) -> AgencyRequestCreated:
+    """No sign-in needed: the managers call the person back, so the same bot checks as an application."""
+    ip = request.client.host if request.client else None
+    if antibot.is_honeypot(body.website):
+        antibot.log.info("honeypot: agency request from %s dropped", ip)
+        return AgencyRequestCreated(application_id=0, request_id=0)
+    await antibot.require_human(body.captcha, ip)
+    return await contact_requests.create_for_agency(session, redis, listing_id, body, ip)

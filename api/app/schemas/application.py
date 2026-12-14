@@ -1,25 +1,15 @@
 from datetime import datetime
 from typing import Literal
 
-import phonenumbers
 from pydantic import BaseModel, Field, field_validator, model_validator
 
-from app.schemas.common import Lang, base64_file
+from app.schemas.common import Lang, base64_file, normalize_phone
+from app.schemas.contact_request import ManagersRequestOut
 from app.services.cv import MAX_BYTES as CV_MAX_BYTES
 
 Messenger = Literal["phone", "whatsapp", "viber"]
 ApplicationStatus = Literal["new", "in_progress", "done", "rejected"]
-
-
-def normalize_phone(value: str) -> str:
-    """Any common format -> E.164. Numbers without a country code are treated as Spanish."""
-    try:
-        number = phonenumbers.parse(value, "ES")
-    except phonenumbers.NumberParseException as exc:
-        raise ValueError("invalid phone number") from exc
-    if not phonenumbers.is_valid_number(number):
-        raise ValueError("invalid phone number")
-    return phonenumbers.format_number(number, phonenumbers.PhoneNumberFormat.E164)
+ApplicationKind = Literal["application", "viewing", "quote"]  # app.models.application.APPLICATION_KINDS
 
 
 class CvIn(BaseModel):
@@ -157,6 +147,7 @@ class AdminApplication(BaseModel):
     stale: bool = Field(False, description="new/in progress without changes for 48 h")
     unread: int = Field(0, description="site chat messages staff has not read yet")
     has_cv: bool = Field(False, description="the candidate attached a CV")
+    kind: ApplicationKind = Field("application", description="an application, or a viewing/quote request")
 
 
 class ApplicationFileOut(BaseModel):
@@ -188,6 +179,7 @@ class AdminApplicationDetail(AdminApplication):
     consent_version: str
     anonymized_at: datetime | None = Field(description="personal data erased (GDPR)")
     person_applications: int = Field(1, description="applications of this person (same phone) incl. this one")
+    request: ManagersRequestOut | None = Field(None, description="what a viewing or quote request asks")
 
 
 class AdminApplicationUpdate(BaseModel):

@@ -8,7 +8,7 @@ from pydantic import BaseModel, EmailStr, Field, field_validator
 from app.core.pro_directions import clean_directions
 from app.models.company import MAX_ABOUT, MAX_CATEGORIES
 from app.models.i18n import Lang
-from app.schemas.application import normalize_phone
+from app.schemas.common import normalize_phone
 
 CompanyStatus = Literal["draft", "pending", "active", "rejected", "hidden"]
 

@@ -103,6 +103,7 @@ class Make:
         category = category or await self.category()
         fields.setdefault("contact", {"phone": "+34600000000"})
         fields.setdefault("location_scope", "spain_wide")
+        fields.setdefault("source", "private")
         if status == "active":
             fields.setdefault("published_at", datetime.now(UTC))
         listing = await self._add(
@@ -111,7 +112,6 @@ class Make:
                 category_id=category.id,
                 status=status,
                 original_lang="es",
-                source="private",
                 owner_id=owner.id if owner else None,
                 **fields,
             )
