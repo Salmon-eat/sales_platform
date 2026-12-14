@@ -43,6 +43,18 @@ export function openDirection(directions: Directions, kinds: string[]): Directio
   return directions.list.find((d) => kinds.every((k) => d.kinds.includes(k))) ?? null;
 }
 
+/** The direction several kinds chosen together make up (Vehículos' six): named once, not kind by kind. */
+export function chosenDirection(ui: SectionUi, kinds: string[]): Direction | null {
+  return ui.directions && kinds.length > 1 ? openDirection(ui.directions, kinds) : null;
+}
+
+/** The section's own page from here: the words, the place and the sort stay; the kinds, the page, a kind's
+ * fields and the price go (the section's page filters only by what every ad shares). */
+export function sectionHref(pairs: Pairs, link: Linker): string {
+  const rest = setParam(setParam(pairs, KINDS_PARAM, null), "page", null);
+  return link({ sector: null, profession: null }, rest.filter(([k]) => !k.startsWith("a.") && k !== "price"));
+}
+
 /**
  * The filter blocks a page with directions shows: on the section's page only what every ad shares, with a
  * direction chosen what its kinds share, and every block once one kind is chosen (null: no limit).
@@ -80,11 +92,7 @@ export function buildDirections({ ui, categories, data, pairs, state, link, labe
     if (alone) return link(alone, rest);
     return link({ sector: null, profession: null }, setParam(rest, KINDS_PARAM, [...keys].sort().join(",")));
   };
-  // the section's page filters only by what every ad shares: a kind's fields and the price go
-  const section = link(
-    { sector: null, profession: null },
-    rest.filter(([k]) => !k.startsWith("a.") && k !== "price"),
-  );
+  const section = sectionHref(pairs, link);
 
   const cards = directions.list.flatMap((d): DirectionCard[] => {
     const keys = shown(d);

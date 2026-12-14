@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { buildDirections, listMixesKinds, shownBlocks } from "@/lib/kind-directions";
+import { buildDirections, chosenDirection, listMixesKinds, sectionHref, shownBlocks } from "@/lib/kind-directions";
 import { type ListState, makeLinker } from "@/lib/list-url";
 import type { Pairs } from "@/lib/search-url";
 import type { SectionUi } from "@/lib/sections";
@@ -149,4 +149,17 @@ test("a kind's own filter does not hide the ways to the other kinds", () => {
   })!;
   assert.deepEqual(model.cards.map((c) => c.key), ["vehiculos", "maquinaria", "recambios"]);
   assert.deepEqual(model.open?.tiles.map((t) => t.key), ["coches", "motos", "camiones"]);
+});
+
+test("kinds making up a direction are one chip that goes back to the section", () => {
+  assert.equal(chosenDirection(ui, ["coches", "motos"])?.key, "vehiculos");
+  // one kind is its own chip; kinds of two directions are not a direction
+  assert.equal(chosenDirection(ui, ["coches"]), null);
+  assert.equal(chosenDirection(ui, ["coches", "recambios"]), null);
+  assert.equal(chosenDirection({}, ["coches", "motos"]), null);
+  const href = sectionHref(
+    [["kinds", "coches,motos"], ["q", "diesel"], ["a.brand", "seat"], ["price", "1-9"], ["page", "2"]],
+    makeLinker("es", section),
+  );
+  assert.ok(href.includes("q=diesel") && !/kinds|brand|price|page/.test(href), href);
 });

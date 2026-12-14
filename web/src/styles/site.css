@@ -3703,6 +3703,11 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
   gap: 6px;
   flex: 1;
 }
+/* between the heading and the sort the chips get room to lie in a row; short of it they take a line of
+   their own instead of piling up in a narrow column */
+.search-toolbar .chips-row {
+  min-width: min(100%, 360px);
+}
 .chip {
   display: inline-flex;
   align-items: center;
