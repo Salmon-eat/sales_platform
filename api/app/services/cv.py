@@ -1,24 +1,21 @@
-"""The candidate's CV attached to an application (optional).
+"""The candidate's CV attached to an application.
 
-The file comes after the application, with a one-time key the application answer gave (valid one hour),
-so a failed upload never loses the application. Only PDF, Word and images, up to 5 MB, recognised by
-their content, not by the name. Only staff download it, always as a download (never opened inline).
+The file comes in the same request as the application, so an application that needs a CV is never
+saved without one. Only PDF, Word and images, up to 5 MB, recognised by their content, not by the name.
+Only staff download it, always as a download (never opened inline).
 """
 
 import re
-import secrets
 import unicodedata
+from dataclasses import dataclass
 
 from fastapi import HTTPException, status
-from redis.asyncio import Redis
-from redis.exceptions import RedisError
-from sqlalchemy import delete
+from sqlalchemy import delete, exists, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import ApplicationFile
+from app.models import ApplicationFile, Listing
 
 MAX_BYTES = 5 * 1024 * 1024
-TOKEN_TTL = 3600
 
 # content signature -> (type, extension); DOCX is a ZIP, old DOC an OLE file
 SIGNATURES: tuple[tuple[bytes, str, str], ...] = (
@@ -30,31 +27,48 @@ SIGNATURES: tuple[tuple[bytes, str, str], ...] = (
 )
 
 
-async def new_token(redis: Redis, application_id: int) -> str | None:
-    token = secrets.token_urlsafe(24)
-    try:
-        await redis.set(f"cv:{token}", application_id, ex=TOKEN_TTL)
-    except RedisError:
-        return None  # no CV this time; the application itself is saved
-    return token
+@dataclass(frozen=True)
+class CvFile:
+    """A file checked to be a CV: its safe name, its real type and the bytes."""
+
+    filename: str
+    content_type: str
+    data: bytes
 
 
-async def token_application(redis: Redis, token: str) -> int:
-    try:
-        value = await redis.get(f"cv:{token}")
-    except RedisError as exc:
-        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "try again later") from exc
-    if not value:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "upload link expired")
-    return int(value)
+def require_if_asked(listing: Listing | None, has_file: bool) -> None:
+    """The one rule for every way to apply: a vacancy that asks for a CV takes no application without it."""
+    if listing is not None and listing.cv_required and not has_file:
+        raise HTTPException(status.HTTP_409_CONFLICT, "cv_file_required")
 
 
-async def drop_token(redis: Redis, token: str) -> None:
-    """After a successful upload; a rejected file (wrong type) can be replaced with another try."""
-    try:
-        await redis.delete(f"cv:{token}")
-    except RedisError:
-        pass
+def check(data: bytes, filename: str | None) -> CvFile:
+    if not data:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "empty_file")
+    if len(data) > MAX_BYTES:
+        raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, "file_too_large")
+    content_type, ext = detect(data)
+    return CvFile(filename=safe_name(filename, ext), content_type=content_type, data=data)
+
+
+async def has_file(session: AsyncSession, application_id: int) -> bool:
+    return bool(
+        await session.scalar(select(exists().where(ApplicationFile.application_id == application_id)))
+    )
+
+
+async def attach(session: AsyncSession, application_id: int, file: CvFile) -> None:
+    """One CV per application: a new one replaces the old. The caller commits, with the application."""
+    await session.execute(delete(ApplicationFile).where(ApplicationFile.application_id == application_id))
+    session.add(
+        ApplicationFile(
+            application_id=application_id,
+            filename=file.filename,
+            content_type=file.content_type,
+            size=len(file.data),
+            data=file.data,
+        )
+    )
 
 
 def detect(data: bytes) -> tuple[str, str]:
@@ -71,25 +85,3 @@ def safe_name(raw: str | None, ext: str) -> str:
     name = unicodedata.normalize("NFC", raw or "").rsplit(".", 1)[0]
     name = re.sub(r"[^\w\s.-]", "", name, flags=re.UNICODE).strip(" .-")[:80] or "cv"
     return f"{name}.{ext}"
-
-
-async def save(
-    session: AsyncSession, application_id: int, data: bytes, filename: str | None
-) -> ApplicationFile:
-    if not data:
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, "empty_file")
-    if len(data) > MAX_BYTES:
-        raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, "file_too_large")
-    content_type, ext = detect(data)
-    # one CV per application: a second upload replaces the first
-    await session.execute(delete(ApplicationFile).where(ApplicationFile.application_id == application_id))
-    row = ApplicationFile(
-        application_id=application_id,
-        filename=safe_name(filename, ext),
-        content_type=content_type,
-        size=len(data),
-        data=data,
-    )
-    session.add(row)
-    await session.commit()
-    return row

@@ -1,3 +1,5 @@
+import base64
+import binascii
 from datetime import datetime
 from typing import Literal
 
@@ -21,6 +23,27 @@ def normalize_phone(value: str) -> str:
     return phonenumbers.format_number(number, phonenumbers.PhoneNumberFormat.E164)
 
 
+# a 5 MB file in base64, with room for padding; app.services.cv checks the decoded size and the type
+MAX_CV_BASE64 = 7_000_000
+
+
+class CvIn(BaseModel):
+    """The CV sent with the application itself, so one that needs it is never saved without it."""
+
+    filename: str = Field("", max_length=200)
+    data: bytes = Field(description="the file in base64")
+
+    @field_validator("data", mode="before")
+    @classmethod
+    def _decode(cls, value: object) -> bytes:
+        if not isinstance(value, str) or len(value) > MAX_CV_BASE64:
+            raise ValueError("file_too_large" if isinstance(value, str) else "invalid file")
+        try:
+            return base64.b64decode(value, validate=True)
+        except binascii.Error as exc:
+            raise ValueError("invalid file") from exc
+
+
 class ApplicationIn(BaseModel):
     name: str = Field(min_length=2, max_length=200)
     phone: str | None = Field(None, max_length=30, description="required except for a site chat message")
@@ -39,6 +62,7 @@ class ApplicationIn(BaseModel):
         max_length=10,
         description="answers to the listing's optional questions: key -> value",
     )
+    cv: CvIn | None = Field(None, description="optional unless the listing asks for a CV")
     website: str | None = Field(
         None, max_length=200, description="honeypot: hidden from people, bots fill it"
     )
@@ -86,7 +110,6 @@ class ApplicationCreated(BaseModel):
     id: int
     duplicate: bool = Field(description="same phone + same listing/category within 24h: a note was added")
     chat_token: str | None = Field(None, description="site chat: the browser keeps it to read the replies")
-    cv_token: str | None = Field(None, description="one-time key to attach a CV within an hour (optional)")
 
 
 class ChatMessageOut(BaseModel):

@@ -239,8 +239,7 @@
     "cvRequiredHint": "Der Arbeitgeber verlangt für diese Stelle einen Lebenslauf. PDF, Word oder Foto, bis 5 MB.",
     "cvErrorType": "Erlaubt sind PDF, Word (DOC, DOCX), JPG oder PNG.",
     "cvErrorSize": "Die Datei ist größer als 5 MB.",
-    "cvErrorMissing": "Hängen Sie Ihren Lebenslauf an: Der Arbeitgeber verlangt ihn für diese Stelle.",
-    "cvFailed": "Ihre Anfrage ist da, aber der Lebenslauf wurde nicht hochgeladen. Der Berater fragt beim Anruf danach."
+    "cvErrorMissing": "Hängen Sie Ihren Lebenslauf an: Der Arbeitgeber verlangt ihn für diese Stelle."
   },
   "drivers": {
     "title": "Jobs als CE-Fahrer in Spanien",

@@ -9,6 +9,7 @@ import { Honeypot, honeypotValue, useHumanCheck } from "@/components/antibot";
 import { PhoneInput } from "@/components/PhoneInput";
 import { asLocale } from "@/i18n/routing";
 import { attributionUtm, track } from "@/lib/analytics";
+import { checkCvFile, type CvProblem, cvProblemOf, toBase64 } from "@/lib/cv-file";
 import { localizedPath } from "@/lib/routes";
 import { forgetContact, markApplied, saveContact, useSavedContact } from "@/lib/saved";
 import type { ApplicationOptions, ListingQuestion } from "@/lib/types";
@@ -37,27 +38,9 @@ type Props = ApplicationOptions & {
 type State = {
   status: "idle" | "sending" | "sent";
   error?: "phone" | "limit" | "captcha" | "generic";
-  /** the application went through but the CV did not */
-  cvFailed?: boolean;
 };
 
-const CV_MAX = 5 * 1024 * 1024;
-const CV_TYPES = /\.(pdf|docx?|jpe?g|png)$/i;
 const CV_ERROR_KEY = { type: "cvErrorType", size: "cvErrorSize", missing: "cvErrorMissing" } as const;
-
-/** The CV goes after the application, with the one-time key the answer gave. */
-async function uploadCv(token: string, file: File): Promise<boolean> {
-  try {
-    const res = await fetch(`/v1/applications/cv/${token}`, {
-      method: "POST",
-      headers: { "Content-Type": file.type || "application/octet-stream", "X-File-Name": encodeURIComponent(file.name) },
-      body: file,
-    });
-    return res.ok;
-  } catch {
-    return false;
-  }
-}
 
 /** utm of this URL, else where the visitor came from earlier (a blogger's link a few days ago). */
 function utmForApplication(): Record<string, string> {
@@ -84,13 +67,13 @@ export function ApplicationForm({ sectors, cities, title, categoryId, listingId,
   const human = useHumanCheck(locale);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [cvFile, setCvFile] = useState<File | null>(null);
-  const [cvError, setCvError] = useState<"type" | "size" | "missing" | null>(null);
+  const [cvError, setCvError] = useState<CvProblem | null>(null);
 
   function pickCv(file: File | null) {
     setCvError(null);
     if (!file) return setCvFile(null);
-    if (!CV_TYPES.test(file.name)) return setCvError("type");
-    if (file.size > CV_MAX) return setCvError("size");
+    const problem = checkCvFile(file);
+    if (problem) return setCvError(problem);
     setCvFile(file);
   }
 
@@ -109,6 +92,7 @@ export function ApplicationForm({ sectors, cities, title, categoryId, listingId,
 
     setState({ status: "sending" });
     try {
+      const cv = cvFile ? { filename: cvFile.name, data: toBase64(new Uint8Array(await cvFile.arrayBuffer())) } : null;
       const res = await fetch("/v1/applications", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -125,24 +109,28 @@ export function ApplicationForm({ sectors, cities, title, categoryId, listingId,
           consent: form.get("consent") === "on",
           utm: utmForApplication(),
           questions: answers,
+          cv,
           website: honeypotValue(form),
           captcha: human.token(),
         }),
       });
       human.reset();
       if (res.ok) {
-        const created = (await res.json().catch(() => ({}))) as { cv_token?: string | null };
-        const cvFailed = cvFile ? !(created.cv_token && (await uploadCv(created.cv_token, cvFile))) : false;
         if (listingId) markApplied(listingId); // "applied" state on cards + history in the account
         saveContact({ name: text("name") ?? "", phone: text("phone") ?? "", messenger, in_spain: inSpain });
         track("apply_sent", { listing_id: listingId });
         setEditing(false);
         setCvFile(null);
-        return setState({ status: "sent", cvFailed });
+        return setState({ status: "sent" });
       }
       if (res.status === 429) return setState({ status: "idle", error: "limit" });
       const body = await res.json().catch(() => null);
       if (body?.detail === "captcha") return setState({ status: "idle", error: "captcha" });
+      const cvProblem = cvProblemOf(res.status, body?.detail);
+      if (cvProblem) {
+        setCvError(cvProblem);
+        return setState({ status: "idle" });
+      }
       const phoneError = body?.detail?.some?.((d: { loc?: string[] }) => d.loc?.includes("phone"));
       if (phoneError) setEditing(true); // show the phone field to fix it
       setState({ status: "idle", error: phoneError ? "phone" : "generic" });
@@ -157,7 +145,6 @@ export function ApplicationForm({ sectors, cities, title, categoryId, listingId,
         <CheckCircle2 size={40} aria-hidden />
         <h3>{t("successTitle")}</h3>
         <p>{t("successText")}</p>
-        {state.cvFailed && <p className="notice notice--warn">{t("cvFailed")}</p>}
         <button type="button" className="btn btn--ghost-dark" onClick={() => setState({ status: "idle" })}>
           {t("again")}
         </button>

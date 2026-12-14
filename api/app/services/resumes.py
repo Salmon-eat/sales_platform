@@ -13,7 +13,6 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import settings
 from app.models import (
     Application,
-    ApplicationFile,
     ApplicationNote,
     Listing,
     Location,
@@ -89,9 +88,8 @@ async def apply(session: AsyncSession, user: User, resume: Resume, data: ApplyIn
     if not user.phone:
         # a manager has to be able to call back; the account page asks for the number first
         raise HTTPException(status.HTTP_409_CONFLICT, "phone_required")
-    if listing.cv_required and not resume.has_file:
-        # the employer asked for a CV: the account's CV has only the fields, the file is missing
-        raise HTTPException(status.HTTP_409_CONFLICT, "cv_file_required")
+    # the employer asked for a CV: the account's CV may have only the fields, not the file
+    cv.require_if_asked(listing, resume.has_file)
 
     now = datetime.now(UTC)
     answers = {"in_spain": True} if resume.work_permit else {}
@@ -111,6 +109,9 @@ async def apply(session: AsyncSession, user: User, resume: Resume, data: ApplyIn
         .limit(1)
     )
     if existing is not None:
+        # the first answer went without the file: the repeat brings it (the vacancy may ask for it now)
+        if resume.has_file and not await cv.has_file(session, existing.id):
+            await _attach_resume_file(session, existing.id, resume)
         session.add(
             ApplicationNote(application_id=existing.id, text="Повторний відгук із кабінету кандидата")
         )
@@ -135,21 +136,25 @@ async def apply(session: AsyncSession, user: User, resume: Resume, data: ApplyIn
     await session.flush()
 
     if resume.has_file:
-        # the bytes are a deferred column: fetch them with an await, never by touching the attribute
-        file_data = await session.scalar(select(Resume.file_data).where(Resume.id == resume.id))
-        if file_data:
-            # a copy, so editing the CV later does not change what the manager already read
-            session.add(
-                ApplicationFile(
-                    application_id=application.id,
-                    filename=resume.file_name or "cv.pdf",
-                    content_type=resume.file_type or "application/pdf",
-                    size=resume.file_size or len(file_data),
-                    data=file_data,
-                )
-            )
+        await _attach_resume_file(session, application.id, resume)
     await session.commit()
     return ApplyOut(application_id=application.id, duplicate=False, with_file=resume.has_file)
+
+
+async def _attach_resume_file(session: AsyncSession, application_id: int, resume: Resume) -> None:
+    """A copy of the account's CV file, so editing the CV later does not change what the manager read."""
+    # the bytes are a deferred column: fetch them with an await, never by touching the attribute
+    file_data = await session.scalar(select(Resume.file_data).where(Resume.id == resume.id))
+    if file_data:
+        await cv.attach(
+            session,
+            application_id,
+            cv.CvFile(
+                filename=resume.file_name or "cv.pdf",
+                content_type=resume.file_type or "application/pdf",
+                data=file_data,
+            ),
+        )
 
 
 async def out(session: AsyncSession, resume: Resume, lang: str) -> ResumeOut:

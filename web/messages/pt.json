@@ -239,8 +239,7 @@
     "cvRequiredHint": "A empresa pede um CV para esta vaga. PDF, Word ou foto, até 5 MB.",
     "cvErrorType": "Aceitamos PDF, Word (DOC, DOCX), JPG ou PNG.",
     "cvErrorSize": "O ficheiro excede os 5 MB.",
-    "cvErrorMissing": "Anexe o seu CV: a empresa pede-o para esta vaga.",
-    "cvFailed": "Recebemos o seu pedido, mas o currículo não foi carregado. O gestor vai pedi-lo quando lhe ligar."
+    "cvErrorMissing": "Anexe o seu CV: a empresa pede-o para esta vaga."
   },
   "drivers": {
     "title": "Emprego de motorista CE em Espanha",

@@ -239,8 +239,7 @@
     "cvRequiredHint": "L'employeur demande un CV pour cette offre. PDF, Word ou photo, jusqu'à 5 Mo.",
     "cvErrorType": "Formats acceptés : PDF, Word (DOC, DOCX), JPG ou PNG.",
     "cvErrorSize": "Le fichier dépasse 5 Mo.",
-    "cvErrorMissing": "Joignez votre CV : l'employeur le demande pour cette offre.",
-    "cvFailed": "Nous avons reçu votre demande, mais le CV n'a pas été envoyé. Le conseiller vous le demandera lors de l'appel."
+    "cvErrorMissing": "Joignez votre CV : l'employeur le demande pour cette offre."
   },
   "drivers": {
     "title": "Emploi de chauffeur CE en Espagne",

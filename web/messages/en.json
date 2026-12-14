@@ -239,8 +239,7 @@
     "cvRequiredHint": "The employer asks for a CV for this job. PDF, Word or a photo, up to 5 MB.",
     "cvErrorType": "Please use PDF, Word (DOC, DOCX), JPG or PNG.",
     "cvErrorSize": "The file is larger than 5 MB.",
-    "cvErrorMissing": "Attach your CV: the employer asks for it for this job.",
-    "cvFailed": "We received your application, but the CV did not upload. The manager will ask for it when they call."
+    "cvErrorMissing": "Attach your CV: the employer asks for it for this job."
   },
   "drivers": {
     "title": "CE driver jobs in Spain",

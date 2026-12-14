@@ -239,8 +239,7 @@
     "cvRequiredHint": "La empresa pide un CV para esta oferta. PDF, Word o foto, hasta 5 MB.",
     "cvErrorType": "Admitimos PDF, Word (DOC, DOCX), JPG o PNG.",
     "cvErrorSize": "El archivo supera los 5 MB.",
-    "cvErrorMissing": "Adjunta tu CV: la empresa lo pide para esta oferta.",
-    "cvFailed": "Hemos recibido tu solicitud, pero el currículum no se ha subido. El gestor te lo pedirá al llamarte."
+    "cvErrorMissing": "Adjunta tu CV: la empresa lo pide para esta oferta."
   },
   "drivers": {
     "title": "Empleo de conductor CE en España",

@@ -47,17 +47,18 @@ async def create_application(
     if data.location_slug:
         location_id = await session.scalar(select(Location.id).where(Location.slug == data.location_slug))
 
+    listing = await session.get(Listing, data.listing_id) if data.listing_id is not None else None
     answers: dict = {"in_spain": data.in_spain, "comment": data.comment}
-    if data.listing_id is not None and data.questions:
-        listing_questions = await session.scalar(
-            select(Listing.questions).where(Listing.id == data.listing_id)
-        )
-        if listed := questions.answers_for(listing_questions or [], data.questions):
+    if listing is not None and data.questions:
+        if listed := questions.answers_for(listing.questions or [], data.questions):
             answers["questions"] = listed
     now = datetime.now(UTC)
 
     if data.channel == "chat":
         return await _start_chat(session, data, answers, location_id, ip, now)
+
+    # checked before anything is saved: a file that is no CV fails the whole application, never half of it
+    file = cv.check(data.cv.data, data.cv.filename) if data.cv else None
 
     duplicate = await session.scalar(
         select(Application)
@@ -76,11 +77,16 @@ async def create_application(
             for k, v in {"ім'я": data.name, "месенджер": data.messenger, **answers, "questions": None}.items()
             if v not in (None, "")
         )
+        if file is not None:
+            await cv.attach(session, duplicate.id, file)
+        else:
+            # the first answer went without a CV and the vacancy asks for one now: the repeat brings it
+            cv.require_if_asked(listing, await cv.has_file(session, duplicate.id))
         session.add(ApplicationNote(application_id=duplicate.id, text=f"Повторна заявка ({details})"))
         await session.commit()
-        return ApplicationCreated(
-            id=duplicate.id, duplicate=True, cv_token=await cv.new_token(redis, duplicate.id)
-        )
+        return ApplicationCreated(id=duplicate.id, duplicate=True)
+
+    cv.require_if_asked(listing, file is not None)
 
     application = Application(
         listing_id=data.listing_id,
@@ -98,10 +104,11 @@ async def create_application(
         ip=ip,
     )
     session.add(application)
+    if file is not None:
+        await session.flush()
+        await cv.attach(session, application.id, file)
     await session.commit()
-    return ApplicationCreated(
-        id=application.id, duplicate=False, cv_token=await cv.new_token(redis, application.id)
-    )
+    return ApplicationCreated(id=application.id, duplicate=False)
 
 
 async def _start_chat(
