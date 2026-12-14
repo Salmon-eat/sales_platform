@@ -379,10 +379,11 @@ async def create_fake_listings(
 
             translations: list[dict[str, object]] = []
             photos: list[dict[str, object]] = []
-            for listing_id, (category, place, section_key) in zip(ids, context, strict=True):
+            for listing_id, row, (category, place, section_key) in zip(ids, rows, context, strict=True):
                 place_names = place[5] if place else None
                 for lang in LANGS:
-                    if lang != "es" and rng.random() > LANG_SHARE[lang]:
+                    # the language it was written in always has its text: pages fall back to it
+                    if lang not in ("es", row["original_lang"]) and rng.random() > LANG_SHARE[lang]:
                         continue
                     local_place = (place_names or {}).get(lang) if place_names else None
                     title = _title(rng, category, section_key, lang, local_place)
