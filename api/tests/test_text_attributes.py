@@ -9,7 +9,7 @@ from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.importers.taxonomy import SeedError, seed_taxonomy
-from app.models import Category, Listing
+from app.models import AttributeDefinition, Category, Listing, Section
 from app.models.i18n import LANGS
 from app.services.listing_rules import MAX_TEXT_VALUE, AttributeSpec, validate_attributes
 
@@ -25,6 +25,8 @@ def test_a_text_value_is_trimmed_and_kept_short() -> None:
 
     _, errors = validate_attributes(specs, {"oem_ref": 12345, "compat_model": "x" * (MAX_TEXT_VALUE + 1)})
     assert errors == ["attr_text:oem_ref", "attr_text:compat_model"]
+    _, errors = validate_attributes(specs, {"oem_ref": "1K0\x00", "compat_model": "Golf"})
+    assert errors == ["attr_text:oem_ref"]
     # spaces alone are nothing: a required field is still missing
     _, errors = validate_attributes(specs, {"compat_model": "   "})
     assert errors == ["attr_required:compat_model"]
@@ -73,3 +75,22 @@ async def test_the_search_finds_an_ad_by_its_oem_number(db: AsyncSession, tmp_pa
     listing.attributes = {"oem_ref": "1K0615301AA"}
     await db.flush()
     assert await found("1k0615301aa")
+
+
+async def test_the_list_finds_a_model_with_or_without_its_accent(api, db, make) -> None:
+    part_kind = await make.category()
+    db.add(
+        AttributeDefinition(
+            category_id=part_kind.id, key="compat_model", type="text", label=_all("Model"), options=[],
+            filterable=False,
+        )
+    )
+    await db.flush()
+    fits = await make.listing(None, attributes={"compat_model": "Mégane III"})
+    await make.listing(None)
+    await db.commit()
+    section = (await db.get(Section, part_kind.section_id)).key
+
+    for words in ("Mégane", "megane"):
+        page = (await api.get(f"/v1/listings?lang=es&section={section}&q={words}")).json()
+        assert [item["id"] for item in page["items"]] == [fits.id], words

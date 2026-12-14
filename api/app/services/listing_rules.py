@@ -93,7 +93,8 @@ def validate_attributes(
                 continue
             clean[spec.key] = {k: v for k, v in (("min", lo), ("max", hi)) if v is not None}
         elif spec.type == "text":
-            if not isinstance(value, str):
+            # the database cannot keep a NUL character in JSON
+            if not isinstance(value, str) or "\x00" in value:
                 errors.append(f"attr_text:{spec.key}")
                 continue
             words = " ".join(value.split())

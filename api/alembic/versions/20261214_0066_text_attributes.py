@@ -44,13 +44,18 @@ def _rebuild_sql(with_text: bool) -> str:
     if not with_text:
         return sql
     body = "public.f_ml_tsv(tr.es_body, tr.en_body, tr.other_body) AS body,"
+    trigrams = "lower(concat_ws(' ', tr.all_titles, "
     joined = ") tr\n        WHERE l.id = p_id"
-    assert sql.count(body) == 1 and sql.count(joined) == 1, "migration 0038's search function changed"
+    for part in (body, trigrams, joined):
+        assert sql.count(part) == 1, f"migration 0038's search function changed: {part!r}"
+    # language-neutral words, lowered and without accents as the query is ("Mégane" -> "megane")
     sql = sql.replace(
         body,
         "public.f_ml_tsv(tr.es_body, tr.en_body, tr.other_body)\n"
-        "                || to_tsvector('simple'::regconfig, coalesce(codes.words, '')) AS body,",
+        "                || public.f_ml_tsv(NULL, NULL, codes.words) AS body,",
     )
+    # and in the misspelling fallback too
+    sql = sql.replace(trigrams, "lower(concat_ws(' ', tr.all_titles, codes.words, ")
     return sql.replace(
         joined,
         """) tr
@@ -91,9 +96,12 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
+    # every text key of an ad in one update (a join would remove one per ad); the trigger still on
+    # attributes rebuilds each document without them
     op.execute(
-        "UPDATE listings l SET attributes = l.attributes - d.key FROM attribute_definitions d "
-        "WHERE d.type = 'text' AND l.attributes ? d.key"
+        "UPDATE listings SET attributes = attributes - "
+        "ARRAY(SELECT DISTINCT key FROM attribute_definitions WHERE type = 'text') "
+        "WHERE attributes ?| ARRAY(SELECT DISTINCT key FROM attribute_definitions WHERE type = 'text')"
     )
     op.execute("DELETE FROM attribute_definitions WHERE type = 'text'")
     _types(OLD_TYPES)
