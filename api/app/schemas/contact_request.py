@@ -10,8 +10,10 @@ from app.models.contact_request import MAX_DESCRIPTION, MAX_LOCATION, MAX_REQUES
 from app.schemas.common import Lang, base64_file, normalize_phone
 
 RequestKind = Literal["viewing", "quote"]
-RequestStatus = Literal["proposed", "countered", "confirmed", "submitted", "answered", "declined"]
-RequestStep = Literal["confirm", "counter", "decline", "answer"]
+RequestStatus = Literal[
+    "proposed", "countered", "confirmed", "submitted", "answered", "declined", "withdrawn", "expired"
+]
+RequestStep = Literal["confirm", "counter", "decline", "answer", "withdraw"]
 
 # a phone photo of the work; app.services.photos checks it is a real picture and re-encodes it
 PHOTO_MAX_BYTES = 4 * 1024 * 1024
@@ -141,7 +143,7 @@ class RequestEventOut(BaseModel):
     """A step of a request, as a line in the chat."""
 
     request_id: int
-    action: Literal["create", "confirm", "counter", "decline", "answer"]
+    action: Literal["create", "confirm", "counter", "decline", "answer", "withdraw"]
     proposed_at: datetime | None = None
 
 

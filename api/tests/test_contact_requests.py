@@ -45,7 +45,7 @@ async def test_a_viewing_goes_proposed_countered_confirmed(api, db, make, login)
     assert sent.status_code == 201, sent.text
     chat = sent.json()
     [request] = chat["requests"]
-    assert (request["status"], request["version"], request["actions"]) == ("proposed", 1, [])
+    assert (request["status"], request["version"], request["actions"]) == ("proposed", 1, ["withdraw"])
     assert chat["messages"][-1]["type"] == "request_event"
     assert chat["messages"][-1]["event"]["action"] == "create"
 
@@ -314,3 +314,54 @@ async def test_erasing_the_person_removes_what_they_asked(db, make, api):
     assert await db.scalar(select(ContactRequest.id)) is None
     assert await db.scalar(select(ContactRequestPhoto.id)) is None
     assert (await db.get(Application, application.id)).kind == "quote"
+
+
+async def test_a_passed_viewing_makes_room_for_a_new_one(api, db, make, login):
+    _, listing = await an_ad(db, make, login, "viewing")
+    buyer = await login.user()
+    as_buyer = await login.headers(buyer)
+    url = f"/v1/my/listings/{listing.id}/requests"
+    first = (await api.post(url, json={"kind": "viewing", "proposed_at": soon()}, headers=as_buyer)).json()
+    old = await db.get(ContactRequest, first["requests"][0]["id"])
+    old.proposed_at = datetime.now(UTC) - timedelta(hours=1)  # nobody answered and the day went by
+    await db.commit()
+
+    again = await api.post(url, json={"kind": "viewing", "proposed_at": soon()}, headers=as_buyer)
+    assert again.status_code == 201, again.text
+    assert [r["status"] for r in again.json()["requests"]] == ["expired", "proposed"]
+
+
+async def test_the_visitor_may_take_back_what_waits_for_the_author(api, db, make, login):
+    seller, listing = await an_ad(db, make, login, "quote")
+    as_buyer = await login.headers(await login.user())
+    url = f"/v1/my/listings/{listing.id}/requests"
+    body = {"kind": "quote", "description": "Fix a door", "location": "Madrid"}
+    chat = (await api.post(url, json=body, headers=as_buyer)).json()
+    assert chat["requests"][0]["actions"] == ["withdraw"]
+    step = f"/v1/my/chats/{chat['id']}/requests/{chat['requests'][0]['id']}/actions"
+    as_seller = await login.headers(seller)
+    refused = await api.post(step, json={"action": "withdraw", "expected_version": 1}, headers=as_seller)
+    assert refused.status_code == 409
+    taken_back = await api.post(step, json={"action": "withdraw", "expected_version": 1}, headers=as_buyer)
+    assert taken_back.json()["requests"][0]["status"] == "withdrawn"
+    assert (await api.post(url, json=body, headers=as_buyer)).status_code == 201
+
+
+async def test_two_first_messages_at_once_share_one_chat(db, make, login, monkeypatch):
+    from app.services import chats
+
+    seller, listing = await an_ad(db, make, login, None)
+    buyer = await login.user()
+    existing = await make.chat(buyer, listing)  # the other request won the insert
+    await db.commit()
+    real = chats._buyers_chat
+    calls = 0
+
+    async def first_finds_nothing(session, listing_id, buyer_id):
+        nonlocal calls
+        calls += 1
+        return None if calls == 1 else await real(session, listing_id, buyer_id)
+
+    monkeypatch.setattr(chats, "_buyers_chat", first_finds_nothing)
+    chat = await chats.open_conversation(db, buyer, listing.id)
+    assert chat.id == existing.id and calls == 2

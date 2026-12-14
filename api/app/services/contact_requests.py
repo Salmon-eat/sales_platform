@@ -8,12 +8,16 @@ Steps, who takes them and where they lead:
   viewing  proposed   the author: confirm -> confirmed, counter (another time) -> countered, decline
   viewing  countered  the visitor: confirm -> confirmed, decline
   quote    submitted  the author: answer (a text) -> answered, decline
-confirmed, answered and declined are final. Each step raises the version; a step sent with an older one
+  the visitor may withdraw what still waits for the author (proposed, submitted) -> withdrawn.
+A viewing whose time passed before anyone confirmed it is expired when the visitor asks again, so an
+unanswered old proposal never blocks a new one. confirmed, answered, declined, withdrawn and expired
+are final. Each step raises the version; a step sent with an older one
 (another tab, the other side was quicker) is refused with 409.
 """
 
 from datetime import UTC, datetime, timedelta
 
+import anyio
 from fastapi import HTTPException, status
 from redis.asyncio import Redis
 from sqlalchemy import select, update
@@ -22,6 +26,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
 from app.models import (
+    OPEN_REQUEST_STATUSES,
     Application,
     Category,
     ContactRequest,
@@ -51,6 +56,8 @@ from app.services.listing_contact import request_action, request_kind
 
 # a proposed viewing is a real appointment: in the future, and not further than a season ahead
 MAX_AHEAD = timedelta(days=90)
+# re-encoding photos is CPU work: done off the event loop, a couple at a time for the whole worker
+PHOTO_WORK = anyio.CapacityLimiter(2)
 
 TRANSITIONS: dict[tuple[str, str, str], dict[RequestStep, str]] = {
     ("viewing", "proposed", "seller"): {
@@ -58,8 +65,10 @@ TRANSITIONS: dict[tuple[str, str, str], dict[RequestStep, str]] = {
         "counter": "countered",
         "decline": "declined",
     },
+    ("viewing", "proposed", "buyer"): {"withdraw": "withdrawn"},
     ("viewing", "countered", "buyer"): {"confirm": "confirmed", "decline": "declined"},
     ("quote", "submitted", "seller"): {"answer": "answered", "decline": "declined"},
+    ("quote", "submitted", "buyer"): {"withdraw": "withdrawn"},
 }
 FIRST_STATUS = {"viewing": "proposed", "quote": "submitted"}
 
@@ -101,10 +110,16 @@ async def offered(session: AsyncSession, listing: Listing) -> RequestAction | No
     return request_action(listing, request_kind(section, chain), owner)
 
 
-def checked_photos(data: RequestIn) -> list[tuple[bytes, int, int]]:
+def _clean_photos(data: RequestIn) -> list[tuple[bytes, int, int]]:
+    return [photo_files.private_jpeg(photo.data, PHOTO_MAX_BYTES) for photo in data.photos]
+
+
+async def checked_photos(data: RequestIn) -> list[tuple[bytes, int, int]]:
     """Each photo of a quote must be a real picture; it is kept as a clean JPEG without its metadata.
     How many and for which kind the schema has already checked."""
-    return [photo_files.private_jpeg(photo.data, PHOTO_MAX_BYTES) for photo in data.photos]
+    if not data.photos:
+        return []
+    return await anyio.to_thread.run_sync(_clean_photos, data, limiter=PHOTO_WORK)
 
 
 def _add_photos(session: AsyncSession, request_id: int, photos: list[tuple[bytes, int, int]]) -> None:
@@ -137,10 +152,11 @@ async def create_direct(
     """The visitor's request in the chat with the ad's author: the request, its photos and its first line
     in the chat are saved together, or nothing is."""
     listing = await _listing_for_request(session, listing_id, data.kind, "direct")
-    photos = checked_photos(data)
+    photos = await checked_photos(data)
     if data.kind == "viewing":
         check_time(data.proposed_at, datetime.now(UTC))
     chat = await chats.open_conversation(session, user, listing.id)
+    await _expire_passed(session, chat.id)
 
     request = ContactRequest(
         kind=data.kind,
@@ -161,6 +177,21 @@ async def create_direct(
     await session.commit()
     await session.refresh(chat)
     return request, chat
+
+
+async def _expire_passed(session: AsyncSession, chat_id: int) -> None:
+    """Viewings of this chat still waiting for an answer whose time is gone: they make room for a new one."""
+    await session.execute(
+        update(ContactRequest)
+        .where(
+            ContactRequest.conversation_id == chat_id,
+            ContactRequest.kind == "viewing",
+            ContactRequest.status.in_(OPEN_REQUEST_STATUSES),
+            ContactRequest.proposed_at <= datetime.now(UTC),
+        )
+        .values(status="expired", version=ContactRequest.version + 1, updated_at=datetime.now(UTC))
+        .execution_options(synchronize_session=False)
+    )
 
 
 def _event(request: ContactRequest, action: str, text: str) -> ConversationMessage:
@@ -229,7 +260,7 @@ async def create_for_agency(
     against the same hourly limit per address as any application."""
     await check_rate_limit(redis, ip)
     listing = await _listing_for_request(session, listing_id, data.kind, "agency")
-    photos = checked_photos(data)
+    photos = await checked_photos(data)
     if data.kind == "viewing":
         check_time(data.proposed_at, datetime.now(UTC))
     now = datetime.now(UTC)
@@ -295,6 +326,8 @@ async def requests_of_chat(session: AsyncSession, chat: Conversation, user: User
             select(ContactRequest)
             .where(ContactRequest.conversation_id == chat.id)
             .order_by(ContactRequest.id)
+            # steps change rows with UPDATE ... WHERE version: read what the database holds now
+            .execution_options(populate_existing=True)
         )
     ).all()
     photos = await photos_by_request(session, [r.id for r in requests])

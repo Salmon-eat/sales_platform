@@ -16,7 +16,17 @@ from app.models.base import Base
 REQUEST_KINDS = ("viewing", "quote")
 # viewing: proposed -> confirmed | countered | declined; countered -> confirmed | declined
 # quote: submitted -> answered | declined
-REQUEST_STATUSES = ("proposed", "countered", "confirmed", "submitted", "answered", "declined")
+# withdrawn: the visitor took it back; expired: the viewing's time passed before anyone confirmed it
+REQUEST_STATUSES = (
+    "proposed",
+    "countered",
+    "confirmed",
+    "submitted",
+    "answered",
+    "declined",
+    "withdrawn",
+    "expired",
+)
 OPEN_REQUEST_STATUSES = ("proposed", "countered", "submitted")
 MAX_DESCRIPTION = 2000
 MAX_LOCATION = 200

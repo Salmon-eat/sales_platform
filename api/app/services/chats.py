@@ -11,6 +11,7 @@ from datetime import UTC, datetime
 
 from fastapi import HTTPException, status
 from sqlalchemy import func, select, update
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -56,16 +57,26 @@ async def open_conversation(session: AsyncSession, user: User, listing_id: int) 
     if listing.owner_id == user.id:
         raise HTTPException(status.HTTP_409_CONFLICT, "own_listing")
 
-    chat = await session.scalar(
-        select(Conversation).where(
-            Conversation.listing_id == listing_id, Conversation.buyer_id == user.id
-        )
-    )
-    if chat is None:
-        chat = Conversation(listing_id=listing_id, buyer_id=user.id, seller_id=listing.owner_id)
-        session.add(chat)
-        await session.flush()
+    chat = await _buyers_chat(session, listing_id, user.id)
+    if chat is not None:
+        return chat
+    try:
+        # two first messages at once both find no chat; the one that loses the insert takes the other's
+        async with session.begin_nested():
+            chat = Conversation(listing_id=listing_id, buyer_id=user.id, seller_id=listing.owner_id)
+            session.add(chat)
+            await session.flush()
+    except IntegrityError:
+        chat = await _buyers_chat(session, listing_id, user.id)
+        if chat is None:
+            raise
     return chat
+
+
+async def _buyers_chat(session: AsyncSession, listing_id: int, buyer_id: int) -> Conversation | None:
+    return await session.scalar(
+        select(Conversation).where(Conversation.listing_id == listing_id, Conversation.buyer_id == buyer_id)
+    )
 
 
 async def add_message(

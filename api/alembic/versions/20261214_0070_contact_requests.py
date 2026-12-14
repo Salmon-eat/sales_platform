@@ -73,7 +73,8 @@ def upgrade() -> None:
         sa.Column("updated_at", sa.DateTime(timezone=True), nullable=False, server_default=sa.func.now()),
         sa.CheckConstraint("kind IN ('viewing', 'quote')", name=op.f("ck_contact_requests_kind")),
         sa.CheckConstraint(
-            "status IN ('proposed', 'countered', 'confirmed', 'submitted', 'answered', 'declined')",
+            "status IN ('proposed', 'countered', 'confirmed', 'submitted', 'answered', 'declined', "
+            "'withdrawn', 'expired')",
             name=op.f("ck_contact_requests_status"),
         ),
         sa.CheckConstraint(
