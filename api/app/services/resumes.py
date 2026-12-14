@@ -55,15 +55,11 @@ async def save(session: AsyncSession, user: User, data: ResumeIn) -> Resume:
 
 async def attach_file(session: AsyncSession, resume: Resume, data: bytes, filename: str | None) -> Resume:
     """Same rules as a CV sent with an application: real PDF/Word/image, up to 5 MB, by content."""
-    if not data:
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, "empty_file")
-    if len(data) > cv.MAX_BYTES:
-        raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, "file_too_large")
-    content_type, ext = cv.detect(data)
-    resume.file_name = cv.safe_name(filename, ext)
-    resume.file_type = content_type
-    resume.file_size = len(data)
-    resume.file_data = data
+    file = cv.check(data, filename)
+    resume.file_name = file.filename
+    resume.file_type = file.content_type
+    resume.file_size = len(file.data)
+    resume.file_data = file.data
     await session.commit()
     await session.refresh(resume)
     return resume
@@ -88,8 +84,10 @@ async def apply(session: AsyncSession, user: User, resume: Resume, data: ApplyIn
     if not user.phone:
         # a manager has to be able to call back; the account page asks for the number first
         raise HTTPException(status.HTTP_409_CONFLICT, "phone_required")
+    # one read of the file: the check and the copy see the same one, even if it is removed meanwhile
+    file = await _resume_file(session, resume)
     # the employer asked for a CV: the account's CV may have only the fields, not the file
-    cv.require_if_asked(listing, resume.has_file)
+    cv.require_if_asked(listing, file is not None)
 
     now = datetime.now(UTC)
     answers = {"in_spain": True} if resume.work_permit else {}
@@ -110,13 +108,13 @@ async def apply(session: AsyncSession, user: User, resume: Resume, data: ApplyIn
     )
     if existing is not None:
         # the first answer went without the file: the repeat brings it (the vacancy may ask for it now)
-        if resume.has_file and not await cv.has_file(session, existing.id):
-            await _attach_resume_file(session, existing.id, resume)
+        if file is not None and not await cv.has_file(session, existing.id):
+            await cv.attach(session, existing.id, file)
         session.add(
             ApplicationNote(application_id=existing.id, text="Повторний відгук із кабінету кандидата")
         )
         await session.commit()
-        return ApplyOut(application_id=existing.id, duplicate=True, with_file=resume.has_file)
+        return ApplyOut(application_id=existing.id, duplicate=True, with_file=file is not None)
 
     application = Application(
         listing_id=listing.id,
@@ -135,26 +133,28 @@ async def apply(session: AsyncSession, user: User, resume: Resume, data: ApplyIn
     session.add(application)
     await session.flush()
 
-    if resume.has_file:
-        await _attach_resume_file(session, application.id, resume)
+    if file is not None:
+        await cv.attach(session, application.id, file)
     await session.commit()
-    return ApplyOut(application_id=application.id, duplicate=False, with_file=resume.has_file)
+    return ApplyOut(application_id=application.id, duplicate=False, with_file=file is not None)
 
 
-async def _attach_resume_file(session: AsyncSession, application_id: int, resume: Resume) -> None:
-    """A copy of the account's CV file, so editing the CV later does not change what the manager read."""
-    # the bytes are a deferred column: fetch them with an await, never by touching the attribute
-    file_data = await session.scalar(select(Resume.file_data).where(Resume.id == resume.id))
-    if file_data:
-        await cv.attach(
-            session,
-            application_id,
-            cv.CvFile(
-                filename=resume.file_name or "cv.pdf",
-                content_type=resume.file_type or "application/pdf",
-                data=file_data,
-            ),
+async def _resume_file(session: AsyncSession, resume: Resume) -> cv.CvFile | None:
+    """The account's CV file as it is now; the application gets a copy, so editing the CV later does not
+    change what the manager read."""
+    # the bytes are a deferred column: read them with the name and type in one query, never by attribute
+    row = (
+        await session.execute(
+            select(Resume.file_name, Resume.file_type, Resume.file_data).where(Resume.id == resume.id)
         )
+    ).one_or_none()
+    if row is None or not row.file_data:
+        return None
+    return cv.CvFile(
+        filename=row.file_name or "cv.pdf",
+        content_type=row.file_type or "application/pdf",
+        data=row.file_data,
+    )
 
 
 async def out(session: AsyncSession, resume: Resume, lang: str) -> ResumeOut:

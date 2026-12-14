@@ -47,13 +47,18 @@
 		-X-Powered-By
 	}
 
-	# Cap request bodies to protect memory: 1 MB everywhere, except the two endpoints that take a file:
-	# a CV attached to an application (5 MB + slack) and a photo of an ad (8 MB + slack).
-	@cv path_regexp ^/v1/applications/cv/[A-Za-z0-9_-]+$
+	# Cap request bodies to protect memory: 1 MB everywhere, except the endpoints that take a file:
+	# an application with its CV inside the JSON (5 MB in base64 is ~6.7 MB, + the form), the CV in the
+	# candidate's account (5 MB + slack) and a photo of an ad (8 MB + slack).
+	@application path /v1/applications
+	@cv path /v1/my/resume/file
 	@photo path_regexp ^/v1/my/listings/[0-9]+/photos$
 	@small {
-		not path_regexp ^/v1/applications/cv/[A-Za-z0-9_-]+$
+		not path /v1/applications /v1/my/resume/file
 		not path_regexp ^/v1/my/listings/[0-9]+/photos$
+	}
+	request_body @application {
+		max_size 8MB
 	}
 	request_body @cv {
 		max_size 6MB
