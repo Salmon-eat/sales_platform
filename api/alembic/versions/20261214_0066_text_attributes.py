@@ -26,6 +26,11 @@ branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
 OLD_TYPES = ("bool", "enum", "multi_enum", "int_range", "int")
+# a text field of this ad (l, its category c): a key is unique only within its category or section, so
+# another kind's field of the same name, of another type, is not taken for one
+APPLIES = (
+    "d.type = 'text' AND (d.category_id IN (c.id, c.parent_id) OR d.section_id = l.section_id)"
+)
 NEW_TYPES = (*OLD_TYPES, "text")
 
 
@@ -56,13 +61,22 @@ def _rebuild_sql(with_text: bool) -> str:
     )
     # and in the misspelling fallback too
     sql = sql.replace(trigrams, "lower(concat_ws(' ', tr.all_titles, codes.words, ")
+    # each value twice: split where the query splits it ("1K0.615.301" -> 1k0 615 301), and run
+    # together, for the number typed without its dots
     return sql.replace(
         joined,
-        """) tr
+        f""") tr
         CROSS JOIN LATERAL (
-            SELECT string_agg(DISTINCT l.attributes ->> d.key, ' ') AS words
-            FROM attribute_definitions d
-            WHERE d.type = 'text' AND l.attributes ? d.key
+            SELECT string_agg(
+                regexp_replace(v, '[^[:alnum:]]+', ' ', 'g') || ' '
+                    || regexp_replace(v, '[^[:alnum:]]+', '', 'g'),
+                ' '
+            ) AS words
+            FROM (
+                SELECT DISTINCT l.attributes ->> d.key AS v
+                FROM attribute_definitions d
+                WHERE {APPLIES} AND l.attributes ? d.key
+            ) own
         ) codes
         WHERE l.id = p_id""",
     )
@@ -96,12 +110,13 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    # every text key of an ad in one update (a join would remove one per ad); the trigger still on
-    # attributes rebuilds each document without them
+    # every text field of an ad in one update, only its own ones (a same-named field of another kind
+    # keeps its value); the trigger still on attributes rebuilds each document without them
+    own_keys = f"""ARRAY(
+        SELECT d.key FROM attribute_definitions d JOIN categories c ON c.id = l.category_id WHERE {APPLIES}
+    )"""
     op.execute(
-        "UPDATE listings SET attributes = attributes - "
-        "ARRAY(SELECT DISTINCT key FROM attribute_definitions WHERE type = 'text') "
-        "WHERE attributes ?| ARRAY(SELECT DISTINCT key FROM attribute_definitions WHERE type = 'text')"
+        f"UPDATE listings l SET attributes = l.attributes - {own_keys} WHERE l.attributes ?| {own_keys}"
     )
     op.execute("DELETE FROM attribute_definitions WHERE type = 'text'")
     _types(OLD_TYPES)

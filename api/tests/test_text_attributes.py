@@ -94,3 +94,23 @@ async def test_the_list_finds_a_model_with_or_without_its_accent(api, db, make) 
     for words in ("Mégane", "megane"):
         page = (await api.get(f"/v1/listings?lang=es&section={section}&q={words}")).json()
         assert [item["id"] for item in page["items"]] == [fits.id], words
+
+
+async def test_an_oem_number_is_found_with_or_without_its_dots(api, db, make) -> None:
+    part_kind = await make.category()
+    other_kind = await make.profession()
+    for category, kind in ((part_kind, "text"), (other_kind, "int")):
+        db.add(
+            AttributeDefinition(
+                category_id=category.id, key="oem_ref", type=kind, label=_all("OEM"),
+                options=[], filterable=False,
+            )
+        )
+    await db.flush()
+    fits = await make.listing(None, attributes={"oem_ref": "123.456.789"})
+    await db.commit()
+    section = (await db.get(Section, part_kind.section_id)).key
+
+    for words in ("123.456.789", "123456789", "123-456-789"):
+        page = (await api.get(f"/v1/listings?lang=es&section={section}&q={words}")).json()
+        assert [item["id"] for item in page["items"]] == [fits.id], words
