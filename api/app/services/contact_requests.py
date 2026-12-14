@@ -195,7 +195,9 @@ async def _expire_passed(session: AsyncSession, chat_id: int) -> None:
 
 
 def _event(request: ContactRequest, action: str, text: str) -> ConversationMessage:
-    moment = request.proposed_at if action in ("create", "counter") and request.kind == "viewing" else None
+    # a viewing's line names the time it is about: proposed, offered instead, or agreed
+    names_time = request.kind == "viewing" and action in ("create", "counter", "confirm")
+    moment = request.proposed_at if names_time else None
     return ConversationMessage(
         text=text,
         type="request_event",
@@ -256,7 +258,7 @@ async def act(
 async def create_for_agency(
     session: AsyncSession, redis: Redis, listing_id: int, data: AgencyRequestIn, ip: str | None
 ) -> AgencyRequestCreated:
-    """An agency's own ad: the request becomes an application the managers answer by phone. It counts
+    """An ad the team posted: the request becomes an application the managers answer by phone. It counts
     against the same hourly limit per address as any application."""
     await check_rate_limit(redis, ip)
     listing = await _listing_for_request(session, listing_id, data.kind, "agency")

@@ -73,7 +73,7 @@ class RequestIn(BaseModel):
 
 
 class AgencyRequestIn(RequestIn):
-    """The same request about an agency's own ad: it reaches the managers, so it carries the person's
+    """The same request about an ad the team posted: it reaches the managers, so it carries the person's
     name, phone and consent the way an application does."""
 
     name: str = Field(min_length=2, max_length=200)

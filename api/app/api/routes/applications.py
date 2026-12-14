@@ -11,7 +11,7 @@ from app.services.applications import add_visitor_message, chat_by_token, chat_m
 
 router = APIRouter(prefix="/applications", tags=["applications"])
 chat_router = APIRouter(prefix="/chat", tags=["site chat"])
-# a viewing or quote about an agency's own ad, which has no author account to chat with
+# a viewing or quote about an ad the team posted, which has no author account to chat with
 agency_request_router = APIRouter(prefix="/listings", tags=["applications"])
 
 Token = Annotated[str, Path(min_length=20, max_length=64, pattern=r"^[A-Za-z0-9_-]+$")]

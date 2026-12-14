@@ -65,12 +65,14 @@ def request_kind(section: Section, chain: list[Category]) -> str | None:
 
 
 def request_action(listing: Listing, kind: str | None, owner: User | None) -> RequestAction | None:
-    """Where the ad's request goes: its author in the chat, or the managers for an agency's own ad.
-    An ad whose author is gone (blocked, closed account) takes none: the team does not stand in for them."""
+    """Where the ad's request goes: its author in the chat, or the managers for an ad the team posted
+    (no author account, whatever its source: agency, partner, employer), since there is no one to chat
+    with. An ad whose author is gone (blocked, closed account) takes none: the team does not stand in
+    for them."""
     if kind is None or listing.status != "active":
         return None
     if can_chat(owner):
         return RequestAction(kind=kind, route="direct")
-    if listing.owner_id is None and listing.source == "agency":
+    if listing.owner_id is None:
         return RequestAction(kind=kind, route="agency")
     return None

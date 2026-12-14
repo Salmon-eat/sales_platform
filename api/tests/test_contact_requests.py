@@ -365,3 +365,16 @@ async def test_two_first_messages_at_once_share_one_chat(db, make, login, monkey
     monkeypatch.setattr(chats, "_buyers_chat", first_finds_nothing)
     chat = await chats.open_conversation(db, buyer, listing.id)
     assert chat.id == existing.id and calls == 2
+
+
+async def test_any_ad_the_team_posted_goes_to_the_managers(api, db, make):
+    category = await make.category()
+    (await db.get(Section, category.section_id)).request_kind = "viewing"
+    listing = await make.listing(None, source="partner")
+    await db.commit()
+    moment = soon()
+    sent = await api.post(
+        f"/v1/listings/{listing.id}/agency-requests",
+        json=agency_form(kind="viewing", proposed_at=moment, description=None, location=None),
+    )
+    assert sent.status_code == 201, sent.text
