@@ -331,6 +331,7 @@ async def _upsert_category(
     category.sort = data.get("sort", sort)
     category.is_enabled = data.get("is_enabled", True)
     category.asks_name = data.get("asks_name", False)
+    category.pays_per_trip = data.get("pays_per_trip", False)
     category.open_for_posts = data.get("open_for_posts", True)
     category.section_fields = data.get("section_fields")
     unknown = sorted(set(category.section_fields or []) - section_keys)

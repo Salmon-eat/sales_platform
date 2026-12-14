@@ -7,6 +7,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import Section
+from app.models.enums import UserRole
 from app.services.listings import perform_action
 from tests.factories import Make
 
@@ -59,3 +60,34 @@ async def test_an_old_ad_states_gross_or_net_before_it_goes_out_again(
         await perform_action(db, ad, action, 30)
     assert refused.value.detail == "salary_basis_required"
     assert ad.status == status
+
+
+async def test_per_trip_only_where_the_trade_is_paid_by_trips(db: AsyncSession, make: Make, login) -> None:
+    from app.schemas.listing import ListingIn
+    from app.services.listings import save_listing
+
+    couriers = await make.profession()
+    couriers.pays_per_trip = True
+    courier = await make.profession()
+    courier.parent_id = couriers.id
+    cook = await make.profession()
+    manager = await login.user(role=UserRole.ADMIN)
+    await db.commit()
+
+    def job(category_id: int) -> ListingIn:
+        return ListingIn(
+            category_id=category_id,
+            location_scope="spain_wide",
+            salary_min=40,
+            salary_period="trip",
+            salary_basis="net",
+            translations=[
+                {"lang": "es", "title": "Repartidor", "description": "Reparto por la ciudad, por viaje"}
+            ],
+        )
+
+    saved = await save_listing(db, manager, job(courier.id))  # the kind takes it from its sector
+    assert saved.salary_period == "trip"
+    with pytest.raises(HTTPException) as refused:
+        await save_listing(db, manager, job(cook.id))
+    assert refused.value.detail[0]["msg"] == "salary_trip_not_here"

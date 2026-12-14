@@ -6,6 +6,12 @@ const MONTHLY_FACTOR: Partial<Record<PayPeriod, number>> = { hour: 160, day: 21.
 /** The periods a vacancy can be paid by, in the order the form offers them. */
 export const PAY_PERIODS: PayPeriod[] = ["month", "week", "day", "hour", "trip"];
 
+/** The periods a vacancy of this trade offers: per trip only where the work goes by trips (drivers,
+ * couriers; the category's pays_per_trip, the API checks the same). */
+export function payPeriodsFor(paysPerTrip: boolean): PayPeriod[] {
+  return paysPerTrip ? PAY_PERIODS : PAY_PERIODS.filter((p) => p !== "trip");
+}
+
 /** The short suffix after an amount ("/h", "/trip"), from the "listing" messages. */
 export const PER_KEY = {
   month: "perMonth",

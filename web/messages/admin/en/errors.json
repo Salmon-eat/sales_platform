@@ -4,6 +4,7 @@
   "location_required": "Choose a city or “All of Spain”",
   "salary_period_required": "Choose the salary period",
   "salary_basis_required": "Say whether the salary is gross or net",
+  "salary_trip_not_here": "Pay per trip is only for drivers, couriers and delivery",
   "salary_range": "The maximum salary is lower than the minimum",
   "employer_required": "Enter the company name for a partner or employer",
   "category_not_found": "Profession not found",

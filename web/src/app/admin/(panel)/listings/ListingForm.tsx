@@ -7,7 +7,7 @@ import { useMemo, useState, useTransition } from "react";
 
 import { LOCALES } from "@/i18n/routing";
 import { formatEuro, formatSalaryRange } from "@/lib/listing-format";
-import { monthlyAmount, PAY_PERIODS } from "@/lib/salary";
+import { monthlyAmount, payPeriodsFor } from "@/lib/salary";
 import { MAX_TEXT_VALUE } from "@/lib/taxonomy";
 import type {
   AdminAttribute,
@@ -78,7 +78,7 @@ export function ListingForm({ sections, presets, listing, readOnly = false }: Pr
   const [texts, setTexts] = useState(() => initialTexts(listing));
   const [salaryMin, setSalaryMin] = useState(listing?.salary_min?.toString() ?? "");
   const [salaryMax, setSalaryMax] = useState(listing?.salary_max?.toString() ?? "");
-  const [period, setPeriod] = useState<PayPeriod>(listing?.salary_period ?? "month");
+  const [chosenPeriod, setPeriod] = useState<PayPeriod>(listing?.salary_period ?? "month");
   // no default: gross or net is the author's statement, an older ad without it asks for it on save
   const [basis, setBasis] = useState<SalaryBasis | "">(listing?.salary_basis ?? "");
   const [flags, setFlags] = useState({
@@ -128,6 +128,9 @@ export function ListingForm({ sections, presets, listing, readOnly = false }: Pr
 
   const category = categoryId ? byId.get(categoryId) : undefined;
   const sector = categoryId ? parentOf.get(categoryId) : undefined;
+  // a trade not paid by trips offers no "per trip": a period chosen for another kind falls back to a month
+  const periods = payPeriodsFor(Boolean(category?.pays_per_trip || sector?.pays_per_trip));
+  const period = periods.includes(chosenPeriod) ? chosenPeriod : "month";
   const attributeDefs: AdminAttribute[] = [...(sector?.attributes ?? []), ...(category?.attributes ?? [])].sort(
     (a, b) => a.facet_order - b.facet_order,
   );
@@ -348,7 +351,7 @@ export function ListingForm({ sections, presets, listing, readOnly = false }: Pr
             <label className="field">
               <span>{t("form.salaryPeriod")}</span>
               <select value={period} onChange={(e) => setPeriod(e.target.value as PayPeriod)}>
-                {PAY_PERIODS.map((p) => (
+                {periods.map((p) => (
                   <option key={p} value={p}>
                     {t(`period.${p}`)}
                   </option>

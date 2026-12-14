@@ -992,6 +992,8 @@ export type AdminCategory = {
   /** "Other": the ad names its own trade */
   asks_name?: boolean;
   open_for_posts?: boolean;
+  /** a salary may be per trip (drivers, couriers); the kinds of a sector take it from the sector */
+  pays_per_trip?: boolean;
   attributes: AdminAttribute[];
   children: AdminCategory[];
 };

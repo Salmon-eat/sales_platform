@@ -94,6 +94,7 @@ class AdminCategory(BaseModel):
     is_enabled: bool
     asks_name: bool = False
     open_for_posts: bool = True
+    pays_per_trip: bool = Field(False, description="a salary may be per trip (its kinds take it too)")
     attributes: list[AdminAttribute]
     children: list["AdminCategory"] = Field(default_factory=list)
 

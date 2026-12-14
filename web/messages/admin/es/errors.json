@@ -4,6 +4,7 @@
   "location_required": "Elige una ciudad o «Toda España»",
   "salary_period_required": "Indica el periodo del salario",
   "salary_basis_required": "Indica si el salario es bruto o neto",
+  "salary_trip_not_here": "El pago por viaje es solo para conductores, mensajeros y reparto",
   "salary_range": "El salario máximo es menor que el mínimo",
   "employer_required": "Indica el nombre de la empresa para un colaborador o empleador",
   "category_not_found": "Profesión no encontrada",
