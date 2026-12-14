@@ -107,6 +107,7 @@ class ListingDetail(ListingCard):
         default_factory=list,
         description="optional questions to the candidate: key, text, options[value, label]",
     )
+    cv_required: bool = Field(False, description="the application form asks for a CV file")
     expires_at: datetime | None
     closed_at: datetime | None
     state: Literal["active", "closed", "closed_noindex", "gone"]

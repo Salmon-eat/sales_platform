@@ -132,6 +132,11 @@ def service_condition(key: str) -> ColumnElement[bool]:
     return Listing.owner_id.in_(well_rated_sellers()) if key == "rated" else Listing.is_urgent.is_(True)
 
 
+def job_switch_condition(key: str) -> ColumnElement[bool]:
+    """A job's yes/no filter: a flag of the listing; "no CV" is the employer not asking for one."""
+    return Listing.cv_required.is_(False) if key == "no_cv" else getattr(Listing, key).is_(True)
+
+
 def filter_groups(query: SearchQuery, f: Filters) -> dict[str, ColumnElement[bool]]:
     """Applied filters by group; AND between groups, OR inside a multi-value group (spec §5)
     unless the attribute is match_all (equipment: every chosen extra)."""
@@ -140,7 +145,7 @@ def filter_groups(query: SearchQuery, f: Filters) -> dict[str, ColumnElement[boo
         groups["salary_min"] = Listing.salary_monthly_min >= f.salary_min
     for key in BOOL_KEYS:
         if getattr(f, key):
-            groups[key] = getattr(Listing, key).is_(True)
+            groups[key] = job_switch_condition(key)
     if f.schedule:
         groups["schedule"] = Listing.schedule.op("&&")(cast(list(f.schedule), ARRAY(Text)))
     if f.contract:
@@ -329,7 +334,7 @@ class PostgresSearchBackend:
         columns: list[tuple[str, str, Any]] = []
         if query.rules.jobs:
             for key in BOOL_KEYS:
-                columns.append((key, "1", counter(key, getattr(Listing, key).is_(True))))
+                columns.append((key, "1", counter(key, job_switch_condition(key))))
             for value in SCHEDULES:
                 columns.append(("schedule", value, counter("schedule", Listing.schedule.any(value))))
             for value in CONTRACTS:

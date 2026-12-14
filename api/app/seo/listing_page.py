@@ -171,6 +171,7 @@ async def build_listing_detail(session: AsyncSession, listing: Listing, lang: st
         duration_months=listing.duration_months,
         attributes=attributes,
         questions=questions.public(listing.questions or [], lang),
+        cv_required=listing.cv_required,
         expires_at=listing.expires_at,
         closed_at=listing.closed_at,
         state=listing_state(listing, now),

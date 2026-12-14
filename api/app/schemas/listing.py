@@ -87,6 +87,7 @@ class ListingIn(BaseModel):
     questions: list[QuestionIn] = Field(
         default_factory=list, max_length=6, description="optional, to the candidate"
     )
+    cv_required: bool = Field(False, description="the candidate must attach a CV to apply")
     source: Source = "agency"
     employer_name: str | None = Field(None, max_length=200)
     other_profession: str | None = Field(None, max_length=80, description="only where the category asks_name")
@@ -200,6 +201,7 @@ class AdminListingDetail(BaseModel):
     attributes: dict[str, Any]
     contact: dict[str, Any]
     questions: list[dict[str, Any]] = Field(default_factory=list)
+    cv_required: bool = False
     source: Source
     employer_name: str | None
     other_profession: str | None = None

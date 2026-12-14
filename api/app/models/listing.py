@@ -76,6 +76,8 @@ class Listing(TimestampMixin, Base):
     housing: Mapped[bool] = mapped_column(default=False, server_default="false")
     no_language: Mapped[bool] = mapped_column(default=False, server_default="false")
     no_experience: Mapped[bool] = mapped_column(default=False, server_default="false")
+    # the employer asks for a CV; otherwise a candidate applies with the short form alone
+    cv_required: Mapped[bool] = mapped_column(default=False, server_default="false")
     schedule: Mapped[list[str]] = mapped_column(ARRAY(Text), default=list, server_default="{}")
     contract: Mapped[str | None] = mapped_column(String(20))
     # hiring details shown on the card page: "5 places", "from 1 October", "urgent", "for 3 months"

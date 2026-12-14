@@ -30,6 +30,8 @@ type Props = ApplicationOptions & {
   commentPlaceholder?: string;
   /** The listing's optional questions (the manager chose them); the candidate may skip them. */
   questions?: ListingQuestion[];
+  /** the employer asks for a CV: the form is not sent without the file */
+  cvRequired?: boolean;
 };
 
 type State = {
@@ -41,6 +43,7 @@ type State = {
 
 const CV_MAX = 5 * 1024 * 1024;
 const CV_TYPES = /\.(pdf|docx?|jpe?g|png)$/i;
+const CV_ERROR_KEY = { type: "cvErrorType", size: "cvErrorSize", missing: "cvErrorMissing" } as const;
 
 /** The CV goes after the application, with the one-time key the answer gave. */
 async function uploadCv(token: string, file: File): Promise<boolean> {
@@ -64,7 +67,7 @@ function utmForApplication(): Record<string, string> {
 }
 
 /** Application without registration: a manager calls back (spec §10). */
-export function ApplicationForm({ sectors, cities, title, categoryId, listingId, commentPlaceholder, questions = [] }: Props) {
+export function ApplicationForm({ sectors, cities, title, categoryId, listingId, commentPlaceholder, questions = [], cvRequired = false }: Props) {
   const t = useTranslations("apply");
   const locale = asLocale(useLocale());
   const id = useId();
@@ -81,7 +84,7 @@ export function ApplicationForm({ sectors, cities, title, categoryId, listingId,
   const human = useHumanCheck(locale);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [cvFile, setCvFile] = useState<File | null>(null);
-  const [cvError, setCvError] = useState<"type" | "size" | null>(null);
+  const [cvError, setCvError] = useState<"type" | "size" | "missing" | null>(null);
 
   function pickCv(file: File | null) {
     setCvError(null);
@@ -102,6 +105,7 @@ export function ApplicationForm({ sectors, cities, title, categoryId, listingId,
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     const text = (key: string) => String(form.get(key) ?? "").trim() || null;
+    if (cvRequired && !cvFile) return setCvError("missing");
 
     setState({ status: "sending" });
     try {
@@ -336,7 +340,7 @@ export function ApplicationForm({ sectors, cities, title, categoryId, listingId,
         </div>
       )}
 
-      {/* a CV if the person has one: never required */}
+      {/* a CV if the person has one; required only when the employer asks for it */}
       <div className="apply-cv">
         {cvFile ? (
           <p className="apply-cv__file">
@@ -347,7 +351,7 @@ export function ApplicationForm({ sectors, cities, title, categoryId, listingId,
           </p>
         ) : (
           <label className="apply-cv__pick">
-            <Paperclip size={15} aria-hidden /> {t("cvAdd")} <small className="muted">({t("optional")})</small>
+            <Paperclip size={15} aria-hidden /> {t("cvAdd")} <small className="muted">({t(cvRequired ? "cvNeeded" : "optional")})</small>
             <input
               type="file"
               accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
@@ -359,9 +363,9 @@ export function ApplicationForm({ sectors, cities, title, categoryId, listingId,
           </label>
         )}
         {cvError ? (
-          <small className="field-error">{t(cvError === "type" ? "cvErrorType" : "cvErrorSize")}</small>
+          <small className="field-error" role="alert">{t(CV_ERROR_KEY[cvError])}</small>
         ) : (
-          !cvFile && <small className="muted">{t("cvHint")}</small>
+          !cvFile && <small className="muted">{t(cvRequired ? "cvRequiredHint" : "cvHint")}</small>
         )}
       </div>
 

@@ -609,6 +609,8 @@ export type ListingDetail = ListingCard & {
   contact_ways: ContactWay[];
   /** optional questions to the candidate, answered in the application form */
   questions: ListingQuestion[];
+  /** the employer asks for a CV: the application form needs the file */
+  cv_required: boolean;
   description: string;
   photos: ListingPhoto[];
   seller?: SellerBrief | null;
@@ -721,6 +723,7 @@ export type AdminListingDetail = {
   contact: { name?: string; phone?: string; whatsapp?: string; email?: string };
   /** optional questions to the candidate: a ready-made one by key, or an own one with its text per language */
   questions: ListingQuestionSetting[];
+  cv_required: boolean;
   source: "agency" | "partner" | "employer";
   employer_name: string | null;
   is_pinned: boolean;

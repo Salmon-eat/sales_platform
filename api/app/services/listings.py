@@ -164,6 +164,7 @@ async def save_listing(
     listing.attributes = attributes
     listing.contact = data.contact.model_dump(exclude_none=True)
     listing.questions = questions.clean([q.model_dump() for q in data.questions])
+    listing.cv_required = data.cv_required
     listing.source = data.source
     listing.employer_name = data.employer_name if data.source != "agency" else None
     listing.other_profession = profession
@@ -361,6 +362,7 @@ async def admin_detail(
                 "attributes",
                 "contact",
                 "questions",
+                "cv_required",
                 "price",
                 "price_period",
                 "price_kind",

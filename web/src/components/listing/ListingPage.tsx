@@ -270,12 +270,13 @@ export async function ListingPage({ locale, resolved }: { locale: Locale; resolv
               <AppliedNotice id={listing.id} />
               <TrackListingView listingId={listing.id} />
               {/* a CV already in the account: one press instead of the whole form (loaded in the browser) */}
-              <QuickApply listingId={listing.id} accountHref={localizedPath(locale, { type: "static", key: "account" })} />
+              <QuickApply listingId={listing.id} cvRequired={listing.cv_required} accountHref={localizedPath(locale, { type: "static", key: "account" })} />
               <ApplicationForm
                 sectors={options.sectors}
                 cities={options.cities}
                 listingId={listing.id}
                 questions={listing.questions ?? []}
+                cvRequired={listing.cv_required}
                 title={t("applyTitle")}
               />
               <p className="muted small">{t("applyText")}</p>

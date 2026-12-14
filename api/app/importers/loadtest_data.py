@@ -361,6 +361,7 @@ async def create_fake_listings(
                     "housing": jobs and rng.random() < 0.35,
                     "no_language": jobs and rng.random() < 0.3,
                     "no_experience": jobs and rng.random() < 0.25,
+                    "cv_required": jobs and rng.random() < 0.1,
                     "schedule": rng.sample(["full", "part", "weekends", "shifts"], rng.randint(1, 2))
                     if jobs
                     else [],

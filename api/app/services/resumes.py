@@ -89,6 +89,9 @@ async def apply(session: AsyncSession, user: User, resume: Resume, data: ApplyIn
     if not user.phone:
         # a manager has to be able to call back; the account page asks for the number first
         raise HTTPException(status.HTTP_409_CONFLICT, "phone_required")
+    if listing.cv_required and not resume.has_file:
+        # the employer asked for a CV: the account's CV has only the fields, the file is missing
+        raise HTTPException(status.HTTP_409_CONFLICT, "cv_file_required")
 
     now = datetime.now(UTC)
     answers = {"in_spain": True} if resume.work_permit else {}

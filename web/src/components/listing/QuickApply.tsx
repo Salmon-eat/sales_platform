@@ -12,12 +12,14 @@ import { markApplied } from "@/lib/saved";
 
 type Props = {
   listingId: number;
+  /** the employer asks for a CV: one press only with the file in the account */
+  cvRequired: boolean;
   accountHref: string;
 };
 
 /** "Apply": one press for somebody whose CV is already in their account. Nothing for a guest or
  * without a CV; the CV is loaded in the browser, so the page's HTML is the same for everybody. */
-export function QuickApply({ listingId, accountHref }: Props) {
+export function QuickApply({ listingId, cvRequired, accountHref }: Props) {
   const t = useTranslations("resume");
   const locale = asLocale(useLocale());
   const resume = useMeResume(locale);
@@ -40,6 +42,7 @@ export function QuickApply({ listingId, accountHref }: Props) {
   }
 
   if (!resume) return null;
+  const missingFile = cvRequired && !resume.hasFile;
 
   if (done) {
     return (
@@ -69,7 +72,8 @@ export function QuickApply({ listingId, accountHref }: Props) {
           placeholder={t("commentPlaceholder")}
         />
       </label>
-      <button type="button" className="btn btn--primary btn--lg btn--block" onClick={send} disabled={busy}>
+      {missingFile && <p className="notice notice--warn">{t("errors.cv_file_required")}</p>}
+      <button type="button" className="btn btn--primary btn--lg btn--block" onClick={send} disabled={busy || missingFile}>
         <Send size={16} aria-hidden /> {busy ? t("sending") : t("applyNow")}
       </button>
       <Link href={accountHref} className="link-button">

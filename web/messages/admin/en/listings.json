@@ -112,6 +112,7 @@
     "housing": "Housing",
     "noLanguage": "No language needed",
     "noExperience": "No experience needed",
+    "cvRequired": "The candidate must attach a CV",
     "schedule": "Schedule",
     "contract": "Contract",
     "tagsTitle": "Job tags",

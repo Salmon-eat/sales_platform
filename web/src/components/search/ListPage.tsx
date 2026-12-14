@@ -51,7 +51,7 @@ import { SearchUnavailable } from "./SearchUnavailable";
 import { SectionRail } from "./SectionRail";
 
 // yes/no filters: the chip says the filter's own name
-const SWITCH_CHIP_KEYS = ["no_language", "no_experience", "rated", "urgent"];
+const SWITCH_CHIP_KEYS = ["no_language", "no_experience", "no_cv", "rated", "urgent"];
 const TIER2_CHIP_KEYS = [...SWITCH_CHIP_KEYS, "salary_min", "schedule", "contract", "seller", "posted", "radius"];
 
 function stateOf(resolved: ResolveOut): ListState {

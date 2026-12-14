@@ -85,6 +85,7 @@ export function ListingForm({ sections, presets, listing, readOnly = false }: Pr
     housing: listing?.housing ?? false,
     no_language: listing?.no_language ?? false,
     no_experience: listing?.no_experience ?? false,
+    cv_required: listing?.cv_required ?? false,
     is_pinned: listing?.is_pinned ?? false,
   });
   const [schedule, setSchedule] = useState<string[]>(listing?.schedule ?? []);
@@ -380,6 +381,7 @@ export function ListingForm({ sections, presets, listing, readOnly = false }: Pr
                 ["housing", t("form.housing")],
                 ["no_language", t("form.noLanguage")],
                 ["no_experience", t("form.noExperience")],
+                ["cv_required", t("form.cvRequired")],
               ] as const
             ).map(([key, label]) => (
               <label key={key} className="check">

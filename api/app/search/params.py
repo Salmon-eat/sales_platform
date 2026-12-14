@@ -13,7 +13,8 @@ from app.core.sections import is_jobs_section, is_services_section
 from app.models.listing import SELLERS
 from app.search.text import normalize
 
-BOOL_KEYS = ("housing", "no_experience", "no_language")
+# yes/no filters of jobs; "no_cv": the vacancy takes an application without a CV
+BOOL_KEYS = ("housing", "no_experience", "no_language", "no_cv")
 # yes/no filters of services: the seller is rated 4+, the provider takes urgent jobs
 SERVICE_KEYS = ("rated", "urgent")
 SCHEDULES = ("full", "part", "weekends", "shifts")
@@ -89,6 +90,7 @@ class Filters:
     housing: bool = False
     no_language: bool = False
     no_experience: bool = False
+    no_cv: bool = False
     schedule: tuple[str, ...] = ()
     contract: tuple[str, ...] = ()
     posted: str | None = None
