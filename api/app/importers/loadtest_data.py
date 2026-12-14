@@ -17,6 +17,7 @@ Triggers are disabled during the bulk insert and the search documents are rebuil
 
 import math
 import random
+from collections.abc import Sequence
 from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import delete, func, insert, select, text, update
@@ -253,31 +254,36 @@ def _title(
 
 
 async def create_fake_listings(
-    session: AsyncSession, count: int, seed: int = 42, with_photos: bool = True, towns: int = 400
+    session: AsyncSession,
+    count: int,
+    seed: int = 42,
+    with_photos: bool = True,
+    towns: int = 400,
+    section_keys: Sequence[str] = (),
 ) -> int:
-    """`towns`: how many of the biggest municipalities share the ads; more reaches villages too."""
+    """`towns`: how many of the biggest municipalities share the ads; more reaches villages too.
+    `section_keys`: only these sections (all of them when empty)."""
     rng = random.Random(seed)
 
-    sections = {
-        s.id: s
-        for s in (
-            await session.scalars(select(Section).where(Section.is_enabled, Section.kind == "listings"))
-        ).all()
-    }
+    chosen = select(Section).where(Section.is_enabled, Section.kind == "listings")
+    if section_keys:
+        chosen = chosen.where(Section.key.in_(section_keys))
+    sections = {s.id: s for s in (await session.scalars(chosen)).all()}
     if not sections:
         return 0
 
-    # Jobs go two levels deep (sector -> profession) and the ad belongs to the profession. Goods, motor
-    # and the rest are one level, so there the top level is where the ad belongs. Both lists are
-    # collected first and the choice is made per section; picking as we go would fill a whole section
-    # from its first category alone.
-    children: dict[int, list[Category]] = {}
-    tops: dict[int, list[Category]] = {}
-    for c in (await session.scalars(select(Category).where(Category.is_enabled))).all():
-        if c.section_id not in sections:
-            continue
-        (children if c.parent_id is not None else tops).setdefault(c.section_id, []).append(c)
-    categories_by_section = {sid: children.get(sid) or tops.get(sid, []) for sid in sections}
+    # An ad belongs to a category with no kinds under it: a profession in jobs, a kind under a split
+    # category, or a top category that has none (most of Services: only the lawyers' one is split, and
+    # taking "the second level wherever there is one" put every Services ad among the lawyers).
+    enabled = [
+        c for c in (await session.scalars(select(Category).where(Category.is_enabled))).all()
+        if c.section_id in sections
+    ]
+    parents = {c.parent_id for c in enabled if c.parent_id is not None}
+    categories_by_section: dict[int, list[Category]] = {}
+    for c in enabled:
+        if c.id not in parents:
+            categories_by_section.setdefault(c.section_id, []).append(c)
 
     usable = [sid for sid in sections if categories_by_section.get(sid)]
     weights = [SECTION_WEIGHTS.get(sections[sid].key, OTHER_WEIGHT) for sid in usable]

@@ -212,9 +212,13 @@ async def expire_listings_cmd() -> None:
     print(f"expired {count} listings")
 
 
-async def fake_listings_cmd(count: int, with_photos: bool, towns: int, seed: int) -> None:
+async def fake_listings_cmd(
+    count: int, with_photos: bool, towns: int, seed: int, section_keys: list[str]
+) -> None:
     async with SessionLocal() as session:
-        created = await create_fake_listings(session, count, seed=seed, with_photos=with_photos, towns=towns)
+        created = await create_fake_listings(
+            session, count, seed=seed, with_photos=with_photos, towns=towns, section_keys=section_keys
+        )
     await bump_cache_version(redis)
     print(f"created {created} fake listings (marked in contact._loadtest, removed by delete-fake-listings)")
 
@@ -327,7 +331,7 @@ async def run(args: argparse.Namespace) -> None:
             case "expire-listings":
                 await expire_listings_cmd()
             case "seed-fake-listings":
-                await fake_listings_cmd(args.count, not args.no_photos, args.towns, args.seed)
+                await fake_listings_cmd(args.count, not args.no_photos, args.towns, args.seed, args.section)
             case "pin-fake-listings":
                 await pin_fake_listings_cmd(args.share)
             case "gather-fake-listings":
@@ -394,6 +398,9 @@ def main() -> None:
     fake.add_argument("--no-photos", action="store_true", help="skip the placeholder pictures")
     fake.add_argument("--towns", type=int, default=400, help="the biggest N towns share the ads")
     fake.add_argument("--seed", type=int, default=42, help="another seed for a second batch")
+    fake.add_argument(
+        "--section", action="append", default=[], help="only this section (key); can be repeated"
+    )
     pins = sub.add_parser("pin-fake-listings", help="pin a share of the fake ads near their towns (local)")
     pins.add_argument("--share", type=float, default=0.4)
     gather = sub.add_parser(
