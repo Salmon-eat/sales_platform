@@ -31,6 +31,7 @@ CE_SPECS = [
         (400, None, "week", 1732),  # × 4.33
         (None, 2000, "month", 2000),  # only max given
         (None, None, None, None),
+        (120, 150, "trip", None),  # no honest monthly figure for a per-trip pay
     ],
 )
 def test_monthly_salary_normalization(salary_min, salary_max, period, expected) -> None:  # noqa: ANN001
@@ -154,6 +155,18 @@ def test_listing_in_one_text_per_language() -> None:
 def test_listing_in_salary_needs_period() -> None:
     with pytest.raises(ValidationError, match="salary_period_required"):
         ListingIn(**BASE, salary_min=1500)
+
+
+def test_listing_in_salary_needs_gross_or_net() -> None:
+    with pytest.raises(ValidationError, match="salary_basis_required"):
+        ListingIn(**BASE, salary_min=1500, salary_period="month")
+    data = ListingIn(**BASE, salary_min=120, salary_period="trip", salary_basis="net")
+    assert (data.salary_period, data.salary_basis) == ("trip", "net")
+
+
+def test_listing_in_no_salary_drops_basis() -> None:
+    data = ListingIn(**BASE, salary_basis="gross")
+    assert data.salary_basis is None
 
 
 def test_listing_in_spain_wide_drops_location() -> None:

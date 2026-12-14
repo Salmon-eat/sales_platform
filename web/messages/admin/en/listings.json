@@ -12,13 +12,15 @@
     "hour": "per hour",
     "day": "per day",
     "week": "per week",
-    "month": "per month"
+    "month": "per month",
+    "trip": "per trip"
   },
   "periodShort": {
     "hour": "/h",
     "day": "/day",
     "week": "/wk",
-    "month": "/mo"
+    "month": "/mo",
+    "trip": "/trip"
   },
   "schedule": {
     "full": "Full-time",
@@ -103,7 +105,9 @@
     "salaryFrom": "From, €",
     "salaryTo": "To, €",
     "salaryPeriod": "Period",
+    "salaryBasis": "Gross or net",
     "salaryMonthly": "≈ {amount} per month — the “salary from” filter uses this amount",
+    "salaryTrip": "A per-trip pay is not turned into a monthly figure, so the “salary from” filter will not find this ad",
     "salaryWarn": "You can publish without a salary, but such jobs get noticeably fewer applications. The site will show “Salary not specified”.",
     "housing": "Housing",
     "noLanguage": "No language needed",
@@ -140,7 +144,7 @@
     "caption": "Card preview (as in the list on the site)",
     "untitled": "Job title",
     "noSalary": "Salary not specified",
-    "perPeriod": "{period, select, hour {per hour} day {per day} week {per week} other {per month}}",
+    "perPeriod": "{period, select, hour {per hour} day {per day} week {per week} trip {per trip} other {per month}}",
     "urgent": "Urgent",
     "agency": "Citobazar agency",
     "company": "Company",
@@ -167,5 +171,9 @@
     "village": "village",
     "villageMark": "(village)",
     "municipality": "municipality"
+  },
+  "basis": {
+    "gross": "gross",
+    "net": "net"
   }
 }

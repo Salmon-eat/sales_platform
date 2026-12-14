@@ -113,6 +113,9 @@ export type ApplicationOptions = {
 export type Lang = Locale;
 export type ListingStatus = "draft" | "pending" | "active" | "paused" | "expired" | "closed" | "rejected";
 export type SalaryPeriod = "hour" | "day" | "week" | "month";
+/** a vacancy's pay period: a driver can be paid per trip; a price or a wish in a CV cannot */
+export type PayPeriod = SalaryPeriod | "trip";
+export type SalaryBasis = "gross" | "net";
 export type Contract = "indefinido" | "temporal" | "fijo_discontinuo";
 export type ListingAction = "publish" | "pause" | "resume" | "close" | "extend";
 
@@ -137,7 +140,8 @@ export type ListingCard = {
   location_scope: "local" | "spain_wide";
   salary_min: number | null;
   salary_max: number | null;
-  salary_period: SalaryPeriod | null;
+  salary_period: PayPeriod | null;
+  salary_basis: SalaryBasis | null;
   /** everything outside jobs: the price shown on the card */
   price?: number | null;
   price_period?: SalaryPeriod | null;
@@ -677,7 +681,8 @@ export type AdminListingItem = {
   location_scope: "local" | "spain_wide";
   salary_min: number | null;
   salary_max: number | null;
-  salary_period: SalaryPeriod | null;
+  salary_period: PayPeriod | null;
+  salary_basis: SalaryBasis | null;
   is_pinned: boolean;
   published_at: string | null;
   expires_at: string | null;
@@ -700,7 +705,8 @@ export type AdminListingDetail = {
   original_lang: Lang;
   salary_min: number | null;
   salary_max: number | null;
-  salary_period: SalaryPeriod | null;
+  salary_period: PayPeriod | null;
+  salary_basis: SalaryBasis | null;
   salary_monthly_min: number | null;
   housing: boolean;
   no_language: boolean;

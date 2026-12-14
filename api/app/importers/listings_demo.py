@@ -59,6 +59,7 @@ async def seed_demo_listings(session: AsyncSession) -> int:
                     "salary_min",
                     "salary_max",
                     "salary_period",
+                    "salary_basis",
                     "housing",
                     "no_language",
                     "no_experience",

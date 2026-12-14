@@ -12,13 +12,15 @@
     "hour": "por hora",
     "day": "por día",
     "week": "por semana",
-    "month": "al mes"
+    "month": "al mes",
+    "trip": "por viaje"
   },
   "periodShort": {
     "hour": "/h",
     "day": "/día",
     "week": "/sem",
-    "month": "/mes"
+    "month": "/mes",
+    "trip": "/viaje"
   },
   "schedule": {
     "full": "Jornada completa",
@@ -103,7 +105,9 @@
     "salaryFrom": "Desde, €",
     "salaryTo": "Hasta, €",
     "salaryPeriod": "Periodo",
+    "salaryBasis": "Bruto o neto",
     "salaryMonthly": "≈ {amount} al mes: el filtro «salario desde» usa esta cantidad",
+    "salaryTrip": "El pago por viaje no se convierte en una cifra mensual: el filtro «salario desde» no encontrará este anuncio",
     "salaryWarn": "Se puede publicar sin salario, pero estas ofertas reciben bastantes menos solicitudes. En la web aparecerá «Salario no indicado».",
     "housing": "Alojamiento",
     "noLanguage": "Sin idioma",
@@ -140,7 +144,7 @@
     "caption": "Vista previa de la tarjeta (como en el listado de la web)",
     "untitled": "Título de la oferta",
     "noSalary": "Salario no indicado",
-    "perPeriod": "{period, select, hour {por hora} day {por día} week {por semana} other {al mes}}",
+    "perPeriod": "{period, select, hour {por hora} day {por día} week {por semana} trip {por viaje} other {al mes}}",
     "urgent": "Urgente",
     "agency": "Agencia Citobazar",
     "company": "Empresa",
@@ -167,5 +171,9 @@
     "village": "pueblo",
     "villageMark": "(pueblo)",
     "municipality": "municipio"
+  },
+  "basis": {
+    "gross": "bruto",
+    "net": "neto"
   }
 }

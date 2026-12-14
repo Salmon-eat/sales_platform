@@ -1,7 +1,3 @@
-import type { SalaryPeriod } from "./types";
-
-export const MONTHLY_FACTOR: Record<SalaryPeriod, number> = { hour: 160, day: 21.7, week: 4.33, month: 1 };
-
 export function formatEuro(value: number, locale: string): string {
   return `€${new Intl.NumberFormat(locale === "es" ? "es" : "uk", { useGrouping: true }).format(value)}`;
 }

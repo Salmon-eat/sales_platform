@@ -6,7 +6,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState, useTransition } from "react";
 
 import { LOCALES } from "@/i18n/routing";
-import { formatEuro, formatSalaryRange, MONTHLY_FACTOR } from "@/lib/listing-format";
+import { formatEuro, formatSalaryRange } from "@/lib/listing-format";
+import { monthlyAmount, PAY_PERIODS } from "@/lib/salary";
 import { MAX_TEXT_VALUE } from "@/lib/taxonomy";
 import type {
   AdminAttribute,
@@ -16,8 +17,9 @@ import type {
   Lang,
   ListingQuestionSetting,
   LocationBrief,
+  PayPeriod,
   QuestionPreset,
-  SalaryPeriod,
+  SalaryBasis,
 } from "@/lib/types";
 
 import { saveListing } from "../../listing-actions";
@@ -27,7 +29,7 @@ import { QuestionsFieldset } from "./QuestionsFieldset";
 
 type Text = { title: string; description: string; requirements: string; conditions: string };
 const LANGS: readonly Lang[] = LOCALES;
-const PERIODS: SalaryPeriod[] = ["hour", "day", "week", "month"];
+const BASES: SalaryBasis[] = ["gross", "net"];
 const SCHEDULES = ["full", "part", "weekends", "shifts"] as const;
 const CONTRACTS = ["indefinido", "temporal", "fijo_discontinuo"] as const;
 const SOURCES = ["agency", "partner", "employer"] as const;
@@ -76,7 +78,9 @@ export function ListingForm({ sections, presets, listing, readOnly = false }: Pr
   const [texts, setTexts] = useState(() => initialTexts(listing));
   const [salaryMin, setSalaryMin] = useState(listing?.salary_min?.toString() ?? "");
   const [salaryMax, setSalaryMax] = useState(listing?.salary_max?.toString() ?? "");
-  const [period, setPeriod] = useState<SalaryPeriod | "">(listing?.salary_period ?? "month");
+  const [period, setPeriod] = useState<PayPeriod>(listing?.salary_period ?? "month");
+  // no default: gross or net is the author's statement, an older ad without it asks for it on save
+  const [basis, setBasis] = useState<SalaryBasis | "">(listing?.salary_basis ?? "");
   const [flags, setFlags] = useState({
     housing: listing?.housing ?? false,
     no_language: listing?.no_language ?? false,
@@ -136,10 +140,8 @@ export function ListingForm({ sections, presets, listing, readOnly = false }: Pr
     (key === "housing_cost" && !flags.housing) ||
     (key === "route_countries" && !ABROAD_SCOPES.has(String(attributes.route_scope)));
 
-  const monthly =
-    period && (toInt(salaryMin) ?? toInt(salaryMax)) !== null
-      ? Math.round(((toInt(salaryMin) ?? toInt(salaryMax)) as number) * MONTHLY_FACTOR[period])
-      : null;
+  const hasSalary = (toInt(salaryMin) ?? toInt(salaryMax)) !== null;
+  const monthly = monthlyAmount(toInt(salaryMin) ?? toInt(salaryMax), period);
 
   function changeCategory(id: number | null) {
     setCategoryId(id);
@@ -193,7 +195,8 @@ export function ListingForm({ sections, presets, listing, readOnly = false }: Pr
       // no "pin": the admin has no map yet, and leaving it out keeps the ad's pin as it is
       salary_min: toInt(salaryMin),
       salary_max: toInt(salaryMax),
-      salary_period: toInt(salaryMin) !== null || toInt(salaryMax) !== null ? period || null : null,
+      salary_period: hasSalary ? period : null,
+      salary_basis: hasSalary ? basis || null : null,
       ...flags,
       schedule,
       contract: contract || null,
@@ -343,10 +346,21 @@ export function ListingForm({ sections, presets, listing, readOnly = false }: Pr
             </label>
             <label className="field">
               <span>{t("form.salaryPeriod")}</span>
-              <select value={period} onChange={(e) => setPeriod(e.target.value as SalaryPeriod)}>
-                {PERIODS.map((p) => (
+              <select value={period} onChange={(e) => setPeriod(e.target.value as PayPeriod)}>
+                {PAY_PERIODS.map((p) => (
                   <option key={p} value={p}>
                     {t(`period.${p}`)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="field">
+              <span>{t("form.salaryBasis")}</span>
+              <select value={basis} required={hasSalary} onChange={(e) => setBasis(e.target.value as SalaryBasis | "")}>
+                <option value="">—</option>
+                {BASES.map((b) => (
+                  <option key={b} value={b}>
+                    {t(`basis.${b}`)}
                   </option>
                 ))}
               </select>
@@ -355,7 +369,8 @@ export function ListingForm({ sections, presets, listing, readOnly = false }: Pr
           {monthly !== null && period !== "month" && (
             <p className="muted small">{t("form.salaryMonthly", { amount: formatEuro(monthly, locale) })}</p>
           )}
-          {toInt(salaryMin) === null && toInt(salaryMax) === null && (
+          {hasSalary && monthly === null && <p className="muted small">{t("form.salaryTrip")}</p>}
+          {!hasSalary && (
             <p className="notice notice--warn">{t("form.salaryWarn")}</p>
           )}
 
@@ -539,7 +554,10 @@ export function ListingForm({ sections, presets, listing, readOnly = false }: Pr
             {salaryText ? (
               <>
                 <strong>{salaryText}</strong>
-                <small>{t("preview.perPeriod", { period: period || "month" })}</small>
+                <small>
+                  {t("preview.perPeriod", { period })}
+                  {basis && ` · ${t(`basis.${basis}`)}`}
+                </small>
               </>
             ) : (
               <span className="job-card-nosalary">{t("preview.noSalary")}</span>

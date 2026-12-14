@@ -225,6 +225,7 @@ def _money(rng: random.Random, section_key: str) -> dict[str, object]:
         return {
             "salary_min": salary,
             "salary_period": period,
+            "salary_basis": rng.choice(["gross", "net"]) if period else None,
             "salary_monthly_min": monthly_min(salary, None, period),
         }
     low, high, monthly, free = PRICES.get(section_key, (10, 500, 0.0, 0.2))

@@ -3,6 +3,7 @@
   "duplicate_language": "Each language can appear only once",
   "location_required": "Choose a city or “All of Spain”",
   "salary_period_required": "Choose the salary period",
+  "salary_basis_required": "Say whether the salary is gross or net",
   "salary_range": "The maximum salary is lower than the minimum",
   "employer_required": "Enter the company name for a partner or employer",
   "category_not_found": "Profession not found",

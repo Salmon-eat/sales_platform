@@ -8,6 +8,9 @@ from app.schemas.common import Lang
 
 ListingStatus = Literal["draft", "pending", "active", "paused", "expired", "closed", "rejected"]
 SalaryPeriod = Literal["hour", "day", "week", "month"]
+# a vacancy's pay period: a driver can be paid per trip, a price or a wish in a CV is not
+PayPeriod = Literal["hour", "day", "week", "month", "trip"]
+SalaryBasis = Literal["gross", "net"]
 Schedule = Literal["full", "part", "weekends", "shifts"]
 Contract = Literal["indefinido", "temporal", "fijo_discontinuo"]
 Source = Literal["agency", "partner", "employer", "private"]
@@ -64,7 +67,8 @@ class ListingIn(BaseModel):
     )
     salary_min: int | None = Field(None, ge=0, le=1_000_000)
     salary_max: int | None = Field(None, ge=0, le=1_000_000)
-    salary_period: SalaryPeriod | None = None
+    salary_period: PayPeriod | None = None
+    salary_basis: SalaryBasis | None = Field(None, description="required with a salary")
     # outside the jobs section: what the thing costs
     price: int | None = Field(None, ge=0, le=100_000_000)
     price_period: SalaryPeriod | None = Field(None, description="null = one-off; month for rent, etc.")
@@ -102,8 +106,10 @@ class ListingIn(BaseModel):
         has_salary = self.salary_min is not None or self.salary_max is not None
         if has_salary and self.salary_period is None:
             raise ValueError("salary_period_required")
+        if has_salary and self.salary_basis is None:
+            raise ValueError("salary_basis_required")
         if not has_salary:
-            self.salary_period = None
+            self.salary_period, self.salary_basis = None, None
         if self.salary_min is not None and self.salary_max is not None and self.salary_max < self.salary_min:
             raise ValueError("salary_range")
         if self.source != "agency" and not self.employer_name:
@@ -154,7 +160,8 @@ class AdminListingItem(BaseModel):
     location_scope: LocationScope
     salary_min: int | None
     salary_max: int | None
-    salary_period: SalaryPeriod | None
+    salary_period: PayPeriod | None
+    salary_basis: SalaryBasis | None
     is_pinned: bool
     published_at: datetime | None
     expires_at: datetime | None
@@ -175,7 +182,8 @@ class AdminListingDetail(BaseModel):
     original_lang: str
     salary_min: int | None
     salary_max: int | None
-    salary_period: SalaryPeriod | None
+    salary_period: PayPeriod | None
+    salary_basis: SalaryBasis | None
     salary_monthly_min: int | None
     price: int | None = None
     price_period: SalaryPeriod | None = None
@@ -247,7 +255,8 @@ class ListingCard(BaseModel):
     location_scope: LocationScope
     salary_min: int | None
     salary_max: int | None
-    salary_period: SalaryPeriod | None
+    salary_period: PayPeriod | None
+    salary_basis: SalaryBasis | None
     # everything outside the jobs section: the price people see first on the card
     price: int | None = None
     price_period: SalaryPeriod | None = Field(None, description="null = one-off, else per month/day/hour")

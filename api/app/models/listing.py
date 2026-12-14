@@ -24,7 +24,10 @@ from app.models.user import working_accounts
 
 # a visitor's ad goes draft -> pending (waiting for a manager) -> active or rejected
 LISTING_STATUSES = ("draft", "pending", "active", "paused", "expired", "closed", "rejected")
-SALARY_PERIODS = ("hour", "day", "week", "month")
+# a driver can be paid per trip (owner, 2026-12-14); a price is never "per trip"
+SALARY_PERIODS = ("hour", "day", "week", "month", "trip")
+# a vacancy says whether its salary is before or after taxes
+SALARY_BASES = ("gross", "net")
 PRICE_PERIODS = ("hour", "day", "week", "month")
 # fixed: a number; negotiable: a number, open to offers; free: giving it away; from: "starting at"
 PRICE_KINDS = ("fixed", "negotiable", "free", "from")
@@ -60,6 +63,8 @@ class Listing(TimestampMixin, Base):
     salary_max: Mapped[int | None]
     salary_period: Mapped[str | None] = mapped_column(String(10))
     salary_monthly_min: Mapped[int | None]
+    # gross | net; required with every new salary, older ads may lack it
+    salary_basis: Mapped[str | None] = mapped_column(String(5))
 
     # outside the jobs section the price is what people look at first
     price: Mapped[int | None]

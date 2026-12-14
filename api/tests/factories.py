@@ -97,8 +97,10 @@ class Make:
             )
         )
 
-    async def listing(self, owner: User | None, status: str = "active", **fields: Any) -> Listing:
-        category = await self.category()
+    async def listing(
+        self, owner: User | None, status: str = "active", category: Category | None = None, **fields: Any
+    ) -> Listing:
+        category = category or await self.category()
         fields.setdefault("contact", {"phone": "+34600000000"})
         fields.setdefault("location_scope", "spain_wide")
         if status == "active":

@@ -177,7 +177,11 @@
       "rooms": "{value, select, 0 {Студия} other {{value} комн.}}",
       "bathrooms": "{value} ван.",
       "area": "{value} м²"
-    }
+    },
+    "perTrip": "/рейс",
+    "unitTrip": "за рейс",
+    "salaryGross": "брутто",
+    "salaryNet": "нетто"
   },
   "apply": {
     "badge": "Бесплатно",

@@ -177,7 +177,11 @@
       "rooms": "{value, select, 0 {Estudio} other {{value} hab.}}",
       "bathrooms": "{n, plural, one {{value} baño} other {{value} baños}}",
       "area": "{value} m²"
-    }
+    },
+    "perTrip": "/viaje",
+    "unitTrip": "por viaje",
+    "salaryGross": "bruto",
+    "salaryNet": "neto"
   },
   "apply": {
     "badge": "Gratis",

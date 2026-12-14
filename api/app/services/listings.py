@@ -144,10 +144,11 @@ async def save_listing(
     # the language shown where a translation is missing: Spanish, else the first filled one
     langs = {t.lang for t in data.translations}
     listing.original_lang = next(code for code in LANGS if code in langs)
-    listing.salary_min, listing.salary_max, listing.salary_period = (
+    listing.salary_min, listing.salary_max, listing.salary_period, listing.salary_basis = (
         data.salary_min,
         data.salary_max,
         data.salary_period,
+        data.salary_basis,
     )
     listing.salary_monthly_min = monthly_min(data.salary_min, data.salary_max, data.salary_period)
     listing.price, listing.price_period, listing.price_kind = data.price, data.price_period, data.price_kind
@@ -311,6 +312,7 @@ async def admin_items(
                 salary_min=item.salary_min,
                 salary_max=item.salary_max,
                 salary_period=item.salary_period,
+                salary_basis=item.salary_basis,
                 is_pinned=item.is_pinned,
                 published_at=item.published_at,
                 expires_at=item.expires_at,
@@ -340,6 +342,7 @@ async def admin_detail(
                 "salary_min",
                 "salary_max",
                 "salary_period",
+                "salary_basis",
                 "salary_monthly_min",
                 "housing",
                 "no_language",
@@ -441,6 +444,7 @@ async def public_cards(session: AsyncSession, listings: list[Listing], lang: str
                 salary_min=item.salary_min,
                 salary_max=item.salary_max,
                 salary_period=item.salary_period,
+                salary_basis=item.salary_basis,
                 housing=item.housing,
                 no_language=item.no_language,
                 no_experience=item.no_experience,

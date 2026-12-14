@@ -8,10 +8,10 @@ import { useCardBasics } from "@/components/home/card-basics";
 import { FavoriteButton } from "@/components/saved/FavoriteButton";
 import type { Locale } from "@/i18n/routing";
 import { ago, formatSalaryRange } from "@/lib/listing-format";
+import { BASIS_KEY, UNIT_KEY } from "@/lib/salary";
 import { useApplied } from "@/lib/saved";
 import type { CardTag, ListingCard as Card } from "@/lib/types";
 
-const UNIT = { month: "unitMonth", hour: "unitHour", day: "unitDay", week: "unitWeek" } as const;
 /** enough to see what makes this job attractive; the rest is "+N" and on the job page */
 const MAX_TAGS = 7;
 
@@ -71,7 +71,10 @@ export function ListingCard({ listing, locale, note }: { listing: Card; locale: 
         {salary ? (
           <>
             <strong>{salary}</strong>
-            <small>{t(UNIT[listing.salary_period ?? "month"])}</small>
+            <small>
+              {t(UNIT_KEY[listing.salary_period ?? "month"])}
+              {listing.salary_basis && ` · ${t(BASIS_KEY[listing.salary_basis])}`}
+            </small>
           </>
         ) : (
           <span className="job-card-nosalary">{t("salaryNone")}</span>

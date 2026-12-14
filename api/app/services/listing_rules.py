@@ -24,9 +24,10 @@ SPAIN_WIDE_SLUG = {
 
 
 def monthly_min(salary_min: int | None, salary_max: int | None, period: str | None) -> int | None:
-    """Lower bound per month; a listing without salary drops out of `salary_min` filters."""
+    """Lower bound per month; a listing without salary drops out of `salary_min` filters, and so does a
+    per-trip pay: how many trips make a month is not ours to guess."""
     base = salary_min if salary_min is not None else salary_max
-    if base is None or period is None:
+    if base is None or period not in MONTHLY_FACTOR:
         return None
     return round(base * MONTHLY_FACTOR[period])
 

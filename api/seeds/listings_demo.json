@@ -3,7 +3,7 @@
   "listings": [
     {
       "category": "conductor-de-frigorifico", "city": "valencia", "status": "active", "hours_ago": 2, "is_pinned": true,
-      "salary_min": 2800, "salary_max": 3200, "salary_period": "month", "housing": true, "schedule": ["full"], "contract": "indefinido",
+      "salary_min": 2800, "salary_max": 3200, "salary_period": "month", "salary_basis": "gross", "housing": true, "schedule": ["full"], "contract": "indefinido",
       "attributes": { "licence_class": ["ce"], "cap_95": true, "route_scope": "internacional", "weeks_on_off": "3-1" },
       "original_lang": "uk",
       "translations": {
@@ -13,7 +13,7 @@
     },
     {
       "category": "ayudante-cocina", "city": "malaga", "status": "active", "hours_ago": 5,
-      "salary_min": 1500, "salary_period": "month", "no_language": true, "schedule": ["full", "shifts"], "contract": "temporal",
+      "salary_min": 1500, "salary_period": "month", "salary_basis": "gross", "no_language": true, "schedule": ["full", "shifts"], "contract": "temporal",
       "original_lang": "es",
       "translations": {
         "es": { "title": "Ayudante de cocina", "description": "Restaurante en el centro de Málaga busca ayudante de cocina para la temporada de verano. Preparación de ingredientes y limpieza de la cocina.", "conditions": "Comida incluida, contrato de 6 meses." },
@@ -22,7 +22,7 @@
     },
     {
       "category": "solador", "city": "barcelona", "status": "active", "hours_ago": 9,
-      "salary_min": 16, "salary_max": 18, "salary_period": "hour", "schedule": ["full"], "contract": "temporal",
+      "salary_min": 16, "salary_max": 18, "salary_period": "hour", "salary_basis": "gross", "schedule": ["full"], "contract": "temporal",
       "original_lang": "uk",
       "translations": {
         "uk": { "title": "Плиточник", "description": "Ремонт квартир і комерційних приміщень у Барселоні. Укладання плитки, підготовка поверхонь.", "requirements": "Досвід від 2 років, власний базовий інструмент.", "conditions": "Оплата щотижня, об'єкти в межах міста." },
@@ -31,7 +31,7 @@
     },
     {
       "category": "recogida-fruta", "city": "murcia", "status": "active", "hours_ago": 20,
-      "salary_min": 1400, "salary_period": "month", "housing": true, "no_language": true, "no_experience": true, "schedule": ["full"], "contract": "temporal",
+      "salary_min": 1400, "salary_period": "month", "salary_basis": "gross", "housing": true, "no_language": true, "no_experience": true, "schedule": ["full"], "contract": "temporal",
       "original_lang": "uk",
       "translations": {
         "uk": { "title": "Збір фруктів, сезон", "description": "Збір лимонів і апельсинів у регіоні Мурсія. Сезон з листопада по травень, можна приїхати парою.", "conditions": "Житло від роботодавця, транспорт до поля." },
@@ -41,7 +41,7 @@
     },
     {
       "category": "conductor-de-camion-lona", "city": null, "status": "active", "hours_ago": 30,
-      "salary_min": 3200, "salary_max": 3600, "salary_period": "month", "schedule": ["full"], "contract": "indefinido",
+      "salary_min": 3200, "salary_max": 3600, "salary_period": "month", "salary_basis": "gross", "schedule": ["full"], "contract": "indefinido",
       "source": "partner", "employer_name": "TransIberia Logística",
       "attributes": { "licence_class": ["ce"], "adr": true, "cap_95": true, "route_scope": "nacional", "weeks_on_off": "4-2" },
       "original_lang": "uk",
@@ -54,7 +54,7 @@
     },
     {
       "category": "conductor-camion-rigido", "city": "zaragoza", "status": "active", "hours_ago": 40,
-      "salary_min": 2100, "salary_period": "month", "schedule": ["full"], "contract": "indefinido",
+      "salary_min": 2100, "salary_period": "month", "salary_basis": "gross", "schedule": ["full"], "contract": "indefinido",
       "attributes": { "licence_class": ["c"] },
       "original_lang": "es",
       "translations": {
@@ -64,7 +64,7 @@
     },
     {
       "category": "repartidor", "city": "madrid", "status": "active", "hours_ago": 3,
-      "salary_min": 12, "salary_period": "hour", "no_experience": true, "schedule": ["part", "weekends"], "contract": "temporal",
+      "salary_min": 12, "salary_period": "hour", "salary_basis": "gross", "no_experience": true, "schedule": ["part", "weekends"], "contract": "temporal",
       "original_lang": "es",
       "translations": {
         "es": { "title": "Repartidor en furgoneta, fines de semana", "description": "Reparto de paquetería de última milla en Madrid los fines de semana. Furgoneta de empresa.", "requirements": "Carnet B, conocimiento básico de la ciudad." }
@@ -72,7 +72,7 @@
     },
     {
       "category": "carretillero", "city": "alicante", "status": "active", "hours_ago": 50,
-      "salary_min": 1650, "salary_period": "month", "schedule": ["shifts"], "contract": "temporal",
+      "salary_min": 1650, "salary_period": "month", "salary_basis": "gross", "schedule": ["shifts"], "contract": "temporal",
       "original_lang": "es",
       "translations": {
         "es": { "title": "Carretillero para almacén logístico", "description": "Carga y descarga de camiones y ubicación de palets en un almacén del polígono industrial de Alicante. Turnos rotativos.", "requirements": "Carnet de carretillero en vigor." },
@@ -81,7 +81,7 @@
     },
     {
       "category": "albanil", "city": "sevilla", "status": "active", "hours_ago": 70,
-      "salary_min": 90, "salary_max": 110, "salary_period": "day", "schedule": ["full"], "contract": "temporal",
+      "salary_min": 90, "salary_max": 110, "salary_period": "day", "salary_basis": "gross", "schedule": ["full"], "contract": "temporal",
       "original_lang": "uk",
       "translations": {
         "uk": { "title": "Муляр на будівництво житлового комплексу", "description": "Кладка стін і перегородок на новобудові в Севільї. Робота на 4–6 місяців.", "requirements": "Досвід кладки від 1 року." },
@@ -90,7 +90,7 @@
     },
     {
       "category": "electricista", "city": "bilbao", "status": "active", "hours_ago": 90,
-      "salary_min": 2200, "salary_max": 2500, "salary_period": "month", "schedule": ["full"], "contract": "indefinido",
+      "salary_min": 2200, "salary_max": 2500, "salary_period": "month", "salary_basis": "gross", "schedule": ["full"], "contract": "indefinido",
       "original_lang": "es",
       "translations": {
         "es": { "title": "Electricista de mantenimiento industrial", "description": "Mantenimiento eléctrico preventivo y correctivo en planta industrial de Bilbao.", "requirements": "FP de electricidad o experiencia equivalente." },
@@ -100,7 +100,7 @@
     },
     {
       "category": "camarero", "city": "palma", "status": "active", "hours_ago": 12,
-      "salary_min": 1600, "salary_period": "month", "housing": true, "schedule": ["shifts"], "contract": "fijo_discontinuo",
+      "salary_min": 1600, "salary_period": "month", "salary_basis": "gross", "housing": true, "schedule": ["shifts"], "contract": "fijo_discontinuo",
       "original_lang": "uk",
       "translations": {
         "uk": { "title": "Офіціант у готель на Майорці", "description": "Робота в ресторані готелю в Пальмі на сезон з квітня по жовтень.", "requirements": "Базова англійська або іспанська.", "conditions": "Житло і харчування від готелю." },
@@ -109,7 +109,7 @@
     },
     {
       "category": "cocinero", "city": "marbella", "status": "active", "hours_ago": 60,
-      "salary_min": 2000, "salary_max": 2300, "salary_period": "month", "schedule": ["full"], "contract": "indefinido",
+      "salary_min": 2000, "salary_max": 2300, "salary_period": "month", "salary_basis": "gross", "schedule": ["full"], "contract": "indefinido",
       "original_lang": "es",
       "translations": {
         "es": { "title": "Cocinero para restaurante mediterráneo", "description": "Cocina mediterránea y parrilla en restaurante de Marbella con terraza.", "requirements": "Experiencia en cocina de producción." },
@@ -118,7 +118,7 @@
     },
     {
       "category": "limpieza-hoteles", "city": "benidorm", "status": "active", "hours_ago": 26,
-      "salary_min": 1450, "salary_period": "month", "housing": true, "no_language": true, "schedule": ["full"], "contract": "temporal",
+      "salary_min": 1450, "salary_period": "month", "salary_basis": "gross", "housing": true, "no_language": true, "schedule": ["full"], "contract": "temporal",
       "original_lang": "uk",
       "translations": {
         "uk": { "title": "Покоївка в готель у Бенідормі", "description": "Прибирання номерів і загальних зон у готелі 4*. Навчання на місці.", "conditions": "Житло поруч із готелем, іспанська не потрібна." },
@@ -128,7 +128,7 @@
     },
     {
       "category": "limpieza-hogar", "city": "barcelona", "status": "active", "hours_ago": 100,
-      "salary_min": 11, "salary_period": "hour", "schedule": ["part"], "contract": "temporal",
+      "salary_min": 11, "salary_period": "hour", "salary_basis": "gross", "schedule": ["part"], "contract": "temporal",
       "original_lang": "ru",
       "translations": {
         "ru": { "title": "Уборка квартир, частичная занятость", "description": "Уборка квартир клиентов клининговой компании в Барселоне, 4–5 часов в день.", "requirements": "Аккуратность, опыт приветствуется." },
@@ -137,7 +137,7 @@
     },
     {
       "category": "invernadero", "city": "almeria", "status": "active", "hours_ago": 110,
-      "salary_min": 1300, "salary_period": "month", "housing": true, "no_language": true, "no_experience": true, "schedule": ["full"], "contract": "temporal",
+      "salary_min": 1300, "salary_period": "month", "salary_basis": "gross", "housing": true, "no_language": true, "no_experience": true, "schedule": ["full"], "contract": "temporal",
       "original_lang": "uk",
       "translations": {
         "uk": { "title": "Робота в теплицях, Альмерія", "description": "Догляд за томатами й перцем у теплицях, збір урожаю. Можна без досвіду.", "conditions": "Житло, транспорт до теплиць." },
@@ -146,7 +146,7 @@
     },
     {
       "category": "cuidado-mayores", "city": "valencia", "status": "active", "hours_ago": 36,
-      "salary_min": 1250, "salary_period": "month", "housing": true, "schedule": ["full"], "contract": "indefinido",
+      "salary_min": 1250, "salary_period": "month", "salary_basis": "gross", "housing": true, "schedule": ["full"], "contract": "indefinido",
       "original_lang": "uk",
       "translations": {
         "uk": { "title": "Доглядальниця з проживанням", "description": "Догляд за літньою жінкою в родині у Валенсії: побут, приготування їжі, прогулянки.", "requirements": "Базова іспанська, досвід догляду.", "conditions": "Проживання й харчування в родині, 2 вихідних на тиждень." },
@@ -155,7 +155,7 @@
     },
     {
       "category": "mozo-almacen", "city": "getafe", "status": "active", "hours_ago": 7,
-      "salary_min": 1500, "salary_period": "month", "no_experience": true, "schedule": ["shifts"], "contract": "temporal",
+      "salary_min": 1500, "salary_period": "month", "salary_basis": "gross", "no_experience": true, "schedule": ["shifts"], "contract": "temporal",
       "original_lang": "es",
       "translations": {
         "es": { "title": "Mozo de almacén, preparación de pedidos", "description": "Preparación de pedidos con escáner en centro logístico de Getafe. Turnos de mañana y tarde.", "conditions": "Incorporación inmediata, posibilidad de contrato indefinido." },
@@ -164,7 +164,7 @@
     },
     {
       "category": "operario", "city": "vitoria-gasteiz", "status": "draft",
-      "salary_min": 1700, "salary_period": "month", "schedule": ["shifts"], "contract": "temporal",
+      "salary_min": 1700, "salary_period": "month", "salary_basis": "gross", "schedule": ["shifts"], "contract": "temporal",
       "original_lang": "es",
       "translations": {
         "es": { "title": "Operario de producción en fábrica de componentes", "description": "Línea de montaje de componentes de automoción en Vitoria-Gasteiz." },
@@ -173,7 +173,7 @@
     },
     {
       "category": "empaquetado", "city": "lleida", "status": "paused", "hours_ago": 150,
-      "salary_min": 10, "salary_period": "hour", "no_language": true, "schedule": ["full"], "contract": "temporal",
+      "salary_min": 10, "salary_period": "hour", "salary_basis": "gross", "no_language": true, "schedule": ["full"], "contract": "temporal",
       "original_lang": "uk",
       "translations": {
         "uk": { "title": "Пакувальник фруктів", "description": "Сортування й пакування персиків і груш на складі в Льєйді. Сезон липень — вересень." }
@@ -181,7 +181,7 @@
     },
     {
       "category": "conductor-adr-mercancias-peligrosas", "city": "a-coruna", "status": "active", "hours_ago": 900, "expires_in_days": -2,
-      "salary_min": 2600, "salary_period": "month", "schedule": ["full"], "contract": "indefinido",
+      "salary_min": 2600, "salary_period": "month", "salary_basis": "gross", "schedule": ["full"], "contract": "indefinido",
       "attributes": { "licence_class": ["ce"], "adr": true, "route_scope": "nacional", "weeks_on_off": "2-1" },
       "original_lang": "es",
       "translations": {

@@ -5671,46 +5671,6 @@
               "facet_order": 32
             },
             {
-              "key": "salary_basis",
-              "type": "enum",
-              "label": {
-                "es": "El salario indicado es",
-                "en": "The salary shown is",
-                "pt": "O salário indicado é",
-                "fr": "Le salaire indiqué est",
-                "de": "Das angegebene Gehalt ist",
-                "uk": "Вказана зарплата",
-                "ru": "Указанная зарплата"
-              },
-              "options": [
-                {
-                  "value": "gross",
-                  "label": {
-                    "es": "Bruto",
-                    "en": "Gross",
-                    "pt": "Bruto",
-                    "fr": "Brut",
-                    "de": "Brutto",
-                    "uk": "Брутто (до податків)",
-                    "ru": "Брутто (до налогов)"
-                  }
-                },
-                {
-                  "value": "net",
-                  "label": {
-                    "es": "Neto orientativo",
-                    "en": "Approximate net",
-                    "pt": "Líquido aproximado",
-                    "fr": "Net indicatif",
-                    "de": "Ungefähr netto",
-                    "uk": "Орієнтовно нетто",
-                    "ru": "Ориентировочно нетто"
-                  }
-                }
-              ],
-              "facet_order": 40
-            },
-            {
               "key": "pay_scheme",
               "type": "multi_enum",
               "label": {

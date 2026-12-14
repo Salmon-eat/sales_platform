@@ -51,7 +51,8 @@ function jobPosting(listing: ListingDetail, url: string): Record<string, unknown
       ...(listing.lat !== null ? { geo: { "@type": "GeoCoordinates", latitude: listing.lat, longitude: listing.lon } } : {}),
     },
     ...(listing.location_scope === "spain_wide" ? { applicantLocationRequirements: { "@type": "Country", name: "ES" } } : {}),
-    ...(listing.salary_period && (listing.salary_min ?? listing.salary_max) !== null
+    // schema.org knows no "per trip": such a salary stays on the page, out of the markup
+    ...(listing.salary_period && UNIT[listing.salary_period] && (listing.salary_min ?? listing.salary_max) !== null
       ? {
           baseSalary: {
             "@type": "MonetaryAmount",

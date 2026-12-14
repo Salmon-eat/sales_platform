@@ -20,12 +20,13 @@ import { ApiError, getListingDetail } from "@/lib/api";
 import { getApplicationOptions } from "@/lib/application-options";
 import { listingJsonLd } from "@/lib/listing-jsonld";
 import { formatEuro, formatPerMetre } from "@/lib/listing-format";
+import { BASIS_KEY, PER_KEY } from "@/lib/salary";
 import { isJobsSection, sellerKind } from "@/lib/sections";
 import { localizedPath, loginPath, prefixed, sellerPath } from "@/lib/routes";
 import { absoluteUrl, apiAlternates, jsonLd, localePathMeta } from "@/lib/seo";
-import type { ListingDetail, ResolveOut } from "@/lib/types";
+import type { ListingDetail, PayPeriod, ResolveOut, SalaryBasis } from "@/lib/types";
 
-const PRICE_PERIOD = { month: "perMonth", week: "perWeek", day: "perDay", hour: "perHour" } as const;
+type SalaryWord = (typeof PER_KEY)[PayPeriod] | (typeof BASIS_KEY)[SalaryBasis];
 
 async function load(id: number, locale: Locale): Promise<ListingDetail> {
   try {
@@ -40,13 +41,16 @@ function place(listing: ListingDetail, spainWide: string): string {
   return listing.location_scope === "spain_wide" ? spainWide : (listing.location?.name ?? "");
 }
 
-function salaryText(listing: ListingDetail, locale: Locale, t: (k: "perHour" | "perDay" | "perWeek") => string) {
+/** "€1 800–2 200 gross", "€16/h net": a monthly salary needs no suffix on the job page. */
+function salaryText(listing: ListingDetail, locale: Locale, t: (k: SalaryWord) => string) {
   const amount = listing.salary_min ?? listing.salary_max;
   if (amount === null) return null;
   const range = listing.salary_max && listing.salary_min && listing.salary_max !== listing.salary_min;
   const value = range ? `${formatEuro(listing.salary_min!, locale)}–${formatEuro(listing.salary_max!, locale).slice(1)}` : formatEuro(amount, locale);
-  const suffix = { hour: t("perHour"), day: t("perDay"), week: t("perWeek"), month: "" }[listing.salary_period ?? "month"];
-  return `${value}${suffix}`;
+  const period = listing.salary_period ?? "month";
+  const suffix = period === "month" ? "" : t(PER_KEY[period]);
+  const basis = listing.salary_basis ? ` ${t(BASIS_KEY[listing.salary_basis])}` : "";
+  return `${value}${suffix}${basis}`;
 }
 
 export async function listingMetadata(locale: Locale, resolved: ResolveOut): Promise<Metadata> {
@@ -88,7 +92,7 @@ export async function ListingPage({ locale, resolved }: { locale: Locale; resolv
     listing.price_kind === "free"
       ? tl("priceFree")
       : listing.price != null
-        ? `${formatEuro(listing.price, locale)}${listing.price_period ? tl(PRICE_PERIOD[listing.price_period]) : ""}`
+        ? `${formatEuro(listing.price, locale)}${listing.price_period ? tl(PER_KEY[listing.price_period]) : ""}`
         : listing.price_kind === "negotiable"
           ? tl("priceAsk")
           : null;

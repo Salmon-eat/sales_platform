@@ -177,7 +177,11 @@
       "rooms": "{value, select, 0 {Studio} other {{value} bed}}",
       "bathrooms": "{n, plural, one {{value} bath} other {{value} baths}}",
       "area": "{value} m²"
-    }
+    },
+    "perTrip": "/trip",
+    "unitTrip": "per trip",
+    "salaryGross": "gross",
+    "salaryNet": "net"
   },
   "apply": {
     "badge": "Free",

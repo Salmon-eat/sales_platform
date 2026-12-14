@@ -177,7 +177,11 @@
       "rooms": "{value, select, 0 {Estúdio} other {{value} quartos}}",
       "bathrooms": "{n, plural, one {{value} WC} other {{value} WC}}",
       "area": "{value} m²"
-    }
+    },
+    "perTrip": "/viagem",
+    "unitTrip": "por viagem",
+    "salaryGross": "bruto",
+    "salaryNet": "líquido"
   },
   "apply": {
     "badge": "Grátis",
