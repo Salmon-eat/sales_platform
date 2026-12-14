@@ -47,3 +47,15 @@ async def test_an_old_draft_states_gross_or_net_before_publishing(db: AsyncSessi
     draft.salary_basis = "gross"
     published = await perform_action(db, draft, "publish", 30)
     assert published.published_at is not None
+
+
+@pytest.mark.parametrize(("status", "action"), [("paused", "resume"), ("expired", "extend")])
+async def test_an_old_ad_states_gross_or_net_before_it_goes_out_again(
+    db: AsyncSession, make: Make, status: str, action: str
+) -> None:
+    ad = await make.listing(None, status=status, salary_min=1500, salary_period="month")
+    await db.refresh(ad, ["translations"])
+    with pytest.raises(HTTPException) as refused:
+        await perform_action(db, ad, action, 30)
+    assert refused.value.detail == "salary_basis_required"
+    assert ad.status == status
