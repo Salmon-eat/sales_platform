@@ -7,6 +7,7 @@ import { useMemo, useState, useTransition } from "react";
 
 import { LOCALES } from "@/i18n/routing";
 import { formatEuro, formatSalaryRange, MONTHLY_FACTOR } from "@/lib/listing-format";
+import { MAX_TEXT_VALUE } from "@/lib/taxonomy";
 import type {
   AdminAttribute,
   AdminCategory,
@@ -647,6 +648,18 @@ function AttributeField({
           })}
         </div>
       </div>
+    );
+  }
+  if (attr.type === "text") {
+    return (
+      <label className="field">
+        <span>{label}</span>
+        <input
+          maxLength={MAX_TEXT_VALUE}
+          value={typeof value === "string" ? value : ""}
+          onChange={(e) => onChange(e.target.value || null)}
+        />
+      </label>
     );
   }
   if (attr.type === "int") {

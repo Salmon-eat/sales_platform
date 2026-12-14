@@ -104,7 +104,7 @@ class AttributeDefinition(Base):
     category_id: Mapped[int | None] = mapped_column(ForeignKey("categories.id", ondelete="CASCADE"))
     section_id: Mapped[int | None] = mapped_column(ForeignKey("sections.id", ondelete="CASCADE"))
     key: Mapped[str] = mapped_column(String(50))
-    type: Mapped[str] = mapped_column(String(20))  # bool | enum | multi_enum | int_range | int
+    type: Mapped[str] = mapped_column(String(20))  # bool | enum | multi_enum | int_range | int | text
     label: Mapped[Localized] = mapped_column(JSONB)
     # a number's unit in 4 languages ("km", "CV"); none for a year or a count
     unit: Mapped[Localized | None] = mapped_column(JSONB)

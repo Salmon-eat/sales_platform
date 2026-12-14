@@ -9,6 +9,8 @@ from app.core.slug import slugify
 # spec §5: hour × 160, day × 21.7, week × 4.33
 MONTHLY_FACTOR = {"hour": 160, "day": 21.7, "week": 4.33, "month": 1}
 DEFAULT_LIFETIME = timedelta(days=30)
+# a text characteristic is a short code or name typed by hand (an OEM number, "Golf VII", "2012-2018")
+MAX_TEXT_VALUE = 80
 
 SPAIN_WIDE_SLUG = {
     "es": "toda-espana",
@@ -35,7 +37,7 @@ def monthly_min(salary_min: int | None, salary_max: int | None, period: str | No
 @dataclass(frozen=True)
 class AttributeSpec:
     key: str
-    type: str  # bool | enum | multi_enum | int_range | int
+    type: str  # bool | enum | multi_enum | int_range | int | text
     options: tuple[str, ...]
     required: bool
     # a section field the category no longer takes: an older ad may still send it, it is dropped quietly
@@ -90,6 +92,19 @@ def validate_attributes(
                 errors.append(f"attr_range:{spec.key}")
                 continue
             clean[spec.key] = {k: v for k, v in (("min", lo), ("max", hi)) if v is not None}
+        elif spec.type == "text":
+            if not isinstance(value, str):
+                errors.append(f"attr_text:{spec.key}")
+                continue
+            words = " ".join(value.split())
+            if not words:
+                if spec.required:
+                    errors.append(f"attr_required:{spec.key}")
+                continue
+            if len(words) > MAX_TEXT_VALUE:
+                errors.append(f"attr_text:{spec.key}")
+                continue
+            clean[spec.key] = words
         elif spec.type == "int":
             # a year, kilometres, horsepower: a whole number, never negative
             if isinstance(value, bool) or not isinstance(value, int) or not 0 <= value <= 100_000_000:

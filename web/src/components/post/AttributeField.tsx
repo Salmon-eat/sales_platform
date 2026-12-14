@@ -1,5 +1,6 @@
 "use client";
 
+import { MAX_TEXT_VALUE } from "@/lib/taxonomy";
 import type { AttributeDef } from "@/lib/types";
 
 type Props = {
@@ -52,6 +53,20 @@ export function AttributeField({ field, value, onChange, required, invalid }: Pr
             const digits = e.target.value.replace(/\D/g, "");
             onChange(digits ? Number(digits) : null);
           }}
+        />
+      </label>
+    );
+  }
+  if (field.type === "text") {
+    // a code or a name typed by hand: kept as written, the API trims the spaces
+    return (
+      <label className="field" data-field={field.key}>
+        <FieldLabel text={label} required={required} />
+        <input
+          maxLength={MAX_TEXT_VALUE}
+          value={typeof value === "string" ? value : ""}
+          {...state}
+          onChange={(e) => onChange(e.target.value || null)}
         />
       </label>
     );

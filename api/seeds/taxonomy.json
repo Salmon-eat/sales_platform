@@ -38819,6 +38819,51 @@
               ]
             },
             {
+              "key": "compat_model",
+              "type": "text",
+              "filterable": false,
+              "facet_order": 36,
+              "label": {
+                "es": "Modelo compatible",
+                "en": "Fits model",
+                "pt": "Modelo compatível",
+                "fr": "Modèle compatible",
+                "de": "Passend für Modell",
+                "uk": "Сумісна модель",
+                "ru": "Совместимая модель"
+              }
+            },
+            {
+              "key": "compat_years",
+              "type": "text",
+              "filterable": false,
+              "facet_order": 37,
+              "label": {
+                "es": "Años compatibles",
+                "en": "Fits years",
+                "pt": "Anos compatíveis",
+                "fr": "Années compatibles",
+                "de": "Passend für Baujahre",
+                "uk": "Роки випуску",
+                "ru": "Годы выпуска"
+              }
+            },
+            {
+              "key": "oem_ref",
+              "type": "text",
+              "filterable": false,
+              "facet_order": 38,
+              "label": {
+                "es": "Referencia OEM",
+                "en": "OEM number",
+                "pt": "Referência OEM",
+                "fr": "Référence OEM",
+                "de": "OE-Nummer",
+                "uk": "Номер OEM",
+                "ru": "Номер OEM"
+              }
+            },
+            {
               "key": "in_stock",
               "type": "enum",
               "facet_order": 40,

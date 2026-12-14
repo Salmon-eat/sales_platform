@@ -23,7 +23,7 @@ from app.models.taxonomy import SECTION_KINDS
 SEED_FILE = Path(__file__).resolve().parents[2] / "seeds" / "taxonomy.json"
 # the words people really type, kept in a file of their own so taxonomy.json stays readable
 SLANG_FILE = Path(__file__).resolve().parents[2] / "seeds" / "search_slang.json"
-ATTRIBUTE_TYPES = {"bool", "enum", "multi_enum", "int_range", "int"}
+ATTRIBUTE_TYPES = {"bool", "enum", "multi_enum", "int_range", "int", "text"}
 
 
 class SeedError(ValueError):
@@ -85,6 +85,9 @@ async def _upsert_attribute(
         raise SeedError(f"{where}: enum attributes need options")
     for option in options:
         _require_langs(option.get("label"), f"{where} option {option.get('value')}")
+    if data["type"] == "text" and data.get("filterable", True):
+        # free words have no values to count or tick: they are found by the search box instead
+        raise SeedError(f"{where}: a text attribute cannot be a filter (set filterable: false)")
 
     owner_condition = (
         AttributeDefinition.category_id == category.id

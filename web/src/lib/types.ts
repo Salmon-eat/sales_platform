@@ -43,7 +43,7 @@ export type AttributeOption = { value: string; label: string };
 /** A field of a category or a tag of a whole section, already in the page language. */
 export type AttributeDef = {
   key: string;
-  type: "bool" | "enum" | "multi_enum" | "int_range" | "int";
+  type: "bool" | "enum" | "multi_enum" | "int_range" | "int" | "text";
   label: string;
   /** a number's unit: km, CV */
   unit: string | null;
@@ -961,7 +961,7 @@ export type AdminStats = {
 export type AdminAttribute = {
   id: number;
   key: string;
-  type: "bool" | "enum" | "multi_enum" | "int_range" | "int";
+  type: "bool" | "enum" | "multi_enum" | "int_range" | "int" | "text";
   label: Localized;
   unit: Localized | null;
   options: { value: string; label: Localized }[];

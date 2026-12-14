@@ -22,5 +22,6 @@
   "attr_bool": "«{key}»: se espera sí/no",
   "attr_value": "«{key}»: valor desconocido",
   "attr_range": "«{key}»: rango no válido",
-  "attr_number": "«{key}»: debe ser un número entero"
+  "attr_number": "«{key}»: debe ser un número entero",
+  "attr_text": "«{key}»: texto de hasta 80 caracteres"
 }
