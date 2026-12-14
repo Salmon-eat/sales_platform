@@ -44,7 +44,25 @@ export function madridIso(date: string, time: string): string | null {
   let offset = madridOffset(wall);
   offset = madridOffset(wall - offset * 60000);
   const sign = offset >= 0 ? "+" : "-";
-  return `${date}T${time}:00${sign}${pad(Math.trunc(offset / 60))}:${pad(offset % 60)}`;
+  const iso = `${date}T${time}:00${sign}${pad(Math.trunc(offset / 60))}:${pad(offset % 60)}`;
+  // the hour the clocks skip in spring (02:00–02:59 on the last Sunday of March) does not exist in
+  // Spain: read back, it would be another time, so it is refused rather than moved
+  return madridWall(Date.parse(iso)) === `${date} ${time}` ? iso : null;
+}
+
+/** "YYYY-MM-DD HH:MM" on Madrid's clock at this moment. */
+function madridWall(at: number): string {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: SPAIN,
+    hourCycle: "h23",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).formatToParts(new Date(at));
+  const n = (type: string) => parts.find((p) => p.type === type)?.value;
+  return `${n("year")}-${n("month")}-${n("day")} ${n("hour")}:${n("minute")}`;
 }
 
 /** Today in Spain as "YYYY-MM-DD", the first day the date field offers. */

@@ -49,6 +49,8 @@ export function RequestForm({ listingId, action, loginHref, chatsHref }: Props) 
   const human = useHumanCheck(locale);
   const [state, setState] = useState<State>({ status: "idle" });
   const [photos, setPhotos] = useState<Picked[]>([]);
+  const [shrinking, setShrinking] = useState(false);
+  const [photoError, setPhotoError] = useState(false);
   const [open, setOpen] = useState(false);
   const viewing = action.kind === "viewing";
   const direct = action.route === "direct";
@@ -57,18 +59,23 @@ export function RequestForm({ listingId, action, loginHref, chatsHref }: Props) 
   async function addPhotos(files: FileList | null) {
     if (!files) return;
     const room = MAX_REQUEST_PHOTOS - photos.length;
+    // the form waits for the photos: sending meanwhile would go without them
+    setShrinking(true);
     const picked: Picked[] = [];
+    let unreadable = false;
     for (const file of Array.from(files).slice(0, room)) {
       const data = await shrinkPhoto(file);
-      if (!data) return setState({ status: "idle", error: "photo" });
-      picked.push({ name: file.name, data });
+      if (data) picked.push({ name: file.name, data });
+      else unreadable = true;
     }
-    setState({ status: "idle" });
+    setShrinking(false);
+    setPhotoError(unreadable);
     setPhotos((current) => [...current, ...picked].slice(0, MAX_REQUEST_PHOTOS));
   }
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (shrinking) return;
     const form = new FormData(event.currentTarget);
     const text = (key: string) => String(form.get(key) ?? "").trim() || null;
     const proposedAt = viewing ? madridIso(String(form.get("date") ?? ""), String(form.get("time") ?? "")) : null;
@@ -216,7 +223,7 @@ export function RequestForm({ listingId, action, loginHref, chatsHref }: Props) 
                 </button>
               </span>
             ))}
-            {photos.length < MAX_REQUEST_PHOTOS && (
+            {photos.length < MAX_REQUEST_PHOTOS && !shrinking && (
               <label className="request-form__add">
                 <ImagePlus size={16} aria-hidden /> {t("addPhoto", { max: MAX_REQUEST_PHOTOS })}
                 <input
@@ -231,6 +238,11 @@ export function RequestForm({ listingId, action, loginHref, chatsHref }: Props) 
               </label>
             )}
           </div>
+          {photoError && (
+            <small className="field-error" role="alert">
+              {t("errors.photo")}
+            </small>
+          )}
         </>
       )}
 
@@ -267,7 +279,7 @@ export function RequestForm({ listingId, action, loginHref, chatsHref }: Props) 
         </p>
       )}
       <p className="muted small">{t(direct ? "onlyAuthor" : "managersCall")}</p>
-      <button type="submit" className="btn btn--primary btn--block" disabled={state.status === "sending"}>
+      <button type="submit" className="btn btn--primary btn--block" disabled={state.status === "sending" || shrinking}>
         {state.status === "sending" ? t("sending") : t("send")}
       </button>
     </form>

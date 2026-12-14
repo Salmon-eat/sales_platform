@@ -13,6 +13,13 @@ test("a time picked on the form is Spain's clock, with the offset of that very d
   assert.equal(new Date(madridIso("2026-12-20", "18:30")!).toISOString(), "2026-12-20T17:30:00.000Z");
 });
 
+test("the hour the clocks skip in spring does not exist and is refused", () => {
+  assert.equal(madridIso("2027-03-28", "02:30"), null);
+  assert.equal(madridIso("2027-03-28", "01:59"), "2027-03-28T01:59:00+01:00");
+  // in autumn 02:30 happens twice; either is that time on Spain's clock, the winter one is taken
+  assert.equal(madridIso("2027-10-31", "02:30"), "2027-10-31T02:30:00+01:00");
+});
+
 test("a half-filled date or time gives nothing to send", () => {
   assert.equal(madridIso("", "18:30"), null);
   assert.equal(madridIso("2026-12-20", ""), null);

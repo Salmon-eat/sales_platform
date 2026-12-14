@@ -216,10 +216,11 @@ async def detail_out(session: AsyncSession, chat: Conversation, user: User, lang
         )
     ).all()
     other = chat.other_side(user.id)
+    can_write = not await chat_safety.blocked_between(session, user.id, other)
     return ChatOut(
         **base.model_dump(),
         i_blocked=await chat_safety.i_blocked(session, user.id, other),
-        can_write=not await chat_safety.blocked_between(session, user.id, other),
+        can_write=can_write,
         messages=[
             MessageOut(
                 id=row.id,
@@ -232,7 +233,7 @@ async def detail_out(session: AsyncSession, chat: Conversation, user: User, lang
             )
             for row in rows
         ],
-        requests=await contact_requests.requests_of_chat(session, chat, user),
+        requests=await contact_requests.requests_of_chat(session, chat, user, can_act=can_write),
     )
 
 

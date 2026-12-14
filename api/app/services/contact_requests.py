@@ -322,7 +322,11 @@ async def photos_by_request(
     return out
 
 
-async def requests_of_chat(session: AsyncSession, chat: Conversation, user: User) -> list[RequestOut]:
+async def requests_of_chat(
+    session: AsyncSession, chat: Conversation, user: User, can_act: bool = True
+) -> list[RequestOut]:
+    """The chat's requests with the steps this person may take; none while either side blocks the
+    other, as every step is also a message (app.services.chats.append refuses it then)."""
     requests = (
         await session.scalars(
             select(ContactRequest)
@@ -344,7 +348,7 @@ async def requests_of_chat(session: AsyncSession, chat: Conversation, user: User
             description=r.description,
             location=r.location,
             photos=photos[r.id],
-            actions=allowed_steps(r, side),
+            actions=allowed_steps(r, side) if can_act else [],
         )
         for r in requests
     ]

@@ -378,3 +378,22 @@ async def test_any_ad_the_team_posted_goes_to_the_managers(api, db, make):
         json=agency_form(kind="viewing", proposed_at=moment, description=None, location=None),
     )
     assert sent.status_code == 201, sent.text
+
+
+async def test_a_blocked_chat_offers_no_steps(api, db, make, login):
+    seller, listing = await an_ad(db, make, login, "viewing")
+    as_buyer = await login.headers(await login.user())
+    chat = (
+        await api.post(
+            f"/v1/my/listings/{listing.id}/requests",
+            json={"kind": "viewing", "proposed_at": soon()},
+            headers=as_buyer,
+        )
+    ).json()
+    as_seller = await login.headers(seller)
+    assert (await api.post(f"/v1/my/chats/{chat['id']}/block", headers=as_seller)).status_code == 204
+    seen = (await api.get(f"/v1/my/chats/{chat['id']}", headers=as_seller)).json()
+    assert seen["can_write"] is False and seen["requests"][0]["actions"] == []
+    step = f"/v1/my/chats/{chat['id']}/requests/{chat['requests'][0]['id']}/actions"
+    refused = await api.post(step, json={"action": "confirm", "expected_version": 1}, headers=as_seller)
+    assert refused.status_code in (403, 409)
