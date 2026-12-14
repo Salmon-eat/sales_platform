@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound, permanentRedirect, redirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import { AuctionsSoon } from "@/components/auctions/AuctionsSoon";
 import { StaticPage } from "@/components/content/StaticPage";
 import { ListingPage, listingMetadata } from "@/components/listing/ListingPage";
 import { ProPage } from "@/components/pro/ProPage";
@@ -58,7 +59,7 @@ async function resolve({ params, searchParams }: Props): Promise<Target> {
   return { kind: "api", locale, resolved };
 }
 
-const AGENCY_TITLES = { drivers: "drivers.title", pro: "proPage.metaTitle" } as const satisfies Record<AgencyKey, string>;
+const AGENCY_TITLES = { drivers: "drivers.title", pro: "proPage.metaTitle", auctions: "auctions.title" } as const satisfies Record<AgencyKey, string>;
 
 async function routeTitle(locale: Locale, route: AppRoute): Promise<string> {
   const t = await getTranslations({ locale });
@@ -115,6 +116,7 @@ export default async function ResolvedPage(props: Props) {
   if (route.type === "company") return <CompanyPage locale={locale} slug={route.slug} />;
   if (route.type === "agency") {
     if (route.key === "pro") return <ProPage locale={locale} />;
+    if (route.key === "auctions") return <AuctionsSoon locale={locale} />;
     // the drivers' landing became the drivers' job search: the transport jobs with their filters (client's
     // spec, 2026-12-08); old links and the footer still lead here
     const taxonomy = await orFallback(getTaxonomy(locale), { sections: [] });

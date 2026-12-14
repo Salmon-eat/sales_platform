@@ -1325,5 +1325,15 @@
     "slow": "Langsame Verbindung, wird noch geladen…",
     "offline": "Keine Internetverbindung",
     "updating": "Ergebnisse werden aktualisiert…"
+  },
+  "auctions": {
+    "title": "Auktionen",
+    "soon": "Bald verfügbar",
+    "pageTitle": "Wir bereiten den Bereich „Auktionen“ vor",
+    "pageText": "Wir arbeiten an einem neuen Format. Bald ist diese Seite für alle geöffnet.",
+    "toHome": "Zur Startseite",
+    "teaserTitle": "Auktionen auf Citobazar",
+    "teaserText": "Eine neue Art zu kaufen und zu verkaufen. Bald geht es los.",
+    "teaserMore": "Mehr erfahren"
   }
 }

@@ -1325,5 +1325,15 @@
     "slow": "Ligação lenta, ainda a carregar…",
     "offline": "Sem ligação à internet",
     "updating": "A atualizar resultados…"
+  },
+  "auctions": {
+    "title": "Leilões",
+    "soon": "Em breve",
+    "pageTitle": "Estamos a preparar a secção «Leilões»",
+    "pageText": "Estamos a trabalhar num novo formato. Em breve esta página estará disponível para todos.",
+    "toHome": "Ir para o início",
+    "teaserTitle": "Leilões no Citobazar",
+    "teaserText": "Uma nova forma de comprar e vender. Abrimos em breve.",
+    "teaserMore": "Saber mais"
   }
 }

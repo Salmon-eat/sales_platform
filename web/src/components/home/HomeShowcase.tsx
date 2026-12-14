@@ -2,6 +2,7 @@ import { Plus } from "lucide-react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
+import { AuctionsTeaser } from "@/components/auctions/AuctionsTeaser";
 import { AdSearch } from "@/components/home/AdSearch";
 import { HomeAds } from "@/components/home/HomeAds";
 import { HomeCompanies } from "@/components/home/HomeCompanies";
@@ -44,6 +45,8 @@ export async function HomeShowcase({ locale, home }: { locale: Locale; home: Hom
 
       <div className="container home-content">
         <MainCategories locale={locale} />
+
+        <AuctionsTeaser locale={locale} />
 
         <ProBanner locale={locale} />
 

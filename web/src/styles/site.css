@@ -6518,3 +6518,107 @@ button.contact-channel {
 .view-switch + .sort-select {
   margin-left: 0;
 }
+
+/* ---------- Auctions: the home page card and the "coming soon" page ---------- */
+.auctions-badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.auctions-teaser {
+  position: relative;
+  display: block;
+  /* the categories above keep their own space below */
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: #efe6da;
+  color: #1f1a14;
+  text-decoration: none;
+}
+.auctions-teaser__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 1;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.auctions-teaser:hover .auctions-teaser__photo {
+  transform: scale(1.02);
+}
+/* the text sits on the empty marble at the left of the photo */
+.auctions-teaser__body {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 12px;
+  width: min(46%, 460px);
+  padding: 32px 40px;
+}
+.auctions-teaser__title {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-size: clamp(24px, 2.8vw, 34px);
+  font-weight: 600;
+  line-height: 1.15;
+}
+.auctions-teaser__text {
+  color: #4a4036;
+  font-size: 16px;
+}
+.auctions-teaser__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-weight: 700;
+}
+@media (max-width: 720px) {
+  .auctions-teaser__photo {
+    aspect-ratio: 16 / 9;
+    object-position: 75% 50%;
+  }
+  .auctions-teaser__body {
+    position: static;
+    width: auto;
+    padding: 20px 22px 24px;
+  }
+}
+.auctions-soon {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  max-width: 860px;
+  margin: 8px auto 48px;
+  padding: 0 0 36px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  text-align: center;
+}
+.auctions-soon__photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+.auctions-soon h1 {
+  margin: 0;
+  padding: 0 20px;
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-size: clamp(26px, 3.4vw, 40px);
+}
+.auctions-soon p {
+  margin: 0 0 8px;
+  padding: 0 20px;
+  color: var(--muted);
+  font-size: 17px;
+}

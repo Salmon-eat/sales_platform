@@ -1325,5 +1325,15 @@
     "slow": "Connexion lente, chargement en cours…",
     "offline": "Pas de connexion Internet",
     "updating": "Mise à jour des résultats…"
+  },
+  "auctions": {
+    "title": "Enchères",
+    "soon": "Bientôt",
+    "pageTitle": "Nous préparons la rubrique «Enchères»",
+    "pageText": "Nous travaillons sur un nouveau format. Cette page sera bientôt ouverte à tous.",
+    "toHome": "Retour à l'accueil",
+    "teaserTitle": "Enchères sur Citobazar",
+    "teaserText": "Une nouvelle façon d'acheter et de vendre. Ouverture prochaine.",
+    "teaserMore": "En savoir plus"
   }
 }

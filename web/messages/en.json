@@ -1325,5 +1325,15 @@
     "slow": "Slow connection, still loading…",
     "offline": "No internet connection",
     "updating": "Updating results…"
+  },
+  "auctions": {
+    "title": "Auctions",
+    "soon": "Coming soon",
+    "pageTitle": "We are preparing the «Auctions» section",
+    "pageText": "We are working on a new format. Soon this page will be open to everyone.",
+    "toHome": "Go to the home page",
+    "teaserTitle": "Auctions on Citobazar",
+    "teaserText": "A new way to buy and sell. Opening soon.",
+    "teaserMore": "Learn more"
   }
 }

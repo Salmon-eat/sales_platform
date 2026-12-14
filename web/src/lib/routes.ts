@@ -13,7 +13,7 @@ type Localized = Record<Locale, string>;
 export type StaticKey = "publish" | "contact" | "faq" | "privacy" | "legal" | "cookies" | "account" | "request" | "login";
 /** Agency landing pages; the agency services themselves (code 95, licence exchange...) are service pages
  * resolved by the API from the services section. */
-export type AgencyKey = "drivers" | "pro";
+export type AgencyKey = "drivers" | "pro" | "auctions";
 export type ListKey = "work" | "services" | "documents" | "training" | "housingJobs";
 
 export type AppRoute =
@@ -92,6 +92,8 @@ export const AGENCY_PAGES: Entry<AgencyKey>[] = [
   { key: "drivers", slug: { es: "conductores-ce", en: "ce-drivers", pt: "motoristas-ce", fr: "chauffeurs-ce", de: "ce-fahrer", uk: "vodiiam-ce", ru: "voditelyam-ce" }, indexable: true },
   // the brand name, the same in every language
   { key: "pro", slug: { es: "citobazar-pro", en: "citobazar-pro", pt: "citobazar-pro", fr: "citobazar-pro", de: "citobazar-pro", uk: "citobazar-pro", ru: "citobazar-pro" }, indexable: true },
+  // the auctions section, announced on the home page before it opens: a "coming soon" page, not for search engines yet
+  { key: "auctions", slug: { es: "subastas", en: "auctions", pt: "leiloes", fr: "encheres", de: "auktionen", uk: "torhy", ru: "torgi" }, indexable: false },
 ];
 
 /** List pages behind the header tabs; they match seeds/taxonomy.json, and old slugs are 301-ed by the API. */

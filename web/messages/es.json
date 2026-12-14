@@ -1325,5 +1325,15 @@
     "slow": "Conexión lenta, seguimos cargando…",
     "offline": "Sin conexión a internet",
     "updating": "Actualizando resultados…"
+  },
+  "auctions": {
+    "title": "Subastas",
+    "soon": "Próximamente",
+    "pageTitle": "Estamos preparando la sección «Subastas»",
+    "pageText": "Trabajamos en un nuevo formato. Muy pronto esta página estará disponible para todos.",
+    "toHome": "Ir al inicio",
+    "teaserTitle": "Subastas en Citobazar",
+    "teaserText": "Una nueva forma de comprar y vender. Abrimos muy pronto.",
+    "teaserMore": "Más información"
   }
 }
