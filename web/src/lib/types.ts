@@ -557,12 +557,54 @@ export type SellerContact = {
 };
 
 /** One line in a buyer↔seller conversation (the orange window with the managers is ChatMessage). */
+/** viewing: a proposed date and time; quote: the work described (api: app.models.contact_request) */
+export type RequestKind = "viewing" | "quote";
+export type RequestStatus =
+  | "proposed"
+  | "countered"
+  | "confirmed"
+  | "submitted"
+  | "answered"
+  | "declined"
+  | "withdrawn"
+  | "expired";
+export type RequestStep = "confirm" | "counter" | "decline" | "answer" | "withdraw";
+/** where the ad's request goes: its author in the chat, or the managers for an ad the team posted */
+export type RequestAction = { kind: RequestKind; route: "direct" | "agency" };
+
+export type RequestPhoto = { id: number; width: number; height: number };
+
+/** What was asked; the chat adds where it stands and what I may do now. */
+export type ManagersRequest = {
+  id: number;
+  kind: RequestKind;
+  proposed_at: string | null;
+  description: string | null;
+  location: string | null;
+  photos: RequestPhoto[];
+};
+
+export type ContactRequest = ManagersRequest & {
+  status: RequestStatus;
+  version: number;
+  actions: RequestStep[];
+};
+
+/** A request step, as a line in the chat. */
+export type RequestEvent = {
+  request_id: number;
+  action: "create" | RequestStep;
+  proposed_at: string | null;
+};
+
 export type DirectMessage = {
   id: number;
   mine: boolean;
   text: string;
   created_at: string;
   read_at: string | null;
+  type: "text" | "request_event";
+  event: RequestEvent | null;
 };
 
 export type Chat = {
@@ -577,6 +619,7 @@ export type Chat = {
   last_text: string;
   last_at: string;
   unread: number;
+  last_event: RequestEvent | null;
 };
 
 export type ChatDetail = Chat & {
@@ -585,6 +628,7 @@ export type ChatDetail = Chat & {
   /** false while either side has blocked the other */
   can_write: boolean;
   messages: DirectMessage[];
+  requests: ContactRequest[];
 };
 
 /** why a chat message is reported (api: app.models.chat.MESSAGE_REPORT_REASONS) */
@@ -607,6 +651,8 @@ export type ListingDetail = ListingCard & {
   action: VisitorAction;
   /** only the ways the ad really has: the page never shows a button that leads nowhere */
   contact_ways: ContactWay[];
+  /** the viewing or quote this ad takes, and who answers it; null when it takes none */
+  request_action: RequestAction | null;
   /** optional questions to the candidate, answered in the application form */
   questions: ListingQuestion[];
   /** the employer asks for a CV: the application form needs the file */
@@ -777,6 +823,8 @@ export type AdminApplication = {
   unread: number;
   /** the candidate attached a CV */
   has_cv: boolean;
+  /** an application, or a viewing/quote request to an ad the team posted */
+  kind: "application" | RequestKind;
 };
 
 export type StaffMember = { id: number; name: string | null; email: string | null };
@@ -953,6 +1001,8 @@ export type AdminApplicationDetail =AdminApplication & {
   anonymized_at: string | null;
   /** applications of this person (same phone), this one included */
   person_applications: number;
+  /** what a viewing or quote request asks */
+  request: ManagersRequest | null;
 };
 
 export type AdminStats = {

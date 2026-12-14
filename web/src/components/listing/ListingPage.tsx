@@ -12,6 +12,7 @@ import { PhotoGallery } from "@/components/listing/PhotoGallery";
 import { QuickApply } from "@/components/listing/QuickApply";
 import { ReportButton } from "@/components/listing/ReportButton";
 import { ShareButton } from "@/components/listing/ShareButton";
+import { RequestForm } from "@/components/listing/RequestForm";
 import { SellerContact } from "@/components/listing/SellerContact";
 import { AppliedNotice } from "@/components/saved/AppliedNotice";
 import { FavoriteButton } from "@/components/saved/FavoriteButton";
@@ -80,6 +81,9 @@ export async function ListingPage({ locale, resolved }: { locale: Locale; resolv
   const closed = listing.state !== "active";
   // the API decides: a vacancy the agency handles gets the application form, everything else contacts
   const applies = listing.action === "apply";
+  // a guest who wants to write or ask comes back to this ad after signing in
+  const loginHref = loginPath(locale, prefixed(locale, listing.path));
+  const chatsHref = `${localizedPath(locale, { type: "static", key: "account" })}?tab=chats`;
   // nothing to reach: the side box explains it, so there is no button that jumps to it
   const reachable = applies || listing.contact_ways.length > 0;
   const seller = sellerKind(listing);
@@ -260,9 +264,17 @@ export async function ListingPage({ locale, resolved }: { locale: Locale; resolv
                 listingId={listing.id}
                 ways={listing.contact_ways}
                 agencyHref={localizedPath(locale, { type: "static", key: "contact" })}
-                loginHref={loginPath(locale, prefixed(locale, listing.path))}
-                chatsHref={`${localizedPath(locale, { type: "static", key: "account" })}?tab=chats`}
+                loginHref={loginHref}
+                chatsHref={chatsHref}
               />
+              {listing.request_action && (
+                <RequestForm
+                  listingId={listing.id}
+                  action={listing.request_action}
+                  loginHref={loginHref}
+                  chatsHref={chatsHref}
+                />
+              )}
             </>
           )}
           {!closed && applies && (

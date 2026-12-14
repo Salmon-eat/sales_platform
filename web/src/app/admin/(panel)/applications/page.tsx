@@ -6,21 +6,26 @@ import type { AdminApplication, Page } from "@/lib/types";
 
 import { setApplicationStatus } from "../../actions";
 import { StatusSelect } from "./StatusSelect";
-import { STATUSES } from "./statuses";
+import { listingKindKey, STATUSES } from "./statuses";
 
-type Props = { searchParams: Promise<{ status?: string; stale?: string; page?: string }> };
+type Props = { searchParams: Promise<{ status?: string; stale?: string; kind?: string; page?: string }> };
+
+/** viewing and quote requests to ads the team posted, apart from the applications */
+const REQUEST_KINDS = ["viewing", "quote"] as const;
 
 /** Where a request without a listing came from: the site chat, else "call me". */
 const KIND: Record<string, "message"> = { chat: "message" };
 const KIND_BADGE: Record<string, string> = { chat: "badge--chat" };
 
 export default async function ApplicationsPage({ searchParams }: Props) {
-  const { status, stale, page = "1" } = await searchParams;
+  const { status, stale, kind, page = "1" } = await searchParams;
   const base = "/admin/applications";
   const withBase = (params: string) => `${base}?${params}`;
   const query = new URLSearchParams({ page });
   if (status && status in STATUSES) query.set("status", status);
   if (stale === "1") query.set("stale", "true");
+  const requestKind = REQUEST_KINDS.find((k) => k === kind);
+  if (requestKind) query.set("kind", requestKind);
   const data = await adminFetch<Page<AdminApplication>>(`/admin/applications?${query}`);
 
   const t = await adminT("applications");
@@ -38,14 +43,14 @@ export default async function ApplicationsPage({ searchParams }: Props) {
       <p className="muted">{t("intro")}</p>
 
       <div className="admin-presets">
-        <Link href={base} className={!status && !stale ? "pill pill--active" : "pill"}>
+        <Link href={base} className={!status && !stale && !requestKind ? "pill pill--active" : "pill"}>
           {tc("all")}
         </Link>
         {statuses.map(([value, label]) => (
           <Link
             key={value}
             href={withBase(`status=${value}`)}
-            className={status === value && !stale ? "pill pill--active" : "pill"}
+            className={status === value && !stale && !requestKind ? "pill pill--active" : "pill"}
           >
             {label}
           </Link>
@@ -53,6 +58,15 @@ export default async function ApplicationsPage({ searchParams }: Props) {
         <Link href={withBase("stale=1")} className={stale === "1" ? "pill pill--active" : "pill pill--warn"}>
           {t("stale")}
         </Link>
+        {REQUEST_KINDS.map((value) => (
+          <Link
+            key={value}
+            href={withBase(`kind=${value}`)}
+            className={requestKind === value ? "pill pill--active" : "pill"}
+          >
+            {t(`kind.${value}`)}
+          </Link>
+        ))}
       </div>
 
       {data.items.length === 0 ? (
@@ -92,7 +106,9 @@ export default async function ApplicationsPage({ searchParams }: Props) {
                   <td>
                     {a.listing ? (
                       <>
-                        <div className="badge">{t("kind.response")}</div>
+                        <div className={a.kind === "application" ? "badge" : "badge badge--chat"}>
+                          {t(`kind.${listingKindKey(a.kind)}`)}
+                        </div>
                         <div>
                           <Link href={`/admin/listings/${a.listing.id}`}>{a.listing.title}</Link>
                         </div>

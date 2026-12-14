@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 
 import { accountToken } from "@/lib/account";
 import { ApiError, apiFetch } from "@/lib/api";
-import type { Chat, ChatDetail, MessageReportReason } from "@/lib/types";
+import type { Chat, ChatDetail, MessageReportReason, RequestStep } from "@/lib/types";
 
 export type ChatResult = { ok: true; chat: ChatDetail } | { ok: false; error: string };
 
@@ -110,5 +110,35 @@ export async function reportChatMessage(
     return { ok: true };
   } catch {
     return { ok: false };
+  }
+}
+
+export type RequestStepIn = {
+  action: RequestStep;
+  /** the version the person saw: the API refuses a step taken on a stale screen */
+  expected_version: number;
+  proposed_at?: string | null;
+  text?: string | null;
+};
+
+/** A step of a viewing or quote request in the chat: confirm, another time, decline, answer, withdraw. */
+export async function stepRequest(
+  chatId: number,
+  requestId: number,
+  step: RequestStepIn,
+  lang: string,
+): Promise<ChatResult> {
+  const token = await accountToken();
+  if (!token) return { ok: false, error: "signed_out" };
+  try {
+    const chat = await apiFetch<ChatDetail>(`/my/chats/${chatId}/requests/${requestId}/actions?lang=${lang}`, {
+      method: "POST",
+      body: step,
+      token,
+    });
+    revalidatePath("/", "layout");
+    return { ok: true, chat };
+  } catch (error) {
+    return { ok: false, error: reason(error) };
   }
 }

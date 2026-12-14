@@ -7,14 +7,17 @@ import { type FormEvent, useEffect, useRef, useState } from "react";
 
 import { hideChat, openChat, replyInChat, setChatBlock } from "@/app/[locale]/chat-actions";
 import { ReportMessage } from "@/components/account/ReportMessage";
+import { RequestCard } from "@/components/account/RequestCard";
 import { useMe } from "@/components/MeProvider";
 import { asLocale } from "@/i18n/routing";
 import { prefixed } from "@/lib/routes";
-import type { Chat, ChatDetail } from "@/lib/types";
+import { eventKey, formatMadrid } from "@/lib/contact-request";
+import type { Chat, ChatDetail, DirectMessage } from "@/lib/types";
 
 /** "My messages": the list of conversations on the left, the open one on the right. */
 export function Chats({ initial }: { initial: Chat[] }) {
   const t = useTranslations("chats");
+  const tr = useTranslations("request");
   const locale = asLocale(useLocale());
   const { refresh: refreshMe } = useMe();
   const [list, setList] = useState(initial);
@@ -99,6 +102,14 @@ export function Chats({ initial }: { initial: Chat[] }) {
     setFailed(true);
   }
 
+  /** A request step is a line of its own: what happened, the time it names, and the words that came with it. */
+  function eventLine(message: DirectMessage): string | null {
+    const request = open?.requests.find((r) => r.id === message.event?.request_id);
+    if (!message.event || !request) return null;
+    const moment = message.event.proposed_at ? formatMadrid(message.event.proposed_at, locale) : "";
+    return tr(`events.${eventKey(request.kind, message.event)}`, { moment });
+  }
+
   async function remove(id: number) {
     await hideChat(id);
     setList((current) => current.filter((item) => item.id !== id));
@@ -132,7 +143,9 @@ export function Chats({ initial }: { initial: Chat[] }) {
                 <span className="chat-row__text">
                   <strong>{chat.other_name}</strong>
                   <small className="muted">{chat.listing_title}</small>
-                  <small className="chat-row__last">{chat.last_text}</small>
+                  <small className="chat-row__last">
+                    {chat.last_text || (chat.last_event ? tr(`events.list_${chat.last_event.action}`) : "")}
+                  </small>
                 </span>
                 {chat.unread > 0 && <span className="chat-row__unread">{chat.unread}</span>}
               </button>
@@ -173,10 +186,27 @@ export function Chats({ initial }: { initial: Chat[] }) {
                 </div>
               </header>
 
+              {open.requests.length > 0 && (
+                <div className="chat-requests">
+                  {open.requests.map((request) => (
+                    <RequestCard
+                      key={request.id}
+                      chatId={open.id}
+                      request={request}
+                      onChanged={(chat) => showIfStillOpen(open.id, () => chat)}
+                    />
+                  ))}
+                </div>
+              )}
+
               <ol className="chat-messages">
                 {open.messages.map((message) => (
-                  <li key={message.id} className={message.mine ? "bubble bubble--mine" : "bubble"}>
-                    <p>{message.text}</p>
+                  <li
+                    key={message.id}
+                    className={`${message.mine ? "bubble bubble--mine" : "bubble"}${message.event ? " bubble--event" : ""}`}
+                  >
+                    {message.event && <p className="bubble__event">{eventLine(message)}</p>}
+                    {message.text && <p>{message.text}</p>}
                     <time dateTime={message.created_at}>{time.format(new Date(message.created_at))}</time>
                     {!message.mine && <ReportMessage chatId={open.id} messageId={message.id} />}
                   </li>

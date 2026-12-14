@@ -1362,3 +1362,15 @@ a.admin-nav-item:hover {
   padding: 0;
   list-style: none;
 }
+
+/* photos of the work a quote request shows */
+.app-detail__photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.app-detail__photos img {
+  display: block;
+  border-radius: 8px;
+  object-fit: cover;
+}

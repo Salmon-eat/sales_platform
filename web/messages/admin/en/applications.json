@@ -35,7 +35,9 @@
   "kind": {
     "response": "Job response",
     "callback": "Callback request",
-    "message": "Message from the site"
+    "message": "Message from the site",
+    "viewing": "Viewing request",
+    "quote": "Quote request"
   },
   "detail": {
     "request": "Request",
@@ -48,7 +50,10 @@
     "noHistory": "No other requests.",
     "answers": "Candidate's answers",
     "cv": "CV",
-    "cvDownload": "Download CV"
+    "cvDownload": "Download CV",
+    "proposedAt": "Proposed time (Spain)",
+    "work": "Work",
+    "where": "Where"
   },
   "stale": "No activity 48 h",
   "staleMark": "no activity",

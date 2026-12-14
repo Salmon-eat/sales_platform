@@ -10,7 +10,7 @@ import type { AdminApplicationDetail } from "@/lib/types";
 import { erasePerson, replyInChat, setApplicationStatus } from "../../../actions";
 import { ConfirmButton } from "../../links/ConfirmButton";
 import { StatusSelect } from "../StatusSelect";
-import { STATUSES } from "../statuses";
+import { listingKindKey, STATUSES } from "../statuses";
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ erased?: string }> };
 
@@ -60,7 +60,7 @@ export default async function ApplicationPage({ params, searchParams }: Props) {
           <h2>{t("detail.request")}</h2>
           {a.listing ? (
             <>
-              <span className="badge">{t("kind.response")}</span>
+              <span className="badge">{t(`kind.${listingKindKey(a.kind)}`)}</span>
               <Link href={`/admin/listings/${a.listing.id}`} className="app-detail__job">
                 {a.listing.title}
               </Link>
@@ -99,6 +99,42 @@ export default async function ApplicationPage({ params, searchParams }: Props) {
                   </Fragment>
                 ))}
               </dl>
+            </>
+          )}
+          {a.request && (
+            <>
+              <dl className="app-detail__dl">
+                {a.request.proposed_at && (
+                  <>
+                    <dt>{t("detail.proposedAt")}</dt>
+                    <dd>{fmt(a.request.proposed_at)}</dd>
+                  </>
+                )}
+                {a.request.description && (
+                  <>
+                    <dt>{t("detail.work")}</dt>
+                    <dd>{a.request.description}</dd>
+                  </>
+                )}
+                {a.request.location && (
+                  <>
+                    <dt>{t("detail.where")}</dt>
+                    <dd>{a.request.location}</dd>
+                  </>
+                )}
+              </dl>
+              {a.request.photos.length > 0 && (
+                <p className="app-detail__photos">
+                  {a.request.photos.map((photo) => {
+                    const src = `/admin/api/applications/${a.id}/request/photos/${photo.id}`;
+                    return (
+                      <a key={photo.id} href={src} target="_blank" rel="noopener">
+                        <img src={src} alt="" width={96} height={Math.round((96 * photo.height) / photo.width)} />
+                      </a>
+                    );
+                  })}
+                </p>
+              )}
             </>
           )}
           {a.files.length > 0 && (

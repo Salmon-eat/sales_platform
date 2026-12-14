@@ -35,7 +35,9 @@
   "kind": {
     "response": "Candidatura a oferta",
     "callback": "Petición de llamada",
-    "message": "Mensaje desde la web"
+    "message": "Mensaje desde la web",
+    "viewing": "Solicitud de visita",
+    "quote": "Solicitud de presupuesto"
   },
   "detail": {
     "request": "Solicitud",
@@ -48,7 +50,10 @@
     "noHistory": "No hay otras solicitudes.",
     "answers": "Respuestas del candidato",
     "cv": "Currículum",
-    "cvDownload": "Descargar currículum"
+    "cvDownload": "Descargar currículum",
+    "proposedAt": "Hora propuesta (España)",
+    "work": "Trabajo",
+    "where": "Dónde"
   },
   "stale": "Sin movimiento 48 h",
   "staleMark": "sin movimiento",

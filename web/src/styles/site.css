@@ -4714,6 +4714,137 @@ button.contact-channel {
   color: var(--faint);
   font-size: 11.5px;
 }
+/* a viewing or quote request: on the ad page under the contacts, and as cards in the chat */
+.request-box {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.request-box h3,
+.request-card__head {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 0;
+  font-size: 15px;
+}
+.request-form__when {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.request-form__photos,
+.request-card__photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.request-form__photo {
+  position: relative;
+}
+.request-form__photo img,
+.request-card__photos img {
+  display: block;
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+.request-form__remove {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  cursor: pointer;
+}
+.request-form__add {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 8px 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 14px;
+}
+.request-form__add input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.chat-requests {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.request-card {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+.request-card--confirmed,
+.request-card--answered {
+  border-left-color: var(--ok-ink);
+}
+.request-card--declined,
+.request-card--withdrawn,
+.request-card--expired {
+  border-left-color: var(--line-strong);
+}
+.request-card__status {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  color: var(--chip-ink);
+  font-size: 12px;
+  font-weight: 500;
+}
+.request-card--confirmed .request-card__status,
+.request-card--answered .request-card__status {
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+}
+.request-card p {
+  margin: 0;
+}
+.request-card__when {
+  font-weight: 600;
+}
+.request-card__text {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.request-card__steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.request-card__more {
+  display: grid;
+  gap: 8px;
+}
+.bubble__event {
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
 .chat-thread__tools {
   display: flex;
   gap: 10px;
