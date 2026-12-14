@@ -85,6 +85,7 @@
     "errLocation": "Elige una ciudad o «Toda España»",
     "errText": "Rellena el texto de la oferta al menos en un idioma",
     "errPublishEs": "Para publicar hace falta la versión en español: rellena la pestaña ES. El borrador se puede guardar sin ella.",
+    "errPeriod": "Elige el periodo de pago: en este oficio no se paga por viaje",
     "placeTitle": "Categoría y lugar",
     "profession": "Profesión",
     "otherProfession": "Profesión (no está en la lista)",

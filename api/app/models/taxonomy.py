@@ -58,7 +58,8 @@ class Category(Base):
     )
     # "Other": the ad names its own trade, and the team sees those names to grow the catalogue
     asks_name: Mapped[bool] = mapped_column(default=False, server_default="false")
-    # a salary may be per trip here (drivers, couriers); the kinds of a sector take it from the sector
+    # a salary may be per trip here: each kind whose people make the trips (drivers, couriers), not
+    # the dispatchers and managers of the same sector
     pays_per_trip: Mapped[bool] = mapped_column(default=False, server_default="false")
     # a retired kind takes no new ads but keeps its old ones, its page and its search: the client's catalogue
     # replaced it, and its ads are moved only after a check (the drivers' 36 specialities, 2026-12-09)

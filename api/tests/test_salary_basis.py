@@ -66,11 +66,12 @@ async def test_per_trip_only_where_the_trade_is_paid_by_trips(db: AsyncSession, 
     from app.schemas.listing import ListingIn
     from app.services.listings import save_listing
 
-    couriers = await make.profession()
-    couriers.pays_per_trip = True
+    delivery = await make.profession()
     courier = await make.profession()
-    courier.parent_id = couriers.id
-    cook = await make.profession()
+    courier.parent_id, courier.pays_per_trip = delivery.id, True
+    # the same sector, but the dispatcher makes no trips
+    coordinator = await make.profession()
+    coordinator.parent_id = delivery.id
     manager = await login.user(role=UserRole.ADMIN)
     await db.commit()
 
@@ -86,8 +87,8 @@ async def test_per_trip_only_where_the_trade_is_paid_by_trips(db: AsyncSession, 
             ],
         )
 
-    saved = await save_listing(db, manager, job(courier.id))  # the kind takes it from its sector
+    saved = await save_listing(db, manager, job(courier.id))
     assert saved.salary_period == "trip"
     with pytest.raises(HTTPException) as refused:
-        await save_listing(db, manager, job(cook.id))
+        await save_listing(db, manager, job(coordinator.id))
     assert refused.value.detail[0]["msg"] == "salary_trip_not_here"

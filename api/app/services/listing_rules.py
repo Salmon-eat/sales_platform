@@ -2,12 +2,9 @@
 
 from dataclasses import dataclass
 from datetime import datetime, timedelta
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 from app.core.slug import slugify
-
-if TYPE_CHECKING:
-    from app.models import Category
 
 # spec §5: hour × 160, day × 21.7, week × 4.33
 MONTHLY_FACTOR = {"hour": 160, "day": 21.7, "week": 4.33, "month": 1}
@@ -33,11 +30,6 @@ def monthly_min(salary_min: int | None, salary_max: int | None, period: str | No
     if base is None or period not in MONTHLY_FACTOR:
         return None
     return round(base * MONTHLY_FACTOR[period])
-
-
-def pays_per_trip(category: "Category", parent: "Category | None") -> bool:
-    """A salary per trip fits only trades paid that way (owner, 2026-12-14): marked on the sector."""
-    return category.pays_per_trip or (parent is not None and parent.pays_per_trip)
 
 
 # ---------------------------------------------------------------------------- attributes

@@ -12,6 +12,11 @@ export function payPeriodsFor(paysPerTrip: boolean): PayPeriod[] {
   return paysPerTrip ? PAY_PERIODS : PAY_PERIODS.filter((p) => p !== "trip");
 }
 
+/** The period still valid for the trade, or null: never swapped silently, since €40 a trip is no €40 a month. */
+export function keptPeriod(chosen: PayPeriod, periods: PayPeriod[]): PayPeriod | null {
+  return periods.includes(chosen) ? chosen : null;
+}
+
 /** The short suffix after an amount ("/h", "/trip"), from the "listing" messages. */
 export const PER_KEY = {
   month: "perMonth",

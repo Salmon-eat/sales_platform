@@ -85,6 +85,7 @@
     "errLocation": "Choose a city or “All of Spain”",
     "errText": "Fill in the job text in at least one language",
     "errPublishEs": "Publishing requires the Spanish version: fill in the ES tab. A draft can be saved without it.",
+    "errPeriod": "Choose the pay period: this trade is not paid per trip",
     "placeTitle": "Category and location",
     "profession": "Profession",
     "otherProfession": "Trade (not in the list)",

@@ -37,7 +37,6 @@ from app.services.listing_rules import (
     apply_action,
     listing_slug,
     monthly_min,
-    pays_per_trip,
     validate_attributes,
 )
 
@@ -131,10 +130,9 @@ async def save_listing(
     if errors:
         raise unprocessable("attributes", *errors)
     profession = own_profession(category, data.other_profession)
-    if data.salary_period == "trip":
-        parent = await session.get(Category, category.parent_id) if category.parent_id else None
-        if not pays_per_trip(category, parent):
-            raise unprocessable("salary_period", "salary_trip_not_here")
+    if data.salary_period == "trip" and not category.pays_per_trip:
+        # only trades paid by trips (drivers, couriers), each kind marked in the taxonomy seed
+        raise unprocessable("salary_period", "salary_trip_not_here")
     placement = await placed(session, listing, chosen, municipality, PinChange.of(data))
 
     if listing is None:

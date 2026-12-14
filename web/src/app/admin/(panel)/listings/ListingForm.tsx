@@ -7,7 +7,7 @@ import { useMemo, useState, useTransition } from "react";
 
 import { LOCALES } from "@/i18n/routing";
 import { formatEuro, formatSalaryRange } from "@/lib/listing-format";
-import { monthlyAmount, payPeriodsFor } from "@/lib/salary";
+import { keptPeriod, monthlyAmount, payPeriodsFor } from "@/lib/salary";
 import { MAX_TEXT_VALUE } from "@/lib/taxonomy";
 import type {
   AdminAttribute,
@@ -128,9 +128,9 @@ export function ListingForm({ sections, presets, listing, readOnly = false }: Pr
 
   const category = categoryId ? byId.get(categoryId) : undefined;
   const sector = categoryId ? parentOf.get(categoryId) : undefined;
-  // a trade not paid by trips offers no "per trip": a period chosen for another kind falls back to a month
-  const periods = payPeriodsFor(Boolean(category?.pays_per_trip || sector?.pays_per_trip));
-  const period = periods.includes(chosenPeriod) ? chosenPeriod : "month";
+  // a trade not paid by trips offers no "per trip": a period chosen for another kind must be chosen again
+  const periods = payPeriodsFor(Boolean(category?.pays_per_trip));
+  const period = keptPeriod(chosenPeriod, periods);
   const attributeDefs: AdminAttribute[] = [...(sector?.attributes ?? []), ...(category?.attributes ?? [])].sort(
     (a, b) => a.facet_order - b.facet_order,
   );
@@ -186,6 +186,7 @@ export function ListingForm({ sections, presets, listing, readOnly = false }: Pr
       !LANGS.some((l) => isFilled(texts[l])) && t("form.errText"),
       // a draft can be saved any time, publishing needs the Spanish version
       publish && !isFilled(texts.es) && t("form.errPublishEs"),
+      hasSalary && !period && t("form.errPeriod"),
     ].filter(Boolean) as string[];
     if (clientErrors.length) {
       setErrors(clientErrors);
@@ -350,7 +351,8 @@ export function ListingForm({ sections, presets, listing, readOnly = false }: Pr
             </label>
             <label className="field">
               <span>{t("form.salaryPeriod")}</span>
-              <select value={period} onChange={(e) => setPeriod(e.target.value as PayPeriod)}>
+              <select value={period ?? ""} required={hasSalary} onChange={(e) => setPeriod(e.target.value as PayPeriod)}>
+                {!period && <option value="">—</option>}
                 {periods.map((p) => (
                   <option key={p} value={p}>
                     {t(`period.${p}`)}
@@ -560,7 +562,7 @@ export function ListingForm({ sections, presets, listing, readOnly = false }: Pr
               <>
                 <strong>{salaryText}</strong>
                 <small>
-                  {t("preview.perPeriod", { period })}
+                  {period && t("preview.perPeriod", { period })}
                   {basis && ` · ${t(`basis.${basis}`)}`}
                 </small>
               </>
