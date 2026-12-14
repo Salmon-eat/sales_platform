@@ -29,6 +29,8 @@ def _send_resend(to: str, subject: str, text: str) -> None:
         headers={
             "Authorization": f"Bearer {settings.resend_api_key}",
             "Content-Type": "application/json",
+            # Resend sits behind Cloudflare, which rejects urllib's default agent (error 1010, HTTP 403).
+            "User-Agent": "citobazar-api/1.0",
         },
     )
     with urllib.request.urlopen(request, timeout=10) as response:  # noqa: S310 (fixed https URL)
