@@ -1339,8 +1339,8 @@
   "request": {
     "viewingTitle": "Concertar una visita",
     "quoteTitle": "Pedir presupuesto",
-    "viewingText": "Propón un día y una hora. El anunciante la confirma o propone otra.",
-    "quoteText": "Describe el trabajo y dónde es, añade fotos si quieres. Solo lo recibe este anunciante y te responde directamente.",
+    "viewingText": "Propón un día y una hora; te la confirmarán o te propondrán otra.",
+    "quoteText": "Describe el trabajo y dónde es, añade fotos si quieres.",
     "viewingOpen": "Proponer una hora",
     "quoteOpen": "Describir el trabajo",
     "signInFirst": "Inicia sesión para enviar la solicitud: la respuesta llegará a tus mensajes.",

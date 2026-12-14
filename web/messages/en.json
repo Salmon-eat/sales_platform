@@ -1339,8 +1339,8 @@
   "request": {
     "viewingTitle": "Arrange a viewing",
     "quoteTitle": "Ask for a quote",
-    "viewingText": "Suggest a day and time. The author confirms it or offers another.",
-    "quoteText": "Describe the work and where it is, add photos if you like. Only this author gets it and answers you directly.",
+    "viewingText": "Suggest a day and time; you will get a confirmation or another time.",
+    "quoteText": "Describe the work and where it is, add photos if you like.",
     "viewingOpen": "Suggest a time",
     "quoteOpen": "Describe the work",
     "signInFirst": "Sign in to send a request: the answer comes to your messages.",

@@ -1339,8 +1339,8 @@
   "request": {
     "viewingTitle": "Besichtigung vereinbaren",
     "quoteTitle": "Angebot anfragen",
-    "viewingText": "Schlagen Sie Tag und Uhrzeit vor. Der Anbieter bestätigt oder schlägt eine andere vor.",
-    "quoteText": "Beschreiben Sie die Arbeit und wo sie ist, fügen Sie gern Fotos hinzu. Nur dieser Anbieter erhält die Anfrage und antwortet Ihnen direkt.",
+    "viewingText": "Schlagen Sie Tag und Uhrzeit vor; Sie erhalten eine Bestätigung oder einen anderen Termin.",
+    "quoteText": "Beschreiben Sie die Arbeit und wo sie ist, fügen Sie gern Fotos hinzu.",
     "viewingOpen": "Uhrzeit vorschlagen",
     "quoteOpen": "Arbeit beschreiben",
     "signInFirst": "Melden Sie sich an, um die Anfrage zu senden: Die Antwort kommt in Ihre Nachrichten.",

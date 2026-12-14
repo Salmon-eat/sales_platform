@@ -1339,8 +1339,8 @@
   "request": {
     "viewingTitle": "Organiser une visite",
     "quoteTitle": "Demander un devis",
-    "viewingText": "Proposez un jour et une heure. L'annonceur confirme ou en propose une autre.",
-    "quoteText": "Décrivez le travail et où il se trouve, ajoutez des photos si vous voulez. Seul cet annonceur le reçoit et vous répond directement.",
+    "viewingText": "Proposez un jour et une heure ; on vous la confirmera ou on vous en proposera une autre.",
+    "quoteText": "Décrivez le travail et où il se trouve, ajoutez des photos si vous voulez.",
     "viewingOpen": "Proposer une heure",
     "quoteOpen": "Décrire le travail",
     "signInFirst": "Connectez-vous pour envoyer la demande : la réponse arrivera dans vos messages.",

@@ -208,7 +208,8 @@ export function Chats({ initial }: { initial: Chat[] }) {
                     {message.event && <p className="bubble__event">{eventLine(message)}</p>}
                     {message.text && <p>{message.text}</p>}
                     <time dateTime={message.created_at}>{time.format(new Date(message.created_at))}</time>
-                    {!message.mine && <ReportMessage chatId={open.id} messageId={message.id} />}
+                    {/* a step line alone is ours, not the other side's words: nothing to report */}
+                    {!message.mine && message.text && <ReportMessage chatId={open.id} messageId={message.id} />}
                   </li>
                 ))}
                 <div ref={bottom} />
