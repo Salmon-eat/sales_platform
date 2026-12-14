@@ -1,12 +1,11 @@
-import base64
-import binascii
 from datetime import datetime
 from typing import Literal
 
 import phonenumbers
 from pydantic import BaseModel, Field, field_validator, model_validator
 
-from app.schemas.common import Lang
+from app.schemas.common import Lang, base64_file
+from app.services.cv import MAX_BYTES as CV_MAX_BYTES
 
 Messenger = Literal["phone", "whatsapp", "viber"]
 ApplicationStatus = Literal["new", "in_progress", "done", "rejected"]
@@ -23,10 +22,6 @@ def normalize_phone(value: str) -> str:
     return phonenumbers.format_number(number, phonenumbers.PhoneNumberFormat.E164)
 
 
-# a 5 MB file in base64, with room for padding; app.services.cv checks the decoded size and the type
-MAX_CV_BASE64 = 7_000_000
-
-
 class CvIn(BaseModel):
     """The CV sent with the application itself, so one that needs it is never saved without it."""
 
@@ -36,12 +31,7 @@ class CvIn(BaseModel):
     @field_validator("data", mode="before")
     @classmethod
     def _decode(cls, value: object) -> bytes:
-        if not isinstance(value, str) or len(value) > MAX_CV_BASE64:
-            raise ValueError("file_too_large" if isinstance(value, str) else "invalid file")
-        try:
-            return base64.b64decode(value, validate=True)
-        except binascii.Error as exc:
-            raise ValueError("invalid file") from exc
+        return base64_file(value, CV_MAX_BYTES)
 
 
 class ApplicationIn(BaseModel):

@@ -22,7 +22,7 @@ from app.seo.rules import closed_state
 from app.services import photos as photo_files
 from app.services import questions, reviews
 from app.services.attributes import attribute_definitions
-from app.services.listing_contact import can_chat, contact_ways, listing_action
+from app.services.listing_contact import can_chat, contact_ways, listing_action, request_action, request_kind
 from app.services.listing_point import public_point
 from app.services.listings import public_cards
 
@@ -153,6 +153,7 @@ async def build_listing_detail(session: AsyncSession, listing: Listing, lang: st
         seller=seller,
         action=listing_action(listing, section.key),
         contact_ways=contact_ways(listing, section.key, owner),
+        request_action=request_action(listing, request_kind(section, chain), owner),
         photos=[
             ListingPhotoOut(
                 path=photo.path,

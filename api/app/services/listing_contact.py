@@ -6,11 +6,14 @@ refuses:
   the employer; the employer's own contacts stay private.
 - "contact": everything else. A thing, a service, or a vacancy a visitor posted themselves (an
   application form would reach the agency, never the person who posted it).
+
+Beside the contacts, an ad may take a request (owner, 2026-12-14): a viewing or a quote, sent to its
+author in the chat, or to the managers when an agency posted it without an author account.
 """
 
 from app.core.sections import is_jobs_section
-from app.models import Listing, User
-from app.schemas.pages import Action, Way
+from app.models import Category, Listing, Section, User
+from app.schemas.pages import Action, RequestAction, Way
 
 CONTACT_FIELDS: tuple[Way, ...] = ("phone", "whatsapp", "email")
 # an ad that is sold, expired or taken down hands out no contacts any more
@@ -50,3 +53,24 @@ def contact_ways(listing: Listing, section_key: str, owner: User | None) -> list
     if not ways and listing.owner_id is None:
         ways.append("agency")
     return ways
+
+
+def request_kind(section: Section, chain: list[Category]) -> str | None:
+    """Viewing, quote or none for an ad of this kind: the most exact category that says it, else the
+    section (a spare part is not viewed though motor's ads are)."""
+    for category in reversed(chain):
+        if category.request_kind_override is not None:
+            return None if category.request_kind_override == "none" else category.request_kind_override
+    return section.request_kind
+
+
+def request_action(listing: Listing, kind: str | None, owner: User | None) -> RequestAction | None:
+    """Where the ad's request goes: its author in the chat, or the managers for an agency's own ad.
+    An ad whose author is gone (blocked, closed account) takes none: the team does not stand in for them."""
+    if kind is None or listing.status != "active":
+        return None
+    if can_chat(owner):
+        return RequestAction(kind=kind, route="direct")
+    if listing.owner_id is None and listing.source == "agency":
+        return RequestAction(kind=kind, route="agency")
+    return None

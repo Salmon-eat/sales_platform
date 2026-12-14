@@ -36,10 +36,10 @@ def media_root() -> Path:
     return Path(settings.media_root)
 
 
-def _check(data: bytes) -> None:
+def _check(data: bytes, max_bytes: int = MAX_BYTES) -> None:
     if not data:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "empty_file")
-    if len(data) > MAX_BYTES:
+    if len(data) > max_bytes:
         raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, "file_too_large")
     if not any(data.startswith(magic) for magic in SIGNATURES):
         raise HTTPException(status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, "not_an_image")
@@ -48,11 +48,12 @@ def _check(data: bytes) -> None:
 def _open(data: bytes) -> Image.Image:
     try:
         image = Image.open(BytesIO(data))
+        # the size is in the header: a huge picture is refused before its pixels are decoded
+        if image.width * image.height > MAX_PIXELS:
+            raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, "image_too_large")
         image.load()
     except (UnidentifiedImageError, OSError, ValueError) as exc:
         raise HTTPException(status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, "not_an_image") from exc
-    if image.width * image.height > MAX_PIXELS:
-        raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, "image_too_large")
     # EXIF says "this one is sideways": apply it, then forget the EXIF (it can hold the place and time)
     image = ImageOps.exif_transpose(image)
     if image.mode in ("RGBA", "LA", "P"):
@@ -91,6 +92,16 @@ def save(data: bytes) -> tuple[str, int, int, int]:
     _write(image, media_root() / thumb_path(relative), THUMB_SIDE, THUMB_QUALITY)
     width, height = Image.open(full).size
     return f"/media/{relative}", width, height, size
+
+
+def private_jpeg(data: bytes, max_bytes: int) -> tuple[bytes, int, int]:
+    """A photo kept out of /media (a request's, seen by few): turned upright, EXIF gone, as JPEG bytes."""
+    _check(data, max_bytes)
+    image = _open(data)
+    image.thumbnail((FULL_SIDE, FULL_SIDE), Image.LANCZOS)
+    out = BytesIO()
+    image.save(out, "JPEG", quality=QUALITY, optimize=True, progressive=True)
+    return out.getvalue(), image.width, image.height
 
 
 def delete(path: str) -> None:

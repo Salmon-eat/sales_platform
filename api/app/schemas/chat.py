@@ -6,6 +6,7 @@ from typing import Literal
 from pydantic import BaseModel, Field, field_validator
 
 from app.models.chat import MAX_MESSAGE, MESSAGE_REPORT_REASONS
+from app.schemas.contact_request import RequestEventOut, RequestOut
 
 MessageReportReason = Literal[MESSAGE_REPORT_REASONS]  # type: ignore[valid-type]
 
@@ -28,8 +29,10 @@ class StartChatIn(MessageIn):
 
 class MessageOut(BaseModel):
     id: int
+    type: Literal["text", "request_event"] = Field("text", description="request_event: a request's step")
     mine: bool = Field(description="written by the person reading this")
     text: str
+    event: RequestEventOut | None = Field(None, description="the step, for a request_event")
     created_at: datetime
     read_at: datetime | None
 
@@ -46,6 +49,7 @@ class ChatItem(BaseModel):
     other_name: str
     selling: bool = Field(description="true when I am the one who posted the ad")
     last_text: str
+    last_event: RequestEventOut | None = Field(None, description="the last line is a request's step")
     last_at: datetime
     unread: int
 
@@ -54,6 +58,7 @@ class ChatOut(ChatItem):
     i_blocked: bool = Field(False, description="I blocked the other side; only I can lift it")
     can_write: bool = Field(True, description="false while either side has blocked the other")
     messages: list[MessageOut]
+    requests: list[RequestOut] = Field(default_factory=list, description="viewing and quote requests here")
 
 
 class MessageReportIn(BaseModel):

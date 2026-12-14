@@ -82,6 +82,14 @@ class SellerBrief(BaseModel):
 # what the listing page offers (app.services.listing_contact decides)
 Action = Literal["apply", "contact"]
 Way = Literal["phone", "whatsapp", "email", "chat", "agency"]
+RequestKind = Literal["viewing", "quote"]
+
+
+class RequestAction(BaseModel):
+    """The request an ad takes: a viewing or a quote, to its author's chat or to the managers."""
+
+    kind: RequestKind
+    route: Literal["direct", "agency"]
 
 
 class ListingDetail(ListingCard):
@@ -108,6 +116,7 @@ class ListingDetail(ListingCard):
         description="optional questions to the candidate: key, text, options[value, label]",
     )
     cv_required: bool = Field(False, description="the application form asks for a CV file")
+    request_action: RequestAction | None = Field(None, description="a viewing or quote request, if any")
     expires_at: datetime | None
     closed_at: datetime | None
     state: Literal["active", "closed", "closed_noindex", "gone"]

@@ -16,8 +16,9 @@ from sqlalchemy.orm import selectinload
 
 from app.models import Conversation, ConversationMessage, Listing, Section, User
 from app.schemas.chat import ChatItem, ChatOut, MessageOut
+from app.schemas.contact_request import RequestEventOut
 from app.seo.paths import listing_path
-from app.services import chat_safety
+from app.services import chat_safety, contact_requests
 from app.services import photos as photo_files
 from app.services.listing_contact import can_chat
 
@@ -38,6 +39,13 @@ async def get_own(session: AsyncSession, user: User, chat_id: int) -> Conversati
 
 async def start(session: AsyncSession, user: User, listing_id: int, text: str) -> Conversation:
     """The buyer writes first; the same buyer writing again lands in the same conversation."""
+    chat = await open_conversation(session, user, listing_id)
+    await add_message(session, chat, user, text)
+    return chat
+
+
+async def open_conversation(session: AsyncSession, user: User, listing_id: int) -> Conversation:
+    """The buyer's conversation about the ad, made the first time; not committed (the caller writes in it)."""
     listing = await session.get(Listing, listing_id)
     if listing is None or listing.status not in OPEN_STATUSES:
         raise _not_found()
@@ -57,17 +65,29 @@ async def start(session: AsyncSession, user: User, listing_id: int, text: str) -
         chat = Conversation(listing_id=listing_id, buyer_id=user.id, seller_id=listing.owner_id)
         session.add(chat)
         await session.flush()
-    await add_message(session, chat, user, text)
     return chat
 
 
 async def add_message(
     session: AsyncSession, chat: Conversation, user: User, text: str
 ) -> ConversationMessage:
+    message = await append(session, chat, user, ConversationMessage(text=text))
+    await session.commit()
+    # a commit expires both rows; reading them again must happen through an await, not by accident
+    await session.refresh(message)
+    await session.refresh(chat)
+    return message
+
+
+async def append(
+    session: AsyncSession, chat: Conversation, user: User, message: ConversationMessage
+) -> ConversationMessage:
+    """A message from one side, with the unread counter of the other; the caller commits, so a request's
+    change and its line in the chat are saved together."""
     if user.id not in (chat.buyer_id, chat.seller_id):
         raise _not_found()
     await chat_safety.ensure_can_write(session, user.id, chat.other_side(user.id))
-    message = ConversationMessage(conversation_id=chat.id, sender_id=user.id, text=text)
+    message.conversation_id, message.sender_id = chat.id, user.id
     session.add(message)
     chat.last_message_at = datetime.now(UTC)
     if chat.is_seller(user.id):
@@ -76,10 +96,7 @@ async def add_message(
     else:
         chat.seller_unread += 1
         chat.seller_hidden = False
-    await session.commit()
-    # a commit expires both rows; reading them again must happen through an await, not by accident
-    await session.refresh(message)
-    await session.refresh(chat)
+    await session.flush()
     return message
 
 
@@ -172,6 +189,7 @@ async def item_out(session: AsyncSession, chat: Conversation, user: User, lang: 
         other_name=await _name_of(session, chat.other_side(user.id)),
         selling=chat.is_seller(user.id),
         last_text=(last.text if last else ""),
+        last_event=event_out(last) if last else None,
         last_at=chat.last_message_at,
         unread=chat.unread_for(user.id),
     )
@@ -194,13 +212,26 @@ async def detail_out(session: AsyncSession, chat: Conversation, user: User, lang
         messages=[
             MessageOut(
                 id=row.id,
+                type=row.type,  # type: ignore[arg-type]
                 mine=row.sender_id == user.id,
                 text=row.text,
+                event=event_out(row),
                 created_at=row.created_at,
                 read_at=row.read_at,
             )
             for row in rows
         ],
+        requests=await contact_requests.requests_of_chat(session, chat, user),
+    )
+
+
+def event_out(message: ConversationMessage) -> RequestEventOut | None:
+    if message.type != "request_event" or message.request_id is None or not message.request_event:
+        return None
+    return RequestEventOut(
+        request_id=message.request_id,
+        action=message.request_event["action"],
+        proposed_at=message.request_event.get("proposed_at"),
     )
 
 

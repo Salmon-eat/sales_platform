@@ -20,6 +20,7 @@ from app.models.review import MAX_REPLY, MAX_REVIEW
 from app.schemas.chat import ChatItem, ChatOut, MessageIn, MessageReportIn, StartChatIn
 from app.schemas.common import Lang
 from app.schemas.company import CompanyActionIn, CompanyIn, MyCompanyOut
+from app.schemas.contact_request import RequestActionIn, RequestIn
 from app.schemas.employer import CandidateOut, NoteIn, StatusIn
 from app.schemas.my import (
     ListingStatsOut,
@@ -35,6 +36,7 @@ from app.services import (
     chat_safety,
     chats,
     companies,
+    contact_requests,
     cv,
     employer,
     listing_stats,
@@ -199,6 +201,46 @@ async def report_message(
     chat = await chats.get_own(session, user, chat_id)
     await chat_safety.report_message(session, chat, user, message_id, body.reason)
     return {"received": True}
+
+
+# ---------------------------------------------------------------------------- viewing and quote requests
+
+
+@router.post("/listings/{listing_id}/requests", response_model=ChatOut, status_code=status.HTTP_201_CREATED)
+async def request_author(
+    listing_id: int, body: RequestIn, user: CurrentUser, session: SessionDep, lang: Lang = "es"
+) -> ChatOut:
+    """A viewing or a quote asked of this ad's author only: it opens (or continues) the chat with them."""
+    _, chat = await contact_requests.create_direct(session, user, listing_id, body)
+    return await chats.detail_out(session, chat, user, lang)
+
+
+@router.post("/chats/{chat_id}/requests/{request_id}/actions", response_model=ChatOut)
+async def request_step(
+    chat_id: int,
+    request_id: int,
+    body: RequestActionIn,
+    user: CurrentUser,
+    session: SessionDep,
+    lang: Lang = "es",
+) -> ChatOut:
+    chat = await chats.get_own(session, user, chat_id)
+    await contact_requests.act(session, user, chat, request_id, body)
+    return await chats.detail_out(session, chat, user, lang)
+
+
+@router.get("/chats/{chat_id}/requests/{request_id}/photos/{photo_id}")
+async def request_photo(
+    chat_id: int, request_id: int, photo_id: int, user: CurrentUser, session: SessionDep
+) -> Response:
+    """Only the two sides of the chat see the photos; they are never cached on the way."""
+    chat = await chats.get_own(session, user, chat_id)
+    data = await contact_requests.photo_of_chat(session, chat, request_id, photo_id)
+    return Response(
+        content=data,
+        media_type="image/jpeg",
+        headers={"Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff"},
+    )
 
 
 @router.get("/unread")
