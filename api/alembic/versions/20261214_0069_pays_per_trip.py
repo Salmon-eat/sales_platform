@@ -29,15 +29,15 @@ def upgrade() -> None:
     op.add_column(
         "categories", sa.Column("pays_per_trip", sa.Boolean(), nullable=False, server_default=sa.false())
     )
-    # the transport sector and its drivers (every conductor-* kind and the old taxista), then the couriers
+    # the drivers (every conductor-* kind of transport and the old taxista), then the couriers; never a
+    # whole sector, which would let an ad skip the choice of a kind
     op.execute(
         sa.text(
             """
             UPDATE categories c SET pays_per_trip = true
             FROM sections s
             WHERE s.id = c.section_id AND s.key = 'empleo' AND (
-                (c.parent_id IS NULL AND c.slug->>'es' = 'transporte')
-                OR (c.parent_id = (SELECT id FROM categories WHERE parent_id IS NULL
+                (c.parent_id = (SELECT id FROM categories WHERE parent_id IS NULL
                                    AND section_id = s.id AND slug->>'es' = 'transporte')
                     AND (c.slug->>'es' LIKE 'conductor%' OR c.slug->>'es' = 'taxista'))
                 OR (c.parent_id = (SELECT id FROM categories WHERE parent_id IS NULL

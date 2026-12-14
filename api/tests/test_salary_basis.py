@@ -92,3 +92,21 @@ async def test_per_trip_only_where_the_trade_is_paid_by_trips(db: AsyncSession, 
     with pytest.raises(HTTPException) as refused:
         await save_listing(db, manager, job(coordinator.id))
     assert refused.value.detail[0]["msg"] == "salary_trip_not_here"
+
+
+async def test_a_draft_paid_per_trip_goes_out_only_in_a_trade_paid_by_trips(
+    db: AsyncSession, make: Make
+) -> None:
+    # saved before the rule, in a kind that makes no trips
+    draft = await make.listing(
+        None,
+        status="draft",
+        category=await make.profession(),
+        salary_min=40,
+        salary_period="trip",
+        salary_basis="net",
+    )
+    await db.refresh(draft, ["translations"])
+    with pytest.raises(HTTPException) as refused:
+        await perform_action(db, draft, "publish", 30)
+    assert refused.value.detail == "salary_trip_not_here"

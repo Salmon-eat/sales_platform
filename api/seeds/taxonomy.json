@@ -4799,7 +4799,6 @@
             "ru": "Транспорт и логистика"
           },
           "icon": "truck",
-          "pays_per_trip": true,
           "attributes": [
             {
               "key": "licence_class",

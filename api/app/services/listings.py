@@ -220,6 +220,10 @@ async def perform_action(session: AsyncSession, listing: Listing, action: str, d
     going_out = change.status in ("pending", "active") and listing.status not in ("pending", "active")
     if going_out and listing.salary_period is not None and listing.salary_basis is None:
         raise HTTPException(status.HTTP_409_CONFLICT, "salary_basis_required")
+    if going_out and listing.salary_period == "trip":
+        category = await session.get(Category, listing.category_id)
+        if category is None or not category.pays_per_trip:
+            raise HTTPException(status.HTTP_409_CONFLICT, "salary_trip_not_here")
     listing.status = change.status
     listing.published_at, listing.expires_at, listing.closed_at = (
         change.published_at,
