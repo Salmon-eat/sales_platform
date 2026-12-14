@@ -52,7 +52,7 @@ export async function MyAds({ locale }: { locale: Locale }) {
                 </div>
                 <h3>
                   {ad.path ? (
-                    <Link href={prefixed(locale, ad.path)} className="listing-link">
+                    <Link href={prefixed(locale, ad.path)} className="text-link">
                       {ad.title}
                     </Link>
                   ) : (
