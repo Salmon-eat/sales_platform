@@ -10,6 +10,9 @@ Localized = dict[str, str]
 
 
 SECTION_KINDS = ("listings", "services")
+# what a visitor may ask an ad's author for (owner, 2026-12-14): a viewing or a quote; "none" on a category
+# switches its section's off (spare parts are not viewed)
+REQUEST_KIND_OVERRIDES = ("viewing", "quote", "none")
 
 
 class Section(Base):
@@ -30,6 +33,8 @@ class Section(Base):
     sort: Mapped[int] = mapped_column(default=0, server_default="0")
     # gets its own row of newest ads on the home page (client spec 2.0 §4: Motor, Inmobiliaria)
     home_strip: Mapped[bool] = mapped_column(default=False, server_default="false")
+    # viewing | quote: the request a visitor sends an ad's author here; null: none
+    request_kind: Mapped[str | None] = mapped_column(String(10))
 
     categories: Mapped[list["Category"]] = relationship(back_populates="section", lazy="raise")
 
@@ -61,6 +66,8 @@ class Category(Base):
     # a salary may be per trip here: each kind whose people make the trips (drivers, couriers), not
     # the dispatchers and managers of the same sector
     pays_per_trip: Mapped[bool] = mapped_column(default=False, server_default="false")
+    # null: the section's request kind; viewing | quote | none for a category that differs
+    request_kind_override: Mapped[str | None] = mapped_column(String(10))
     # a retired kind takes no new ads but keeps its old ones, its page and its search: the client's catalogue
     # replaced it, and its ads are moved only after a check (the drivers' 36 specialities, 2026-12-09)
     open_for_posts: Mapped[bool] = mapped_column(default=True, server_default="true")

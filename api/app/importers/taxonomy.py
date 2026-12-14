@@ -17,8 +17,9 @@ from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import AttributeDefinition, Category, Listing, Section
+from app.models.contact_request import REQUEST_KINDS
 from app.models.i18n import LANGS
-from app.models.taxonomy import SECTION_KINDS
+from app.models.taxonomy import REQUEST_KIND_OVERRIDES, SECTION_KINDS
 
 SEED_FILE = Path(__file__).resolve().parents[2] / "seeds" / "taxonomy.json"
 # the words people really type, kept in a file of their own so taxonomy.json stays readable
@@ -332,6 +333,9 @@ async def _upsert_category(
     category.is_enabled = data.get("is_enabled", True)
     category.asks_name = data.get("asks_name", False)
     category.pays_per_trip = data.get("pays_per_trip", False)
+    category.request_kind_override = data.get("request_kind_override")
+    if category.request_kind_override not in (None, *REQUEST_KIND_OVERRIDES):
+        raise SeedError(f"{where}: unknown request_kind_override {category.request_kind_override!r}")
     category.open_for_posts = data.get("open_for_posts", True)
     category.section_fields = data.get("section_fields")
     unknown = sorted(set(category.section_fields or []) - section_keys)
@@ -439,6 +443,9 @@ async def seed_taxonomy(session: AsyncSession, path: Path = SEED_FILE) -> SeedRe
             raise SeedError(f"section {item['key']}: unknown kind {section.kind!r}")
         section.sort = item.get("sort", i)
         section.home_strip = item.get("home_strip", False)
+        section.request_kind = item.get("request_kind")
+        if section.request_kind not in (None, *REQUEST_KINDS):
+            raise SeedError(f"section {item['key']}: unknown request_kind {section.request_kind!r}")
         await session.flush()
         report.sections += 1
 

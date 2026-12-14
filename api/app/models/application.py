@@ -12,6 +12,8 @@ APPLICATION_STATUSES = ("new", "in_progress", "done", "rejected")
 OPEN_STATUSES = ("new", "in_progress")
 FINAL_STATUSES = ("done", "rejected")
 MESSENGERS = ("phone", "whatsapp", "viber")
+# application: a candidate or "call me"; viewing / quote: a request about an agency's ad (contact_request)
+APPLICATION_KINDS = ("application", "viewing", "quote")
 
 
 class Application(TimestampMixin, Base):
@@ -33,6 +35,7 @@ class Application(TimestampMixin, Base):
     source: Mapped[str] = mapped_column(String(10), default="site", server_default="site")
     utm: Mapped[dict[str, str]] = mapped_column(JSONB, default=dict, server_default="{}")
     status: Mapped[str] = mapped_column(String(20), default="new", server_default="new")
+    kind: Mapped[str] = mapped_column(String(12), default="application", server_default="application")
     assignee_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     consent_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     consent_version: Mapped[str] = mapped_column(String(20))

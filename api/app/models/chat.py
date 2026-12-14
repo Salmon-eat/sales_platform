@@ -5,8 +5,10 @@ the list cost one query, not one per thread.
 """
 
 from datetime import datetime
+from typing import Any
 
 from sqlalchemy import Boolean, DateTime, ForeignKey, String, Text, UniqueConstraint, func
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base
@@ -14,6 +16,8 @@ from app.models.base import Base
 MAX_MESSAGE = 2000
 # why a message is reported; the admin shows these as words in the staff member's language
 MESSAGE_REPORT_REASONS = ("spam", "fraud", "offensive", "other")
+# text: what a person wrote; request_event: a step of a viewing or quote request (app.models.contact_request)
+MESSAGE_TYPES = ("text", "request_event")
 
 
 class Conversation(Base):
@@ -53,6 +57,10 @@ class ConversationMessage(Base):
     # null after the person deletes their account: the text stays, the author is gone
     sender_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     text: Mapped[str] = mapped_column(Text)
+    type: Mapped[str] = mapped_column(String(20), default="text", server_default="text")
+    request_id: Mapped[int | None] = mapped_column(ForeignKey("contact_requests.id", ondelete="CASCADE"))
+    # the step itself: {"action": "counter", "proposed_at": "..."}; the text holds the answer, if any
+    request_event: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     read_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     notified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

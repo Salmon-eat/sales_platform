@@ -19764,6 +19764,7 @@
         "uk": "Нерухомість",
         "ru": "Недвижимость"
       },
+      "request_kind": "viewing",
       "attributes": [
         {
           "key": "operation",
@@ -27471,6 +27472,7 @@
         "uk": "Транспорт",
         "ru": "Транспорт"
       },
+      "request_kind": "viewing",
       "attributes": [
         {
           "key": "year",
@@ -37386,6 +37388,7 @@
             "uk": "Запчастини та авторозбірки",
             "ru": "Запчасти и авторазборки"
           },
+          "request_kind_override": "none",
           "icon": "wrench",
           "sort": 9,
           "synonyms": {
@@ -39682,6 +39685,7 @@
         "uk": "Послуги",
         "ru": "Услуги"
       },
+      "request_kind": "quote",
       "attributes": [
         {
           "key": "service_format",

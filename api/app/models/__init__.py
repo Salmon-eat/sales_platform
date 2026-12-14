@@ -11,6 +11,14 @@ from app.models.audit import AuditEntry
 from app.models.base import Base
 from app.models.chat import MAX_MESSAGE, Conversation, ConversationMessage, MessageReport, UserBlock
 from app.models.company import COMPANY_STATUSES, MAX_CATEGORIES, Company
+from app.models.contact_request import (
+    MAX_REQUEST_PHOTOS,
+    OPEN_REQUEST_STATUSES,
+    REQUEST_KINDS,
+    REQUEST_STATUSES,
+    ContactRequest,
+    ContactRequestPhoto,
+)
 from app.models.enums import UserRole
 from app.models.listing import (
     CONTRACTS,
@@ -66,6 +74,12 @@ __all__ = [
     "Company",
     "ContentBlock",
     "Conversation",
+    "ContactRequest",
+    "ContactRequestPhoto",
+    "MAX_REQUEST_PHOTOS",
+    "OPEN_REQUEST_STATUSES",
+    "REQUEST_KINDS",
+    "REQUEST_STATUSES",
     "MAX_CATEGORIES",
     "ConversationMessage",
     "MessageReport",
