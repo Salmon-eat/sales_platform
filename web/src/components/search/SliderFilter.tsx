@@ -1,10 +1,11 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { type CSSProperties, useState } from "react";
 
 import type { FacetSlider } from "@/lib/facets";
 import { usePendingRouter } from "@/lib/use-pending-router";
+import { useSettle } from "@/lib/use-settle";
 
 type Props = {
   slider: FacetSlider;
@@ -14,20 +15,13 @@ type Props = {
   base: string;
 };
 
-/** How long the hand rests before the list follows: dragging is not a click per step. */
-const SETTLE_MS = 500;
-
 /** "Salary from" as a slider: drag to the lowest pay you want; the list follows once you let go. */
 export function SliderFilter({ slider, value, base }: Props) {
   const t = useTranslations("search");
   const number = new Intl.NumberFormat(useLocale());
   const router = usePendingRouter();
   const [current, setCurrent] = useState(value ?? 0);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => () => {
-    if (timer.current) clearTimeout(timer.current);
-  }, []);
+  const { settle, cancel } = useSettle();
 
   function go(next: number) {
     const [path, query = ""] = base.split("?");
@@ -41,9 +35,8 @@ export function SliderFilter({ slider, value, base }: Props) {
 
   function move(next: number) {
     setCurrent(next);
-    if (timer.current) clearTimeout(timer.current);
-    if (next === (value ?? 0)) return;
-    timer.current = setTimeout(() => go(next), SETTLE_MS);
+    if (next === (value ?? 0)) return cancel();
+    settle(() => go(next));
   }
 
   const shown = current > 0 ? t(slider.valueKey, { amount: number.format(current) }) : t("anyValue");

@@ -3630,6 +3630,63 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
   height: 38px;
   padding: 0 12px;
 }
+/* two handles on one track: the inputs lie on top of each other, only their handles catch the pointer */
+.facet-range__slider {
+  position: relative;
+  height: 24px;
+  margin: 2px 9px 8px;
+}
+.facet-range__slider::before {
+  content: "";
+  position: absolute;
+  inset: 9px 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--line) var(--lo),
+    var(--accent) var(--lo),
+    var(--accent) var(--hi),
+    var(--line) var(--hi)
+  );
+}
+.facet-range__slider input[type="range"] {
+  position: absolute;
+  inset: 0 -9px;
+  width: calc(100% + 18px);
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  appearance: none;
+  background: none;
+  pointer-events: none;
+}
+.facet-range__slider input[type="range"]::-webkit-slider-thumb {
+  width: 20px;
+  height: 20px;
+  appearance: none;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+  cursor: pointer;
+  pointer-events: auto;
+}
+.facet-range__slider input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+  cursor: pointer;
+  pointer-events: auto;
+}
+.facet-slider input[type="range"]:focus-visible::-webkit-slider-thumb,
+.facet-range__slider input[type="range"]:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 
 /* one-click filters above the list: "With housing 1 115", "Part-time 540" */
 .quick-filters {
@@ -6806,6 +6863,9 @@ button.contact-channel {
 .facet-slider input[type="range"] {
   width: 100%;
   height: 6px;
+  padding: 0;
+  border: 0;
+  outline: none;
   appearance: none;
   border-radius: 999px;
   background: linear-gradient(to right, var(--accent) var(--filled, 0%), var(--line) var(--filled, 0%));
