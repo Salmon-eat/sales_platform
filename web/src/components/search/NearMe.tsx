@@ -225,7 +225,7 @@ export function NearMe({ locale, sectionKey, category, categoryKey, pairs, jobs,
       <div className="near-me__bar">
         <strong>{t("title")}</strong>
         <RadiusSlider radius={radius} onChange={setRadius} show={radiusText} />
-        <button type="button" className="btn btn--outline btn--sm" onClick={leave}>
+        <button type="button" className="btn btn--primary btn--sm" onClick={leave}>
           <X size={16} aria-hidden />
           {t("leave")}
         </button>
