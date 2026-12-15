@@ -3,13 +3,15 @@
 # Why: on 2026-12-12 a scraper using thousands of home-internet addresses and ordinary browser names walked
 # every filter combination and took the site down. Per-address limits cannot see it, so a browser proves
 # it runs JavaScript once (a tiny proof of work, a second at most), gets a cookie and browses as usual.
+# Since CloudFront's firewall sits in front (2026-12-15) that check is kept for suspicious clients and
+# for overload only (see the rules at the end of "bots").
 #
 # Based on the release's default policy (data/botPolicies.yaml of v1.29.0), with these changes:
 #   - no country/network weights: they need Techaro's paid lookup service;
 #   - no honeypot: nothing reads its hits here, and it adds a link to every page;
 #   - the challenge answers 401, not 200, so the app's service worker never caches it as a page;
-#   - every client is checked, not only those calling themselves browsers (else a scraper just changes
-#     its name); only search engines (by address) and link previews are let through without it.
+#   - clients are weighed by what they send, not only by calling themselves browsers (else a scraper
+#     just changes its name); search engines (by address) and link previews are let through.
 # Paths that must work without a browser (robots.txt, sitemaps, static files, photos, the API) never
 # reach Anubis: Caddy sends them on directly (infra/caddy/Caddyfile).
 
@@ -31,10 +33,23 @@ bots:
     user_agent_regex: >-
       facebookexternalhit|Facebot|WhatsApp|Twitterbot|LinkedInBot|Slackbot|Discordbot|Viber|SkypeUriPreview
     action: ALLOW
-  # everyone else proves to be a browser: the lightest proof of work, a fraction of a second
-  - name: everyone-else
-    path_regex: .*
+  # Nobody else sees a check page: ordinary browsers are let through as they are, and the edge
+  # firewall (CloudFront + AWS WAF) handles per-address floods and the known scraper. A check page
+  # appears only for clients that do not look like a browser, or for everyone while the server is
+  # overloaded (the 2026-12-12 flood pushed it far past its 2 CPUs). Weights add up.
+  - name: no-browser-name
     action: WEIGH
+    expression: '!userAgent.startsWith("Mozilla/")'
+    weight:
+      adjust: 10
+  - name: no-language
+    action: WEIGH
+    expression: '!("Accept-Language" in headers)'
+    weight:
+      adjust: 10
+  - name: server-busy
+    action: WEIGH
+    expression: load_1m >= 4.0
     weight:
       adjust: 10
 
