@@ -366,7 +366,12 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
   display: grid;
   place-items: center;
   flex: none;
-  /* iPhone Safari gives a button its own look and line height, which pushed the × off the middle */
+  /* the menus lay their rows out in columns (icon, text, count): none of that here, or the × sits
+     in the first column, off the middle */
+  grid-template-columns: none;
+  gap: 0;
+  place-content: center;
+  /* iPhone Safari gives a button its own look and line height */
   appearance: none;
   -webkit-appearance: none;
   line-height: 0;
