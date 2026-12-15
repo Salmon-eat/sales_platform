@@ -8,6 +8,7 @@ import { type CSSProperties, type FormEvent, type ReactNode, useEffect, useLayou
 import { track } from "@/lib/analytics";
 import { iconByName } from "@/lib/category-icons";
 import { formatFilterNumber } from "@/lib/listing-format";
+import { useOnlyOneOpen } from "@/lib/one-popup";
 import { describeRange } from "@/lib/range-value";
 import type { LocationRef } from "@/lib/types";
 import { usePendingRouter } from "@/lib/use-pending-router";
@@ -89,25 +90,29 @@ export function SearchBox({
   const suggestions = useSuggest(query, locale);
   const [open, setOpen] = useState(false);
   const [cityMenu, setCityMenu] = useState(false);
+  useOnlyOneOpen(open, () => setOpen(false));
+  useOnlyOneOpen(cityMenu, () => setCityMenu(false));
   const [chosen, setChosen] = useState<Record<string, string>>(() =>
     Object.fromEntries(selects.map((s) => [s.param, s.value ?? ""])),
   );
   const box = useRef<HTMLFormElement>(null);
   const whatField = useRef<HTMLLabelElement>(null);
-  // the suggestions open right under the text field, over the rest of the form: on a phone the panel
+  const whereField = useRef<HTMLButtonElement>(null);
+  // each drop-down opens right under its own field, over the rest of the form: on a phone the panel
   // folds into rows (place, category, the button), and under all of them they sat behind the keyboard
-  const [belowField, setBelowField] = useState<number | null>(null);
+  const [below, setBelow] = useState<{ field: number; where: number } | null>(null);
   useLayoutEffect(() => {
-    if (!open) return;
+    if (!open && !cityMenu) return;
     const measure = () => {
       const form = box.current?.getBoundingClientRect();
-      const field = whatField.current?.getBoundingClientRect();
-      if (form && field) setBelowField(Math.round(field.bottom - form.top + 6));
+      const what = whatField.current?.getBoundingClientRect();
+      const where = whereField.current?.getBoundingClientRect();
+      if (form && what && where) setBelow({ field: Math.round(what.bottom - form.top + 6), where: Math.round(where.bottom - form.top + 6) });
     };
     measure();
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
-  }, [open]);
+  }, [open, cityMenu]);
 
   useEffect(() => {
     function close(e: MouseEvent) {
@@ -151,7 +156,8 @@ export function SearchBox({
       ? go(`${sectionPaths.servicios}/${slug}`, [])
       : go(sectionPaths[sectionKey] ?? action, [["category", slug], ["location", location]]);
 
-  const has = suggestions && (suggestions.professions.length || suggestions.places.length || suggestions.combos.length);
+  // only what is searched for: a town has its own field, so towns (and "job · town") are not offered here
+  const has = suggestions && suggestions.professions.length > 0;
 
   return (
     <form
@@ -159,7 +165,7 @@ export function SearchBox({
       className={panel ? "search-box search-box--panel" : "search-box"}
       role="search"
       onSubmit={onSubmit}
-      style={belowField === null ? undefined : ({ "--below-field": `${belowField}px` } as CSSProperties)}
+      style={below === null ? undefined : ({ "--below-field": `${below.field}px`, "--below-where": `${below.where}px` } as CSSProperties)}
     >
       <label ref={whatField} className="search-box-field">
         <Search size={18} aria-hidden />
@@ -180,6 +186,7 @@ export function SearchBox({
         />
       </label>
       <button
+        ref={whereField}
         type="button"
         className="search-box-field search-box-where"
         onClick={() => setCityMenu((v) => !v)}
@@ -262,22 +269,6 @@ export function SearchBox({
       {open && has ? (
         <div className="suggest" role="listbox">
           <PopupTop onClose={() => setOpen(false)} />
-          {suggestions.combos.length > 0 && (
-            <SuggestGroup title={t("search.suggestCombos")}>
-              {suggestions.combos.map((c) => (
-                <button
-                  key={`${c.category.slug}-${c.place.slug}`}
-                  type="button"
-                  onClick={() => openCategory(c.category.section_key, c.category.slug, c.place.slug)}
-                >
-                  <span>
-                    {c.category.name} · {c.place.name}
-                  </span>
-                  <small>{t("search.suggestCount", { count: c.count })}</small>
-                </button>
-              ))}
-            </SuggestGroup>
-          )}
           {suggestions.professions.length > 0 && (
             <SuggestGroup title={t("search.suggestProfessions")}>
               {suggestions.professions.map((p) => (
@@ -288,19 +279,6 @@ export function SearchBox({
                 >
                   <span>{p.name}</span>
                   <small>{isService(p.section_key) ? t("services.catalogTitle") : t("search.suggestCount", { count: p.count })}</small>
-                </button>
-              ))}
-            </SuggestGroup>
-          )}
-          {suggestions.places.length > 0 && (
-            <SuggestGroup title={t("search.suggestPlaces")}>
-              {suggestions.places.map((p) => (
-                <button key={p.slug} type="button" onClick={() => go(action, [...criteria(p), ["location", p.slug]])}>
-                  <span>
-                    {p.name}
-                    {p.parent_name && <em> · {p.parent_name}</em>}
-                  </span>
-                  <small>{t("search.suggestCount", { count: p.count })}</small>
                 </button>
               ))}
             </SuggestGroup>

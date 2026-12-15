@@ -4,6 +4,7 @@ import { PopupTop } from "@/components/PopupTop";
 import { Check } from "lucide-react";
 import { type KeyboardEvent, type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 
+import { useOnlyOneOpen } from "@/lib/one-popup";
 import { revealInList } from "@/lib/popup-scroll";
 
 export type Choice = { value: string; label: string };
@@ -29,6 +30,7 @@ type Props = {
  */
 export function ChoiceMenu({ value, options, onChange, trigger, label, className, align = "start" }: Props) {
   const [open, setOpen] = useState(false);
+  useOnlyOneOpen(open, () => setOpen(false));
   const [active, setActive] = useState(0);
   const box = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLUListElement>(null);

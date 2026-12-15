@@ -374,8 +374,6 @@
     "pageOf": "Сторінка {page} з {total}",
     "suggestTitle": "Рекомендації",
     "suggestProfessions": "Професії",
-    "suggestPlaces": "Міста",
-    "suggestCombos": "Популярне",
     "suggestCount": "{count} вак.",
     "searchIn": "Шукати «{q}»",
     "showResults": "Показати {count}",

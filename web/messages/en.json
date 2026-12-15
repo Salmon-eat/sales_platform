@@ -374,8 +374,6 @@
     "pageOf": "Page {page} of {total}",
     "suggestTitle": "Suggestions",
     "suggestProfessions": "Professions",
-    "suggestPlaces": "Cities",
-    "suggestCombos": "Popular",
     "suggestCount": "{count} jobs",
     "searchIn": "Search “{q}”",
     "showResults": "Show {count}",

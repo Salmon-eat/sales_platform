@@ -345,6 +345,12 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
 .search-box > .suggest:not(.suggest--cities) {
   top: var(--below-field, calc(100% + 6px));
 }
+/* the panel's place menu opens under the place field, across the form like the suggestions */
+.search-box--panel > .suggest--cities {
+  top: var(--below-where, calc(100% + 6px));
+  left: 0;
+  right: 0;
+}
 /* the top of every drop-down (components/PopupTop): a × to close it, staying on top while the list
    scrolls, and a thin bar on the right showing how far a long list is scrolled (phones hide their own) */
 .popup-top {

@@ -374,8 +374,6 @@
     "pageOf": "Seite {page} von {total}",
     "suggestTitle": "Vorschläge",
     "suggestProfessions": "Berufe",
-    "suggestPlaces": "Städte",
-    "suggestCombos": "Beliebt",
     "suggestCount": "{count} Stellen",
     "searchIn": "„{q}“ suchen",
     "showResults": "{count} anzeigen",

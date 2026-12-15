@@ -374,8 +374,6 @@
     "pageOf": "Страница {page} из {total}",
     "suggestTitle": "Рекомендации",
     "suggestProfessions": "Профессии",
-    "suggestPlaces": "Города",
-    "suggestCombos": "Популярное",
     "suggestCount": "{count} вак.",
     "searchIn": "Искать «{q}»",
     "showResults": "Показать {count}",

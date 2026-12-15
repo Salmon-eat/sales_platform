@@ -2,6 +2,8 @@
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
+import { useOnlyOneOpen } from "@/lib/one-popup";
+
 import { joinRange, splitRange } from "@/lib/range-value";
 
 type Props = {
@@ -22,6 +24,7 @@ type Props = {
  */
 export function RangeMenu({ value, onChange, trigger, label, words, className }: Props) {
   const [open, setOpen] = useState(false);
+  useOnlyOneOpen(open, () => setOpen(false));
   const box = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLButtonElement>(null);
   const [lo, hi] = splitRange(value);
