@@ -3,7 +3,7 @@
 import { PopupTop } from "@/components/PopupTop";
 import { ChevronDown, MapPin, Search, SlidersHorizontal } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { type FormEvent, type ReactNode, useEffect, useRef, useState } from "react";
+import { type CSSProperties, type FormEvent, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { track } from "@/lib/analytics";
 import { iconByName } from "@/lib/category-icons";
@@ -93,6 +93,21 @@ export function SearchBox({
     Object.fromEntries(selects.map((s) => [s.param, s.value ?? ""])),
   );
   const box = useRef<HTMLFormElement>(null);
+  const whatField = useRef<HTMLLabelElement>(null);
+  // the suggestions open right under the text field, over the rest of the form: on a phone the panel
+  // folds into rows (place, category, the button), and under all of them they sat behind the keyboard
+  const [belowField, setBelowField] = useState<number | null>(null);
+  useLayoutEffect(() => {
+    if (!open) return;
+    const measure = () => {
+      const form = box.current?.getBoundingClientRect();
+      const field = whatField.current?.getBoundingClientRect();
+      if (form && field) setBelowField(Math.round(field.bottom - form.top + 6));
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [open]);
 
   useEffect(() => {
     function close(e: MouseEvent) {
@@ -139,8 +154,14 @@ export function SearchBox({
   const has = suggestions && (suggestions.professions.length || suggestions.places.length || suggestions.combos.length);
 
   return (
-    <form ref={box} className={panel ? "search-box search-box--panel" : "search-box"} role="search" onSubmit={onSubmit}>
-      <label className="search-box-field">
+    <form
+      ref={box}
+      className={panel ? "search-box search-box--panel" : "search-box"}
+      role="search"
+      onSubmit={onSubmit}
+      style={belowField === null ? undefined : ({ "--below-field": `${belowField}px` } as CSSProperties)}
+    >
+      <label ref={whatField} className="search-box-field">
         <Search size={18} aria-hidden />
         {panel && <span className="search-box-caption">{panel.what}</span>}
         <input

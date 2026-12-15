@@ -340,6 +340,11 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
   color: var(--ink);
   box-shadow: 0 18px 40px rgba(22, 24, 29, 0.14);
 }
+/* the word suggestions of a search form open under its text field (SearchBox measures where that is),
+   not under the whole form: on a phone the form folds into rows that would push them behind the keyboard */
+.search-box > .suggest:not(.suggest--cities) {
+  top: var(--below-field, calc(100% + 6px));
+}
 /* the top of every drop-down (components/PopupTop): a × to close it, staying on top while the list
    scrolls, and a thin bar on the right showing how far a long list is scrolled (phones hide their own) */
 .popup-top {
