@@ -1,11 +1,12 @@
 "use client";
 
-import { ChevronDown, Menu, Plus, SlidersHorizontal, X } from "lucide-react";
+import { ChevronDown, ChevronRight, Menu, Plus, SlidersHorizontal, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type MouseEvent, useEffect, useRef, useState } from "react";
 
-import type { MenuSection } from "@/lib/side-menu";
+import { iconByName } from "@/lib/category-icons";
+import type { MenuLink, MenuSection } from "@/lib/side-menu";
 
 import { openFilters } from "./search/FiltersSheet";
 import { ThemeToggle } from "./ThemeToggle";
@@ -103,16 +104,20 @@ export function MobileMenu({ sections, pro, post, words }: Props) {
                         <Link href={section.href} className="side-menu__all">
                           {words.seeAll}
                         </Link>
-                        {section.groups.map((group) =>
-                          group.title ? (
+                        {section.groups.map((group) => {
+                          if (!group.title) return <Links key={group.key} links={group.links} />;
+                          const Icon = iconByName(group.icon);
+                          return (
                             <details key={group.key} className="side-menu__family">
-                              <summary>{group.title}</summary>
+                              <summary>
+                                <Icon size={22} strokeWidth={1.8} aria-hidden />
+                                <span>{group.title}</span>
+                                <ChevronDown size={18} className="side-menu__family-chevron" aria-hidden />
+                              </summary>
                               <Links links={group.links} />
                             </details>
-                          ) : (
-                            <Links key={group.key} links={group.links} />
-                          ),
-                        )}
+                          );
+                        })}
                       </div>
                     )}
                   </li>
@@ -139,12 +144,15 @@ export function MobileMenu({ sections, pro, post, words }: Props) {
   );
 }
 
-function Links({ links }: { links: { href: string; label: string }[] }) {
+function Links({ links }: { links: MenuLink[] }) {
   return (
     <ul className="side-menu__links">
       {links.map((link) => (
         <li key={link.href}>
-          <Link href={link.href}>{link.label}</Link>
+          <Link href={link.href}>
+            <span>{link.label}</span>
+            <ChevronRight size={16} aria-hidden />
+          </Link>
         </li>
       ))}
     </ul>

@@ -101,7 +101,8 @@ export type Direction = { key: DirectionKey; icon: string; kinds: string[]; filt
 export type Directions = { dir: string; list: Direction[]; blocks: string[] };
 
 /** Families of kinds by Spanish slug, in their order; the names in messages menu.groups.<key>. */
-export type Families = { key: FamilyKey; kinds: string[] }[];
+/** Families of kinds; the phone menu shows each under its icon (without one: the icon of its first kind). */
+export type Families = { key: FamilyKey; kinds: string[]; icon?: string }[];
 
 /** A short card: it opens a kind (its Spanish slug) or switches a filter on; a filter card may name a photo
  * of the section's tilePhotos folder: a kind's (transfers: the businesses for transfer) or its own. */
@@ -469,12 +470,13 @@ export const SECTION_UI: Record<string, SectionUi> = {
     menuGroups: [
       {
         key: "estateHomes",
+        icon: "house",
         kinds: ["pisos", "apartamentos", "estudios", "aticos", "duplex", "casas", "chalets", "chalets-adosados", "villas-de-lujo", "casas-rurales", "fincas-rusticas", "casas-prefabricadas"],
       },
-      { key: "estateRooms", kinds: ["habitaciones", "alojamiento-estudiantes", "alojamiento-trabajadores", "alojamiento-conductores", "alojamiento-turistico"] },
-      { key: "estateCommercial", kinds: ["locales", "oficinas", "despachos-profesionales", "negocios-traspaso", "restaurantes-cafeterias", "hoteles-hostales"] },
-      { key: "estateLogistics", kinds: ["naves-industriales", "naves-logisticas", "almacenes", "centros-distribucion", "aparcamientos-camiones", "campas-vehiculos"] },
-      { key: "estateLand", kinds: ["terrenos", "garajes", "trasteros", "edificios-completos"] },
+      { key: "estateRooms", icon: "bed-double", kinds: ["habitaciones", "alojamiento-estudiantes", "alojamiento-trabajadores", "alojamiento-conductores", "alojamiento-turistico"] },
+      { key: "estateCommercial", icon: "store", kinds: ["locales", "oficinas", "despachos-profesionales", "negocios-traspaso", "restaurantes-cafeterias", "hoteles-hostales"] },
+      { key: "estateLogistics", icon: "factory", kinds: ["naves-industriales", "naves-logisticas", "almacenes", "centros-distribucion", "aparcamientos-camiones", "campas-vehiculos"] },
+      { key: "estateLand", icon: "land-plot", kinds: ["terrenos", "garajes", "trasteros", "edificios-completos"] },
     ],
     headSearch: {
       selects: [
