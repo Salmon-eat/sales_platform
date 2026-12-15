@@ -3,7 +3,7 @@
 import { ChevronDown, ChevronRight, Menu, Plus, SlidersHorizontal, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { type MouseEvent, useEffect, useRef, useState } from "react";
+import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from "react";
 
 import { iconByName } from "@/lib/category-icons";
 import type { MenuLink, MenuSection } from "@/lib/side-menu";
@@ -14,7 +14,8 @@ import { ThemeToggle } from "./ThemeToggle";
 type Words = { open: string; title: string; close: string; filters: string; expand: string; seeAll: string; theme: string };
 
 type Props = {
-  sections: MenuSection[];
+  /** each with the icon of its card on the home page */
+  sections: (MenuSection & { icon: ReactNode })[];
   pro: { href: string; label: string };
   post: { href: string; label: string };
   words: Words;
@@ -82,10 +83,11 @@ export function MobileMenu({ sections, pro, post, words }: Props) {
               {sections.map((section) => {
                 const open = unfolded === section.key;
                 return (
-                  <li key={section.key}>
+                  <li key={section.key} className={open ? "side-menu__section side-menu__section--open" : "side-menu__section"}>
                     <div className="side-menu__row">
                       <Link href={section.href} aria-current={here(section.href) ? "page" : undefined}>
-                        {section.label}
+                        {section.icon}
+                        <span>{section.label}</span>
                       </Link>
                       {section.groups.length > 0 && (
                         <button

@@ -1,7 +1,7 @@
 import { Heart, Plus } from "lucide-react";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Suspense } from "react";
+import { type ReactNode, Suspense } from "react";
 
 import { asLocale } from "@/i18n/routing";
 import { getTaxonomy, orFallback } from "@/lib/api";
@@ -45,7 +45,7 @@ export async function Header() {
 
   // phones: the same directions in a side menu, each opening into its kinds (from the taxonomy)
   const tMenu = await getTranslations("menu");
-  const menu: MenuSection[] = MAIN_CARDS.flatMap((card) => {
+  const menu: (MenuSection & { icon: ReactNode })[] = MAIN_CARDS.flatMap((card) => {
     const target = cardTarget(card, locale, taxonomy.sections);
     if (!target) return [];
     const to = "section" in card.to ? card.to : null;
@@ -57,7 +57,9 @@ export async function Header() {
       : category
         ? categoryMenuGroups(section, category, locale, familyTitle)
         : menuGroups(section, locale, familyTitle);
-    return [{ key: card.key, href: target.href, label: tCards(`${card.key}.title` as "choferes.title"), groups }];
+    // the home page card's own icon, drawn here: the menu is a client piece and takes it ready-made
+    const icon = <card.icon size={22} strokeWidth={1.8} aria-hidden />;
+    return [{ key: card.key, href: target.href, label: tCards(`${card.key}.title` as "choferes.title"), groups, icon }];
   });
 
   return (
