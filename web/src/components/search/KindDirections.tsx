@@ -5,7 +5,6 @@ import { getTranslations } from "next-intl/server";
 import { iconByName } from "@/lib/category-icons";
 import { facetValueLabel } from "@/lib/facets";
 import { buildDirections } from "@/lib/kind-directions";
-import { KIND_SEARCH_FROM } from "@/lib/kind-search";
 import type { Linker, ListState } from "@/lib/list-url";
 import { LIST_PAGE_MARK } from "@/lib/navigation-pending";
 import type { Pairs } from "@/lib/search-url";
@@ -56,7 +55,8 @@ export async function KindDirections({ uiKey, ...input }: Props) {
   return (
     // a card changes the list below it: the list dims while it comes
     <div className="container kind-directions" {...LIST_PAGE_MARK}>
-      <div className="kind-directions__cards">
+      {/* three cards in a row on a computer; on a phone they scroll sideways, with an arrow to say so */}
+      <ScrollRow className="kind-directions__cards" label={tPage("kind")}>
         {model.cards.map((card) => {
           const Icon = iconByName(card.icon);
           return (
@@ -80,7 +80,7 @@ export async function KindDirections({ uiKey, ...input }: Props) {
             </Link>
           );
         })}
-      </div>
+      </ScrollRow>
       {open && (
         <section className="direction-panel" aria-label={open.label}>
           <header className="direction-panel__head">
@@ -88,7 +88,8 @@ export async function KindDirections({ uiKey, ...input }: Props) {
             <h2>{tPage("dirHead", { name: open.label })}</h2>
             <p>{tPage(`directions.${open.key}.hint`)}</p>
           </header>
-          {open.tiles.length >= KIND_SEARCH_FROM ? <KindSearch index={open.searchIndex}>{row}</KindSearch> : row}
+          {/* even a short row: its words reach the kinds inside (a make finds "Cars") (owner, 2026-12-15) */}
+          <KindSearch index={open.searchIndex}>{row}</KindSearch>
         </section>
       )}
     </div>

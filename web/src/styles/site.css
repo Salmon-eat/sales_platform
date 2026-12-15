@@ -5142,6 +5142,14 @@ button.contact-channel {
     grid-column: 1 / -1;
     grid-row: 3;
   }
+  /* on a phone the section tiles with photos stand right below: a section list here only repeats them
+     (owner, 2026-12-15); the place takes the whole row */
+  .ad-search__section {
+    display: none;
+  }
+  .ad-search__where {
+    grid-column: 1 / -1;
+  }
   /* a chosen town brings the radius: the section and "town + radius" then each take a full row */
   .ad-search:has(.ad-search__radius) .ad-search__section,
   .ad-search:has(.ad-search__radius) .ad-search__where {
