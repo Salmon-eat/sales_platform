@@ -65,3 +65,10 @@ export function categoryMenuGroups(section: Section, category: Category, locale:
   const page = categoryPageKey(section.key, categoryKey(category));
   return withIcons(byFamily(links, page ? sectionUi(page).menuGroups : undefined, familyTitle));
 }
+
+/** The one section of the menu the page belongs to: the deepest address that holds it. The advisers live
+ * under the services' address, and both used to light up on an adviser's page. */
+export function currentSection<T extends { key: string; href: string }>(sections: T[], pathname: string): T | null {
+  const holds = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  return sections.filter((s) => holds(s.href)).sort((a, b) => b.href.length - a.href.length)[0] ?? null;
+}

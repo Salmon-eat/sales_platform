@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from "react";
 
 import { iconByName } from "@/lib/category-icons";
-import type { MenuLink, MenuSection } from "@/lib/side-menu";
+import { currentSection, type MenuLink, type MenuSection } from "@/lib/side-menu";
 
 import { openFilters } from "./search/FiltersSheet";
 import { ThemeToggle } from "./ThemeToggle";
@@ -31,7 +31,8 @@ export function MobileMenu({ sections, pro, post, words }: Props) {
   const pathname = decodeURIComponent(usePathname());
   const [unfolded, setUnfolded] = useState<string | null>(null);
   const [hasFilters, setHasFilters] = useState(false);
-  const here = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  // one section lit at a time: the advisers' address lies inside the services', and both lit up
+  const current = currentSection(sections, pathname);
 
   // a link that leads to another page closes the menu once it is there
   useEffect(() => dialog.current?.close(), [pathname]);
@@ -39,7 +40,7 @@ export function MobileMenu({ sections, pro, post, words }: Props) {
   function show() {
     // the filters item is offered on pages that have filters; the section on screen starts unfolded
     setHasFilters(Boolean(document.querySelector(".search-filters")));
-    setUnfolded(sections.find((s) => here(s.href))?.key ?? null);
+    setUnfolded(current?.key ?? null);
     dialog.current?.showModal();
   }
 
@@ -85,7 +86,7 @@ export function MobileMenu({ sections, pro, post, words }: Props) {
                 return (
                   <li key={section.key} className={open ? "side-menu__section side-menu__section--open" : "side-menu__section"}>
                     <div className="side-menu__row">
-                      <Link href={section.href} aria-current={here(section.href) ? "page" : undefined}>
+                      <Link href={section.href} aria-current={section.key === current?.key ? "page" : undefined}>
                         {section.icon}
                         <span>{section.label}</span>
                       </Link>
