@@ -355,11 +355,22 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
   box-shadow: 0 -8px 0 var(--surface);
   list-style: none;
 }
+.popup-top[data-scrolled] {
+  box-shadow:
+    0 -8px 0 var(--surface),
+    0 8px 8px -8px rgb(0 0 0 / 0.18);
+}
 /* two classes: the menus style every inner button as a full-width row */
 .popup-top .popup-top__close {
   min-height: 0;
   display: grid;
   place-items: center;
+  flex: none;
+  /* iPhone Safari gives a button its own look and line height, which pushed the × off the middle */
+  appearance: none;
+  -webkit-appearance: none;
+  line-height: 0;
+  font-size: 0;
   width: 32px;
   height: 32px;
   padding: 0;
@@ -368,6 +379,9 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
   background: var(--chip-bg);
   color: var(--ink);
   cursor: pointer;
+}
+.popup-top .popup-top__close svg {
+  display: block;
 }
 .popup-top .popup-top__close:hover,
 .popup-top .popup-top__close:focus-visible {
