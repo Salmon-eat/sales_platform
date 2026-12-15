@@ -3634,6 +3634,9 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
 .facet-range__slider {
   position: relative;
   height: 24px;
+  cursor: pointer;
+  /* a finger on the track moves a handle, not the page */
+  touch-action: none;
   margin: 2px 9px 8px;
 }
 .facet-range__slider::before {

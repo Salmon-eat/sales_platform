@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { type CSSProperties, type FormEvent, useState } from "react";
+import { type CSSProperties, type FormEvent, type PointerEvent, useRef, useState } from "react";
 
 import { formatFilterNumber } from "@/lib/listing-format";
 import { rangeScale, SLIDER_STEPS } from "@/lib/range-scale";
@@ -68,6 +68,28 @@ export function RangeFilter({ param, label, unit, min, max, from, to, base, loca
     return value === scale.toValue(end) ? "" : String(value);
   };
 
+  // which handle a tap on the track took: it follows the finger until it is lifted
+  const grabbed = useRef<"lo" | "hi" | null>(null);
+  const posAt = (event: PointerEvent<HTMLDivElement>) => {
+    const box = event.currentTarget.getBoundingClientRect();
+    return Math.round(Math.min(1, Math.max(0, (event.clientX - box.left) / box.width)) * SLIDER_STEPS);
+  };
+  const moveGrabbed = (pos: number) => {
+    if (grabbed.current === "lo") slide(Math.min(pos, hiPos), hiPos);
+    else if (grabbed.current === "hi") slide(loPos, Math.max(pos, loPos));
+  };
+
+  /** A tap on the track, not on a handle: the nearer handle comes there (on a tie, the side it lies on). */
+  function tapTrack(event: PointerEvent<HTMLDivElement>) {
+    if (event.target instanceof HTMLInputElement) return; // a handle itself: the input drags it
+    const pos = posAt(event);
+    const toLo = Math.abs(pos - loPos);
+    const toHi = Math.abs(pos - hiPos);
+    grabbed.current = toLo < toHi || (toLo === toHi && pos < loPos) ? "lo" : "hi";
+    event.currentTarget.setPointerCapture(event.pointerId);
+    moveGrabbed(pos);
+  }
+
   /** A handle moved: the fields follow at once, the list once the hand rests (a drag is not a click per step). */
   function slide(nextLoPos: number, nextHiPos: number) {
     const nextLo = numberAt(nextLoPos, 0);
@@ -91,6 +113,10 @@ export function RangeFilter({ param, label, unit, min, max, from, to, base, loca
         <div
           className="facet-range__slider"
           style={{ "--lo": `${(loPos / SLIDER_STEPS) * 100}%`, "--hi": `${(hiPos / SLIDER_STEPS) * 100}%` } as CSSProperties}
+          onPointerDown={tapTrack}
+          onPointerMove={(event) => grabbed.current && moveGrabbed(posAt(event))}
+          onPointerUp={() => (grabbed.current = null)}
+          onPointerCancel={() => (grabbed.current = null)}
         >
           <input
             type="range"
