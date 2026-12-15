@@ -9,7 +9,9 @@
  */
 
 // v4: pages are cached only when they are real pages (the browser check answers 401, a busy site 503)
-const VERSION = "v4";
+// v5: static files too: a chunk that failed once during a deploy (404/502) was kept for good, and
+// the part of the page it carries (the ad cards) never came back; the new name clears those caches
+const VERSION = "v5";
 // local dev: /_next/static names don't change between edits, so caching them would freeze the site
 const DEV = ["localhost", "127.0.0.1"].includes(self.location.hostname);
 const STATIC = `citobazar-static-${VERSION}`;
@@ -59,6 +61,7 @@ self.addEventListener("fetch", (event) => {
         (hit) =>
           hit ??
           fetch(request).then((response) => {
+            if (!response.ok) return response;
             const copy = response.clone();
             caches.open(STATIC).then((cache) => cache.put(request, copy));
             return response;
