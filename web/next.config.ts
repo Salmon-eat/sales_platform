@@ -38,7 +38,9 @@ const SECURITY_HEADERS = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   // the Google sign-in popup needs to talk back to the opener
   { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
+  // geolocation for the site itself only: "near me" asks the browser where the visitor is ("()" made the
+  // browser refuse at once, without even asking)
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(self), payment=(), usb=(), interest-cohort=()" },
 ];
 
 const nextConfig: NextConfig = {

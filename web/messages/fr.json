@@ -455,6 +455,7 @@
       "start": "Près de moi",
       "title": "Près de moi",
       "radius": "Rayon",
+      "radiusValue": "Rayon : {radius}",
       "leave": "Retour à la liste",
       "locating": "Localisation en cours…",
       "denied": "Le navigateur n’a pas donné accès à votre position. Placez un point sur la carte ou",
@@ -474,9 +475,6 @@
       "here": "Chercher depuis le centre de la carte",
       "outside": "La recherche ne fonctionne qu’en Espagne : placez un point sur la carte en Espagne.",
       "menuHint": "Près de vous, à quelques centaines de mètres",
-      "own": "autre",
-      "ownLabel": "Votre distance en km",
-      "kmUnit": "km",
       "open": "Voir l'annonce"
     },
     "placeGroups": {

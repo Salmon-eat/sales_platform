@@ -455,6 +455,7 @@
       "start": "Cerca de mí",
       "title": "Cerca de mí",
       "radius": "Radio",
+      "radiusValue": "Radio: {radius}",
       "leave": "Volver a la lista",
       "locating": "Buscando dónde estás…",
       "denied": "El navegador no dio acceso a tu ubicación. Marca un punto en el mapa o",
@@ -474,9 +475,6 @@
       "here": "Buscar desde el centro del mapa",
       "outside": "La búsqueda solo funciona en España: marca un punto en el mapa de España.",
       "menuHint": "Cerca de ti, a pocos cientos de metros",
-      "own": "otra",
-      "ownLabel": "Tu distancia en km",
-      "kmUnit": "km",
       "open": "Ver anuncio"
     },
     "placeGroups": {

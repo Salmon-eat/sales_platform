@@ -455,6 +455,7 @@
       "start": "Perto de mim",
       "title": "Perto de mim",
       "radius": "Raio",
+      "radiusValue": "Raio: {radius}",
       "leave": "Voltar à lista",
       "locating": "A localizar…",
       "denied": "O navegador não deu acesso à localização. Marque um ponto no mapa ou",
@@ -474,9 +475,6 @@
       "here": "Pesquisar a partir do centro do mapa",
       "outside": "A pesquisa só funciona em Espanha: marque um ponto no mapa em Espanha.",
       "menuHint": "Perto de si, a poucas centenas de metros",
-      "own": "outra",
-      "ownLabel": "Sua distância em km",
-      "kmUnit": "km",
       "open": "Ver anúncio"
     },
     "placeGroups": {

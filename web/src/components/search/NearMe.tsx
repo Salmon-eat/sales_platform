@@ -11,10 +11,12 @@ import { LazyMap } from "@/components/map/LazyMap";
 import { inSpain, type MapPoint, SPAIN_CENTRE } from "@/components/map/map-types";
 import type { Locale } from "@/i18n/routing";
 import { LIST_ITEMS_MARK } from "@/lib/navigation-pending";
-import { allowedRadius, listenForNearMe, NEAR_RADII_M, offeredRadius, typedRadius } from "@/lib/near-me";
+import { allowedRadius, listenForNearMe } from "@/lib/near-me";
 import { prefixed } from "@/lib/routes";
 import type { Pairs } from "@/lib/search-url";
 import type { SearchResponse } from "@/lib/types";
+
+import { RadiusSlider } from "./RadiusSlider";
 
 type Card = SearchResponse["items"][number];
 
@@ -80,13 +82,6 @@ export function NearMe({ locale, sectionKey, category, categoryKey, pairs, jobs,
   const [spot, setSpot] = useState<MapPoint | null>(null);
   const [accuracy, setAccuracy] = useState<number | null>(null);
   const [radius, setRadius] = useState<Radius>(600);
-  // the distance the visitor types, as typed until it is taken
-  const [own, setOwn] = useState("");
-  // a typed radius in the field as the language writes it ("7,5"); an offered one leaves the field empty
-  const ownText = useCallback(
-    (r: Radius) => (offeredRadius(r) ? "" : (r / 1000).toLocaleString(locale, { maximumFractionDigits: 1, useGrouping: false })),
-    [locale],
-  );
   const [found, setFound] = useState<SearchResponse | null>(null);
   const [picking, setPicking] = useState(false);
   const [outside, setOutside] = useState(false);
@@ -177,9 +172,8 @@ export function NearMe({ locale, sectionKey, category, categoryKey, pairs, jobs,
     if (!kept) return;
     setActive(true);
     setRadius(kept.radius);
-    setOwn(ownText(kept.radius));
     setSpot(kept.spot);
-  }, [enabled, page, ownText]);
+  }, [enabled, page]);
   useEffect(() => {
     if (active && spot) writeKept({ page, spot, radius });
   }, [active, spot, radius, page]);
@@ -223,15 +217,6 @@ export function NearMe({ locale, sectionKey, category, categoryKey, pairs, jobs,
     if (m == null) return undefined;
     return m < 1000 ? t("metres", { m: Math.max(50, Math.round(m / 50) * 50) }) : kmText(m);
   };
-  const custom = !offeredRadius(radius);
-  const takeOwn = () => {
-    const typed = typedRadius(own);
-    if (typed === null) return;
-    setRadius(typed);
-    setOwn(ownText(typed));
-  };
-
-
   const CardView = jobs ? ListingCard : AdRow;
   const problem = status === "denied" || status === "failed" || status === "error";
 
@@ -239,41 +224,7 @@ export function NearMe({ locale, sectionKey, category, categoryKey, pairs, jobs,
     <div className="near-me" aria-live="polite" ref={panel}>
       <div className="near-me__bar">
         <strong>{t("title")}</strong>
-        <div className="chips-row" role="group" aria-label={t("radius")}>
-          {NEAR_RADII_M.map((r) => (
-            <button
-              key={r}
-              type="button"
-              aria-pressed={r === radius}
-              className={r === radius ? "chip chip--on" : "chip"}
-              onClick={() => {
-                setRadius(r);
-                setOwn("");
-              }}
-            >
-              {radiusText(r)}
-            </button>
-          ))}
-          <form
-            className={custom ? "chip chip--on near-me__own" : "chip near-me__own"}
-            onSubmit={(e) => {
-              e.preventDefault();
-              takeOwn();
-            }}
-          >
-            <input
-              type="text"
-              inputMode="decimal"
-              value={own}
-              onChange={(e) => setOwn(e.target.value)}
-              onBlur={takeOwn}
-              placeholder={t("own")}
-              aria-label={t("ownLabel")}
-              size={4}
-            />
-            <span aria-hidden>{t("kmUnit")}</span>
-          </form>
-        </div>
+        <RadiusSlider radius={radius} onChange={setRadius} show={radiusText} />
         <button type="button" className="btn btn--outline btn--sm" onClick={leave}>
           <X size={16} aria-hidden />
           {t("leave")}

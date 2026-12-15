@@ -455,6 +455,7 @@
       "start": "In meiner Nähe",
       "title": "In meiner Nähe",
       "radius": "Umkreis",
+      "radiusValue": "Umkreis: {radius}",
       "leave": "Zurück zur Liste",
       "locating": "Standort wird ermittelt…",
       "denied": "Der Browser gibt keinen Zugriff auf den Standort. Setzen Sie einen Punkt auf der Karte oder",
@@ -474,9 +475,6 @@
       "here": "Von der Kartenmitte aus suchen",
       "outside": "Die Suche funktioniert nur in Spanien: Setzen Sie einen Punkt in Spanien.",
       "menuHint": "In Ihrer Nähe, ab wenigen hundert Metern",
-      "own": "andere",
-      "ownLabel": "Eigene Entfernung in km",
-      "kmUnit": "km",
       "open": "Anzeige ansehen"
     },
     "placeGroups": {
