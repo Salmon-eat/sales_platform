@@ -47,6 +47,13 @@ bots:
     expression: '!("Accept-Language" in headers)'
     weight:
       adjust: 10
+  # Caddy's scraper rule (used only while the server is reachable directly) sends people caught by
+  # mistake back with go=1: check them once here, so the cookie lets them past that rule afterwards.
+  - name: after-scraper-rule
+    action: WEIGH
+    expression: '"go" in query && query["go"] == "1"'
+    weight:
+      adjust: 10
   - name: server-busy
     action: WEIGH
     expression: load_1m >= 4.0
