@@ -138,35 +138,37 @@
 		}
 	}
 
-	# The 2026-12-12 scraper: thousands of addresses, each asking once for a deep jobs page
-	# (/lang/jobs/category/profession...) with the same English-only language header, none ever
-	# solving the check. Turned away here, before Anubis spends work on a check page for each.
-	# Anyone holding the check's cookie is never matched. A person caught by mistake gets a link to
-	# the same address plus go=1, which is not matched, so the usual check runs and leads back to it
-	# with its filters. The link is built in the browser from location, so nothing from the request
-	# is written into the page by the server. (Matching only query-less addresses was tried: the
-	# scraper sends queries too, and checks went from ~17 to ~450 per 30 s.)
-	@scraper {
-		header Accept-Language "en-US,en;q=0.9"
-		path_regexp ^/[a-z]{2}/(?:empleo|jobs|emprego|emploi|robota|rabota)/[^/]+/[^/]+
-		not header_regexp Cookie techaro\.lol-anubis-auth
-		not query go=1
-	}
-	handle @scraper {
-		header Cache-Control "no-store"
-		header Content-Type "text/html; charset=utf-8"
-		respond `<!doctype html><meta name="robots" content="noindex"><title>Citobazar</title><p><a id="go" href="?go=1">Continuar / Continue</a></p><script>document.getElementById("go").href=location.pathname+(location.search?location.search+"&":"?")+"go=1"</script>` 403
-	}
-
 	# Pages: Anubis first (a browser proves itself once and gets a cookie; search engines are let
 	# through by their published addresses), then the capped listener below.
-	# BROWSER_CHECK=0 skips Anubis once CloudFront's firewall guards the edge (rate limits and the
-	# scraper rule live there); setting it back to 1 restores the check without a rebuild.
-	@browser_check expression {env.BROWSER_CHECK} != "0"
+	# BROWSER_CHECK=0 skips Anubis, and the scraper rule that leans on its cookie, but only together
+	# with ORIGIN_ONLY=1: then nothing reaches the server except through CloudFront's firewall.
+	# Setting BROWSER_CHECK back to 1 restores both without a rebuild.
+	@browser_check expression `{env.BROWSER_CHECK} != "0" || {env.ORIGIN_ONLY} != "1"`
 	handle @browser_check {
-		reverse_proxy anubis:8923 {
-			header_up X-Real-IP {vars.client_ip}
-			header_up X-Forwarded-For {vars.client_ip}
+		# The 2026-12-12 scraper: thousands of addresses, each asking once for a deep jobs page
+		# (/lang/jobs/category/profession...) with the same English-only language header, none ever
+		# solving the check. Turned away here, before Anubis spends work on a check page for each.
+		# Anyone holding the check's cookie is never matched. A person caught by mistake gets a link to
+		# the same address plus go=1, which is not matched, so the usual check runs and leads back to it
+		# with its filters. The link is built in the browser from location, so nothing from the request
+		# is written into the page by the server. (Matching only query-less addresses was tried: the
+		# scraper sends queries too, and checks went from ~17 to ~450 per 30 s.)
+		@scraper {
+			header Accept-Language "en-US,en;q=0.9"
+			path_regexp ^/[a-z]{2}/(?:empleo|jobs|emprego|emploi|robota|rabota)/[^/]+/[^/]+
+			not header_regexp Cookie techaro\.lol-anubis-auth
+			not query go=1
+		}
+		handle @scraper {
+			header Cache-Control "no-store"
+			header Content-Type "text/html; charset=utf-8"
+			respond `<!doctype html><meta name="robots" content="noindex"><title>Citobazar</title><p><a id="go" href="?go=1">Continuar / Continue</a></p><script>document.getElementById("go").href=location.pathname+(location.search?location.search+"&":"?")+"go=1"</script>` 403
+		}
+		handle {
+			reverse_proxy anubis:8923 {
+				header_up X-Real-IP {vars.client_ip}
+				header_up X-Forwarded-For {vars.client_ip}
+			}
 		}
 	}
 	handle {
