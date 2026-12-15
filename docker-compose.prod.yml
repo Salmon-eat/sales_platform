@@ -25,6 +25,8 @@ services:
       # visitor address trusted. ORIGIN_ONLY=1 refuses requests that skip CloudFront.
       ORIGIN_SECRET: ${ORIGIN_SECRET:?ORIGIN_SECRET is required}
       ORIGIN_ONLY: ${ORIGIN_ONLY:-0}
+      # 0 sends pages straight past Anubis (only with ORIGIN_ONLY=1, so the edge firewall is in front)
+      BROWSER_CHECK: ${BROWSER_CHECK:-1}
     ports:
       - "80:80"
       - "443:443"

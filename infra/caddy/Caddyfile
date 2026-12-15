@@ -160,8 +160,17 @@
 
 	# Pages: Anubis first (a browser proves itself once and gets a cookie; search engines are let
 	# through by their published addresses), then the capped listener below.
-	handle {
+	# BROWSER_CHECK=0 skips Anubis once CloudFront's firewall guards the edge (rate limits and the
+	# scraper rule live there); setting it back to 1 restores the check without a rebuild.
+	@browser_check expression {env.BROWSER_CHECK} != "0"
+	handle @browser_check {
 		reverse_proxy anubis:8923 {
+			header_up X-Real-IP {vars.client_ip}
+			header_up X-Forwarded-For {vars.client_ip}
+		}
+	}
+	handle {
+		reverse_proxy localhost:8081 {
 			header_up X-Real-IP {vars.client_ip}
 			header_up X-Forwarded-For {vars.client_ip}
 		}
