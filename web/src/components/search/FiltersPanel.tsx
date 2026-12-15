@@ -7,16 +7,20 @@ import { iconByName } from "@/lib/category-icons";
 import { kindChoice, type ListedKinds } from "@/lib/kind-choice";
 import { shownBlocks } from "@/lib/kind-directions";
 import { toggleMark } from "@/lib/navigation-pending";
-import { facetTitle, facetValueLabel, NEW_PERIOD, onValue } from "@/lib/facets";
+import { SEARCHABLE_FROM } from "@/lib/facet-search";
+import { facetSlider, facetTitle, facetValueLabel, NEW_PERIOD, onValue } from "@/lib/facets";
 import { valuePhotos } from "@/lib/filter-photos";
 import { clearAllHref, type Linker, type ListState, makeFacetLinks } from "@/lib/list-url";
 import { clearKeepsCategory, type FilterBlock, isJobsSection, sectionUi } from "@/lib/sections";
 import { get, type Pairs, setParam } from "@/lib/search-url";
 import type { FacetGroup, NamedSlug, SearchResponse } from "@/lib/types";
 
+import { FacetSearch } from "./FacetSearch";
 import { LinkSelect } from "./LinkSelect";
 import { PlaceFilter } from "./PlaceFilter";
 import { RangeFilter } from "./RangeFilter";
+import { RememberBlocks } from "./RememberBlocks";
+import { SliderFilter } from "./SliderFilter";
 
 const VISIBLE_TIER2_GROUPS = 4; // spec §5: tier 2 collapses after 4 items
 const PRIORITY = [
@@ -151,6 +155,29 @@ export async function FiltersPanel({ data, pairs, state, link, kinds, uiKey }: P
         />
       );
     }
+    const slider = facetSlider(group);
+    if (slider) {
+      const chosen = Number(get(pairs, group.key));
+      return (
+        <div className="facet-group">
+          {!bare && <h3>{facetTitle(group, t)}</h3>}
+          <SliderFilter slider={slider} value={chosen > 0 ? chosen : null} base={link({}, setParam(pairs, group.key, null))} />
+        </div>
+      );
+    }
+    if (group.type === "bool") {
+      // a yes/no condition is one switch named by itself, not a heading over a lone "yes"
+      const value = onValue(group);
+      const count = group.values.find((v) => v.value === value)?.count ?? 0;
+      if (count === 0 && !active(group.key, value, group.type)) return null;
+      return (
+        <div className="facet-group facet-group--switch">
+          <ul>
+            <Item group={group} value={value} label={group.label ?? t(group.key as "housing")} count={count} look="switch" />
+          </ul>
+        </div>
+      );
+    }
     if (look === "select") {
       // a long list (car makes) as one drop-down; the values without ads are left out
       const values = group.values.filter((v) => v.count > 0 || active(group.key, v.value, group.type));
@@ -273,7 +300,7 @@ export async function FiltersPanel({ data, pairs, state, link, kinds, uiKey }: P
     </>
   );
 
-  const categoryList = (
+  const categoryLinks = (
     <Split
       items={data.categories.map((c) => ({
         key: String(c.id),
@@ -295,6 +322,15 @@ export async function FiltersPanel({ data, pairs, state, link, kinds, uiKey }: P
       }))}
     />
   );
+  // a long list (150 professions, 36 specialities) gets a field to find one by typing
+  const categoryList =
+    data.categories.length >= SEARCHABLE_FROM ? (
+      <FacetSearch placeholder={t("listSearch")} nothing={t("listNothing")}>
+        {categoryLinks}
+      </FacetSearch>
+    ) : (
+      categoryLinks
+    );
 
   const blockUi = sectionUi(uiKey ?? state.section.key);
   // a section of directions (Motor) shows a kind's fields only once that kind is chosen
@@ -389,7 +425,13 @@ export async function FiltersPanel({ data, pairs, state, link, kinds, uiKey }: P
           if (!filled) return null;
           const Icon = iconByName(block.icon);
           return (
-            <details key={block.key} className="filter-block" open={block.open || filled.on}>
+            <details
+              key={block.key}
+              className="filter-block"
+              open={block.open || filled.on}
+              data-block={block.key}
+              data-chosen={filled.on ? "1" : undefined}
+            >
               <summary>
                 <Icon size={18} aria-hidden />
                 <span>{filled.title}</span>
@@ -399,6 +441,7 @@ export async function FiltersPanel({ data, pairs, state, link, kinds, uiKey }: P
             </details>
           );
         })}
+        <RememberBlocks scope={uiKey ?? state.section.key} />
         {/* a long panel is cleared from its foot too, without scrolling back up */}
         <Link href={clearHref} scroll={false} className="filters-clear filters-clear--foot">
           {t("clearFilters")}

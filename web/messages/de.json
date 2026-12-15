@@ -491,7 +491,21 @@
     "placesFailed": "Die Orte konnten nicht geladen werden. Erneut versuchen",
     "advancedFilters": "Erweiterte Filter",
     "viewList": "Liste",
-    "viewGrid": "Raster"
+    "viewGrid": "Raster",
+    "listBlocks": {
+      "professions": "Berufe",
+      "pay": "Gehalt",
+      "conditions": "Bedingungen",
+      "schedule": "Arbeitszeit und Arbeitsform",
+      "housing": "Unterkunft und Vorteile",
+      "languages": "Sprachen",
+      "posted": "Veröffentlicht",
+      "kinds": "Arten von Leistungen",
+      "format": "Wie es erbracht wird",
+      "seller": "Wer es anbietet"
+    },
+    "listSearch": "In der Liste suchen",
+    "listNothing": "Nichts gefunden"
   },
   "seo": {
     "whereSpain": "Spanien",

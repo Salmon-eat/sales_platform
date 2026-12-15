@@ -491,7 +491,21 @@
     "placesFailed": "Não foi possível carregar os locais. Tentar de novo",
     "advancedFilters": "Filtros avançados",
     "viewList": "Lista",
-    "viewGrid": "Grelha"
+    "viewGrid": "Grelha",
+    "listBlocks": {
+      "professions": "Profissões",
+      "pay": "Salário",
+      "conditions": "Condições",
+      "schedule": "Horário e modalidade",
+      "housing": "Alojamento e vantagens",
+      "languages": "Línguas",
+      "posted": "Publicado",
+      "kinds": "Tipos de serviço",
+      "format": "Como é prestado",
+      "seller": "Quem oferece"
+    },
+    "listSearch": "Procurar na lista",
+    "listNothing": "Nada encontrado"
   },
   "seo": {
     "whereSpain": "Espanha",

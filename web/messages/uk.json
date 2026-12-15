@@ -491,7 +491,21 @@
     "placesFailed": "Не вдалося завантажити місця. Спробувати ще раз",
     "advancedFilters": "Розширені фільтри",
     "viewList": "Список",
-    "viewGrid": "Сітка"
+    "viewGrid": "Сітка",
+    "listBlocks": {
+      "professions": "Професії",
+      "pay": "Зарплата",
+      "conditions": "Умови",
+      "schedule": "Графік і формат",
+      "housing": "Житло й переваги",
+      "languages": "Мови",
+      "posted": "Опубліковано",
+      "kinds": "Види послуг",
+      "format": "Як надається",
+      "seller": "Хто пропонує"
+    },
+    "listSearch": "Пошук у списку",
+    "listNothing": "Нічого не знайдено"
   },
   "seo": {
     "whereSpain": "Іспанія",

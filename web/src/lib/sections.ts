@@ -152,12 +152,42 @@ export type HeadSelect =
  * to read, not what papers they have, so everybody gets the same filters; the language and papers ones
  * are folded at the end.
  */
+/** The jobs' filters, folded into blocks like the drivers' (owner, 2026-12-15: one look for every list). */
+const JOB_BLOCKS: FilterBlock[] = [
+  { key: "place", icon: "map-pin", open: true, keys: ["radius"] },
+  { key: "category", icon: "briefcase", open: true, titleKey: "search.listBlocks.professions" },
+  { key: "salary_min", icon: "euro", open: true, titleKey: "search.listBlocks.pay" },
+  { key: "conditions", icon: "list-checks", open: true, titleKey: "search.listBlocks.conditions", keys: ["no_experience", "no_cv", "a.no_education", "a.official"] },
+  { key: "schedule", icon: "calendar-range", titleKey: "search.listBlocks.schedule", keys: ["a.work_mode"] },
+  { key: "contract", icon: "file-text" },
+  { key: "a.documents", icon: "file-check" },
+  { key: "a.suitable_for", icon: "users" },
+  { key: "housing", icon: "house", titleKey: "search.listBlocks.housing", keys: ["housing", "a.housing_cost", "a.benefits"] },
+  { key: "languages", icon: "languages", titleKey: "search.listBlocks.languages", keys: ["a.team_language", "no_language"] },
+  { key: "posted", icon: "calendar", titleKey: "search.listBlocks.posted" },
+  { key: "more", icon: "layout-grid" },
+];
+
+/** The services' filters (all services and the advisers' page alike). */
+const SERVICE_BLOCKS: FilterBlock[] = [
+  { key: "place", icon: "map-pin", open: true },
+  { key: "category", icon: "layout-grid", open: true, titleKey: "search.listBlocks.kinds" },
+  { key: "price", icon: "euro", open: true },
+  { key: "conditions", icon: "list-checks", open: true, titleKey: "search.listBlocks.conditions", keys: ["urgent", "rated", "a.invoice", "a.free_consultation", "a.free_estimate", "a.open_24h", "a.weekends"] },
+  { key: "a.service_format", icon: "map-pin", titleKey: "search.listBlocks.format" },
+  { key: "a.service_language", icon: "languages", titleKey: "search.listBlocks.languages" },
+  { key: "seller", icon: "building-2", titleKey: "search.listBlocks.seller" },
+  { key: "posted", icon: "calendar", titleKey: "search.listBlocks.posted" },
+  { key: "more", icon: "layout-grid" },
+];
+
 export const SECTION_UI: Record<string, SectionUi> = {
   // a category page of its own look (CATEGORY_PAGES): the advisers' catalogue of the client's mock-up
   // (2026-12-08); the kinds of paperwork are the tiles, so the search has no drop-down
   asesoria: {
     headSearch: { selects: [] },
     kindTiles: [],
+    filterBlocks: SERVICE_BLOCKS,
     // the client's photos of the nine kinds and "all" (2026-12-11)
     tilePhotos: {
       dir: "asesoria",
@@ -328,6 +358,7 @@ export const SECTION_UI: Record<string, SectionUi> = {
   "servicios-sec": {
     headSearch: { selects: [{ param: "category", icon: "layout-grid" }] },
     kindTiles: [],
+    filterBlocks: SERVICE_BLOCKS,
     // the client's 21 categories in their order (2026-12-12); the lawyers have their own tab
     tileKinds: [
       "reformas", "mudanzas", "limpieza", "electricidad", "fontaneria-climatizacion", "carpinteria-cerrajeria",
@@ -349,6 +380,7 @@ export const SECTION_UI: Record<string, SectionUi> = {
     },
   },
   [JOBS_SECTION]: {
+    filterBlocks: JOB_BLOCKS,
     // the client's twelve "modalidades de empleo", in their order (2026-12-05)
     quick: [
       ["contract", "indefinido"],

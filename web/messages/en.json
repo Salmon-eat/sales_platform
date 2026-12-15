@@ -491,7 +491,21 @@
     "placesFailed": "The places did not load. Try again",
     "advancedFilters": "Advanced filters",
     "viewList": "List",
-    "viewGrid": "Grid"
+    "viewGrid": "Grid",
+    "listBlocks": {
+      "professions": "Professions",
+      "pay": "Salary",
+      "conditions": "Conditions",
+      "schedule": "Schedule and work mode",
+      "housing": "Housing and benefits",
+      "languages": "Languages",
+      "posted": "Posted",
+      "kinds": "Kinds of service",
+      "format": "How it is done",
+      "seller": "Who offers it"
+    },
+    "listSearch": "Search the list",
+    "listNothing": "Nothing found"
   },
   "seo": {
     "whereSpain": "Spain",

@@ -491,7 +491,21 @@
     "placesFailed": "No se pudieron cargar los lugares. Reintentar",
     "advancedFilters": "Filtros avanzados",
     "viewList": "Lista",
-    "viewGrid": "Cuadrícula"
+    "viewGrid": "Cuadrícula",
+    "listBlocks": {
+      "professions": "Profesiones",
+      "pay": "Salario",
+      "conditions": "Condiciones",
+      "schedule": "Horario y modalidad",
+      "housing": "Alojamiento y ventajas",
+      "languages": "Idiomas",
+      "posted": "Publicado",
+      "kinds": "Tipos de servicio",
+      "format": "Cómo se presta",
+      "seller": "Quién lo ofrece"
+    },
+    "listSearch": "Buscar en la lista",
+    "listNothing": "No se ha encontrado nada"
   },
   "seo": {
     "whereSpain": "España",

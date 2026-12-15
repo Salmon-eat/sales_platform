@@ -26,3 +26,13 @@ export const NEW_PERIOD = "3d";
 /** The value a yes/no group is switched on with ("posted" is switched on with the "new" period). */
 export const onValue = (group: FacetGroup): string =>
   group.type === "bool" ? "1" : group.key === "posted" ? NEW_PERIOD : (group.values[0]?.value ?? "1");
+
+/** A filter of one lowest number ("salary from") picked with a slider instead of fixed steps. */
+export type FacetSlider = { param: string; max: number; step: number; valueKey: "salaryValue" };
+
+/** The groups shown as a slider; the API takes any whole number for them (app.search.params). */
+const SLIDERS: Record<string, FacetSlider> = {
+  salary_min: { param: "salary_min", max: 5000, step: 100, valueKey: "salaryValue" },
+};
+
+export const facetSlider = (group: FacetGroup): FacetSlider | null => SLIDERS[group.key] ?? null;

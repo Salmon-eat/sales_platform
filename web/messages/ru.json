@@ -491,7 +491,21 @@
     "placesFailed": "Не удалось загрузить места. Попробовать ещё раз",
     "advancedFilters": "Расширенные фильтры",
     "viewList": "Список",
-    "viewGrid": "Сетка"
+    "viewGrid": "Сетка",
+    "listBlocks": {
+      "professions": "Профессии",
+      "pay": "Зарплата",
+      "conditions": "Условия",
+      "schedule": "График и формат",
+      "housing": "Жильё и преимущества",
+      "languages": "Языки",
+      "posted": "Опубликовано",
+      "kinds": "Виды услуг",
+      "format": "Как оказывается",
+      "seller": "Кто предлагает"
+    },
+    "listSearch": "Поиск по списку",
+    "listNothing": "Ничего не найдено"
   },
   "seo": {
     "whereSpain": "Испания",

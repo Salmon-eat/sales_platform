@@ -491,7 +491,21 @@
     "placesFailed": "Les lieux n’ont pas pu être chargés. Réessayer",
     "advancedFilters": "Filtres avancés",
     "viewList": "Liste",
-    "viewGrid": "Grille"
+    "viewGrid": "Grille",
+    "listBlocks": {
+      "professions": "Métiers",
+      "pay": "Salaire",
+      "conditions": "Conditions",
+      "schedule": "Horaires et modalité",
+      "housing": "Logement et avantages",
+      "languages": "Langues",
+      "posted": "Publié",
+      "kinds": "Types de service",
+      "format": "Comment c'est fait",
+      "seller": "Qui le propose"
+    },
+    "listSearch": "Chercher dans la liste",
+    "listNothing": "Rien trouvé"
   },
   "seo": {
     "whereSpain": "Espagne",
