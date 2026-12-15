@@ -11,11 +11,13 @@ naming), but into a folder of their own, so removing the test data removes the p
 import shutil
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 from app.services.photos import FULL_SIDE, QUALITY, THUMB_QUALITY, THUMB_SIDE, media_root, thumb_path
 
 FOLDER = "ads/placeholder"
+# written across every picture and in front of every title: the same in all languages on purpose
+TEST_LABEL = "TEST"
 WIDTH, HEIGHT = 1600, 1200
 
 # muted backgrounds, so a test card does not stand out next to a real one
@@ -47,6 +49,11 @@ def _draw(shape: str, background: tuple[int, int, int], foreground: tuple[int, i
         pen.polygon([(cx, cy - side), (cx - side, cy + side), (cx + side, cy + side)], fill=foreground)
     else:  # diamond
         pen.polygon([(cx, cy - side), (cx + side, cy), (cx, cy + side), (cx - side, cy)], fill=foreground)
+    font = ImageFont.load_default(size=HEIGHT // 4)
+    pen.text(
+        (cx, cy), TEST_LABEL, font=font, anchor="mm", fill=(255, 255, 255),
+        stroke_width=HEIGHT // 80, stroke_fill=(20, 20, 20),
+    )  # fmt: skip
     return image
 
 

@@ -6,7 +6,9 @@ services, courses, pets. Ads carry pictures, so the cards, the galleries and the
 tested too.
 
 Every row carries contact = {"_loadtest": true} (never shown on the site) and every picture lives in
-one folder, so delete-fake-listings takes all of it away again.
+one folder, so delete-fake-listings takes all of it away again. Titles and pictures say TEST, so the
+ads can sit on the live site to show it with content without anyone taking them for real; search
+engines never see them (is_test_listing).
 
 Titles are composed from the category names, which we already keep in four languages, plus a short
 modifier from a list per language. Nothing here is machine-translated: it is assembled from our own
@@ -15,6 +17,7 @@ dictionaries, the same rule the real site follows.
 Triggers are disabled during the bulk insert and the search documents are rebuilt once at the end.
 """
 
+import json
 import math
 import random
 from collections.abc import Sequence
@@ -24,7 +27,7 @@ from sqlalchemy import delete, func, insert, select, text, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.slug import slugify
-from app.importers.placeholder_images import build_pool, delete_pool
+from app.importers.placeholder_images import TEST_LABEL, build_pool, delete_pool
 from app.models import (
     AttributeDefinition,
     Category,
@@ -34,9 +37,9 @@ from app.models import (
     Location,
     Section,
 )
+from app.models.listing import TEST_MARKER, is_test_listing
 from app.services.listing_rules import monthly_min
 
-MARKER = {"_loadtest": True}  # in listings.contact
 BATCH = 500
 LANGS = ("es", "uk", "ru", "en")
 
@@ -48,7 +51,7 @@ COMPANIES = [
 
 
 def is_fake():  # noqa: ANN201
-    return Listing.contact.contains(MARKER)
+    return is_test_listing()
 
 
 # ---------------------------------------------------------------- what each section looks like
@@ -244,7 +247,7 @@ def _title(
     name = category.name.get(lang) or category.name["es"]
     kind = KIND_OF_SECTION.get(section_key, "goods")
     words = MODIFIERS[kind].get(lang) or MODIFIERS[kind]["es"]
-    title = f"{name} — {rng.choice(words)}"
+    title = f"{TEST_LABEL} · {name} — {rng.choice(words)}"
     if place_name and rng.random() < 0.4:
         title = f"{title}, {place_name}"
     return title[:200]
@@ -371,7 +374,7 @@ async def create_fake_listings(
                     "vacancies": rng.choice([None, None, 1, 2, 3, 5, 10]) if jobs else None,
                     "is_urgent": rng.random() < 0.1,
                     "attributes": attributes,
-                    "contact": MARKER,
+                    "contact": TEST_MARKER,
                     "source": "partner",
                     "employer_name": rng.choice(COMPANIES) if jobs else None,
                     "is_pinned": rng.random() < 0.01,
@@ -437,7 +440,7 @@ async def create_fake_listings(
 
     await session.execute(
         text("SELECT public.rebuild_listing_search(id) FROM listings WHERE contact @> CAST(:m AS jsonb)"),
-        {"m": '{"_loadtest": true}'},
+        {"m": json.dumps(TEST_MARKER)},
     )
     for table in ("listings", "listing_search", "listing_translations", "listing_photos"):
         await session.execute(text(f"ANALYZE {table}"))

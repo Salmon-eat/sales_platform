@@ -125,6 +125,12 @@ class Listing(TimestampMixin, Base):
     )
 
     @property
+    def is_test(self) -> bool:
+        """is_test_listing() for an ad already loaded."""
+        contact = self.contact or {}
+        return all(contact.get(key) == value for key, value in TEST_MARKER.items())
+
+    @property
     def price_per_square_metre(self) -> float | None:
         """Euros per m² of a sale, from the "area" attribute; None where it would mislead: a rent
         (even one priced as a lump sum), "negotiable", or no area given. Cents are kept below €10,
@@ -188,6 +194,16 @@ def owner_still_here() -> ColumnElement[bool]:
     """An ad is shown to visitors only while whoever posted it is still here: the team's own ads have
     no owner; a blocked or deleted owner takes every ad down, closed and expired ones included."""
     return or_(Listing.owner_id.is_(None), Listing.owner_id.in_(working_accounts()))
+
+
+# Test ads (seed-fake-listings) carry this in `contact`; it is never shown on the site.
+TEST_MARKER = {"_loadtest": True}
+
+
+def is_test_listing() -> ColumnElement[bool]:
+    """Test ads may sit on the live site so it can be shown with content, but search engines must never
+    see them: no sitemap entry, no card indexed, and they never lift a list page over its threshold."""
+    return Listing.contact.contains(TEST_MARKER)
 
 
 def is_on_offer() -> ColumnElement[bool]:

@@ -317,7 +317,7 @@ async def _resolve_listing(
         section=listing_section,
         listing=listing,
         listing_state=state,
-        indexable=translated and state in {"active", "closed"},
+        indexable=translated and state in {"active", "closed"} and not listing.is_test,
         alternates={code: p for code, p in paths.items() if code in by_lang},
         paths=paths,
     )
