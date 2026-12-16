@@ -533,7 +533,7 @@ export const SECTION_UI: Record<string, SectionUi> = {
         {
           key: "vehiculos",
           icon: "car",
-          kinds: ["coches", "furgonetas", "camiones", "motos", "remolques", "caravanas-y-autocaravanas"],
+          kinds: ["coches", "motos", "furgonetas", "camiones", "remolques", "caravanas-y-autocaravanas"],
           blocks: ["a.brand", "price", "place", "a.year", "a.km", "a.fuel", "a.gearbox", "a.power_cv", "seller", "a.condition", "a.dgt_label", "a.colour", "posted"],
         },
         {
@@ -549,7 +549,7 @@ export const SECTION_UI: Record<string, SectionUi> = {
     tilePhotos: {
       dir: "motor",
       all: true,
-      kinds: ["coches", "furgonetas", "camiones", "motos", "remolques", "caravanas-y-autocaravanas", "maquinaria-agricola", "maquinaria-industrial", "recambios"],
+      kinds: ["coches", "motos", "furgonetas", "camiones", "remolques", "caravanas-y-autocaravanas", "maquinaria-agricola", "maquinaria-industrial", "recambios"],
     },
     // the section's page asks what, which kind and where (master spec 1.2); a vehicle's page keeps the
     // client's car search (2026-12-03): one field per thing a buyer asks; the model is looked for in
@@ -557,7 +557,7 @@ export const SECTION_UI: Record<string, SectionUi> = {
     headSearch: { selects: [{ param: "category", icon: "car" }] },
     headForm: {
       category: "coches",
-      kinds: ["coches", "furgonetas", "camiones", "motos", "remolques", "caravanas-y-autocaravanas"],
+      kinds: ["coches", "motos", "furgonetas", "camiones", "remolques", "caravanas-y-autocaravanas"],
       fields: [
         { param: "a.brand", look: "select" },
         { param: "q", look: "text", labelKey: "banners.motor.model", hintKey: "banners.motor.modelHint" },
