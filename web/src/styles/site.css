@@ -2438,7 +2438,8 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 75% 30%;
+  /* the two faces sit just below the middle of the wide photo; keep them in a short banner */
+  object-position: 75% 62%;
 }
 /* the sky on the left of the photo is dark already; this keeps the text readable on any width */
 .pro-hero::after {
@@ -2450,6 +2451,8 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
 .pro-hero__body {
   position: relative;
   z-index: 1;
+  min-height: 340px;
+  align-content: center;
   display: grid;
   justify-items: start;
   gap: 14px;
