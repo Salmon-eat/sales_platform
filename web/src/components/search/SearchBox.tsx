@@ -1,7 +1,7 @@
 "use client";
 
 import { PopupTop } from "@/components/PopupTop";
-import { ChevronDown, MapPin, Search, SlidersHorizontal } from "lucide-react";
+import { ChevronDown, MapPin, Search } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { type CSSProperties, type FormEvent, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 
@@ -15,7 +15,6 @@ import { usePendingRouter } from "@/lib/use-pending-router";
 import { useSuggest } from "@/lib/use-suggest";
 
 import { ChoiceMenu } from "./ChoiceMenu";
-import { openFilters } from "./FiltersSheet";
 import { PlaceMenu, takesRadius } from "./PlaceMenu";
 import { RangeMenu } from "./RangeMenu";
 import { RecentSearches } from "./RecentSearches";
@@ -60,7 +59,7 @@ export type SearchSelect = {
 );
 
 /** whatHint replaces the section's examples in the text field when a page searches something narrower */
-export type SearchPanelWords = { what: string; whatHint?: string; where: string; whereHint: string; submit: string; advanced?: string };
+export type SearchPanelWords = { what: string; whatHint?: string; where: string; whereHint: string; submit: string };
 
 
 /**
@@ -257,12 +256,6 @@ export function SearchBox({
           t("search.submit")
         )}
       </button>
-      {panel?.advanced && (
-        <button type="button" className="search-box-advanced" onClick={openFilters}>
-          <SlidersHorizontal size={15} aria-hidden />
-          {panel.advanced}
-        </button>
-      )}
 
       {/* an empty box shows what this visitor searched for before */}
       {open && query.trim().length < 2 && <RecentSearches onChoose={() => setOpen(false)} />}

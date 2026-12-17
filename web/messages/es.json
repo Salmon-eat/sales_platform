@@ -485,7 +485,6 @@
     "placesNone": "No hay anuncios en un lugar con ese nombre. Prueba con el código postal.",
     "placesMore": "Ver todos ({count})",
     "placesFailed": "No se pudieron cargar los lugares. Reintentar",
-    "advancedFilters": "Filtros avanzados",
     "viewList": "Lista",
     "viewGrid": "Cuadrícula",
     "listBlocks": {

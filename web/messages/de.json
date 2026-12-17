@@ -485,7 +485,6 @@
     "placesNone": "Kein Ort mit Anzeigen unter diesem Namen. Versuchen Sie die Postleitzahl.",
     "placesMore": "Alle anzeigen ({count})",
     "placesFailed": "Die Orte konnten nicht geladen werden. Erneut versuchen",
-    "advancedFilters": "Erweiterte Filter",
     "viewList": "Liste",
     "viewGrid": "Raster",
     "listBlocks": {

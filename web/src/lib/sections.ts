@@ -48,9 +48,8 @@ export type SectionUi = {
   /** the phone side menu groups the section's categories into these families (Spanish slugs; names in
    * messages menu.groups.<key>); categories no family names follow at the end */
   menuGroups?: Families;
-  /** the search panel under the section's banner: its drop-downs after "what" and "where"; `advanced`
-   * adds an "advanced filters" link that opens the full filters */
-  headSearch?: { selects: HeadSelect[]; advanced?: boolean };
+  /** the search panel under the section's banner: its drop-downs after "what" and "where" */
+  headSearch?: { selects: HeadSelect[] };
   /** or, in its place, a form of separate fields that searches one category ("Make, Model, Fuel…"); with
    * `kinds` it stands in for the head search only while one of those kinds is shown (Motor: a car's form
    * once Coches is chosen, the plain "what, kind, where" on the section's page) */
@@ -485,7 +484,6 @@ export const SECTION_UI: Record<string, SectionUi> = {
         // the client's spec (2026-12-10): a lowest and a highest price
         { param: "price", icon: "euro", look: "range" },
       ],
-      advanced: true,
     },
     filterBlocks: [
       { key: "place", icon: "map-pin", open: true },

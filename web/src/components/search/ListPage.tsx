@@ -285,7 +285,6 @@ export async function ListPage({
         where: t("panelWhere"),
         whereHint: t("panelWhereHint"),
         submit: tb("submit"),
-        ...(headUi.headSearch.advanced ? { advanced: t("advancedFilters") } : {}),
       },
     );
   }

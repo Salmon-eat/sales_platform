@@ -6736,29 +6736,6 @@ button.contact-channel {
   outline: none;
   border-color: var(--accent);
 }
-/* "advanced filters" under the head search's row, on the right */
-.search-box--panel {
-  flex-wrap: wrap;
-}
-.search-box-advanced {
-  display: inline-flex;
-  flex: 1 0 100%;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 6px;
-  margin: 6px 6px 0 0;
-  padding: 4px 6px;
-  border: 0;
-  background: none;
-  color: var(--accent-text);
-  font: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.search-box-advanced:hover {
-  text-decoration: underline;
-}
 /* "list / grid" over the results (real estate): the same cards, the photo on top in the grid */
 .view-switch {
   display: inline-flex;
