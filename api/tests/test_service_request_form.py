@@ -246,6 +246,20 @@ async def test_a_closed_direction_and_the_staff_form_take_no_direction_requests(
     assert (staff.status_code, staff.json()["detail"]) == (422, "direction")
 
 
+async def test_the_staff_form_is_closed_with_its_direction(api, login, make):
+    driver, province = await make.profession(), await make.province()
+    await switch(api, login, "staff", False)
+    sent = request(category_id=driver.id, province_id=province.id)
+    closed = await api.post("/v1/employer-requests", json=sent)
+    assert (closed.status_code, closed.json()["detail"]) == (422, "direction")
+
+
+async def test_the_last_calendar_day_is_a_valid_end_of_the_period(api, login):
+    manager = await login.headers(await login.user(UserRole.MANAGER))
+    answer = await api.get("/v1/admin/requests", params={"created_to": "9999-12-31"}, headers=manager)
+    assert answer.status_code == 200
+
+
 async def test_answers_the_form_would_not_send_are_refused(api):
     async def detail(answers: dict, **fields) -> str:
         sent = await api.post("/v1/service-requests", json=direction_request("drivers", answers, **fields))

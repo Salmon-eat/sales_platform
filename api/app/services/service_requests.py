@@ -107,9 +107,16 @@ async def _check_province(session: AsyncSession, province_id: int | None) -> Non
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "province")
 
 
+async def _check_open(session: AsyncSession, key: str) -> None:
+    """A switched-off direction takes no requests, whichever form or address they come from."""
+    if key not in await enabled_keys(session):
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "direction")
+
+
 async def check_needs(session: AsyncSession, body: EmployerRequestIn) -> None:
-    """The profession must be one of the Empleo catalogue, the province a real one: the team sorts and
-    matches requests by them, so free values are refused."""
+    """The staff direction takes requests; the profession must be one of the Empleo catalogue, the
+    province a real one: the team sorts and matches requests by them, so free values are refused."""
+    await _check_open(session, "staff")
     section_key = await session.scalar(
         select(Section.key)
         .join(Category, Category.section_id == Section.id)
@@ -124,8 +131,9 @@ async def build_request(session: AsyncSession, body: ServiceRequestIn) -> Servic
     """A direction's request as it will be stored, once it is checked: the direction takes requests and
     has a form of its own, the company is there when the direction needs one, the answers fit the form."""
     direction = BY_KEY[body.direction]
-    if not direction.fields or body.direction not in await enabled_keys(session):
+    if not direction.fields:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "direction")
+    await _check_open(session, body.direction)
     company = body.company or None
     if direction.company == "required" and not company:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "company")
@@ -263,7 +271,8 @@ class QueueFilter:
         # the team's days: a request sent at 00:30 in Madrid is that day's, whatever UTC says
         if self.created_from:
             conds.append(ServiceRequest.created_at >= datetime.combine(self.created_from, time(), TEAM_TZ))
-        if self.created_to:
+        # the last calendar day has no next one; it bounds nothing anyway
+        if self.created_to and self.created_to < date.max:
             next_day = self.created_to + timedelta(days=1)
             conds.append(ServiceRequest.created_at < datetime.combine(next_day, time(), TEAM_TZ))
         return conds
