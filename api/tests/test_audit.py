@@ -10,7 +10,7 @@ from sqlalchemy import delete, select, text, update
 from sqlalchemy.exc import DBAPIError
 
 from app.main import app as api_app
-from app.models import AuditEntry, EmployerRequest, UserRole
+from app.models import AuditEntry, ServiceRequest, UserRole
 from app.services import audit
 
 SECRET_NOTE = "Call Ana on +34 600 111 222, CV attached"
@@ -48,10 +48,12 @@ def test_only_plain_numeric_path_ids_are_kept():
 
 
 def test_changes_and_sensitive_reads_are_journalled_ordinary_reads_are_not():
-    assert audit.is_audited("PATCH", "/admin/employer-requests/{request_id}")
+    assert audit.is_audited("PATCH", "/admin/requests/{request_id}")
     assert audit.is_audited("GET", "/admin/applications/{application_id}/files/{file_id}")
     assert audit.is_audited("GET", "/admin/applications")
-    assert not audit.is_audited("GET", "/admin/employer-requests")
+    # a request to the team may come from a private person: opening the queue is on record too
+    assert audit.is_audited("GET", "/admin/requests")
+    assert not audit.is_audited("GET", "/admin/requests/staff")
     assert not audit.is_audited("POST", "/account/me")
 
 
@@ -78,14 +80,14 @@ def test_json_media_types_match_what_fastapi_parses(content_type, json):
 
 
 def test_area_of_a_route():
-    assert audit.area_of("/admin/employer-requests/{request_id}") == "employer-requests"
+    assert audit.area_of("/admin/requests/{request_id}") == "requests"
 
 
 # ---------- against the test database ----------
 
 
-async def make_request(db) -> EmployerRequest:
-    row = EmployerRequest(
+async def make_request(db) -> ServiceRequest:
+    row = ServiceRequest(
         company="Transportes Prueba",
         contact_name="Ana",
         phone="+34600111222",
@@ -107,7 +109,7 @@ async def test_a_change_is_journalled_without_what_was_written(api, db, login):
     manager = await login.user(UserRole.MANAGER)
     request = await make_request(db)
     response = await api.patch(
-        f"/v1/admin/employer-requests/{request.id}",
+        f"/v1/admin/requests/{request.id}",
         json={"status": "in_progress", "staff_note": SECRET_NOTE},
         headers=await login.headers(manager),
     )
@@ -115,8 +117,8 @@ async def test_a_change_is_journalled_without_what_was_written(api, db, login):
 
     [entry] = await journal(db)
     assert entry.actor_id == manager.id
-    assert (entry.method, entry.route) == ("PATCH", "/admin/employer-requests/{request_id}")
-    assert entry.area == "employer-requests"
+    assert (entry.method, entry.route) == ("PATCH", "/admin/requests/{request_id}")
+    assert entry.area == "requests"
     assert entry.target == {"request_id": request.id}
     assert entry.fields == ["staff_note", "status"]
     assert entry.status == 200
@@ -127,7 +129,7 @@ async def test_a_change_is_journalled_without_what_was_written(api, db, login):
 async def test_a_refused_attempt_is_journalled_too(api, db, login):
     user = await login.user(UserRole.USER)
     response = await api.patch(
-        "/v1/admin/employer-requests/1", json={"status": "done"}, headers=await login.headers(user)
+        "/v1/admin/requests/1", json={"status": "done"}, headers=await login.headers(user)
     )
     assert response.status_code == 403
     [entry] = await journal(db)
@@ -137,7 +139,7 @@ async def test_a_refused_attempt_is_journalled_too(api, db, login):
 async def test_a_refused_attempt_keeps_no_unknown_keys_or_odd_ids(api, db, login):
     user = await login.user(UserRole.USER)
     response = await api.patch(
-        "/v1/admin/employer-requests/\u0663",
+        "/v1/admin/requests/\u0663",
         json={"status": "done", "ana@example.com": "+34 600 111 222"},
         headers=await login.headers(user),
     )
@@ -146,15 +148,17 @@ async def test_a_refused_attempt_keeps_no_unknown_keys_or_odd_ids(api, db, login
     assert (entry.target, entry.fields) == ({}, ["status"])
 
 
-async def test_looking_at_candidates_is_journalled_other_lists_are_not(api, db, login):
+async def test_looking_at_people_is_journalled_other_lists_are_not(api, db, login):
     manager = await login.user(UserRole.MANAGER)
     headers = await login.headers(manager)
-    await api.get("/v1/admin/employer-requests", headers=headers)
+    await api.get("/v1/admin/request-directions", headers=headers)
     await api.get("/v1/admin/applications", headers=headers)
     await api.get("/v1/admin/applications/999999", headers=headers)
+    await api.get("/v1/admin/requests", headers=headers)
     assert [(e.method, e.route, e.target) for e in await journal(db)] == [
         ("GET", "/admin/applications", {}),
         ("GET", "/admin/applications/{application_id}", {"application_id": 999999}),
+        ("GET", "/admin/requests", {}),
     ]
 
 
@@ -173,15 +177,15 @@ async def test_candidates_are_not_shown_when_the_look_cannot_be_journalled(api, 
     assert (await api.get("/v1/admin/applications", headers=headers)).status_code == 503
     # a change has already happened by then; its answer is kept and the failure goes to the log
     response = await api.patch(
-        f"/v1/admin/employer-requests/{request.id}", json={"status": "in_progress"}, headers=headers
+        f"/v1/admin/requests/{request.id}", json={"status": "in_progress"}, headers=headers
     )
     assert response.status_code == 200
     # lists outside the journal are not affected
-    assert (await api.get("/v1/admin/employer-requests", headers=headers)).status_code == 200
+    assert (await api.get("/v1/admin/request-directions", headers=headers)).status_code == 200
 
 
 async def test_nobody_signed_in_leaves_no_entry(api, db):
-    assert (await api.patch("/v1/admin/employer-requests/1", json={})).status_code == 401
+    assert (await api.patch("/v1/admin/requests/1", json={})).status_code == 401
     assert await journal(db) == []
 
 
@@ -191,7 +195,7 @@ async def test_only_an_admin_reads_the_journal(api, db, login):
     request = await make_request(db)
     manager_headers = await login.headers(manager)
     await api.patch(
-        f"/v1/admin/employer-requests/{request.id}", json={"status": "in_progress"}, headers=manager_headers
+        f"/v1/admin/requests/{request.id}", json={"status": "in_progress"}, headers=manager_headers
     )
 
     assert (await api.get("/v1/admin/audit", headers=manager_headers)).status_code == 403

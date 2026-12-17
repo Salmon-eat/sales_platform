@@ -18,7 +18,7 @@ async def test_no_token_no_account(api):
 
 async def test_ordinary_user_is_kept_out_of_the_admin(api, login):
     user = await login.user(UserRole.USER)
-    response = await api.get("/v1/admin/employer-requests", headers=await login.headers(user))
+    response = await api.get("/v1/admin/requests", headers=await login.headers(user))
     assert response.status_code == 403
 
 

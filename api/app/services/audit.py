@@ -32,7 +32,7 @@ log = logging.getLogger("bazarcito.audit")
 API_VERSION_PREFIX = "/v1"
 ADMIN_PREFIX = "/admin/"
 
-# reads that show a candidate's personal data, the list included (it shows names and phones);
+# reads that show a person's data (a candidate's, a request's), the list included (it shows names and phones);
 # every other read in the admin is not journalled
 SENSITIVE_READS = frozenset(
     {
@@ -42,6 +42,9 @@ SENSITIVE_READS = frozenset(
         "/admin/applications/{application_id}/person-data",
         "/admin/people",
         "/admin/people/{user_id}",
+        # requests to the team come from private persons too: a name, a phone, their situation
+        "/admin/requests",
+        "/admin/requests/{request_id}",
     }
 )
 
@@ -60,12 +63,12 @@ def is_audited(method: str, route: str) -> bool:
 
 
 def declared_route(route: object) -> str:
-    """ "/admin/employer-requests/{request_id}", whether the matched route says "/v1/admin/..." or not."""
+    """ "/admin/requests/{request_id}", whether the matched route says "/v1/admin/..." or not."""
     return str(getattr(route, "path", "")).removeprefix(API_VERSION_PREFIX)
 
 
 def area_of(route: str) -> str:
-    """ "/admin/employer-requests/{request_id}" -> "employer-requests"."""
+    """ "/admin/requests/{request_id}" -> "requests"."""
     return route.removeprefix(ADMIN_PREFIX).split("/", 1)[0][:40]
 
 

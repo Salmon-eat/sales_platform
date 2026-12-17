@@ -8,7 +8,6 @@ from app.api.routes import (
     admin_audit,
     admin_companies,
     admin_content,
-    admin_employer_requests,
     admin_listings,
     admin_moderation,
     admin_orders,
@@ -16,6 +15,7 @@ from app.api.routes import (
     admin_people,
     admin_reports,
     admin_reviews,
+    admin_service_requests,
     admin_stop_words,
     admin_synonyms,
     admin_users,
@@ -34,6 +34,7 @@ from app.api.routes import (
     posts,
     reports,
     sellers,
+    service_requests,
     taxonomy,
 )
 
@@ -44,6 +45,7 @@ api_router.include_router(taxonomy.router)
 api_router.include_router(locations.router)
 api_router.include_router(listings.router)
 api_router.include_router(pages.router)
+api_router.include_router(service_requests.router)
 api_router.include_router(applications.router)
 api_router.include_router(applications.chat_router)
 api_router.include_router(applications.agency_request_router)
@@ -71,7 +73,8 @@ admin_router = APIRouter(dependencies=[Depends(require_staff)])
 admin_router.include_router(admin.router)
 admin_router.include_router(admin_listings.router)
 admin_router.include_router(admin_companies.router)
-admin_router.include_router(admin_employer_requests.router)
+admin_router.include_router(admin_service_requests.router)
+admin_router.include_router(admin_service_requests.directions_router)
 admin_router.include_router(admin_audit.router)
 admin_router.include_router(admin_orders.router)
 admin_router.include_router(posts.admin_router)

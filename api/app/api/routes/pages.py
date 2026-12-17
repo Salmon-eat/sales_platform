@@ -1,23 +1,20 @@
-"""Public pages API: path resolver, listing card, sitemaps, content blocks, employer requests (spec §9)."""
+"""Public pages API: path resolver, listing card, sitemaps, content blocks (spec §9)."""
 
 from datetime import UTC, datetime
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, HTTPException, Query, Request, status
-from redis.exceptions import RedisError
+from fastapi import APIRouter, HTTPException, Query, status
 from sqlalchemy import func, select
 from sqlalchemy.orm import selectinload
 
-from app.api.deps import RedisDep, SessionDep
-from app.core.config import settings
+from app.api.deps import SessionDep
 from app.models import Category, Listing, ListingTranslation, Location, Section
 from app.models.i18n import tr
 from app.models.listing import has_public_page, is_on_offer, is_test_listing
-from app.models.pages import ContentBlock, EmployerRequest, SeoPage
+from app.models.pages import ContentBlock, SeoPage
 from app.schemas.common import Lang
 from app.schemas.pages import (
     ContentBlockOut,
-    EmployerRequestIn,
     ListingDetail,
     NamedSlug,
     PlaceRef,
@@ -28,7 +25,6 @@ from app.schemas.pages import (
 from app.seo.listing_page import build_listing_detail, get_public_listing, listing_state
 from app.seo.paths import FEATURES, LANGS, list_path, listing_path
 from app.seo.resolver import resolve_path
-from app.services import antibot, employer_requests
 
 router = APIRouter(tags=["pages"])
 
@@ -224,34 +220,3 @@ async def content(key: str, session: SessionDep, lang: Lang = "es") -> ContentBl
     if block is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Content not found")
     return ContentBlockOut.model_validate(block, from_attributes=True)
-
-
-@router.post("/employer-requests", status_code=status.HTTP_201_CREATED)
-async def employer_request(
-    body: EmployerRequestIn, request: Request, session: SessionDep, redis: RedisDep
-) -> dict[str, int]:
-    ip = request.client.host if request.client else None
-    if antibot.is_honeypot(body.website):
-        antibot.log.info("honeypot: employer request from %s dropped", ip)
-        return {"id": 0}
-    await antibot.require_human(body.captcha, ip)
-    await employer_requests.check_needs(session, body)
-    if ip:
-        try:
-            key = f"rl:employer:{ip}"
-            count = await redis.incr(key)
-            if count == 1:
-                await redis.expire(key, 3600)
-            if count > settings.applications_per_ip_per_hour:
-                raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "Too many requests, try again later")
-        except RedisError:
-            pass
-    row = EmployerRequest(
-        **body.model_dump(exclude={"consent", "website", "captcha"}),
-        consent_at=datetime.now(UTC),
-        consent_version=settings.privacy_policy_version,
-        ip=ip,
-    )
-    session.add(row)
-    await session.commit()
-    return {"id": row.id}

@@ -36,7 +36,7 @@ from app.models.listing import (
 )
 from app.models.location import LOCATION_LEVELS, Location, PostalCode, SlugHistory
 from app.models.order import ORDER_STATUSES, PROVIDERS, Order
-from app.models.pages import ContentBlock, EmployerRequest, EmployerRequestEvent, SeoPage
+from app.models.pages import ContentBlock, SeoPage
 from app.models.post import MAX_BODY, POST_STATUSES, Post
 from app.models.report import MAX_NOTE, REPORT_REASONS, REPORT_STATUSES, ListingReport
 from app.models.resume import LANGUAGE_LEVELS, LICENCES, MAX_ABOUT, Resume
@@ -44,10 +44,14 @@ from app.models.review import MAX_REPLY, MAX_REVIEW, SellerReview
 from app.models.saved_search import MAX_SEARCHES, SavedSearch
 from app.models.screening import STOP_WORD_GROUPS, StopWord
 from app.models.search import ListingSearch, SearchMiss, SearchWord, SynonymProposal
+from app.models.service_request import RequestDirection, ServiceRequest, ServiceRequestEvent
 from app.models.taxonomy import AttributeDefinition, Category, Section
 from app.models.user import Favorite, User, UserSession
 
 __all__ = [
+    "RequestDirection",
+    "ServiceRequest",
+    "ServiceRequestEvent",
     "STOP_WORD_GROUPS",
     "APPLICATION_STATUSES",
     "CONTRACTS",
@@ -84,8 +88,6 @@ __all__ = [
     "ConversationMessage",
     "MessageReport",
     "MAX_MESSAGE",
-    "EmployerRequest",
-    "EmployerRequestEvent",
     "Favorite",
     "MAX_PHOTOS",
     "PRICE_KINDS",

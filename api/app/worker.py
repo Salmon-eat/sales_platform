@@ -18,11 +18,11 @@ from app.search.spelling import refresh as refresh_search_words
 from app.seo.counts import recount_seo_pages
 from app.services.cache import bump_cache_version
 from app.services.chat_notify import notify_unread
-from app.services.employer_requests import notify_staff
 from app.services.expiry_notify import notify_expiring
 from app.services.gdpr import anonymize_expired
 from app.services.listings import expire_listings
 from app.services.searches import notify_new
+from app.services.service_requests import notify_staff
 from app.services.synonyms import collect as collect_synonyms
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -31,7 +31,7 @@ logger = logging.getLogger("worker")
 EXPIRE_EVERY_MINUTES = 10
 SEO_RECOUNT_EVERY_MINUTES = 60
 CHAT_NOTIFY_EVERY_MINUTES = 3
-EMPLOYER_NOTICE_EVERY_MINUTES = 3
+REQUEST_NOTICE_EVERY_MINUTES = 3
 # often enough to be useful, rare enough that nobody gets a letter every ten minutes
 SAVED_SEARCH_EVERY_MINUTES = 60
 # new ads bring new words; often enough to matter, rare enough to be cheap
@@ -85,15 +85,16 @@ async def chat_notify_job() -> None:
         logger.exception("chat notifications failed")
 
 
-async def employer_notice_job() -> None:
-    """An employer asked for staff: the team hears about it by email within minutes."""
+async def request_notice_job() -> None:
+    """A request to the team came in (staff, drivers, a home, a vehicle…): the team hears about it by email
+    within minutes."""
     try:
         async with SessionLocal() as session:
             count = await notify_staff(session)
         if count:
-            logger.info("told the team about %s employer requests", count)
+            logger.info("told the team about %s requests", count)
     except Exception:
-        logger.exception("employer request notices failed")
+        logger.exception("request notices failed")
 
 
 async def search_words_job() -> None:
@@ -163,10 +164,10 @@ async def main() -> None:
         chat_notify_job, "interval", minutes=CHAT_NOTIFY_EVERY_MINUTES, id="chat_notify", coalesce=True
     )
     scheduler.add_job(
-        employer_notice_job,
+        request_notice_job,
         "interval",
-        minutes=EMPLOYER_NOTICE_EVERY_MINUTES,
-        id="employer_notice",
+        minutes=REQUEST_NOTICE_EVERY_MINUTES,
+        id="request_notice",
         coalesce=True,
     )
     scheduler.add_job(

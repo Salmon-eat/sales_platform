@@ -32,6 +32,7 @@ RULES: tuple[tuple[str, frozenset[str] | None, int], ...] = (
     ("/v1/account/google", None, 10),
     ("/v1/applications", frozenset({"POST"}), 10),
     ("/v1/employer-requests", frozenset({"POST"}), 5),
+    ("/v1/service-requests", frozenset({"POST"}), 5),
     # asking for a seller's phone: a person presses it a few times, a harvester thousands
     ("/v1/contact/", None, 20),
     ("/v1/reports", frozenset({"POST"}), 10),
