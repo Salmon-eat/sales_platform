@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowLeft, Ban, Camera, Send } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 

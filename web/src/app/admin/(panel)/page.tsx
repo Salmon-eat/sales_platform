@@ -1,5 +1,5 @@
 import { AlertTriangle, Lightbulb, TrendingUp } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { redirect } from "next/navigation";
 
 import { adminT, getAdminLocale } from "@/lib/admin-locale";

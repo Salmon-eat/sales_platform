@@ -1,7 +1,7 @@
 "use client";
 
 import { Building2, ExternalLink } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, useState } from "react";
 

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 
 import { LOCALES } from "@/i18n/routing";
 import { adminT } from "@/lib/admin-locale";

@@ -1,7 +1,7 @@
 "use client";
 
 import { BadgeCheck, FileCheck, Gift, House, Languages } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { useTranslations } from "next-intl";
 
 import { useCardBasics } from "@/components/home/card-basics";

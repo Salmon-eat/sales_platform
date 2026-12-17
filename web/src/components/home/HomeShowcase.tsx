@@ -1,5 +1,5 @@
 import { Plus } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { getTranslations } from "next-intl/server";
 
 import { AuctionsTeaser } from "@/components/auctions/AuctionsTeaser";

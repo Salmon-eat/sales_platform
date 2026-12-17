@@ -1,7 +1,7 @@
 "use client";
 
 import { Heart, House, type LucideIcon, Search, UserRound } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 

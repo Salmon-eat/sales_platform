@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { Star } from "lucide-react";
 
 import { adminT, getAdminLocale } from "@/lib/admin-locale";

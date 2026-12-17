@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 
 import { AdCard } from "@/components/home/AdCard";
 import type { Locale } from "@/i18n/routing";

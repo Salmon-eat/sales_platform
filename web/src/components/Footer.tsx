@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { asLocale } from "@/i18n/routing";

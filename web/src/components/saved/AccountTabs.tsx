@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 

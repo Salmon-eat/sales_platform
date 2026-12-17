@@ -1,7 +1,7 @@
 "use client";
 
 import { CheckCircle2 } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, useState } from "react";
 

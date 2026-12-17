@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import type { ReactNode } from "react";
 
 export function PageHero({ crumbs, title, children }: { crumbs: { name: string; href: string }[]; title: string; children?: ReactNode }) {

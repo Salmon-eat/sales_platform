@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import type { ReactNode } from "react";
 
 /** Change against the previous period of the same length; hidden when there is nothing to compare. */

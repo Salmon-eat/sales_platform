@@ -1,5 +1,5 @@
 import { LogOut, UserRound } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { getTranslations } from "next-intl/server";
 
 import { deleteAccount, signOut, updateProfile } from "@/app/[locale]/account-actions";

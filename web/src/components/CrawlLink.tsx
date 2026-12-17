@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import type { ComponentProps } from "react";
 
 import { crawlLinkProps } from "@/lib/crawl";

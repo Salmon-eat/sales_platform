@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronDown, ChevronRight, Menu, Plus, SlidersHorizontal, X } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { usePathname } from "next/navigation";
 import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from "react";
 

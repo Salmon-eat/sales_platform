@@ -1,5 +1,5 @@
 import { MapPin } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { getTranslations } from "next-intl/server";
 
 import { CompanyLogo, VerifiedBadge } from "@/components/companies/CompanyBits";

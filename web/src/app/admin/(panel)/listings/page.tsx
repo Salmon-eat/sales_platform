@@ -1,5 +1,5 @@
 import { Pin, Plus } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 
 import { adminT, getAdminLocale } from "@/lib/admin-locale";
 import { adminFetch } from "@/lib/auth";

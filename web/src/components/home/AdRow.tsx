@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight, Camera, MapPin } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { useTranslations } from "next-intl";
 
 import { useAdPrice, useCardBasics } from "@/components/home/card-basics";
