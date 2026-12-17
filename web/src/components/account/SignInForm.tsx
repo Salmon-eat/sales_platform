@@ -4,8 +4,13 @@ import { Mail } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 
-import { requestCode, signInWithCode, signInWithGoogle } from "@/app/[locale]/account-actions";
+import {
+  requestCode,
+  signInWithCode,
+  signInWithGoogle,
+} from "@/app/[locale]/account-actions";
 import { useHumanCheck } from "@/components/antibot";
+import Link from "@/components/SiteLink";
 import { asLocale } from "@/i18n/routing";
 import { localizedPath } from "@/lib/routes";
 import { useFavorites } from "@/lib/saved";
@@ -31,7 +36,10 @@ export function SignInForm({ next }: { next?: string }) {
   const googleBox = useRef<HTMLDivElement>(null);
   const human = useHumanCheck(locale);
 
-  const done = () => router.replace(next || localizedPath(locale, { type: "static", key: "account" }));
+  const done = () =>
+    router.replace(
+      next || localizedPath(locale, { type: "static", key: "account" }),
+    );
 
   // Google's own button: it hands us a signed token, the API checks it
   useEffect(() => {
@@ -46,13 +54,22 @@ export function SignInForm({ next }: { next?: string }) {
         client_id: GOOGLE_CLIENT_ID,
         callback: async ({ credential }: { credential: string }) => {
           setBusy(true);
-          const result = await signInWithGoogle(credential, locale, favorites.ids);
+          const result = await signInWithGoogle(
+            credential,
+            locale,
+            favorites.ids,
+          );
           setBusy(false);
           if (result.ok) done();
           else setError(result.error ?? "generic");
         },
       });
-      id.renderButton(googleBox.current, { theme: "outline", size: "large", width: 320, locale });
+      id.renderButton(googleBox.current, {
+        theme: "outline",
+        size: "large",
+        width: 320,
+        locale,
+      });
       setGoogleShown(googleBox.current.childElementCount > 0);
     };
     document.head.appendChild(script);
@@ -73,10 +90,17 @@ export function SignInForm({ next }: { next?: string }) {
 
   async function enterCode(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const code = String(new FormData(event.currentTarget).get("code") ?? "").trim();
+    const code = String(
+      new FormData(event.currentTarget).get("code") ?? "",
+    ).trim();
     setBusy(true);
     setError(null);
-    const result = await signInWithCode(email.trim(), code, locale, favorites.ids);
+    const result = await signInWithCode(
+      email.trim(),
+      code,
+      locale,
+      favorites.ids,
+    );
     setBusy(false);
     if (result.ok) done();
     else setError(result.error ?? "generic");
@@ -87,7 +111,13 @@ export function SignInForm({ next }: { next?: string }) {
       <h1>{t("title")}</h1>
       <p className="muted">{t("subtitle")}</p>
 
-      {GOOGLE_CLIENT_ID && <div ref={googleBox} className="sign-in__google" hidden={!googleShown} />}
+      {GOOGLE_CLIENT_ID && (
+        <div
+          ref={googleBox}
+          className="sign-in__google"
+          hidden={!googleShown}
+        />
+      )}
       {googleShown && <div className="sign-in__or">{t("or")}</div>}
 
       {step === "email" ? (
@@ -106,7 +136,11 @@ export function SignInForm({ next }: { next?: string }) {
             />
           </label>
           {human.slot}
-          <button type="submit" className="btn btn--primary btn--lg btn--block" disabled={busy}>
+          <button
+            type="submit"
+            className="btn btn--primary btn--lg btn--block"
+            disabled={busy}
+          >
             <Mail size={16} aria-hidden /> {busy ? t("sending") : t("sendCode")}
           </button>
         </form>
@@ -126,10 +160,18 @@ export function SignInForm({ next }: { next?: string }) {
               placeholder="123456"
             />
           </label>
-          <button type="submit" className="btn btn--primary btn--lg btn--block" disabled={busy}>
+          <button
+            type="submit"
+            className="btn btn--primary btn--lg btn--block"
+            disabled={busy}
+          >
             {busy ? t("checking") : t("signIn")}
           </button>
-          <button type="button" className="link-button" onClick={() => setStep("email")}>
+          <button
+            type="button"
+            className="link-button"
+            onClick={() => setStep("email")}
+          >
             {t("changeEmail")}
           </button>
         </form>
@@ -140,7 +182,17 @@ export function SignInForm({ next }: { next?: string }) {
           {t(`errors.${error}` as "errors.generic")}
         </p>
       )}
-      <p className="sign-in__legal muted small">{t("legal")}</p>
+      <p className="sign-in__legal muted small">
+        {t.rich("legal", {
+          link: (chunks) => (
+            <Link
+              href={localizedPath(locale, { type: "static", key: "privacy" })}
+            >
+              {chunks}
+            </Link>
+          ),
+        })}
+      </p>
     </div>
   );
 }

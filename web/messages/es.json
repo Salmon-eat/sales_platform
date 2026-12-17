@@ -660,7 +660,7 @@
     "signIn": "Entrar",
     "checking": "Comprobando…",
     "changeEmail": "Cambiar el correo",
-    "legal": "Al entrar aceptas la política de privacidad.",
+    "legal": "Al entrar aceptas la <link>política de privacidad</link>.",
     "errors": {
       "wrong_code": "El código no coincide. Revisa el correo e inténtalo de nuevo.",
       "code_expired": "El código ha caducado. Pide uno nuevo.",
@@ -677,6 +677,35 @@
       "signed_out": "La sesión ha terminado. Entra de nuevo.",
       "generic": "Algo ha salido mal. Inténtalo de nuevo.",
       "captcha": "No hemos podido confirmar que no eres un robot. Recarga la página e inténtalo de nuevo."
+    },
+    "showcase": {
+      "label": "Qué hay en Citobazar",
+      "show": "Mostrar diapositiva {n}",
+      "spain": {
+        "title": "Todo lo que necesitas, en un solo lugar",
+        "lead": "Empleo, inmobiliaria, motor y servicios en España."
+      },
+      "motor": {
+        "title": "¿Necesitas un coche?",
+        "lead": "Encuentra coches, motos o recambios en España."
+      },
+      "realEstate": {
+        "title": "¿Buscas vivienda o local?",
+        "lead": "Pisos, casas y locales comerciales en toda España."
+      },
+      "jobs": {
+        "title": "¿Buscas trabajo?",
+        "lead": "Encuentra ofertas de empleo y oportunidades profesionales en España."
+      },
+      "services": {
+        "title": "¿Necesitas un profesional?",
+        "lead": "Encuentra servicios y asesoramiento cerca de ti."
+      }
+    },
+    "pro": {
+      "title": "Para empresas — Citobazar PRO",
+      "lead": "Publica ofertas de empleo, inmuebles y servicios, y encuentra clientes y socios en España.",
+      "more": "Saber más"
     }
   },
   "post": {

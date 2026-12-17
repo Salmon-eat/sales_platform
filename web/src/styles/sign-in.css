@@ -1,0 +1,205 @@
+/* ---------- the sign-in page: photo slides beside the form, the business strip under them ---------- */
+.sign-in-page {
+  display: grid;
+  gap: 24px;
+  margin-block: 24px 48px;
+}
+.sign-in-page__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(340px, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+/* the form card fills its column here instead of floating in the middle of the page */
+.sign-in-page .sign-in {
+  max-width: none;
+  margin: 0;
+  padding: 36px;
+  align-content: center;
+  box-shadow: 0 10px 30px rgb(15 23 42 / 6%);
+}
+.sign-in-page .sign-in h1 {
+  font-size: 32px;
+}
+.sign-in__legal a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.sign-in-showcase {
+  position: relative;
+  min-height: 520px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #1f2937;
+  isolation: isolate;
+}
+.sign-in-showcase__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.sign-in-showcase__slide.is-active {
+  opacity: 1;
+}
+.sign-in-showcase__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.04);
+  transition: transform 6s ease-out;
+}
+.sign-in-showcase__slide.is-active img {
+  transform: scale(1);
+}
+/* the words sit on a dark fade at the bottom so they read on any photo */
+.sign-in-showcase__slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgb(15 23 42 / 82%) 0%,
+    rgb(15 23 42 / 35%) 32%,
+    transparent 58%
+  );
+}
+.sign-in-showcase__text {
+  position: absolute;
+  z-index: 1;
+  left: 36px;
+  right: 36px;
+  bottom: 44px;
+  color: #fff;
+}
+.sign-in-showcase__bar {
+  display: block;
+  width: 48px;
+  height: 5px;
+  margin-bottom: 14px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+.sign-in-showcase__text h2 {
+  margin: 0 0 6px;
+  font-size: clamp(24px, 2.6vw, 34px);
+  line-height: 1.15;
+  color: #fff;
+}
+.sign-in-showcase__text p {
+  margin: 0;
+  font-size: 17px;
+  opacity: 0.92;
+}
+.sign-in-showcase__dots {
+  position: absolute;
+  z-index: 2;
+  right: 24px;
+  bottom: 20px;
+  display: flex;
+  gap: 8px;
+}
+.sign-in-showcase__dots button {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 55%);
+  cursor: pointer;
+  transition:
+    width 0.3s ease,
+    background 0.3s ease;
+}
+.sign-in-showcase__dots button.is-active {
+  width: 26px;
+  background: var(--accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sign-in-showcase__slide,
+  .sign-in-showcase__slide img {
+    transition: none;
+    transform: none;
+  }
+}
+
+.sign-in-pro {
+  display: grid;
+  grid-template-columns: 340px auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  padding-right: 28px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.sign-in-pro__photo {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+.sign-in-pro__icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  color: var(--accent-text);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.sign-in-pro__text h2 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+.sign-in-pro__text p {
+  margin: 0;
+  color: var(--muted);
+}
+.sign-in-pro__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .sign-in-page__main {
+    grid-template-columns: 1fr;
+  }
+  /* on a phone the form comes first: that is what the visitor came for */
+  .sign-in-page .sign-in {
+    order: -1;
+    padding: 24px;
+  }
+  .sign-in-page .sign-in h1 {
+    font-size: 26px;
+  }
+  .sign-in-showcase {
+    min-height: 300px;
+  }
+  .sign-in-showcase__text {
+    left: 20px;
+    right: 20px;
+    bottom: 36px;
+  }
+  .sign-in-pro {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 0 20px 20px;
+  }
+  .sign-in-pro__photo {
+    grid-column: 1 / -1;
+    height: 160px;
+    margin-inline: -20px;
+    width: calc(100% + 40px);
+  }
+  .sign-in-pro__more {
+    grid-column: 1 / -1;
+  }
+}

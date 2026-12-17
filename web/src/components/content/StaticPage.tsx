@@ -18,7 +18,7 @@ import { MyAds } from "@/components/account/MyAds";
 import { Orders } from "@/components/account/Orders";
 import { SavedSearches } from "@/components/account/SavedSearches";
 import { ResumeForm } from "@/components/account/ResumeForm";
-import { SignInForm } from "@/components/account/SignInForm";
+import { SignInPage } from "@/components/account/SignInPage";
 import { ApplicationSection } from "@/components/apply/ApplicationSection";
 import { PostPage } from "@/components/post/PostPage";
 import { AccountTabs } from "@/components/saved/AccountTabs";
@@ -91,11 +91,7 @@ export async function StaticPage({ locale, page, title, tab, edit, next }: Props
   }
   if (page === "login") {
     if (await getAccount()) redirect(next ?? localizedPath(locale, { type: "static", key: "account" }));
-    return (
-      <div className="container static-page static-page--narrow">
-        <SignInForm next={next} />
-      </div>
-    );
+    return <SignInPage locale={locale} next={next} />;
   }
   if (page === "request") {
     const { sectors, cities } = await getApplicationOptions(locale);

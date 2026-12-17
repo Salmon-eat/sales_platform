@@ -660,7 +660,7 @@
     "signIn": "Entrar",
     "checking": "A verificar…",
     "changeEmail": "Alterar o email",
-    "legal": "Ao entrar, aceita a política de privacidade.",
+    "legal": "Ao entrar, aceita a <link>política de privacidade</link>.",
     "errors": {
       "wrong_code": "O código não corresponde. Verifique o email e tente novamente.",
       "code_expired": "O código expirou. Peça um novo.",
@@ -677,6 +677,35 @@
       "signed_out": "A sessão terminou. Entre novamente.",
       "generic": "Algo correu mal. Tente novamente.",
       "captcha": "Não conseguimos confirmar que não é um robô. Recarregue a página e tente novamente."
+    },
+    "showcase": {
+      "label": "O que há no Citobazar",
+      "show": "Mostrar diapositivo {n}",
+      "spain": {
+        "title": "Tudo o que precisa, num só lugar",
+        "lead": "Emprego, imóveis, veículos e serviços em Espanha."
+      },
+      "motor": {
+        "title": "Precisa de um carro?",
+        "lead": "Encontre carros, motas ou peças em Espanha."
+      },
+      "realEstate": {
+        "title": "Procura um imóvel?",
+        "lead": "Apartamentos, casas e espaços comerciais em toda a Espanha."
+      },
+      "jobs": {
+        "title": "Procura trabalho?",
+        "lead": "Encontre vagas e oportunidades profissionais em Espanha."
+      },
+      "services": {
+        "title": "Precisa de um profissional?",
+        "lead": "Encontre os serviços e o aconselhamento de que precisa perto de si."
+      }
+    },
+    "pro": {
+      "title": "Para empresas — Citobazar PRO",
+      "lead": "Publique vagas, imóveis e serviços, e encontre clientes e parceiros em Espanha.",
+      "more": "Saber mais"
     }
   },
   "post": {

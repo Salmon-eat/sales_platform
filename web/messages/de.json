@@ -660,7 +660,7 @@
     "signIn": "Anmelden",
     "checking": "Wird geprüft…",
     "changeEmail": "E-Mail ändern",
-    "legal": "Mit der Anmeldung akzeptieren Sie die Datenschutzerklärung.",
+    "legal": "Mit der Anmeldung akzeptieren Sie die <link>Datenschutzerklärung</link>.",
     "errors": {
       "wrong_code": "Der Code stimmt nicht. Prüfen Sie die E-Mail und versuchen Sie es erneut.",
       "code_expired": "Der Code ist abgelaufen. Fordern Sie einen neuen an.",
@@ -677,6 +677,35 @@
       "signed_out": "Die Sitzung ist beendet. Melden Sie sich erneut an.",
       "generic": "Etwas ist schiefgelaufen. Versuchen Sie es erneut.",
       "captcha": "Wir konnten nicht bestätigen, dass Sie kein Roboter sind. Laden Sie die Seite neu und versuchen Sie es erneut."
+    },
+    "showcase": {
+      "label": "Was es auf Citobazar gibt",
+      "show": "Folie {n} zeigen",
+      "spain": {
+        "title": "Alles, was Sie brauchen, an einem Ort",
+        "lead": "Jobs, Immobilien, Fahrzeuge und Dienstleistungen in Spanien."
+      },
+      "motor": {
+        "title": "Brauchen Sie ein Auto?",
+        "lead": "Finden Sie ein Auto, ein Motorrad oder Ersatzteile in Spanien."
+      },
+      "realEstate": {
+        "title": "Auf der Suche nach einer Immobilie?",
+        "lead": "Wohnungen, Häuser und Gewerbeflächen in ganz Spanien."
+      },
+      "jobs": {
+        "title": "Auf Jobsuche?",
+        "lead": "Finden Sie Stellenangebote und berufliche Chancen in Spanien."
+      },
+      "services": {
+        "title": "Brauchen Sie einen Fachmann?",
+        "lead": "Finden Sie Dienstleistungen und Beratung in Ihrer Nähe."
+      }
+    },
+    "pro": {
+      "title": "Für Unternehmen — Citobazar PRO",
+      "lead": "Veröffentlichen Sie Stellen, Immobilien und Dienstleistungen und finden Sie Kunden und Partner in Spanien.",
+      "more": "Mehr erfahren"
     }
   },
   "post": {
