@@ -20,7 +20,10 @@ export default function SiteLink({
   onTouchStart,
   ...props
 }: Props) {
-  const [wanted, setWanted] = useState(false);
+  // remembered per address: a link reused with a new href (a pager's "next") waits for a new hover
+  const target =
+    typeof props.href === "string" ? props.href : JSON.stringify(props.href);
+  const [wantedFor, setWantedFor] = useState<string | null>(null);
   if (prefetch !== undefined) {
     return (
       <NextLink
@@ -34,14 +37,14 @@ export default function SiteLink({
   return (
     <NextLink
       {...props}
-      prefetch={wanted ? null : false}
+      prefetch={wantedFor === target ? null : false}
       onMouseEnter={(event) => {
         onMouseEnter?.(event);
-        setWanted(true);
+        setWantedFor(target);
       }}
       onTouchStart={(event) => {
         onTouchStart?.(event);
-        setWanted(true);
+        setWantedFor(target);
       }}
     />
   );
