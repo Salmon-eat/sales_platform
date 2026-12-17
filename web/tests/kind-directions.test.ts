@@ -66,14 +66,14 @@ test("a section without directions has no model", () => {
   assert.equal(buildDirections({ ui: {}, categories, data: {} as SearchResponse, pairs: [], state: section, link: makeLinker("es", section), labels: { direction: String, facetValue: String } }), null);
 });
 
-test("on the section's page no direction is open and an empty one is hidden", () => {
+test("on the section's page no direction is open, and one without ads is there too", () => {
   const model = build(section, [["q", "rojo"], ["page", "2"]]);
-  assert.deepEqual(model.cards.map((c) => c.key), ["vehiculos", "recambios"]);
+  assert.deepEqual(model.cards.map((c) => c.key), ["vehiculos", "maquinaria", "recambios"]);
   assert.equal(model.open, null);
-  // a direction of several kinds chooses those with ads together, keeping the words, not the page
-  assert.equal(model.cards[0].href, "/es/motor-loc?kinds=coches,motos&q=rojo");
+  // a direction of several kinds chooses all of them together, keeping the words, not the page
+  assert.equal(model.cards[0].href, "/es/motor-loc?kinds=camiones,coches,motos&q=rojo");
   // a direction of one kind is that kind's page
-  assert.equal(model.cards[1].href, "/es/motor-loc/recambios-loc?q=rojo");
+  assert.equal(model.cards[2].href, "/es/motor-loc/recambios-loc?q=rojo");
   assert.equal(model.cards[0].photo, "/kinds/motor/directions/vehiculos.webp");
 });
 
@@ -94,15 +94,20 @@ test("a kind shown alone is on, and goes back to its whole direction", () => {
   assert.equal(model.cards[0].on, true);
   const motos = model.open!.tiles.find((t) => t.key === "motos")!;
   assert.equal(motos.on, true);
-  assert.equal(motos.href, "/es/motor-loc?kinds=coches,motos");
+  assert.equal(motos.href, "/es/motor-loc?kinds=camiones,coches,motos");
 });
 
-test("a one-kind direction lists that kind's values of its filter, the empty ones left out", () => {
+test("a kind without ads is offered after those with ads", () => {
+  const model = build(on("camiones"));
+  assert.deepEqual(model.open?.tiles.map((t) => [t.key, t.count]), [["coches", 5], ["motos", 2], ["camiones", 0]]);
+});
+
+test("a one-kind direction lists that kind's values of its filter, the empty ones last", () => {
   const model = build(on("recambios"), [["a.part_kind", "brakes"]], [facet("a.part_kind", [["brakes", 2], ["glass", 0], ["mirrors", 1]])]);
   assert.equal(model.open?.key, "recambios");
-  assert.deepEqual(model.open?.tiles.map((t) => [t.key, t.on]), [["a.part_kind:brakes", true], ["a.part_kind:mirrors", false]]);
+  assert.deepEqual(model.open?.tiles.map((t) => [t.key, t.on]), [["a.part_kind:brakes", true], ["a.part_kind:mirrors", false], ["a.part_kind:glass", false]]);
   assert.equal(model.open?.tiles[1].photo, "/kinds/motor/part_kind/mirrors.webp");
-  assert.deepEqual(Object.keys(model.open!.searchIndex), ["a.part_kind:brakes", "a.part_kind:mirrors"]);
+  assert.deepEqual(Object.keys(model.open!.searchIndex), ["a.part_kind:brakes", "a.part_kind:mirrors", "a.part_kind:glass"]);
   // closing the parts lets go of the kind of part too
   assert.equal(model.cards.find((c) => c.key === "recambios")?.href, "/es/motor-loc");
 });
@@ -122,17 +127,9 @@ test("cards name their kind while the list mixes kinds", () => {
 });
 
 test("a kind alone in its direction goes back to the section, not to itself", () => {
-  // camiones has no ads and coches is the only other kind: with coches gone too, motos is all there is
-  const model = buildDirections({
-    ui,
-    categories,
-    data: { categories: [], facets: [], category_counts: { ...counts, coches: 0 } } as unknown as SearchResponse,
-    pairs: [],
-    state: on("motos"),
-    link: makeLinker("es", on("motos")),
-    labels: { direction: (key) => `dir:${key}`, facetValue: (group, value) => `${group.key}=${value}` },
-  })!;
-  assert.deepEqual(model.open?.tiles.map((t) => t.key), ["motos"]);
+  // machinery is one kind: shown alone, a click on it leaves for the section
+  const model = build(on("agricola"));
+  assert.deepEqual(model.open?.tiles.map((t) => t.key), ["agricola"]);
   assert.equal(model.open?.tiles[0].href, "/es/motor-loc");
 });
 

@@ -5,7 +5,7 @@ import type { Pairs } from "@/lib/search-url";
 import type { FamilyKey, QuickKey } from "@/lib/message-keys";
 import { offeredKinds, type SectionUi } from "@/lib/sections";
 import { byFamily } from "@/lib/side-menu";
-import { categoryKey, offersKind } from "@/lib/taxonomy";
+import { categoryKey, emptyLast } from "@/lib/taxonomy";
 import type { CategoryNode, FacetGroup, SearchResponse } from "@/lib/types";
 
 /** One tile of the row under a section's head: "all", a kind, or a filter (new builds). */
@@ -92,10 +92,14 @@ export function buildKindTiles({ ui, categories, level, data, pairs, state, link
   const facets = makeFacetLinks(link, state, pairs);
 
   const kindPhoto = (key: string) => (tilePhotos?.kinds.includes(key) ? photo(key) : undefined);
+  // the ads behind each tile, whether the tile shows its count or not: the empty ones go last (emptyLast)
+  const ads = new Map<string, number>();
+  const emptyTilesLast = (tiles: Tile[]) => emptyLast(tiles, (t) => ads.get(t.key));
   const filterTile = (key: string, value: string, icon: string, label?: string, photoName?: string): Tile[] => {
     const group = data.facets.find((g) => g.key === key);
     const option = group?.values.find((v) => v.value === value);
-    if (!group || !option || !offersKind(option.count, facets.active(key, value, group.type))) return [];
+    if (!group || !option) return [];
+    ads.set(`${key}:${value}`, option.count);
     return [
       {
         key: `${key}:${value}`,
@@ -110,7 +114,7 @@ export function buildKindTiles({ ui, categories, level, data, pairs, state, link
       },
     ];
   };
-  const filters = quickTiles ? [] : extras.flatMap(({ choice: [key, value], icon }) => filterTile(key, value, icon));
+  const filters = quickTiles ? [] : emptyTilesLast(extras.flatMap(({ choice: [key, value], icon }) => filterTile(key, value, icon)));
 
   // every kind a visitor can open: a kind, or a kind inside one on a section's page (single rooms)
   const named = (c: CategoryNode) => ({ key: categoryKey(c), slug: c.slug, name: c.name });
@@ -129,35 +133,35 @@ export function buildKindTiles({ ui, categories, level, data, pairs, state, link
   const kindLinks = makeKindLinks({ link, pairs, chosen, places, none });
   const kindHref = ({ node }: Kind) => kindLinks.href(categoryKey(node));
   const kindOn = ({ node }: Kind) => kindLinks.on(categoryKey(node));
-  const kindTile = (kind: Kind, label?: string, icon?: string): Tile => ({
-    key: categoryKey(kind.node),
-    choice: kindChoice(categoryKey(kind.node)),
-    href: kindHref(kind),
-    label: label ?? kind.node.name,
-    icon: icon ?? kind.node.icon,
-    photo: kindPhoto(categoryKey(kind.node)),
-    on: kindOn(kind),
-    count: countOf(categoryKey(kind.node)),
-  });
+  const kindAds = (kind: Kind) => counts.get(categoryKey(kind.node)) ?? 0;
+  const kindTile = (kind: Kind, label?: string, icon?: string, key = categoryKey(kind.node)): Tile => {
+    ads.set(key, kindAds(kind));
+    return {
+      key,
+      choice: kindChoice(categoryKey(kind.node)),
+      href: kindHref(kind),
+      label: label ?? kind.node.name,
+      icon: icon ?? kind.node.icon,
+      photo: kindPhoto(categoryKey(kind.node)),
+      on: kindOn(kind),
+      count: countOf(categoryKey(kind.node)),
+    };
+  };
 
-  // a kind without ads is left out, unless it is chosen
-  const offered = (kind: Kind) => offersKind(counts.get(categoryKey(kind.node)), kindOn(kind));
   let kinds: Tile[];
   if (quickTiles) {
     kinds = quickTiles.flatMap((q) => {
       const label = labels.quick(q.key);
       if (q.type === "filter") return filterTile(q.choice[0], q.choice[1], q.icon, label, q.photo);
       const kind = kindsByKey.get(q.kind);
-      return kind && offered(kind) ? [{ ...kindTile(kind, label, q.icon), key: q.key }] : [];
+      return kind ? [kindTile(kind, label, q.icon, q.key)] : [];
     });
+    kinds = emptyTilesLast(kinds);
   } else {
     // the section's chosen kinds lead in their order; every other kind follows, so none is missing
     const inRow = categories.filter((c) => !notInRow?.includes(categoryKey(c)));
     const first = (tileKinds ?? []).flatMap((slug) => inRow.filter((c) => categoryKey(c) === slug));
-    kinds = [...first, ...inRow.filter((c) => !first.includes(c))]
-      .map((c) => ({ node: c, parent: null }))
-      .filter(offered)
-      .map((kind) => kindTile(kind));
+    kinds = emptyTilesLast([...first, ...inRow.filter((c) => !first.includes(c))].map((c) => kindTile({ node: c, parent: null })));
   }
 
   // "all" also lets go of a filter a tile chose (new builds), or it would lead back to the same page
@@ -184,10 +188,8 @@ export function buildKindTiles({ ui, categories, level, data, pairs, state, link
       ? byFamily(new Map(categories.map((c) => [categoryKey(c), c])), families, labels.family).map((group) => ({
           key: group.key,
           title: group.title,
-          kinds: group.links.flatMap(leaves).filter((kind, i, all) =>
-            // a kind split further stays while one of its own kinds is offered
-            kind.split ? all.some((k) => k.parent === kind.node && offered(k)) || offered(kind) : offered(kind),
-          ),
+          // a kind split further moves with its own kinds, as one: it has ads while one of them has
+          kinds: emptyLast(group.links.map(leaves), (unit) => Math.max(...unit.map(kindAds))).flat(),
         })).filter((group) => group.kinds.length > 0)
       : null;
 

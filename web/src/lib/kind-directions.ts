@@ -5,7 +5,7 @@ import { type Linker, type ListState, makeFacetLinks } from "@/lib/list-url";
 import type { DirectionKey } from "@/lib/message-keys";
 import { get, type Pairs, setParam } from "@/lib/search-url";
 import type { Direction, Directions, SectionUi } from "@/lib/sections";
-import { categoryKey, offersKind } from "@/lib/taxonomy";
+import { categoryKey, emptyLast } from "@/lib/taxonomy";
 import type { CategoryNode, FacetGroup, SearchResponse } from "@/lib/types";
 
 /** One of the big cards: a direction of the catalogue, open (its row shown under it) or not. */
@@ -84,9 +84,12 @@ export function buildDirections({ ui, categories, data, pairs, state, link, labe
   // the words, the place and the sort stay; the page number does not, nor the kinds chosen before
   const rest = setParam(setParam(pairs, KINDS_PARAM, null), "page", null);
   // a kind's own filter (a car make) counts the other kinds as empty although it would not apply to them:
-  // while one is on, the counts do not hide a way to another kind
+  // while one is on, the counts do not reorder the ways to another kind
   const ownFilter = pairs.some(([k]) => k.startsWith("a."));
-  const shown = (d: Direction) => d.kinds.filter((k) => byKey.has(k) && (ownFilter || offersKind(counts[k], kinds.includes(k))));
+  const shown = (d: Direction) => {
+    const known = d.kinds.filter((k) => byKey.has(k));
+    return ownFilter ? known : emptyLast(known, (k) => counts[k]);
+  };
   const scope = (keys: string[]) => {
     const alone = keys.length === 1 ? places.get(keys[0])?.alone : undefined;
     if (alone) return link(alone, rest);
@@ -119,9 +122,8 @@ export function buildDirections({ ui, categories, data, pairs, state, link, labe
     const group = data.facets.find((g) => g.key === open.filter);
     const facets = makeFacetLinks(link, state, pairs);
     const attribute = open.filter.replace(/^a\./, "");
-    tiles = (group?.values ?? []).flatMap((v): Tile[] => {
+    tiles = emptyLast(group?.values ?? [], (v) => v.count).flatMap((v): Tile[] => {
       const on = facets.active(group!.key, v.value, group!.type);
-      if (!offersKind(v.count, on)) return [];
       const label = labels.facetValue(group!, v.value, v.label);
       searchIndex[`${group!.key}:${v.value}`] = foldWords([label]);
       return [

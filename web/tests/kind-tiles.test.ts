@@ -312,25 +312,25 @@ test("a short card is searched by its own words and its kind's; the catalogue li
   assert.deepEqual(index["a.new_build:1"], ["quick:obranueva"]);
 });
 
-test("a kind without ads is left out of the row and the catalogue, unless it is chosen", () => {
+test("a kind without ads stays in the row and the catalogue, after those with ads", () => {
   const model = build({
-    ui: { kindTiles: [], tileKinds: ["p1"], tilePhotos: { dir: "d", kinds: [] }, menuGroups: [{ key: "driversGeneral", kinds: ["p1", "p2", "p3"] }] },
+    ui: { kindTiles: [], tileKinds: ["p2"], tilePhotos: { dir: "d", kinds: [] }, menuGroups: [{ key: "driversGeneral", kinds: ["p1", "p2", "p3"] }] },
     categories: [kind("p1"), kind("p2"), kind("p3")],
     level: "profession",
-    data: response({ category_counts: { p1: 3, p2: 0, p3: 0 } }),
-    state: { section: named("sec"), sector: named("transport"), profession: named("p3"), feature: null, location: null },
+    data: response({ category_counts: { p1: 0, p2: 0, p3: 3 } }),
+    state: { section: named("sec"), sector: named("transport"), profession: null, feature: null, location: null },
   });
-  // p2 has no ads; p3 has none either but is the one chosen
-  assert.deepEqual(model?.tiles.map((t) => t.key), ["all", "p1", "p3"]);
-  assert.deepEqual(model?.catalogue?.groups.flatMap((g) => g.kinds.map((k) => k.key)), ["p1", "p3"]);
-  assert.equal(model?.catalogue?.total, 2);
+  // p3 has ads and comes first; the empty ones keep their order after it (p2 led the row, p1 follows)
+  assert.deepEqual(model?.tiles.map((t) => t.key), ["all", "p3", "p2", "p1"]);
+  assert.deepEqual(model?.catalogue?.groups.flatMap((g) => g.kinds.map((k) => k.key)), ["p3", "p1", "p2"]);
+  assert.equal(model?.catalogue?.total, 3);
 });
 
-test("a filter tile with no ads is left out too", () => {
+test("a filter tile with no ads comes after the one with ads", () => {
   const model = build({
-    ui: { kindTiles: [{ choice: ["a.extra", "1"], icon: "star" }, { choice: ["a.extra", "2"], icon: "star" }] },
+    ui: { kindTiles: [{ choice: ["a.extra", "2"], icon: "star" }, { choice: ["a.extra", "1"], icon: "star" }] },
     categories: [kind("a")],
     data: response({ facets: [facet("a.extra", [["1", 4], ["2", 0]])] }),
   });
-  assert.deepEqual(model?.tiles.map((t) => t.key), ["all", "a", "a.extra:1"]);
+  assert.deepEqual(model?.tiles.map((t) => t.key), ["all", "a", "a.extra:1", "a.extra:2"]);
 });
