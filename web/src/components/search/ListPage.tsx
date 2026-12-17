@@ -18,7 +18,7 @@ import { SectionBanner } from "@/components/search/SectionBanner";
 import { ApiError, getTaxonomy, isBusy, orFallback, resolvePath, searchListings } from "@/lib/api";
 import { getApplicationOptions } from "@/lib/application-options";
 import { KINDS_PARAM, type ListedKinds, listedKindLinks } from "@/lib/kind-choice";
-import { chosenDirection, listMixesKinds, pageKinds, sectionHref } from "@/lib/kind-directions";
+import { listMixesKinds, pageKinds } from "@/lib/kind-directions";
 import { clearAllHref, FEATURE_SLUGS, type Linker, type ListState, listPath, makeLinker, pathFilters } from "@/lib/list-url";
 import { LIST_ITEMS_MARK, LIST_PAGE_MARK } from "@/lib/navigation-pending";
 import { LIST_PAGES, localizedPath, loginPath, prefixed } from "@/lib/routes";
@@ -437,15 +437,7 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
   // a category page (the drivers) is its category: clearing keeps it and only drops what is inside
   const onCategoryPage = Boolean(uiKey && uiKey !== state.section.key);
   const kindLinks = listedKindLinks(categories, state, link, canonical);
-  // a whole direction chosen (Vehículos' six kinds) is one chip, as it is one card above
-  const pageUi = sectionUi(uiKey ?? state.section.key);
-  const direction = chosenDirection(pageUi, kindLinks.listed.map((k) => k.key));
-  const tBanner = await getTranslations("banners");
-  const directionChip = direction && {
-    label: tBanner(`${pageUi.directions?.dir}.directions.${direction.key}.name` as "motor.directions.vehiculos.name"),
-    href: sectionHref(canonical, link),
-  };
-  const chips = activeChips(data, canonical, state, link, kindLinks, t, locale, onCategoryPage, directionChip);
+  const chips = activeChips(data, canonical, state, link, kindLinks, t, locale, onCategoryPage);
   // jobs are compared by salary and shown as job cards; everything else by price, with its photo
   const jobs = isJobsSection(state.section.key);
   // a list mixing kinds (Motor's section page) names each card's kind; the newest ads offered instead too
@@ -696,7 +688,6 @@ function activeChips(
   t: Translate,
   locale: Locale,
   onCategoryPage = false,
-  direction: { label: string; href: string } | null = null,
 ) {
   const chips: { key: string; label: string; href: string }[] = [];
   const q = get(pairs, "q");
@@ -704,9 +695,8 @@ function activeChips(
   if (state.profession) chips.push({ key: "profession", label: state.profession.name, href: link({ profession: null }, pairs) });
   // on a category page the sector is the page itself, not a filter to take away
   else if (state.sector && !onCategoryPage) chips.push({ key: "sector", label: state.sector.name, href: link({ sector: null }, pairs) });
-  // several kinds chosen together: a chip each, or one for the whole direction they make up
-  if (direction) chips.push({ key: "direction", ...direction });
-  else for (const kind of kinds.listed) chips.push({ key: `kind:${kind.key}`, label: kind.name, href: kinds.href(kind.key) });
+  // several kinds chosen together: a chip each
+  for (const kind of kinds.listed) chips.push({ key: `kind:${kind.key}`, label: kind.name, href: kinds.href(kind.key) });
   if (state.feature) chips.push({ key: "housing", label: t("housing"), href: link({ feature: null }, pairs) });
   if (data.location) chips.push({ key: "location", label: data.location.name, href: link({ location: null }, setParam(pairs, "radius", null)) });
   for (const key of TIER2_CHIP_KEYS) {

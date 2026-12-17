@@ -433,7 +433,6 @@
     },
     "motorBlocks": {
       "registration": "Zulassung",
-      "type": "Fahrzeugtyp und Karosserie",
       "power": "Leistung",
       "warranty": "Garantie und Historie",
       "documents": "Dokumente",
@@ -484,6 +483,8 @@
     "placesLoading": "Orte werden geladen…",
     "placesNone": "Kein Ort mit Anzeigen unter diesem Namen. Versuchen Sie die Postleitzahl.",
     "placesMore": "Alle anzeigen ({count})",
+    "rowAll": "Alle anzeigen ({count})",
+    "rowLess": "Weniger anzeigen",
     "placesFailed": "Die Orte konnten nicht geladen werden. Erneut versuchen",
     "viewList": "Liste",
     "viewGrid": "Raster",
@@ -1227,20 +1228,7 @@
       "model": "Modell",
       "modelHint": "3er, Golf, Corolla…",
       "dirHead": "Unterkategorien: {name}",
-      "directions": {
-        "vehiculos": {
-          "name": "Fahrzeuge",
-          "hint": "Wählen Sie die gesuchte Fahrzeugart"
-        },
-        "maquinaria": {
-          "name": "Maschinen",
-          "hint": "Wählen Sie die gesuchte Maschinenart"
-        },
-        "recambios": {
-          "name": "Ersatzteile",
-          "hint": "Wählen Sie die gesuchte Teileart"
-        }
-      }
+      "typeHint": "Wählen Sie die gesuchte Art"
     },
     "conductores": {
       "title": "Jobs für <accent>Berufskraftfahrer</accent><line>Transport und Logistik</line>",

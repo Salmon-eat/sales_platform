@@ -433,7 +433,6 @@
     },
     "motorBlocks": {
       "registration": "Immatriculation",
-      "type": "Type de véhicule et carrosserie",
       "power": "Puissance",
       "warranty": "Garantie et historique",
       "documents": "Documents",
@@ -484,6 +483,8 @@
     "placesLoading": "Chargement des lieux…",
     "placesNone": "Aucun lieu avec des annonces sous ce nom. Essayez le code postal.",
     "placesMore": "Tout afficher ({count})",
+    "rowAll": "Tout afficher ({count})",
+    "rowLess": "Afficher moins",
     "placesFailed": "Les lieux n’ont pas pu être chargés. Réessayer",
     "viewList": "Liste",
     "viewGrid": "Grille",
@@ -1227,20 +1228,7 @@
       "model": "Modèle",
       "modelHint": "Série 3, Golf, Corolla…",
       "dirHead": "Sous-catégories : {name}",
-      "directions": {
-        "vehiculos": {
-          "name": "Véhicules",
-          "hint": "Choisissez le type de véhicule recherché"
-        },
-        "maquinaria": {
-          "name": "Machines",
-          "hint": "Choisissez le type de machine recherché"
-        },
-        "recambios": {
-          "name": "Pièces détachées",
-          "hint": "Choisissez le type de pièce recherché"
-        }
-      }
+      "typeHint": "Choisissez le type recherché"
     },
     "conductores": {
       "title": "Emploi de <accent>Chauffeurs Professionnels</accent><line>Transport et Logistique</line>",

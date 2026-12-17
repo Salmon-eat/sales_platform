@@ -433,7 +433,6 @@
     },
     "motorBlocks": {
       "registration": "Registration",
-      "type": "Vehicle type and body",
       "power": "Power",
       "warranty": "Warranty and history",
       "documents": "Documents",
@@ -484,6 +483,8 @@
     "placesLoading": "Loading places…",
     "placesNone": "No place with ads by that name. Try the postal code.",
     "placesMore": "Show all ({count})",
+    "rowAll": "Show all ({count})",
+    "rowLess": "Show less",
     "placesFailed": "The places did not load. Try again",
     "viewList": "List",
     "viewGrid": "Grid",
@@ -1227,20 +1228,7 @@
       "model": "Model",
       "modelHint": "3 Series, Golf, Corolla…",
       "dirHead": "{name}: subcategories",
-      "directions": {
-        "vehiculos": {
-          "name": "Vehicles",
-          "hint": "Choose the type of vehicle you are looking for"
-        },
-        "maquinaria": {
-          "name": "Machinery",
-          "hint": "Choose the type of machinery you are looking for"
-        },
-        "recambios": {
-          "name": "Spare parts",
-          "hint": "Choose the type of part you are looking for"
-        }
-      }
+      "typeHint": "Choose the type you are looking for"
     },
     "conductores": {
       "title": "Jobs for <accent>Professional Drivers</accent><line>Transport and Logistics</line>",

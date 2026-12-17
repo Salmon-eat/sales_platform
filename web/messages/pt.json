@@ -433,7 +433,6 @@
     },
     "motorBlocks": {
       "registration": "Matrícula",
-      "type": "Tipo de veículo e carroçaria",
       "power": "Potência",
       "warranty": "Garantia e histórico",
       "documents": "Documentação",
@@ -484,6 +483,8 @@
     "placesLoading": "A carregar locais…",
     "placesNone": "Não há anúncios num local com esse nome. Experimente o código postal.",
     "placesMore": "Ver todos ({count})",
+    "rowAll": "Ver todos ({count})",
+    "rowLess": "Ver menos",
     "placesFailed": "Não foi possível carregar os locais. Tentar de novo",
     "viewList": "Lista",
     "viewGrid": "Grelha",
@@ -1227,20 +1228,7 @@
       "model": "Modelo",
       "modelHint": "Série 3, Golf, Corolla…",
       "dirHead": "Subcategorias de {name}",
-      "directions": {
-        "vehiculos": {
-          "name": "Veículos",
-          "hint": "Escolha o tipo de veículo que procura"
-        },
-        "maquinaria": {
-          "name": "Maquinaria",
-          "hint": "Escolha o tipo de maquinaria que procura"
-        },
-        "recambios": {
-          "name": "Peças",
-          "hint": "Escolha o tipo de peça que procura"
-        }
-      }
+      "typeHint": "Escolha o tipo que procura"
     },
     "conductores": {
       "title": "Emprego para <accent>Motoristas Profissionais</accent><line>Transporte e Logística</line>",

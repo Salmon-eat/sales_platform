@@ -1,4 +1,4 @@
-import type { BlockTitleKey, DirectionKey, FamilyKey, QuickKey } from "./message-keys";
+import type { BlockTitleKey, FamilyKey, QuickKey } from "./message-keys";
 
 /** The jobs section is the one that differs from the rest of the board: a salary instead of a price, job
  * cards with "apply", professions instead of categories, filters for housing, experience and contract.
@@ -89,13 +89,12 @@ export type SectionUi = {
   rail?: SectionRail;
 };
 
-/** A direction of a section's catalogue (Motor's Vehículos, Maquinaria, Recambios): its kinds by Spanish
- * slug; a direction of one kind lists that kind's values of `filter` instead (the kinds of part). Its
- * words are in messages banners.<page>.directions.<key>, its photo public/kinds/<dir>/directions/<key>.webp.
- * `blocks` are the filter blocks shown while the direction is chosen but none of its kinds alone. */
-export type Direction = { key: DirectionKey; icon: string; kinds: string[]; filter?: `a.${string}`; blocks?: string[] };
+/** A kind of a section with a big photo card (Motor's nine): its Spanish slug and the field whose values
+ * are the row of types under it once it is open. The card's photo is public/kinds/<dir>/<kind>.webp, a
+ * type's public/kinds/<dir>/<field without "a.">/<value>.webp; the names come from the taxonomy. */
+export type Direction = { kind: string; filter: `a.${string}` };
 
-/** The directions and the filter blocks of the section's page while none is chosen: only what every ad
+/** The kinds with big cards and the filter blocks of the section's page while none is chosen: only what every ad
  * of the section shares (the client's spec: no car fields for parts or machines). */
 export type Directions = { dir: string; list: Direction[]; blocks: string[] };
 
@@ -121,11 +120,8 @@ export type FilterBlock = {
   keys?: string[];
   open?: boolean;
   titleKey?: BlockTitleKey;
-  /** "photos": each value a card with its photo (`photos`), the words under it */
-  look?: "pills" | "select" | "photos";
+  look?: "pills" | "select";
   valueIcons?: Record<string, string>;
-  /** the values' photos: public/kinds/<dir>/<attribute>/<value>.webp (lib/filter-photos) */
-  photos?: { dir: string };
 };
 
 /** A field of the head form: a drop-down of a filter's values, words looked for in the title (a car's
@@ -522,25 +518,21 @@ export const SECTION_UI: Record<string, SectionUi> = {
   motor: {
     compare: true,
     keepsCategory: true,
-    // the owner's chosen mock-up (master spec 1.2, 2026-12-13): three big cards over the nine kinds; the
-    // section's page filters by what every ad shares, a direction adds what its kinds share
+    // the client's Motor structure (2026-12-18): nine photo cards, the chosen one's types in a row of
+    // photos under them; the section's page filters by what every ad shares, a kind by all its fields
     directions: {
       dir: "motor",
       blocks: ["place", "seller", "posted"],
       list: [
-        {
-          key: "vehiculos",
-          icon: "car",
-          kinds: ["coches", "motos", "furgonetas", "camiones", "remolques", "caravanas-y-autocaravanas"],
-          blocks: ["a.brand", "price", "place", "a.year", "a.km", "a.fuel", "a.gearbox", "a.power_cv", "seller", "a.condition", "a.dgt_label", "a.colour", "posted"],
-        },
-        {
-          key: "maquinaria",
-          icon: "tractor",
-          kinds: ["maquinaria-agricola", "maquinaria-industrial"],
-          blocks: ["a.brand", "price", "place", "a.year", "seller", "a.condition", "posted"],
-        },
-        { key: "recambios", icon: "cog", kinds: ["recambios"], filter: "a.part_kind" },
+        { kind: "coches", filter: "a.body" },
+        { kind: "motos", filter: "a.moto_type" },
+        { kind: "furgonetas", filter: "a.van_body" },
+        { kind: "camiones", filter: "a.truck_type" },
+        { kind: "remolques", filter: "a.trailer_type" },
+        { kind: "caravanas-y-autocaravanas", filter: "a.caravan_type" },
+        { kind: "maquinaria-agricola", filter: "a.agri_type" },
+        { kind: "maquinaria-industrial", filter: "a.machine_type" },
+        { kind: "recambios", filter: "a.part_kind" },
       ],
     },
     // the client's photos of the nine kinds (2026-12-11)
@@ -576,16 +568,6 @@ export const SECTION_UI: Record<string, SectionUi> = {
       { key: "place", icon: "map-pin", open: true },
       { key: "a.year", icon: "calendar", titleKey: "search.motorBlocks.registration", keys: ["a.first_registration"] },
       { key: "a.km", icon: "gauge" },
-      {
-        key: "a.body",
-        icon: "car-front",
-        open: true,
-        titleKey: "search.motorBlocks.type",
-        // the client's photos of every type (2026-12-11)
-        look: "photos",
-        photos: { dir: "motor" },
-        keys: ["a.van_body", "a.truck_type", "a.moto_type", "a.trailer_type", "a.caravan_type", "a.agri_type", "a.machine_type", "a.part_kind"],
-      },
       {
         key: "a.fuel",
         icon: "fuel",

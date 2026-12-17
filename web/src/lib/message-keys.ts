@@ -13,8 +13,6 @@ type KeysUnder<Field extends string> = {
 export type QuickKey = KeysUnder<"quick">;
 /** a promise on a page's banner (banners.<page>.ticks.<key>) */
 export type TickKey = KeysUnder<"ticks">;
-/** a direction of a page's catalogue (banners.<page>.directions.<key>) */
-export type DirectionKey = KeysUnder<"directions">;
 /** a family of kinds in the menus (menu.groups.<key>) */
 export type FamilyKey = keyof Messages["menu"]["groups"] & string;
 

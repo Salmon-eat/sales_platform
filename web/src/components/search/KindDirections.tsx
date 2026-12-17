@@ -3,7 +3,6 @@ import { CrawlLink as Link } from "@/components/CrawlLink";
 import { getTranslations } from "next-intl/server";
 
 import { iconByName } from "@/lib/category-icons";
-import { facetValueLabel } from "@/lib/facets";
 import { buildDirections } from "@/lib/kind-directions";
 import type { Linker, ListState } from "@/lib/list-url";
 import { LIST_PAGE_MARK } from "@/lib/navigation-pending";
@@ -25,25 +24,22 @@ type Props = {
 };
 
 /**
- * The big photo cards of a section's directions (Motor: vehicles, machinery, parts) and, under the open
- * one, its row of photo cards. What they hold is built by lib/kind-directions; this draws it.
+ * The big photo cards of a section's kinds (Motor's nine) and, under the open one, its row of types as
+ * photo cards. What they hold is built by lib/kind-directions; this draws it.
  */
 export async function KindDirections({ uiKey, ...input }: Props) {
   const [t, tPage] = await Promise.all([getTranslations("search"), getTranslations(`banners.${uiKey}` as "banners.motor")]);
-  const model = buildDirections({
-    ...input,
-    ui: sectionUi(uiKey),
-    labels: {
-      direction: (key) => tPage(`directions.${key}.name`),
-      facetValue: (group, value, label) => facetValueLabel(group, value, label, t),
-    },
-  });
+  const model = buildDirections({ ...input, ui: sectionUi(uiKey), allLabel: t("allKinds") });
   if (!model) return null;
   const open = model.open;
-  const OpenIcon = iconByName(model.cards.find((c) => c.on)?.icon ?? null);
+  const OpenIcon = iconByName(open?.icon ?? null);
 
   const row = open && (
-    <ScrollRow className="kind-tiles kind-tiles--photos" label={open.label}>
+    <ScrollRow
+      className="kind-tiles kind-tiles--photos"
+      label={open.label}
+      unfold={{ more: t("rowAll", { count: open.tiles.length - 1 }), less: t("rowLess") }}
+    >
       {open.tiles.map((tile) => (
         <KindShown key={tile.key} kindKey={tile.key}>
           <KindTile tile={tile} countLabel={(count) => t("foundAds", { count })} />
@@ -55,7 +51,7 @@ export async function KindDirections({ uiKey, ...input }: Props) {
   return (
     // a card changes the list below it: the list dims while it comes
     <div className="container kind-directions" {...LIST_PAGE_MARK}>
-      {/* three cards in a row on a computer; on a phone they scroll sideways, with an arrow to say so */}
+      {/* one row of cards that scrolls sideways, with an arrow to say so */}
       <ScrollRow className="kind-directions__cards" label={tPage("kind")}>
         {model.cards.map((card) => {
           const Icon = iconByName(card.icon);
@@ -86,7 +82,7 @@ export async function KindDirections({ uiKey, ...input }: Props) {
           <header className="direction-panel__head">
             <OpenIcon size={24} strokeWidth={1.8} aria-hidden />
             <h2>{tPage("dirHead", { name: open.label })}</h2>
-            <p>{tPage(`directions.${open.key}.hint`)}</p>
+            <p>{tPage("typeHint")}</p>
           </header>
           {/* even a short row: its words reach the kinds inside (a make finds "Cars") (owner, 2026-12-15) */}
           <KindSearch index={open.searchIndex}>{row}</KindSearch>

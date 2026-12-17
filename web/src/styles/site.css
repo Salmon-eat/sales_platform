@@ -3044,6 +3044,26 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
   cursor: pointer;
   transform: translateY(-50%);
 }
+/* "see all": the row laid out in lines, every item at once */
+.scroll-row--unfolded {
+  flex-wrap: wrap;
+  overflow-x: visible;
+}
+.scroll-row__unfold {
+  display: block;
+  margin: 10px auto 0;
+  padding: 7px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+.scroll-row__unfold:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
 .scroll-row__arrow:hover {
   border-color: var(--accent);
   color: var(--accent);
@@ -3221,25 +3241,31 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
   color: inherit;
   opacity: 0.85;
 }
-/* a section's directions (Motor, the owner's mock-up of 2026-12-13): three big photo cards side by side;
-   the open one framed in orange with a check mark, its kinds in a framed panel under the cards */
+/* a section's kinds as big photo cards (Motor's nine, the client's structure of 2026-12-18) in one row
+   that scrolls sideways; the open one framed in orange with a check mark, its types in a panel under it */
 .kind-directions {
   margin-top: 18px;
   margin-bottom: 18px;
 }
 .kind-directions__cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.kind-directions__cards::-webkit-scrollbar {
+  display: none;
 }
 .direction-card {
   position: relative;
   isolation: isolate;
   display: flex;
   align-items: flex-end;
-  aspect-ratio: 16 / 5;
-  min-height: 96px;
-  padding: 16px 20px;
+  flex: 0 0 200px;
+  aspect-ratio: 4 / 3;
+  padding: 12px 14px;
+  scroll-snap-align: start;
   overflow: hidden;
   border: 3px solid transparent;
   border-radius: 14px;
@@ -3253,7 +3279,7 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(to right, rgba(10, 14, 22, 0.78), rgba(10, 14, 22, 0.2) 60%, transparent);
+  background: linear-gradient(to top, rgba(10, 14, 22, 0.8), rgba(10, 14, 22, 0.15) 55%, transparent);
 }
 .direction-card__photo {
   position: absolute;
@@ -3272,9 +3298,10 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
   z-index: 2;
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 24px;
+  gap: 8px;
+  font-size: 17px;
   font-weight: 800;
+  line-height: 1.2;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 .direction-card--on {
@@ -3327,21 +3354,14 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
   margin-top: 0;
 }
 @media (max-width: 640px) {
-  /* on a phone the three cards scroll sideways, as the kinds do */
   .kind-directions__cards {
-    display: flex;
     gap: 10px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
   }
   .direction-card {
-    flex: 0 0 72%;
-    aspect-ratio: 16 / 7;
-    scroll-snap-align: start;
+    flex-basis: 42%;
   }
   .direction-card__name {
-    font-size: 20px;
+    font-size: 15px;
   }
   .direction-panel {
     padding: 12px;
@@ -6645,73 +6665,6 @@ button.contact-channel {
   font-size: 14px;
 }
 
-/* a filter of photo cards (Motor's vehicle types): two to a row in the panel, the words under the photo;
-   a value without a photo keeps its words alone */
-.facet-group--photos ul {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-.facet--photos {
-  display: flex;
-  flex-wrap: wrap;
-  align-content: start;
-  align-items: baseline;
-  gap: 2px 6px;
-  height: 100%;
-  padding: 3px 3px 5px;
-  border: 1px solid var(--line-strong);
-  border-radius: 10px;
-  font-size: 12px;
-  line-height: 1.25;
-}
-.facet--photos .facet-photo {
-  width: 100%;
-  height: auto;
-  margin-bottom: 2px;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-  border-radius: 7px;
-}
-/* the words take the card's width; the count follows them, or the next line when they fill it, and a
-   word is cut only when it is wider than the card ("Portacontenedores") */
-.facet--photos .facet-label {
-  max-width: 100%;
-  padding-left: 1px;
-  overflow-wrap: break-word;
-}
-.facet--photos .facet-count {
-  margin-left: auto;
-  font-size: 11px;
-}
-/* on hover the card grows over its neighbour to show the photo larger; it grows inwards (left card
-   to the right, right card to the left) so the scrolling filter column does not clip it */
-@media (hover: hover) and (pointer: fine) {
-  .facet-group--photos li {
-    position: relative;
-  }
-  .facet--photos {
-    transform-origin: top left;
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
-  }
-  .facet-group--photos li:nth-child(even) .facet--photos {
-    transform-origin: top right;
-  }
-  .facet-group--photos li:hover {
-    z-index: 2;
-  }
-  .facet-group--photos li:hover .facet--photos:has(.facet-photo) {
-    transform: scale(1.7);
-    background: var(--surface);
-    box-shadow: 0 8px 24px rgb(0 0 0 / 0.22);
-    transition-delay: 0.15s;
-  }
-}
-.facet--photos.facet--active {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent);
-  background: var(--peach-bg);
-}
 /* the head search's "from – to" price: two boxes in the card a drop-down opens */
 .range-menu {
   display: flex;
