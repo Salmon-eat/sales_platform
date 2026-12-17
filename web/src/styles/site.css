@@ -145,6 +145,14 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
     background: var(--navy);
   }
 }
+/* pressed: the navy button stays and its text turns orange (on the PRO page the button is orange
+   already, so its text stays white there) */
+.section-tabs .tab--pro:not([aria-current]):active,
+.section-tabs .tab--pro:not([aria-current])[data-pressed],
+.side-menu__pro:active,
+.side-menu__pro[data-pressed] {
+  color: var(--accent);
+}
 .tab-short {
   display: none;
 }
