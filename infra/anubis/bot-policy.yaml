@@ -3,8 +3,8 @@
 # Why: on 2026-12-12 a scraper using thousands of home-internet addresses and ordinary browser names walked
 # every filter combination and took the site down. Per-address limits cannot see it, so a browser proves
 # it runs JavaScript once (a tiny proof of work, a second at most), gets a cookie and browses as usual.
-# Since CloudFront's firewall sits in front (2026-12-15) that check is kept for suspicious clients and
-# for overload only (see the rules at the end of "bots").
+# Since CloudFront's firewall sits in front (2026-12-15) that check is kept for suspicious clients
+# only (see the rules at the end of "bots").
 #
 # Based on the release's default policy (data/botPolicies.yaml of v1.29.0), with these changes:
 #   - no country/network weights: they need Techaro's paid lookup service;
@@ -35,8 +35,9 @@ bots:
     action: ALLOW
   # Nobody else sees a check page: ordinary browsers are let through as they are, and the edge
   # firewall (CloudFront + AWS WAF) handles per-address floods and the known scraper. A check page
-  # appears only for clients that do not look like a browser, or for everyone while the server is
-  # overloaded (the 2026-12-12 flood pushed it far past its 2 CPUs). Weights add up.
+  # appears only for clients that do not look like a browser. Weights add up.
+  # (A "server busy" rule that checked everyone at load >= 4 was dropped on 2026-12-17: on this VPS
+  # the neighbours' CPU steal and swapping reach that load with two visitors, so people got the page.)
   - name: no-browser-name
     action: WEIGH
     expression: '!userAgent.startsWith("Mozilla/")'
@@ -52,11 +53,6 @@ bots:
   - name: after-scraper-rule
     action: WEIGH
     expression: '"go" in query && query["go"] == "1"'
-    weight:
-      adjust: 10
-  - name: server-busy
-    action: WEIGH
-    expression: load_1m >= 4.0
     weight:
       adjust: 10
 

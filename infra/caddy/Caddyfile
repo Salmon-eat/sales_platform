@@ -162,7 +162,7 @@
 	}
 
 	# Pages: Anubis first (infra/anubis/bot-policy.yaml: it checks only clients that do not look like a
-	# browser, or everyone while the server is overloaded; search engines are let through by their
+	# browser; search engines are let through by their
 	# published addresses), then the capped listener below.
 	# BROWSER_CHECK=0 skips Anubis, but only together with ORIGIN_ONLY=1: then nothing reaches the
 	# server except through CloudFront's firewall. Setting it back to 1 restores it without a rebuild.
