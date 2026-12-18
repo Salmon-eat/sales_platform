@@ -16,6 +16,7 @@ import type {
   SitemapPage,
   Taxonomy,
 } from "./types";
+import { isClosedConnection } from "./closed-connection";
 import type { Tariffs } from "./tariffs";
 
 const API_URL = process.env.API_INTERNAL_URL ?? "http://localhost:8000";
@@ -59,12 +60,22 @@ export async function apiFetch<T>(
   if (lang) headers["Accept-Language"] = lang;
   if (clientIp) headers["X-Forwarded-For"] = clientIp;
 
-  const res = await fetch(`${API_URL}/v1${path}`, {
-    method,
-    headers,
-    body: body === undefined ? undefined : JSON.stringify(body),
-    ...(revalidate === false || token ? { cache: "no-store" } : { next: { revalidate, tags } }),
-  });
+  const send = () =>
+    fetch(`${API_URL}/v1${path}`, {
+      method,
+      headers,
+      body: body === undefined ? undefined : JSON.stringify(body),
+      ...(revalidate === false || token ? { cache: "no-store" } : { next: { revalidate, tags } }),
+    });
+  let res: Response;
+  try {
+    res = await send();
+  } catch (error) {
+    // a reading request whose kept-alive connection the API had just closed is safe to send once more;
+    // without it the header lost its section tabs now and then (the page fell back to no sections)
+    if (method !== "GET" || !isClosedConnection(error)) throw error;
+    res = await send();
+  }
 
   if (!res.ok) {
     const body = await res.json().catch(() => null);
