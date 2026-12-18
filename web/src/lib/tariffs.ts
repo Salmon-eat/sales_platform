@@ -34,7 +34,7 @@ export type Promotion = {
   target: "listing" | "company";
 };
 
-/** A service of the ANDEHUD team: a fixed price, a range, "from" a price, or on request. */
+/** A service of the Citobazar team: a fixed price, a range, "from" a price, or on request. */
 export type ServiceItem = {
   key: string;
   name: string;

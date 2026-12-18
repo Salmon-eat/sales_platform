@@ -85,7 +85,7 @@ export type SectionUi = {
   /** tags a card leaves out: the title and the price already say them ("for rent" -> "/month") */
   cardHides?: string[];
   /** the column on the right of the list (the client's spec, 2026-12-18): Citobazar PRO for the trade's
-   * businesses (words in messages rail.<page>), then the ANDEHUD specialists of the page's direction */
+   * businesses (words in messages rail.<page>), then the Citobazar specialists of the page's direction */
   rail?: boolean;
 };
 

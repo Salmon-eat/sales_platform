@@ -1,4 +1,4 @@
-"""The directions of requests to the ANDEHUD team and what each one's form asks (the client's spec of
+"""The directions of requests to the Citobazar team and what each one's form asks (the client's spec of
 2026-12-18): one place for the API, which checks a request, and for the site, which draws the form from
 GET /v1/request-directions. Words are the site's (messages specialists.*), keyed by these codes.
 

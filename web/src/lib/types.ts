@@ -834,7 +834,7 @@ export type AdminApplication = {
 
 export type StaffMember = { id: number; name: string | null; email: string | null };
 
-/** A direction of requests to the ANDEHUD team (the client's spec, 2026-12-18): API app/core/request_directions. */
+/** A direction of requests to the Citobazar team (the client's spec, 2026-12-18): API app/core/request_directions. */
 export type DirectionKey = "drivers" | "staff" | "realty" | "motor" | "legal" | "services";
 
 /** The steps of a request to the team, in the order the team usually takes them. */

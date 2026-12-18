@@ -77,7 +77,7 @@ export const STATIC_PAGES: Entry<StaticKey>[] = [
   { key: "contact", slug: { es: "contacto", en: "contact", pt: "contacto", fr: "contact", de: "kontakt", uk: "kontakty", ru: "kontakty" }, indexable: true },
   // "didn't find a job?": a request for the manager to find work (or help with anything else)
   { key: "request", slug: { es: "te-buscamos-trabajo", en: "find-me-a-job", pt: "procuramos-trabalho", fr: "on-vous-trouve-un-emploi", de: "wir-finden-ihren-job", uk: "pidberemo-robotu", ru: "podberem-rabotu" }, indexable: true },
-  // a direction's form of the ANDEHUD specialists (?d=motor): a request, not a page for search engines
+  // a direction's form of the Citobazar specialists (?d=motor): a request, not a page for search engines
   { key: "specialists", slug: { es: "solicitar-especialista", en: "request-a-specialist", pt: "pedir-especialista", fr: "demander-un-specialiste", de: "fachleute-anfragen", uk: "zaiavka-spetsialistu", ru: "zayavka-specialistu" }, indexable: false },
   // where the newsletter letters' links lead (confirm, leave); the API builds them (services/notify.py)
   { key: "newsletter", slug: { es: "boletin", en: "newsletter", pt: "newsletter", fr: "newsletter", de: "newsletter", uk: "rozsylka", ru: "rassylka" }, indexable: false },

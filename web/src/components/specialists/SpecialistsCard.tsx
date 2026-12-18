@@ -14,7 +14,7 @@ type Props = {
 };
 
 /**
- * The block of the ANDEHUD specialists of a direction (the client's spec, 2026-12-18): what the team does,
+ * The block of the Citobazar specialists of a direction (the client's spec, 2026-12-18): what the team does,
  * a button to its form, and the extra buttons a direction offers (real estate: a viewing, a valuation).
  */
 export async function SpecialistsCard({ direction, locale, compact = false }: Props) {

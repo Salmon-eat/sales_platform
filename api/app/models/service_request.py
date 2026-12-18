@@ -32,7 +32,7 @@ def _in(values: tuple[str, ...]) -> str:
 
 
 class ServiceRequest(TimestampMixin, Base):
-    """A request to the ANDEHUD team from a section's block or the PRO page: staff for a company, drivers,
+    """A request to the Citobazar team from a section's block or the PRO page: staff for a company, drivers,
     help with a home, a vehicle search, a consultation, a service. One queue, split by direction."""
 
     __tablename__ = "service_requests"

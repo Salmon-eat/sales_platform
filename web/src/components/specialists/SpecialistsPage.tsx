@@ -14,7 +14,7 @@ import { RequestForm } from "./RequestForm";
 type Props = { locale: Locale; direction?: string; need?: string };
 
 /**
- * A direction's form of the ANDEHUD specialists (?d=motor), opened from the block of a section: what the
+ * A direction's form of the Citobazar specialists (?d=motor), opened from the block of a section: what the
  * team does, the form, and the way back to the ads always at hand (the client's spec, §13). The staff
  * direction keeps the companies' own form.
  */

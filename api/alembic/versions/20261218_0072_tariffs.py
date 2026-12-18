@@ -1,7 +1,7 @@
 """Tariffs: plans, paid extras, the free start period, promo codes, commissions, subscriptions
 
 The client's monetization proposal of 2026-12-18 (spec §7, §12, §13): Citobazar's own plans for
-publishing ads, the Citobazar PRO plans of the ANDEHUD team, the team's separate services with price
+publishing ads, the Citobazar PRO plans, the team's separate services with price
 ranges, and paid promotions. Prices move from code into tables so the admin changes them without a
 programmer; orders and subscriptions keep the price they were made at.
 
@@ -202,7 +202,7 @@ PLANS = [
             ),
         ],
     ),
-    # Citobazar PRO: the ANDEHUD team's business services
+    # Citobazar PRO: the Citobazar team's business services
     dict(
         key="pro_start",
         line="pro",

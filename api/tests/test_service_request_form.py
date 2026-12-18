@@ -165,7 +165,7 @@ async def test_deleting_the_account_of_who_made_a_change_keeps_the_history(api, 
     assert (event.actor_id, event.old_value, event.new_value) == (None, "new", "done")
 
 
-# ---------- a direction's form (the blocks of ANDEHUD specialists) ----------
+# ---------- a direction's form (the blocks of Citobazar specialists) ----------
 
 
 def direction_request(direction: str, answers: dict, **fields) -> dict:

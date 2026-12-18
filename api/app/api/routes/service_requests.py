@@ -1,4 +1,4 @@
-"""Public requests to the ANDEHUD team: a company's request for staff (the PRO page), a direction's form
+"""Public requests to the Citobazar team: a company's request for staff (the PRO page), a direction's form
 (the blocks of specialists in the sections), and which directions take requests now."""
 
 from datetime import UTC, datetime

@@ -1,6 +1,6 @@
-"""Employers' requests become the one queue of requests to the ANDEHUD team
+"""Employers' requests become the one queue of requests to the Citobazar team
 
-The client's spec of 2026-12-18 (blocks of ANDEHUD specialists in six sections): one queue of requests
+The client's spec of 2026-12-18 (blocks of Citobazar specialists in six sections): one queue of requests
 split by direction instead of six systems. The owner chose to move the employers' requests into it, so
 nothing is lost and the team works in one place.
 

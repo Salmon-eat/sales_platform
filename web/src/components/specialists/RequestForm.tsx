@@ -32,7 +32,7 @@ type Props = {
 };
 
 /**
- * A direction's request to the ANDEHUD team (the client's spec, 2026-12-18): who and how to reach them,
+ * A direction's request to the Citobazar team (the client's spec, 2026-12-18): who and how to reach them,
  * the direction's own fields as the API describes them, a comment and the consent. The answer is the
  * request's number.
  */

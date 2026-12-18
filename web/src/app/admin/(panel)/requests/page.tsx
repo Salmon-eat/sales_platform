@@ -58,7 +58,7 @@ function apiQuery(f: Filters, directions: readonly string[], page: string): URLS
   return query;
 }
 
-/** Requests to the ANDEHUD team: one queue of every direction, with statuses, who handles each one and
+/** Requests to the Citobazar team: one queue of every direction, with statuses, who handles each one and
  * when, the filters of the client's spec (§10), and the directions the site takes requests for. */
 export default async function RequestsPage({ searchParams }: Props) {
   const { page = "1", ...filters } = await searchParams;

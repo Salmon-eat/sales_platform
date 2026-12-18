@@ -21,7 +21,7 @@ type Props = {
 
 /**
  * The column on the right of a page's list (SECTION_UI.rail, the client's spec of 2026-12-18): Citobazar
- * PRO for the businesses of the trade, then the ANDEHUD specialists of the page's direction while it takes
+ * PRO for the businesses of the trade, then the Citobazar specialists of the page's direction while it takes
  * requests.
  */
 export async function SectionRail({ page, sectionKey, locale }: Props) {

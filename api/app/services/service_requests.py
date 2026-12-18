@@ -1,4 +1,4 @@
-"""Requests to the ANDEHUD team as the team's work: taking one in, the queue, one request, changing it,
+"""Requests to the Citobazar team as the team's work: taking one in, the queue, one request, changing it,
 the directions that take requests, and telling the team by email that a new one came in.
 
 The letter goes from the worker, not from the visitor's request: a slow or failing mail server must not

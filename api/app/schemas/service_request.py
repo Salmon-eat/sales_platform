@@ -1,4 +1,4 @@
-"""Requests to the ANDEHUD team: what a visitor sends from a direction's form, what the team sees and
+"""Requests to the Citobazar team: what a visitor sends from a direction's form, what the team sees and
 changes in the admin, and which directions take requests."""
 
 from datetime import date, datetime

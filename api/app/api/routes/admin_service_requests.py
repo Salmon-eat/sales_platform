@@ -1,4 +1,4 @@
-"""Requests to the ANDEHUD team in the admin: the queue, one request, the team's changes to it, and which
+"""Requests to the Citobazar team in the admin: the queue, one request, the team's changes to it, and which
 directions take requests."""
 
 from datetime import date
