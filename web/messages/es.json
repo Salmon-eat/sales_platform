@@ -1023,19 +1023,14 @@
     "licence_adr": "ADR",
     "licence_forklift": "Carretillero",
     "licence_crane": "Grúa",
-    "lang_es": "Español",
-    "lang_en": "Inglés",
-    "lang_pt": "Portugués",
-    "lang_fr": "Francés",
-    "lang_de": "Alemán",
-    "lang_uk": "Ucraniano",
-    "lang_ru": "Ruso",
     "level_a1": "unas palabras",
     "level_a2": "básico",
     "level_b1": "conversación",
     "level_b2": "bueno",
     "level_c1": "fluido",
-    "level_native": "nativo"
+    "level_native": "nativo",
+    "addLanguage": "Añadir idioma",
+    "removeLanguage": "Quitar {name}"
   },
   "candidates": {
     "title": "Respuestas a mis ofertas",

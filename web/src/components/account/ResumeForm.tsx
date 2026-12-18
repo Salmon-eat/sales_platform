@@ -1,22 +1,27 @@
 "use client";
 
-import { FileText, Trash2 } from "lucide-react";
+import { FileText, Trash2, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, useRef, useState } from "react";
 
 import { deleteResume, deleteResumeFile, saveResume } from "@/app/[locale]/resume-actions";
-import { asLocale, LOCALES } from "@/i18n/routing";
+import { asLocale } from "@/i18n/routing";
+import { inListOrder, languageName, type SpokenLanguage } from "@/lib/spoken-languages";
 import type { LanguageLevel, Licence, LocationRef, Resume } from "@/lib/types";
 
 const LICENCES: Licence[] = ["b", "c", "ce", "d", "code95", "adr", "forklift", "crane"];
 const LEVELS: LanguageLevel[] = ["a1", "a2", "b1", "b2", "c1", "native"];
-const LANGS = LOCALES;
 const SCHEDULES = ["full", "part", "shifts", "weekends"] as const;
 
-type Props = { initial: Resume | null; cities: (LocationRef & { id: number })[] };
+type Props = {
+  initial: Resume | null;
+  cities: (LocationRef & { id: number })[];
+  /** the languages people speak, from the taxonomy (lib/spoken-languages) */
+  spoken: SpokenLanguage[];
+};
 
 /** The CV people keep in their account: filled in once, sent with one press afterwards. */
-export function ResumeForm({ initial, cities }: Props) {
+export function ResumeForm({ initial, cities, spoken }: Props) {
   const t = useTranslations("resume");
   const ts = useTranslations("search");
   const locale = asLocale(useLocale());
@@ -191,30 +196,60 @@ export function ResumeForm({ initial, cities }: Props) {
         <div className="field">
           <span>{t("languages")}</span>
           <div className="resume__langs">
-            {LANGS.map((code) => (
-              <label key={code} className="resume__lang">
-                <span>{t(`lang_${code}` as "lang_es")}</span>
-                <select
-                  value={languages[code] ?? ""}
-                  onChange={(event) =>
-                    setLanguages((current) => {
-                      const next = { ...current };
-                      if (event.target.value) next[code] = event.target.value as LanguageLevel;
-                      else delete next[code];
-                      return next;
-                    })
-                  }
-                >
-                  <option value="">—</option>
-                  {LEVELS.map((level) => (
-                    <option key={level} value={level}>
-                      {t(`level_${level}` as "level_a1")}
-                    </option>
-                  ))}
-                </select>
-              </label>
+            {inListOrder(spoken, languages).map(([code, level]) => (
+              <div key={code} className="resume__lang">
+                <span>{languageName(spoken, code)}</span>
+                <div className="resume__lang-row">
+                  <select
+                    aria-label={languageName(spoken, code)}
+                    value={level}
+                    onChange={(event) =>
+                      setLanguages((current) => ({ ...current, [code]: event.target.value as LanguageLevel }))
+                    }
+                  >
+                    {LEVELS.map((item) => (
+                      <option key={item} value={item}>
+                        {t(`level_${item}` as "level_a1")}
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    className="icon-button resume__lang-remove"
+                    aria-label={t("removeLanguage", { name: languageName(spoken, code) })}
+                    onClick={() =>
+                      setLanguages((current) => {
+                        const next = { ...current };
+                        delete next[code];
+                        return next;
+                      })
+                    }
+                  >
+                    <X size={16} aria-hidden />
+                  </button>
+                </div>
+              </div>
             ))}
           </div>
+          {/* twenty languages do not fit as rows: the chosen ones are listed, the rest wait in one menu */}
+          <select
+            className="resume__lang-add"
+            value=""
+            aria-label={t("addLanguage")}
+            onChange={(event) => {
+              const code = event.target.value;
+              if (code) setLanguages((current) => ({ ...current, [code]: "b1" }));
+            }}
+          >
+            <option value="">+ {t("addLanguage")}</option>
+            {spoken
+              .filter((l) => !(l.value in languages))
+              .map((l) => (
+                <option key={l.value} value={l.value}>
+                  {l.name}
+                </option>
+              ))}
+          </select>
         </div>
 
         <div className="field">

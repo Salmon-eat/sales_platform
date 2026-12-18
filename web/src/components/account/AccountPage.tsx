@@ -41,6 +41,7 @@ import {
   GUEST_SECTIONS,
 } from "@/lib/account-sections";
 import { getPopularLocations, getTaxonomy, orFallback } from "@/lib/api";
+import { spokenLanguages } from "@/lib/spoken-languages";
 import { localizedPath } from "@/lib/routes";
 import type { Account } from "@/lib/types";
 
@@ -102,7 +103,7 @@ async function SectionBody({ section, account, locale, base }: {
         <>
           <ProfileForm account={account} />
           <div id="resume">
-            <ResumeForm initial={resume} cities={towns} />
+            <ResumeForm initial={resume} cities={towns} spoken={spokenLanguages(taxonomy)} />
           </div>
           <div id="business">
             <CompanyForm initial={firm} directionOptions={directionOptions} taxonomy={taxonomy} cities={towns} />
@@ -111,11 +112,14 @@ async function SectionBody({ section, account, locale, base }: {
       );
     }
     case "ads": {
-      const candidates = await myCandidates(locale);
+      const [candidates, taxonomy] = await Promise.all([
+        myCandidates(locale),
+        orFallback(getTaxonomy(locale), { sections: [] }),
+      ]);
       return (
         <>
           <MyAds locale={locale} />
-          <Candidates initial={candidates} />
+          <Candidates initial={candidates} spoken={spokenLanguages(taxonomy)} />
           <Orders locale={locale} />
         </>
       );

@@ -1023,19 +1023,14 @@
     "licence_adr": "ADR",
     "licence_forklift": "Навантажувач",
     "licence_crane": "Кран",
-    "lang_es": "Іспанська",
-    "lang_en": "Англійська",
-    "lang_pt": "Португальська",
-    "lang_fr": "Французька",
-    "lang_de": "Німецька",
-    "lang_uk": "Українська",
-    "lang_ru": "Російська",
     "level_a1": "кілька слів",
     "level_a2": "базова",
     "level_b1": "розмовна",
     "level_b2": "впевнена",
     "level_c1": "вільна",
-    "level_native": "рідна"
+    "level_native": "рідна",
+    "addLanguage": "Додати мову",
+    "removeLanguage": "Прибрати: {name}"
   },
   "candidates": {
     "title": "Відгуки на мої вакансії",

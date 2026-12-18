@@ -1023,19 +1023,14 @@
     "licence_adr": "ADR",
     "licence_forklift": "Operador de empilhador",
     "licence_crane": "Grua",
-    "lang_es": "Espanhol",
-    "lang_en": "Inglês",
-    "lang_pt": "Português",
-    "lang_fr": "Francês",
-    "lang_de": "Alemão",
-    "lang_uk": "Ucraniano",
-    "lang_ru": "Russo",
     "level_a1": "algumas palavras",
     "level_a2": "básico",
     "level_b1": "conversação",
     "level_b2": "bom",
     "level_c1": "fluente",
-    "level_native": "nativo"
+    "level_native": "nativo",
+    "addLanguage": "Adicionar idioma",
+    "removeLanguage": "Remover {name}"
   },
   "candidates": {
     "title": "Respostas às minhas ofertas",

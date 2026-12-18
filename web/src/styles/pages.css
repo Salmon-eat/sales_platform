@@ -1355,7 +1355,21 @@
   gap: 4px;
   font-size: 13.5px;
 }
-.resume__lang select {
+.resume__lang-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.resume__lang-row select {
+  flex: 1;
+  min-width: 0;
+}
+.resume__lang-add {
+  justify-self: start;
+  margin-top: 8px;
+}
+.resume__lang select,
+.resume__lang-add {
   min-height: 40px;
   padding: 6px 10px;
   border: 1px solid var(--line-strong);

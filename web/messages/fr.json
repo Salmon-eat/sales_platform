@@ -1023,19 +1023,14 @@
     "licence_adr": "ADR",
     "licence_forklift": "Cariste",
     "licence_crane": "Grue",
-    "lang_es": "Espagnol",
-    "lang_en": "Anglais",
-    "lang_pt": "Portugais",
-    "lang_fr": "Français",
-    "lang_de": "Allemand",
-    "lang_uk": "Ukrainien",
-    "lang_ru": "Russe",
     "level_a1": "quelques mots",
     "level_a2": "notions",
     "level_b1": "conversation",
     "level_b2": "bon",
     "level_c1": "courant",
-    "level_native": "langue maternelle"
+    "level_native": "langue maternelle",
+    "addLanguage": "Ajouter une langue",
+    "removeLanguage": "Retirer {name}"
   },
   "candidates": {
     "title": "Candidatures à mes offres",

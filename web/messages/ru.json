@@ -1023,19 +1023,14 @@
     "licence_adr": "ADR",
     "licence_forklift": "Погрузчик",
     "licence_crane": "Кран",
-    "lang_es": "Испанский",
-    "lang_en": "Английский",
-    "lang_pt": "Португальский",
-    "lang_fr": "Французский",
-    "lang_de": "Немецкий",
-    "lang_uk": "Украинский",
-    "lang_ru": "Русский",
     "level_a1": "несколько слов",
     "level_a2": "базовый",
     "level_b1": "разговорный",
     "level_b2": "уверенный",
     "level_c1": "свободный",
-    "level_native": "родной"
+    "level_native": "родной",
+    "addLanguage": "Добавить язык",
+    "removeLanguage": "Убрать: {name}"
   },
   "candidates": {
     "title": "Отклики на мои вакансии",

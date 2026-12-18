@@ -1023,19 +1023,14 @@
     "licence_adr": "ADR",
     "licence_forklift": "Staplerschein",
     "licence_crane": "Kran",
-    "lang_es": "Spanisch",
-    "lang_en": "Englisch",
-    "lang_pt": "Portugiesisch",
-    "lang_fr": "Französisch",
-    "lang_de": "Deutsch",
-    "lang_uk": "Ukrainisch",
-    "lang_ru": "Russisch",
     "level_a1": "ein paar Wörter",
     "level_a2": "Grundkenntnisse",
     "level_b1": "Unterhaltung",
     "level_b2": "gut",
     "level_c1": "fließend",
-    "level_native": "Muttersprache"
+    "level_native": "Muttersprache",
+    "addLanguage": "Sprache hinzufügen",
+    "removeLanguage": "{name} entfernen"
   },
   "candidates": {
     "title": "Bewerbungen auf meine Stellen",

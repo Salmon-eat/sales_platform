@@ -6,12 +6,13 @@ import { type FormEvent, useState } from "react";
 
 import { addCandidateNote, setCandidateStatus } from "@/app/[locale]/employer-actions";
 import { asLocale } from "@/i18n/routing";
+import { inListOrder, languageName, type SpokenLanguage } from "@/lib/spoken-languages";
 import type { ApplicationStatus, Candidate } from "@/lib/types";
 
 const STATUSES: ApplicationStatus[] = ["new", "in_progress", "done", "rejected"];
 
 /** "Answers to my vacancies": who wrote, what they can do, and where each one stands. */
-export function Candidates({ initial }: { initial: Candidate[] }) {
+export function Candidates({ initial, spoken }: { initial: Candidate[]; spoken: SpokenLanguage[] }) {
   const t = useTranslations("candidates");
   const tr = useTranslations("resume");
   const locale = asLocale(useLocale());
@@ -105,9 +106,9 @@ export function Candidates({ initial }: { initial: Candidate[] }) {
                   {tr(`licence_${licence}` as "licence_b")}
                 </span>
               ))}
-              {Object.entries(person.languages).map(([code, level]) => (
+              {inListOrder(spoken, person.languages).map(([code, level]) => (
                 <span key={code} className="chip">
-                  {tr(`lang_${code}` as "lang_es")}: {tr(`level_${level}` as "level_a1")}
+                  {languageName(spoken, code)}: {tr(`level_${level}` as "level_a1")}
                 </span>
               ))}
             </p>

@@ -38,7 +38,8 @@ export type Localized = Record<Lang, string>;
 
 // ---------- public taxonomy / locations (one language) ----------
 
-export type AttributeOption = { value: string; label: string };
+/** `name`: the bare name where it differs in use from the label (a language: "Іспанська" / "Іспанською"). */
+export type AttributeOption = { value: string; label: string; name?: string };
 
 /** A field of a category or a tag of a whole section, already in the page language. */
 export type AttributeDef = {
@@ -515,7 +516,8 @@ export type Resume = {
   city_name: string | null;
   relocate: boolean;
   experience_years: number | null;
-  languages: Partial<Record<Lang, LanguageLevel>>;
+  /** spoken languages (lib/spoken-languages), not only the site ones */
+  languages: Partial<Record<string, LanguageLevel>>;
   licences: Licence[];
   has_car: boolean;
   work_permit: boolean;
