@@ -1374,3 +1374,46 @@ a.admin-nav-item:hover {
   border-radius: 8px;
   object-fit: cover;
 }
+/* the letters page: one letter at a desktop and a phone width side by side */
+.letter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px 0 16px;
+}
+.letter-bar p {
+  margin: 0;
+}
+.letter-previews {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+.letter-previews figure {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.letter-frame {
+  width: min(680px, 100%);
+  height: 860px;
+  border: 1px solid var(--line, #e4dfd4);
+  border-radius: 12px;
+  background: #f6f2ea;
+}
+.letter-previews figure:first-child {
+  flex: 1 1 520px;
+  max-width: 680px;
+}
+.letter-frame--phone {
+  width: 375px;
+}
+.letter-text {
+  white-space: pre-wrap;
+  font-size: 14px;
+  margin: 12px 0 0;
+}

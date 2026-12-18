@@ -10,6 +10,7 @@ import type common from "./uk/common.json";
 import type dashboard from "./uk/dashboard.json";
 import type requests from "./uk/requests.json";
 import type errors from "./uk/errors.json";
+import type letters from "./uk/letters.json";
 import type links from "./uk/links.json";
 import type listings from "./uk/listings.json";
 import type login from "./uk/login.json";
@@ -49,6 +50,7 @@ export const ADMIN_NAMESPACES = [
   "stopWords",
   "otherProfessions",
   "content",
+  "letters",
   "people",
   "companies",
   "tariffs",
@@ -75,6 +77,7 @@ export type AdminMessages = {
   stopWords: typeof stopWords;
   otherProfessions: typeof otherProfessions;
   content: typeof contentMessages;
+  letters: typeof letters;
   companies: typeof companiesMessages;
   people: typeof people;
   tariffs: typeof tariffs;

@@ -1,0 +1,17 @@
+{
+  "title": "Correos",
+  "subtitle": "Cómo se ven los correos que el sitio envía a las personas y al equipo. Los ejemplos usan datos inventados, salvo el correo de anuncios nuevos: muestra anuncios reales recientes.",
+  "kind_code": "Código de acceso",
+  "kind_messages": "Mensajes nuevos",
+  "kind_expiring": "Anuncios que terminan",
+  "kind_new_ads": "Anuncios nuevos de una búsqueda",
+  "kind_request": "Nueva solicitud (equipo)",
+  "kind_newsletter": "Confirmación del boletín",
+  "subject": "Asunto",
+  "desktop": "Ordenador",
+  "phone": "Móvil",
+  "text": "Versión de texto",
+  "sendTest": "Enviarme un correo de prueba",
+  "sent": "Se ha enviado un correo de prueba a tu dirección.",
+  "failed": "No se pudo enviar. Revisa la configuración del correo."
+}
