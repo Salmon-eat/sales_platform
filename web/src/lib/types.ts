@@ -829,19 +829,62 @@ export type AdminApplication = {
 
 export type StaffMember = { id: number; name: string | null; email: string | null };
 
-/** An employer's request for staff, as the team works on it. */
-export type AdminEmployerRequest = {
+/** A direction of requests to the ANDEHUD team (the client's spec, 2026-12-18): API app/core/request_directions. */
+export type DirectionKey = "drivers" | "staff" | "realty" | "motor" | "legal" | "services";
+
+/** The steps of a request to the team, in the order the team usually takes them. */
+export const SERVICE_REQUEST_STATUSES = [
+  "new",
+  "in_review",
+  "needs_info",
+  "contacted",
+  "in_progress",
+  "proposal_sent",
+  "accepted",
+  "done",
+  "cancelled",
+  "rejected",
+] as const;
+export type ServiceRequestStatus = (typeof SERVICE_REQUEST_STATUSES)[number];
+
+/** A field of a direction's form, as the API describes it (GET /v1/request-directions). */
+export type RequestField = {
+  key: string;
+  type: "text" | "number" | "choice" | "date" | "url";
+  required: boolean;
+  options: string[];
+  min: number | null;
+  max: number;
+};
+
+/** A direction taking requests now: the page whose right column carries its block, and its form. */
+export type RequestDirection = {
+  key: DirectionKey;
+  page: string;
+  company: "required" | "optional" | "none";
+  /** values of the first field the block's extra buttons open the form with */
+  shortcuts: string[];
+  fields: RequestField[];
+};
+
+/** A request to the team, as the team works on it: a company's request for staff (the PRO page's form)
+ * or a direction's form with its answers. */
+export type AdminServiceRequest = {
   id: number;
-  company: string;
+  direction: DirectionKey;
+  /** empty for a private person */
+  company: string | null;
   contact_name: string;
   phone: string;
   email: string | null;
   messenger: "phone" | "whatsapp" | "viber";
-  /** what the company needs; empty on requests sent before the form asked for it */
+  province: string | null;
+  /** what the direction's form asked, by field key */
+  answers: Record<string, string | number>;
+  /** a company's request for staff; empty on other directions and on requests sent before the form asked */
   category_id: number | null;
   profession: string | null;
   headcount: number | null;
-  province: string | null;
   salary_amount: number | null;
   salary_period: SalaryPeriod | null;
   contract: Contract | null;
@@ -850,11 +893,14 @@ export type AdminEmployerRequest = {
   requirements: string;
   text: string;
   lang: string;
-  status: ApplicationStatus;
+  status: ServiceRequestStatus;
   assignee: StaffMember | null;
   /** YYYY-MM-DD */
   next_action_on: string | null;
   staff_note: string | null;
+  /** euros, when the service has a price */
+  agreed_amount: number | null;
+  outcome: string | null;
   consent_at: string;
   consent_version: string;
   created_at: string;
@@ -864,6 +910,9 @@ export type AdminEmployerRequest = {
   /** the team has not been told by email yet, and should have been */
   notice_failed: boolean;
 };
+
+/** Whether a direction takes requests now, as the admin switches it. */
+export type AdminRequestDirection = { key: DirectionKey; page: string; is_enabled: boolean };
 
 export type ChatMessage = { id: number; author: "visitor" | "staff"; text: string; created_at: string };
 

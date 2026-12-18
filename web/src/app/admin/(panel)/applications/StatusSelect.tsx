@@ -2,11 +2,9 @@
 
 import { useTransition } from "react";
 
-import type { ApplicationStatus } from "@/lib/types";
-
 type Props = {
   id: number;
-  value: ApplicationStatus;
+  value: string;
   options: readonly (readonly [string, string])[];
   label: string;
   /** the server action that saves it: a candidate's request or an employer's go through the same steps */

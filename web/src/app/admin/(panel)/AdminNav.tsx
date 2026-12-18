@@ -10,7 +10,7 @@ import type { UserRole } from "@/lib/types";
 type Key =
   | "dashboard"
   | "applications"
-  | "employerRequests"
+  | "requests"
   | "moderation"
   | "companies"
   | "reports"
@@ -31,7 +31,7 @@ type Item = { href: string; label: Key; area: AdminArea; also?: string[] };
 const ITEMS: Item[] = [
   { href: "/admin", label: "dashboard", area: "staff" },
   { href: "/admin/applications", label: "applications", area: "staff" },
-  { href: "/admin/employer-requests", label: "employerRequests", area: "staff" },
+  { href: "/admin/requests", label: "requests", area: "staff" },
   { href: "/admin/moderation", label: "moderation", area: "team" },
   { href: "/admin/companies", label: "companies", area: "staff" },
   { href: "/admin/reports", label: "reports", area: "team" },

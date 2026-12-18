@@ -84,9 +84,9 @@ export type SectionUi = {
   countBadge?: boolean;
   /** tags a card leaves out: the title and the price already say them ("for rent" -> "/month") */
   cardHides?: string[];
-  /** the column on the right of the list, words in messages rail.<section key>: a pitch to businesses
-   * with the agency's services, or an invitation to post an ad with a few promises */
-  rail?: SectionRail;
+  /** the column on the right of the list (the client's spec, 2026-12-18): Citobazar PRO for the trade's
+   * businesses (words in messages rail.<page>), then the ANDEHUD specialists of the page's direction */
+  rail?: boolean;
 };
 
 /** A kind of a section with a big photo card (Motor's nine): its Spanish slug and the field whose values
@@ -106,9 +106,6 @@ export type Families = { key: FamilyKey; kinds: string[]; icon?: string }[];
  * of the section's tilePhotos folder: a kind's (transfers: the businesses for transfer) or its own. */
 export type QuickTile = { key: QuickKey; icon: string } & ({ type: "kind"; kind: string } | { type: "filter"; choice: FilterChoice; photo?: string });
 
-export type SectionRail =
-  | { pitch: "agency"; services: { key: string; icon: string }[] }
-  | { pitch: "publish"; points: string[] };
 
 /** "pills" shows short values side by side (with an icon each when valueIcons names one); "select" is a
  * drop-down, for long lists such as car makes */
@@ -181,6 +178,7 @@ export const SECTION_UI: Record<string, SectionUi> = {
   // a category page of its own look (CATEGORY_PAGES): the advisers' catalogue of the client's mock-up
   // (2026-12-08); the kinds of paperwork are the tiles, so the search has no drop-down
   asesoria: {
+    rail: true,
     headSearch: { selects: [] },
     kindTiles: [],
     filterBlocks: SERVICE_BLOCKS,
@@ -195,6 +193,7 @@ export const SECTION_UI: Record<string, SectionUi> = {
   // and the licence; the most asked-for specialities are tiles, all of them open in the client's six groups;
   // the filters fold into the spec's blocks
   conductores: {
+    rail: true,
     submitShowsCount: true,
     headSearch: {
       selects: [
@@ -352,6 +351,7 @@ export const SECTION_UI: Record<string, SectionUi> = {
   },
   // the client's services page (2026-12-08): the search under the photo, then every kind of service
   "servicios-sec": {
+    rail: true,
     headSearch: { selects: [{ param: "category", icon: "layout-grid" }] },
     kindTiles: [],
     filterBlocks: SERVICE_BLOCKS,
@@ -376,6 +376,7 @@ export const SECTION_UI: Record<string, SectionUi> = {
     },
   },
   [JOBS_SECTION]: {
+    rail: true,
     filterBlocks: JOB_BLOCKS,
     // the client's twelve "modalidades de empleo", in their order (2026-12-05)
     quick: [
@@ -504,16 +505,7 @@ export const SECTION_UI: Record<string, SectionUi> = {
     ],
     cardChips: 0,
     cardHides: ["operation"],
-    rail: {
-      pitch: "agency",
-      services: [
-        { key: "valuation", icon: "calculator" },
-        { key: "management", icon: "key-round" },
-        { key: "newBuild", icon: "hard-hat" },
-        { key: "mortgage", icon: "landmark" },
-        { key: "assets", icon: "briefcase" },
-      ],
-    },
+    rail: true,
   },
   motor: {
     compare: true,
@@ -653,7 +645,7 @@ export const SECTION_UI: Record<string, SectionUi> = {
     ],
     cardLook: "tile",
     countBadge: true,
-    rail: { pitch: "publish", points: ["fast", "kinds", "spain"] },
+    rail: true,
   },
 };
 
@@ -684,6 +676,14 @@ const CATEGORY_PAGES: Record<string, string> = {
 
 export const categoryPageKey = (sectionKey: string, sectorKey: string | null | undefined): string | null =>
   (sectorKey && CATEGORY_PAGES[`${sectionKey}/${sectorKey}`]) || null;
+
+/** Where a page key lives: a section, or a category of it with a page of its own look (the drivers). */
+export function pageOf(key: string): { section: string; category: string | null } {
+  const entry = Object.entries(CATEGORY_PAGES).find(([, page]) => page === key)?.[0];
+  if (!entry) return { section: key, category: null };
+  const [section, category] = entry.split("/");
+  return { section, category };
+}
 
 /**
  * The kinds a visitor picks from: a retired kind (open_for_posts false: the drivers' old categories left

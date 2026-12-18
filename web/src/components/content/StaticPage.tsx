@@ -20,6 +20,7 @@ import { SavedSearches } from "@/components/account/SavedSearches";
 import { ResumeForm } from "@/components/account/ResumeForm";
 import { SignInPage } from "@/components/account/SignInPage";
 import { ApplicationSection } from "@/components/apply/ApplicationSection";
+import { SpecialistsPage } from "@/components/specialists/SpecialistsPage";
 import { PostPage } from "@/components/post/PostPage";
 import { AccountTabs } from "@/components/saved/AccountTabs";
 import type { Locale } from "@/i18n/routing";
@@ -43,9 +44,12 @@ type Props = {
   edit?: string;
   /** sign-in: the page to return to afterwards (already checked by safeNext) */
   next?: string;
+  /** the specialists' form: its direction (?d=motor) and the first choice an extra button made (?need=) */
+  direction?: string;
+  need?: string;
 };
 
-export async function StaticPage({ locale, page, title, tab, edit, next }: Props) {
+export async function StaticPage({ locale, page, title, tab, edit, next, direction, need }: Props) {
   const crumbs = [{ name: "Citobazar", href: localizedPath(locale, { type: "home" }) }];
   if (page === "account") {
     // signed in: the profile is on top; saved listings and applications still come from this browser
@@ -93,6 +97,7 @@ export async function StaticPage({ locale, page, title, tab, edit, next }: Props
     if (await getAccount()) redirect(next ?? localizedPath(locale, { type: "static", key: "account" }));
     return <SignInPage locale={locale} next={next} />;
   }
+  if (page === "specialists") return <SpecialistsPage locale={locale} direction={direction} need={need} />;
   if (page === "request") {
     const { sectors, cities } = await getApplicationOptions(locale);
     return (

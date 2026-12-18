@@ -8,7 +8,7 @@ import { isAdminLocale, type Locale } from "@/i18n/routing";
 import type applications from "./uk/applications.json";
 import type common from "./uk/common.json";
 import type dashboard from "./uk/dashboard.json";
-import type employerRequests from "./uk/employerRequests.json";
+import type requests from "./uk/requests.json";
 import type errors from "./uk/errors.json";
 import type links from "./uk/links.json";
 import type listings from "./uk/listings.json";
@@ -40,7 +40,7 @@ export const ADMIN_NAMESPACES = [
   "orders",
   "posts",
   "applications",
-  "employerRequests",
+  "requests",
   "dashboard",
   "links",
   "searchWords",
@@ -64,7 +64,7 @@ export type AdminMessages = {
   orders: typeof orders;
   posts: typeof postsMessages;
   applications: typeof applications;
-  employerRequests: typeof employerRequests;
+  requests: typeof requests;
   dashboard: typeof dashboard;
   links: typeof links;
   searchWords: typeof searchWords;

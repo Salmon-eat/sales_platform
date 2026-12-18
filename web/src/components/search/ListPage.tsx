@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { CrawlLink as Link } from "@/components/CrawlLink";
 import { notFound, permanentRedirect, redirect, unstable_rethrow } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 
 import { TrackSearch } from "@/components/Analytics";
 import { ApplicationForm } from "@/components/apply/ApplicationForm";
@@ -15,6 +15,7 @@ import { SaveSearchButton } from "@/components/search/SaveSearchButton";
 import { KindDirections } from "@/components/search/KindDirections";
 import { KindTiles } from "@/components/search/KindTiles";
 import { SectionBanner } from "@/components/search/SectionBanner";
+import { SpecialistsInline } from "@/components/specialists/SpecialistsInline";
 import { ApiError, getTaxonomy, isBusy, orFallback, resolvePath, searchListings } from "@/lib/api";
 import { getApplicationOptions } from "@/lib/application-options";
 import { KINDS_PARAM, type ListedKinds, listedKindLinks } from "@/lib/kind-choice";
@@ -35,6 +36,7 @@ import {
 import { formatFilterNumber } from "@/lib/listing-format";
 import { categoryPageKey, clearKeepsCategory, isJobsSection, offeredKinds, sectionUi } from "@/lib/sections";
 import { absoluteUrl, apiAlternates, jsonLd, localePathMeta } from "@/lib/seo";
+import { INLINE_AFTER } from "@/lib/specialists";
 import { categoryKey, sectionFieldsOf } from "@/lib/taxonomy";
 import type { ResolveOut, SearchResponse } from "@/lib/types";
 
@@ -365,7 +367,7 @@ export async function ListPage({
         path={path}
         countTitle={countTitle}
         uiKey={pageKey}
-        rail={ui.rail ? <SectionRail sectionKey={state.section.key} locale={locale} /> : undefined}
+        rail={sectionUi(pageKey).rail ? <SectionRail page={pageKey} sectionKey={state.section.key} locale={locale} /> : undefined}
         head={
           <>
             {!headSearch && searchBox()}
@@ -419,7 +421,8 @@ type CatalogProps = {
   head?: ReactNode;
   /** the count of results said as the page's heading ("20 382 properties all over Spain") */
   countTitle?: string;
-  /** a third column on the right (SECTION_UI.rail) */
+  /** a third column on the right (SECTION_UI.rail); on a phone its block of specialists stands between the
+   * results instead */
   rail?: ReactNode;
   /** a category page's SECTION_UI entry (its filter blocks); else the section's */
   uiKey?: string;
@@ -621,8 +624,9 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
             {tn("updating")}
           </p>
           <ul className={listClass} {...LIST_ITEMS_MARK}>
-            {data.items.map((item) => (
-              <li key={item.id}>
+            {data.items.map((item, i) => (
+              <Fragment key={item.id}>
+              <li>
                 <ResultCard
                   jobs={jobs}
                   listing={item}
@@ -635,6 +639,10 @@ export async function Catalog({ locale, data, canonical, state, path, head, coun
                   }
                 />
               </li>
+              {rail && i === Math.min(INLINE_AFTER, data.items.length) - 1 && (
+                <SpecialistsInline page={uiKey ?? state.section.key} locale={locale} />
+              )}
+              </Fragment>
             ))}
           </ul>
           </>

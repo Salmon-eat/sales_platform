@@ -1,4 +1,6 @@
-import type { CategoryNode } from "./types";
+import type { Locale } from "@/i18n/routing";
+
+import type { CategoryNode, Taxonomy } from "./types";
 
 /** A category's stable key: its Spanish slug, the same in every language (config, messages and the API
  * name categories by it). The localized `slug` is only for addresses. An older API may lack `slugs`. */
@@ -21,3 +23,21 @@ export function emptyLast<T>(items: T[], ads: (item: T) => number | undefined): 
 
 /** A text characteristic (an OEM number, "Golf VII") is at most this long: the API's MAX_TEXT_VALUE. */
 export const MAX_TEXT_VALUE = 80;
+
+/** Canonical list path of a category ("robota/transport/vodii-ce"), without the language prefix. */
+export function categoryPath(taxonomy: Taxonomy, locale: Locale, esSlug: string): string | null {
+  const walk = (nodes: CategoryNode[], trail: string[]): string[] | null => {
+    for (const node of nodes) {
+      const here = [...trail, node.slugs[locale]];
+      if (categoryKey(node) === esSlug) return here;
+      const found = walk(node.children, here);
+      if (found) return found;
+    }
+    return null;
+  };
+  for (const section of taxonomy.sections) {
+    const found = walk(section.categories, [section.slugs[locale]]);
+    if (found) return found.join("/");
+  }
+  return null;
+}

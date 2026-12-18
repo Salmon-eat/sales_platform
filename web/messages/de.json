@@ -35,7 +35,8 @@
     "request": "Kein passendes Angebot?",
     "legal": "Impressum",
     "cookies": "Cookie-Richtlinie",
-    "login": "Anmelden"
+    "login": "Anmelden",
+    "specialists": "Anfrage an Fachleute"
   },
   "home": {
     "stats": "{total, plural, one {# Anzeige} other {# Anzeigen}} · {today, plural, one {# neu heute} other {# neu heute}}",
@@ -1278,35 +1279,258 @@
     }
   },
   "rail": {
-    "inmobiliaria": {
-      "title": "Immobilienmakler auf Citobazar",
-      "question": "Sind Sie ein Immobilienmakler?",
+    "pro": {
+      "badge": "Citobazar PRO",
+      "cta": "PRO aktivieren"
+    },
+    "conductores": {
+      "question": "Sie sind ein Transportunternehmen?",
       "points": {
-        "publish": "Alle Ihre Immobilien veröffentlichen",
+        "publish": "Fahrerstellen veröffentlichen",
+        "manage": "Stellen verwalten",
+        "leads": "Bewerbungen erhalten",
+        "highlight": "Stellen hervorheben"
+      }
+    },
+    "empleo": {
+      "question": "Sie suchen Mitarbeiter?",
+      "points": {
+        "publish": "Stellen veröffentlichen",
+        "manage": "Stellen verwalten",
+        "leads": "Bewerbungen erhalten",
+        "highlight": "Stellen hervorheben"
+      }
+    },
+    "inmobiliaria": {
+      "question": "Sie sind ein Immobilienbüro?",
+      "points": {
+        "publish": "Alle Objekte veröffentlichen",
         "manage": "Anzeigen verwalten",
-        "leads": "Anfragen von Interessenten erhalten",
-        "highlight": "Immobilien hervorheben",
-        "profile": "Professionelles Firmenprofil"
-      },
-      "cta": "Meine Agentur registrieren",
-      "servicesTitle": "Immobilienservices",
-      "services": {
-        "valuation": "Immobilienbewertung",
-        "management": "Verkauf und Vermietung",
-        "newBuild": "Neubauprojekte",
-        "mortgage": "Hypothekenberatung",
-        "assets": "Vermögensverwaltung"
+        "leads": "Kundenanfragen erhalten",
+        "highlight": "Objekte hervorheben"
       }
     },
     "motor": {
-      "title": "Inserieren Sie in Motor",
+      "question": "Sie verkaufen Fahrzeuge?",
       "points": {
-        "fast": "Schnell und einfach",
-        "kinds": "Fahrzeuge, Maschinen und Ersatzteile",
-        "spain": "In ganz Spanien"
+        "publish": "Anzeigen veröffentlichen",
+        "manage": "Katalog verwalten",
+        "leads": "Anfragen erhalten",
+        "highlight": "Angebote hervorheben"
+      }
+    },
+    "asesoria": {
+      "question": "Sie sind Anwalt, Gestor oder Berater?",
+      "points": {
+        "publish": "Leistungen präsentieren",
+        "manage": "Firmenprofil verwalten",
+        "leads": "Kundenanfragen erhalten",
+        "highlight": "Leistungen hervorheben"
+      }
+    },
+    "servicios-sec": {
+      "question": "Sie bieten Dienstleistungen an?",
+      "points": {
+        "publish": "Leistungen veröffentlichen",
+        "manage": "Anzeigen verwalten",
+        "leads": "Kundenanfragen erhalten",
+        "highlight": "Leistungen hervorheben"
+      }
+    }
+  },
+  "specialists": {
+    "badge": "ANDEHUD-Fachleute",
+    "back": "Zurück zu den Anzeigen",
+    "name": "Name",
+    "sentTitle": "Ihre Anfrage Nr. {number} wurde gesendet.",
+    "sentText": "Wir haben sie erhalten. Eine Fachkraft meldet sich bei Ihnen über die angegebenen Kontaktdaten.",
+    "closed": "Dieser Bereich nimmt gerade keine Anfragen an. Schreiben Sie uns, wir sagen Ihnen, wer helfen kann.",
+    "partner": "Übernimmt ein Partner von uns die Arbeit, sagen wir Ihnen vorher, wer Ihre Kontaktdaten erhält.",
+    "legalNote": "Die Beratung erfolgt durch entsprechend qualifizierte Fachleute. Wir versprechen nicht, dass Dokumente erteilt werden: Darüber entscheiden die Behörden.",
+    "fields": {
+      "licence": "Führerscheinklasse",
+      "speciality": "Fachrichtung des Fahrers",
+      "headcount": "Anzahl Fahrer",
+      "route": "Art der Strecke",
+      "conditions": "Gehalt und Bedingungen",
+      "start_on": "Arbeitsbeginn",
+      "property": "Art der Immobilie",
+      "budget": "Budget, €",
+      "rooms": "Zimmer",
+      "link": "Link zur Immobilie",
+      "brand": "Marke",
+      "model": "Modell",
+      "year_from": "Baujahr ab",
+      "year_to": "Baujahr bis",
+      "oem": "OEM-Nummer des Teils",
+      "consult_lang": "Sprache der Beratung",
+      "mode": "Form",
+      "call_time": "Beste Zeit für einen Anruf",
+      "wanted_on": "Wunschtermin"
+    },
+    "options": {
+      "licence": {
+        "c": "C",
+        "ce": "CE",
+        "c1": "C1",
+        "d": "D",
+        "de": "DE",
+        "b": "B",
+        "other": "Andere"
       },
-      "cta": "Anzeige aufgeben",
-      "motto": "citobazar — Ihr Motor, unser Versprechen"
+      "route": {
+        "local": "Örtlich",
+        "regional": "Regional",
+        "national": "Spanienweit",
+        "international": "International"
+      },
+      "property": {
+        "flat": "Wohnung",
+        "house": "Haus",
+        "room": "Zimmer",
+        "commercial": "Gewerbe",
+        "land": "Grundstück",
+        "other": "Andere"
+      },
+      "consult_lang": {
+        "es": "Español",
+        "en": "English",
+        "uk": "Українська",
+        "ru": "Русский",
+        "fr": "Français",
+        "pt": "Português",
+        "other": "Andere"
+      },
+      "mode": {
+        "online": "Online",
+        "in_person": "Persönlich"
+      }
+    },
+    "directions": {
+      "drivers": {
+        "name": "Fahrer",
+        "title": "Fachleute für Fahrervermittlung",
+        "lead": "Sie brauchen Berufskraftfahrer? Wir finden Bewerber nach Ihren Anforderungen.",
+        "points": {
+          "c_ce": "Fahrer der Klassen C und CE",
+          "international": "Fahrer für internationale Touren",
+          "cap_adr": "Fahrer mit Berufskraftfahrer-Qualifikation und ADR",
+          "companies": "Vermittlung für Transportunternehmen",
+          "mass": "Hilfe bei Einstellungen in großer Zahl"
+        },
+        "cta": "Fahrervermittlung anfragen",
+        "text": "Weitere Wünsche"
+      },
+      "staff": {
+        "name": "Personal",
+        "title": "Professionelle Personalvermittlung",
+        "lead": "Wir helfen Ihrem Unternehmen, Mitarbeiter passend zur Stelle und ihren Anforderungen zu finden.",
+        "points": {
+          "companies": "Personalvermittlung für Unternehmen",
+          "profession": "Bewerber nach Beruf",
+          "business": "Mitarbeiter für Ihren Betrieb",
+          "mass": "Einstellungen in großer Zahl",
+          "screening": "Vorauswahl nach vereinbarten Kriterien"
+        },
+        "cta": "Personalvermittlung anfragen"
+      },
+      "realty": {
+        "name": "Immobilien",
+        "title": "Hilfe rund um Immobilien in Spanien",
+        "lead": "Kaufen, verkaufen oder mieten? Hinterlassen Sie eine Anfrage, eine Fachkraft berät Sie.",
+        "points": {
+          "search": "Hilfe bei der Immobiliensuche",
+          "budget": "Objekte passend zum Budget",
+          "viewings": "Besichtigungen organisiert",
+          "sell_rent": "Hilfe beim Verkauf oder bei der Vermietung",
+          "next_steps": "Beratung zu den nächsten Schritten"
+        },
+        "cta": "Immobilienberatung anfragen",
+        "text": "Kommentar",
+        "need": "Was Sie brauchen",
+        "needs": {
+          "buy": "Kaufen",
+          "sell": "Verkaufen",
+          "rent": "Mieten",
+          "let": "Vermieten",
+          "viewing": "Besichtigung anfragen",
+          "valuation": "Bewertung anfragen",
+          "advice": "Beratung anfragen"
+        }
+      },
+      "motor": {
+        "name": "Fahrzeuge",
+        "title": "Hilfe bei der Fahrzeugsuche",
+        "lead": "Wir finden das Fahrzeug, die Maschine oder die Teile, die Sie brauchen, nach Ihren Anforderungen.",
+        "points": {
+          "cars": "Pkw",
+          "trucks": "Lkw und Transporter",
+          "machinery": "Maschinen und Spezialfahrzeuge",
+          "parts": "Ersatzteile",
+          "compare": "Hilfe beim Vergleich von Angeboten"
+        },
+        "cta": "Persönliche Suche anfragen",
+        "text": "Was gesucht wird und weitere Anforderungen",
+        "need": "Was Sie suchen",
+        "needs": {
+          "car": "Auto",
+          "van": "Transporter",
+          "truck": "Lkw",
+          "moto": "Motorrad",
+          "trailer": "Anhänger",
+          "agri": "Landmaschinen",
+          "industrial": "Industriemaschinen",
+          "parts": "Teile"
+        }
+      },
+      "legal": {
+        "name": "Behörden",
+        "title": "Beratung zu Dokumenten und Steuern in Spanien",
+        "lead": "Hilfe bei Behördengängen, Dokumenten und Steuerfragen.",
+        "points": {
+          "nie_tie": "Beratung zu NIE und TIE",
+          "residence": "Aufenthaltsverfahren",
+          "nationality": "Beratung zur Staatsangehörigkeit",
+          "autonomo": "Anmeldung als Autónomo",
+          "taxes": "Steuerberatung",
+          "documents": "Vorbereitung von Dokumenten"
+        },
+        "cta": "Beratung buchen",
+        "text": "Beschreiben Sie kurz Ihre Lage",
+        "need": "Art des Verfahrens",
+        "needs": {
+          "nie_tie": "NIE / TIE",
+          "residence": "Aufenthalt",
+          "nationality": "Staatsangehörigkeit",
+          "autonomo": "Autónomo",
+          "taxes": "Steuern",
+          "documents": "Dokumente",
+          "other": "Andere"
+        }
+      },
+      "services": {
+        "name": "Dienstleistungen",
+        "title": "Wir helfen, die richtige Fachkraft zu finden",
+        "lead": "Beschreiben Sie die Aufgabe. Das Citobazar-Team hilft, die passende Fachkraft zu finden.",
+        "points": {
+          "building": "Bau und Renovierung",
+          "cleaning": "Reinigung",
+          "moving": "Umzüge",
+          "translation": "Übersetzungen",
+          "home": "Haushaltsdienste"
+        },
+        "cta": "Dienstleistung anfragen",
+        "text": "Beschreiben Sie die Aufgabe",
+        "need": "Art der Dienstleistung",
+        "needs": {
+          "building": "Bau und Renovierung",
+          "cleaning": "Reinigung",
+          "moving": "Umzug",
+          "translation": "Übersetzung",
+          "home": "Haushaltsdienste",
+          "other": "Andere"
+        }
+      }
     }
   },
   "menu": {

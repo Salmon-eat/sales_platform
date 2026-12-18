@@ -63,20 +63,3 @@ export function servicePath(taxonomy: Taxonomy, locale: Locale, esSlug: string):
   return null;
 }
 
-/** Canonical list path of a category ("robota/transport/vodii-ce"), without the language prefix. */
-export function categoryPath(taxonomy: Taxonomy, locale: Locale, esSlug: string): string | null {
-  const walk = (nodes: CategoryNode[], trail: string[]): string[] | null => {
-    for (const node of nodes) {
-      const here = [...trail, node.slugs[locale]];
-      if (categoryKey(node) === esSlug) return here;
-      const found = walk(node.children, here);
-      if (found) return found;
-    }
-    return null;
-  };
-  for (const section of taxonomy.sections) {
-    const found = walk(section.categories, [section.slugs[locale]]);
-    if (found) return found.join("/");
-  }
-  return null;
-}

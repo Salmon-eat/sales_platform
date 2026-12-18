@@ -35,7 +35,8 @@
     "request": "Não encontra a sua oferta?",
     "legal": "Aviso legal",
     "cookies": "Política de cookies",
-    "login": "Entrar"
+    "login": "Entrar",
+    "specialists": "Pedido a especialistas"
   },
   "home": {
     "stats": "{total, plural, one {# anúncio} other {# anúncios}} · {today, plural, one {# novo hoje} other {# novos hoje}}",
@@ -1278,35 +1279,258 @@
     }
   },
   "rail": {
+    "pro": {
+      "badge": "Citobazar PRO",
+      "cta": "Ativar PRO"
+    },
+    "conductores": {
+      "question": "É uma transportadora?",
+      "points": {
+        "publish": "Publique vagas para motoristas",
+        "manage": "Faça a gestão das vagas",
+        "leads": "Receba candidaturas",
+        "highlight": "Destaque as suas vagas"
+      }
+    },
+    "empleo": {
+      "question": "Procura trabalhadores?",
+      "points": {
+        "publish": "Publique vagas",
+        "manage": "Faça a gestão das vagas",
+        "leads": "Receba candidaturas",
+        "highlight": "Destaque as suas vagas"
+      }
+    },
     "inmobiliaria": {
-      "title": "Imobiliárias no Citobazar",
-      "question": "É uma imobiliária?",
+      "question": "É uma agência imobiliária?",
       "points": {
         "publish": "Publique todos os seus imóveis",
-        "manage": "Gerencie os seus anúncios",
-        "leads": "Receba contactos de interessados",
-        "highlight": "Destaque os seus imóveis",
-        "profile": "Perfil de empresa profissional"
-      },
-      "cta": "Registar a minha imobiliária",
-      "servicesTitle": "Serviços imobiliários",
-      "services": {
-        "valuation": "Avaliação de imóveis",
-        "management": "Gestão de venda e arrendamento",
-        "newBuild": "Promoção de construção nova",
-        "mortgage": "Aconselhamento hipotecário",
-        "assets": "Gestão de património"
+        "manage": "Faça a gestão dos anúncios",
+        "leads": "Receba contactos de clientes",
+        "highlight": "Destaque os seus imóveis"
       }
     },
     "motor": {
-      "title": "Publique o seu anúncio em Motor",
+      "question": "Vende veículos?",
       "points": {
-        "fast": "Rápido e simples",
-        "kinds": "Veículos, maquinaria e peças",
-        "spain": "Em toda a Espanha"
+        "publish": "Publique anúncios",
+        "manage": "Faça a gestão do catálogo",
+        "leads": "Receba contactos",
+        "highlight": "Destaque as suas ofertas"
+      }
+    },
+    "asesoria": {
+      "question": "É advogado, gestor ou consultor?",
+      "points": {
+        "publish": "Publique os seus serviços",
+        "manage": "Faça a gestão do perfil da empresa",
+        "leads": "Receba pedidos de clientes",
+        "highlight": "Destaque os seus serviços"
+      }
+    },
+    "servicios-sec": {
+      "question": "Presta serviços?",
+      "points": {
+        "publish": "Publique os seus serviços",
+        "manage": "Faça a gestão dos anúncios",
+        "leads": "Receba pedidos de clientes",
+        "highlight": "Destaque os seus serviços"
+      }
+    }
+  },
+  "specialists": {
+    "badge": "Especialistas ANDEHUD",
+    "back": "Voltar aos anúncios",
+    "name": "Nome",
+    "sentTitle": "O seu pedido n.º {number} foi enviado com sucesso.",
+    "sentText": "Recebemos o seu pedido. Um especialista entrará em contacto consigo pelos dados indicados.",
+    "closed": "Este serviço não está a aceitar pedidos de momento. Escreva-nos e dizemos-lhe quem pode ajudar.",
+    "partner": "Se o trabalho for feito por um parceiro nosso, primeiro dizemos-lhe a quem passamos os seus contactos.",
+    "legalNote": "As consultas são dadas por profissionais com a qualificação necessária. Não garantimos a obtenção de documentos: a decisão é das autoridades.",
+    "fields": {
+      "licence": "Categoria da carta",
+      "speciality": "Especialidade do motorista",
+      "headcount": "Número de motoristas",
+      "route": "Tipo de rota",
+      "conditions": "Salário e condições",
+      "start_on": "Data de início",
+      "property": "Tipo de imóvel",
+      "budget": "Orçamento, €",
+      "rooms": "Quartos",
+      "link": "Link do imóvel",
+      "brand": "Marca",
+      "model": "Modelo",
+      "year_from": "Ano desde",
+      "year_to": "Ano até",
+      "oem": "Referência OEM da peça",
+      "consult_lang": "Idioma da consulta",
+      "mode": "Formato",
+      "call_time": "Melhor hora para contacto",
+      "wanted_on": "Data pretendida"
+    },
+    "options": {
+      "licence": {
+        "c": "C",
+        "ce": "C+E",
+        "c1": "C1",
+        "d": "D",
+        "de": "D+E",
+        "b": "B",
+        "other": "Outra"
       },
-      "cta": "Publicar anúncio",
-      "motto": "citobazar — O seu motor, o nosso compromisso"
+      "route": {
+        "local": "Local",
+        "regional": "Regional",
+        "national": "Nacional",
+        "international": "Internacional"
+      },
+      "property": {
+        "flat": "Apartamento",
+        "house": "Moradia",
+        "room": "Quarto",
+        "commercial": "Espaço comercial",
+        "land": "Terreno",
+        "other": "Outro"
+      },
+      "consult_lang": {
+        "es": "Español",
+        "en": "English",
+        "uk": "Українська",
+        "ru": "Русский",
+        "fr": "Français",
+        "pt": "Português",
+        "other": "Outro"
+      },
+      "mode": {
+        "online": "Online",
+        "in_person": "Presencial"
+      }
+    },
+    "directions": {
+      "drivers": {
+        "name": "Motoristas",
+        "title": "Especialistas em recrutamento de motoristas",
+        "lead": "Precisa de motoristas profissionais? Ajudamos a encontrar candidatos de acordo com os seus requisitos.",
+        "points": {
+          "c_ce": "Motoristas C e C+E",
+          "international": "Motoristas para rotas internacionais",
+          "cap_adr": "Motoristas com CAM e ADR",
+          "companies": "Recrutamento para transportadoras",
+          "mass": "Ajuda com recrutamento em massa"
+        },
+        "cta": "Pedir recrutamento de motoristas",
+        "text": "Outros requisitos"
+      },
+      "staff": {
+        "name": "Pessoal",
+        "title": "Recrutamento profissional de pessoal",
+        "lead": "Ajudamos a sua empresa a encontrar trabalhadores de acordo com a vaga e os requisitos.",
+        "points": {
+          "companies": "Recrutamento para empresas",
+          "profession": "Candidatos por profissão",
+          "business": "Trabalhadores para o seu negócio",
+          "mass": "Recrutamento em massa",
+          "screening": "Pré-seleção com critérios acordados"
+        },
+        "cta": "Pedir recrutamento de pessoal"
+      },
+      "realty": {
+        "name": "Imobiliário",
+        "title": "Ajuda com imóveis em Espanha",
+        "lead": "Quer comprar, vender ou arrendar? Deixe um pedido e um especialista aconselha-o.",
+        "points": {
+          "search": "Ajuda a encontrar imóvel",
+          "budget": "Imóveis dentro do seu orçamento",
+          "viewings": "Organização de visitas",
+          "sell_rent": "Ajuda a vender ou arrendar",
+          "next_steps": "Aconselhamento sobre os próximos passos"
+        },
+        "cta": "Pedir aconselhamento imobiliário",
+        "text": "Comentário",
+        "need": "O que precisa",
+        "needs": {
+          "buy": "Comprar",
+          "sell": "Vender",
+          "rent": "Arrendar",
+          "let": "Dar de arrendamento",
+          "viewing": "Pedir visita",
+          "valuation": "Pedir avaliação",
+          "advice": "Pedir aconselhamento"
+        }
+      },
+      "motor": {
+        "name": "Veículos",
+        "title": "Ajuda a encontrar veículo",
+        "lead": "Procuramos o veículo, a máquina ou as peças de que precisa, segundo os seus requisitos.",
+        "points": {
+          "cars": "Automóveis ligeiros",
+          "trucks": "Camiões e carrinhas",
+          "machinery": "Máquinas e veículos especiais",
+          "parts": "Peças",
+          "compare": "Ajuda a comparar ofertas"
+        },
+        "cta": "Pedir pesquisa personalizada",
+        "text": "O que procurar e outros requisitos",
+        "need": "O que procura",
+        "needs": {
+          "car": "Automóvel",
+          "van": "Carrinha",
+          "truck": "Camião",
+          "moto": "Mota",
+          "trailer": "Reboque",
+          "agri": "Máquinas agrícolas",
+          "industrial": "Máquinas industriais",
+          "parts": "Peças"
+        }
+      },
+      "legal": {
+        "name": "Estrangeiros",
+        "title": "Consultas sobre documentos e impostos em Espanha",
+        "lead": "Ajuda com procedimentos administrativos, documentos e questões fiscais.",
+        "points": {
+          "nie_tie": "Consultas sobre NIE e TIE",
+          "residence": "Procedimentos de residência",
+          "nationality": "Consultas sobre nacionalidade",
+          "autonomo": "Registo como autónomo",
+          "taxes": "Consultoria fiscal",
+          "documents": "Preparação de documentos"
+        },
+        "cta": "Marcar consulta",
+        "text": "Descreva brevemente a sua situação",
+        "need": "Tipo de procedimento",
+        "needs": {
+          "nie_tie": "NIE / TIE",
+          "residence": "Residência",
+          "nationality": "Nacionalidade",
+          "autonomo": "Autónomo",
+          "taxes": "Impostos",
+          "documents": "Documentos",
+          "other": "Outro"
+        }
+      },
+      "services": {
+        "name": "Serviços",
+        "title": "Ajudamos a encontrar o profissional certo",
+        "lead": "Descreva o trabalho. A equipa Citobazar ajuda a encontrar o especialista adequado.",
+        "points": {
+          "building": "Obras e remodelações",
+          "cleaning": "Limpeza",
+          "moving": "Mudanças",
+          "translation": "Traduções",
+          "home": "Serviços domésticos"
+        },
+        "cta": "Pedir um serviço",
+        "text": "Descreva o trabalho",
+        "need": "Tipo de serviço",
+        "needs": {
+          "building": "Obras e remodelações",
+          "cleaning": "Limpeza",
+          "moving": "Mudança",
+          "translation": "Tradução",
+          "home": "Serviços domésticos",
+          "other": "Outro"
+        }
+      }
     }
   },
   "menu": {

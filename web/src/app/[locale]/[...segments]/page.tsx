@@ -15,7 +15,7 @@ import { SellerPage, sellerMetadata } from "@/components/seller/SellerPage";
 import { ServicePage, ServicesCatalog, servicesMetadata } from "@/components/services/ServicePages";
 import { asLocale, type Locale } from "@/i18n/routing";
 import { getTaxonomy, orFallback, resolvePath } from "@/lib/api";
-import { categoryPath } from "@/lib/application-options";
+import { categoryPath } from "@/lib/taxonomy";
 import { type AgencyKey, type AppRoute, localizedPath, prefixed, resolveSegments, safeNext } from "@/lib/routes";
 import { href, pairsFromSearchParams, type RawSearchParams } from "@/lib/search-url";
 import { DRIVERS_CATEGORY } from "@/lib/sections";
@@ -127,7 +127,7 @@ export default async function ResolvedPage(props: Props) {
     redirect(href(target, campaign));
   }
   if (route.type === "static") {
-    const { tab, edit, next } = await props.searchParams;
+    const { tab, edit, next, d, need } = await props.searchParams;
     return (
       <StaticPage
         locale={locale}
@@ -136,6 +136,8 @@ export default async function ResolvedPage(props: Props) {
         tab={typeof tab === "string" ? tab : undefined}
         edit={typeof edit === "string" ? edit : undefined}
         next={safeNext(next)}
+        direction={typeof d === "string" ? d : undefined}
+        need={typeof need === "string" ? need : undefined}
       />
     );
   }

@@ -35,7 +35,8 @@
     "request": "Didn't find a vacancy?",
     "legal": "Legal notice",
     "cookies": "Cookie policy",
-    "login": "Sign in"
+    "login": "Sign in",
+    "specialists": "Request to specialists"
   },
   "home": {
     "stats": "{total, plural, one {# listing} other {# listings}} · {today, plural, one {# new today} other {# new today}}",
@@ -1278,35 +1279,258 @@
     }
   },
   "rail": {
+    "pro": {
+      "badge": "Citobazar PRO",
+      "cta": "Get PRO"
+    },
+    "conductores": {
+      "question": "Are you a transport company?",
+      "points": {
+        "publish": "Post driver jobs",
+        "manage": "Manage your jobs",
+        "leads": "Receive applications",
+        "highlight": "Promote your jobs"
+      }
+    },
+    "empleo": {
+      "question": "Are you hiring?",
+      "points": {
+        "publish": "Post jobs",
+        "manage": "Manage your jobs",
+        "leads": "Receive applications",
+        "highlight": "Promote your jobs"
+      }
+    },
     "inmobiliaria": {
-      "title": "Estate agents on Citobazar",
       "question": "Are you an estate agency?",
       "points": {
-        "publish": "Publish all your properties",
+        "publish": "Post all your properties",
         "manage": "Manage your ads",
-        "leads": "Get enquiries from buyers and tenants",
-        "highlight": "Feature your properties",
-        "profile": "A professional company profile"
-      },
-      "cta": "Register my agency",
-      "servicesTitle": "Property services",
-      "services": {
-        "valuation": "Property valuation",
-        "management": "Sales and lettings",
-        "newBuild": "New-build developments",
-        "mortgage": "Mortgage advice",
-        "assets": "Property management"
+        "leads": "Receive enquiries from clients",
+        "highlight": "Make your properties stand out"
       }
     },
     "motor": {
-      "title": "Post your ad in Motor",
+      "question": "Do you sell vehicles?",
       "points": {
-        "fast": "Quick and easy",
-        "kinds": "Vehicles, machinery and spare parts",
-        "spain": "All over Spain"
+        "publish": "Post ads",
+        "manage": "Manage your catalogue",
+        "leads": "Receive enquiries",
+        "highlight": "Promote your offers"
+      }
+    },
+    "asesoria": {
+      "question": "Are you a lawyer, gestor or adviser?",
+      "points": {
+        "publish": "List your services",
+        "manage": "Manage your company profile",
+        "leads": "Receive client enquiries",
+        "highlight": "Promote your services"
+      }
+    },
+    "servicios-sec": {
+      "question": "Do you offer services?",
+      "points": {
+        "publish": "Post your services",
+        "manage": "Manage your ads",
+        "leads": "Receive client requests",
+        "highlight": "Promote your services"
+      }
+    }
+  },
+  "specialists": {
+    "badge": "ANDEHUD specialists",
+    "back": "Back to the ads",
+    "name": "Name",
+    "sentTitle": "Your request no. {number} has been sent.",
+    "sentText": "We have received it. One of our specialists will contact you using the details you gave.",
+    "closed": "This service is not taking requests right now. Write to us and we will tell you who can help.",
+    "partner": "If a partner of ours does the work, we will first tell you who receives your contact details.",
+    "legalNote": "Consultations are given by suitably qualified professionals. We do not promise that documents will be granted: the authorities decide.",
+    "fields": {
+      "licence": "Licence category",
+      "speciality": "Driver speciality",
+      "headcount": "Number of drivers",
+      "route": "Route type",
+      "conditions": "Pay and conditions",
+      "start_on": "Start date",
+      "property": "Property type",
+      "budget": "Budget, €",
+      "rooms": "Rooms",
+      "link": "Link to the property",
+      "brand": "Make",
+      "model": "Model",
+      "year_from": "Year from",
+      "year_to": "Year to",
+      "oem": "Part OEM number",
+      "consult_lang": "Consultation language",
+      "mode": "Format",
+      "call_time": "Best time to call",
+      "wanted_on": "Preferred date"
+    },
+    "options": {
+      "licence": {
+        "c": "C",
+        "ce": "C+E",
+        "c1": "C1",
+        "d": "D",
+        "de": "D+E",
+        "b": "B",
+        "other": "Other"
       },
-      "cta": "Post an ad",
-      "motto": "citobazar — Your engine, our commitment"
+      "route": {
+        "local": "Local",
+        "regional": "Regional",
+        "national": "Across Spain",
+        "international": "International"
+      },
+      "property": {
+        "flat": "Flat",
+        "house": "House",
+        "room": "Room",
+        "commercial": "Commercial",
+        "land": "Land",
+        "other": "Other"
+      },
+      "consult_lang": {
+        "es": "Español",
+        "en": "English",
+        "uk": "Українська",
+        "ru": "Русский",
+        "fr": "Français",
+        "pt": "Português",
+        "other": "Other"
+      },
+      "mode": {
+        "online": "Online",
+        "in_person": "In person"
+      }
+    },
+    "directions": {
+      "drivers": {
+        "name": "Drivers",
+        "title": "Driver recruitment specialists",
+        "lead": "Need professional drivers? We help you find candidates that meet your requirements.",
+        "points": {
+          "c_ce": "C and C+E drivers",
+          "international": "Drivers for international routes",
+          "cap_adr": "Drivers with CPC and ADR",
+          "companies": "Recruitment for transport companies",
+          "mass": "Help with large-scale hiring"
+        },
+        "cta": "Request driver recruitment",
+        "text": "Other requirements"
+      },
+      "staff": {
+        "name": "Staff",
+        "title": "Professional staff recruitment",
+        "lead": "We help your company find workers for the job and its requirements.",
+        "points": {
+          "companies": "Recruitment for companies",
+          "profession": "Candidates by profession",
+          "business": "Workers for your business",
+          "mass": "Large-scale hiring",
+          "screening": "Pre-selection by agreed criteria"
+        },
+        "cta": "Request staff recruitment"
+      },
+      "realty": {
+        "name": "Real estate",
+        "title": "Help with property in Spain",
+        "lead": "Buying, selling or renting? Leave a request and a specialist will advise you.",
+        "points": {
+          "search": "Help finding a property",
+          "budget": "Properties within your budget",
+          "viewings": "Viewings arranged",
+          "sell_rent": "Help selling or letting",
+          "next_steps": "Advice on the next steps"
+        },
+        "cta": "Request property advice",
+        "text": "Comment",
+        "need": "What you need",
+        "needs": {
+          "buy": "Buy",
+          "sell": "Sell",
+          "rent": "Rent",
+          "let": "Let out",
+          "viewing": "Request a viewing",
+          "valuation": "Request a valuation",
+          "advice": "Get advice"
+        }
+      },
+      "motor": {
+        "name": "Vehicles",
+        "title": "Help finding a vehicle",
+        "lead": "We find the vehicle, machinery or parts you need, to your requirements.",
+        "points": {
+          "cars": "Cars",
+          "trucks": "Trucks and vans",
+          "machinery": "Machinery and special vehicles",
+          "parts": "Spare parts",
+          "compare": "Help comparing offers"
+        },
+        "cta": "Request a personal search",
+        "text": "What to find and other requirements",
+        "need": "What you are looking for",
+        "needs": {
+          "car": "Car",
+          "van": "Van",
+          "truck": "Truck",
+          "moto": "Motorbike",
+          "trailer": "Trailer",
+          "agri": "Farm machinery",
+          "industrial": "Industrial machinery",
+          "parts": "Parts"
+        }
+      },
+      "legal": {
+        "name": "Immigration",
+        "title": "Advice on documents and taxes in Spain",
+        "lead": "Help with administrative procedures, documents and tax matters.",
+        "points": {
+          "nie_tie": "NIE and TIE advice",
+          "residence": "Residence procedures",
+          "nationality": "Citizenship advice",
+          "autonomo": "Registering as autónomo",
+          "taxes": "Tax advice",
+          "documents": "Preparing documents"
+        },
+        "cta": "Book a consultation",
+        "text": "Briefly describe your situation",
+        "need": "Type of procedure",
+        "needs": {
+          "nie_tie": "NIE / TIE",
+          "residence": "Residence",
+          "nationality": "Citizenship",
+          "autonomo": "Autónomo",
+          "taxes": "Taxes",
+          "documents": "Documents",
+          "other": "Other"
+        }
+      },
+      "services": {
+        "name": "Services",
+        "title": "We help you find the right professional",
+        "lead": "Describe the job. The Citobazar team will help you find a specialist for it.",
+        "points": {
+          "building": "Building and renovation",
+          "cleaning": "Cleaning",
+          "moving": "Removals",
+          "translation": "Translation",
+          "home": "Home services"
+        },
+        "cta": "Request a service",
+        "text": "Describe the job",
+        "need": "Type of service",
+        "needs": {
+          "building": "Building and renovation",
+          "cleaning": "Cleaning",
+          "moving": "Removal",
+          "translation": "Translation",
+          "home": "Home services",
+          "other": "Other"
+        }
+      }
     }
   },
   "menu": {

@@ -35,7 +35,8 @@
     "request": "¿No encuentras tu oferta?",
     "legal": "Aviso legal",
     "cookies": "Política de cookies",
-    "login": "Entrar"
+    "login": "Entrar",
+    "specialists": "Solicitud a especialistas"
   },
   "home": {
     "stats": "{total, plural, one {# anuncio} other {# anuncios}} · {today, plural, one {# nuevo hoy} other {# nuevos hoy}}",
@@ -1278,35 +1279,258 @@
     }
   },
   "rail": {
+    "pro": {
+      "badge": "Citobazar PRO",
+      "cta": "Activar PRO"
+    },
+    "conductores": {
+      "question": "¿Eres una empresa de transporte?",
+      "points": {
+        "publish": "Publica ofertas para conductores",
+        "manage": "Gestiona tus ofertas",
+        "leads": "Recibe candidaturas",
+        "highlight": "Destaca tus ofertas"
+      }
+    },
+    "empleo": {
+      "question": "¿Buscas trabajadores?",
+      "points": {
+        "publish": "Publica ofertas de empleo",
+        "manage": "Gestiona tus ofertas",
+        "leads": "Recibe candidaturas",
+        "highlight": "Destaca tus ofertas"
+      }
+    },
     "inmobiliaria": {
-      "title": "Inmobiliarias en Citobazar",
       "question": "¿Eres una agencia inmobiliaria?",
       "points": {
         "publish": "Publica todos tus inmuebles",
         "manage": "Gestiona tus anuncios",
-        "leads": "Recibe contactos de interesados",
-        "highlight": "Destaca tus propiedades",
-        "profile": "Perfil de empresa profesional"
-      },
-      "cta": "Registrar mi inmobiliaria",
-      "servicesTitle": "Servicios inmobiliarios",
-      "services": {
-        "valuation": "Valoración de inmuebles",
-        "management": "Gestión de venta y alquiler",
-        "newBuild": "Promoción de obra nueva",
-        "mortgage": "Asesoramiento hipotecario",
-        "assets": "Gestión de patrimonio"
+        "leads": "Recibe contactos de clientes",
+        "highlight": "Destaca tus inmuebles"
       }
     },
     "motor": {
-      "title": "Publica tu anuncio en Motor",
+      "question": "¿Vendes vehículos?",
       "points": {
-        "fast": "Rápido y sencillo",
-        "kinds": "Vehículos, maquinaria y recambios",
-        "spain": "En toda España"
+        "publish": "Publica anuncios",
+        "manage": "Gestiona tu catálogo",
+        "leads": "Recibe contactos",
+        "highlight": "Destaca tus ofertas"
+      }
+    },
+    "asesoria": {
+      "question": "¿Eres abogado, gestor o asesor?",
+      "points": {
+        "publish": "Publica tus servicios",
+        "manage": "Gestiona el perfil de tu empresa",
+        "leads": "Recibe consultas de clientes",
+        "highlight": "Destaca tus servicios"
+      }
+    },
+    "servicios-sec": {
+      "question": "¿Ofreces servicios?",
+      "points": {
+        "publish": "Publica tus servicios",
+        "manage": "Gestiona tus anuncios",
+        "leads": "Recibe solicitudes de clientes",
+        "highlight": "Destaca tus servicios"
+      }
+    }
+  },
+  "specialists": {
+    "badge": "Especialistas ANDEHUD",
+    "back": "Volver a los anuncios",
+    "name": "Nombre",
+    "sentTitle": "Tu solicitud n.º {number} se ha enviado correctamente.",
+    "sentText": "Nuestro equipo se pondrá en contacto contigo en los datos que nos has dejado.",
+    "closed": "Este servicio no acepta solicitudes por ahora. Escríbenos y te diremos quién puede ayudarte.",
+    "partner": "Si el trabajo lo hace un colaborador nuestro, antes te diremos a quién pasamos tus datos de contacto.",
+    "legalNote": "Las consultas las atienden profesionales con la cualificación necesaria. No garantizamos la obtención de documentos: la decisión es de la administración.",
+    "fields": {
+      "licence": "Permiso de conducir",
+      "speciality": "Especialidad del conductor",
+      "headcount": "Número de conductores",
+      "route": "Tipo de ruta",
+      "conditions": "Salario y condiciones",
+      "start_on": "Fecha de incorporación",
+      "property": "Tipo de inmueble",
+      "budget": "Presupuesto, €",
+      "rooms": "Habitaciones",
+      "link": "Enlace al inmueble",
+      "brand": "Marca",
+      "model": "Modelo",
+      "year_from": "Año desde",
+      "year_to": "Año hasta",
+      "oem": "Referencia OEM de la pieza",
+      "consult_lang": "Idioma de la consulta",
+      "mode": "Modalidad",
+      "call_time": "Mejor hora para llamarte",
+      "wanted_on": "Fecha deseada"
+    },
+    "options": {
+      "licence": {
+        "c": "C",
+        "ce": "C+E",
+        "c1": "C1",
+        "d": "D",
+        "de": "D+E",
+        "b": "B",
+        "other": "Otro"
       },
-      "cta": "Publicar anuncio",
-      "motto": "citobazar — Tu motor, nuestro compromiso"
+      "route": {
+        "local": "Local",
+        "regional": "Regional",
+        "national": "Nacional",
+        "international": "Internacional"
+      },
+      "property": {
+        "flat": "Piso",
+        "house": "Casa",
+        "room": "Habitación",
+        "commercial": "Local comercial",
+        "land": "Terreno",
+        "other": "Otro"
+      },
+      "consult_lang": {
+        "es": "Español",
+        "en": "English",
+        "uk": "Українська",
+        "ru": "Русский",
+        "fr": "Français",
+        "pt": "Português",
+        "other": "Otro"
+      },
+      "mode": {
+        "online": "Online",
+        "in_person": "Presencial"
+      }
+    },
+    "directions": {
+      "drivers": {
+        "name": "Conductores",
+        "title": "Especialistas en selección de conductores",
+        "lead": "¿Necesitas conductores profesionales? Te ayudamos a encontrar candidatos según tus requisitos.",
+        "points": {
+          "c_ce": "Selección de conductores C y C+E",
+          "international": "Conductores para rutas internacionales",
+          "cap_adr": "Conductores con CAP y ADR",
+          "companies": "Selección para empresas de transporte",
+          "mass": "Ayuda con contrataciones masivas"
+        },
+        "cta": "Solicitar selección de conductores",
+        "text": "Otros requisitos"
+      },
+      "staff": {
+        "name": "Personal",
+        "title": "Selección profesional de personal",
+        "lead": "Ayudamos a tu empresa a encontrar trabajadores según la oferta y sus requisitos.",
+        "points": {
+          "companies": "Selección de personal para empresas",
+          "profession": "Búsqueda de candidatos por profesión",
+          "business": "Trabajadores para tu negocio",
+          "mass": "Contrataciones masivas",
+          "screening": "Preselección con los criterios acordados"
+        },
+        "cta": "Solicitar selección de personal"
+      },
+      "realty": {
+        "name": "Inmobiliaria",
+        "title": "Ayuda con inmuebles en España",
+        "lead": "¿Quieres comprar, vender o alquilar? Déjanos tu solicitud y te asesora un especialista.",
+        "points": {
+          "search": "Ayuda para encontrar inmueble",
+          "budget": "Inmuebles según tu presupuesto",
+          "viewings": "Organización de visitas",
+          "sell_rent": "Ayuda para vender o alquilar",
+          "next_steps": "Asesoramiento sobre los siguientes pasos"
+        },
+        "cta": "Solicitar asesoramiento inmobiliario",
+        "text": "Comentario",
+        "need": "Qué necesitas",
+        "needs": {
+          "buy": "Comprar",
+          "sell": "Vender",
+          "rent": "Alquilar",
+          "let": "Poner en alquiler",
+          "viewing": "Solicitar visita",
+          "valuation": "Solicitar valoración",
+          "advice": "Solicitar asesoramiento"
+        }
+      },
+      "motor": {
+        "name": "Motor",
+        "title": "Te ayudamos a encontrar vehículo",
+        "lead": "Buscamos el vehículo, la maquinaria o los recambios que necesitas según tus requisitos.",
+        "points": {
+          "cars": "Búsqueda de turismos",
+          "trucks": "Camiones y furgonetas",
+          "machinery": "Maquinaria y vehículos especiales",
+          "parts": "Búsqueda de recambios",
+          "compare": "Ayuda para comparar ofertas"
+        },
+        "cta": "Solicitar búsqueda personalizada",
+        "text": "Qué buscas y otros requisitos",
+        "need": "Qué buscas",
+        "needs": {
+          "car": "Coche",
+          "van": "Furgoneta",
+          "truck": "Camión",
+          "moto": "Moto",
+          "trailer": "Remolque",
+          "agri": "Maquinaria agrícola",
+          "industrial": "Maquinaria industrial",
+          "parts": "Recambios"
+        }
+      },
+      "legal": {
+        "name": "Extranjería",
+        "title": "Consultas sobre documentos e impuestos en España",
+        "lead": "Ayuda con trámites administrativos, documentos y cuestiones fiscales.",
+        "points": {
+          "nie_tie": "Consultas sobre NIE y TIE",
+          "residence": "Trámites de residencia",
+          "nationality": "Consultas sobre nacionalidad",
+          "autonomo": "Alta como autónomo",
+          "taxes": "Asesoría fiscal",
+          "documents": "Preparación de documentos"
+        },
+        "cta": "Solicitar consulta",
+        "text": "Cuéntanos brevemente tu situación",
+        "need": "Tipo de trámite",
+        "needs": {
+          "nie_tie": "NIE / TIE",
+          "residence": "Residencia",
+          "nationality": "Nacionalidad",
+          "autonomo": "Autónomo",
+          "taxes": "Impuestos",
+          "documents": "Documentos",
+          "other": "Otro"
+        }
+      },
+      "services": {
+        "name": "Servicios",
+        "title": "Te ayudamos a encontrar al profesional",
+        "lead": "Cuéntanos qué necesitas. El equipo de Citobazar te ayuda a encontrar al especialista adecuado.",
+        "points": {
+          "building": "Obras y reformas",
+          "cleaning": "Limpieza",
+          "moving": "Mudanzas",
+          "translation": "Traducciones",
+          "home": "Servicios del hogar"
+        },
+        "cta": "Solicitar un servicio",
+        "text": "Describe el trabajo",
+        "need": "Tipo de servicio",
+        "needs": {
+          "building": "Obras y reformas",
+          "cleaning": "Limpieza",
+          "moving": "Mudanza",
+          "translation": "Traducción",
+          "home": "Servicios del hogar",
+          "other": "Otro"
+        }
+      }
     }
   },
   "menu": {

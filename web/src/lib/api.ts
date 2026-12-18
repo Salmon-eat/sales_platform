@@ -10,6 +10,7 @@ import type {
   ListingDetail,
   ListingStats,
   LocationRef,
+  RequestDirection,
   ResolveOut,
   SearchResponse,
   SitemapPage,
@@ -139,6 +140,10 @@ export function getListingStats(category?: string) {
 }
 
 /** Memoized per request: the header and the page both need it. */
+/** The directions taking requests to the team now, with their forms; a minute old at most, so a direction
+ * the admin switches off soon stops showing its block. */
+export const getRequestDirections = cache(() => apiFetch<RequestDirection[]>("/request-directions", { revalidate: 60 }));
+
 export const getTaxonomy = cache((lang: string) => apiFetch<Taxonomy>(`/taxonomy?lang=${lang}`, { revalidate: 300 }));
 
 export function getProvinces(lang: string) {

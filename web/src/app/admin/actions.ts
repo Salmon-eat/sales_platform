@@ -8,6 +8,7 @@ import { adminT } from "@/lib/admin-locale";
 import { ApiError, apiFetch } from "@/lib/api";
 import { adminFetch, getToken } from "@/lib/auth";
 import { AUTH_COOKIE, AUTH_COOKIE_MAX_AGE } from "@/lib/auth-constants";
+import { SERVICE_REQUEST_STATUSES } from "@/lib/types";
 
 export type LoginState = { error?: string };
 
@@ -63,7 +64,7 @@ export async function passwordLogin(_: LoginState, formData: FormData): Promise<
   return startSession("/auth/password", body, { ...LOGIN_ERRORS, 401: "error_password", 403: "error_banned" });
 }
 
-// a candidate's request and an employer's go through the same steps
+// a candidate's request goes through these steps; a request to the team has its own (SERVICE_REQUEST_STATUSES)
 const APPLICATION_STATUSES = ["new", "in_progress", "done", "rejected"];
 
 export async function setApplicationStatus(formData: FormData) {
@@ -74,18 +75,19 @@ export async function setApplicationStatus(formData: FormData) {
   revalidatePath("/admin/applications", "layout");
 }
 
-export async function setEmployerRequestStatus(formData: FormData) {
+export async function setRequestStatus(formData: FormData) {
   const id = Number(formData.get("id"));
   const status = String(formData.get("status"));
-  if (!Number.isInteger(id) || !APPLICATION_STATUSES.includes(status)) return;
-  await adminFetch(`/admin/employer-requests/${id}`, { method: "PATCH", body: { status } });
-  revalidatePath("/admin/employer-requests", "layout");
+  if (!Number.isInteger(id) || !(SERVICE_REQUEST_STATUSES as readonly string[]).includes(status)) return;
+  await adminFetch(`/admin/requests/${id}`, { method: "PATCH", body: { status } });
+  revalidatePath("/admin/requests", "layout");
 }
 
-/** The team's side of an employer's request: who handles it, when the next step is due, a note.
- * Only the fields this person changed are sent (the form carries the values it was opened with), so
- * saving a note from an old tab does not undo someone else's new assignee. An empty field clears it. */
-export async function saveEmployerRequest(formData: FormData) {
+/** The team's side of a request: who handles it, when the next step is due, a note, the agreed price and
+ * the outcome. Only the fields this person changed are sent (the form carries the values it was opened
+ * with), so saving a note from an old tab does not undo someone else's new assignee. An empty field
+ * clears it. */
+export async function saveRequest(formData: FormData) {
   const id = Number(formData.get("id"));
   if (!Number.isInteger(id)) return;
   // a textarea sends CRLF line breaks; compare the text, not the line endings
@@ -100,12 +102,28 @@ export async function saveEmployerRequest(formData: FormData) {
     const date = value("next_action_on");
     body.next_action_on = /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : null;
   }
-  if (changed("staff_note")) body.staff_note = value("staff_note").slice(0, 5000);
-  if (Object.keys(body).length > 0) {
-    await adminFetch(`/admin/employer-requests/${id}`, { method: "PATCH", body });
-    revalidatePath("/admin/employer-requests", "layout");
+  if (changed("agreed_amount")) {
+    const amount = value("agreed_amount");
+    body.agreed_amount = /^\d{1,8}$/.test(amount) ? Number(amount) : null;
   }
-  redirect(`/admin/employer-requests/${id}?saved=1`);
+  if (changed("staff_note")) body.staff_note = value("staff_note").slice(0, 5000);
+  if (changed("outcome")) body.outcome = value("outcome").slice(0, 5000);
+  if (Object.keys(body).length > 0) {
+    await adminFetch(`/admin/requests/${id}`, { method: "PATCH", body });
+    revalidatePath("/admin/requests", "layout");
+  }
+  redirect(`/admin/requests/${id}?saved=1`);
+}
+
+/** An admin opens or closes a direction: its block and form show on the site within a minute. */
+export async function switchRequestDirection(formData: FormData) {
+  const key = String(formData.get("key"));
+  if (!/^[a-z]{1,10}$/.test(key)) return;
+  await adminFetch(`/admin/request-directions/${key}`, {
+    method: "PATCH",
+    body: { is_enabled: formData.get("is_enabled") === "true" },
+  });
+  revalidatePath("/admin/requests", "layout");
 }
 
 /** A manager's reply in the site chat: the visitor sees it in the chat widget. */
