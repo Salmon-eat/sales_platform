@@ -47,7 +47,14 @@ def _attribute_out(attr: AttributeDefinition, lang: str) -> AttributeOut:
         type=attr.type,
         label=tr(attr.label, lang),
         unit=tr(attr.unit, lang) if attr.unit else None,
-        options=[AttributeOption(value=o["value"], label=tr(o["label"], lang)) for o in attr.options],
+        options=[
+            AttributeOption(
+                value=o["value"],
+                label=tr(o["label"], lang),
+                name=tr(o["name"], lang) if o.get("name") else None,
+            )
+            for o in attr.options
+        ],
         filterable=attr.filterable,
         facet_order=attr.facet_order,
         required=attr.required,

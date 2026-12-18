@@ -16,6 +16,7 @@ from sqlalchemy import ColumnElement, and_, case, cast, delete, func, not_, or_,
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core import spoken_languages
 from app.models import AttributeDefinition, Category, Listing, Section
 from app.models.contact_request import REQUEST_KINDS
 from app.models.i18n import LANGS
@@ -419,9 +420,31 @@ def _with_field_sets(section: dict[str, Any]) -> dict[str, Any]:
     return {**section, "categories": [expand(c) for c in section.get("categories", [])]}
 
 
+# option lists kept in files of their own, named by "options_ref" (one list of languages, not four copies)
+OPTION_LISTS = {spoken_languages.REF: spoken_languages.spoken_languages}
+
+
+def _with_option_lists(node: Any) -> Any:
+    """Every attribute that names a shared list ("options_ref") gets that list as its options; the rest of
+    the seed sees ordinary options."""
+    if isinstance(node, list):
+        return [_with_option_lists(item) for item in node]
+    if not isinstance(node, dict):
+        return node
+    out = {key: _with_option_lists(value) for key, value in node.items()}
+    if ref := out.pop("options_ref", None):
+        if "options" in out:
+            raise SeedError(f"attribute {out.get('key')}: options and options_ref both given")
+        if ref not in OPTION_LISTS:
+            raise SeedError(f"attribute {out.get('key')}: no option list {ref!r}")
+        out["options"] = [dict(option) for option in OPTION_LISTS[ref]()]
+    return out
+
+
 def load_seed(path: Path = SEED_FILE) -> dict[str, Any]:
-    """The seed as every reader needs it: field sets already given to the kinds that name them."""
-    data = json.loads(path.read_text(encoding="utf-8"))
+    """The seed as every reader needs it: shared option lists filled in, field sets already given to the
+    kinds that name them."""
+    data = _with_option_lists(json.loads(path.read_text(encoding="utf-8")))
     return {**data, "sections": [_with_field_sets(section) for section in data["sections"]]}
 
 

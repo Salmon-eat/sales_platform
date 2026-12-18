@@ -5,7 +5,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
 
-from app.models.i18n import Lang
+from app.core.spoken_languages import spoken_codes
 from app.models.resume import MAX_ABOUT
 from app.schemas.listing import SalaryPeriod, Schedule
 
@@ -21,7 +21,8 @@ class ResumeIn(BaseModel):
     city_id: int | None = None
     relocate: bool = False
     experience_years: int | None = Field(None, ge=0, le=60)
-    languages: dict[Lang, LanguageLevel] = Field(default_factory=dict)
+    # the languages people speak (app.core.spoken_languages), not only the site's own
+    languages: dict[str, LanguageLevel] = Field(default_factory=dict)
     licences: list[Licence] = Field(default_factory=list, max_length=8)
     has_car: bool = False
     work_permit: bool = False
@@ -34,6 +35,13 @@ class ResumeIn(BaseModel):
     @classmethod
     def _strip(cls, value: str) -> str:
         return value.strip()
+
+    @field_validator("languages")
+    @classmethod
+    def _known_languages(cls, value: dict[str, str]) -> dict[str, str]:
+        if unknown := sorted(set(value) - spoken_codes()):
+            raise ValueError(f"unknown languages: {unknown}")
+        return value
 
     @field_validator("licences", "schedule")
     @classmethod

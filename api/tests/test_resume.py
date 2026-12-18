@@ -26,7 +26,12 @@ def test_an_unknown_licence_or_level_is_refused() -> None:
     with pytest.raises(ValidationError):
         ResumeIn(title="Водій", languages={"es": "fluent"})
     with pytest.raises(ValidationError):
-        ResumeIn(title="Водій", languages={"pl": "b1"})
+        ResumeIn(title="Водій", languages={"klingon": "b1"})
+
+
+def test_a_cv_takes_every_spoken_language_not_only_the_site_ones() -> None:
+    resume = ResumeIn(title="Водій", languages={"uk": "native", "ur": "b1", "ca-valencia": "a2", "zh": "a1"})
+    assert resume.languages == {"uk": "native", "ur": "b1", "ca-valencia": "a2", "zh": "a1"}
 
 
 def test_a_headline_of_two_letters_is_not_a_job() -> None:

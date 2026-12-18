@@ -1,0 +1,425 @@
+{
+  "_comment": "Languages people speak, in the client's order (2026-12-18). One list for every field that picks one: taxonomy attributes name it with \"options_ref\": \"spoken_languages\", the CV checks its keys against it. label: the form after \"we speak\" (uk/ru differ), name: the language itself (a CV row).",
+  "languages": [
+    {
+      "value": "es",
+      "label": {
+        "es": "Español",
+        "en": "Spanish",
+        "pt": "Espanhol",
+        "fr": "Espagnol",
+        "de": "Spanisch",
+        "uk": "Іспанською",
+        "ru": "По-испански"
+      },
+      "name": {
+        "es": "Español",
+        "en": "Spanish",
+        "pt": "Espanhol",
+        "fr": "Espagnol",
+        "de": "Spanisch",
+        "uk": "Іспанська",
+        "ru": "Испанский"
+      }
+    },
+    {
+      "value": "en",
+      "label": {
+        "es": "Inglés",
+        "en": "English",
+        "pt": "Inglês",
+        "fr": "Anglais",
+        "de": "Englisch",
+        "uk": "Англійською",
+        "ru": "По-английски"
+      },
+      "name": {
+        "es": "Inglés",
+        "en": "English",
+        "pt": "Inglês",
+        "fr": "Anglais",
+        "de": "Englisch",
+        "uk": "Англійська",
+        "ru": "Английский"
+      }
+    },
+    {
+      "value": "ca",
+      "label": {
+        "es": "Catalán",
+        "en": "Catalan",
+        "pt": "Catalão",
+        "fr": "Catalan",
+        "de": "Katalanisch",
+        "uk": "Каталонською",
+        "ru": "По-каталански"
+      },
+      "name": {
+        "es": "Catalán",
+        "en": "Catalan",
+        "pt": "Catalão",
+        "fr": "Catalan",
+        "de": "Katalanisch",
+        "uk": "Каталонська",
+        "ru": "Каталанский"
+      }
+    },
+    {
+      "value": "ca-valencia",
+      "label": {
+        "es": "Valenciano",
+        "en": "Valencian",
+        "pt": "Valenciano",
+        "fr": "Valencien",
+        "de": "Valencianisch",
+        "uk": "Валенсійською",
+        "ru": "По-валенсийски"
+      },
+      "name": {
+        "es": "Valenciano",
+        "en": "Valencian",
+        "pt": "Valenciano",
+        "fr": "Valencien",
+        "de": "Valencianisch",
+        "uk": "Валенсійська",
+        "ru": "Валенсийский"
+      }
+    },
+    {
+      "value": "fr",
+      "label": {
+        "es": "Francés",
+        "en": "French",
+        "pt": "Francês",
+        "fr": "Français",
+        "de": "Französisch",
+        "uk": "Французькою",
+        "ru": "По-французски"
+      },
+      "name": {
+        "es": "Francés",
+        "en": "French",
+        "pt": "Francês",
+        "fr": "Français",
+        "de": "Französisch",
+        "uk": "Французька",
+        "ru": "Французский"
+      }
+    },
+    {
+      "value": "uk",
+      "label": {
+        "es": "Ucraniano",
+        "en": "Ukrainian",
+        "pt": "Ucraniano",
+        "fr": "Ukrainien",
+        "de": "Ukrainisch",
+        "uk": "Українською",
+        "ru": "По-украински"
+      },
+      "name": {
+        "es": "Ucraniano",
+        "en": "Ukrainian",
+        "pt": "Ucraniano",
+        "fr": "Ukrainien",
+        "de": "Ukrainisch",
+        "uk": "Українська",
+        "ru": "Украинский"
+      }
+    },
+    {
+      "value": "ro",
+      "label": {
+        "es": "Rumano",
+        "en": "Romanian",
+        "pt": "Romeno",
+        "fr": "Roumain",
+        "de": "Rumänisch",
+        "uk": "Румунською",
+        "ru": "По-румынски"
+      },
+      "name": {
+        "es": "Rumano",
+        "en": "Romanian",
+        "pt": "Romeno",
+        "fr": "Roumain",
+        "de": "Rumänisch",
+        "uk": "Румунська",
+        "ru": "Румынский"
+      }
+    },
+    {
+      "value": "ru",
+      "label": {
+        "es": "Ruso",
+        "en": "Russian",
+        "pt": "Russo",
+        "fr": "Russe",
+        "de": "Russisch",
+        "uk": "Російською",
+        "ru": "По-русски"
+      },
+      "name": {
+        "es": "Ruso",
+        "en": "Russian",
+        "pt": "Russo",
+        "fr": "Russe",
+        "de": "Russisch",
+        "uk": "Російська",
+        "ru": "Русский"
+      }
+    },
+    {
+      "value": "ar",
+      "label": {
+        "es": "Árabe",
+        "en": "Arabic",
+        "pt": "Árabe",
+        "fr": "Arabe",
+        "de": "Arabisch",
+        "uk": "Арабською",
+        "ru": "По-арабски"
+      },
+      "name": {
+        "es": "Árabe",
+        "en": "Arabic",
+        "pt": "Árabe",
+        "fr": "Arabe",
+        "de": "Arabisch",
+        "uk": "Арабська",
+        "ru": "Арабский"
+      }
+    },
+    {
+      "value": "de",
+      "label": {
+        "es": "Alemán",
+        "en": "German",
+        "pt": "Alemão",
+        "fr": "Allemand",
+        "de": "Deutsch",
+        "uk": "Німецькою",
+        "ru": "По-немецки"
+      },
+      "name": {
+        "es": "Alemán",
+        "en": "German",
+        "pt": "Alemão",
+        "fr": "Allemand",
+        "de": "Deutsch",
+        "uk": "Німецька",
+        "ru": "Немецкий"
+      }
+    },
+    {
+      "value": "pt",
+      "label": {
+        "es": "Portugués",
+        "en": "Portuguese",
+        "pt": "Português",
+        "fr": "Portugais",
+        "de": "Portugiesisch",
+        "uk": "Португальською",
+        "ru": "По-португальски"
+      },
+      "name": {
+        "es": "Portugués",
+        "en": "Portuguese",
+        "pt": "Português",
+        "fr": "Portugais",
+        "de": "Portugiesisch",
+        "uk": "Португальська",
+        "ru": "Португальский"
+      }
+    },
+    {
+      "value": "it",
+      "label": {
+        "es": "Italiano",
+        "en": "Italian",
+        "pt": "Italiano",
+        "fr": "Italien",
+        "de": "Italienisch",
+        "uk": "Італійською",
+        "ru": "По-итальянски"
+      },
+      "name": {
+        "es": "Italiano",
+        "en": "Italian",
+        "pt": "Italiano",
+        "fr": "Italien",
+        "de": "Italienisch",
+        "uk": "Італійська",
+        "ru": "Итальянский"
+      }
+    },
+    {
+      "value": "pl",
+      "label": {
+        "es": "Polaco",
+        "en": "Polish",
+        "pt": "Polaco",
+        "fr": "Polonais",
+        "de": "Polnisch",
+        "uk": "Польською",
+        "ru": "По-польски"
+      },
+      "name": {
+        "es": "Polaco",
+        "en": "Polish",
+        "pt": "Polaco",
+        "fr": "Polonais",
+        "de": "Polnisch",
+        "uk": "Польська",
+        "ru": "Польский"
+      }
+    },
+    {
+      "value": "bg",
+      "label": {
+        "es": "Búlgaro",
+        "en": "Bulgarian",
+        "pt": "Búlgaro",
+        "fr": "Bulgare",
+        "de": "Bulgarisch",
+        "uk": "Болгарською",
+        "ru": "По-болгарски"
+      },
+      "name": {
+        "es": "Búlgaro",
+        "en": "Bulgarian",
+        "pt": "Búlgaro",
+        "fr": "Bulgare",
+        "de": "Bulgarisch",
+        "uk": "Болгарська",
+        "ru": "Болгарский"
+      }
+    },
+    {
+      "value": "nl",
+      "label": {
+        "es": "Neerlandés",
+        "en": "Dutch",
+        "pt": "Neerlandês",
+        "fr": "Néerlandais",
+        "de": "Niederländisch",
+        "uk": "Нідерландською",
+        "ru": "По-нидерландски"
+      },
+      "name": {
+        "es": "Neerlandés",
+        "en": "Dutch",
+        "pt": "Neerlandês",
+        "fr": "Néerlandais",
+        "de": "Niederländisch",
+        "uk": "Нідерландська",
+        "ru": "Нидерландский"
+      }
+    },
+    {
+      "value": "zh",
+      "label": {
+        "es": "Chino mandarín",
+        "en": "Mandarin Chinese",
+        "pt": "Chinês mandarim",
+        "fr": "Chinois mandarin",
+        "de": "Mandarin-Chinesisch",
+        "uk": "Китайською (мандаринською)",
+        "ru": "По-китайски (мандарин)"
+      },
+      "name": {
+        "es": "Chino mandarín",
+        "en": "Mandarin Chinese",
+        "pt": "Chinês mandarim",
+        "fr": "Chinois mandarin",
+        "de": "Mandarin-Chinesisch",
+        "uk": "Китайська (мандаринська)",
+        "ru": "Китайский (мандаринский)"
+      }
+    },
+    {
+      "value": "gl",
+      "label": {
+        "es": "Gallego",
+        "en": "Galician",
+        "pt": "Galego",
+        "fr": "Galicien",
+        "de": "Galicisch",
+        "uk": "Галісійською",
+        "ru": "По-галисийски"
+      },
+      "name": {
+        "es": "Gallego",
+        "en": "Galician",
+        "pt": "Galego",
+        "fr": "Galicien",
+        "de": "Galicisch",
+        "uk": "Галісійська",
+        "ru": "Галисийский"
+      }
+    },
+    {
+      "value": "eu",
+      "label": {
+        "es": "Euskera",
+        "en": "Basque",
+        "pt": "Basco",
+        "fr": "Basque",
+        "de": "Baskisch",
+        "uk": "Баскською",
+        "ru": "По-баскски"
+      },
+      "name": {
+        "es": "Euskera",
+        "en": "Basque",
+        "pt": "Basco",
+        "fr": "Basque",
+        "de": "Baskisch",
+        "uk": "Баскська",
+        "ru": "Баскский"
+      }
+    },
+    {
+      "value": "lt",
+      "label": {
+        "es": "Lituano",
+        "en": "Lithuanian",
+        "pt": "Lituano",
+        "fr": "Lituanien",
+        "de": "Litauisch",
+        "uk": "Литовською",
+        "ru": "По-литовски"
+      },
+      "name": {
+        "es": "Lituano",
+        "en": "Lithuanian",
+        "pt": "Lituano",
+        "fr": "Lituanien",
+        "de": "Litauisch",
+        "uk": "Литовська",
+        "ru": "Литовский"
+      }
+    },
+    {
+      "value": "ur",
+      "label": {
+        "es": "Urdu",
+        "en": "Urdu",
+        "pt": "Urdu",
+        "fr": "Ourdou",
+        "de": "Urdu",
+        "uk": "Мовою урду",
+        "ru": "На урду"
+      },
+      "name": {
+        "es": "Urdu",
+        "en": "Urdu",
+        "pt": "Urdu",
+        "fr": "Ourdou",
+        "de": "Urdu",
+        "uk": "Урду",
+        "ru": "Урду"
+      }
+    }
+  ]
+}

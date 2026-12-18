@@ -11,6 +11,8 @@ Localized = dict[str, str]
 class AttributeOption(BaseModel):
     value: str
     label: str
+    # the bare name where it differs in use from the label (a language: "Іспанська" vs "Іспанською")
+    name: str | None = None
 
 
 class AttributeOut(BaseModel):
