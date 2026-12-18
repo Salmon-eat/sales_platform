@@ -2,7 +2,16 @@ import Link from "@/components/SiteLink";
 
 import { adminT, getAdminLocale } from "@/lib/admin-locale";
 import { adminFetch, requireAdminPage } from "@/lib/auth";
-import { EMAIL_STATUSES, emailStatus, statusBadge } from "@/lib/email-history";
+import {
+  EMAIL_STATUSES,
+  emailFilters,
+  historyApi,
+  historyHref,
+  MAX_PAGE,
+  MAX_QUERY,
+  statusBadge,
+  totalCount,
+} from "@/lib/email-history";
 
 import { AdminPager } from "../AdminPager";
 
@@ -30,10 +39,6 @@ type History = {
 };
 type Search = { q?: string; kind?: string; status?: string; page?: string };
 
-// the API's own limits for the search text and the page number
-const MAX_QUERY = 100;
-const MAX_PAGE = 1000;
-
 /** Every letter the site sent, queued or gave up on. Admins only: it shows addresses, and reads are journaled. */
 export default async function EmailsPage({
   searchParams,
@@ -47,34 +52,9 @@ export default async function EmailsPage({
   const tc = await adminT("common");
   const locale = await getAdminLocale();
   const { kinds } = await adminFetch<{ kinds: string[] }>("/admin/letters");
-  const status = emailStatus(params.status);
-  const kind = kinds.includes(params.kind ?? "") ? params.kind! : "";
-  const page = Math.min(
-    MAX_PAGE,
-    Math.max(1, Math.floor(Number(params.page)) || 1),
-  );
-  // by characters, as the API counts them, so an emoji is never cut in half
-  const q = Array.from(params.q ?? "")
-    .slice(0, MAX_QUERY)
-    .join("");
-  const query = (extra: Record<string, string | undefined>) => {
-    const qs = new URLSearchParams();
-    for (const [key, value] of Object.entries({
-      q,
-      kind,
-      status: status ?? undefined,
-      ...extra,
-    })) {
-      if (value) qs.set(key, value);
-    }
-    return `/admin/emails${qs.size ? `?${qs}` : ""}`;
-  };
-  const api = new URLSearchParams({ page: String(page) });
-  if (q) api.set("q", q);
-  if (kind) api.set("kind", kind);
-  if (status) api.set("status", status);
-  const data = await adminFetch<History>(`/admin/emails?${api}`);
-  const all = Object.values(data.counts).reduce((sum, count) => sum + count, 0);
+  const filters = emailFilters(params, kinds);
+  const { q, kind, status } = filters;
+  const data = await adminFetch<History>(historyApi(filters));
   const when = new Intl.DateTimeFormat(locale, {
     dateStyle: "short",
     timeStyle: "short",
@@ -94,17 +74,17 @@ export default async function EmailsPage({
 
       <nav className="admin-tabs">
         <Link
-          href={query({ status: "", page: undefined })}
+          href={historyHref(filters, { status: null })}
           className={
             status === null ? "admin-tab admin-tab--active" : "admin-tab"
           }
         >
-          {tc("all")} · {all}
+          {tc("all")} · {totalCount(data.counts)}
         </Link>
         {EMAIL_STATUSES.map((key) => (
           <Link
             key={key}
-            href={query({ status: key, page: undefined })}
+            href={historyHref(filters, { status: key })}
             className={
               status === key ? "admin-tab admin-tab--active" : "admin-tab"
             }
@@ -210,7 +190,7 @@ export default async function EmailsPage({
       <AdminPager
         page={data.page}
         pages={Math.min(data.pages, MAX_PAGE)}
-        link={(p) => query({ page: String(p) })}
+        link={(p) => historyHref(filters, { page: p })}
       />
     </section>
   );

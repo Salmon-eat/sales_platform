@@ -14,6 +14,7 @@ from app.models import Email, User
 from app.models.email import EMAIL_STATUSES
 
 PER_PAGE = 50
+MAX_ID = 2**31 - 1  # users.id is a PostgreSQL integer
 
 
 class EmailRow(BaseModel):
@@ -21,7 +22,8 @@ class EmailRow(BaseModel):
     kind: str
     sender: str
     user_id: int | None
-    # a queued letter has no address yet: it goes to the one the person has by then, shown here
+    # a queued letter goes to the address the person has when it is sent, so that one is shown;
+    # a finished letter shows the address it went to
     to_email: str | None
     lang: str
     subject: str | None
@@ -49,13 +51,21 @@ def _filtered(q: str | None, kind: str | None) -> Select:
         query = query.where(Email.kind == kind)
     text = (q or "").strip()
     if text:
-        # % and _ are dropped rather than escaped: nobody searches an address by them
-        like = f"%{text.replace('%', '').replace('_', '')}%"
-        found = [Email.to_email.ilike(like), User.email.ilike(like)]
-        if text.isdigit():
-            found.append(Email.user_id == int(text))
+        like = "%" + text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+        found = [Email.to_email.ilike(like, escape="\\"), User.email.ilike(like, escape="\\")]
+        person = _person_id(text)
+        if person is not None:
+            found.append(Email.user_id == person)
         query = query.where(or_(*found))
     return query
+
+
+def _person_id(text: str) -> int | None:
+    """A person number only when it is plain digits that fit the id column."""
+    if not (text.isascii() and text.isdigit()):
+        return None
+    number = int(text)
+    return number if number <= MAX_ID else None
 
 
 async def search(
@@ -95,7 +105,7 @@ def _row(email: Email, account_email: str | None) -> EmailRow:
         kind=email.kind,
         sender=email.sender,
         user_id=email.user_id,
-        to_email=email.to_email or account_email,
+        to_email=(account_email or email.to_email) if email.status == "queued" else email.to_email,
         lang=email.lang,
         subject=email.subject,
         status=email.status,

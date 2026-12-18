@@ -33,7 +33,9 @@ async def test_the_history_lists_letters_newest_first_with_counts_per_status(api
     failed = (
         await api.get("/v1/admin/emails", params={"q": "history@", "status": "failed"}, headers=admin)
     ).json()
-    assert [(row["to_email"], row["error"]) for row in failed["items"]] == [("bob.history@example.com", "refused")]
+    assert [(row["to_email"], row["error"]) for row in failed["items"]] == [
+        ("bob.history@example.com", "refused")
+    ]
     assert failed["total"] == 1
     # the tabs keep their numbers whichever one is open
     assert failed["counts"]["sent"] == 1
@@ -49,3 +51,32 @@ async def test_the_history_lists_letters_newest_first_with_counts_per_status(api
 async def test_only_admins_read_the_history(api, login):
     manager = await login.headers(await login.user(UserRole.MANAGER))
     assert (await api.get("/v1/admin/emails", headers=manager)).status_code == 403
+
+
+async def test_the_search_keeps_underscores_and_survives_a_huge_number(api, db, login):
+    db.add_all(
+        [
+            _email(to_email="ivan_petrov@example.com"),
+            # without the underscore kept, this one would match too
+            _email(to_email="ivanXpetrov@example.com"),
+        ]
+    )
+    await db.flush()
+    admin = await login.headers(await login.user(UserRole.ADMIN))
+
+    found = (await api.get("/v1/admin/emails", params={"q": "ivan_petrov"}, headers=admin)).json()
+    assert [row["to_email"] for row in found["items"]] == ["ivan_petrov@example.com"]
+    huge = await api.get("/v1/admin/emails", params={"q": "99999999999"}, headers=admin)
+    assert huge.status_code == 200
+    assert huge.json()["total"] == 0
+
+
+async def test_a_queued_letter_shows_the_address_it_will_go_to(api, db, login):
+    person = await login.user(email="new.address@example.com")
+    # a failed try went to the old address; the next one takes the account's current address
+    db.add(_email(user_id=person.id, to_email="old.address@example.com", status="queued", attempts=1))
+    await db.flush()
+    admin = await login.headers(await login.user(UserRole.ADMIN))
+
+    page = (await api.get("/v1/admin/emails", params={"q": str(person.id)}, headers=admin)).json()
+    assert [row["to_email"] for row in page["items"]] == ["new.address@example.com"]
