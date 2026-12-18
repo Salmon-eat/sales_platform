@@ -14,6 +14,7 @@ from sqlalchemy import (
     Date,
     DateTime,
     ForeignKey,
+    Index,
     Integer,
     SmallInteger,
     String,
@@ -40,9 +41,30 @@ PRODUCT_UNITS = ("hire", "month", "once")
 PRODUCT_EFFECTS = ("bump", "highlight", "top", "company_top")
 SUBSCRIPTION_STATUSES = ("active", "cancelled")
 COMMISSION_KEYS = ("parts_sale", "service_order", "auction_done", "auction_listing")
-KEY_PATTERN = r"^[a-z0-9_]{2,40}$"
+# one length for every plan and product key: an order stores the key too (orders.product)
+KEY_MAX = 30
+KEY_PATTERN = rf"^[a-z0-9_]{{2,{KEY_MAX}}}$"
 PROMO_CODE_PATTERN = r"^[A-Z0-9-]{3,30}$"
 MAX_FEATURES = 12
+
+
+# a promotion that lasts: it must last at least a day (a bump is instant)
+LASTING_EFFECTS = ("highlight", "top", "company_top")
+PRICE_HISTORY_FIELDS = ("price", "price_to", "period", "days", "max_ads")
+
+
+def product_problem(
+    kind: str, price: int | None, price_to: int | None, effect: str | None, days: int
+) -> str | None:
+    """Why a product cannot be saved as it is, or None. One rule for creating and for editing."""
+    if price_to is not None and price_to < (price or 0):
+        return "price_range"
+    if kind == "promotion":
+        if price is None or effect is None:
+            return "promotion_needs_price_and_effect"
+        if effect in LASTING_EFFECTS and days < 1:
+            return "promotion_needs_days"
+    return None
 
 
 def effect_target(effect: str | None) -> str:
@@ -64,7 +86,7 @@ class Plan(TimestampMixin, Base):
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    key: Mapped[str] = mapped_column(String(40), unique=True)
+    key: Mapped[str] = mapped_column(String(KEY_MAX), unique=True)
     line: Mapped[str] = mapped_column(String(20))
     name: Mapped[dict[str, str]] = mapped_column(JSONB)
     # null: an individual price, agreed with the team
@@ -95,10 +117,11 @@ class Product(TimestampMixin, Base):
         CheckConstraint(
             "kind <> 'promotion' OR (price IS NOT NULL AND effect IS NOT NULL)", name="promotion"
         ),
+        CheckConstraint("effect IS NULL OR effect = 'bump' OR days >= 1", name="lasting"),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    key: Mapped[str] = mapped_column(String(40), unique=True)
+    key: Mapped[str] = mapped_column(String(KEY_MAX), unique=True)
     kind: Mapped[str] = mapped_column(String(20))
     name: Mapped[dict[str, str]] = mapped_column(JSONB)
     price: Mapped[int | None] = mapped_column(Integer)
@@ -210,3 +233,25 @@ class Subscription(Base):
         if self.status == "active" and self.ends_on < today:
             return "expired"
         return self.status
+
+
+class PriceChange(Base):
+    """One changed price field of a plan or a product: who, when, from what to what. Append-only
+    (a database trigger refuses updates and deletes), like the action journal; no foreign keys, so
+    the history outlives the people and rows it names. Values are text: a period is a word."""
+
+    __tablename__ = "tariff_price_changes"
+    __table_args__ = (
+        CheckConstraint("entity IN ('plan', 'product')", name="entity"),
+        CheckConstraint(f"field IN ({_in(PRICE_HISTORY_FIELDS)})", name="field"),
+        Index("ix_tariff_price_changes_entity", "entity", "entity_id", "changed_at"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    entity: Mapped[str] = mapped_column(String(10))
+    entity_id: Mapped[int]
+    field: Mapped[str] = mapped_column(String(20))
+    old_value: Mapped[str | None] = mapped_column(String(30))
+    new_value: Mapped[str | None] = mapped_column(String(30))
+    changed_by: Mapped[int | None]
+    changed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

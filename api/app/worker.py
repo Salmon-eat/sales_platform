@@ -21,6 +21,7 @@ from app.services.chat_notify import notify_unread
 from app.services.expiry_notify import notify_expiring
 from app.services.gdpr import anonymize_expired
 from app.services.listings import expire_listings
+from app.services.payments import cancel_stale
 from app.services.searches import notify_new
 from app.services.service_requests import notify_staff
 from app.services.synonyms import collect as collect_synonyms
@@ -36,6 +37,7 @@ REQUEST_NOTICE_EVERY_MINUTES = 3
 SAVED_SEARCH_EVERY_MINUTES = 60
 # new ads bring new words; often enough to matter, rare enough to be cheap
 WORDS_EVERY_MINUTES = 30
+STALE_ORDERS_EVERY_MINUTES = 60
 
 
 async def expire_job() -> None:
@@ -49,6 +51,18 @@ async def expire_job() -> None:
     if count:
         await bump_cache_version(redis)
         logger.info("expired %s listings", count)
+
+
+async def stale_orders_job() -> None:
+    """Orders unpaid for a day are given up, so the promo code uses they held come back."""
+    try:
+        async with SessionLocal() as session:
+            count = await cancel_stale(session)
+    except Exception:
+        logger.exception("cancel_stale failed")
+        return
+    if count:
+        logger.info("cancelled %s unpaid orders", count)
 
 
 async def seo_recount_job() -> None:
@@ -175,6 +189,9 @@ async def main() -> None:
     )
     scheduler.add_job(
         search_words_job, "interval", minutes=WORDS_EVERY_MINUTES, id="search_words", coalesce=True
+    )
+    scheduler.add_job(
+        stale_orders_job, "interval", minutes=STALE_ORDERS_EVERY_MINUTES, id="stale_orders", coalesce=True
     )
     scheduler.add_job(synonyms_job, "cron", hour=3, minute=20, id="synonym_proposals", coalesce=True)
     scheduler.add_job(analytics_cleanup_job, "cron", hour=4, id="analytics_cleanup", coalesce=True)

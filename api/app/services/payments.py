@@ -15,10 +15,11 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import Counter
 from datetime import UTC, datetime, timedelta
 
 from fastapi import HTTPException, status
-from sqlalchemy import select, update
+from sqlalchemy import case, func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
@@ -31,13 +32,16 @@ STRIPE_API = "https://api.stripe.com/v1/checkout/sessions"
 TIMEOUT = 15
 # a callback older than this is not worth trusting
 WEBHOOK_TOLERANCE = 300
+# an order nobody paid within a day is given up, and the promo code use it held comes back
+STALE_AFTER = timedelta(hours=24)
 
 
 async def create(
     session: AsyncSession, user: User, product_key: str, target_id: int, promo_code: str | None = None
 ) -> Order:
-    """An order is written down first; nothing is switched on until it is paid. A promo code that
-    takes the whole price makes it paid at once, with nothing charged."""
+    """An order is written down first; nothing is switched on until it is paid. A promo code keeps a
+    use for the order from the start, so a limited code is never given out more times than allowed; a
+    code that takes the whole price makes the order paid at once, with nothing charged."""
     try:
         product = await pricing.get(session, product_key)
     except KeyError as exc:
@@ -64,6 +68,7 @@ async def create(
     code = None
     if promo_code and promo_code.strip():
         code = await pricing.check_promo_code(session, promo_code, product)
+        await _reserve(session, code.id)
         amount = pricing.discounted(amount, code)
 
     order = Order(
@@ -71,50 +76,131 @@ async def create(
         listing_id=listing_id,
         company_id=company_id,
         product=product.key,
+        effect=product.effect,
         days=product.days,
         amount=amount,
         currency=pricing.CURRENCY,
         promo_code_id=code.id if code else None,
     )
     session.add(order)
+    await session.flush()
+    if amount == 0:
+        # one transaction: the code's use and the paid order exist together or not at all
+        await _settle(session, order, "promo", code.code if code else None)
     await session.commit()
     await session.refresh(order)
-    if amount == 0:
-        return await mark_paid(session, order, "promo", code.code if code else None)
     return order
+
+
+async def _reserve(session: AsyncSession, code_id: int) -> None:
+    """Take one use of a code in a single statement, so two buyers at once can't both take the last."""
+    taken = await session.scalar(
+        update(PromoCode)
+        .where(
+            PromoCode.id == code_id,
+            PromoCode.active,
+            or_(PromoCode.max_uses.is_(None), PromoCode.uses < PromoCode.max_uses),
+        )
+        .values(uses=PromoCode.uses + 1)
+        .returning(PromoCode.id)
+        .execution_options(synchronize_session=False)
+    )
+    if taken is None:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "promo_code_used_up")
+
+
+async def _release(session: AsyncSession, code_ids: list[int]) -> None:
+    """Give back the uses unpaid orders held, one statement for all codes, never below zero."""
+    counts = Counter(i for i in code_ids if i)
+    if not counts:
+        return
+    await session.execute(
+        update(PromoCode)
+        .where(PromoCode.id.in_(counts))
+        .values(uses=func.greatest(PromoCode.uses - case(dict(counts), value=PromoCode.id, else_=0), 0))
+        .execution_options(synchronize_session=False)
+    )
 
 
 async def mark_paid(
     session: AsyncSession, order: Order, provider: str, reference: str | None = None
 ) -> Order:
-    """The one place where anything is switched on, and only the first time."""
-    if order.applied_at is not None:
-        return order
+    """The one place where anything is switched on, and only the first time: the order row is locked,
+    so two callbacks for the same payment at once switch it on once."""
+    locked = await session.scalar(
+        select(Order)
+        .where(Order.id == order.id)
+        .with_for_update()
+        .execution_options(populate_existing=True)
+    )
+    if locked is None or locked.applied_at is not None:
+        await session.commit()  # releases the lock
+        return locked or order
+    await _settle(session, locked, provider, reference)
+    await session.commit()
+    await session.refresh(locked)
+    return locked
+
+
+async def _settle(session: AsyncSession, order: Order, provider: str, reference: str | None) -> None:
+    """Paid and switched on, without committing; the caller holds the order row."""
     now = datetime.now(UTC)
+    if order.status == "cancelled" and order.promo_code_id:
+        # paid after all (a late card payment): it takes its use of the code again, whatever the limit,
+        # because the money is in
+        await session.execute(
+            update(PromoCode)
+            .where(PromoCode.id == order.promo_code_id)
+            .values(uses=PromoCode.uses + 1)
+            .execution_options(synchronize_session=False)
+        )
     order.status, order.provider, order.provider_ref = "paid", provider, reference
     order.paid_at = order.paid_at or now
     await _apply(session, order, now)
-    if order.promo_code_id:
-        # counted when the money is in, so unpaid orders never use a code up; one statement, so two
-        # payments at once both count
-        await session.execute(
-            update(PromoCode).where(PromoCode.id == order.promo_code_id).values(uses=PromoCode.uses + 1)
-        )
     order.applied_at = now
+
+
+async def cancel_unpaid(session: AsyncSession, order_id: int) -> bool:
+    """Cancel an order nobody paid, and give back the code use it held. False if it was not waiting."""
+    row = (
+        await session.execute(
+            update(Order)
+            .where(Order.id == order_id, Order.status == "new", Order.applied_at.is_(None))
+            .values(status="cancelled")
+            .returning(Order.promo_code_id)
+        )
+    ).first()
+    if row is None:
+        return False
+    await _release(session, [row.promo_code_id])
     await session.commit()
-    await session.refresh(order)
-    return order
+    return True
+
+
+async def cancel_stale(session: AsyncSession, older_than: timedelta = STALE_AFTER) -> int:
+    """Orders left unpaid for a day are cancelled, so the code uses they held come back."""
+    cutoff = datetime.now(UTC) - older_than
+    rows = (
+        await session.execute(
+            update(Order)
+            .where(Order.status == "new", Order.applied_at.is_(None), Order.created_at < cutoff)
+            .values(status="cancelled")
+            .returning(Order.promo_code_id)
+        )
+    ).all()
+    await _release(session, [r.promo_code_id for r in rows])
+    await session.commit()
+    return len(rows)
 
 
 async def _apply(session: AsyncSession, order: Order, now: datetime) -> None:
-    """Giving the buyer what they paid for; time bought adds onto time already there. The product's
-    effect decides what happens, so a renamed or repriced product still works for old orders."""
-    product = await pricing.by_key(session, order.product)
-    effect = product.effect if product else None
+    """Giving the buyer what they paid for; time bought adds onto time already there. The effect was
+    copied onto the order when it was made, so a later edit of the product changes nothing here."""
+    effect = order.effect
     if order.listing_id:
         listing = await session.get(Listing, order.listing_id)
         if listing is None:
-            log.warning("order %s paid for a listing that is gone", order.id)
+            log.warning("order %s paid for a listing that is gone; nothing switched on", order.id)
             return
         if effect == "bump":
             listing.bumped_at = now
@@ -123,13 +209,18 @@ async def _apply(session: AsyncSession, order: Order, now: datetime) -> None:
         elif effect == "top":
             listing.promoted_until = _extend(listing.promoted_until, order.days, now)
         else:
-            log.warning("order %s: product %s has nothing to switch on for an ad", order.id, order.product)
+            log.warning("order %s (%s) has nothing to switch on for an ad", order.id, order.product)
     elif order.company_id:
         company = await session.get(Company, order.company_id)
         if company is None:
-            log.warning("order %s paid for a company that is gone", order.id)
+            log.warning("order %s paid for a company that is gone; nothing switched on", order.id)
             return
-        company.promoted_until = _extend(company.promoted_until, order.days, now)
+        if effect == "company_top":
+            company.promoted_until = _extend(company.promoted_until, order.days, now)
+        else:
+            log.warning("order %s (%s) has nothing to switch on for a firm", order.id, order.product)
+    else:
+        log.warning("order %s has no ad or firm; nothing switched on", order.id)
 
 
 def _extend(current: datetime | None, days: int, now: datetime) -> datetime:

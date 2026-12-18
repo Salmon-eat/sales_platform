@@ -17,7 +17,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import SessionDep, require_admin, require_staff
-from app.models import Commission, Plan, Product, PromoCode, StartOffer, User
+from app.models import Commission, Plan, PriceChange, Product, PromoCode, StartOffer, User
 from app.models.i18n import LANGS
 from app.models.tariff import (
     KEY_PATTERN,
@@ -25,10 +25,12 @@ from app.models.tariff import (
     PLAN_ACTIONS,
     PLAN_LINES,
     PLAN_PERIODS,
+    PRICE_HISTORY_FIELDS,
     PRODUCT_EFFECTS,
     PRODUCT_KINDS,
     PRODUCT_UNITS,
     PROMO_CODE_PATTERN,
+    product_problem,
 )
 from app.schemas.common import Lang
 from app.services import subscriptions
@@ -86,12 +88,61 @@ class _Featured(_Translated):
         return cleaned
 
 
-async def _commit_unique(session: AsyncSession, what: str) -> None:
+UNIQUE_VIOLATION = "23505"
+
+
+def _is_unique_violation(exc: IntegrityError) -> bool:
+    return (getattr(exc.orig, "sqlstate", None) or getattr(exc.orig, "pgcode", None)) == UNIQUE_VIOLATION
+
+
+async def _flush_unique(session: AsyncSession, what: str) -> None:
+    """Write a new row; a key or code already taken is "<what>_exists", any other refusal is not."""
     try:
-        await session.commit()
+        await session.flush()
     except IntegrityError as exc:
         await session.rollback()
-        raise HTTPException(status.HTTP_409_CONFLICT, f"{what}_exists") from exc
+        if _is_unique_violation(exc):
+            raise HTTPException(status.HTTP_409_CONFLICT, f"{what}_exists") from exc
+        raise
+
+
+def _prices(row: Any) -> dict[str, Any]:
+    return {f: getattr(row, f) for f in PRICE_HISTORY_FIELDS if hasattr(row, f)}
+
+
+def _as_text(value: Any) -> str | None:
+    return None if value is None else str(value)
+
+
+def _record_prices(session: AsyncSession, entity: str, row: Any, before: dict[str, Any], user: User) -> None:
+    """One history row per price field that changed (all set fields, for a new row)."""
+    session.add_all(
+        PriceChange(
+            entity=entity,
+            entity_id=row.id,
+            field=field,
+            old_value=_as_text(before.get(field)),
+            new_value=_as_text(value),
+            changed_by=user.id,
+        )
+        for field, value in _prices(row).items()
+        if before.get(field) != value
+    )
+
+
+def _check_product(product: Product, changes: dict[str, Any] | None = None) -> None:
+    """The product as it would be after the changes; checked before anything is written."""
+    after = {f: getattr(product, f) for f in ("kind", "price", "price_to", "effect", "days")}
+    columns = Product.__table__.columns
+    # the same rule as _patch: a null for a column that may not be empty leaves it as it is
+    after.update(
+        {k: v for k, v in (changes or {}).items() if k in after and (v is not None or columns[k].nullable)}
+    )
+    problem = product_problem(
+        after["kind"], after["price"], after["price_to"], after["effect"], after["days"]
+    )
+    if problem:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, problem)
 
 
 def _patch(row: Any, body: BaseModel) -> None:
@@ -160,7 +211,9 @@ async def list_plans(session: SessionDep, user: Staff) -> list[Plan]:
 async def create_plan(body: PlanIn, session: SessionDep, user: Admin) -> Plan:
     plan = Plan(**body.model_dump())
     session.add(plan)
-    await _commit_unique(session, "plan")
+    await _flush_unique(session, "plan")
+    _record_prices(session, "plan", plan, {}, user)
+    await session.commit()
     await session.refresh(plan)
     return plan
 
@@ -170,7 +223,9 @@ async def update_plan(plan_id: int, body: PlanPatch, session: SessionDep, user: 
     plan = await session.get(Plan, plan_id)
     if plan is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "not_found")
+    before = _prices(plan)
     _patch(plan, body)
+    _record_prices(session, "plan", plan, before, user)
     await session.commit()
     await session.refresh(plan)
     return plan
@@ -190,12 +245,6 @@ class ProductIn(_Translated):
     effect: Effect | None = None
     active: bool = True
     sort: Annotated[int, Field(ge=0, le=10_000)] = 0
-
-    @model_validator(mode="after")
-    def _promotion_is_buyable(self) -> "ProductIn":
-        if self.kind == "promotion" and (self.price is None or self.effect is None):
-            raise ValueError("a promotion needs a price and an effect")
-        return self
 
 
 class ProductPatch(_Translated):
@@ -235,8 +284,11 @@ async def list_products(session: SessionDep, user: Staff) -> list[Product]:
 @router.post("/products", response_model=ProductOut, status_code=status.HTTP_201_CREATED)
 async def create_product(body: ProductIn, session: SessionDep, user: Admin) -> Product:
     product = Product(**body.model_dump())
+    _check_product(product)
     session.add(product)
-    await _commit_unique(session, "product")
+    await _flush_unique(session, "product")
+    _record_prices(session, "product", product, {}, user)
+    await session.commit()
     await session.refresh(product)
     return product
 
@@ -246,11 +298,10 @@ async def update_product(product_id: int, body: ProductPatch, session: SessionDe
     product = await session.get(Product, product_id)
     if product is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "not_found")
+    _check_product(product, body.model_dump(exclude_unset=True))
+    before = _prices(product)
     _patch(product, body)
-    if product.kind == "promotion" and (product.price is None or product.effect is None):
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "promotion_needs_price_and_effect")
-    if product.price_to is not None and product.price_to < (product.price or 0):
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "price_range")
+    _record_prices(session, "product", product, before, user)
     await session.commit()
     await session.refresh(product)
     return product
@@ -403,7 +454,8 @@ async def create_promo_code(body: PromoCodeIn, session: SessionDep, user: Admin)
     data["products"] = await _known_promotions(session, body.products)
     code = PromoCode(**data)
     session.add(code)
-    await _commit_unique(session, "promo_code")
+    await _flush_unique(session, "promo_code")
+    await session.commit()
     await session.refresh(code)
     return code
 
@@ -504,3 +556,37 @@ async def create_subscription(body: SubscriptionIn, session: SessionDep, user: A
 async def cancel_subscription(subscription_id: int, session: SessionDep, user: Admin) -> dict[str, Any]:
     row = await subscriptions.cancel(session, subscription_id)
     return await subscriptions.as_dict(session, row)
+
+
+# ---------------------------------------------------------------------------- price history
+
+
+class PriceChangeOut(BaseModel):
+    id: int
+    entity: str
+    entity_id: int
+    field: str
+    old_value: str | None
+    new_value: str | None
+    changed_by: int | None
+    changed_at: datetime
+
+
+@router.get("/price-changes", response_model=list[PriceChangeOut])
+async def price_changes(
+    session: SessionDep,
+    user: Staff,
+    entity: Literal["plan", "product"] | None = None,
+    entity_id: int | None = None,
+    limit: Annotated[int, Query(ge=1, le=500)] = 200,
+) -> list[PriceChange]:
+    """Who changed which price, when, from what to what; newest first."""
+    query = select(PriceChange)
+    if entity:
+        query = query.where(PriceChange.entity == entity)
+    if entity_id is not None:
+        query = query.where(PriceChange.entity_id == entity_id)
+    rows = await session.scalars(
+        query.order_by(PriceChange.changed_at.desc(), PriceChange.id.desc()).limit(limit)
+    )
+    return list(rows)

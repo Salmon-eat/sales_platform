@@ -11,7 +11,9 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 
 from app.api.deps import RedisDep, SessionDep, require_admin, require_staff
-from app.models import Order, User
+from app.models import Order, Product, User
+from app.models.i18n import tr
+from app.schemas.common import Lang
 from app.services import payments
 from app.services.cache import bump_cache_version
 
@@ -31,6 +33,7 @@ async def orders(
     user: Staff,
     status_: Annotated[str | None, Query(alias="status")] = None,
     limit: Annotated[int, Query(ge=1, le=200)] = 100,
+    lang: Lang = "uk",
 ) -> list[dict[str, Any]]:
     conds = [Order.status == status_] if status_ else []
     rows = (
@@ -43,6 +46,13 @@ async def orders(
     buyers = {}
     if buyer_ids:
         buyers = {u.id: u for u in await session.scalars(select(User).where(User.id.in_(buyer_ids)))}
+    # the product's name in the admin's language, one query for the whole page; a product taken out
+    # of the catalogue keeps its key as the name
+    keys = {o.product for o in rows}
+    names = {}
+    if keys:
+        products = await session.scalars(select(Product).where(Product.key.in_(keys)))
+        names = {p.key: tr(p.name, lang) for p in products}
     out = []
     for order in rows:
         buyer = buyers.get(order.user_id) if order.user_id else None
@@ -50,6 +60,8 @@ async def orders(
             {
                 "id": order.id,
                 "product": order.product,
+                "product_name": names.get(order.product) or order.product,
+                "effect": order.effect,
                 "days": order.days,
                 "amount": order.amount,
                 "currency": order.currency,
@@ -84,10 +96,10 @@ async def mark_paid(
 
 @router.post("/{order_id}/cancel", status_code=204)
 async def cancel(order_id: int, session: SessionDep, user: Admin) -> None:
+    """Give up an unpaid order; a promo code use it held comes back."""
+    if await payments.cancel_unpaid(session, order_id):
+        return
     order = await session.get(Order, order_id)
     if order is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "not_found")
-    if order.status == "paid":
-        raise HTTPException(status.HTTP_409_CONFLICT, "already_paid")
-    order.status = "cancelled"
-    await session.commit()
+    raise HTTPException(status.HTTP_409_CONFLICT, "already_paid" if order.status == "paid" else "not_waiting")

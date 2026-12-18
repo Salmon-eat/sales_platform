@@ -1,13 +1,16 @@
 """Tariffs: prices come from the tables the admin edits, promo codes, the free start period and
 plans given by hand. Seeds from migration 0072 are in the test database."""
 
-from datetime import date, timedelta
+from datetime import UTC, date, datetime, timedelta
 
 import pytest
 from fastapi import HTTPException
 from sqlalchemy import event, select, update
+from sqlalchemy.exc import DBAPIError, IntegrityError
+from sqlalchemy.orm.attributes import set_committed_value
 
-from app.models import Order, Plan, Product, PromoCode, StartOffer, Subscription, UserRole
+from app.api.routes.admin_tariffs import _flush_unique
+from app.models import Order, Plan, PriceChange, Product, PromoCode, StartOffer, Subscription, UserRole
 from app.services import payments, pricing, subscriptions
 
 TODAY = pricing.today()
@@ -149,21 +152,105 @@ async def _ad(make, login):
     return owner, await make.listing(owner)
 
 
-async def test_a_promo_code_lowers_the_order_and_counts_once_when_paid(db, make, login):
+async def test_a_promo_code_lowers_the_order_and_holds_a_use_from_the_start(db, make, login):
     owner, ad = await _ad(make, login)
     code = PromoCode(code="START10", percent=10, max_uses=5)
     db.add(code)
     await db.commit()
 
     order = await payments.create(db, owner, "highlight_7", ad.id, " start10 ")
-    assert (order.amount, order.promo_code_id, order.status) == (449, code.id, "new")
+    assert (order.amount, order.promo_code_id, order.status, order.effect) == (
+        449,
+        code.id,
+        "new",
+        "highlight",
+    )
     await db.refresh(code)
-    assert code.uses == 0  # an unpaid order does not use the code up
+    assert code.uses == 1  # held by the unpaid order, so a limited code is never over-given
 
     await payments.mark_paid(db, order, "manual")
     await payments.mark_paid(db, order, "manual")  # a second callback changes nothing
     await db.refresh(code)
     assert code.uses == 1
+
+
+async def test_the_last_use_goes_to_the_first_order_only(db, make, login):
+    owner, ad = await _ad(make, login)
+    db.add(PromoCode(code="ONCE", amount=100, max_uses=1))
+    await db.commit()
+    await payments.create(db, owner, "highlight_7", ad.id, "ONCE")
+    with pytest.raises(HTTPException) as refused:
+        await payments.create(db, owner, "highlight_7", ad.id, "ONCE")
+    assert refused.value.detail == "promo_code_used_up"
+
+
+async def test_cancelling_an_unpaid_order_gives_the_use_back(db, make, login, api):
+    owner, ad = await _ad(make, login)
+    code = PromoCode(code="BACK", amount=100, max_uses=1)
+    db.add(code)
+    await db.commit()
+    order = await payments.create(db, owner, "highlight_7", ad.id, "BACK")
+    admin = await login.headers(await login.user(UserRole.ADMIN))
+    assert (await api.post(f"/v1/admin/orders/{order.id}/cancel", headers=admin)).status_code == 204
+    again = await api.post(f"/v1/admin/orders/{order.id}/cancel", headers=admin)
+    assert (again.status_code, again.json()["detail"]) == (409, "not_waiting")
+    await db.refresh(code)
+    assert code.uses == 0
+    # the use is free again, and a cancelled order can't go to the card page
+    await payments.create(db, owner, "highlight_7", ad.id, "BACK")
+    checkout = await api.post(f"/v1/my/orders/{order.id}/checkout", headers=await login.headers(owner))
+    assert (checkout.status_code, checkout.json()["detail"]) == (409, "order_not_waiting")
+
+
+async def test_orders_unpaid_for_a_day_are_given_up_and_free_their_uses(db, make, login):
+    owner, ad = await _ad(make, login)
+    code = PromoCode(code="STALE", amount=100, max_uses=3)
+    db.add(code)
+    await db.commit()
+    old = [await payments.create(db, owner, "highlight_7", ad.id, "STALE") for _ in range(2)]
+    fresh = await payments.create(db, owner, "highlight_7", ad.id, "STALE")
+    paid = await payments.create(db, owner, "top_7", ad.id)
+    await payments.mark_paid(db, paid, "manual")
+    a_day_ago = datetime.now(UTC) - timedelta(hours=25)
+    await db.execute(
+        update(Order).where(Order.id.in_([o.id for o in [*old, paid]])).values(created_at=a_day_ago)
+    )
+    await db.commit()
+
+    assert await payments.cancel_stale(db) == 2
+    await db.refresh(code)
+    assert code.uses == 1  # only the fresh order still holds one
+    states = dict((await db.execute(select(Order.id, Order.status).where(Order.user_id == owner.id))).all())
+    assert [states[o.id] for o in old] == ["cancelled", "cancelled"]
+    assert (states[fresh.id], states[paid.id]) == ("new", "paid")
+
+    # a card payment that lands after all still switches the order on, and takes its use again
+    late = await payments.mark_paid(db, old[0], "card", "pi_late")
+    await db.refresh(code)
+    assert (late.status, code.uses) == ("paid", 2)
+
+
+async def test_a_second_handler_with_an_old_copy_of_the_order_does_not_apply_it_again(db, make, login):
+    owner, ad = await _ad(make, login)
+    order = await payments.create(db, owner, "top_7", ad.id)
+    await payments.mark_paid(db, order, "card", "pi_1")
+    await db.refresh(ad)
+    first_until = ad.promoted_until
+    # what a concurrent callback would hold: a copy read before the first one finished
+    set_committed_value(order, "applied_at", None)
+    await payments.mark_paid(db, order, "card", "pi_1")
+    await db.refresh(ad)
+    assert ad.promoted_until == first_until
+
+
+async def test_an_order_keeps_the_effect_it_was_bought_with(db, make, login):
+    owner, ad = await _ad(make, login)
+    order = await payments.create(db, owner, "highlight_7", ad.id)
+    await db.execute(update(Product).where(Product.key == "highlight_7").values(effect="top"))
+    await db.commit()
+    await payments.mark_paid(db, order, "manual")
+    await db.refresh(ad)
+    assert ad.highlighted_until is not None and ad.promoted_until is None
 
 
 async def test_a_code_that_takes_everything_makes_the_order_paid_at_once(db, make, login):
@@ -172,6 +259,8 @@ async def test_a_code_that_takes_everything_makes_the_order_paid_at_once(db, mak
     await db.commit()
     order = await payments.create(db, owner, "highlight_15", ad.id, "FREE")
     assert (order.amount, order.status, order.provider) == (0, "paid", "promo")
+    code = await db.scalar(select(PromoCode).where(PromoCode.code == "FREE"))
+    assert code.uses == 1
     await db.refresh(ad)
     assert ad.highlighted_until is not None
 
@@ -282,6 +371,32 @@ async def test_the_admin_creates_plans_products_offers_codes_and_edits_commissio
         headers=admin,
     )
     assert (product.status_code, product.json()["target"]) == (201, "listing")
+    long_key = await api.post(
+        "/v1/admin/products",
+        json={"key": "k" * 31, "kind": "service", "name": {"es": "Largo"}},
+        headers=admin,
+    )
+    assert long_key.status_code == 422  # keys fit orders.product (30)
+    no_days = await api.post(
+        "/v1/admin/products",
+        json={"key": "top_0", "kind": "promotion", "name": {"es": "Top"}, "price": 100, "effect": "top"},
+        headers=admin,
+    )
+    assert (no_days.status_code, no_days.json()["detail"]) == (422, "promotion_needs_days")
+    bump = await api.post(
+        "/v1/admin/products",
+        json={"key": "bump_2", "kind": "promotion", "name": {"es": "Subir"}, "price": 100, "effect": "bump"},
+        headers=admin,
+    )
+    assert bump.status_code == 201  # a bump is instant
+    shortened = await api.patch(f"/v1/admin/products/{product.json()['id']}", json={"days": 0}, headers=admin)
+    assert (shortened.status_code, shortened.json()["detail"]) == (422, "promotion_needs_days")
+    bad_range = await api.post(
+        "/v1/admin/products",
+        json={"key": "svc_x", "kind": "service", "name": {"es": "S"}, "price": 500, "price_to": 100},
+        headers=admin,
+    )
+    assert (bad_range.status_code, bad_range.json()["detail"]) == (422, "price_range")
 
     offer = await api.post(
         "/v1/admin/start-offers",
@@ -316,7 +431,9 @@ async def test_the_admin_creates_plans_products_offers_codes_and_edits_commissio
 # ---------------------------------------------------------------------------- plans given by hand
 
 
-async def test_a_plan_given_by_hand_keeps_its_price_and_can_be_cancelled(db, api, login, make):
+async def test_a_plan_given_by_hand_keeps_its_price_and_can_be_cancelled(db, api, login, make, monkeypatch):
+    # inside the month given below, whatever day the tests run
+    monkeypatch.setattr(subscriptions, "today", lambda: date(2027, 2, 1))
     admin_user = await login.user(UserRole.ADMIN)
     admin = await login.headers(admin_user)
     person = await login.user(email="Client@Example.test")
@@ -400,3 +517,62 @@ async def test_each_subscription_gets_its_own_names_and_the_list_costs_the_same(
     await subscriptions.as_dicts(db, many)
     assert (short, len(queries)) == (2, 3)  # plans and people, plus firms when there are any
     assert await subscriptions.as_dicts(db, []) == []
+
+
+# ---------------------------------------------------------------------------- price history
+
+
+async def test_every_price_change_is_kept_and_cannot_be_rewritten(db, api, login):
+    admin_user = await login.user(UserRole.ADMIN)
+    admin = await login.headers(admin_user)
+    product = await db.scalar(select(Product).where(Product.key == "highlight_30"))
+    await api.patch(
+        f"/v1/admin/products/{product.id}", json={"price": 2499, "name": {"es": "X"}}, headers=admin
+    )
+    await api.patch(f"/v1/admin/products/{product.id}", json={"sort": 3}, headers=admin)  # not a price
+    made = await api.post(
+        "/v1/admin/plans",
+        json={"key": "trial", "line": "citobazar", "name": {"es": "Prueba"}, "price": 0, "period": "once"},
+        headers=admin,
+    )
+
+    manager = await login.headers(await login.user(UserRole.MANAGER))
+    changes = (
+        await api.get(
+            "/v1/admin/price-changes", params={"entity": "product", "entity_id": product.id}, headers=manager
+        )
+    ).json()
+    assert [(c["field"], c["old_value"], c["new_value"], c["changed_by"]) for c in changes] == [
+        ("price", "1999", "2499", admin_user.id)
+    ]
+    plan_changes = (
+        await api.get(
+            "/v1/admin/price-changes",
+            params={"entity": "plan", "entity_id": made.json()["id"]},
+            headers=admin,
+        )
+    ).json()
+    assert sorted((c["field"], c["old_value"], c["new_value"]) for c in plan_changes) == [
+        ("period", None, "once"),
+        ("price", None, "0"),
+    ]
+
+    with pytest.raises(DBAPIError):
+        async with db.begin_nested():
+            await db.execute(update(PriceChange).values(new_value="1"))
+
+
+async def test_only_a_taken_key_is_reported_as_existing(db):
+    # breaks a check, not a unique key: the error is not turned into "*_exists"
+    db.add(Product(key="broken", kind="promotion", name={"es": "x"}, price=None))
+    with pytest.raises(IntegrityError):
+        await _flush_unique(db, "product")
+
+
+async def test_the_admin_orders_list_names_each_product(db, api, login, make):
+    owner, ad = await _ad(make, login)
+    await payments.create(db, owner, "highlight_7", ad.id)
+    admin = await login.headers(await login.user(UserRole.ADMIN))
+    rows = (await api.get("/v1/admin/orders", params={"lang": "uk"}, headers=admin)).json()
+    mine = next(r for r in rows if r["listing_id"] == ad.id)
+    assert (mine["product_name"], mine["effect"]) == ("Виділення на 7 днів", "highlight")

@@ -17,6 +17,7 @@ from app.core.pro_directions import DIRECTIONS
 from app.models import Order, Resume
 from app.models.listing import MAX_PHOTOS
 from app.models.review import MAX_REPLY, MAX_REVIEW
+from app.models.tariff import KEY_MAX
 from app.schemas.chat import ChatItem, ChatOut, MessageIn, MessageReportIn, StartChatIn
 from app.schemas.common import Lang
 from app.schemas.company import CompanyActionIn, CompanyIn, MyCompanyOut
@@ -431,7 +432,7 @@ async def delete_search(search_id: int, user: CurrentUser, session: SessionDep) 
 
 
 class OrderIn(BaseModel):
-    product: str = Field(max_length=30)
+    product: str = Field(max_length=KEY_MAX)
     # the ad or the firm it is for
     target_id: int
     promo_code: str | None = Field(None, max_length=30)
@@ -471,6 +472,9 @@ async def checkout(order_id: int, user: CurrentUser, session: SessionDep) -> dic
         raise HTTPException(status.HTTP_404_NOT_FOUND, "not_found")
     if order.status == "paid":
         raise HTTPException(status.HTTP_409_CONFLICT, "already_paid")
+    if order.status != "new":
+        # given up (unpaid for a day, or by the team): order again rather than pay for a dead one
+        raise HTTPException(status.HTTP_409_CONFLICT, "order_not_waiting")
     site = settings.public_site_url.rstrip("/")
     url = await payments.checkout_url(
         order,

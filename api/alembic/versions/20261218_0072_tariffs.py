@@ -7,6 +7,8 @@ programmer; orders and subscriptions keep the price they were made at.
 
 - plans, products, start_offers, promo_codes, commissions, subscriptions;
 - orders.promo_code_id; orders.provider may now be "promo" (a code took the whole price);
+- orders.effect: what an order switches on, copied from the product (old orders: from their key);
+- tariff_price_changes: the append-only history of price changes;
 - seeds: the prices from the client's proposal. The old promotions keep their keys, so unpaid old
   orders still resolve; "highlight for 7 days" and "top for 7 days" get the new prices, the plain
   "bump" is kept but switched off. Commissions are all off.
@@ -691,7 +693,7 @@ def upgrade() -> None:
     plans = op.create_table(
         "plans",
         sa.Column("id", sa.Integer(), primary_key=True),
-        sa.Column("key", sa.String(40), nullable=False),
+        sa.Column("key", sa.String(30), nullable=False),
         sa.Column("line", sa.String(20), nullable=False),
         sa.Column("name", postgresql.JSONB(), nullable=False),
         sa.Column("price", sa.Integer()),
@@ -704,16 +706,18 @@ def upgrade() -> None:
         sa.Column("sort", sa.SmallInteger(), server_default="0", nullable=False),
         *_timestamps(),
         sa.UniqueConstraint("key", name="uq_plans_key"),
-        sa.CheckConstraint("line IN ('citobazar', 'pro')", name="ck_plans_line"),
-        sa.CheckConstraint("period IS NULL OR period IN ('month', 'year', 'once')", name="ck_plans_period"),
-        sa.CheckConstraint("action IN ('post', 'choose', 'request', 'quote')", name="ck_plans_action"),
-        sa.CheckConstraint("price IS NULL OR price >= 0", name="ck_plans_price"),
-        sa.CheckConstraint("max_ads IS NULL OR max_ads > 0", name="ck_plans_max_ads"),
+        sa.CheckConstraint("line IN ('citobazar', 'pro')", name=op.f("ck_plans_line")),
+        sa.CheckConstraint(
+            "period IS NULL OR period IN ('month', 'year', 'once')", name=op.f("ck_plans_period")
+        ),
+        sa.CheckConstraint("action IN ('post', 'choose', 'request', 'quote')", name=op.f("ck_plans_action")),
+        sa.CheckConstraint("price IS NULL OR price >= 0", name=op.f("ck_plans_price")),
+        sa.CheckConstraint("max_ads IS NULL OR max_ads > 0", name=op.f("ck_plans_max_ads")),
     )
     products = op.create_table(
         "products",
         sa.Column("id", sa.Integer(), primary_key=True),
-        sa.Column("key", sa.String(40), nullable=False),
+        sa.Column("key", sa.String(30), nullable=False),
         sa.Column("kind", sa.String(20), nullable=False),
         sa.Column("name", postgresql.JSONB(), nullable=False),
         sa.Column("price", sa.Integer()),
@@ -725,17 +729,25 @@ def upgrade() -> None:
         sa.Column("sort", sa.SmallInteger(), server_default="0", nullable=False),
         *_timestamps(),
         sa.UniqueConstraint("key", name="uq_products_key"),
-        sa.CheckConstraint("kind IN ('promotion', 'service')", name="ck_products_kind"),
-        sa.CheckConstraint("unit IS NULL OR unit IN ('hire', 'month', 'once')", name="ck_products_unit"),
+        sa.CheckConstraint("kind IN ('promotion', 'service')", name=op.f("ck_products_kind")),
+        sa.CheckConstraint(
+            "unit IS NULL OR unit IN ('hire', 'month', 'once')", name=op.f("ck_products_unit")
+        ),
         sa.CheckConstraint(
             "effect IS NULL OR effect IN ('bump', 'highlight', 'top', 'company_top')",
-            name="ck_products_effect",
+            name=op.f("ck_products_effect"),
         ),
-        sa.CheckConstraint("price IS NULL OR price >= 0", name="ck_products_price"),
-        sa.CheckConstraint("price_to IS NULL OR price_to >= coalesce(price, 0)", name="ck_products_price_to"),
-        sa.CheckConstraint("days >= 0", name="ck_products_days"),
+        sa.CheckConstraint("price IS NULL OR price >= 0", name=op.f("ck_products_price")),
         sa.CheckConstraint(
-            "kind <> 'promotion' OR (price IS NOT NULL AND effect IS NOT NULL)", name="ck_products_promotion"
+            "price_to IS NULL OR price_to >= coalesce(price, 0)", name=op.f("ck_products_price_to")
+        ),
+        sa.CheckConstraint("days >= 0", name=op.f("ck_products_days")),
+        sa.CheckConstraint(
+            "kind <> 'promotion' OR (price IS NOT NULL AND effect IS NOT NULL)",
+            name=op.f("ck_products_promotion"),
+        ),
+        sa.CheckConstraint(
+            "effect IS NULL OR effect = 'bump' OR days >= 1", name=op.f("ck_products_lasting")
         ),
     )
     offers = op.create_table(
@@ -748,7 +760,7 @@ def upgrade() -> None:
         sa.Column("paid_promotion", sa.Boolean(), server_default="true", nullable=False),
         sa.Column("active", sa.Boolean(), server_default="true", nullable=False),
         *_timestamps(),
-        sa.CheckConstraint("ends_on IS NULL OR ends_on >= starts_on", name="ck_start_offers_dates"),
+        sa.CheckConstraint("ends_on IS NULL OR ends_on >= starts_on", name=op.f("ck_start_offers_dates")),
     )
     op.create_table(
         "promo_codes",
@@ -764,12 +776,14 @@ def upgrade() -> None:
         sa.Column("active", sa.Boolean(), server_default="true", nullable=False),
         sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
         sa.UniqueConstraint("code", name="uq_promo_codes_code"),
-        sa.CheckConstraint("(percent IS NULL) <> (amount IS NULL)", name="ck_promo_codes_one_discount"),
-        sa.CheckConstraint("percent IS NULL OR percent BETWEEN 1 AND 100", name="ck_promo_codes_percent"),
-        sa.CheckConstraint("amount IS NULL OR amount > 0", name="ck_promo_codes_amount"),
-        sa.CheckConstraint("max_uses IS NULL OR max_uses > 0", name="ck_promo_codes_max_uses"),
-        sa.CheckConstraint("uses >= 0", name="ck_promo_codes_uses"),
-        sa.CheckConstraint("code = upper(code)", name="ck_promo_codes_upper"),
+        sa.CheckConstraint("(percent IS NULL) <> (amount IS NULL)", name=op.f("ck_promo_codes_one_discount")),
+        sa.CheckConstraint(
+            "percent IS NULL OR percent BETWEEN 1 AND 100", name=op.f("ck_promo_codes_percent")
+        ),
+        sa.CheckConstraint("amount IS NULL OR amount > 0", name=op.f("ck_promo_codes_amount")),
+        sa.CheckConstraint("max_uses IS NULL OR max_uses > 0", name=op.f("ck_promo_codes_max_uses")),
+        sa.CheckConstraint("uses >= 0", name=op.f("ck_promo_codes_uses")),
+        sa.CheckConstraint("code = upper(code)", name=op.f("ck_promo_codes_upper")),
     )
     commissions = op.create_table(
         "commissions",
@@ -781,16 +795,16 @@ def upgrade() -> None:
         sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
         sa.CheckConstraint(
             "key IN ('parts_sale', 'service_order', 'auction_done', 'auction_listing')",
-            name="ck_commissions_key",
+            name=op.f("ck_commissions_key"),
         ),
         sa.CheckConstraint(
-            "percent_min IS NULL OR percent_min BETWEEN 0 AND 10000", name="ck_commissions_percent_min"
+            "percent_min IS NULL OR percent_min BETWEEN 0 AND 10000", name=op.f("ck_commissions_percent_min")
         ),
         sa.CheckConstraint(
             "percent_max IS NULL OR percent_max >= coalesce(percent_min, 0)",
-            name="ck_commissions_percent_max",
+            name=op.f("ck_commissions_percent_max"),
         ),
-        sa.CheckConstraint("fixed_from IS NULL OR fixed_from >= 0", name="ck_commissions_fixed_from"),
+        sa.CheckConstraint("fixed_from IS NULL OR fixed_from >= 0", name=op.f("ck_commissions_fixed_from")),
     )
     op.create_table(
         "subscriptions",
@@ -825,9 +839,11 @@ def upgrade() -> None:
         ),
         sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
         sa.Column("cancelled_at", sa.DateTime(timezone=True)),
-        sa.CheckConstraint("(user_id IS NULL) <> (company_id IS NULL)", name="ck_subscriptions_one_owner"),
-        sa.CheckConstraint("status IN ('active', 'cancelled')", name="ck_subscriptions_status"),
-        sa.CheckConstraint("ends_on >= starts_on", name="ck_subscriptions_dates"),
+        sa.CheckConstraint(
+            "(user_id IS NULL) <> (company_id IS NULL)", name=op.f("ck_subscriptions_one_owner")
+        ),
+        sa.CheckConstraint("status IN ('active', 'cancelled')", name=op.f("ck_subscriptions_status")),
+        sa.CheckConstraint("ends_on >= starts_on", name=op.f("ck_subscriptions_dates")),
     )
     op.create_index("ix_subscriptions_user_id", "subscriptions", ["user_id"])
     op.create_index("ix_subscriptions_company_id", "subscriptions", ["company_id"])
@@ -839,6 +855,61 @@ def upgrade() -> None:
             sa.Integer(),
             sa.ForeignKey("promo_codes.id", ondelete="SET NULL", name="fk_orders_promo_code_id_promo_codes"),
         ),
+    )
+    # what an order switches on, copied from the product when ordered; old orders get it from their key
+    op.add_column("orders", sa.Column("effect", sa.String(20)))
+    op.create_check_constraint(
+        op.f("ck_orders_effect"),
+        "orders",
+        "effect IS NULL OR effect IN ('bump', 'highlight', 'top', 'company_top')",
+    )
+    op.execute(
+        """
+        UPDATE orders SET effect = CASE
+            WHEN product = 'bump' THEN 'bump'
+            WHEN product LIKE 'highlight\\_%' THEN 'highlight'
+            WHEN product LIKE 'top\\_%' THEN 'top'
+            WHEN product LIKE 'company\\_top\\_%' THEN 'company_top'
+        END
+        """
+    )
+
+    # the history of price changes: append-only, like the action journal
+    op.create_table(
+        "tariff_price_changes",
+        sa.Column("id", sa.Integer(), primary_key=True),
+        sa.Column("entity", sa.String(10), nullable=False),
+        sa.Column("entity_id", sa.Integer(), nullable=False),
+        sa.Column("field", sa.String(20), nullable=False),
+        sa.Column("old_value", sa.String(30)),
+        sa.Column("new_value", sa.String(30)),
+        sa.Column("changed_by", sa.Integer()),
+        sa.Column("changed_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
+        sa.CheckConstraint("entity IN ('plan', 'product')", name=op.f("ck_tariff_price_changes_entity")),
+        sa.CheckConstraint(
+            "field IN ('price', 'price_to', 'period', 'days', 'max_ads')",
+            name=op.f("ck_tariff_price_changes_field"),
+        ),
+    )
+    op.create_index(
+        "ix_tariff_price_changes_entity", "tariff_price_changes", ["entity", "entity_id", "changed_at"]
+    )
+    op.execute(
+        """
+        CREATE FUNCTION tariff_price_changes_append_only() RETURNS trigger LANGUAGE plpgsql AS $$
+        BEGIN
+            RAISE EXCEPTION 'tariff_price_changes is append-only';
+        END;
+        $$
+        """
+    )
+    op.execute(
+        "CREATE TRIGGER tariff_price_changes_no_change BEFORE UPDATE OR DELETE ON tariff_price_changes "
+        "FOR EACH ROW EXECUTE FUNCTION tariff_price_changes_append_only()"
+    )
+    op.execute(
+        "CREATE TRIGGER tariff_price_changes_no_truncate BEFORE TRUNCATE ON tariff_price_changes "
+        "FOR EACH STATEMENT EXECUTE FUNCTION tariff_price_changes_append_only()"
     )
 
     op.bulk_insert(plans, PLANS)
@@ -860,6 +931,10 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
+    op.drop_table("tariff_price_changes")
+    op.execute("DROP FUNCTION tariff_price_changes_append_only()")
+    op.drop_constraint(op.f("ck_orders_effect"), "orders", type_="check")
+    op.drop_column("orders", "effect")
     op.drop_column("orders", "promo_code_id")
     op.drop_index("ix_subscriptions_company_id", table_name="subscriptions")
     op.drop_index("ix_subscriptions_user_id", table_name="subscriptions")
