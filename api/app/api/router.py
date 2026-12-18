@@ -6,6 +6,7 @@ from app.api.routes import (
     admin,
     admin_analytics,
     admin_audit,
+    admin_campaigns,
     admin_companies,
     admin_content,
     admin_emails,
@@ -93,4 +94,5 @@ admin_router.include_router(admin_other_professions.router)
 admin_router.include_router(admin_content.router)
 admin_router.include_router(admin_letters.router)
 admin_router.include_router(admin_emails.router)
+admin_router.include_router(admin_campaigns.router)
 api_router.include_router(admin_router)

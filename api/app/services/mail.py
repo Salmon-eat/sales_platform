@@ -32,6 +32,12 @@ def _reply_to(sender: str) -> str | None:
     return settings.support_email if sender == "support" else None
 
 
+def _leave_headers(one_click: str) -> dict[str, str]:
+    """The headers that let a mail app offer its own "unsubscribe" with one click (RFC 8058);
+    Gmail and Yahoo require them on bulk mail."""
+    return {"List-Unsubscribe": f"<{one_click}>", "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"}
+
+
 def _send_resend(to: str, letter: Rendered, sender: str, key: str | None) -> None:
     fields = {
         "from": _from(sender),
@@ -42,6 +48,8 @@ def _send_resend(to: str, letter: Rendered, sender: str, key: str | None) -> Non
     }
     if reply_to := _reply_to(sender):
         fields["reply_to"] = reply_to
+    if letter.one_click:
+        fields["headers"] = _leave_headers(letter.one_click)
     payload = json.dumps(fields).encode()
     request = urllib.request.Request(
         RESEND_URL,
@@ -68,6 +76,8 @@ def _send_smtp(to: str, letter: Rendered, sender: str, key: str | None) -> None:
         message["Reply-To"] = reply_to
     message["To"] = to
     message["Subject"] = letter.subject
+    for name, value in (_leave_headers(letter.one_click) if letter.one_click else {}).items():
+        message[name] = value
     message.set_content(letter.text)
     message.add_alternative(letter.html, subtype="html")
     with smtplib.SMTP(settings.smtp_host, settings.smtp_port, timeout=15) as smtp:

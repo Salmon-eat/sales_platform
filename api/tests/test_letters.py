@@ -63,7 +63,8 @@ def test_a_site_path_becomes_a_full_address_and_a_full_one_stays() -> None:
 
 def test_every_letter_is_written_in_every_language() -> None:
     assert set(PLAIN) | {"new_ads"} | set(EVENT_PAYLOADS) == set(KINDS)
-    assert set(EVENT_PAYLOADS) == set(event_letters.KINDS)
+    # every queued kind has a sample, except campaigns: their text is the team's, previewed on their own page
+    assert set(EVENT_PAYLOADS) == set(event_letters.KINDS) - {"campaign"} == set(event_letters.EDITABLE)
     builders = {
         **PLAIN,
         **{

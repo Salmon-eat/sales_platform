@@ -16,8 +16,8 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import Email, User
-from app.services import mail
-from app.services.event_letters import KINDS
+from app.services import letter_texts, mail
+from app.services.event_letters import KINDS, Consent
 from app.services.letters import Letter, render
 from app.services.notify import language_of, reachable
 
@@ -120,10 +120,12 @@ async def deliver(session: AsyncSession, user: User, letter: Letter) -> bool:
     return await record(session, letter, user.email, user_id=user.id)
 
 
-def _can_receive(user: User | None, optional: bool) -> bool:
+def _can_receive(user: User | None, consent: Consent) -> bool:
     if user is None or not user.is_active or not user.email:
         return False
-    return user.notify_email or not optional
+    if consent == "newsletter":
+        return user.marketing == "on"
+    return consent == "always" or user.notify_email
 
 
 async def send_due(session: AsyncSession) -> int:
@@ -135,6 +137,8 @@ async def send_due(session: AsyncSession) -> int:
     sending and committing does not deliver it twice through Resend. A refused letter waits
     RETRY_AFTER and is given up after MAX_ATTEMPTS."""
     sent = 0
+    # the team's wording, read once per kind and language in a run
+    wording: dict[tuple[str, str], dict[str, str]] = {}
     for _ in range(BATCH):
         row = await session.scalar(
             select(Email)
@@ -147,21 +151,24 @@ async def send_due(session: AsyncSession) -> int:
             break
         # one person per letter, read inside its own transaction: a queue, not a page of rows
         user = await session.get(User, row.user_id) if row.user_id else None
-        sent += await _send_one(row, user)
+        key = (row.kind, row.lang)
+        if key not in wording:
+            wording[key] = await letter_texts.overrides(session, *key)
+        sent += await _send_one(row, user, wording[key])
         await session.commit()
     return sent
 
 
-async def _send_one(row: Email, user: User | None) -> int:
+async def _send_one(row: Email, user: User | None, overrides: dict[str, str]) -> int:
     kind = KINDS.get(row.kind)
     if kind is None:
         _finish(row, "failed", "unknown kind")
         return 0
-    if not _can_receive(user, kind.optional):
+    if not _can_receive(user, kind.consent):
         _finish(row, "skipped", "no address, account closed or letters switched off")
         return 0
     assert user is not None
-    letter = kind.build(row.lang, row.payload, None)
+    letter = kind.build(row.lang, row.payload, overrides)
     error = await mail.try_send(user.email, render(letter), letter.sender, key=f"email-{row.id}")
     row.to_email, row.subject, row.attempts = user.email, letter.subject[:300], row.attempts + 1
     if error is None:

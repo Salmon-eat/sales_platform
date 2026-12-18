@@ -16,6 +16,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import settings
 from app.models import MarketingConsent, User
 from app.services import notify
+from app.services.letters import Unsubscribe
 
 # the wording of the consent on the site; bump it when the text changes, the log keeps which one was seen
 TEXT_VERSION = "2026-12-18"
@@ -65,7 +66,18 @@ def read_token(token: str, purpose: str, max_age: int | None) -> tuple[int, int]
 
 def unsubscribe_url(user: User) -> str:
     """The leave link every newsletter letter must carry."""
-    return notify.newsletter_leave_url(notify.language_of(user), make_token("unsubscribe", user.id))
+    return leave_links(user).page
+
+
+def leave_links(user: User) -> Unsubscribe:
+    """Both ways out of a newsletter letter, with one token: the leave page, and the API address a mail
+    app POSTs to for its own one-click "unsubscribe" (RFC 8058)."""
+    token = make_token("unsubscribe", user.id)
+    site = settings.public_site_url.rstrip("/")
+    return Unsubscribe(
+        page=notify.newsletter_leave_url(notify.language_of(user), token),
+        one_click=f"{site}/v1/newsletter/unsubscribe?t={token}",
+    )
 
 
 # ------------------------------------------------------------------------------------------------ steps

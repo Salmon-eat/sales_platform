@@ -7,14 +7,15 @@ all build it the same way. Every kind has the same text fields (subject, title, 
 so the team can later change any of them per language without touching code.
 """
 
+import re
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from datetime import date
-from typing import Any
+from typing import Any, Literal
 
 from app.core.config import settings
 from app.models.i18n import url_prefix
-from app.services.letters import Button, Item, Letter, absolute
+from app.services.letters import Button, Item, Letter, Unsubscribe, absolute
 from app.services.notify import account_url, page_url
 
 # the text fields every kind has; placeholders in braces come from the payload
@@ -593,15 +594,19 @@ def _site() -> str:
     return settings.public_site_url.rstrip("/")
 
 
+# who may get a kind of letter, besides having an active account with an address:
+# always: whatever the switches say (a receipt, a check of their ad, a reply from support);
+# notices: unless they switched "email me" off (news about their vacancy, a plan ending);
+# newsletter: only while they said yes to news and offers (models.user.User.marketing)
+Consent = Literal["always", "notices", "newsletter"]
+
+
 @dataclass(frozen=True)
 class Kind:
-    """One kind of event letter: how it is built and whether the person's "email me" switch stops it.
-
-    A receipt, a check of their ad or firm, a reply from support: the person needs these whatever the
-    switch says. News about their vacancy or a plan ending are notices the switch turns off."""
+    """One kind of queued letter: how it is built, who may get it and which address it comes from."""
 
     build: Callable[[str, Mapping[str, Any], Mapping[str, str] | None], Letter]
-    optional: bool
+    consent: Consent
     sender: str = "noreply"
 
 
@@ -717,14 +722,41 @@ def support_reply(lang: str, data: Mapping[str, Any], overrides: Mapping[str, st
     return _letter("support_reply", lang, {"number": data.get("number", "")}, words, url, items=(reply,))
 
 
+def campaign(lang: str, data: Mapping[str, Any], overrides: Mapping[str, str] | None = None) -> Letter:
+    """A newsletter letter (models.campaign): the team's own text, frozen in the payload when the
+    campaign was sent, with the reader's own way out. It has no editable default texts."""
+    del overrides
+    label, url = data.get("button_label"), data.get("button_url")
+    leave_page, one_click = data.get("leave_page"), data.get("leave_one_click")
+    return Letter(
+        kind="campaign",
+        sender=KINDS["campaign"].sender,
+        lang=lang,
+        subject=data.get("subject", ""),
+        title=data.get("title", ""),
+        paragraphs=paragraphs(data.get("body", "")),
+        button=Button(label, absolute(url) or url) if label and url else None,
+        unsubscribe=Unsubscribe(leave_page, one_click) if leave_page and one_click else None,
+    )
+
+
+def paragraphs(body: str) -> tuple[str, ...]:
+    """Plain text as the team typed it: an empty line starts a new paragraph."""
+    return tuple(part.strip() for part in re.split(r"\n\s*\n", body) if part.strip())
+
+
 KINDS: dict[str, Kind] = {
-    "payment_ok": Kind(payment_ok, optional=False),
-    "subscription_ending": Kind(subscription_ending, optional=False),
-    "ad_published": Kind(ad_published, optional=False),
-    "ad_rejected": Kind(ad_rejected, optional=False),
-    "company_approved": Kind(company_approved, optional=False, sender="support"),
-    "company_rejected": Kind(company_rejected, optional=False, sender="support"),
-    "company_verified": Kind(company_verified, optional=False, sender="support"),
-    "job_response": Kind(job_response, optional=True),
-    "support_reply": Kind(support_reply, optional=False, sender="support"),
+    "payment_ok": Kind(payment_ok, consent="always"),
+    "subscription_ending": Kind(subscription_ending, consent="always"),
+    "ad_published": Kind(ad_published, consent="always"),
+    "ad_rejected": Kind(ad_rejected, consent="always"),
+    "company_approved": Kind(company_approved, consent="always", sender="support"),
+    "company_rejected": Kind(company_rejected, consent="always", sender="support"),
+    "company_verified": Kind(company_verified, consent="always", sender="support"),
+    "job_response": Kind(job_response, consent="notices"),
+    "support_reply": Kind(support_reply, consent="always", sender="support"),
+    "campaign": Kind(campaign, consent="newsletter", sender="info"),
 }
+
+# the kinds whose words the team can change per language (models.email.LetterText)
+EDITABLE = tuple(TEXTS)

@@ -15,7 +15,7 @@ from app.core.config import settings
 from app.models import Listing, ListingTranslation, ServiceRequest
 from app.models.i18n import url_prefix
 from app.search.service import search_listings
-from app.services import event_letters
+from app.services import event_letters, letter_texts
 from app.services.accounts import code_letter
 from app.services.chat_notify import unread_letter
 from app.services.expiry_notify import message_for
@@ -116,7 +116,8 @@ async def _published(session: AsyncSession, redis: Redis, lang: str) -> Letter:
     if cards:
         card = cards[0]
         payload |= {"title": card.title, "url": f"/{url_prefix(lang)}/{card.path}", "photo": card.photo}
-    return event_letters.KINDS["ad_published"].build(lang, payload, None)
+    wording = await letter_texts.overrides(session, "ad_published", lang)
+    return event_letters.KINDS["ad_published"].build(lang, payload, wording)
 
 
 async def sample(kind: str, lang: str, session: AsyncSession, redis: Redis) -> Letter:
@@ -125,5 +126,6 @@ async def sample(kind: str, lang: str, session: AsyncSession, redis: Redis) -> L
     if kind == "ad_published":
         return await _published(session, redis, lang)
     if kind in EVENT_PAYLOADS:
-        return event_letters.KINDS[kind].build(lang, EVENT_PAYLOADS[kind], None)
+        wording = await letter_texts.overrides(session, kind, lang)
+        return event_letters.KINDS[kind].build(lang, EVENT_PAYLOADS[kind], wording)
     return PLAIN[kind](lang)

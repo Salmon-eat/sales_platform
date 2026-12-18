@@ -9,6 +9,7 @@ from app.models.application import (
 )
 from app.models.audit import AuditEntry
 from app.models.base import Base
+from app.models.campaign import CAMPAIGN_STATUSES, Campaign
 from app.models.chat import MAX_MESSAGE, Conversation, ConversationMessage, MessageReport, UserBlock
 from app.models.company import COMPANY_STATUSES, MAX_CATEGORIES, Company
 from app.models.contact_request import (
@@ -19,7 +20,7 @@ from app.models.contact_request import (
     ContactRequest,
     ContactRequestPhoto,
 )
-from app.models.email import EMAIL_SENDERS, EMAIL_STATUSES, Email
+from app.models.email import EMAIL_SENDERS, EMAIL_STATUSES, Email, LetterText
 from app.models.enums import UserRole
 from app.models.listing import (
     CONTRACTS,
@@ -57,6 +58,9 @@ __all__ = [
     "EMAIL_SENDERS",
     "EMAIL_STATUSES",
     "Email",
+    "LetterText",
+    "CAMPAIGN_STATUSES",
+    "Campaign",
     "ServiceRequest",
     "ServiceRequestEvent",
     "STOP_WORD_GROUPS",

@@ -37,6 +37,36 @@ class Button:
     url: str
 
 
+# the footer of a newsletter letter: why it came and how to stop it
+LEAVE = {
+    "es": ("Recibes este correo porque aceptaste noticias y ofertas de Citobazar.", "Darse de baja"),
+    "en": ("You get this email because you agreed to news and offers from Citobazar.", "Unsubscribe"),
+    "pt": ("Recebe este e-mail porque aceitou novidades e ofertas da Citobazar.", "Cancelar subscrição"),
+    "fr": (
+        "Vous recevez cet e-mail car vous avez accepté les actualités et offres de Citobazar.",
+        "Se désabonner",
+    ),
+    "de": (
+        "Du erhältst diese E-Mail, weil du Neuigkeiten und Angebote von Citobazar zugestimmt hast.",
+        "Abmelden",
+    ),
+    "uk": ("Ви отримали цей лист, бо погодилися на новини й пропозиції Citobazar.", "Відписатися"),
+    "ru": (
+        "Вы получили это письмо, потому что согласились на новости и предложения Citobazar.",
+        "Отписаться",
+    ),
+}
+
+
+@dataclass(frozen=True)
+class Unsubscribe:
+    """How a newsletter reader leaves: a page with a button, and the address mail apps POST to when
+    the reader presses their own "unsubscribe" (RFC 8058, the List-Unsubscribe header)."""
+
+    page: str
+    one_click: str
+
+
 @dataclass(frozen=True)
 class Item:
     """One line of a list: an ad, a message, a request. A photo is optional and never carries meaning."""
@@ -68,6 +98,8 @@ class Letter:
     notes: tuple[str, ...] = ()
     # the line a mail app shows next to the subject before the letter is opened
     preheader: str = ""
+    # only newsletter letters: every one of them must let the reader leave
+    unsubscribe: Unsubscribe | None = None
 
 
 @dataclass(frozen=True)
@@ -75,6 +107,8 @@ class Rendered:
     subject: str
     html: str
     text: str
+    # the List-Unsubscribe address of a newsletter letter, for the mail headers
+    one_click: str | None = None
 
 
 def absolute(url: str | None) -> str | None:
@@ -156,6 +190,21 @@ def _button_html(button: Button) -> str:
     )
 
 
+def _leave(letter: Letter) -> tuple[str, str]:
+    return LEAVE.get(letter.lang, LEAVE["es"])
+
+
+def _leave_html(letter: Letter) -> str:
+    if letter.unsubscribe is None:
+        return ""
+    why, label = _leave(letter)
+    return (
+        f'<br><span style="font-size:13px">{escape(why)} '
+        f'<a href="{_a(letter.unsubscribe.page)}" style="color:{MUTED};text-decoration:underline">'
+        f"{escape(label)}</a></span>"
+    )
+
+
 def render_html(letter: Letter) -> str:
     support = settings.support_email
     body: list[str] = []
@@ -215,7 +264,7 @@ def render_html(letter: Letter) -> str:
  line-height:22px;color:{MUTED}">
 Citobazar<br>{escape(SUPPORT.get(letter.lang, SUPPORT["es"]))}:
 <a href="mailto:{_a(support)}" style="color:{BUTTON};text-decoration:none">{escape(support)}</a>
-</div></td></tr>
+{_leave_html(letter)}</div></td></tr>
 </table>
 </td></tr>
 </table>
@@ -244,8 +293,16 @@ def render_text(letter: Letter) -> str:
         lines += [f"{letter.button.label}: {letter.button.url}", ""]
     lines += [f"{note}\n" for note in letter.notes]
     lines.append(f"Citobazar · {SUPPORT.get(letter.lang, SUPPORT['es'])}: {settings.support_email}")
+    if letter.unsubscribe:
+        why, label = _leave(letter)
+        lines += ["", why, f"{label}: {letter.unsubscribe.page}"]
     return "\n".join(lines)
 
 
 def render(letter: Letter) -> Rendered:
-    return Rendered(subject=letter.subject, html=render_html(letter), text=render_text(letter))
+    return Rendered(
+        subject=letter.subject,
+        html=render_html(letter),
+        text=render_text(letter),
+        one_click=letter.unsubscribe.one_click if letter.unsubscribe else None,
+    )

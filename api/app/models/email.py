@@ -10,7 +10,7 @@ of a letter (a sign-in code must not sit in a table).
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, SmallInteger, String, func, text
+from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, SmallInteger, String, Text, func, text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -52,3 +52,22 @@ class Email(Base):
     )
     next_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class LetterText(Base):
+    """The team's own wording of an event letter in one language. An empty field keeps our default
+    (services.event_letters.TEXTS), so a reset is deleting the row."""
+
+    __tablename__ = "letter_texts"
+
+    kind: Mapped[str] = mapped_column(String(30), primary_key=True)
+    lang: Mapped[str] = mapped_column(String(2), primary_key=True)
+    subject: Mapped[str | None] = mapped_column(String(300))
+    title: Mapped[str | None] = mapped_column(String(300))
+    intro: Mapped[str | None] = mapped_column(Text)
+    button: Mapped[str | None] = mapped_column(String(100))
+    note: Mapped[str | None] = mapped_column(Text)
+    updated_by: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
