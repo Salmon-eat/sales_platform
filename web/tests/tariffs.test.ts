@@ -6,7 +6,6 @@ import {
   centsToEuros,
   eurosToCents,
   formatMoney,
-  linesOf,
   offerMonths,
   paidAfterStart,
   percentToBasis,
@@ -104,11 +103,4 @@ test("percentages are kept in basis points", () => {
   assert.equal(percentToBasis("101"), undefined);
   assert.equal(basisToPercent(250), "2.5");
   assert.equal(basisToPercent(null), "");
-});
-
-test("features typed one per line", () => {
-  assert.deepEqual(linesOf(" Бізнес-профіль \n\n Пріоритетна підтримка\r\n"), [
-    "Бізнес-профіль",
-    "Пріоритетна підтримка",
-  ]);
 });

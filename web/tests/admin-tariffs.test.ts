@@ -61,6 +61,27 @@ test("a plan form becomes the API body, in cents, with features matched by line"
   });
 });
 
+test("a feature missing in one language keeps the next ones in their places", () => {
+  const parsed = planBody(
+    form({
+      line: "pro",
+      name_es: "PRO",
+      price: "",
+      action: "request",
+      features_es: "Uno\nDos\nTres",
+      features_en: "One\n\nThree",
+      features_uk: "\n\n",
+    }),
+    false,
+  );
+  assert.ok(parsed.ok);
+  assert.deepEqual(parsed.body.features, [
+    { es: "Uno", en: "One" },
+    { es: "Dos" },
+    { es: "Tres", en: "Three" },
+  ]);
+});
+
 test("an edited plan never sends its key; the wrong field is named", () => {
   const base = { line: "pro", name_es: "PRO", price: "", action: "request" };
   const edited = planBody(form({ ...base, key: "changed" }), false);

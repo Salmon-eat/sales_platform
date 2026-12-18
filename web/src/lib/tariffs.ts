@@ -195,11 +195,3 @@ export function percentToBasis(text: string): number | null | undefined {
   const points = Math.round(Number(clean) * 100);
   return points <= 10000 ? points : undefined;
 }
-
-/** Text typed one item per line ("features") -> the list, empty lines dropped. */
-export function linesOf(text: string): string[] {
-  return text
-    .split(/\r?\n/)
-    .map((line) => line.trim())
-    .filter(Boolean);
-}

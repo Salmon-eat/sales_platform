@@ -5,7 +5,7 @@
  * fallback everywhere).
  */
 import { LOCALES } from "@/i18n/routing";
-import { eurosToCents, linesOf, percentToBasis } from "@/lib/tariffs";
+import { eurosToCents, percentToBasis } from "@/lib/tariffs";
 
 export type Texts = Partial<Record<(typeof LOCALES)[number], string>>;
 
@@ -188,23 +188,35 @@ function names(fields: Fields, prefix: string): Texts {
   return out;
 }
 
-/** features_es, features_en ... typed one per line -> [{es, en, ...}, ...], matched by line number. */
+/**
+ * features_es, features_en ... typed one per line -> [{es, en, ...}, ...], matched by line number.
+ * An empty line keeps its place, so a feature missing in one language does not shift the next ones
+ * onto it; a line empty in every language is dropped (the API drops it too).
+ */
 function features(fields: Fields): Texts[] {
   const byLang = LOCALES.map(
-    (lang) => [lang, linesOf(text(fields, `features_${lang}`))] as const,
+    (lang) =>
+      [
+        lang,
+        text(fields, `features_${lang}`)
+          .split(/\r?\n/)
+          .map((line) => line.trim()),
+      ] as const,
   );
   const count = Math.max(0, ...byLang.map(([, lines]) => lines.length));
   const out: Texts[] = [];
   for (let i = 0; i < count; i++) {
     const feature: Texts = {};
     for (const [lang, lines] of byLang) if (lines[i]) feature[lang] = lines[i];
+    if (Object.keys(feature).length === 0) continue;
     if (!feature.es) throw new FieldError("features_es");
     out.push(feature);
   }
   return out;
 }
 
-const KEY = /^[a-z0-9_]{2,40}$/;
+// the API keeps keys to 30 characters (orders store the key in a 30-character column)
+const KEY = /^[a-z0-9_]{2,30}$/;
 
 function key(fields: Fields): string {
   const value = text(fields, "key");
