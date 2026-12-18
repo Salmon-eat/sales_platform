@@ -32,6 +32,7 @@ export async function Footer() {
       title: t("footer.service"),
       items: [
         page("publish"),
+        { label: t("tariffs.metaTitle"), route: { type: "agency", key: "tariffs" } },
         { label: t("companies.title"), route: { type: "companies" } },
         { label: t("blog.title"), route: { type: "blog" } },
       ],

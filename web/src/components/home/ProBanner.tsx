@@ -3,8 +3,7 @@ import Link from "@/components/SiteLink";
 import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@/i18n/routing";
-import { PRO_REQUEST_ANCHOR } from "@/components/pro/ProPage";
-import { localizedPath } from "@/lib/routes";
+import { localizedPath, PRO_REQUEST_ANCHOR } from "@/lib/routes";
 
 import { CountUp } from "./CountUp";
 import { PRO_STATS } from "./pro-stats";

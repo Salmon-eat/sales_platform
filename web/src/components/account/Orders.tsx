@@ -1,13 +1,17 @@
 import { getTranslations } from "next-intl/server";
 
-import { myOrders } from "@/app/[locale]/order-actions";
+import { getPrices, myOrders } from "@/app/[locale]/order-actions";
 import type { Locale } from "@/i18n/routing";
 
 /** What I bought and whether it has been paid; receipts are kept after the ad is gone. */
 export async function Orders({ locale }: { locale: Locale }) {
   const t = await getTranslations("promote");
-  const orders = await myOrders();
+  const [orders, prices] = await Promise.all([myOrders(), getPrices(locale)]);
   if (orders.length === 0) return null;
+  // the name from today's price list; an extra no longer sold keeps its old label (or its key)
+  const names = new Map(prices.products.map((product) => [product.key, product.name]));
+  const nameOf = (key: string) =>
+    names.get(key) ?? (t.has(key as "bump") ? t(key as "bump") : key);
 
   const money = new Intl.NumberFormat(locale, { style: "currency", currency: "EUR" });
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "Europe/Madrid" });
@@ -20,7 +24,7 @@ export async function Orders({ locale }: { locale: Locale }) {
       <ul className="order-list">
         {orders.map((order) => (
           <li key={order.id} className="order-row">
-            <span>{t(order.product as "bump")}</span>
+            <span>{nameOf(order.product)}</span>
             <span className="muted small">
               {order.listing_id ? `#${order.listing_id}` : ""} · {date.format(new Date(order.created_at))}
             </span>

@@ -21,7 +21,7 @@ export async function MyAds({ locale }: { locale: Locale }) {
     accountFetch<MyListing[]>(`/my/listings?lang=${locale}`)
       .then((rows) => rows ?? [])
       .catch(() => []),
-    getPrices(),
+    getPrices(locale),
   ]);
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "Europe/Madrid" });
 

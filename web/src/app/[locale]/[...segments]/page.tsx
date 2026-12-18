@@ -6,6 +6,8 @@ import { AuctionsSoon } from "@/components/auctions/AuctionsSoon";
 import { StaticPage } from "@/components/content/StaticPage";
 import { ListingPage, listingMetadata } from "@/components/listing/ListingPage";
 import { ProPage } from "@/components/pro/ProPage";
+import { ProTariffsPage } from "@/components/tariffs/ProTariffsPage";
+import { TariffsPage } from "@/components/tariffs/TariffsPage";
 import { ListPage, listMetadata } from "@/components/search/ListPage";
 import { SearchAll, searchAllMetadata } from "@/components/search/SearchAll";
 import { BlogList, blogMetadata, PostPage as BlogPost, postMetadata } from "@/components/blog/BlogPages";
@@ -59,7 +61,13 @@ async function resolve({ params, searchParams }: Props): Promise<Target> {
   return { kind: "api", locale, resolved };
 }
 
-const AGENCY_TITLES = { drivers: "drivers.title", pro: "proPage.metaTitle", auctions: "auctions.title" } as const satisfies Record<AgencyKey, string>;
+const AGENCY_TITLES = {
+  drivers: "drivers.title",
+  pro: "proPage.metaTitle",
+  auctions: "auctions.title",
+  tariffs: "tariffs.metaTitle",
+  proTariffs: "tariffs.proMetaTitle",
+} as const satisfies Record<AgencyKey, string>;
 
 async function routeTitle(locale: Locale, route: AppRoute): Promise<string> {
   const t = await getTranslations({ locale });
@@ -117,6 +125,8 @@ export default async function ResolvedPage(props: Props) {
   if (route.type === "agency") {
     if (route.key === "pro") return <ProPage locale={locale} />;
     if (route.key === "auctions") return <AuctionsSoon locale={locale} />;
+    if (route.key === "tariffs") return <TariffsPage locale={locale} />;
+    if (route.key === "proTariffs") return <ProTariffsPage locale={locale} />;
     // the drivers' landing became the drivers' job search: the transport jobs with their filters (client's
     // spec, 2026-12-08); old links and the footer still lead here
     const taxonomy = await orFallback(getTaxonomy(locale), { sections: [] });

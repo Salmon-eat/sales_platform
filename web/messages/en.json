@@ -280,7 +280,8 @@
     "step4Text": "in your company",
     "partner": "Your recruitment partner",
     "sectors": "Logistics · Transport · Industry · Services · And more",
-    "requestTitle": "Request staff"
+    "requestTitle": "Request staff",
+    "pricesLink": "CITOBAZAR PRO pricing"
   },
   "placeholder": {
     "home": "Home"
@@ -1147,13 +1148,9 @@
   },
   "promote": {
     "bump": "Raise it",
-    "bump_hint": "The ad goes back to the top of the newest ones",
     "highlight_7": "Highlight",
-    "highlight_7_hint": "A coloured frame in the lists for a week",
     "top_7": "To the top",
-    "top_7_hint": "The block above the lists, one week",
     "company_top_30": "Featured company",
-    "company_top_30_hint": "First place in the directory for a month",
     "ordered": "Order created. As soon as the payment arrives, it switches on.",
     "ordersTitle": "My orders",
     "howToPay": "Card payments are coming. For now write to us and we will send the transfer details.",
@@ -1169,8 +1166,14 @@
       "company_not_active": "The company page has to be in the directory first.",
       "unknown_product": "There is no such service.",
       "payments_not_configured": "Card payments are not set up yet.",
-      "payment_failed": "The payment service is not answering. Try again later."
-    }
+      "payment_failed": "The payment service is not answering. Try again later.",
+      "unknown_promo_code": "There is no such promo code.",
+      "promo_code_expired": "The promo code has expired.",
+      "promo_code_used_up": "The promo code has been used up.",
+      "promo_code_not_for_product": "This promo code is not valid for this service."
+    },
+    "code": "Promo code",
+    "codeHint": "if you have one"
   },
   "compare": {
     "add": "Compare",
@@ -1705,5 +1708,36 @@
       "signed_out": "Sign in again.",
       "generic": "Something went wrong. Try again."
     }
+  },
+  "tariffs": {
+    "metaTitle": "Citobazar pricing",
+    "proMetaTitle": "Citobazar PRO pricing",
+    "title": "Citobazar pricing",
+    "offerTitle": "Launch offer: basic listings are free",
+    "offerMonths": "{months, plural, one {The first month} other {The first # months}}: basic listings are free",
+    "offerPromotion": "Paid promotion only if you want it",
+    "offerUntil": "until {date}",
+    "afterStart": "After the launch period",
+    "atStart": "at launch",
+    "individual": "Custom price",
+    "period_month": "mo",
+    "period_year": "yr",
+    "period_once": "one-off",
+    "maxAds": "Up to {count} active ads",
+    "soon": "Coming soon",
+    "createAd": "Post an ad",
+    "leaveRequest": "Send a request",
+    "getOffer": "Get a quote",
+    "promotionTitle": "Ad promotion",
+    "days": "{count, plural, one {# day} other {# days}}",
+    "proLink": "CITOBAZAR PRO pricing",
+    "proTitle": "CITOBAZAR <pro>PRO</pro> pricing",
+    "proLead": "Personal business services for companies and the self-employed (autónomos).",
+    "servicesTitle": "Separate services",
+    "servicesNote": "The price of recruitment and advertising campaigns is agreed separately.",
+    "unit_hire": "hire",
+    "unit_month": "mo",
+    "from": "from {amount}",
+    "onRequest": "On request"
   }
 }

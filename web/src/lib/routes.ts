@@ -13,7 +13,7 @@ type Localized = Record<Locale, string>;
 export type StaticKey = "publish" | "contact" | "faq" | "privacy" | "legal" | "cookies" | "account" | "request" | "login" | "specialists";
 /** Agency landing pages; the agency services themselves (code 95, licence exchange...) are service pages
  * resolved by the API from the services section. */
-export type AgencyKey = "drivers" | "pro" | "auctions";
+export type AgencyKey = "drivers" | "pro" | "auctions" | "tariffs" | "proTariffs";
 export type ListKey = "work" | "services" | "documents" | "training" | "housingJobs";
 
 export type AppRoute =
@@ -89,6 +89,9 @@ export const STATIC_PAGES: Entry<StaticKey>[] = [
   { key: "login", slug: { es: "entrar", en: "sign-in", pt: "entrar", fr: "connexion", de: "anmelden", uk: "vhid", ru: "vhod" }, indexable: false },
 ];
 
+/** The staff request form at the bottom of the PRO page; the home banner and the PRO price list link to it. */
+export const PRO_REQUEST_ANCHOR = "solicitar";
+
 /** spec §6: /es/conductores-ce (the service pages /es/servicios/cap-95 etc. come from the API) */
 export const AGENCY_PAGES: Entry<AgencyKey>[] = [
   { key: "drivers", slug: { es: "conductores-ce", en: "ce-drivers", pt: "motoristas-ce", fr: "chauffeurs-ce", de: "ce-fahrer", uk: "vodiiam-ce", ru: "voditelyam-ce" }, indexable: true },
@@ -96,6 +99,9 @@ export const AGENCY_PAGES: Entry<AgencyKey>[] = [
   { key: "pro", slug: { es: "citobazar-pro", en: "citobazar-pro", pt: "citobazar-pro", fr: "citobazar-pro", de: "citobazar-pro", uk: "citobazar-pro", ru: "citobazar-pro" }, indexable: true },
   // the auctions section, announced on the home page before it opens: a "coming soon" page, not for search engines yet
   { key: "auctions", slug: { es: "subastas", en: "auctions", pt: "leiloes", fr: "encheres", de: "auktionen", uk: "torhy", ru: "torgi" }, indexable: false },
+  // the price lists: the board's own (ads, packs, promotion) and the PRO team's services, under the PRO page
+  { key: "tariffs", slug: { es: "tarifas", en: "pricing", pt: "precos", fr: "tarifs", de: "preise", uk: "taryfy", ru: "tarify" }, indexable: true },
+  { key: "proTariffs", slug: { es: "citobazar-pro/tarifas", en: "citobazar-pro/pricing", pt: "citobazar-pro/precos", fr: "citobazar-pro/tarifs", de: "citobazar-pro/preise", uk: "citobazar-pro/taryfy", ru: "citobazar-pro/tarify" }, indexable: true },
 ];
 
 /** List pages behind the header tabs; they match seeds/taxonomy.json, and old slugs are 301-ed by the API. */

@@ -1,0 +1,259 @@
+/* The price lists: "Тарифи Citobazar" and "Тарифи CITOBAZAR PRO" (owner's mockups, 2026-12-18) */
+.tariffs-page {
+  display: grid;
+  justify-items: center;
+  gap: 28px;
+  padding-top: 36px;
+  padding-bottom: 56px;
+}
+.tariffs-page__title {
+  margin: 0;
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.1;
+  text-align: center;
+}
+.tariffs-page__title .pro-wordmark__pro {
+  font-size: 0.8em;
+  vertical-align: 0.08em;
+}
+.tariffs-page__lead {
+  margin: -16px 0 0;
+  color: var(--muted);
+  font-size: 18px;
+  text-align: center;
+}
+.tariffs-page__note {
+  margin: 0;
+  color: var(--muted);
+  font-style: italic;
+  text-align: center;
+}
+.tariffs-page__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent-text, var(--accent));
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* the start offer: an orange band with a megaphone */
+.tariffs-offer {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: 820px;
+  width: 100%;
+  padding: 16px 24px;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  color: var(--accent);
+}
+.tariffs-offer > div {
+  display: grid;
+  gap: 2px;
+  padding-left: 20px;
+  border-left: 2px solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.tariffs-offer strong {
+  color: var(--accent-text, var(--accent));
+  font-size: 19px;
+}
+.tariffs-offer span {
+  color: var(--ink);
+}
+
+.tariff-grid {
+  display: grid;
+  gap: 22px;
+  width: 100%;
+}
+.tariff-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.tariff-grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.tariff {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto auto auto 1fr auto;
+  justify-items: center;
+  gap: 8px;
+  padding: 34px 26px 26px;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 2px 14px rgb(0 0 0 / 0.06);
+  text-align: center;
+}
+.tariff--featured {
+  border-color: var(--accent);
+}
+.tariff__chip {
+  position: absolute;
+  top: 12px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+  font-size: 13px;
+  font-weight: 600;
+}
+.tariff__icon {
+  margin-top: 8px;
+  color: var(--ink);
+}
+.tariff__name {
+  margin: 0;
+  font-size: 22px;
+}
+.tariff__price {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1.1;
+}
+.tariff__price small {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.6em;
+  font-weight: 700;
+}
+.tariff__note {
+  margin-top: -6px;
+  color: var(--muted);
+}
+.tariff__features {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  width: 100%;
+  margin: 6px 0 10px;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+.tariff__features li {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  text-align: left;
+}
+.tariff__features svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--accent);
+}
+/* "coming soon" looks like the button it will become, only quieter */
+.tariff__soon:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* PRO: names and prices on the left, the middle plan filled orange */
+.tariff--pro {
+  justify-items: start;
+  text-align: left;
+}
+.tariff--pro .tariff__features li {
+  justify-content: flex-start;
+}
+.tariff--filled {
+  background: var(--accent);
+  color: var(--on-accent, #fff);
+}
+.tariff--filled .tariff__features {
+  border-top-color: rgb(255 255 255 / 0.4);
+}
+.tariff--filled .tariff__features svg {
+  color: inherit;
+}
+.tariff--filled .tariff__button {
+  background: #fff;
+  border-color: #fff;
+  color: var(--accent-text, var(--accent));
+}
+
+.tariffs-promote {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  width: 100%;
+}
+.tariffs-promote h2 {
+  margin: 8px 0 0;
+  font-size: clamp(24px, 3vw, 34px);
+}
+.tariff-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tariff-strip li {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 22px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 2px 14px rgb(0 0 0 / 0.06);
+}
+.tariff-strip li > svg {
+  flex: none;
+  color: var(--accent);
+}
+.tariff-strip__text {
+  display: grid;
+  gap: 2px;
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+}
+.tariff-strip__text strong {
+  font-size: 17px;
+}
+.tariff-strip__text small {
+  color: var(--muted);
+  font-size: 14px;
+}
+.tariff-strip--services .tariff-strip__text small {
+  color: var(--ink);
+}
+
+@media (max-width: 1100px) {
+  .tariff-grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 800px) {
+  .tariff-grid--3,
+  .tariff-grid--4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tariffs-offer {
+    gap: 14px;
+    padding: 14px 16px;
+  }
+  .tariffs-offer > div {
+    padding-left: 14px;
+  }
+}
+
+/* the promo code next to the promote buttons in "My ads" */
+.promote__code {
+  width: 190px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong, var(--line));
+  border-radius: 8px;
+  background: var(--surface);
+  font: inherit;
+  font-size: 13.5px;
+  text-transform: uppercase;
+}
+.promote__code::placeholder {
+  text-transform: none;
+}

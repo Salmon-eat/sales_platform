@@ -280,7 +280,8 @@
     "step4Text": "dans votre entreprise",
     "partner": "Votre partenaire en recrutement",
     "sectors": "Logistique · Transport · Industrie · Services · Et plus",
-    "requestTitle": "Demander du personnel"
+    "requestTitle": "Demander du personnel",
+    "pricesLink": "Tarifs de CITOBAZAR PRO"
   },
   "placeholder": {
     "home": "Accueil"
@@ -1147,13 +1148,9 @@
   },
   "promote": {
     "bump": "Remonter",
-    "bump_hint": "L'annonce revient en tête des récentes",
     "highlight_7": "Mettre en avant",
-    "highlight_7_hint": "Cadre de couleur dans les listes pendant une semaine",
     "top_7": "Tout en haut",
-    "top_7_hint": "Le bloc au-dessus des listes, une semaine",
     "company_top_30": "Entreprise à la une",
-    "company_top_30_hint": "Première place dans l'annuaire pendant un mois",
     "ordered": "Commande créée. Elle s'active dès réception du paiement.",
     "ordersTitle": "Mes commandes",
     "howToPay": "Le paiement par carte arrive bientôt. En attendant, écrivez-nous et nous vous enverrons les coordonnées pour le virement.",
@@ -1169,8 +1166,14 @@
       "company_not_active": "La fiche doit d'abord figurer dans l'annuaire.",
       "unknown_product": "Ce service n'existe pas.",
       "payments_not_configured": "Le paiement par carte n'est pas encore disponible.",
-      "payment_failed": "La passerelle de paiement ne répond pas. Réessayez plus tard."
-    }
+      "payment_failed": "La passerelle de paiement ne répond pas. Réessayez plus tard.",
+      "unknown_promo_code": "Ce code promo n’existe pas.",
+      "promo_code_expired": "Le code promo a expiré.",
+      "promo_code_used_up": "Le code promo a déjà été utilisé le nombre maximal de fois.",
+      "promo_code_not_for_product": "Ce code promo ne vaut pas pour ce service."
+    },
+    "code": "Code promo",
+    "codeHint": "si vous en avez un"
   },
   "compare": {
     "add": "Comparer",
@@ -1705,5 +1708,36 @@
       "signed_out": "Reconnectez-vous.",
       "generic": "Une erreur s'est produite. Réessayez."
     }
+  },
+  "tariffs": {
+    "metaTitle": "Tarifs de Citobazar",
+    "proMetaTitle": "Tarifs de Citobazar PRO",
+    "title": "Tarifs de Citobazar",
+    "offerTitle": "Offre de lancement : annonces de base gratuites",
+    "offerMonths": "{months, plural, one {Le premier mois} other {Les # premiers mois}} : annonces de base gratuites",
+    "offerPromotion": "La mise en avant payante seulement si vous le souhaitez",
+    "offerUntil": "jusqu’au {date}",
+    "afterStart": "Après la période de lancement",
+    "atStart": "au lancement",
+    "individual": "Prix sur mesure",
+    "period_month": "mois",
+    "period_year": "an",
+    "period_once": "paiement unique",
+    "maxAds": "Jusqu’à {count} annonces actives",
+    "soon": "Bientôt",
+    "createAd": "Créer une annonce",
+    "leaveRequest": "Envoyer une demande",
+    "getOffer": "Demander une offre",
+    "promotionTitle": "Mise en avant des annonces",
+    "days": "{count, plural, one {# jour} other {# jours}}",
+    "proLink": "Tarifs de CITOBAZAR PRO",
+    "proTitle": "Tarifs de CITOBAZAR <pro>PRO</pro>",
+    "proLead": "Services personnalisés pour les entreprises et les indépendants (autónomos).",
+    "servicesTitle": "Services à part",
+    "servicesNote": "Le prix du recrutement et des campagnes publicitaires se convient à part.",
+    "unit_hire": "embauche",
+    "unit_month": "mois",
+    "from": "à partir de {amount}",
+    "onRequest": "Sur demande"
   }
 }

@@ -476,8 +476,11 @@ export const SEARCH_FREQUENCIES = ["instant", "daily", "weekly"] as const;
 export type SearchFrequency = (typeof SEARCH_FREQUENCIES)[number];
 
 /** Paid extras: raising an ad, colouring it, putting it on top. */
+/** A paid extra for an ad or a firm; the team sets the list and prices in the admin. */
 export type Product = {
-  key: "bump" | "highlight_7" | "top_7" | "company_top_30";
+  key: string;
+  /** in the visitor's language, from the API */
+  name: string;
   /** in cents, so nothing is ever a float */
   amount: number;
   currency: string;

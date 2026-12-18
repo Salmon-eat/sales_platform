@@ -14,11 +14,8 @@ import { getTranslations } from "next-intl/server";
 import { EmployerRequestForm } from "@/components/content/EmployerRequestForm";
 import type { Locale } from "@/i18n/routing";
 import { getEmployerRequestOptions } from "@/lib/application-options";
-import { localizedPath } from "@/lib/routes";
+import { localizedPath, PRO_REQUEST_ANCHOR } from "@/lib/routes";
 
-// the form at the bottom of this page; the companies' button scrolls to it
-/** The staff request form on the PRO page; the home banner links straight to it. */
-export const PRO_REQUEST_ANCHOR = "solicitar";
 
 const FEATURES = [
   { key: "featureSelection", icon: Users },
@@ -133,6 +130,11 @@ export async function ProPage({ locale }: { locale: Locale }) {
             ))}
           </ol>
         </section>
+
+        <Link href={localizedPath(locale, { type: "agency", key: "proTariffs" })} className="tariffs-page__more">
+          {t("pricesLink")}
+          <ArrowRight size={16} aria-hidden />
+        </Link>
 
         <section className="pro-partner">
           <Handshake className="pro-partner__icon" size={34} aria-hidden />
