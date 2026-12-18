@@ -111,5 +111,6 @@ def test_a_price_keeps_its_period_and_a_pay_its_range() -> None:
     assert _money(card(price=100, price_period="day"), "uk") == "100 €/день"
     assert _money(card(price=189000), "es") == "189.000 €"
     assert _money(card(salary_min=1800, salary_max=2400, salary_period="month"), "en") == "1800–2400 €/mo"
-    assert _money(card(salary_max=2400, salary_period="month"), "es") == "2400 €/mes"
+    assert _money(card(salary_max=2400, salary_period="month"), "es") == "≤ 2400 €/mes"
+    assert _money(card(salary_min=0, salary_max=2400, salary_period="month"), "es") == "≤ 2400 €/mes"
     assert _money(card(), "uk") == ""

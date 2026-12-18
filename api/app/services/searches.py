@@ -107,8 +107,11 @@ def _money(card, lang: str) -> str:
         low, high, period = card.salary_min, card.salary_max, card.salary_period
     if low and high and high != low:
         amount = f"{format_number(low, lang)}–{format_number(high, lang)}"
-    elif low or high:
-        amount = format_number(low or high, lang)
+    elif low:
+        amount = format_number(low, lang)
+    elif high:
+        # only a ceiling (no lower end, or a lower end of 0): "up to", never a fixed sum
+        amount = f"≤ {format_number(high, lang)}"
     else:
         return ""
     return f"{amount} €{PER[lang].get(period, '') if period else ''}"
