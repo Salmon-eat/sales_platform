@@ -14,7 +14,8 @@
     "signIn": "Entrar",
     "account": "Conta",
     "messages": "Mensagens",
-    "pro": "Citobazar PRO"
+    "pro": "Citobazar PRO",
+    "register": "Registar"
   },
   "sections": {
     "work": "Emprego",
@@ -699,7 +700,7 @@
     "signIn": "Entrar",
     "checking": "A verificar…",
     "changeEmail": "Alterar o email",
-    "legal": "Ao entrar, aceita a <link>política de privacidade</link>.",
+    "legal": "Ao entrar, aceita o <terms>aviso legal</terms>. Como tratamos os seus dados: <link>política de privacidade</link>.",
     "errors": {
       "wrong_code": "O código não corresponde. Verifique o email e tente novamente.",
       "code_expired": "O código expirou. Peça um novo.",
@@ -746,7 +747,15 @@
       "lead": "Publique vagas, imóveis e serviços, e encontre clientes e parceiros em Espanha.",
       "more": "Saber mais"
     },
-    "newsletter": "Quero receber novidades e ofertas da Citobazar por e-mail (opcional, pode cancelar quando quiser)"
+    "newsletter": "Quero receber novidades e ofertas da Citobazar por e-mail (opcional, pode cancelar quando quiser)",
+    "tabs": {
+      "signIn": "Entrar",
+      "register": "Registar"
+    },
+    "registerTitle": "Criar conta",
+    "registerSubtitle": "Grátis e sem palavras-passe: enviamos um código por e-mail ou entre com o Google.",
+    "createAccount": "Criar conta",
+    "registerLegal": "Ao registar-se, aceita o <terms>aviso legal</terms>. Como tratamos os seus dados: <link>política de privacidade</link>."
   },
   "post": {
     "introText": "Publique o seu anúncio grátis. Antes de sair, um moderador revê-o.",

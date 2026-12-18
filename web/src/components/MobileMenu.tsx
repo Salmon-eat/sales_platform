@@ -3,11 +3,16 @@
 import { ChevronDown, ChevronRight, Menu, Plus, SlidersHorizontal, X } from "lucide-react";
 import Link from "@/components/SiteLink";
 import { usePathname } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from "react";
 
+import { asLocale } from "@/i18n/routing";
 import { iconByName } from "@/lib/category-icons";
+import { knownHere } from "@/lib/me";
+import { localizedPath, registerPath } from "@/lib/routes";
 import { currentSection, type MenuLink, type MenuSection } from "@/lib/side-menu";
 
+import { useMe } from "./MeProvider";
 import { openFilters } from "./search/FiltersSheet";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -130,6 +135,7 @@ export function MobileMenu({ sections, pro, post, words }: Props) {
           </nav>
         </div>
         <div className="side-menu__foot">
+          <GuestButtons />
           <Link href={pro.href} className="side-menu__pro">
             {pro.label}
           </Link>
@@ -159,5 +165,23 @@ function Links({ links }: { links: MenuLink[] }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Phones have no room in the header for "Sign in" and "Register": a guest finds both in the menu. */
+function GuestButtons() {
+  const t = useTranslations("header");
+  const locale = asLocale(useLocale());
+  const { account, returning } = useMe();
+  if (knownHere(account, returning)) return null;
+  return (
+    <div className="side-menu__guest">
+      <Link href={localizedPath(locale, { type: "static", key: "login" })} className="btn btn--outline">
+        {t("signIn")}
+      </Link>
+      <Link href={registerPath(locale)} className="btn btn--outline">
+        {t("register")}
+      </Link>
+    </div>
   );
 }

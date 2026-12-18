@@ -14,7 +14,8 @@
     "signIn": "Sign in",
     "account": "Account",
     "messages": "Messages",
-    "pro": "Citobazar PRO"
+    "pro": "Citobazar PRO",
+    "register": "Register"
   },
   "sections": {
     "work": "Jobs",
@@ -699,7 +700,7 @@
     "signIn": "Sign in",
     "checking": "Checking…",
     "changeEmail": "Change the address",
-    "legal": "By signing in you accept the <link>privacy policy</link>.",
+    "legal": "By signing in you accept the <terms>legal notice</terms>. How we handle your data: <link>privacy policy</link>.",
     "errors": {
       "wrong_code": "That code does not match. Check the email and try again.",
       "code_expired": "The code has expired. Ask for a new one.",
@@ -746,7 +747,15 @@
       "lead": "Post vacancies, properties and services, and find clients and partners in Spain.",
       "more": "Learn more"
     },
-    "newsletter": "Send me Citobazar news and offers by email (optional, you can unsubscribe at any time)"
+    "newsletter": "Send me Citobazar news and offers by email (optional, you can unsubscribe at any time)",
+    "tabs": {
+      "signIn": "Sign in",
+      "register": "Register"
+    },
+    "registerTitle": "Create an account",
+    "registerSubtitle": "Free and without passwords: we email you a code, or sign up with Google.",
+    "createAccount": "Create account",
+    "registerLegal": "By registering you accept the <terms>legal notice</terms>. How we handle your data: <link>privacy policy</link>."
   },
   "post": {
     "introText": "Post your ad for free. A moderator checks it before it goes live.",

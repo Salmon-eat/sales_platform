@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 
 import Link from "@/components/SiteLink";
 import type { Locale } from "@/i18n/routing";
-import { localizedPath } from "@/lib/routes";
+import { localizedPath, type SignInMode } from "@/lib/routes";
 import { SIGN_IN_PRO_PHOTO } from "@/lib/sign-in-slides";
 
 import { SignInForm } from "./SignInForm";
@@ -13,9 +13,11 @@ import { SignInShowcase } from "./SignInShowcase";
 export async function SignInPage({
   locale,
   next,
+  mode,
 }: {
   locale: Locale;
   next?: string;
+  mode: SignInMode;
 }) {
   const t = await getTranslations("signIn.pro");
   const { widths, name } = SIGN_IN_PRO_PHOTO;
@@ -24,7 +26,7 @@ export async function SignInPage({
     <div className="container sign-in-page">
       <div className="sign-in-page__main">
         <SignInShowcase />
-        <SignInForm next={next} />
+        <SignInForm next={next} mode={mode} />
       </div>
       <section className="sign-in-pro" aria-labelledby="sign-in-pro-title">
         <img

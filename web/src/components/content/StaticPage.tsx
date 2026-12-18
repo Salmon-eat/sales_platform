@@ -15,7 +15,7 @@ import { getAccount } from "@/lib/account";
 import { getContent, getPopularLocations, getTaxonomy, orFallback } from "@/lib/api";
 import { getApplicationOptions, getEmployerRequestOptions } from "@/lib/application-options";
 import type { NewsletterView } from "@/lib/newsletter";
-import { localizedPath, type StaticKey } from "@/lib/routes";
+import { localizedPath, signInMode, type StaticKey } from "@/lib/routes";
 import { jsonLd } from "@/lib/seo";
 
 import { EmployerRequestForm } from "./EmployerRequestForm";
@@ -44,7 +44,7 @@ export async function StaticPage({ locale, page, title, tab, edit, next, directi
   if (page === "account") return <AccountPage locale={locale} title={title} tab={tab} />;
   if (page === "login") {
     if (await getAccount()) redirect(next ?? localizedPath(locale, { type: "static", key: "account" }));
-    return <SignInPage locale={locale} next={next} />;
+    return <SignInPage locale={locale} next={next} mode={signInMode(tab)} />;
   }
   if (page === "newsletter") {
     return <NewsletterPage locale={locale} title={title} view={newsletter ?? { type: "about" }} />;

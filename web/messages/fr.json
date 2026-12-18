@@ -14,7 +14,8 @@
     "signIn": "Connexion",
     "account": "Compte",
     "messages": "Messages",
-    "pro": "Citobazar PRO"
+    "pro": "Citobazar PRO",
+    "register": "S’inscrire"
   },
   "sections": {
     "work": "Emploi",
@@ -699,7 +700,7 @@
     "signIn": "Se connecter",
     "checking": "Vérification…",
     "changeEmail": "Changer d'e-mail",
-    "legal": "En vous connectant, vous acceptez la <link>politique de confidentialité</link>.",
+    "legal": "En vous connectant, vous acceptez les <terms>mentions légales</terms>. Comment nous traitons vos données : <link>politique de confidentialité</link>.",
     "errors": {
       "wrong_code": "Le code est incorrect. Vérifiez l'e-mail et réessayez.",
       "code_expired": "Le code a expiré. Demandez-en un nouveau.",
@@ -746,7 +747,15 @@
       "lead": "Publiez des offres d'emploi, des biens et des services, et trouvez clients et partenaires en Espagne.",
       "more": "En savoir plus"
     },
-    "newsletter": "Je souhaite recevoir les nouveautés et offres de Citobazar par e-mail (facultatif, désabonnement à tout moment)"
+    "newsletter": "Je souhaite recevoir les nouveautés et offres de Citobazar par e-mail (facultatif, désabonnement à tout moment)",
+    "tabs": {
+      "signIn": "Connexion",
+      "register": "Inscription"
+    },
+    "registerTitle": "Créer un compte",
+    "registerSubtitle": "Gratuit et sans mot de passe : nous vous envoyons un code par e-mail, ou inscrivez-vous avec Google.",
+    "createAccount": "Créer le compte",
+    "registerLegal": "En vous inscrivant, vous acceptez les <terms>mentions légales</terms>. Comment nous traitons vos données : <link>politique de confidentialité</link>."
   },
   "post": {
     "introText": "Publiez votre annonce gratuitement. Un modérateur la vérifie avant sa mise en ligne.",

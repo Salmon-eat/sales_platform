@@ -6,7 +6,7 @@ import { type ReactNode, Suspense } from "react";
 import { asLocale } from "@/i18n/routing";
 import { getTaxonomy, orFallback } from "@/lib/api";
 import type { FamilyKey } from "@/lib/message-keys";
-import { localizedPath } from "@/lib/routes";
+import { localizedPath, registerPath } from "@/lib/routes";
 import { categoryMenuGroups, menuGroups, type MenuSection } from "@/lib/side-menu";
 import { categoryKey } from "@/lib/taxonomy";
 
@@ -93,7 +93,11 @@ export async function Header() {
             <Heart size={20} />
             <SavedCount />
           </Link>
-          <HeaderAccountButton accountHref={accountHref} loginHref={localizedPath(locale, { type: "static", key: "login" })} />
+          <HeaderAccountButton
+            accountHref={accountHref}
+            loginHref={localizedPath(locale, { type: "static", key: "login" })}
+            registerHref={registerPath(locale)}
+          />
           <Link href={localizedPath(locale, { type: "static", key: "publish" })} className="btn btn--primary header-post">
             <Plus size={16} aria-hidden />
             <span>{t("post")}</span>

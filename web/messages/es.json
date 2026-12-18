@@ -14,7 +14,8 @@
     "signIn": "Entrar",
     "account": "Cuenta",
     "messages": "Mensajes",
-    "pro": "Citobazar PRO"
+    "pro": "Citobazar PRO",
+    "register": "Registrarse"
   },
   "sections": {
     "work": "Empleo",
@@ -699,7 +700,7 @@
     "signIn": "Entrar",
     "checking": "Comprobando…",
     "changeEmail": "Cambiar el correo",
-    "legal": "Al entrar aceptas la <link>política de privacidad</link>.",
+    "legal": "Al entrar aceptas el <terms>aviso legal</terms>. Cómo tratamos tus datos: <link>política de privacidad</link>.",
     "errors": {
       "wrong_code": "El código no coincide. Revisa el correo e inténtalo de nuevo.",
       "code_expired": "El código ha caducado. Pide uno nuevo.",
@@ -746,7 +747,15 @@
       "lead": "Publica ofertas de empleo, inmuebles y servicios, y encuentra clientes y socios en España.",
       "more": "Saber más"
     },
-    "newsletter": "Quiero recibir novedades y ofertas de Citobazar por correo (opcional, puedes darte de baja cuando quieras)"
+    "newsletter": "Quiero recibir novedades y ofertas de Citobazar por correo (opcional, puedes darte de baja cuando quieras)",
+    "tabs": {
+      "signIn": "Entrar",
+      "register": "Crear cuenta"
+    },
+    "registerTitle": "Crear cuenta",
+    "registerSubtitle": "Gratis y sin contraseña: te enviamos un código por correo o entra con Google.",
+    "createAccount": "Crear cuenta",
+    "registerLegal": "Al registrarte aceptas el <terms>aviso legal</terms>. Cómo tratamos tus datos: <link>política de privacidad</link>."
   },
   "post": {
     "introText": "Publica tu anuncio gratis. Antes de salir, un moderador lo revisa.",

@@ -12,7 +12,7 @@ import {
 import { useHumanCheck } from "@/components/antibot";
 import Link from "@/components/SiteLink";
 import { asLocale } from "@/i18n/routing";
-import { localizedPath } from "@/lib/routes";
+import { localizedPath, type SignInMode } from "@/lib/routes";
 import { useFavorites } from "@/lib/saved";
 import { usePendingRouter } from "@/lib/use-pending-router";
 
@@ -20,12 +20,16 @@ const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? "";
 
 type Step = "email" | "code";
 
-/** Sign in without a password: a code by email, or the Google button. */
-export function SignInForm({ next }: { next?: string }) {
+const MODES: SignInMode[] = ["signIn", "register"];
+
+/** Sign in or register without a password: a code by email, or the Google button. Both tabs run the
+ * same flow (a new address gets its account on the first code); "register" adds the newsletter box. */
+export function SignInForm({ next, mode: firstMode }: { next?: string; mode: SignInMode }) {
   const t = useTranslations("signIn");
   const locale = asLocale(useLocale());
   const router = usePendingRouter();
   const favorites = useFavorites();
+  const [mode, setMode] = useState<SignInMode>(firstMode);
   const [step, setStep] = useState<Step>("email");
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
@@ -38,10 +42,37 @@ export function SignInForm({ next }: { next?: string }) {
   const googleBox = useRef<HTMLDivElement>(null);
   const human = useHumanCheck(locale);
 
+  function switchMode(to: SignInMode) {
+    setMode(to);
+    setError(null);
+    newsletter.current = false;
+    // the tab stays in the address, so a reload or a shared link opens the same one
+    const url = new URL(window.location.href);
+    if (to === "register") url.searchParams.set("tab", "register");
+    else url.searchParams.delete("tab");
+    window.history.replaceState(window.history.state, "", url);
+  }
+
   const done = () =>
     router.replace(
       next || localizedPath(locale, { type: "static", key: "account" }),
     );
+
+  // Google's button says "Sign in with" or "Sign up with", after the tab
+  function drawGoogle() {
+    const id = window.google?.accounts.id;
+    if (!id || !googleBox.current) return;
+    googleBox.current.replaceChildren();
+    id.renderButton(googleBox.current, {
+      theme: "outline",
+      size: "large",
+      width: 320,
+      locale,
+      text: mode === "register" ? "signup_with" : "signin_with",
+    });
+  }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(drawGoogle, [mode]);
 
   // Google's own button: it hands us a signed token, the API checks it
   useEffect(() => {
@@ -67,12 +98,7 @@ export function SignInForm({ next }: { next?: string }) {
           else setError(result.error ?? "generic");
         },
       });
-      id.renderButton(googleBox.current, {
-        theme: "outline",
-        size: "large",
-        width: 320,
-        locale,
-      });
+      drawGoogle();
       setGoogleShown(googleBox.current.childElementCount > 0);
     };
     document.head.appendChild(script);
@@ -112,8 +138,22 @@ export function SignInForm({ next }: { next?: string }) {
 
   return (
     <div className="sign-in">
-      <h1>{t("title")}</h1>
-      <p className="muted">{t("subtitle")}</p>
+      <div className="sign-in__tabs" role="tablist">
+        {MODES.map((m) => (
+          <button
+            key={m}
+            type="button"
+            role="tab"
+            aria-selected={mode === m}
+            className={mode === m ? "sign-in__tab is-active" : "sign-in__tab"}
+            onClick={() => switchMode(m)}
+          >
+            {t(`tabs.${m}`)}
+          </button>
+        ))}
+      </div>
+      <h1>{mode === "register" ? t("registerTitle") : t("title")}</h1>
+      <p className="muted">{mode === "register" ? t("registerSubtitle") : t("subtitle")}</p>
 
       {GOOGLE_CLIENT_ID && (
         <div
@@ -169,7 +209,7 @@ export function SignInForm({ next }: { next?: string }) {
             className="btn btn--primary btn--lg btn--block"
             disabled={busy}
           >
-            {busy ? t("checking") : t("signIn")}
+            {busy ? t("checking") : mode === "register" ? t("createAccount") : t("signIn")}
           </button>
           <button
             type="button"
@@ -186,18 +226,19 @@ export function SignInForm({ next }: { next?: string }) {
           {t(`errors.${error}` as "errors.generic")}
         </p>
       )}
-      <label className="check sign-in__newsletter">
-        <input type="checkbox" onChange={(e) => (newsletter.current = e.currentTarget.checked)} />
-        <span>{t("newsletter")}</span>
-      </label>
+      {mode === "register" && (
+        <label className="check sign-in__newsletter">
+          <input type="checkbox" onChange={(e) => (newsletter.current = e.currentTarget.checked)} />
+          <span>{t("newsletter")}</span>
+        </label>
+      )}
       <p className="sign-in__legal muted small">
-        {t.rich("legal", {
+        {t.rich(mode === "register" ? "registerLegal" : "legal", {
           link: (chunks) => (
-            <Link
-              href={localizedPath(locale, { type: "static", key: "privacy" })}
-            >
-              {chunks}
-            </Link>
+            <Link href={localizedPath(locale, { type: "static", key: "privacy" })}>{chunks}</Link>
+          ),
+          terms: (chunks) => (
+            <Link href={localizedPath(locale, { type: "static", key: "legal" })}>{chunks}</Link>
           ),
         })}
       </p>

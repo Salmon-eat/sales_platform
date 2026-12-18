@@ -6,9 +6,11 @@ import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 
 import { asLocale } from "@/i18n/routing";
+import { knownHere } from "@/lib/me";
 import { type AppRoute, localizedPath } from "@/lib/routes";
 
 import { openContactWidget } from "./ContactWidget";
+import { useMe } from "./MeProvider";
 import { SavedCount } from "./saved/SavedCount";
 
 type Item = { key: "home" | "search" | "saved" | "account"; route: AppRoute; query?: string; icon: LucideIcon };
@@ -39,10 +41,17 @@ function HelpCat() {
 /** Mobile bottom navigation (spec §4): Home, Search, Help, Saved, Account. Hidden on desktop by CSS. */
 export function BottomNav() {
   const t = useTranslations("nav");
+  const tHeader = useTranslations("header");
   const locale = asLocale(useLocale());
   const pathname = decodeURIComponent(usePathname());
+  const { account, returning } = useMe();
+  // a guest's last item says what it does: "Sign in", and leads to the page with both tabs
+  const guest = !knownHere(account, returning);
 
-  const link = ({ key, route, query = "", icon: Icon }: Item) => {
+  const link = (item: Item) => {
+    const { key, query = "", icon: Icon } = item;
+    const signIn = guest && key === "account";
+    const route: AppRoute = signIn ? { type: "static", key: "login" } : item.route;
     const href = localizedPath(locale, route);
     // the account page holds "saved" too: highlight the account item there
     const active = route.type === "home" ? pathname === href : key !== "saved" && pathname.startsWith(href);
@@ -57,7 +66,7 @@ export function BottomNav() {
           <Icon size={21} aria-hidden />
           {key === "saved" && <SavedCount />}
         </span>
-        <span>{t(key)}</span>
+        <span>{signIn ? tHeader("signIn") : t(key)}</span>
       </Link>
     );
   };

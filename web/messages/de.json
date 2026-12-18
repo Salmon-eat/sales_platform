@@ -14,7 +14,8 @@
     "signIn": "Anmelden",
     "account": "Konto",
     "messages": "Nachrichten",
-    "pro": "Citobazar PRO"
+    "pro": "Citobazar PRO",
+    "register": "Registrieren"
   },
   "sections": {
     "work": "Jobs",
@@ -699,7 +700,7 @@
     "signIn": "Anmelden",
     "checking": "Wird geprüft…",
     "changeEmail": "E-Mail ändern",
-    "legal": "Mit der Anmeldung akzeptieren Sie die <link>Datenschutzerklärung</link>.",
+    "legal": "Mit der Anmeldung akzeptieren Sie das <terms>Impressum</terms>. Wie wir Ihre Daten verarbeiten: <link>Datenschutzerklärung</link>.",
     "errors": {
       "wrong_code": "Der Code stimmt nicht. Prüfen Sie die E-Mail und versuchen Sie es erneut.",
       "code_expired": "Der Code ist abgelaufen. Fordern Sie einen neuen an.",
@@ -746,7 +747,15 @@
       "lead": "Veröffentlichen Sie Stellen, Immobilien und Dienstleistungen und finden Sie Kunden und Partner in Spanien.",
       "more": "Mehr erfahren"
     },
-    "newsletter": "Ich möchte Neuigkeiten und Angebote von Citobazar per E-Mail erhalten (freiwillig, jederzeit abbestellbar)"
+    "newsletter": "Ich möchte Neuigkeiten und Angebote von Citobazar per E-Mail erhalten (freiwillig, jederzeit abbestellbar)",
+    "tabs": {
+      "signIn": "Anmelden",
+      "register": "Registrieren"
+    },
+    "registerTitle": "Konto erstellen",
+    "registerSubtitle": "Kostenlos und ohne Passwort: Wir senden Ihnen einen Code per E-Mail, oder registrieren Sie sich mit Google.",
+    "createAccount": "Konto erstellen",
+    "registerLegal": "Mit der Registrierung akzeptieren Sie das <terms>Impressum</terms>. Wie wir Ihre Daten verarbeiten: <link>Datenschutzerklärung</link>."
   },
   "post": {
     "introText": "Inserieren Sie kostenlos. Vor der Veröffentlichung prüft ein Moderator die Anzeige.",

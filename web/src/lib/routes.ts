@@ -149,6 +149,19 @@ export function loginPath(locale: Locale, back?: string): string {
   return next ? `${login}?next=${encodeURIComponent(next)}` : login;
 }
 
+/** The sign-in page has two tabs, "sign in" and "register"; the same passwordless code serves both
+ * (a new address gets its account on the first code), they differ in the texts and the newsletter box. */
+export type SignInMode = "signIn" | "register";
+
+export function signInMode(tab?: string): SignInMode {
+  return tab === "register" ? "register" : "signIn";
+}
+
+/** The sign-in page opened on its "register" tab. */
+export function registerPath(locale: Locale): string {
+  return `${localizedPath(locale, { type: "static", key: "login" })}?tab=register`;
+}
+
 /** API paths come without the language prefix. */
 export function prefixed(locale: Locale, path: string): string {
   return path ? `${localePrefix(locale)}/${path.replace(/^\/+/, "")}` : localePrefix(locale);

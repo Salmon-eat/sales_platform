@@ -6,6 +6,7 @@ import {
   accountLabel,
   accountTitle,
   GUEST,
+  knownHere,
   parseMe,
   parseMeResume,
   sameMe,
@@ -85,6 +86,12 @@ test("accountButton: guest, returning visitor, signed in", () => {
   assert.deepEqual(accountButton(null, true, words), { label: "Account", title: "Account", toAccount: true });
   assert.deepEqual(accountButton(ana, false, words), { label: "Ana", title: "Ana María López", toAccount: true });
   assert.deepEqual(accountButton(ana, true, words), { label: "Ana", title: "Ana María López", toAccount: true });
+});
+
+test("knownHere: only a guest never seen on this device is offered sign-in and register", () => {
+  assert.equal(knownHere(null, false), false);
+  assert.equal(knownHere(null, true), true);
+  assert.equal(knownHere(ana, false), true);
 });
 
 test("unreadBadge hides zero and caps big counts", () => {

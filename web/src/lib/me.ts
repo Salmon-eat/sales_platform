@@ -69,6 +69,12 @@ export function accountTitle(account: MeAccount, fallback: string): string {
   return account.name?.trim() || account.email || fallback;
 }
 
+/** Someone signed in, or signed in on this device before: they get "Account", a guest gets
+ * "Sign in" and "Register". */
+export function knownHere(account: MeAccount | null, returning: boolean): boolean {
+  return Boolean(account) || returning;
+}
+
 /** What the header's account button says and where it leads. `returning`: the server has not answered
  * yet, but this browser was signed in last time: a neutral word, no identity, instead of "Sign in". */
 export function accountButton(
@@ -79,8 +85,9 @@ export function accountButton(
   if (account) {
     return { label: accountLabel(account, words.account), title: accountTitle(account, words.account), toAccount: true };
   }
-  const label = returning ? words.account : words.signIn;
-  return { label, title: label, toAccount: returning };
+  const known = knownHere(account, returning);
+  const label = known ? words.account : words.signIn;
+  return { label, title: label, toAccount: known };
 }
 
 /** The number on the messages badge; nothing at zero, and no wide badge for a huge count. */

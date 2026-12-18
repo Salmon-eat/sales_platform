@@ -261,7 +261,24 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* "Register" beside "Sign in" for guests: a quieter text button, so "post an ad" stays the main one */
+.header-register {
+  height: 40px;
+  min-height: 40px;
+  padding: 0 10px;
+  background: transparent;
+  color: var(--ink);
+}
+.header-register:hover {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 @media (max-width: 1180px) {
+  /* narrow desktops keep only the account icon; registering is one tab away on the sign-in page */
+  .header-register {
+    display: none;
+  }
   .header-account span {
     display: none;
   }
@@ -7085,6 +7102,12 @@ button.contact-channel {
   gap: 10px;
   padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
   border-top: 1px solid var(--line);
+}
+/* a guest's "Sign in | Register", side by side */
+.side-menu__guest {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
 }
 .side-menu__pro {
   padding: 11px 14px;

@@ -21,6 +21,30 @@
 .sign-in-page .sign-in h1 {
   font-size: 32px;
 }
+/* "Sign in | Register": two halves of one pill above the title */
+.sign-in__tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  background: var(--chip-bg);
+}
+.sign-in__tab {
+  min-height: 40px;
+  border: 0;
+  border-radius: calc(var(--radius-sm) - 2px);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sign-in__tab.is-active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgb(15 23 42 / 12%);
+}
 .sign-in__legal a {
   color: var(--accent-text);
   text-decoration: underline;
