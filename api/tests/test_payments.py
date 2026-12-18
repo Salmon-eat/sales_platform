@@ -39,6 +39,23 @@ def test_a_checkout_asks_stripe_for_the_right_amount() -> None:
     assert fields["mode"] == "payment"
 
 
+def test_a_card_page_dies_before_the_order_is_given_up() -> None:
+    order = Order(id=5, product="top_7", amount=799, currency="EUR")
+    fields = dict(payments.checkout_fields(order, "x", "https://s/ok", "https://s/no", now=NOW))
+    assert fields["expires_at"] == str(int((NOW + timedelta(hours=1)).timestamp()))
+    # the oldest order that may open a page, plus the page's life, is still before the order is given up
+    assert payments.CHECKOUT_MAX_AGE + payments.CHECKOUT_LIFETIME < payments.STALE_AFTER
+
+
+async def test_an_order_too_old_gets_no_card_page() -> None:
+    order = Order(
+        id=5, product="top_7", amount=799, currency="EUR", created_at=datetime.now(UTC) - timedelta(hours=23)
+    )
+    with pytest.raises(HTTPException) as refused:
+        await payments.checkout_url(order, "x", "https://s/ok", "https://s/no")
+    assert (refused.value.status_code, refused.value.detail) == (409, "order_too_old")
+
+
 def test_an_unsigned_callback_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(settings, "stripe_webhook_secret", "whsec_test")
     with pytest.raises(HTTPException) as refused:

@@ -749,6 +749,7 @@ def upgrade() -> None:
         sa.CheckConstraint(
             "effect IS NULL OR effect = 'bump' OR days >= 1", name=op.f("ck_products_lasting")
         ),
+        sa.CheckConstraint("kind <> 'service' OR effect IS NULL", name=op.f("ck_products_service_effect")),
     )
     offers = op.create_table(
         "start_offers",

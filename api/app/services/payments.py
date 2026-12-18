@@ -34,6 +34,10 @@ TIMEOUT = 15
 WEBHOOK_TOLERANCE = 300
 # an order nobody paid within a day is given up, and the promo code use it held comes back
 STALE_AFTER = timedelta(hours=24)
+# a card page lives an hour (Stripe allows 30 min to 24 h) and is only opened for an order younger
+# than 22 hours, so no card page can still be paid once the order is given up at 24 hours
+CHECKOUT_LIFETIME = timedelta(hours=1)
+CHECKOUT_MAX_AGE = timedelta(hours=22)
 
 
 async def create(
@@ -256,9 +260,13 @@ def _post(url: str, fields: list[tuple[str, str]]) -> dict:
         return json.loads(response.read().decode())
 
 
-def checkout_fields(order: Order, name: str, success_url: str, cancel_url: str) -> list[tuple[str, str]]:
+def checkout_fields(
+    order: Order, name: str, success_url: str, cancel_url: str, now: datetime | None = None
+) -> list[tuple[str, str]]:
+    expires = (now or datetime.now(UTC)) + CHECKOUT_LIFETIME
     return [
         ("mode", "payment"),
+        ("expires_at", str(int(expires.timestamp()))),
         ("success_url", success_url),
         ("cancel_url", cancel_url),
         ("client_reference_id", str(order.id)),
@@ -272,6 +280,9 @@ def checkout_fields(order: Order, name: str, success_url: str, cancel_url: str) 
 
 async def checkout_url(order: Order, name: str, success_url: str, cancel_url: str) -> str:
     """Stripe's own page takes the card details; they never touch our server."""
+    if datetime.now(UTC) - order.created_at > CHECKOUT_MAX_AGE:
+        # the page could outlive the order and its promo code use: the buyer orders again
+        raise HTTPException(status.HTTP_409_CONFLICT, "order_too_old")
     if not configured():
         raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "payments_not_configured")
     try:

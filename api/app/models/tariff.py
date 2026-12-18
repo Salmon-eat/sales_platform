@@ -56,14 +56,17 @@ PRICE_HISTORY_FIELDS = ("price", "price_to", "period", "days", "max_ads")
 def product_problem(
     kind: str, price: int | None, price_to: int | None, effect: str | None, days: int
 ) -> str | None:
-    """Why a product cannot be saved as it is, or None. One rule for creating and for editing."""
+    """Why a product cannot be saved as it is, or None. One rule for creating and for editing, and
+    the same rules as the table's CHECK constraints, so a bad edit is a 422, never a database error."""
     if price_to is not None and price_to < (price or 0):
         return "price_range"
-    if kind == "promotion":
-        if price is None or effect is None:
-            return "promotion_needs_price_and_effect"
-        if effect in LASTING_EFFECTS and days < 1:
-            return "promotion_needs_days"
+    if kind == "service" and effect is not None:
+        # a service is agreed with the team; nothing is switched on by paying for it on the site
+        return "service_has_no_effect"
+    if kind == "promotion" and (price is None or effect is None):
+        return "promotion_needs_price_and_effect"
+    if effect in LASTING_EFFECTS and days < 1:
+        return "promotion_needs_days"
     return None
 
 
@@ -118,6 +121,7 @@ class Product(TimestampMixin, Base):
             "kind <> 'promotion' OR (price IS NOT NULL AND effect IS NOT NULL)", name="promotion"
         ),
         CheckConstraint("effect IS NULL OR effect = 'bump' OR days >= 1", name="lasting"),
+        CheckConstraint("kind <> 'service' OR effect IS NULL", name="service_effect"),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)

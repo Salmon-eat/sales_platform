@@ -106,6 +106,14 @@ async def _flush_unique(session: AsyncSession, what: str) -> None:
         raise
 
 
+async def _locked(session: AsyncSession, model: Any, row_id: int) -> Any:
+    """The row, read fresh and locked until the commit: two edits at once then record the price each
+    one really changed from (200 -> 300 after 100 -> 200, never 100 -> 300 twice)."""
+    return await session.scalar(
+        select(model).where(model.id == row_id).with_for_update().execution_options(populate_existing=True)
+    )
+
+
 def _prices(row: Any) -> dict[str, Any]:
     return {f: getattr(row, f) for f in PRICE_HISTORY_FIELDS if hasattr(row, f)}
 
@@ -220,7 +228,7 @@ async def create_plan(body: PlanIn, session: SessionDep, user: Admin) -> Plan:
 
 @router.patch("/plans/{plan_id}", response_model=PlanOut)
 async def update_plan(plan_id: int, body: PlanPatch, session: SessionDep, user: Admin) -> Plan:
-    plan = await session.get(Plan, plan_id)
+    plan = await _locked(session, Plan, plan_id)
     if plan is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "not_found")
     before = _prices(plan)
@@ -295,7 +303,7 @@ async def create_product(body: ProductIn, session: SessionDep, user: Admin) -> P
 
 @router.patch("/products/{product_id}", response_model=ProductOut)
 async def update_product(product_id: int, body: ProductPatch, session: SessionDep, user: Admin) -> Product:
-    product = await session.get(Product, product_id)
+    product = await _locked(session, Product, product_id)
     if product is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "not_found")
     _check_product(product, body.model_dump(exclude_unset=True))

@@ -391,6 +391,12 @@ async def test_the_admin_creates_plans_products_offers_codes_and_edits_commissio
     assert bump.status_code == 201  # a bump is instant
     shortened = await api.patch(f"/v1/admin/products/{product.json()['id']}", json={"days": 0}, headers=admin)
     assert (shortened.status_code, shortened.json()["detail"]) == (422, "promotion_needs_days")
+    service_effect = await api.post(
+        "/v1/admin/products",
+        json={"key": "svc_top", "kind": "service", "name": {"es": "S"}, "effect": "top", "days": 0},
+        headers=admin,
+    )
+    assert (service_effect.status_code, service_effect.json()["detail"]) == (422, "service_has_no_effect")
     bad_range = await api.post(
         "/v1/admin/products",
         json={"key": "svc_x", "kind": "service", "name": {"es": "S"}, "price": 500, "price_to": 100},
@@ -576,3 +582,14 @@ async def test_the_admin_orders_list_names_each_product(db, api, login, make):
     rows = (await api.get("/v1/admin/orders", params={"lang": "uk"}, headers=admin)).json()
     mine = next(r for r in rows if r["listing_id"] == ad.id)
     assert (mine["product_name"], mine["effect"]) == ("Виділення на 7 днів", "highlight")
+
+
+async def test_an_old_unpaid_order_is_not_sent_to_the_card_page(db, make, login, api):
+    owner, ad = await _ad(make, login)
+    order = await payments.create(db, owner, "top_7", ad.id)
+    await db.execute(
+        update(Order).where(Order.id == order.id).values(created_at=datetime.now(UTC) - timedelta(hours=23))
+    )
+    await db.commit()
+    checkout = await api.post(f"/v1/my/orders/{order.id}/checkout", headers=await login.headers(owner))
+    assert (checkout.status_code, checkout.json()["detail"]) == (409, "order_too_old")
