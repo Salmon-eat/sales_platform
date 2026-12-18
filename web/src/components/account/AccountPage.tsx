@@ -19,12 +19,12 @@ import { getResume } from "@/app/[locale]/resume-actions";
 import { mySearches } from "@/app/[locale]/search-actions";
 import { AccountGuest, AccountSettings, ProfileForm } from "@/components/account/AccountPanel";
 import { AccountOverview, AccountSide } from "@/components/account/AccountOverview";
+import { AccountSwitches } from "@/components/account/AccountSwitches";
 import { Avatar } from "@/components/account/Avatar";
 import { Candidates } from "@/components/account/Candidates";
 import { Chats } from "@/components/account/Chats";
 import { CompanyForm } from "@/components/account/CompanyForm";
 import { MyAds } from "@/components/account/MyAds";
-import { NotifySwitch } from "@/components/account/NotifySwitch";
 import { Orders } from "@/components/account/Orders";
 import { ResumeForm } from "@/components/account/ResumeForm";
 import { SavedSearches } from "@/components/account/SavedSearches";
@@ -140,8 +140,8 @@ async function SectionBody({ section, account, locale, base }: {
       return (
         <section className="account-profile">
           <h2>{t("cabinet.nav.notifications")}</h2>
-          <p className="muted small">{t("notifyTitle")}</p>
-          <NotifySwitch on={account.notify_email !== false} label={t("notifyEmail")} />
+          <AccountSwitches account={account} />
+          <p className="muted small">{t("cabinet.newsletterText")}</p>
         </section>
       );
     case "settings":

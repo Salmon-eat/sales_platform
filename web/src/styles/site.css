@@ -2547,6 +2547,31 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
 .toggle-switch input[aria-busy="true"] + .toggle-switch__track {
   opacity: 0.6;
 }
+.toggle-switch__note {
+  margin: -4px 0 4px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--peach-bg);
+  color: var(--peach-ink);
+  font-size: 13.5px;
+}
+.sign-in__newsletter {
+  align-items: flex-start;
+  font-size: 14px;
+}
+.newsletter-page__card {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+}
+.newsletter-page__card svg {
+  color: var(--accent);
+}
+.newsletter-page__card p {
+  margin: 0;
+  font-size: 16px;
+}
 @media (max-width: 1180px) {
   /* the right column goes under the overview */
   .cabinet--side {

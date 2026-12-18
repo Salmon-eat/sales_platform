@@ -3,7 +3,7 @@ import Link from "@/components/SiteLink";
 import { getTranslations } from "next-intl/server";
 
 import { Avatar } from "@/components/account/Avatar";
-import { NotifySwitch } from "@/components/account/NotifySwitch";
+import { AccountSwitches } from "@/components/account/AccountSwitches";
 import type { Locale } from "@/i18n/routing";
 import { accountSectionHref, recentActivity } from "@/lib/account-sections";
 import { localizedPath } from "@/lib/routes";
@@ -136,7 +136,7 @@ export async function AccountSide({ account, locale, base }: { account: Account;
       </section>
       <section className="cabinet-card cabinet-notify">
         <h3>{t("notifyTitle")}</h3>
-        <NotifySwitch on={account.notify_email !== false} label={t("notifyMessages")} />
+        <AccountSwitches account={account} />
         <Link href={accountSectionHref(base, "notifications")} className="cabinet-notify__more">
           {t("notifySetup")} <ArrowRight size={15} aria-hidden />
         </Link>

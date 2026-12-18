@@ -10,7 +10,7 @@ import { type Locale, LOCALES, localePrefix } from "@/i18n/routing";
 
 type Localized = Record<Locale, string>;
 
-export type StaticKey = "publish" | "contact" | "faq" | "privacy" | "legal" | "cookies" | "account" | "request" | "login" | "specialists";
+export type StaticKey = "publish" | "contact" | "faq" | "privacy" | "legal" | "cookies" | "account" | "request" | "login" | "specialists" | "newsletter";
 /** Agency landing pages; the agency services themselves (code 95, licence exchange...) are service pages
  * resolved by the API from the services section. */
 export type AgencyKey = "drivers" | "pro" | "auctions" | "tariffs" | "proTariffs";
@@ -79,6 +79,8 @@ export const STATIC_PAGES: Entry<StaticKey>[] = [
   { key: "request", slug: { es: "te-buscamos-trabajo", en: "find-me-a-job", pt: "procuramos-trabalho", fr: "on-vous-trouve-un-emploi", de: "wir-finden-ihren-job", uk: "pidberemo-robotu", ru: "podberem-rabotu" }, indexable: true },
   // a direction's form of the ANDEHUD specialists (?d=motor): a request, not a page for search engines
   { key: "specialists", slug: { es: "solicitar-especialista", en: "request-a-specialist", pt: "pedir-especialista", fr: "demander-un-specialiste", de: "fachleute-anfragen", uk: "zaiavka-spetsialistu", ru: "zayavka-specialistu" }, indexable: false },
+  // where the newsletter letters' links lead (confirm, leave); the API builds them (services/notify.py)
+  { key: "newsletter", slug: { es: "boletin", en: "newsletter", pt: "newsletter", fr: "newsletter", de: "newsletter", uk: "rozsylka", ru: "rassylka" }, indexable: false },
   { key: "faq", slug: { es: "preguntas-frecuentes", en: "faq", pt: "perguntas-frequentes", fr: "questions-frequentes", de: "faq", uk: "pytannia", ru: "voprosy" }, indexable: true },
   // spec §6: static pages are indexed "always, except the policy"
   { key: "privacy", slug: { es: "privacidad", en: "privacy", pt: "privacidade", fr: "confidentialite", de: "datenschutz", uk: "konfidentsiinist", ru: "konfidentsialnost" }, indexable: false },

@@ -798,6 +798,8 @@ export type Account = {
   created_at: string;
   /** how the person agreed to hear about waiting messages */
   notify_email?: boolean;
+  /** the newsletter: off, asked (the confirming letter went out) or on */
+  marketing?: "off" | "asked" | "on";
 };
 
 export type ApplicationStatus = "new" | "in_progress" | "done" | "rejected";

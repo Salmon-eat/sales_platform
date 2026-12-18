@@ -36,7 +36,8 @@
     "legal": "Impressum",
     "cookies": "Cookie-Richtlinie",
     "login": "Anmelden",
-    "specialists": "Anfrage an Fachleute"
+    "specialists": "Anfrage an Fachleute",
+    "newsletter": "Citobazar-Newsletter"
   },
   "home": {
     "stats": "{total, plural, one {# Anzeige} other {# Anzeigen}} · {today, plural, one {# neu heute} other {# neu heute}}",
@@ -610,8 +611,6 @@
     "save": "Speichern",
     "delete": "Konto löschen",
     "deleteConfirm": "Konto löschen? Ihre Daten werden gelöscht, das lässt sich nicht rückgängig machen.",
-    "notifyTitle": "Benachrichtigung bei neuen Nachrichten",
-    "notifyEmail": "Per E-Mail",
     "cabinet": {
       "personal": "Persönliches Konto",
       "nav": {
@@ -647,7 +646,10 @@
       "notifyTitle": "Benachrichtigungen",
       "notifyMessages": "Nachrichten",
       "notifySetup": "Einstellen",
-      "deleteText": "Ihr Konto und alle Ihre Daten werden endgültig gelöscht."
+      "deleteText": "Ihr Konto und alle Ihre Daten werden endgültig gelöscht.",
+      "newsletter": "Newsletter",
+      "newsletterAsked": "Wir haben eine E-Mail an {email} gesendet. Öffnen Sie den Link darin, um das Abo zu bestätigen.",
+      "newsletterText": "Neuigkeiten und Angebote von Citobazar per E-Mail. Das Abo gilt erst nach der Bestätigung über den Link in der E-Mail; abbestellen können Sie jederzeit hier oder über den Link in jeder E-Mail."
     }
   },
   "services": {
@@ -743,7 +745,8 @@
       "title": "Für Unternehmen — Citobazar PRO",
       "lead": "Veröffentlichen Sie Stellen, Immobilien und Dienstleistungen und finden Sie Kunden und Partner in Spanien.",
       "more": "Mehr erfahren"
-    }
+    },
+    "newsletter": "Ich möchte Neuigkeiten und Angebote von Citobazar per E-Mail erhalten (freiwillig, jederzeit abbestellbar)"
   },
   "post": {
     "introText": "Inserieren Sie kostenlos. Vor der Veröffentlichung prüft ein Moderator die Anzeige.",
@@ -1739,5 +1742,18 @@
     "unit_month": "Monat",
     "from": "ab {amount}",
     "onRequest": "Auf Anfrage"
+  },
+  "newsletter": {
+    "confirmText": "Bestätigen Sie, dass Sie Neuigkeiten und Angebote von Citobazar an diese Adresse erhalten möchten.",
+    "confirmButton": "Abo bestätigen",
+    "leaveText": "Keine Neuigkeiten und Angebote von Citobazar mehr erhalten?",
+    "leaveButton": "Abbestellen",
+    "about": "Den Newsletter verwalten Sie in Ihrem Konto unter „Benachrichtigungen“.",
+    "settings": "Benachrichtigungen einstellen",
+    "result": {
+      "confirmed": "Erledigt, Ihr Abo ist bestätigt. Sie können es jederzeit abbestellen.",
+      "left": "Erledigt, Sie haben abbestellt. Wir senden Ihnen den Newsletter nicht mehr.",
+      "expired": "Der Link ist abgelaufen oder nicht mehr gültig. Den Newsletter verwalten Sie in Ihrem Konto."
+    }
   }
 }

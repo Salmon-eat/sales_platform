@@ -17,6 +17,7 @@ import { SellerPage, sellerMetadata } from "@/components/seller/SellerPage";
 import { ServicePage, ServicesCatalog, servicesMetadata } from "@/components/services/ServicePages";
 import { asLocale, type Locale } from "@/i18n/routing";
 import { getTaxonomy, orFallback, resolvePath } from "@/lib/api";
+import { newsletterView } from "@/lib/newsletter";
 import { categoryPath } from "@/lib/taxonomy";
 import { type AgencyKey, type AppRoute, localizedPath, prefixed, resolveSegments, safeNext } from "@/lib/routes";
 import { href, pairsFromSearchParams, type RawSearchParams } from "@/lib/search-url";
@@ -137,7 +138,8 @@ export default async function ResolvedPage(props: Props) {
     redirect(href(target, campaign));
   }
   if (route.type === "static") {
-    const { tab, edit, next, d, need } = await props.searchParams;
+    const query = await props.searchParams;
+    const { tab, edit, next, d, need } = query;
     return (
       <StaticPage
         locale={locale}
@@ -148,6 +150,7 @@ export default async function ResolvedPage(props: Props) {
         next={safeNext(next)}
         direction={typeof d === "string" ? d : undefined}
         need={typeof need === "string" ? need : undefined}
+        newsletter={route.key === "newsletter" ? newsletterView(query) : undefined}
       />
     );
   }

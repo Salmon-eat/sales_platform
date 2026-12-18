@@ -36,7 +36,8 @@
     "legal": "Aviso legal",
     "cookies": "Política de cookies",
     "login": "Entrar",
-    "specialists": "Solicitud a especialistas"
+    "specialists": "Solicitud a especialistas",
+    "newsletter": "Boletín de Citobazar"
   },
   "home": {
     "stats": "{total, plural, one {# anuncio} other {# anuncios}} · {today, plural, one {# nuevo hoy} other {# nuevos hoy}}",
@@ -610,8 +611,6 @@
     "save": "Guardar",
     "delete": "Eliminar la cuenta",
     "deleteConfirm": "¿Eliminar la cuenta? Tus datos se borrarán y no se puede deshacer.",
-    "notifyTitle": "Avisos de mensajes nuevos",
-    "notifyEmail": "Por correo",
     "cabinet": {
       "personal": "Cuenta personal",
       "nav": {
@@ -647,7 +646,10 @@
       "notifyTitle": "Notificaciones",
       "notifyMessages": "Mensajes",
       "notifySetup": "Configurar",
-      "deleteText": "La cuenta y todos tus datos se borrarán para siempre."
+      "deleteText": "La cuenta y todos tus datos se borrarán para siempre.",
+      "newsletter": "Boletín de novedades",
+      "newsletterAsked": "Te hemos enviado un correo a {email}. Abre el enlace para confirmar la suscripción.",
+      "newsletterText": "Novedades y ofertas de Citobazar por correo. La suscripción solo se activa al confirmarla con el enlace del correo; puedes darte de baja cuando quieras aquí o con el enlace de cada correo."
     }
   },
   "services": {
@@ -743,7 +745,8 @@
       "title": "Para empresas — Citobazar PRO",
       "lead": "Publica ofertas de empleo, inmuebles y servicios, y encuentra clientes y socios en España.",
       "more": "Saber más"
-    }
+    },
+    "newsletter": "Quiero recibir novedades y ofertas de Citobazar por correo (opcional, puedes darte de baja cuando quieras)"
   },
   "post": {
     "introText": "Publica tu anuncio gratis. Antes de salir, un moderador lo revisa.",
@@ -1739,5 +1742,18 @@
     "unit_month": "mes",
     "from": "desde {amount}",
     "onRequest": "Bajo consulta"
+  },
+  "newsletter": {
+    "confirmText": "Confirma que quieres recibir novedades y ofertas de Citobazar en este correo.",
+    "confirmButton": "Confirmar suscripción",
+    "leaveText": "¿Dejar de recibir novedades y ofertas de Citobazar?",
+    "leaveButton": "Darme de baja",
+    "about": "El boletín se gestiona en tu cuenta, en «Notificaciones».",
+    "settings": "Ajustes de notificaciones",
+    "result": {
+      "confirmed": "Listo, suscripción confirmada. Puedes darte de baja cuando quieras.",
+      "left": "Listo, te has dado de baja. No te enviaremos más el boletín.",
+      "expired": "El enlace ha caducado o ya no es válido. Puedes gestionar el boletín desde tu cuenta."
+    }
   }
 }

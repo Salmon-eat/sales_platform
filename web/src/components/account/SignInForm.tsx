@@ -33,6 +33,8 @@ export function SignInForm({ next }: { next?: string }) {
   // the Google button can be switched on and still not appear (Google offline):
   // we only show its place, and the "or" line, once it is really there
   const [googleShown, setGoogleShown] = useState(false);
+  // the separate newsletter box, unticked: Google's callback is set up once, so it reads a ref
+  const newsletter = useRef(false);
   const googleBox = useRef<HTMLDivElement>(null);
   const human = useHumanCheck(locale);
 
@@ -58,6 +60,7 @@ export function SignInForm({ next }: { next?: string }) {
             credential,
             locale,
             favorites.ids,
+            newsletter.current,
           );
           setBusy(false);
           if (result.ok) done();
@@ -100,6 +103,7 @@ export function SignInForm({ next }: { next?: string }) {
       code,
       locale,
       favorites.ids,
+      newsletter.current,
     );
     setBusy(false);
     if (result.ok) done();
@@ -182,6 +186,10 @@ export function SignInForm({ next }: { next?: string }) {
           {t(`errors.${error}` as "errors.generic")}
         </p>
       )}
+      <label className="check sign-in__newsletter">
+        <input type="checkbox" onChange={(e) => (newsletter.current = e.currentTarget.checked)} />
+        <span>{t("newsletter")}</span>
+      </label>
       <p className="sign-in__legal muted small">
         {t.rich("legal", {
           link: (chunks) => (

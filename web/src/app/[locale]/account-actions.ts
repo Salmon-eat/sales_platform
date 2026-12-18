@@ -57,11 +57,12 @@ export async function signInWithCode(
   code: string,
   lang: string,
   favorites: number[] = [],
+  newsletter = false,
 ): Promise<SignInState> {
   try {
     const session = await apiFetch<SessionOut>("/account/session", {
       method: "POST",
-      body: { email, code, lang },
+      body: { email, code, lang, newsletter },
     });
     await keepSession(session, favorites);
     return { ok: true };
@@ -74,11 +75,12 @@ export async function signInWithGoogle(
   credential: string,
   lang: string,
   favorites: number[] = [],
+  newsletter = false,
 ): Promise<SignInState> {
   try {
     const session = await apiFetch<SessionOut>("/account/google", {
       method: "POST",
-      body: { credential, lang },
+      body: { credential, lang, newsletter },
     });
     await keepSession(session, favorites);
     return { ok: true };
@@ -115,6 +117,14 @@ export async function setNotifyEmail(on: boolean): Promise<void> {
 }
 
 /** GDPR: self-service account deletion, no email request needed. */
+/** The newsletter switch: on emails a confirming link (subscribed once it is followed), off leaves. */
+export async function setNewsletter(on: boolean): Promise<void> {
+  const token = await accountToken();
+  if (!token) return;
+  await apiFetch("/account/newsletter", { method: "POST", body: { on }, token }).catch(() => undefined);
+  revalidatePath("/", "layout");
+}
+
 export async function deleteAccount(): Promise<void> {
   const token = await accountToken();
   if (token) await apiFetch("/account/me", { method: "DELETE", token }).catch(() => undefined);

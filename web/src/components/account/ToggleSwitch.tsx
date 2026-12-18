@@ -2,10 +2,15 @@
 
 import { useOptimistic, useTransition } from "react";
 
-import { setNotifyEmail } from "@/app/[locale]/account-actions";
+type Props = {
+  on: boolean;
+  label: string;
+  /** the server action that saves the new position */
+  action: (on: boolean) => Promise<void>;
+};
 
-/** The email notice about waiting messages as an on/off switch: it saves the moment it moves. */
-export function NotifySwitch({ on, label }: { on: boolean; label: string }) {
+/** An account setting as an on/off switch: it saves the moment it moves. */
+export function ToggleSwitch({ on, label, action }: Props) {
   const [pending, startTransition] = useTransition();
   const [shown, show] = useOptimistic(on);
 
@@ -21,7 +26,7 @@ export function NotifySwitch({ on, label }: { on: boolean; label: string }) {
           const next = e.currentTarget.checked;
           startTransition(async () => {
             show(next);
-            await setNotifyEmail(next);
+            await action(next);
           });
         }}
       />

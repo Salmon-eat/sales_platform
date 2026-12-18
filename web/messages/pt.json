@@ -36,7 +36,8 @@
     "legal": "Aviso legal",
     "cookies": "Política de cookies",
     "login": "Entrar",
-    "specialists": "Pedido a especialistas"
+    "specialists": "Pedido a especialistas",
+    "newsletter": "Newsletter da Citobazar"
   },
   "home": {
     "stats": "{total, plural, one {# anúncio} other {# anúncios}} · {today, plural, one {# novo hoje} other {# novos hoje}}",
@@ -610,8 +611,6 @@
     "save": "Guardar",
     "delete": "Eliminar a conta",
     "deleteConfirm": "Eliminar a conta? Os seus dados serão apagados e não é possível anular.",
-    "notifyTitle": "Avisos de novas mensagens",
-    "notifyEmail": "Por email",
     "cabinet": {
       "personal": "Conta pessoal",
       "nav": {
@@ -647,7 +646,10 @@
       "notifyTitle": "Notificações",
       "notifyMessages": "Mensagens",
       "notifySetup": "Configurar",
-      "deleteText": "A conta e todos os seus dados serão apagados para sempre."
+      "deleteText": "A conta e todos os seus dados serão apagados para sempre.",
+      "newsletter": "Newsletter",
+      "newsletterAsked": "Enviámos um e-mail para {email}. Abra a ligação para confirmar a subscrição.",
+      "newsletterText": "Novidades e ofertas da Citobazar por e-mail. A subscrição só fica ativa depois de a confirmar pela ligação do e-mail; pode cancelar quando quiser aqui ou pela ligação de cada e-mail."
     }
   },
   "services": {
@@ -743,7 +745,8 @@
       "title": "Para empresas — Citobazar PRO",
       "lead": "Publique vagas, imóveis e serviços, e encontre clientes e parceiros em Espanha.",
       "more": "Saber mais"
-    }
+    },
+    "newsletter": "Quero receber novidades e ofertas da Citobazar por e-mail (opcional, pode cancelar quando quiser)"
   },
   "post": {
     "introText": "Publique o seu anúncio grátis. Antes de sair, um moderador revê-o.",
@@ -1739,5 +1742,18 @@
     "unit_month": "mês",
     "from": "desde {amount}",
     "onRequest": "Sob consulta"
+  },
+  "newsletter": {
+    "confirmText": "Confirme que quer receber novidades e ofertas da Citobazar neste e-mail.",
+    "confirmButton": "Confirmar subscrição",
+    "leaveText": "Deixar de receber novidades e ofertas da Citobazar?",
+    "leaveButton": "Cancelar subscrição",
+    "about": "A newsletter gere-se na sua conta, em «Notificações».",
+    "settings": "Definições de notificações",
+    "result": {
+      "confirmed": "Pronto, subscrição confirmada. Pode cancelar quando quiser.",
+      "left": "Pronto, cancelou a subscrição. Não lhe enviaremos mais a newsletter.",
+      "expired": "A ligação expirou ou já não é válida. Pode gerir a newsletter na sua conta."
+    }
   }
 }

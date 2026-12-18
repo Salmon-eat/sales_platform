@@ -36,7 +36,8 @@
     "legal": "Legal notice",
     "cookies": "Cookie policy",
     "login": "Sign in",
-    "specialists": "Request to specialists"
+    "specialists": "Request to specialists",
+    "newsletter": "Citobazar newsletter"
   },
   "home": {
     "stats": "{total, plural, one {# listing} other {# listings}} · {today, plural, one {# new today} other {# new today}}",
@@ -610,8 +611,6 @@
     "save": "Save",
     "delete": "Delete the account",
     "deleteConfirm": "Delete the account? Your data will be erased and this cannot be undone.",
-    "notifyTitle": "Alerts about new messages",
-    "notifyEmail": "By email",
     "cabinet": {
       "personal": "Personal account",
       "nav": {
@@ -647,7 +646,10 @@
       "notifyTitle": "Notifications",
       "notifyMessages": "Messages",
       "notifySetup": "Settings",
-      "deleteText": "Your account and all your data will be deleted for good."
+      "deleteText": "Your account and all your data will be deleted for good.",
+      "newsletter": "Newsletter",
+      "newsletterAsked": "We sent an email to {email}. Open the link in it to confirm your subscription.",
+      "newsletterText": "Citobazar news and offers by email. The subscription starts only once you confirm it by the link in the email; you can leave at any time here or by the link in every email."
     }
   },
   "services": {
@@ -743,7 +745,8 @@
       "title": "For business — Citobazar PRO",
       "lead": "Post vacancies, properties and services, and find clients and partners in Spain.",
       "more": "Learn more"
-    }
+    },
+    "newsletter": "Send me Citobazar news and offers by email (optional, you can unsubscribe at any time)"
   },
   "post": {
     "introText": "Post your ad for free. A moderator checks it before it goes live.",
@@ -1739,5 +1742,18 @@
     "unit_month": "mo",
     "from": "from {amount}",
     "onRequest": "On request"
+  },
+  "newsletter": {
+    "confirmText": "Confirm that you want Citobazar news and offers at this email address.",
+    "confirmButton": "Confirm subscription",
+    "leaveText": "Stop receiving Citobazar news and offers?",
+    "leaveButton": "Unsubscribe",
+    "about": "The newsletter is managed in your account, under “Notifications”.",
+    "settings": "Notification settings",
+    "result": {
+      "confirmed": "Done, your subscription is confirmed. You can unsubscribe at any time.",
+      "left": "Done, you have unsubscribed. We will not send you the newsletter any more.",
+      "expired": "This link has expired or is no longer valid. You can manage the newsletter in your account."
+    }
   }
 }
