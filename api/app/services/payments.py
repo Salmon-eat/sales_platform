@@ -18,11 +18,11 @@ import urllib.request
 from datetime import UTC, datetime, timedelta
 
 from fastapi import HTTPException, status
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
-from app.models import Company, Listing, Order, User
+from app.models import Company, Listing, Order, PromoCode, User
 from app.services import pricing
 
 log = logging.getLogger("bazarcito.payments")
@@ -33,10 +33,13 @@ TIMEOUT = 15
 WEBHOOK_TOLERANCE = 300
 
 
-async def create(session: AsyncSession, user: User, product_key: str, target_id: int) -> Order:
-    """An order is written down first; nothing is switched on until it is paid."""
+async def create(
+    session: AsyncSession, user: User, product_key: str, target_id: int, promo_code: str | None = None
+) -> Order:
+    """An order is written down first; nothing is switched on until it is paid. A promo code that
+    takes the whole price makes it paid at once, with nothing charged."""
     try:
-        product = pricing.get(product_key)
+        product = await pricing.get(session, product_key)
     except KeyError as exc:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "unknown_product") from exc
 
@@ -57,18 +60,27 @@ async def create(session: AsyncSession, user: User, product_key: str, target_id:
             raise HTTPException(status.HTTP_409_CONFLICT, "company_not_active")
         company_id = company.id
 
+    amount = product.price or 0
+    code = None
+    if promo_code and promo_code.strip():
+        code = await pricing.check_promo_code(session, promo_code, product)
+        amount = pricing.discounted(amount, code)
+
     order = Order(
         user_id=user.id,
         listing_id=listing_id,
         company_id=company_id,
         product=product.key,
         days=product.days,
-        amount=product.amount,
+        amount=amount,
         currency=pricing.CURRENCY,
+        promo_code_id=code.id if code else None,
     )
     session.add(order)
     await session.commit()
     await session.refresh(order)
+    if amount == 0:
+        return await mark_paid(session, order, "promo", code.code if code else None)
     return order
 
 
@@ -82,6 +94,12 @@ async def mark_paid(
     order.status, order.provider, order.provider_ref = "paid", provider, reference
     order.paid_at = order.paid_at or now
     await _apply(session, order, now)
+    if order.promo_code_id:
+        # counted when the money is in, so unpaid orders never use a code up; one statement, so two
+        # payments at once both count
+        await session.execute(
+            update(PromoCode).where(PromoCode.id == order.promo_code_id).values(uses=PromoCode.uses + 1)
+        )
     order.applied_at = now
     await session.commit()
     await session.refresh(order)
@@ -89,18 +107,23 @@ async def mark_paid(
 
 
 async def _apply(session: AsyncSession, order: Order, now: datetime) -> None:
-    """Giving the buyer what they paid for; time bought adds onto time already there."""
+    """Giving the buyer what they paid for; time bought adds onto time already there. The product's
+    effect decides what happens, so a renamed or repriced product still works for old orders."""
+    product = await pricing.by_key(session, order.product)
+    effect = product.effect if product else None
     if order.listing_id:
         listing = await session.get(Listing, order.listing_id)
         if listing is None:
             log.warning("order %s paid for a listing that is gone", order.id)
             return
-        if order.product == "bump":
+        if effect == "bump":
             listing.bumped_at = now
-        elif order.product == "highlight_7":
+        elif effect == "highlight":
             listing.highlighted_until = _extend(listing.highlighted_until, order.days, now)
-        elif order.product == "top_7":
+        elif effect == "top":
             listing.promoted_until = _extend(listing.promoted_until, order.days, now)
+        else:
+            log.warning("order %s: product %s has nothing to switch on for an ad", order.id, order.product)
     elif order.company_id:
         company = await session.get(Company, order.company_id)
         if company is None:

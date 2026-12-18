@@ -1,4 +1,4 @@
-"""Money rules that hold without a database: the price list, the clock and the signature."""
+"""Money rules that hold without a database: promo code arithmetic, the clock and the signature."""
 
 from datetime import UTC, datetime, timedelta
 
@@ -7,18 +7,17 @@ from fastapi import HTTPException
 
 from app.core.config import settings
 from app.models.order import Order
+from app.models.tariff import PromoCode
 from app.services import payments, pricing
 
 NOW = datetime(2026, 9, 25, 12, tzinfo=UTC)
 
 
-def test_the_price_list_is_whole_cents_and_known_targets() -> None:
-    for product in pricing.PRODUCTS.values():
-        assert isinstance(product.amount, int) and product.amount > 0
-        assert product.target in ("listing", "company")
-    assert pricing.get("bump").days == 0  # a raise is instant, it does not last
-    with pytest.raises(KeyError):
-        pricing.get("gold_stars")
+def test_a_promo_code_takes_whole_cents_off_and_never_goes_below_zero() -> None:
+    assert pricing.discounted(999, PromoCode(percent=10)) == 899  # 99.9 off, rounded for the buyer
+    assert pricing.discounted(499, PromoCode(percent=100)) == 0
+    assert pricing.discounted(499, PromoCode(amount=200)) == 299
+    assert pricing.discounted(499, PromoCode(amount=10_000)) == 0
 
 
 def test_time_bought_adds_on_instead_of_resetting() -> None:

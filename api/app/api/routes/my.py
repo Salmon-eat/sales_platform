@@ -434,6 +434,7 @@ class OrderIn(BaseModel):
     product: str = Field(max_length=30)
     # the ad or the firm it is for
     target_id: int
+    promo_code: str | None = Field(None, max_length=30)
 
 
 class OrderOut(BaseModel):
@@ -458,7 +459,7 @@ async def my_orders(user: CurrentUser, session: SessionDep) -> list[OrderOut]:
 @router.post("/orders", response_model=OrderOut, status_code=status.HTTP_201_CREATED)
 async def create_order(body: OrderIn, user: CurrentUser, session: SessionDep) -> OrderOut:
     """Recorded first; nothing is activated until the payment arrives."""
-    order = await payments.create(session, user, body.product, body.target_id)
+    order = await payments.create(session, user, body.product, body.target_id, body.promo_code)
     return OrderOut.model_validate(order, from_attributes=True)
 
 

@@ -8,7 +8,8 @@ from sqlalchemy.orm import Mapped, mapped_column
 from app.models.base import Base
 
 ORDER_STATUSES = ("new", "paid", "failed", "refunded", "cancelled")
-PROVIDERS = ("card", "manual")
+# promo: a promo code took the whole price, nothing was charged
+PROVIDERS = ("card", "manual", "promo")
 
 
 class Order(Base):
@@ -28,6 +29,7 @@ class Order(Base):
     provider: Mapped[str] = mapped_column(String(20), default="card", server_default="card")
     provider_ref: Mapped[str | None] = mapped_column(String(200))
     note: Mapped[str | None] = mapped_column(String(200))
+    promo_code_id: Mapped[int | None] = mapped_column(ForeignKey("promo_codes.id", ondelete="SET NULL"))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     paid_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     # when what was bought was actually switched on, so nothing is applied twice

@@ -45,6 +45,7 @@ from app.models.saved_search import MAX_SEARCHES, SavedSearch
 from app.models.screening import STOP_WORD_GROUPS, StopWord
 from app.models.search import ListingSearch, SearchMiss, SearchWord, SynonymProposal
 from app.models.service_request import RequestDirection, ServiceRequest, ServiceRequestEvent
+from app.models.tariff import Commission, Plan, Product, PromoCode, StartOffer, Subscription
 from app.models.taxonomy import AttributeDefinition, Category, Section
 from app.models.user import Favorite, User, UserSession
 
@@ -102,6 +103,12 @@ __all__ = [
     "MAX_BODY",
     "ORDER_STATUSES",
     "Order",
+    "Plan",
+    "Product",
+    "PromoCode",
+    "StartOffer",
+    "Subscription",
+    "Commission",
     "POST_STATUSES",
     "Post",
     "PROVIDERS",
