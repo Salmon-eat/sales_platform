@@ -101,10 +101,16 @@ export async function updateProfile(formData: FormData): Promise<void> {
   const body = {
     name: String(formData.get("name") ?? "").trim(),
     phone: String(formData.get("phone") ?? "").trim() || null,
-    // an unticked box sends nothing at all, so absence means "off"
-    notify_email: formData.get("notify_email") !== null,
   };
   await apiFetch("/account/me", { method: "PATCH", body, token }).catch(() => undefined);
+  revalidatePath("/", "layout");
+}
+
+/** The email notice about waiting messages, switched on its own: the switch saves as soon as it moves. */
+export async function setNotifyEmail(on: boolean): Promise<void> {
+  const token = await accountToken();
+  if (!token) return;
+  await apiFetch("/account/me", { method: "PATCH", body: { notify_email: on }, token }).catch(() => undefined);
   revalidatePath("/", "layout");
 }
 

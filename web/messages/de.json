@@ -590,8 +590,6 @@
     "help": "Hilfe"
   },
   "account": {
-    "tabSaved": "Gemerkt",
-    "tabApplied": "Bewerbungen",
     "emptySaved": "Sie haben noch nichts gemerkt. Tippen Sie bei einer Stelle auf ♡, um später darauf zurückzukommen.",
     "emptyApplied": "Hier erscheinen die Stellen, auf die Sie sich bewerben.",
     "gone": "Die Stelle ist nicht mehr verfügbar",
@@ -612,7 +610,44 @@
     "delete": "Konto löschen",
     "deleteConfirm": "Konto löschen? Ihre Daten werden gelöscht, das lässt sich nicht rückgängig machen.",
     "notifyTitle": "Benachrichtigung bei neuen Nachrichten",
-    "notifyEmail": "Per E-Mail"
+    "notifyEmail": "Per E-Mail",
+    "cabinet": {
+      "personal": "Persönliches Konto",
+      "nav": {
+        "overview": "Übersicht",
+        "profile": "Mein Profil",
+        "ads": "Meine Anzeigen",
+        "saved": "Gemerkt",
+        "messages": "Nachrichten",
+        "requests": "Meine Bewerbungen",
+        "notifications": "Benachrichtigungen",
+        "settings": "Einstellungen"
+      },
+      "overviewTitle": "Kontoübersicht",
+      "hello": "Willkommen, {name}!",
+      "helloNoName": "Willkommen!",
+      "editProfile": "Profil bearbeiten",
+      "profileTitle": "Mein Profil",
+      "resumeTitle": "Mein Lebenslauf",
+      "resumeText": "Erstellen Sie Ihr Bewerberprofil",
+      "resumeReady": "Lebenslauf vollständig, Arbeitgeber sehen ihn",
+      "resumeCreate": "Lebenslauf erstellen",
+      "resumeEdit": "Lebenslauf bearbeiten",
+      "businessTitle": "Mein Unternehmen",
+      "businessText": "Fügen Sie Ihre Firma oder Ihr Autónomo-Profil hinzu",
+      "businessCreate": "Firmenprofil erstellen",
+      "businessEdit": "Firmenprofil bearbeiten",
+      "activityTitle": "Letzte Aktivitäten",
+      "activityEmpty": "Noch nichts Neues",
+      "activityMessage": "{name} hat zu „{title}“ geschrieben",
+      "activityCandidate": "{name} hat sich auf „{title}“ beworben",
+      "proLead": "Werkzeuge für Unternehmen",
+      "proMore": "Mehr erfahren",
+      "notifyTitle": "Benachrichtigungen",
+      "notifyMessages": "Nachrichten",
+      "notifySetup": "Einstellen",
+      "deleteText": "Ihr Konto und alle Ihre Daten werden endgültig gelöscht."
+    }
   },
   "services": {
     "catalogTitle": "Leistungen der Agentur",

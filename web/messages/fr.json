@@ -590,8 +590,6 @@
     "help": "Aide"
   },
   "account": {
-    "tabSaved": "Favoris",
-    "tabApplied": "Mes candidatures",
     "emptySaved": "Vous n'avez encore rien enregistré. Touchez ♡ sur une offre pour la retrouver plus tard.",
     "emptyApplied": "Les offres auxquelles vous postulez apparaîtront ici.",
     "gone": "L'offre n'est plus disponible",
@@ -612,7 +610,44 @@
     "delete": "Supprimer le compte",
     "deleteConfirm": "Supprimer le compte ? Vos données seront effacées, c'est irréversible.",
     "notifyTitle": "Alertes de nouveaux messages",
-    "notifyEmail": "Par e-mail"
+    "notifyEmail": "Par e-mail",
+    "cabinet": {
+      "personal": "Compte personnel",
+      "nav": {
+        "overview": "Aperçu",
+        "profile": "Mon profil",
+        "ads": "Mes annonces",
+        "saved": "Favoris",
+        "messages": "Messages",
+        "requests": "Mes candidatures",
+        "notifications": "Notifications",
+        "settings": "Paramètres"
+      },
+      "overviewTitle": "Aperçu du compte",
+      "hello": "Bonjour, {name} !",
+      "helloNoName": "Bonjour !",
+      "editProfile": "Modifier le profil",
+      "profileTitle": "Mon profil",
+      "resumeTitle": "Mon CV",
+      "resumeText": "Créez votre profil de candidat",
+      "resumeReady": "CV complet, les employeurs le voient",
+      "resumeCreate": "Créer un CV",
+      "resumeEdit": "Modifier le CV",
+      "businessTitle": "Mon entreprise",
+      "businessText": "Ajoutez votre entreprise ou votre profil d’autónomo",
+      "businessCreate": "Créer un profil d’entreprise",
+      "businessEdit": "Modifier le profil d’entreprise",
+      "activityTitle": "Activité récente",
+      "activityEmpty": "Rien de nouveau pour l’instant",
+      "activityMessage": "{name} vous a écrit au sujet de « {title} »",
+      "activityCandidate": "{name} a postulé à « {title} »",
+      "proLead": "Outils pour les entreprises",
+      "proMore": "En savoir plus",
+      "notifyTitle": "Notifications",
+      "notifyMessages": "Messages",
+      "notifySetup": "Configurer",
+      "deleteText": "Votre compte et toutes vos données seront supprimés définitivement."
+    }
   },
   "services": {
     "catalogTitle": "Services de l'agence",

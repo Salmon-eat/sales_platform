@@ -4,25 +4,11 @@ import { getTranslations } from "next-intl/server";
 
 import { redirect } from "next/navigation";
 
-import { myChats } from "@/app/[locale]/chat-actions";
-import { getMyCompany, getProDirections } from "@/app/[locale]/company-actions";
-import { myCandidates } from "@/app/[locale]/employer-actions";
-import { getResume } from "@/app/[locale]/resume-actions";
-import { mySearches } from "@/app/[locale]/search-actions";
-import { AccountPanel } from "@/components/account/AccountPanel";
-import { MeSync } from "@/components/MeProvider";
-import { Candidates } from "@/components/account/Candidates";
-import { Chats } from "@/components/account/Chats";
-import { CompanyForm } from "@/components/account/CompanyForm";
-import { MyAds } from "@/components/account/MyAds";
-import { Orders } from "@/components/account/Orders";
-import { SavedSearches } from "@/components/account/SavedSearches";
-import { ResumeForm } from "@/components/account/ResumeForm";
+import { AccountPage } from "@/components/account/AccountPage";
 import { SignInPage } from "@/components/account/SignInPage";
 import { ApplicationSection } from "@/components/apply/ApplicationSection";
 import { SpecialistsPage } from "@/components/specialists/SpecialistsPage";
 import { PostPage } from "@/components/post/PostPage";
-import { AccountTabs } from "@/components/saved/AccountTabs";
 import type { Locale } from "@/i18n/routing";
 import { getAccount } from "@/lib/account";
 import { getContent, getPopularLocations, getTaxonomy, orFallback } from "@/lib/api";
@@ -51,48 +37,7 @@ type Props = {
 
 export async function StaticPage({ locale, page, title, tab, edit, next, direction, need }: Props) {
   const crumbs = [{ name: "Citobazar", href: localizedPath(locale, { type: "home" }) }];
-  if (page === "account") {
-    // signed in: the profile is on top; saved listings and applications still come from this browser
-    const account = await getAccount();
-    // the firm and the choices its form offers come from two independent requests
-    const [firm, directionOptions] = account
-      ? await Promise.all([getMyCompany(locale), getProDirections()])
-      : [null, {}];
-    return (
-      <>
-        <PageHero crumbs={crumbs} title={title} />
-        <div className="container static-page">
-          {/* the header loads the visitor in the browser: sign-out and a new name here must reach it */}
-          <MeSync accountId={account?.id ?? null} name={account?.name || null} />
-          <AccountPanel account={account} locale={locale} />
-          {account && <Chats initial={await myChats(locale)} />}
-          {account && <Candidates initial={await myCandidates(locale)} />}
-          {account && <MyAds locale={locale} />}
-          {account && <SavedSearches initial={await mySearches()} />}
-          {account && <Orders locale={locale} />}
-          {account && (
-            <>
-              <ResumeForm
-                initial={await getResume(locale)}
-                cities={(await orFallback(getPopularLocations(locale, 50), []))
-                  .filter((place): place is typeof place & { id: number } => typeof place.id === "number")
-                  .sort((a, b) => a.name.localeCompare(b.name, locale))}
-              />
-              <CompanyForm
-                initial={firm}
-                directionOptions={directionOptions}
-                taxonomy={await orFallback(getTaxonomy(locale), { sections: [] })}
-                cities={(await orFallback(getPopularLocations(locale, 50), []))
-                  .filter((place): place is typeof place & { id: number } => typeof place.id === "number")
-                  .sort((a, b) => a.name.localeCompare(b.name, locale))}
-              />
-            </>
-          )}
-          <AccountTabs key={tab} initialTab={tab === "applied" ? "applied" : "saved"} />
-        </div>
-      </>
-    );
-  }
+  if (page === "account") return <AccountPage locale={locale} title={title} tab={tab} />;
   if (page === "login") {
     if (await getAccount()) redirect(next ?? localizedPath(locale, { type: "static", key: "account" }));
     return <SignInPage locale={locale} next={next} />;

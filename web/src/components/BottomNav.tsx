@@ -19,7 +19,7 @@ const BEFORE_HELP: Item[] = [
 ];
 const AFTER_HELP: Item[] = [
   { key: "saved", route: { type: "static", key: "account" }, query: "?tab=saved", icon: Heart },
-  { key: "account", route: { type: "static", key: "account" }, query: "?tab=applied", icon: UserRound },
+  { key: "account", route: { type: "static", key: "account" }, icon: UserRound },
 ];
 
 /** The cat from the floating contact button: on phones it lives here instead of over the page. */
@@ -44,7 +44,7 @@ export function BottomNav() {
 
   const link = ({ key, route, query = "", icon: Icon }: Item) => {
     const href = localizedPath(locale, route);
-    // the account page holds both "saved" and "applications": highlight the account item there
+    // the account page holds "saved" too: highlight the account item there
     const active = route.type === "home" ? pathname === href : key !== "saved" && pathname.startsWith(href);
     return (
       <Link

@@ -8,39 +8,30 @@ import type { Locale } from "@/i18n/routing";
 import { localizedPath } from "@/lib/routes";
 import type { Account } from "@/lib/types";
 
-/** Top of the account page: who is signed in, their contacts, sign out, delete the account. */
-export async function AccountPanel({ account, locale }: { account: Account | null; locale: Locale }) {
+/** The account page of a visitor who has not signed in: what signing in gives, and the way to it. */
+export async function AccountGuest({ locale }: { locale: Locale }) {
   const t = await getTranslations("account");
-
-  if (!account) {
-    return (
-      <div className="account-guest">
-        <UserRound size={28} aria-hidden />
-        <div>
-          <strong>{t("guestTitle")}</strong>
-          <p className="muted small">{t("guestText")}</p>
-        </div>
-        <Link href={localizedPath(locale, { type: "static", key: "login" })} className="btn btn--primary">
-          {t("signIn")}
-        </Link>
-      </div>
-    );
-  }
-
   return (
-    <div className="account-profile">
-      <div className="account-profile__head">
-        <div>
-          <strong>{account.name || account.email}</strong>
-          <p className="muted small">{account.email}</p>
-        </div>
-        <form action={signOut}>
-          <button type="submit" className="btn btn--ghost-dark btn--sm">
-            <LogOut size={15} aria-hidden /> {t("signOut")}
-          </button>
-        </form>
+    <div className="account-guest">
+      <UserRound size={28} aria-hidden />
+      <div>
+        <strong>{t("guestTitle")}</strong>
+        <p className="muted small">{t("guestText")}</p>
       </div>
+      <Link href={localizedPath(locale, { type: "static", key: "login" })} className="btn btn--primary">
+        {t("signIn")}
+      </Link>
+    </div>
+  );
+}
 
+/** The person's name and phone, as sellers and employers see them. */
+export async function ProfileForm({ account }: { account: Account }) {
+  const t = await getTranslations("account");
+  return (
+    <section className="account-profile" id="profile">
+      <h2>{t("cabinet.profileTitle")}</h2>
+      <p className="muted small">{account.email}</p>
       <form action={updateProfile} className="account-profile__form">
         <label className="field">
           <span>{t("name")}</span>
@@ -50,23 +41,31 @@ export async function AccountPanel({ account, locale }: { account: Account | nul
           <span>{t("phone")}</span>
           <input name="phone" type="tel" defaultValue={account.phone ?? ""} placeholder="+34 612 345 678" />
         </label>
-        <fieldset className="account-profile__notify">
-          <legend>{t("notifyTitle")}</legend>
-          <label className="check">
-            <input type="checkbox" name="notify_email" defaultChecked={account.notify_email !== false} />
-            <span>{t("notifyEmail")}</span>
-          </label>
-        </fieldset>
         <button type="submit" className="btn btn--primary btn--sm">
           {t("save")}
         </button>
       </form>
+    </section>
+  );
+}
 
+/** Leaving: sign out here, or delete the account for good (GDPR, no email needed). */
+export async function AccountSettings() {
+  const t = await getTranslations("account");
+  return (
+    <section className="account-profile">
+      <h2>{t("cabinet.nav.settings")}</h2>
+      <form action={signOut}>
+        <button type="submit" className="btn btn--ghost-dark btn--sm">
+          <LogOut size={15} aria-hidden /> {t("signOut")}
+        </button>
+      </form>
       <form action={deleteAccount} className="account-profile__danger">
+        <p className="muted small">{t("cabinet.deleteText")}</p>
         <ConfirmSubmit question={t("deleteConfirm")} className="link-button link-button--danger">
           {t("delete")}
         </ConfirmSubmit>
       </form>
-    </div>
+    </section>
   );
 }

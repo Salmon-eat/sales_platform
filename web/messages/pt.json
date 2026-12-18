@@ -590,8 +590,6 @@
     "help": "Ajuda"
   },
   "account": {
-    "tabSaved": "Guardados",
-    "tabApplied": "As minhas candidaturas",
     "emptySaved": "Ainda não guardou nada. Toque em ♡ numa oferta para voltar a ela mais tarde.",
     "emptyApplied": "Aqui vão aparecer as ofertas a que se candidatar.",
     "gone": "A oferta já não está disponível",
@@ -612,7 +610,44 @@
     "delete": "Eliminar a conta",
     "deleteConfirm": "Eliminar a conta? Os seus dados serão apagados e não é possível anular.",
     "notifyTitle": "Avisos de novas mensagens",
-    "notifyEmail": "Por email"
+    "notifyEmail": "Por email",
+    "cabinet": {
+      "personal": "Conta pessoal",
+      "nav": {
+        "overview": "Resumo",
+        "profile": "O meu perfil",
+        "ads": "Os meus anúncios",
+        "saved": "Guardados",
+        "messages": "Mensagens",
+        "requests": "As minhas candidaturas",
+        "notifications": "Notificações",
+        "settings": "Definições"
+      },
+      "overviewTitle": "Resumo da conta",
+      "hello": "Olá, {name}!",
+      "helloNoName": "Olá!",
+      "editProfile": "Editar perfil",
+      "profileTitle": "O meu perfil",
+      "resumeTitle": "O meu currículo",
+      "resumeText": "Crie o seu perfil de candidato",
+      "resumeReady": "Currículo completo, as empresas veem-no",
+      "resumeCreate": "Criar currículo",
+      "resumeEdit": "Editar currículo",
+      "businessTitle": "O meu negócio",
+      "businessText": "Adicione a sua empresa ou perfil de autónomo",
+      "businessCreate": "Criar perfil de empresa",
+      "businessEdit": "Editar perfil de empresa",
+      "activityTitle": "Atividade recente",
+      "activityEmpty": "Ainda não há novidades",
+      "activityMessage": "{name} escreveu sobre «{title}»",
+      "activityCandidate": "{name} candidatou-se a «{title}»",
+      "proLead": "Ferramentas para empresas",
+      "proMore": "Saber mais",
+      "notifyTitle": "Notificações",
+      "notifyMessages": "Mensagens",
+      "notifySetup": "Configurar",
+      "deleteText": "A conta e todos os seus dados serão apagados para sempre."
+    }
   },
   "services": {
     "catalogTitle": "Serviços da agência",

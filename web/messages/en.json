@@ -31,7 +31,7 @@
     "contact": "Contact",
     "faq": "FAQ",
     "privacy": "Privacy policy",
-    "account": "Account",
+    "account": "My account",
     "request": "Didn't find a vacancy?",
     "legal": "Legal notice",
     "cookies": "Cookie policy",
@@ -590,8 +590,6 @@
     "help": "Help"
   },
   "account": {
-    "tabSaved": "Saved",
-    "tabApplied": "My applications",
     "emptySaved": "Nothing saved yet. Tap ♡ on a job to come back to it later.",
     "emptyApplied": "Jobs you apply for will appear here.",
     "gone": "This job is no longer available",
@@ -612,7 +610,44 @@
     "delete": "Delete the account",
     "deleteConfirm": "Delete the account? Your data will be erased and this cannot be undone.",
     "notifyTitle": "Alerts about new messages",
-    "notifyEmail": "By email"
+    "notifyEmail": "By email",
+    "cabinet": {
+      "personal": "Personal account",
+      "nav": {
+        "overview": "Overview",
+        "profile": "My profile",
+        "ads": "My listings",
+        "saved": "Saved",
+        "messages": "Messages",
+        "requests": "My applications",
+        "notifications": "Notifications",
+        "settings": "Settings"
+      },
+      "overviewTitle": "Account overview",
+      "hello": "Welcome, {name}!",
+      "helloNoName": "Welcome!",
+      "editProfile": "Edit profile",
+      "profileTitle": "My profile",
+      "resumeTitle": "My CV",
+      "resumeText": "Create your candidate profile",
+      "resumeReady": "Your CV is complete and employers can see it",
+      "resumeCreate": "Create CV",
+      "resumeEdit": "Edit CV",
+      "businessTitle": "My business",
+      "businessText": "Add your company or self-employed profile",
+      "businessCreate": "Create business profile",
+      "businessEdit": "Edit business profile",
+      "activityTitle": "Recent activity",
+      "activityEmpty": "Nothing new yet",
+      "activityMessage": "{name} wrote about “{title}”",
+      "activityCandidate": "{name} applied for “{title}”",
+      "proLead": "Tools for business",
+      "proMore": "Learn more",
+      "notifyTitle": "Notifications",
+      "notifyMessages": "Messages",
+      "notifySetup": "Settings",
+      "deleteText": "Your account and all your data will be deleted for good."
+    }
   },
   "services": {
     "catalogTitle": "Agency services",

@@ -590,8 +590,6 @@
     "help": "Ayuda"
   },
   "account": {
-    "tabSaved": "Guardados",
-    "tabApplied": "Mis inscripciones",
     "emptySaved": "Aún no has guardado nada. Pulsa ♡ en una oferta para volver a ella más tarde.",
     "emptyApplied": "Aquí aparecerán las ofertas en las que te inscribas.",
     "gone": "La oferta ya no está disponible",
@@ -612,7 +610,44 @@
     "delete": "Eliminar la cuenta",
     "deleteConfirm": "¿Eliminar la cuenta? Tus datos se borrarán y no se puede deshacer.",
     "notifyTitle": "Avisos de mensajes nuevos",
-    "notifyEmail": "Por correo"
+    "notifyEmail": "Por correo",
+    "cabinet": {
+      "personal": "Cuenta personal",
+      "nav": {
+        "overview": "Resumen",
+        "profile": "Mi perfil",
+        "ads": "Mis anuncios",
+        "saved": "Guardados",
+        "messages": "Mensajes",
+        "requests": "Mis candidaturas",
+        "notifications": "Notificaciones",
+        "settings": "Ajustes"
+      },
+      "overviewTitle": "Resumen de la cuenta",
+      "hello": "¡Hola, {name}!",
+      "helloNoName": "¡Hola!",
+      "editProfile": "Editar perfil",
+      "profileTitle": "Mi perfil",
+      "resumeTitle": "Mi currículum",
+      "resumeText": "Crea tu perfil de candidato",
+      "resumeReady": "Currículum completo, las empresas lo ven",
+      "resumeCreate": "Crear currículum",
+      "resumeEdit": "Editar currículum",
+      "businessTitle": "Mi negocio",
+      "businessText": "Añade tu empresa o tu perfil de autónomo",
+      "businessCreate": "Crear perfil de empresa",
+      "businessEdit": "Editar perfil de empresa",
+      "activityTitle": "Actividad reciente",
+      "activityEmpty": "Todavía no hay novedades",
+      "activityMessage": "{name} te escribió sobre «{title}»",
+      "activityCandidate": "{name} se postuló a «{title}»",
+      "proLead": "Herramientas para empresas",
+      "proMore": "Saber más",
+      "notifyTitle": "Notificaciones",
+      "notifyMessages": "Mensajes",
+      "notifySetup": "Configurar",
+      "deleteText": "La cuenta y todos tus datos se borrarán para siempre."
+    }
   },
   "services": {
     "catalogTitle": "Servicios de la agencia",
