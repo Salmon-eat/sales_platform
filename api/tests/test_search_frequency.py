@@ -14,7 +14,16 @@ from tests.conftest import MemoryRedis
 def _card(id_: int, title: str) -> SimpleNamespace:
     """The fields of a search result the letter reads."""
     return SimpleNamespace(
-        id=id_, title=title, path=f"motor/van-{id_}", photo=None, price=None, salary_min=None, location=None
+        id=id_,
+        title=title,
+        path=f"motor/van-{id_}",
+        photo=None,
+        price=None,
+        price_period=None,
+        salary_min=None,
+        salary_max=None,
+        salary_period=None,
+        location=None,
     )
 
 

@@ -87,10 +87,36 @@ TEXT = {
 }
 
 
+# how often a price or a pay is counted, short enough for one line under the ad's title
+PER = {
+    "es": {"hour": "/h", "day": "/día", "week": "/semana", "month": "/mes", "trip": "/viaje"},
+    "en": {"hour": "/h", "day": "/day", "week": "/week", "month": "/mo", "trip": "/trip"},
+    "pt": {"hour": "/h", "day": "/dia", "week": "/semana", "month": "/mês", "trip": "/viagem"},
+    "fr": {"hour": "/h", "day": "/jour", "week": "/semaine", "month": "/mois", "trip": "/trajet"},
+    "de": {"hour": "/Std.", "day": "/Tag", "week": "/Woche", "month": "/Monat", "trip": "/Fahrt"},
+    "uk": {"hour": "/год", "day": "/день", "week": "/тиж", "month": "/міс", "trip": "/рейс"},
+    "ru": {"hour": "/час", "day": "/день", "week": "/нед", "month": "/мес", "trip": "/рейс"},
+}
+
+
+def _money(card, lang: str) -> str:
+    """The price with its period, or the pay as a range: a rent per day must not read like one per month."""
+    if card.price is not None:
+        low, high, period = card.price, None, card.price_period
+    else:
+        low, high, period = card.salary_min, card.salary_max, card.salary_period
+    if low and high and high != low:
+        amount = f"{format_number(low, lang)}–{format_number(high, lang)}"
+    elif low or high:
+        amount = format_number(low or high, lang)
+    else:
+        return ""
+    return f"{amount} €{PER[lang].get(period, '') if period else ''}"
+
+
 def _card_meta(card, lang: str) -> str:
     """Price (or pay) and place: what decides whether the ad is worth a tap."""
-    amount = card.price if card.price is not None else card.salary_min
-    parts = [f"{format_number(amount, lang)} €"] if amount else []
+    parts = [money] if (money := _money(card, lang)) else []
     if card.location:
         parts.append(card.location.name)
     return " · ".join(parts)

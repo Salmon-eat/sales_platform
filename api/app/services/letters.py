@@ -113,7 +113,9 @@ def _items_html(items: tuple[Item, ...]) -> str:
             else ""
         )
         rows.append(
-            f'<tr>{picture}<td valign="middle" style="padding:12px 0;border-bottom:1px solid {LINE}">'
+            # a row without a photo spans both columns, or a list that mixes both squeezes it into 112 px
+            f'<tr>{picture}<td valign="middle"{"" if photo else ' colspan="2"'} '
+            f'style="padding:12px 0;border-bottom:1px solid {LINE}">'
             f'<div style="font-size:16px;line-height:22px;font-weight:700;color:{INK}">{title}</div>'
             f"{meta}</td></tr>"
         )
