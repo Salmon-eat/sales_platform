@@ -67,17 +67,15 @@ class CampaignOut(BaseModel):
     sent_at: datetime | None
 
 
-class CampaignCardOut(CampaignOut):
-    # how many would get it if it were sent now
-    audience: int
-
-
 class PreviewOut(BaseModel):
     subject: str
     html: str
     text: str
-    # the draft's version this preview shows: sending it names this one
+    # the draft's version this preview shows, with its language and how many it reaches now: the
+    # send box shows these, and sending names this version, so what is confirmed is what goes
     version: datetime
+    lang: str
+    audience: int
 
 
 class TestOut(BaseModel):
@@ -116,11 +114,9 @@ async def create(body: CampaignIn, admin: Admin, session: SessionDep) -> Campaig
     return _out(campaign)
 
 
-@router.get("/{campaign_id}", response_model=CampaignCardOut)
-async def card(campaign_id: int, _: Admin, session: SessionDep) -> CampaignCardOut:
-    campaign = await _campaign(session, campaign_id)
-    audience = await campaigns.audience_size(session, campaign.lang)
-    return CampaignCardOut(**_out(campaign).model_dump(), audience=audience)
+@router.get("/{campaign_id}", response_model=CampaignOut)
+async def card(campaign_id: int, _: Admin, session: SessionDep) -> CampaignOut:
+    return _out(await _campaign(session, campaign_id))
 
 
 @router.put("/{campaign_id}", response_model=CampaignOut)
@@ -146,7 +142,14 @@ async def preview(campaign_id: int, admin: Admin, session: SessionDep) -> Previe
     """As the admin would get it, leave link included."""
     campaign = await _campaign(session, campaign_id)
     letter = render(campaigns.letter(campaign, admin))
-    return PreviewOut(subject=letter.subject, html=letter.html, text=letter.text, version=campaign.updated_at)
+    return PreviewOut(
+        subject=letter.subject,
+        html=letter.html,
+        text=letter.text,
+        version=campaign.updated_at,
+        lang=campaign.lang,
+        audience=await campaigns.audience_size(session, campaign.lang),
+    )
 
 
 @router.post("/{campaign_id}/test", response_model=TestOut)

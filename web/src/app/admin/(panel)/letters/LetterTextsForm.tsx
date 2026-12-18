@@ -20,16 +20,16 @@ export type LetterTexts = {
 // the fields long enough to need several lines
 const LONG_FIELDS = new Set(["intro", "note"]);
 
-/** The team's wording of one letter in one language. A refused text keeps what was typed. */
-export function LetterTextsForm({
-  kind,
-  lang,
-  texts,
-}: {
+type Props = {
   kind: string;
   lang: string;
   texts: LetterTexts;
-}) {
+  /** the last step that went through (from the page address); hidden once a newer try is refused */
+  done: "saved" | "reset" | null;
+};
+
+/** The team's wording of one letter in one language. A refused text keeps what was typed. */
+export function LetterTextsForm({ kind, lang, texts, done }: Props) {
   const t = useTranslations("admin.letters");
   const [state, action, pending] = useActionState<LetterTextsState, FormData>(
     saveLetterTexts,
@@ -57,6 +57,11 @@ export function LetterTextsForm({
           <code key={name} className="letter-placeholder">{`{${name}}`}</code>
         ))}
       </p>
+      {done && state.attempt === undefined && (
+        <p className="notice notice--ok">
+          {t(done === "saved" ? "textsSaved" : "textsReset")}
+        </p>
+      )}
       {problems.length > 0 && (
         <div className="notice notice--error">
           <p>{t("textsRefused")}</p>

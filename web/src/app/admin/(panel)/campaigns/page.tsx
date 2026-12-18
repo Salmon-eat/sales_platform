@@ -25,9 +25,16 @@ type Campaign = {
   created_at: string;
   sent_at: string | null;
 };
-type CampaignCard = Campaign & { audience: number };
-/** `version`: the draft this preview shows; sending names it, so a draft changed since is not sent. */
-type Preview = { subject: string; html: string; text: string; version: string };
+/** The draft as previewed: its version, language and reach. The send box shows only these, and sending
+ * names the version, so a draft changed since is refused instead of reaching other people. */
+type Preview = {
+  subject: string;
+  html: string;
+  text: string;
+  version: string;
+  lang: string;
+  audience: number;
+};
 
 /** Newsletter campaigns from info@ to everybody who said yes to news and offers. Admins only. */
 export default async function CampaignsPage({
@@ -44,7 +51,7 @@ export default async function CampaignsPage({
   const [list, open, preview] = await Promise.all([
     adminFetch<Campaign[]>("/admin/campaigns"),
     opened
-      ? adminFetch<CampaignCard>(`/admin/campaigns/${opened}`).catch(() => null)
+      ? adminFetch<Campaign>(`/admin/campaigns/${opened}`).catch(() => null)
       : null,
     opened
       ? adminFetch<Preview>(`/admin/campaigns/${opened}/preview`).catch(
@@ -211,18 +218,18 @@ export default async function CampaignsPage({
               <input type="hidden" name="version" value={preview.version} />
               <p>
                 {t("audience", {
-                  count: open.audience,
-                  lang: open.lang.toUpperCase(),
+                  count: preview.audience,
+                  lang: preview.lang.toUpperCase(),
                 })}
               </p>
               <label className="check">
                 <input type="checkbox" name="confirm" value="yes" required />{" "}
-                {t("confirm", { count: open.audience })}
+                {t("confirm", { count: preview.audience })}
               </label>
               <button
                 type="submit"
                 className="btn btn--primary"
-                disabled={open.audience === 0}
+                disabled={preview.audience === 0}
               >
                 {t("send")}
               </button>

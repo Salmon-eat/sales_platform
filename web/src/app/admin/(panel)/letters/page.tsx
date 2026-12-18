@@ -82,8 +82,6 @@ export default async function LettersPage({
 
       {params.sent && <p className="notice notice--ok">{t("sent")}</p>}
       {params.error && <p className="notice notice--error">{t("failed")}</p>}
-      {params.saved && <p className="notice notice--ok">{t("textsSaved")}</p>}
-      {params.reset && <p className="notice notice--ok">{t("textsReset")}</p>}
 
       <form action={sendTestLetter} className="letter-bar">
         <p>
@@ -118,7 +116,16 @@ export default async function LettersPage({
         </figure>
       </div>
 
-      {texts && <LetterTextsForm kind={kind} lang={lang} texts={texts} />}
+      {texts && (
+        // its own state per letter and language: what was typed for one never goes to another
+        <LetterTextsForm
+          key={`${kind}:${lang}`}
+          kind={kind}
+          lang={lang}
+          texts={texts}
+          done={params.saved ? "saved" : params.reset ? "reset" : null}
+        />
+      )}
 
       <details className="panel">
         <summary>{t("text")}</summary>

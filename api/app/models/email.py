@@ -21,6 +21,11 @@ from app.models.base import Base
 EMAIL_STATUSES = ("queued", "sent", "failed", "skipped")
 # which address it goes out from: automatic notices, news and offers, the support team
 EMAIL_SENDERS = ("noreply", "info", "support")
+# letters sent to many at once (a newsletter campaign): they wait until no event letter is due
+BULK_KIND = "campaign"
+# as SQL literals, the same in the partial indexes and in the worker's queries, so they match
+IS_BULK = f"kind = '{BULK_KIND}'"
+NOT_BULK = f"kind <> '{BULK_KIND}'"
 
 
 class Email(Base):
@@ -28,8 +33,17 @@ class Email(Base):
     __table_args__ = (
         CheckConstraint("status IN ({})".format(", ".join(f"'{s}'" for s in EMAIL_STATUSES)), name="status"),
         CheckConstraint("sender IN ({})".format(", ".join(f"'{s}'" for s in EMAIL_SENDERS)), name="sender"),
-        # the worker's question: what is due now
-        Index("ix_emails_due", "next_at", postgresql_where=text("status = 'queued'")),
+        # the worker's two questions, each answered from its own index: which event letter is due
+        # now, and only when none is, which newsletter letter
+        Index(
+            "ix_emails_due_events",
+            "next_at",
+            "id",
+            postgresql_where=text(f"status = 'queued' AND {NOT_BULK}"),
+        ),
+        Index(
+            "ix_emails_due_bulk", "next_at", "id", postgresql_where=text(f"status = 'queued' AND {IS_BULK}")
+        ),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)

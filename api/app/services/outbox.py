@@ -11,11 +11,12 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import Email, User
+from app.models.email import IS_BULK, NOT_BULK
 from app.services import letter_texts, mail
 from app.services.event_letters import KINDS, Consent
 from app.services.letters import Letter, render
@@ -28,8 +29,6 @@ MAX_ATTEMPTS = 3
 RETRY_AFTER = timedelta(minutes=15)
 BATCH = 50
 INSERT_CHUNK = 1000
-# letters sent to many at once: they go after every other letter that is due
-BULK_KIND = "campaign"
 
 
 async def record(
@@ -142,14 +141,8 @@ async def send_due(session: AsyncSession) -> int:
     # the team's wording, read once per kind and language in a run
     wording: dict[tuple[str, str], dict[str, str]] = {}
     for _ in range(BATCH):
-        row = await session.scalar(
-            select(Email)
-            .where(Email.status == "queued", Email.next_at <= datetime.now(UTC))
-            # a newsletter of thousands must not hold back a receipt or a reply from support
-            .order_by((Email.kind == BULK_KIND).asc(), Email.next_at, Email.id)
-            .limit(1)
-            .with_for_update(skip_locked=True)
-        )
+        # a newsletter of thousands must not hold back a receipt or a reply from support
+        row = await _next_due(session, NOT_BULK) or await _next_due(session, IS_BULK)
         if row is None:
             break
         # one person per letter, read inside its own transaction: a queue, not a page of rows
@@ -160,6 +153,17 @@ async def send_due(session: AsyncSession) -> int:
         sent += await _send_one(row, user, wording[key])
         await session.commit()
     return sent
+
+
+async def _next_due(session: AsyncSession, which: str) -> Email | None:
+    """The oldest due letter of one group, locked; `which` is the literal condition of its index."""
+    return await session.scalar(
+        select(Email)
+        .where(Email.status == "queued", text(which), Email.next_at <= datetime.now(UTC))
+        .order_by(Email.next_at, Email.id)
+        .limit(1)
+        .with_for_update(skip_locked=True)
+    )
 
 
 async def _send_one(row: Email, user: User | None, overrides: dict[str, str]) -> int:

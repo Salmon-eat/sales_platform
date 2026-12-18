@@ -14,6 +14,7 @@ from sqlalchemy import ColumnElement, false, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import Campaign, User
+from app.models.email import BULK_KIND
 from app.models.i18n import LANGS
 from app.services import marketing, outbox
 from app.services.event_letters import campaign as campaign_letter
@@ -85,7 +86,7 @@ async def send(session: AsyncSession, campaign_id: int, seen: datetime) -> Campa
     await outbox.queue_many(
         session,
         [
-            Queued(outbox.BULK_KIND, user, payload(campaign, user), ref=f"campaign:{campaign.id}:{user.id}")
+            Queued(BULK_KIND, user, payload(campaign, user), ref=f"campaign:{campaign.id}:{user.id}")
             for user in people
         ],
     )

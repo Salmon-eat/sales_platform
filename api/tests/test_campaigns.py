@@ -35,10 +35,10 @@ async def test_a_campaign_goes_only_to_subscribers_in_its_language_with_a_way_ou
     admin = await login.headers(await login.user(UserRole.ADMIN))
 
     created = (await api.post("/v1/admin/campaigns", json=DRAFT, headers=admin)).json()
-    card = (await api.get(f"/v1/admin/campaigns/{created['id']}", headers=admin)).json()
-    assert (card["status"], card["audience"]) == ("draft", 2)
+    card = (await api.get(f"/v1/admin/campaigns/{created['id']}/preview", headers=admin)).json()
+    assert card["audience"] == 2
 
-    version = {"version": card["updated_at"]}
+    version = {"version": card["version"]}
     sent = (await api.post(f"/v1/admin/campaigns/{created['id']}/send", json=version, headers=admin)).json()
     assert (sent["status"], sent["recipients"]) == ("sent", 2)
     rows = list(await db.scalars(select(Email).where(Email.kind == "campaign").order_by(Email.user_id)))
@@ -88,6 +88,7 @@ async def test_a_draft_is_edited_tried_on_oneself_and_deleted(api, login, letter
     assert preview["subject"] == "Otra cosa" and "Darse de baja" in preview["html"]
     # the version to send with is the one this preview shows
     assert preview["version"] == edited.json()["updated_at"]
+    assert (preview["lang"], preview["audience"]) == ("es", 0)
 
     assert (await api.post(f"{url}/test", headers=admin)).json() == {"sent_to": me.email}
     assert [(to, subject) for to, subject, _ in letters] == [(me.email, "Otra cosa")]
