@@ -16,6 +16,15 @@ export function letterTextsInput(form: FormData): Record<LetterField, string> {
   ) as Record<LetterField, string>;
 }
 
+/** What the editor shows after a save the API refused: the reasons, and what was typed. */
+export type LetterTextsState = {
+  problems?: string[];
+  values?: Record<LetterField, string>;
+  failed?: boolean;
+  // counts refusals, so the form is drawn anew with the typed values each time
+  attempt?: number;
+};
+
 /** One reason the API refused a text: "subject: unknown {titel}", "title: braces", "note: too_long". */
 export type Problem =
   | { type: "unknown"; field: string; name: string }

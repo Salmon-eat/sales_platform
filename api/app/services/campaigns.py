@@ -69,19 +69,23 @@ def letter(campaign: Campaign, user: User | None = None) -> Letter:
     return campaign_letter(campaign.lang, payload(campaign, user))
 
 
-async def send(session: AsyncSession, campaign_id: int) -> Campaign:
+async def send(session: AsyncSession, campaign_id: int, seen: datetime) -> Campaign:
     """Queue one letter per person and close the campaign for changes. The row is locked, so two
-    clicks on "send" queue it once; each letter's ref keeps a person from getting it twice anyway."""
+    clicks on "send" queue it once; each letter's ref keeps a person from getting it twice anyway.
+    `seen`: the version (updated_at) the admin previewed; if somebody changed the draft since, nothing
+    goes, so what is sent is always what was looked at."""
     campaign = await session.get(Campaign, campaign_id, with_for_update=True)
     if campaign is None:
         raise CampaignError("not_found")
     if campaign.status != "draft":
         raise CampaignError("not_draft")
+    if campaign.updated_at != seen:
+        raise CampaignError("changed")
     people: Sequence[User] = (await session.scalars(_audience(campaign.lang).order_by(User.id))).all()
     await outbox.queue_many(
         session,
         [
-            Queued("campaign", user, payload(campaign, user), ref=f"campaign:{campaign.id}:{user.id}")
+            Queued(outbox.BULK_KIND, user, payload(campaign, user), ref=f"campaign:{campaign.id}:{user.id}")
             for user in people
         ],
     )

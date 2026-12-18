@@ -5,24 +5,11 @@ import { LOCALES } from "@/i18n/routing";
 import { adminT } from "@/lib/admin-locale";
 import { adminFetch } from "@/lib/auth";
 
-import { LETTER_FIELDS, readProblem } from "@/lib/letter-editor";
-
-import {
-  resetLetterTexts,
-  saveLetterTexts,
-  sendTestLetter,
-} from "../../letters-actions";
+import { sendTestLetter } from "../../letters-actions";
+import { type LetterTexts, LetterTextsForm } from "./LetterTextsForm";
 
 type LetterKinds = { kinds: string[] };
 type LetterPreview = { subject: string; html: string; text: string };
-/** Only event letters have texts the team can change; for the others the API answers 404. */
-type LetterTexts = {
-  placeholders: string[];
-  fields: Record<string, { default: string; value: string | null }>;
-  edited: string[];
-};
-// the fields long enough to need several lines
-const LONG_FIELDS = new Set(["intro", "note"]);
 
 /** Every letter the site sends, in every language, on a desktop and a phone width, with a test copy. */
 export default async function LettersPage({
@@ -35,7 +22,6 @@ export default async function LettersPage({
     error?: string;
     saved?: string;
     reset?: string;
-    problems?: string;
   }>;
 }) {
   const params = await searchParams;
@@ -45,16 +31,13 @@ export default async function LettersPage({
   const lang = (LOCALES as readonly string[]).includes(params.lang ?? "")
     ? params.lang!
     : "es";
-  const letter = await adminFetch<LetterPreview>(
-    `/admin/letters/${kind}?lang=${lang}`,
-  );
-  const texts = await adminFetch<LetterTexts>(
-    `/admin/letters/${kind}/texts?lang=${lang}`,
-  ).catch(() => null);
-  const problems = (params.problems ?? "")
-    .split("\n")
-    .map(readProblem)
-    .filter((problem) => problem !== null);
+  const [letter, texts] = await Promise.all([
+    adminFetch<LetterPreview>(`/admin/letters/${kind}?lang=${lang}`),
+    // only event letters can be edited: for the others the API answers 404
+    adminFetch<LetterTexts>(`/admin/letters/${kind}/texts?lang=${lang}`).catch(
+      () => null,
+    ),
+  ]);
   const query = (next: { kind?: string; lang?: string }) =>
     `/admin/letters?${new URLSearchParams({ kind, lang, ...next })}`;
 
@@ -101,25 +84,6 @@ export default async function LettersPage({
       {params.error && <p className="notice notice--error">{t("failed")}</p>}
       {params.saved && <p className="notice notice--ok">{t("textsSaved")}</p>}
       {params.reset && <p className="notice notice--ok">{t("textsReset")}</p>}
-      {problems.length > 0 && (
-        <div className="notice notice--error">
-          <p>{t("textsRefused")}</p>
-          <ul>
-            {problems.map((problem, index) => (
-              <li key={index}>
-                {t(`field_${problem.field}` as "field_subject")}:{" "}
-                {problem.type === "unknown"
-                  ? t("problemUnknown", { name: `{${problem.name}}` })
-                  : t(
-                      problem.type === "braces"
-                        ? "problemBraces"
-                        : "problemLong",
-                    )}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
 
       <form action={sendTestLetter} className="letter-bar">
         <p>
@@ -154,63 +118,7 @@ export default async function LettersPage({
         </figure>
       </div>
 
-      {texts && (
-        <form action={saveLetterTexts} className="post-form letter-editor">
-          <input type="hidden" name="kind" value={kind} />
-          <input type="hidden" name="lang" value={lang} />
-          <h2 className="admin-subhead">
-            {t("editTitle", { lang: lang.toUpperCase() })}
-          </h2>
-          <p className="muted small">
-            {t("editHint")}{" "}
-            {texts.placeholders.map((name) => (
-              <code
-                key={name}
-                className="letter-placeholder"
-              >{`{${name}}`}</code>
-            ))}
-          </p>
-          {LETTER_FIELDS.map((field) => {
-            const { default: ours, value } = texts.fields[field];
-            const label = t(`field_${field}`);
-            return (
-              <label key={field} className="field">
-                <span>{label}</span>
-                {LONG_FIELDS.has(field) ? (
-                  <textarea
-                    name={field}
-                    rows={3}
-                    maxLength={2000}
-                    defaultValue={value ?? ""}
-                    placeholder={ours}
-                  />
-                ) : (
-                  <input
-                    name={field}
-                    maxLength={field === "button" ? 100 : 300}
-                    defaultValue={value ?? ""}
-                    placeholder={ours}
-                  />
-                )}
-              </label>
-            );
-          })}
-          <div className="admin-row-actions">
-            <button type="submit" className="btn btn--primary">
-              {t("saveTexts")}
-            </button>
-            {texts.edited.includes(lang) && (
-              <button
-                type="submit"
-                formAction={resetLetterTexts}
-                className="link-button"
-              >
-                {t("resetTexts")}
-              </button>
-            )}
-          </div>
-        </form>
-      )}
+      {texts && <LetterTextsForm kind={kind} lang={lang} texts={texts} />}
 
       <details className="panel">
         <summary>{t("text")}</summary>

@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
+import { ApiError } from "@/lib/api";
 import { adminFetch } from "@/lib/auth";
 import { campaignInput } from "@/lib/letter-editor";
 
@@ -62,9 +63,14 @@ export async function sendCampaign(form: FormData): Promise<void> {
   const id = String(form.get("id") ?? "");
   if (form.get("confirm") !== "yes") back(id, { error: "confirm" });
   try {
-    await adminFetch(`/admin/campaigns/${id}/send`, { method: "POST" });
-  } catch {
-    back(id, { error: "failed" });
+    await adminFetch(`/admin/campaigns/${id}/send`, {
+      method: "POST",
+      body: { version: String(form.get("version") ?? "") },
+    });
+  } catch (error) {
+    // somebody changed the draft after this preview: look at it again before sending
+    const changed = error instanceof ApiError && error.detail === "changed";
+    back(id, { error: changed ? "changed" : "failed" });
   }
   back(id, { ok: "sent" });
 }

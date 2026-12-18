@@ -5,7 +5,11 @@ import { redirect } from "next/navigation";
 
 import { ApiError } from "@/lib/api";
 import { adminFetch } from "@/lib/auth";
-import { letterTextsInput, problemsOf } from "@/lib/letter-editor";
+import {
+  letterTextsInput,
+  type LetterTextsState,
+  problemsOf,
+} from "@/lib/letter-editor";
 
 /** A test copy of the letter on screen, to the team member's own address only (the API decides where). */
 export async function sendTestLetter(form: FormData): Promise<void> {
@@ -26,24 +30,26 @@ export async function sendTestLetter(form: FormData): Promise<void> {
   redirect(`/admin/letters?${back}`);
 }
 
-/** The team's own wording of one letter in one language; refused texts come back with the reasons. */
-export async function saveLetterTexts(form: FormData): Promise<void> {
+/** The team's own wording of one letter in one language. Saved: back to the page; refused: the
+ * reasons and what was typed go back to the form, so nothing typed is lost. */
+export async function saveLetterTexts(
+  previous: LetterTextsState,
+  form: FormData,
+): Promise<LetterTextsState> {
   const kind = String(form.get("kind") ?? "");
   const lang = String(form.get("lang") ?? "");
-  const back = new URLSearchParams({ kind, lang });
+  const values = letterTextsInput(form);
+  const attempt = (previous.attempt ?? 0) + 1;
   try {
-    await adminFetch(textsPath(kind, lang), {
-      method: "PUT",
-      body: letterTextsInput(form),
-    });
-    back.set("saved", "1");
+    await adminFetch(textsPath(kind, lang), { method: "PUT", body: values });
   } catch (error) {
     const problems = error instanceof ApiError ? problemsOf(error.detail) : [];
-    if (problems.length) back.set("problems", problems.join("\n"));
-    else back.set("error", "1");
+    return problems.length
+      ? { problems, values, attempt }
+      : { failed: true, values, attempt };
   }
   revalidatePath("/admin/letters");
-  redirect(`/admin/letters?${back}`);
+  redirect(`/admin/letters?${new URLSearchParams({ kind, lang, saved: "1" })}`);
 }
 
 /** Back to our default wording of one letter in one language. */

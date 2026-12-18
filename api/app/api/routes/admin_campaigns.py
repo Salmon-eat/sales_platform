@@ -53,6 +53,8 @@ class CampaignIn(BaseModel):
 
 class CampaignOut(BaseModel):
     id: int
+    # the draft's version: sending names the one the admin looked at
+    updated_at: datetime
     lang: str
     subject: str
     title: str
@@ -74,6 +76,8 @@ class PreviewOut(BaseModel):
     subject: str
     html: str
     text: str
+    # the draft's version this preview shows: sending it names this one
+    version: datetime
 
 
 class TestOut(BaseModel):
@@ -140,8 +144,9 @@ async def remove(campaign_id: int, _: Admin, session: SessionDep) -> None:
 @router.get("/{campaign_id}/preview", response_model=PreviewOut)
 async def preview(campaign_id: int, admin: Admin, session: SessionDep) -> PreviewOut:
     """As the admin would get it, leave link included."""
-    letter = render(campaigns.letter(await _campaign(session, campaign_id), admin))
-    return PreviewOut(subject=letter.subject, html=letter.html, text=letter.text)
+    campaign = await _campaign(session, campaign_id)
+    letter = render(campaigns.letter(campaign, admin))
+    return PreviewOut(subject=letter.subject, html=letter.html, text=letter.text, version=campaign.updated_at)
 
 
 @router.post("/{campaign_id}/test", response_model=TestOut)
@@ -157,10 +162,15 @@ async def send_test(campaign_id: int, admin: Admin, session: SessionDep) -> Test
     return TestOut(sent_to=admin.email)
 
 
+class SendIn(BaseModel):
+    # updated_at of the draft as previewed
+    version: datetime
+
+
 @router.post("/{campaign_id}/send", response_model=CampaignOut)
-async def send(campaign_id: int, _: Admin, session: SessionDep) -> CampaignOut:
+async def send(campaign_id: int, body: SendIn, _: Admin, session: SessionDep) -> CampaignOut:
     try:
-        campaign = await campaigns.send(session, campaign_id)
+        campaign = await campaigns.send(session, campaign_id, body.version)
     except CampaignError as error:
         code = str(error)
         raise HTTPException(

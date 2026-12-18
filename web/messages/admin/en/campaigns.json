@@ -32,5 +32,6 @@
   "ok_sent": "Campaign queued.",
   "error_failed": "Failed. Check the fields and try again.",
   "error_test": "Test letter not sent. Check the mail settings.",
-  "error_confirm": "Tick the confirmation box."
+  "error_confirm": "Tick the confirmation box.",
+  "error_changed": "The draft was just changed. Look at it again before sending."
 }

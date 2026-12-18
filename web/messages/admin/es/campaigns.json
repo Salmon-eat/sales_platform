@@ -32,5 +32,6 @@
   "ok_sent": "Campaña en cola.",
   "error_failed": "No se pudo. Revisa los campos e inténtalo de nuevo.",
   "error_test": "No se envió el correo de prueba. Revisa la configuración del correo.",
-  "error_confirm": "Marca la casilla de confirmación."
+  "error_confirm": "Marca la casilla de confirmación.",
+  "error_changed": "El borrador acaba de cambiar. Revísalo otra vez antes de enviarlo."
 }

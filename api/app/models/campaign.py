@@ -36,7 +36,9 @@ class Campaign(Base):
     recipients: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     created_by: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    # the draft's version for "send what was previewed": the real moment of the change, not the start
+    # of its transaction, so two changes never share it
     updated_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.clock_timestamp()
     )
     sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

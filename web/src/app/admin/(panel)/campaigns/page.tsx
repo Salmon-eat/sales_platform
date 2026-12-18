@@ -26,7 +26,8 @@ type Campaign = {
   sent_at: string | null;
 };
 type CampaignCard = Campaign & { audience: number };
-type Preview = { subject: string; html: string; text: string };
+/** `version`: the draft this preview shows; sending names it, so a draft changed since is not sent. */
+type Preview = { subject: string; html: string; text: string; version: string };
 
 /** Newsletter campaigns from info@ to everybody who said yes to news and offers. Admins only. */
 export default async function CampaignsPage({
@@ -38,13 +39,19 @@ export default async function CampaignsPage({
   const { id, ok, error } = await searchParams;
   const t = await adminT("campaigns");
   const locale = await getAdminLocale();
-  const list = await adminFetch<Campaign[]>("/admin/campaigns");
-  const open = /^\d+$/.test(id ?? "")
-    ? await adminFetch<CampaignCard>(`/admin/campaigns/${id}`).catch(() => null)
-    : null;
-  const preview = open
-    ? await adminFetch<Preview>(`/admin/campaigns/${open.id}/preview`)
-    : null;
+  const opened = /^\d+$/.test(id ?? "") ? id : null;
+  // the list, the open campaign and its preview do not wait for each other; a missing one is null
+  const [list, open, preview] = await Promise.all([
+    adminFetch<Campaign[]>("/admin/campaigns"),
+    opened
+      ? adminFetch<CampaignCard>(`/admin/campaigns/${opened}`).catch(() => null)
+      : null,
+    opened
+      ? adminFetch<Preview>(`/admin/campaigns/${opened}/preview`).catch(
+          () => null,
+        )
+      : null,
+  ]);
   const draft = open === null || open.status === "draft";
   const when = new Intl.DateTimeFormat(locale, {
     dateStyle: "short",
@@ -201,6 +208,7 @@ export default async function CampaignsPage({
           {draft && (
             <form action={sendCampaign} className="panel campaign-send">
               <input type="hidden" name="id" value={open.id} />
+              <input type="hidden" name="version" value={preview.version} />
               <p>
                 {t("audience", {
                   count: open.audience,

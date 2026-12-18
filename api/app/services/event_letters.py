@@ -663,9 +663,8 @@ def ad_published(lang: str, data: Mapping[str, Any], overrides: Mapping[str, str
     words = texts("ad_published", lang, overrides)
     title = data.get("title", "")
     url = absolute(data.get("url")) or account_url(lang, "ads")
-    item = Item(
-        title=title, meta=f"✓ {words['note']}" if words["note"] else "", url=url, photo=data.get("photo")
-    )
+    note = fill(words["note"], {"title": title})
+    item = Item(title=title, meta=f"✓ {note}" if note else "", url=url, photo=data.get("photo"))
     # here the note is the ad's status on its card, not small print under the button
     return _letter("ad_published", lang, {"title": title}, words, url, notes=(), items=(item,))
 

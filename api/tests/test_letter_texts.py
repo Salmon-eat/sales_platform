@@ -4,7 +4,7 @@ from sqlalchemy import select
 
 from app.models import Email
 from app.models.enums import UserRole
-from app.services import letter_texts, outbox, payments
+from app.services import event_letters, letter_texts, outbox, payments
 
 
 def test_a_template_may_use_only_the_placeholders_of_its_kind() -> None:
@@ -72,3 +72,8 @@ async def test_the_worker_sends_the_teams_wording(db, make, login, letters) -> N
     assert subject.startswith("Дякуємо за ") and "{" not in subject
     row = await db.scalar(select(Email).where(Email.kind == "payment_ok"))
     assert row is not None and row.subject == subject
+
+
+def test_the_status_line_of_a_published_ad_takes_variables_too() -> None:
+    letter = event_letters.ad_published("es", {"title": "Sofá"}, {"note": "Listo: {title}"})
+    assert letter.items[0].meta == "✓ Listo: Sofá"

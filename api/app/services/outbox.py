@@ -28,6 +28,8 @@ MAX_ATTEMPTS = 3
 RETRY_AFTER = timedelta(minutes=15)
 BATCH = 50
 INSERT_CHUNK = 1000
+# letters sent to many at once: they go after every other letter that is due
+BULK_KIND = "campaign"
 
 
 async def record(
@@ -143,7 +145,8 @@ async def send_due(session: AsyncSession) -> int:
         row = await session.scalar(
             select(Email)
             .where(Email.status == "queued", Email.next_at <= datetime.now(UTC))
-            .order_by(Email.next_at, Email.id)
+            # a newsletter of thousands must not hold back a receipt or a reply from support
+            .order_by((Email.kind == BULK_KIND).asc(), Email.next_at, Email.id)
             .limit(1)
             .with_for_update(skip_locked=True)
         )
