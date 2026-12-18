@@ -39,7 +39,8 @@ export async function AccountOverview({ account, locale, base, chats, candidates
         <Avatar account={account} size={88} />
         <div className="cabinet-me__who">
           <strong>{account.name || account.email}</strong>
-          {account.email && (
+          {/* without a name the email is already the heading: once is enough */}
+          {account.name && account.email && (
             <span>
               <Mail size={16} aria-hidden /> {account.email}
             </span>

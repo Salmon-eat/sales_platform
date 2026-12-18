@@ -2330,13 +2330,19 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
 .cabinet-me__who {
   display: grid;
   gap: 6px;
-  flex: 1;
-  min-width: 200px;
+  /* a long email has no spaces to break at: the block may shrink and the address wraps inside it,
+     instead of running under the edit button */
+  flex: 1 1 200px;
+  min-width: 0;
   padding-left: 20px;
   border-left: 1px solid var(--line);
 }
 .cabinet-me__who strong {
   font-size: 19px;
+  overflow-wrap: anywhere;
+}
+.cabinet-me > .btn {
+  flex: none;
 }
 .cabinet-me__who span {
   display: flex;
