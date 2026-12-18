@@ -78,12 +78,12 @@
 }
 .tariff {
   position: relative;
-  display: grid;
-  grid-template-rows: auto auto auto auto 1fr auto;
-  /* one column as wide as the card, so a long word never pushes the card wider */
-  grid-template-columns: minmax(0, 1fr);
+  /* a column whose list of features takes the spare height, so every card's button sits at the very
+     bottom: the buttons of one row line up whatever each card holds above them */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   min-width: 0;
-  justify-items: center;
   gap: 8px;
   padding: 34px 26px 26px;
   border: 2px solid transparent;
@@ -95,6 +95,10 @@
 /* room for the "after the start period" chip above the icon */
 .tariff:has(.tariff__chip) {
   padding-top: 52px;
+}
+/* nothing in a card grows wider than the card, so a long word wraps instead of widening it */
+.tariff > * {
+  max-width: 100%;
 }
 .tariff--featured {
   border-color: var(--accent);
@@ -138,6 +142,7 @@
   color: var(--muted);
 }
 .tariff__features {
+  flex: 1;
   display: grid;
   align-content: start;
   gap: 8px;
@@ -158,6 +163,12 @@
   margin-top: 3px;
   color: var(--accent);
 }
+/* one size for every plan button, whatever it says ("Скоро", "Створити оголошення", ...) */
+.tariff__button {
+  align-self: stretch;
+  flex: none;
+  min-height: 48px;
+}
 /* "coming soon" looks like the button it will become, only quieter */
 .tariff__soon:disabled {
   opacity: 0.6;
@@ -166,7 +177,7 @@
 
 /* PRO: names and prices on the left, the middle plan filled orange */
 .tariff--pro {
-  justify-items: start;
+  align-items: flex-start;
   text-align: left;
 }
 .tariff--pro .tariff__features li {
