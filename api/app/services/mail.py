@@ -32,7 +32,7 @@ def _reply_to(sender: str) -> str | None:
     return settings.support_email if sender == "support" else None
 
 
-def _send_resend(to: str, letter: Rendered, sender: str) -> None:
+def _send_resend(to: str, letter: Rendered, sender: str, key: str | None) -> None:
     fields = {
         "from": _from(sender),
         "to": [to],
@@ -52,13 +52,16 @@ def _send_resend(to: str, letter: Rendered, sender: str) -> None:
             "Content-Type": "application/json",
             # Resend sits behind Cloudflare, which rejects urllib's default agent (error 1010, HTTP 403).
             "User-Agent": "citobazar-api/1.0",
+            # a letter sent again after a crash is dropped by Resend instead of reaching the person twice
+            **({"Idempotency-Key": key} if key else {}),
         },
     )
     with urllib.request.urlopen(request, timeout=10) as response:  # noqa: S310 (fixed https URL)
         response.read()
 
 
-def _send_smtp(to: str, letter: Rendered, sender: str) -> None:
+def _send_smtp(to: str, letter: Rendered, sender: str, key: str | None) -> None:
+    del key  # plain SMTP has no idempotency key: a repeat after a crash may arrive twice
     message = EmailMessage()
     message["From"] = _from(sender)
     if reply_to := _reply_to(sender):
@@ -78,7 +81,7 @@ def configured() -> bool:
     return bool(settings.resend_api_key or settings.smtp_host)
 
 
-async def try_send(to: str, letter: Rendered, sender: str = "noreply") -> str | None:
+async def try_send(to: str, letter: Rendered, sender: str = "noreply", key: str | None = None) -> str | None:
     """None if the mail service took the letter, else what went wrong (for the history of letters).
     Failures are logged, never raised at the visitor."""
     if settings.resend_api_key:
@@ -89,7 +92,7 @@ async def try_send(to: str, letter: Rendered, sender: str = "noreply") -> str | 
         log.warning("email not configured; letter to %s:\n%s\n%s", to, letter.subject, letter.text)
         return "mail is not set up"
     try:
-        await asyncio.to_thread(transport, to, letter, sender)
+        await asyncio.to_thread(transport, to, letter, sender, key)
         return None
     # ValueError: a header the email library refuses (e.g. a line break in the subject)
     except (OSError, urllib.error.HTTPError, smtplib.SMTPException, ValueError) as error:

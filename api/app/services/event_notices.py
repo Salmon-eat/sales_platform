@@ -8,8 +8,8 @@ or not at all. Each letter is named by its event (ref), so the same event never 
 from datetime import UTC, date, datetime, timedelta
 
 from sqlalchemy import select
-from sqlalchemy.orm import selectinload
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 
 from app.models import (
     Application,
@@ -27,7 +27,7 @@ from app.models.i18n import url_prefix
 from app.services.chat_notify import _short
 from app.services.listings import public_cards
 from app.services.notify import language_of
-from app.services.outbox import queue
+from app.services.outbox import Queued, queue, queue_many
 
 # a plan's end is announced this many days before
 SUBSCRIPTION_NOTICE_DAYS = 7
@@ -121,7 +121,7 @@ async def support_replied(
 
 async def subscriptions_ending(session: AsyncSession, today: date | None = None) -> int:
     """Worker job: one letter per plan that ends within SUBSCRIPTION_NOTICE_DAYS. The ref names the end
-    date, so a plan extended to a new end gets a new reminder. Returns how many were queued."""
+    date, so a plan extended to a new end gets a new reminder. Returns how many were new."""
     today = today or datetime.now(UTC).date()
     rows = (
         await session.execute(
@@ -140,13 +140,16 @@ async def subscriptions_ending(session: AsyncSession, today: date | None = None)
     }
     user_ids = {sub.user_id or owners.get(sub.company_id or 0) for sub, _ in rows} - {None}
     people = {u.id: u for u in await session.scalars(select(User).where(User.id.in_(user_ids)))}
-    queued = 0
-    for sub, plan in rows:
-        user = people.get(sub.user_id or owners.get(sub.company_id or 0) or 0)
-        if user is None:
-            continue
-        payload = {"plan": plan.name, "ends_on": sub.ends_on.isoformat()}
-        await queue(session, "subscription_ending", user, payload, ref=f"subscription:{sub.id}:{sub.ends_on}")
-        queued += 1
+    letters = [
+        Queued(
+            "subscription_ending",
+            user,
+            {"plan": plan.name, "ends_on": sub.ends_on.isoformat()},
+            ref=f"subscription:{sub.id}:{sub.ends_on}",
+        )
+        for sub, plan in rows
+        if (user := people.get(sub.user_id or owners.get(sub.company_id or 0) or 0)) is not None
+    ]
+    queued = await queue_many(session, letters)
     await session.commit()
     return queued

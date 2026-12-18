@@ -5,7 +5,7 @@ language, source, status, dates)."""
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
@@ -16,6 +16,7 @@ from app.models import (
     ApplicationNote,
     ContactRequest,
     ContactRequestPhoto,
+    Email,
 )
 from app.models.application import FINAL_STATUSES
 
@@ -126,6 +127,17 @@ async def anonymize(session: AsyncSession, applications: list[Application]) -> i
         await session.execute(delete(ApplicationFile).where(ApplicationFile.application_id.in_(ids)))  # CVs
         # what a viewing or quote asked, and its photos (cascade); the application keeps its kind
         await session.execute(delete(ContactRequest).where(ContactRequest.application_id.in_(ids)))
+        # letters still waiting carry a reply's text or the candidate's name: they go too
+        await session.execute(
+            delete(Email).where(
+                Email.status == "queued",
+                or_(
+                    Email.ref.in_([f"application:{i}" for i in ids]),
+                    (Email.kind == "support_reply")
+                    & Email.payload["number"].astext.in_([str(i) for i in ids]),
+                ),
+            )
+        )
     await session.commit()
     return len(ids)
 

@@ -148,7 +148,7 @@ def letters(monkeypatch) -> list[tuple[str, str, str]]:
 
     sent: list[tuple[str, str, str]] = []
 
-    async def fake_send(to, letter, sender="noreply"):
+    async def fake_send(to, letter, sender="noreply", key=None):
         sent.append((to, letter.subject, letter.text))
         return None
 

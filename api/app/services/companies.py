@@ -209,9 +209,12 @@ async def set_verified(session: AsyncSession, company_id: int, verified: bool) -
     company = await session.get(Company, company_id)
     if company is None:
         raise _not_found()
-    company.is_verified = verified
-    company.verified_at = datetime.now(UTC) if verified else None
-    if verified:
+    newly = verified and not company.is_verified
+    if verified != company.is_verified:
+        company.is_verified = verified
+        company.verified_at = datetime.now(UTC) if verified else None
+    if newly:
+        # only the step from unchecked to checked is news; confirming it again tells nobody anything
         await event_notices.company_checked(session, company, "company_verified")
     await session.commit()
 

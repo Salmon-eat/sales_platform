@@ -7,6 +7,7 @@
 
 import logging
 from collections.abc import Mapping
+from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
@@ -26,6 +27,8 @@ log = logging.getLogger("bazarcito.outbox")
 MAX_ATTEMPTS = 3
 RETRY_AFTER = timedelta(minutes=15)
 BATCH = 50
+# how long a run holds the letters it took; longer than sending a whole batch can take
+LEASE = timedelta(minutes=10)
 
 
 async def record(
@@ -54,6 +57,45 @@ async def record(
     return error is None
 
 
+@dataclass(frozen=True)
+class Queued:
+    """One event letter to queue: see `queue`."""
+
+    kind: str
+    user: User
+    payload: Mapping[str, Any]
+    ref: str | None = None
+    delay: timedelta | None = None
+
+
+async def queue_many(session: AsyncSession, letters: list[Queued]) -> int:
+    """Event letters, sent by the worker once the event is committed, in one statement. With a ref,
+    the same event never queues a second letter (a repeated payment callback, a second click on
+    approve). Returns how many were new."""
+    if not letters:
+        return 0
+    unknown = {item.kind for item in letters} - set(KINDS)
+    if unknown:
+        raise ValueError(f"unknown letter kind {sorted(unknown)!r}")
+    now = datetime.now(UTC)
+    rows = [
+        {
+            "kind": item.kind,
+            "sender": KINDS[item.kind].sender,
+            "user_id": item.user.id,
+            "lang": language_of(item.user),
+            "payload": dict(item.payload),
+            "ref": item.ref,
+            "next_at": now + (item.delay or timedelta()),
+        }
+        for item in letters
+    ]
+    added = await session.scalars(
+        insert(Email).values(rows).on_conflict_do_nothing(index_elements=["ref"]).returning(Email.id)
+    )
+    return len(added.all())
+
+
 async def queue(
     session: AsyncSession,
     kind: str,
@@ -63,23 +105,8 @@ async def queue(
     ref: str | None = None,
     delay: timedelta | None = None,
 ) -> None:
-    """A letter about an event, sent by the worker once the event is committed. With a ref, the same
-    event never queues a second letter (a repeated payment callback, a second click on approve)."""
-    if kind not in KINDS:
-        raise ValueError(f"unknown letter kind {kind!r}")
-    await session.execute(
-        insert(Email)
-        .values(
-            kind=kind,
-            sender=KINDS[kind].sender,
-            user_id=user.id,
-            lang=language_of(user),
-            payload=dict(payload),
-            ref=ref,
-            next_at=datetime.now(UTC) + (delay or timedelta()),
-        )
-        .on_conflict_do_nothing(index_elements=["ref"])
-    )
+    """One event letter (see `queue_many`)."""
+    await queue_many(session, [Queued(kind, user, payload, ref, delay)])
 
 
 async def deliver(session: AsyncSession, user: User, letter: Letter) -> bool:
@@ -98,8 +125,10 @@ def _can_receive(user: User | None, optional: bool) -> bool:
 async def send_due(session: AsyncSession) -> int:
     """Worker job: send the queued letters that are due. Returns how many went out.
 
-    The rows are locked while they are sent, so two workers never send the same letter; a letter the
-    mail service refused waits RETRY_AFTER and is given up after MAX_ATTEMPTS."""
+    The batch is first leased (pushed LEASE into the future) and committed, so no other run takes it;
+    then every letter is sent and committed on its own. A crash loses at most the letter in flight,
+    which comes back when the lease ends, and the mail service drops the repeat by its idempotency
+    key. A letter the service refused waits RETRY_AFTER and is given up after MAX_ATTEMPTS."""
     now = datetime.now(UTC)
     rows = list(
         await session.scalars(
@@ -112,6 +141,10 @@ async def send_due(session: AsyncSession) -> int:
     )
     if not rows:
         return 0
+    for row in rows:
+        row.next_at = now + LEASE
+    await session.commit()
+
     people = {
         u.id: u
         for u in await session.scalars(
@@ -120,24 +153,35 @@ async def send_due(session: AsyncSession) -> int:
     }
     sent = 0
     for row in rows:
-        kind = KINDS.get(row.kind)
-        user = people.get(row.user_id) if row.user_id else None
-        if kind is None:
-            row.status, row.error = "failed", "unknown kind"
-            continue
-        if not _can_receive(user, kind.optional):
-            row.status, row.error = "skipped", "no address, account closed or letters switched off"
-            continue
-        assert user is not None
-        letter = kind.build(row.lang, row.payload, None)
-        error = await mail.try_send(user.email, render(letter), letter.sender)
-        row.to_email, row.subject, row.attempts = user.email, letter.subject[:300], row.attempts + 1
-        if error is None:
-            row.status, row.sent_at, row.error = "sent", datetime.now(UTC), None
-            sent += 1
-        elif row.attempts >= MAX_ATTEMPTS:
-            row.status, row.error = "failed", error
-        else:
-            row.error, row.next_at = error, datetime.now(UTC) + RETRY_AFTER * row.attempts
-    await session.commit()
+        sent += await _send_one(row, people.get(row.user_id) if row.user_id else None)
+        await session.commit()
     return sent
+
+
+async def _send_one(row: Email, user: User | None) -> int:
+    kind = KINDS.get(row.kind)
+    if kind is None:
+        _finish(row, "failed", "unknown kind")
+        return 0
+    if not _can_receive(user, kind.optional):
+        _finish(row, "skipped", "no address, account closed or letters switched off")
+        return 0
+    assert user is not None
+    letter = kind.build(row.lang, row.payload, None)
+    error = await mail.try_send(user.email, render(letter), letter.sender, key=f"email-{row.id}")
+    row.to_email, row.subject, row.attempts = user.email, letter.subject[:300], row.attempts + 1
+    if error is None:
+        _finish(row, "sent", None)
+        row.sent_at = datetime.now(UTC)
+        return 1
+    if row.attempts >= MAX_ATTEMPTS:
+        _finish(row, "failed", error)
+    else:
+        row.error, row.next_at = error, datetime.now(UTC) + RETRY_AFTER * row.attempts
+    return 0
+
+
+def _finish(row: Email, status: str, error: str | None) -> None:
+    """A letter that will not be tried again keeps no copy of what it was built from: support texts,
+    a candidate's name and chat links are personal data with no use left."""
+    row.status, row.error, row.payload = status, error, {}

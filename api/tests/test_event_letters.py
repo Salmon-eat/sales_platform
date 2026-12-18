@@ -95,6 +95,7 @@ async def test_a_firm_hears_when_its_page_is_published_and_when_it_is_verified(d
     firm = await make.company(owner, status="pending")
     await companies.approve(db, firm.id, staff)
     await companies.set_verified(db, firm.id, True)
+    await companies.set_verified(db, firm.id, True)  # confirming it again is no news
     await companies.set_verified(db, firm.id, False)  # taking the check back sends nothing
     assert [r.kind for r in await _emails(db)] == ["company_approved", "company_verified"]
     assert (await _emails(db))[0].payload["slug"] == firm.slug
@@ -160,8 +161,8 @@ async def test_a_plan_ending_soon_is_announced_once_per_end_date(db, make, login
     sub = Subscription(user_id=person.id, plan_id=plan.id, starts_on=today, ends_on=today + timedelta(days=5))
     db.add(sub)
     await db.flush()
-    await event_notices.subscriptions_ending(db, today)
-    await event_notices.subscriptions_ending(db, today)
+    assert await event_notices.subscriptions_ending(db, today) == 1
+    assert await event_notices.subscriptions_ending(db, today) == 0
     sub.ends_on = today + timedelta(days=6)  # extended: a new end, a new reminder
     await db.flush()
     await event_notices.subscriptions_ending(db, today)
@@ -170,3 +171,57 @@ async def test_a_plan_ending_soon_is_announced_once_per_end_date(db, make, login
         str(today + timedelta(days=5)),
         str(today + timedelta(days=6)),
     ]
+
+
+async def test_a_signed_in_visitors_chat_brings_the_teams_reply_by_email(api, db, login) -> None:
+    visitor = await login.user()
+    started = await api.post(
+        "/v1/applications",
+        json={"name": "Olena", "lang": "uk", "comment": "Привіт", "consent": True, "channel": "chat"},
+    )
+    token = started.json()["chat_token"]
+    claimed = await api.post(f"/v1/account/support-chat/{token}", headers=await login.headers(visitor))
+    assert claimed.status_code == 204
+    # somebody else holding the token cannot take the chat over
+    other = await login.user()
+    await api.post(f"/v1/account/support-chat/{token}", headers=await login.headers(other))
+
+    manager = await login.user(UserRole.MANAGER)
+    application_id = started.json()["id"]
+    answer = await api.post(
+        f"/v1/admin/applications/{application_id}/messages",
+        json={"text": "Добрий день!"},
+        headers=await login.headers(manager),
+    )
+    assert answer.status_code == 200, answer.text
+    [row] = await _emails(db, "support_reply")
+    assert (row.user_id, row.payload["token"]) == (visitor.id, token)
+
+
+async def test_an_answer_from_the_public_form_tells_the_vacancys_author(api, db, make, login) -> None:
+    author = await login.user()
+    vacancy = await make.listing(author)
+    form = {"name": "Ana", "phone": "+34600222333", "lang": "es", "listing_id": vacancy.id, "consent": True}
+    assert (await api.post("/v1/applications", json=form)).status_code == 201
+    assert (await api.post("/v1/applications", json=form)).status_code == 201  # a repeat: no second letter
+    [row] = await _emails(db, "job_response")
+    assert (row.user_id, row.payload["name"]) == (author.id, "Ana")
+
+
+async def test_a_sent_letter_keeps_no_personal_data_and_erasure_drops_waiting_ones(
+    db, make, login, letters
+) -> None:
+    from app.services.gdpr import anonymize
+
+    author = await login.user()
+    vacancy = await make.listing(author)
+    first = await make.application(vacancy)
+    await event_notices.vacancy_answered(db, first, vacancy)
+    await outbox.send_due(db)
+    [sent] = await _emails(db, "job_response")
+    assert (sent.status, sent.payload) == ("sent", {})
+
+    second = await make.application(vacancy)
+    await event_notices.vacancy_answered(db, second, vacancy)
+    await anonymize(db, [second])
+    assert [r.ref for r in await _emails(db, "job_response")] == [f"application:{first.id}"]

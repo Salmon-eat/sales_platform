@@ -10,6 +10,7 @@ import {
   useState,
 } from "react";
 
+import { claimSupportChat } from "@/app/[locale]/account-actions";
 import { Honeypot, honeypotValue, useHumanCheck } from "@/components/antibot";
 import { PhoneInput } from "@/components/PhoneInput";
 import { attributionUtm, track } from "@/lib/analytics";
@@ -115,6 +116,11 @@ export function SiteChat({ onBack }: { onBack: () => void }) {
       setMessages(next);
       store(SEEN_KEY, String(lastStaffId(next)));
     }
+  }, [token]);
+
+  // a signed-in visitor's chat is tied to their account, so a reply can reach them by email too
+  useEffect(() => {
+    if (token) void claimSupportChat(token);
   }, [token]);
 
   useEffect(() => {

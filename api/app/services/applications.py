@@ -14,9 +14,9 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
-from app.models import Application, ApplicationMessage, ApplicationNote, Category, Listing, Location
+from app.models import Application, ApplicationMessage, ApplicationNote, Category, Listing, Location, User
 from app.schemas.application import ApplicationCreated, ApplicationIn
-from app.services import cv, questions
+from app.services import cv, event_notices, questions
 
 DUPLICATE_WINDOW = timedelta(hours=24)
 CHAT_MESSAGES_PER_HOUR = 40
@@ -104,9 +104,11 @@ async def create_application(
         ip=ip,
     )
     session.add(application)
+    await session.flush()
     if file is not None:
-        await session.flush()
         await cv.attach(session, application.id, file)
+    if listing is not None:
+        await event_notices.vacancy_answered(session, application, listing)
     await session.commit()
     return ApplicationCreated(id=application.id, duplicate=False)
 
@@ -148,6 +150,15 @@ async def chat_by_token(session: AsyncSession, token: str) -> Application:
     if application is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Chat not found")
     return application
+
+
+async def claim_chat(session: AsyncSession, token: str, user: User) -> None:
+    """A signed-in visitor's chat becomes theirs, so a manager's reply can reach them by email too.
+    A chat already tied to somebody else stays theirs (the token alone proves nothing more)."""
+    application = await chat_by_token(session, token)
+    if application.user_id is None and application.anonymized_at is None:
+        application.user_id = user.id
+        await session.commit()
 
 
 async def chat_messages(session: AsyncSession, application_id: int) -> list[ApplicationMessage]:

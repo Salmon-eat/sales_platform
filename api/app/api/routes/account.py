@@ -11,6 +11,7 @@ from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import CurrentSession, CurrentUser, RedisDep, SessionDep
+from app.api.routes.applications import Token as ChatToken
 from app.core.config import settings
 from app.core.ratelimit import client_ip
 from app.core.security import GoogleTokenError, verify_google_token
@@ -25,7 +26,7 @@ from app.schemas.account import (
     GoogleLoginIn,
     NewsletterIn,
 )
-from app.services import accounts, antibot, marketing
+from app.services import accounts, antibot, applications, marketing
 from app.services.auth import open_session, revoke_all
 
 router = APIRouter(prefix="/account", tags=["account"])
@@ -101,6 +102,13 @@ async def update_me(body: AccountUpdate, user: CurrentUser, session: SessionDep)
         user.notify_email = body.notify_email
     await session.commit()
     return AccountOut.model_validate(user, from_attributes=True)
+
+
+@router.post("/support-chat/{token}", status_code=status.HTTP_204_NO_CONTENT)
+async def claim_support_chat(token: ChatToken, user: CurrentUser, session: SessionDep) -> None:
+    """The chat this browser started with the team becomes the signed-in person's: a reply can then
+    also reach them by email."""
+    await applications.claim_chat(session, token, user)
 
 
 @router.post("/newsletter", response_model=AccountOut)

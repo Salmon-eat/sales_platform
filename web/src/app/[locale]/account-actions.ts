@@ -5,7 +5,7 @@ import { cookies } from "next/headers";
 
 import { ApiError, apiFetch } from "@/lib/api";
 import { ACCOUNT_COOKIE, ACCOUNT_COOKIE_MAX_AGE } from "@/lib/account-constants";
-import { accountToken } from "@/lib/account";
+import { accountFetch, accountToken } from "@/lib/account";
 import type { Account } from "@/lib/types";
 
 export type SignInState = { ok?: boolean; error?: string };
@@ -130,4 +130,10 @@ export async function deleteAccount(): Promise<void> {
   if (token) await apiFetch("/account/me", { method: "DELETE", token }).catch(() => undefined);
   (await cookies()).delete(ACCOUNT_COOKIE);
   revalidatePath("/", "layout");
+}
+
+/** The site chat this browser keeps becomes the signed-in visitor's, so the team's reply also reaches
+ * them by email. A guest's call does nothing; a failure is not the visitor's concern. */
+export async function claimSupportChat(token: string): Promise<void> {
+  await accountFetch(`/account/support-chat/${encodeURIComponent(token)}`, { method: "POST" }).catch(() => null);
 }
