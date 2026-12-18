@@ -1,9 +1,10 @@
 """Consent to the newsletter (Spain: LSSI art. 21 and GDPR).
 
 Advertising letters need a separate, express consent that can be proven: accepting the privacy policy
-is not it. The person asks (a switch in the account, or a box when signing in), confirms by a link in
-a letter to that address (double opt-in), and can leave at any moment by a link in any letter. The
-user row keeps where they are now; this log keeps how they got there, and is never rewritten.
+is not it. The person ticks a separate box when registering or turns on a switch in the account, and
+can leave at any moment by the link in any letter. No confirming letter (owner, 2026-12-18): the
+address is already proven by the sign-in code or by Google. The user row keeps where they are now; this
+log keeps how they got there (which wording, when, from where), and is never rewritten.
 """
 
 from datetime import datetime
@@ -13,10 +14,10 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from app.models.base import Base
 
-# where the person stands: nothing asked, asked and waiting for the letter's link, subscribed
-MARKETING_STATES = ("off", "asked", "on")
-# what happened: an ask (a letter with the link went out), the link was followed, they left
-MARKETING_EVENTS = ("asked", "confirmed", "withdrawn")
+# where the person stands
+MARKETING_STATES = ("off", "on")
+# what happened: they said yes, they left
+MARKETING_EVENTS = ("subscribed", "withdrawn")
 # where it happened
 MARKETING_SOURCES = ("account", "sign_in", "email_link", "account_deleted")
 
@@ -36,7 +37,7 @@ class MarketingConsent(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="RESTRICT"), index=True)
     event: Mapped[str] = mapped_column(String(10))
     source: Mapped[str] = mapped_column(String(20))
-    # the address the letter went to (the account's may change later)
+    # the address they subscribed or left with (the account's may change later)
     email: Mapped[str | None] = mapped_column(String(320))
     # the version of the consent wording shown, so the exact text can be produced later
     text_version: Mapped[str] = mapped_column(String(20))

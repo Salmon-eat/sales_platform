@@ -75,9 +75,9 @@ def login_url(lang: str) -> str:
     return _page_url(LOGIN_SLUG, lang)
 
 
-def newsletter_url(lang: str, action: str, token: str) -> str:
-    """A letter's link to confirm ("confirm") or leave ("unsubscribe") the newsletter."""
-    return _page_url(NEWSLETTER_SLUG, lang, f"?{action}={token}")
+def newsletter_leave_url(lang: str, token: str) -> str:
+    """The leave link every newsletter letter carries."""
+    return _page_url(NEWSLETTER_SLUG, lang, f"?unsubscribe={token}")
 
 
 def reachable(user: User | None) -> bool:

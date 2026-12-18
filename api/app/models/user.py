@@ -11,7 +11,7 @@ class User(TimestampMixin, Base):
     """Staff are a whitelist: a manager/admin row with the email must exist before Google sign-in works."""
 
     __tablename__ = "users"
-    __table_args__ = (CheckConstraint("marketing IN ('off', 'asked', 'on')", name="marketing"),)
+    __table_args__ = (CheckConstraint("marketing IN ('off', 'on')", name="marketing"),)
 
     id: Mapped[int] = mapped_column(primary_key=True)
     email: Mapped[str | None] = mapped_column(String(320), unique=True)

@@ -38,7 +38,7 @@ class AccountOut(BaseModel):
     role: str
     created_at: datetime
     notify_email: bool = True
-    # the newsletter: "off", "asked" (waiting for the letter's link) or "on"
+    # the newsletter: "off" or "on"
     marketing: str = "off"
 
 

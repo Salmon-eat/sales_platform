@@ -19,8 +19,6 @@ from app.services.accounts import code_letter
 from app.services.chat_notify import unread_letter
 from app.services.expiry_notify import message_for
 from app.services.letters import Letter
-from app.services.marketing import confirm_letter
-from app.services.notify import newsletter_url
 from app.services.searches import new_ads_letter
 from app.services.service_requests import notice_letter
 
@@ -77,9 +75,8 @@ PLAIN: dict[str, Callable[[str], Letter]] = {
     "messages": _messages,
     "expiring": lambda lang: message_for(lang, [_ad(1, "Seat León 2019", 2), _ad(2, "Piso en Valencia", 3)]),
     "request": _request,
-    "newsletter": lambda lang: confirm_letter(lang, newsletter_url(lang, "confirm", "example")),
 }
-KINDS = ("code", "messages", "expiring", "new_ads", "request", "newsletter")
+KINDS = ("code", "messages", "expiring", "new_ads", "request")
 
 
 async def sample(kind: str, lang: str, session: AsyncSession, redis: Redis) -> Letter:

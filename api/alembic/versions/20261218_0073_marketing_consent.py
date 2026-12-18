@@ -13,7 +13,7 @@ down_revision = "0072"
 branch_labels = None
 depends_on = None
 
-STATES = "('off', 'asked', 'on')"
+STATES = "('off', 'on')"
 
 
 def upgrade() -> None:
@@ -31,7 +31,7 @@ def upgrade() -> None:
         sa.Column("lang", sa.String(2), nullable=False),
         sa.Column("ip", sa.String(45)),
         sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
-        sa.CheckConstraint("event IN ('asked', 'confirmed', 'withdrawn')", name="event"),
+        sa.CheckConstraint("event IN ('subscribed', 'withdrawn')", name="event"),
         sa.CheckConstraint(
             "source IN ('account', 'sign_in', 'email_link', 'account_deleted')", name="source"
         ),

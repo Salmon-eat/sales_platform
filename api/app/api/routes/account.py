@@ -38,7 +38,7 @@ async def _sign_in(
         session, user, ip=client_ip(request), user_agent=request.headers.get("user-agent")
     )
     if newsletter:
-        await marketing.ask(session, user, source="sign_in", ip=client_ip(request))
+        await marketing.subscribe(session, user, source="sign_in", ip=client_ip(request))
     return AccountSession(
         token=token,
         expires_at=row.expires_at,
@@ -105,11 +105,9 @@ async def update_me(body: AccountUpdate, user: CurrentUser, session: SessionDep)
 async def newsletter(
     body: NewsletterIn, request: Request, user: CurrentUser, session: SessionDep
 ) -> AccountOut:
-    """The newsletter switch: on sends the confirming letter (the person is subscribed once they follow
-    its link), off leaves at once."""
+    """The newsletter switch: subscribes or leaves at once."""
     if body.on:
-        if not await marketing.ask(session, user, source="account", ip=client_ip(request)):
-            raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "mail_failed")
+        await marketing.subscribe(session, user, source="account", ip=client_ip(request))
     else:
         await marketing.withdraw(session, user, source="account", ip=client_ip(request))
     return AccountOut.model_validate(user, from_attributes=True)
