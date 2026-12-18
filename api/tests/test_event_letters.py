@@ -146,7 +146,7 @@ async def test_a_burst_of_support_answers_makes_one_letter_a_while_later(db, mak
 
 async def test_an_answer_to_a_persons_vacancy_tells_its_author(db, make, login) -> None:
     author = await login.user()
-    vacancy = await make.listing(author)
+    vacancy = await make.listing(author, category=await make.profession())
     candidate = await login.user()
     application = await make.application(vacancy, candidate)
     await event_notices.vacancy_answered(db, application, vacancy)
@@ -200,7 +200,7 @@ async def test_a_signed_in_visitors_chat_brings_the_teams_reply_by_email(api, db
 
 async def test_an_answer_from_the_public_form_tells_the_vacancys_author(api, db, make, login) -> None:
     author = await login.user()
-    vacancy = await make.listing(author)
+    vacancy = await make.listing(author, category=await make.profession())
     form = {"name": "Ana", "phone": "+34600222333", "lang": "es", "listing_id": vacancy.id, "consent": True}
     assert (await api.post("/v1/applications", json=form)).status_code == 201
     assert (await api.post("/v1/applications", json=form)).status_code == 201  # a repeat: no second letter
@@ -214,7 +214,7 @@ async def test_a_sent_letter_keeps_no_personal_data_and_erasure_drops_waiting_on
     from app.services.gdpr import anonymize
 
     author = await login.user()
-    vacancy = await make.listing(author)
+    vacancy = await make.listing(author, category=await make.profession())
     first = await make.application(vacancy)
     await event_notices.vacancy_answered(db, first, vacancy)
     await outbox.send_due(db)
@@ -225,3 +225,12 @@ async def test_a_sent_letter_keeps_no_personal_data_and_erasure_drops_waiting_on
     await event_notices.vacancy_answered(db, second, vacancy)
     await anonymize(db, [second])
     assert [r.ref for r in await _emails(db, "job_response")] == [f"application:{first.id}"]
+
+
+async def test_an_answer_to_an_ad_that_is_no_live_vacancy_tells_nobody(db, make, login) -> None:
+    author = await login.user()
+    sofa = await make.listing(author)  # goods, not a job
+    closed = await make.listing(author, status="closed", category=await make.profession())
+    for listing in (sofa, closed):
+        await event_notices.vacancy_answered(db, await make.application(listing), listing)
+    assert await _emails(db, "job_response") == []

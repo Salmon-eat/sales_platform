@@ -11,6 +11,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
+from app.core.sections import is_jobs_section
 from app.models import (
     Application,
     ApplicationMessage,
@@ -20,6 +21,7 @@ from app.models import (
     Order,
     Plan,
     Product,
+    Section,
     Subscription,
     User,
 )
@@ -90,7 +92,13 @@ async def company_checked(session: AsyncSession, company: Company, kind: str) ->
 
 
 async def vacancy_answered(session: AsyncSession, application: Application, listing: Listing) -> None:
-    """Somebody answered a vacancy a person posted themselves (an agency's own vacancy has no author)."""
+    """Somebody answered a vacancy a person posted themselves (an agency's own vacancy has no author).
+    Only a live vacancy: a form can name any ad, and the seller of a sofa gets no "answer to your job"."""
+    if listing.status != "active":
+        return
+    section_key = await session.scalar(select(Section.key).where(Section.id == listing.section_id))
+    if not is_jobs_section(section_key):
+        return
     user = await _user(session, listing.owner_id)
     if user is None or user.id == application.user_id:
         return

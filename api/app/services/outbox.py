@@ -27,8 +27,7 @@ log = logging.getLogger("bazarcito.outbox")
 MAX_ATTEMPTS = 3
 RETRY_AFTER = timedelta(minutes=15)
 BATCH = 50
-# how long a run holds the letters it took; longer than sending a whole batch can take
-LEASE = timedelta(minutes=10)
+INSERT_CHUNK = 1000
 
 
 async def record(
@@ -90,10 +89,15 @@ async def queue_many(session: AsyncSession, letters: list[Queued]) -> int:
         }
         for item in letters
     ]
-    added = await session.scalars(
-        insert(Email).values(rows).on_conflict_do_nothing(index_elements=["ref"]).returning(Email.id)
-    )
-    return len(added.all())
+    added = 0
+    # a statement has at most 32 767 parameters (asyncpg); a row here uses seven
+    for start in range(0, len(rows), INSERT_CHUNK):
+        chunk = rows[start : start + INSERT_CHUNK]
+        ids = await session.scalars(
+            insert(Email).values(chunk).on_conflict_do_nothing(index_elements=["ref"]).returning(Email.id)
+        )
+        added += len(ids.all())
+    return added
 
 
 async def queue(
@@ -123,37 +127,27 @@ def _can_receive(user: User | None, optional: bool) -> bool:
 
 
 async def send_due(session: AsyncSession) -> int:
-    """Worker job: send the queued letters that are due. Returns how many went out.
+    """Worker job: send the queued letters that are due, one at a time. Returns how many went out.
 
-    The batch is first leased (pushed LEASE into the future) and committed, so no other run takes it;
-    then every letter is sent and committed on its own. A crash loses at most the letter in flight,
-    which comes back when the lease ends, and the mail service drops the repeat by its idempotency
-    key. A letter the service refused waits RETRY_AFTER and is given up after MAX_ATTEMPTS."""
-    now = datetime.now(UTC)
-    rows = list(
-        await session.scalars(
+    Each letter is taken under a row lock (SKIP LOCKED) and keeps it until its result is committed:
+    another run skips it, and erasing an application's data waits instead of the letter going out
+    with what was just erased. The mail service gets an idempotency key, so even a crash between
+    sending and committing does not deliver it twice through Resend. A refused letter waits
+    RETRY_AFTER and is given up after MAX_ATTEMPTS."""
+    sent = 0
+    for _ in range(BATCH):
+        row = await session.scalar(
             select(Email)
-            .where(Email.status == "queued", Email.next_at <= now)
+            .where(Email.status == "queued", Email.next_at <= datetime.now(UTC))
             .order_by(Email.next_at, Email.id)
-            .limit(BATCH)
+            .limit(1)
             .with_for_update(skip_locked=True)
         )
-    )
-    if not rows:
-        return 0
-    for row in rows:
-        row.next_at = now + LEASE
-    await session.commit()
-
-    people = {
-        u.id: u
-        for u in await session.scalars(
-            select(User).where(User.id.in_({r.user_id for r in rows if r.user_id}))
-        )
-    }
-    sent = 0
-    for row in rows:
-        sent += await _send_one(row, people.get(row.user_id) if row.user_id else None)
+        if row is None:
+            break
+        # one person per letter, read inside its own transaction: a queue, not a page of rows
+        user = await session.get(User, row.user_id) if row.user_id else None
+        sent += await _send_one(row, user)
         await session.commit()
     return sent
 

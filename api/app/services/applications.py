@@ -10,7 +10,7 @@ from datetime import UTC, datetime, timedelta
 from fastapi import HTTPException, status
 from redis.asyncio import Redis
 from redis.exceptions import RedisError
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
@@ -156,9 +156,17 @@ async def claim_chat(session: AsyncSession, token: str, user: User) -> None:
     """A signed-in visitor's chat becomes theirs, so a manager's reply can reach them by email too.
     A chat already tied to somebody else stays theirs (the token alone proves nothing more)."""
     application = await chat_by_token(session, token)
-    if application.user_id is None and application.anonymized_at is None:
-        application.user_id = user.id
-        await session.commit()
+    # one statement: of two accounts claiming the same chat at once, only the first one gets it
+    await session.execute(
+        update(Application)
+        .where(
+            Application.id == application.id,
+            Application.user_id.is_(None),
+            Application.anonymized_at.is_(None),
+        )
+        .values(user_id=user.id)
+    )
+    await session.commit()
 
 
 async def chat_messages(session: AsyncSession, application_id: int) -> list[ApplicationMessage]:
