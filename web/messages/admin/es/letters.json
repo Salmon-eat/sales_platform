@@ -21,5 +21,21 @@
   "text": "Versión de texto",
   "sendTest": "Enviarme un correo de prueba",
   "sent": "Se ha enviado un correo de prueba a tu dirección.",
-  "failed": "No se pudo enviar. Revisa la configuración del correo."
+  "failed": "No se pudo enviar. Revisa la configuración del correo.",
+  "editedMark": "Tiene texto propio",
+  "textsSaved": "Texto guardado. Los correos nuevos ya salen con él.",
+  "textsReset": "Se ha vuelto a nuestro texto por defecto.",
+  "textsRefused": "No guardado:",
+  "problemUnknown": "variable desconocida {name}",
+  "problemBraces": "una llave sin cerrar",
+  "problemLong": "el texto es demasiado largo",
+  "editTitle": "Texto del correo ({lang})",
+  "editHint": "Un campo vacío mantiene nuestro texto por defecto (en gris). Variables disponibles:",
+  "field_subject": "Asunto",
+  "field_title": "Título",
+  "field_intro": "Texto",
+  "field_button": "Botón",
+  "field_note": "Nota al pie",
+  "saveTexts": "Guardar texto",
+  "resetTexts": "Volver al texto por defecto"
 }

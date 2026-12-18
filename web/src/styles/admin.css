@@ -1417,3 +1417,24 @@ a.admin-nav-item:hover {
   font-size: 14px;
   margin: 12px 0 0;
 }
+/* the letter text editor and campaigns: the variables a text may use, the send box */
+.letter-editor {
+  margin: 8px 0 16px;
+}
+.letter-placeholder {
+  display: inline-block;
+  margin: 2px 4px 2px 0;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #fff3e6;
+  font-size: 13px;
+}
+.campaign-send {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  margin: 8px 0 24px;
+}
+.campaign-send p {
+  margin: 0;
+}

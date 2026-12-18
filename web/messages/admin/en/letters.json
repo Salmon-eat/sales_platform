@@ -21,5 +21,21 @@
   "text": "Plain-text version",
   "sendTest": "Send a test email to me",
   "sent": "A test email was sent to your address.",
-  "failed": "Could not send. Check the mail settings."
+  "failed": "Could not send. Check the mail settings.",
+  "editedMark": "Has the team's own text",
+  "textsSaved": "Letter text saved. New letters go out with it.",
+  "textsReset": "Our default text is back.",
+  "textsRefused": "Not saved:",
+  "problemUnknown": "unknown variable {name}",
+  "problemBraces": "an unclosed curly brace",
+  "problemLong": "the text is too long",
+  "editTitle": "Letter text ({lang})",
+  "editHint": "An empty field keeps our default text (shown in grey). Variables you can use:",
+  "field_subject": "Subject",
+  "field_title": "Heading",
+  "field_intro": "Text",
+  "field_button": "Button",
+  "field_note": "Note at the bottom",
+  "saveTexts": "Save text",
+  "resetTexts": "Back to default"
 }
