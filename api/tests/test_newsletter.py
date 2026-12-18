@@ -124,21 +124,27 @@ async def test_the_sign_in_box_asks_and_an_unticked_one_does_not(api, db, letter
     assert "?confirm=" in letters[-1][2]
 
 
-async def test_deleting_the_account_ends_the_subscription(api, db, login):
+async def test_deleting_the_account_ends_the_subscription(api, db, login, letters):
     user = await login.user(marketing="on")
     deleted = await api.delete("/v1/account/me", headers=await login.headers(user))
     assert deleted.status_code == 204
-    assert (await db.get(User, user.id)).marketing == "off"
+    gone = await db.get(User, user.id)
+    assert (gone.marketing, gone.is_active) == ("off", False)
     assert await steps(db, user) == [("withdrawn", "account_deleted")]
+    # a switched-off account is never asked again, whatever arrives late
+    assert await marketing.ask(db, gone, source="account", ip=None) is False
+    assert letters == [] and gone.marketing == "off"
 
 
-async def test_the_log_cannot_be_rewritten(db, login):
+async def test_the_log_cannot_be_rewritten_or_emptied(db, login):
     user = await login.user()
     db.add(MarketingConsent(user_id=user.id, event="asked", source="account", text_version="v", lang="es"))
     await db.flush()
-    with pytest.raises(DBAPIError, match="append-only"):
-        async with db.begin_nested():
-            await db.execute(text("UPDATE marketing_consents SET event = 'confirmed'"))
+    for change in ("UPDATE marketing_consents SET event = 'confirmed'", "DELETE FROM marketing_consents"):
+        with pytest.raises(DBAPIError, match="append-only"):
+            async with db.begin_nested():
+                await db.execute(text(change))
+    assert await steps(db, user) == [("asked", "account")]
 
 
 async def test_a_letter_that_did_not_go_out_records_nothing(api, db, login, monkeypatch):

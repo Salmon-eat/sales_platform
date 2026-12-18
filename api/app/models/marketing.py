@@ -31,8 +31,9 @@ class MarketingConsent(Base):
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    # the account row is never erased (deleting an account wipes its contacts, the row stays)
-    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    # the account row is never erased (deleting an account wipes its contacts, the row stays); the log
+    # refuses to lose rows, so an account with a consent history cannot be erased either
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="RESTRICT"), index=True)
     event: Mapped[str] = mapped_column(String(10))
     source: Mapped[str] = mapped_column(String(20))
     # the address the letter went to (the account's may change later)

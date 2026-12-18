@@ -120,8 +120,9 @@ async def delete_me(request: Request, user: CurrentUser, session: SessionDep) ->
     """The visitor deletes their account: contacts are wiped and every session is closed."""
     if user.is_team:
         raise HTTPException(status.HTTP_403_FORBIDDEN, "staff_account")
-    await marketing.withdraw(session, user, source="account_deleted", ip=client_ip(request))
     await revoke_all(session, user.id)
+    # one transaction under the row lock: the account goes and the consent with it, nothing between
+    await marketing.withdraw_uncommitted(session, user, source="account_deleted", ip=client_ip(request))
     await accounts.delete_account(session, user)
 
 

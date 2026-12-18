@@ -144,9 +144,9 @@ async def ask(session: AsyncSession, user: User, *, source: str, ip: str | None)
     so they can try again at once."""
     user = await _locked(session, user)
     now = datetime.now(UTC)
-    if user.marketing == "on" or not user.email:
+    if user.marketing == "on" or not user.email or not user.is_active:
         await session.commit()
-        return True
+        return user.is_active
     if user.marketing == "asked" and user.marketing_at and now - user.marketing_at < RESEND_AFTER:
         await session.commit()
         return True
@@ -199,14 +199,19 @@ async def confirm(session: AsyncSession, token: str, *, ip: str | None) -> bool:
     return True
 
 
-async def withdraw(session: AsyncSession, user: User, *, source: str, ip: str | None) -> None:
-    """No more newsletter; an ask waiting for its link is dropped too."""
+async def withdraw_uncommitted(session: AsyncSession, user: User, *, source: str, ip: str | None) -> None:
+    """Leaving, locked but not yet committed: for a caller that must change more in the same
+    transaction (deleting the account), so a parallel ask cannot slip in between."""
     user = await _locked(session, user)
     if user.marketing == "off":
-        await session.commit()
         return
     user.marketing, user.marketing_at = "off", datetime.now(UTC)
     _log(session, user, "withdrawn", source, ip)
+
+
+async def withdraw(session: AsyncSession, user: User, *, source: str, ip: str | None) -> None:
+    """No more newsletter; an ask waiting for its link is dropped too."""
+    await withdraw_uncommitted(session, user, source=source, ip=ip)
     await session.commit()
 
 

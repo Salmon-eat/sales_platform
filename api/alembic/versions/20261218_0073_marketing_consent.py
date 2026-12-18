@@ -23,7 +23,7 @@ def upgrade() -> None:
     op.create_table(
         "marketing_consents",
         sa.Column("id", sa.Integer(), primary_key=True),
-        sa.Column("user_id", sa.Integer(), sa.ForeignKey("users.id", ondelete="CASCADE"), nullable=False),
+        sa.Column("user_id", sa.Integer(), sa.ForeignKey("users.id", ondelete="RESTRICT"), nullable=False),
         sa.Column("event", sa.String(10), nullable=False),
         sa.Column("source", sa.String(20), nullable=False),
         sa.Column("email", sa.String(320)),
@@ -37,7 +37,8 @@ def upgrade() -> None:
         ),
     )
     op.create_index("ix_marketing_consents_user_id", "marketing_consents", ["user_id"])
-    # proof is only proof if nobody can edit it afterwards
+    # proof is only proof if nobody can edit or remove it afterwards; clearing old rows under a retention
+    # policy will be a migration of its own that lifts this on purpose
     op.execute(
         """
         CREATE FUNCTION marketing_consents_frozen() RETURNS trigger AS $$
@@ -48,7 +49,7 @@ def upgrade() -> None:
         """
     )
     op.execute(
-        "CREATE TRIGGER marketing_consents_no_update BEFORE UPDATE ON marketing_consents"
+        "CREATE TRIGGER marketing_consents_no_change BEFORE UPDATE OR DELETE ON marketing_consents"
         " FOR EACH ROW EXECUTE FUNCTION marketing_consents_frozen()"
     )
 
