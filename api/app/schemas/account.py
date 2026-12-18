@@ -18,7 +18,7 @@ class CodeRequestIn(EmailIn):
 
 class CodeIn(EmailIn):
     code: str = Field(min_length=4, max_length=8, pattern=r"^\d+$")
-    # the separate, unticked newsletter box of the sign-in form: a confirming letter follows
+    # the separate, unticked newsletter box of the register form: on at once
     newsletter: bool = False
 
 
@@ -44,6 +44,8 @@ class AccountOut(BaseModel):
 
 class NewsletterIn(BaseModel):
     on: bool
+    # the language of the page the switch was on: the consent log names the text seen in it
+    lang: Lang | None = None
 
 
 class AccountSession(BaseModel):

@@ -61,6 +61,14 @@ async def test_the_log_keeps_the_wording_language_and_address(api, db, login):
     )
 
 
+async def test_the_log_names_the_language_of_the_page_not_of_the_profile(api, db, login):
+    user = await login.user(lang="es")
+    headers = await login.headers(user)
+    await api.post("/v1/account/newsletter", json={"on": True, "lang": "uk"}, headers=headers)
+    row = await db.scalar(select(MarketingConsent).where(MarketingConsent.user_id == user.id))
+    assert row.lang == "uk"
+
+
 async def test_the_leave_link_works_without_signing_in(api, db, login):
     user = await login.user(marketing="on")
     url = marketing.unsubscribe_url(user)

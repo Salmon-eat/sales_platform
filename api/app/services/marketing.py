@@ -71,7 +71,9 @@ def unsubscribe_url(user: User) -> str:
 # ------------------------------------------------------------------------------------------------ steps
 
 
-def _log(session: AsyncSession, user: User, event: str, source: str, ip: str | None) -> None:
+def _log(
+    session: AsyncSession, user: User, event: str, source: str, ip: str | None, lang: str | None = None
+) -> None:
     session.add(
         MarketingConsent(
             user_id=user.id,
@@ -79,7 +81,7 @@ def _log(session: AsyncSession, user: User, event: str, source: str, ip: str | N
             source=source,
             email=user.email,
             text_version=TEXT_VERSION,
-            lang=notify.language_of(user),
+            lang=lang or notify.language_of(user),
             ip=ip,
         )
     )
@@ -93,13 +95,16 @@ async def _locked(session: AsyncSession, user: User) -> User:
     return user
 
 
-async def subscribe(session: AsyncSession, user: User, *, source: str, ip: str | None) -> None:
+async def subscribe(
+    session: AsyncSession, user: User, *, source: str, ip: str | None, lang: str | None = None
+) -> None:
     """The person said yes (the box when registering, the switch in the account): on at once, with the
-    wording, time and place kept in the log. Their address is already proven by the sign-in itself."""
+    wording, time and place kept in the log. Their address is already proven by the sign-in itself.
+    `lang`: the language of the page they said yes on (the profile's may differ); it names the text."""
     user = await _locked(session, user)
     if user.marketing == "off" and user.email and user.is_active:
         user.marketing, user.marketing_at = "on", datetime.now(UTC)
-        _log(session, user, "subscribed", source, ip)
+        _log(session, user, "subscribed", source, ip, lang)
     await session.commit()
 
 

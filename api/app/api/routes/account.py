@@ -33,13 +33,13 @@ router = APIRouter(prefix="/account", tags=["account"])
 
 
 async def _sign_in(
-    session: AsyncSession, request: Request, user: User, *, newsletter: bool = False
+    session: AsyncSession, request: Request, user: User, *, newsletter: bool, lang: str
 ) -> AccountSession:
     token, row = await open_session(
         session, user, ip=client_ip(request), user_agent=request.headers.get("user-agent")
     )
     if newsletter:
-        await marketing.subscribe(session, user, source="sign_in", ip=client_ip(request))
+        await marketing.subscribe(session, user, source="sign_in", ip=client_ip(request), lang=lang)
     return AccountSession(
         token=token,
         expires_at=row.expires_at,
@@ -63,7 +63,7 @@ async def sign_in_with_code(
 ) -> AccountSession:
     await accounts.check_code(redis, body.email, body.code)
     user = await accounts.get_or_create(session, email=body.email, lang=body.lang)
-    return await _sign_in(session, request, user, newsletter=body.newsletter)
+    return await _sign_in(session, request, user, newsletter=body.newsletter, lang=body.lang)
 
 
 @router.post("/google", response_model=AccountSession)
@@ -82,7 +82,7 @@ async def sign_in_with_google(body: GoogleLoginIn, request: Request, session: Se
         google_sub=identity.sub,
         avatar=identity.picture,
     )
-    return await _sign_in(session, request, user, newsletter=body.newsletter)
+    return await _sign_in(session, request, user, newsletter=body.newsletter, lang=body.lang)
 
 
 @router.get("/me", response_model=AccountOut)
@@ -117,7 +117,7 @@ async def newsletter(
 ) -> AccountOut:
     """The newsletter switch: subscribes or leaves at once."""
     if body.on:
-        await marketing.subscribe(session, user, source="account", ip=client_ip(request))
+        await marketing.subscribe(session, user, source="account", ip=client_ip(request), lang=body.lang)
     else:
         await marketing.withdraw(session, user, source="account", ip=client_ip(request))
     return AccountOut.model_validate(user, from_attributes=True)

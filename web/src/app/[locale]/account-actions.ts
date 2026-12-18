@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
+import { getLocale } from "next-intl/server";
 
 import { ApiError, apiFetch } from "@/lib/api";
 import { ACCOUNT_COOKIE, ACCOUNT_COOKIE_MAX_AGE } from "@/lib/account-constants";
@@ -121,7 +122,9 @@ export async function setNotifyEmail(on: boolean): Promise<void> {
 export async function setNewsletter(on: boolean): Promise<void> {
   const token = await accountToken();
   if (!token) return;
-  await apiFetch("/account/newsletter", { method: "POST", body: { on }, token }).catch(() => undefined);
+  // the log keeps the language of the page the person said yes on
+  const lang = await getLocale();
+  await apiFetch("/account/newsletter", { method: "POST", body: { on, lang }, token }).catch(() => undefined);
   revalidatePath("/", "layout");
 }
 
