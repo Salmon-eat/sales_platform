@@ -56,6 +56,9 @@ class Settings(BaseSettings):
     # Email: sign-in codes and notifications. Resend (an API key) or a plain SMTP server;
     # with neither, letters are written to the log (local development).
     mail_from: str = "Citobazar <no-reply@citobazar.com>"
+    # news and offers come from info@, the support team's letters from support@ (replies reach the team)
+    mail_from_info: str = "Citobazar <info@citobazar.com>"
+    mail_from_support: str = "Citobazar <support@citobazar.com>"
     # shown at the foot of every letter: no-reply cannot be answered, people need somewhere to write
     support_email: str = "support@citobazar.com"
     resend_api_key: str = ""

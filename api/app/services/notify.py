@@ -1,14 +1,11 @@
 """Writing to a person about their account: the letter and the links back to the site.
 
-Shared by the notices (unread messages, ads about to expire, saved searches), so each one only decides
-what to say; how a letter looks is services/letters.
+Shared by every letter that links back to the site; sending is services/outbox, the look services/letters.
 """
 
 from app.core.config import settings
 from app.models import User
 from app.models.i18n import LANGS, url_prefix
-from app.services import mail
-from app.services.letters import Letter, render
 
 ACCOUNT_SLUG = {
     "es": "cuenta",
@@ -61,32 +58,25 @@ def language_of(user: User) -> str:
     return user.lang if user.lang in LANGS else "es"
 
 
-def _page_url(slugs: dict[str, str], lang: str, query: str = "") -> str:
+def page_url(slugs: dict[str, str], lang: str, query: str = "") -> str:
     """A page of the site in the reader's language; a language without its own slug gets Spanish."""
     code = lang if lang in slugs else "es"
     return f"{settings.public_site_url.rstrip('/')}/{url_prefix(code)}/{slugs[code]}{query}"
 
 
 def account_url(lang: str, tab: str) -> str:
-    return _page_url(ACCOUNT_SLUG, lang, f"?tab={tab}")
+    return page_url(ACCOUNT_SLUG, lang, f"?tab={tab}")
 
 
 def login_url(lang: str) -> str:
-    return _page_url(LOGIN_SLUG, lang)
+    return page_url(LOGIN_SLUG, lang)
 
 
 def newsletter_leave_url(lang: str, token: str) -> str:
     """The leave link every newsletter letter carries."""
-    return _page_url(NEWSLETTER_SLUG, lang, f"?unsubscribe={token}")
+    return page_url(NEWSLETTER_SLUG, lang, f"?unsubscribe={token}")
 
 
 def reachable(user: User | None) -> bool:
     """Active, with an email address, and has not switched the letters off."""
     return user is not None and user.is_active and user.notify_email and bool(user.email)
-
-
-async def deliver(user: User, letter: Letter) -> bool:
-    """True if the letter went out; False when the person cannot be reached by email."""
-    if not reachable(user):
-        return False
-    return await mail.send(user.email, render(letter))

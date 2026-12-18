@@ -2,10 +2,13 @@
 
 from types import SimpleNamespace
 
+from sqlalchemy import select
+
+from app.models import Email
 from app.models.enums import UserRole
 from app.models.i18n import LANGS
-from app.services import mail
-from app.services.letter_samples import KINDS, PLAIN
+from app.services import event_letters
+from app.services.letter_samples import EVENT_PAYLOADS, KINDS, PLAIN
 from app.services.letters import Button, Item, Letter, absolute, render
 from app.services.searches import _money
 
@@ -59,8 +62,16 @@ def test_a_site_path_becomes_a_full_address_and_a_full_one_stays() -> None:
 
 
 def test_every_letter_is_written_in_every_language() -> None:
-    assert set(PLAIN) | {"new_ads"} == set(KINDS)
-    for kind, build in PLAIN.items():
+    assert set(PLAIN) | {"new_ads"} | set(EVENT_PAYLOADS) == set(KINDS)
+    assert set(EVENT_PAYLOADS) == set(event_letters.KINDS)
+    builders = {
+        **PLAIN,
+        **{
+            k: (lambda lang, k=k: event_letters.KINDS[k].build(lang, EVENT_PAYLOADS[k], None))
+            for k in EVENT_PAYLOADS
+        },
+    }
+    for kind, build in builders.items():
         for lang in LANGS:
             letter = build(lang)
             assert letter.subject and letter.title, (kind, lang)
@@ -68,14 +79,7 @@ def test_every_letter_is_written_in_every_language() -> None:
             assert render(letter).html.startswith("<!DOCTYPE html>"), (kind, lang)
 
 
-async def test_the_team_sees_each_letter_and_gets_a_test_copy_only_itself(api, login, monkeypatch) -> None:
-    sent: list[tuple[str, str]] = []
-
-    async def fake_send(to, letter):
-        sent.append((to, letter.subject))
-        return True
-
-    monkeypatch.setattr(mail, "send", fake_send)
+async def test_the_team_sees_each_letter_and_gets_a_test_copy_only_itself(api, db, login, letters) -> None:
     manager = await login.user(UserRole.MANAGER, email="team@example.com")
     headers = await login.headers(manager)
 
@@ -87,7 +91,12 @@ async def test_the_team_sees_each_letter_and_gets_a_test_copy_only_itself(api, l
 
     test = await api.post("/v1/admin/letters/messages/test", params={"lang": "en"}, headers=headers)
     assert test.json() == {"sent_to": "team@example.com"}
-    assert sent == [("team@example.com", "You have 2 new messages on Citobazar")]
+    assert [(to, subject) for to, subject, _ in letters] == [
+        ("team@example.com", "You have 2 new messages on Citobazar")
+    ]
+    # the test copy is in the history like any letter
+    row = await db.scalar(select(Email).where(Email.to_email == "team@example.com"))
+    assert (row.kind, row.status) == ("messages", "sent")
 
 
 async def test_a_visitor_cannot_open_the_letters(api, login) -> None:

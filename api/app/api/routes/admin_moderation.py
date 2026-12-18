@@ -17,6 +17,7 @@ from app.core.config import settings
 from app.models import Category, Listing, Location, Section, User
 from app.models.i18n import tr
 from app.schemas.common import Page
+from app.services import event_notices
 from app.services import photos as photo_files
 from app.services.cache import bump_cache_version
 
@@ -173,6 +174,7 @@ async def approve(
     listing.expires_at = now + timedelta(days=settings.listing_days)
     listing.moderated_by, listing.moderated_at = user.id, now
     listing.reject_reason, listing.reject_note = None, None
+    await event_notices.listing_checked(session, listing)
     await session.commit()
     await bump_cache_version(redis)
     return await _queue_item(session, await _load(session, listing_id), lang)
@@ -187,5 +189,6 @@ async def reject(
     listing.status = "rejected"
     listing.reject_reason, listing.reject_note = body.reason, body.note
     listing.moderated_by, listing.moderated_at = user.id, datetime.now(UTC)
+    await event_notices.listing_checked(session, listing)
     await session.commit()
     return await _queue_item(session, await _load(session, listing_id), lang)

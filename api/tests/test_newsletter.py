@@ -10,20 +10,8 @@ from sqlalchemy.exc import DBAPIError
 from app.core.redis import get_redis
 from app.main import app
 from app.models import MarketingConsent, User
-from app.services import mail, marketing
+from app.services import marketing
 from tests.test_accounts import FakeRedis
-
-
-@pytest.fixture
-def letters(monkeypatch):
-    sent: list[tuple[str, str, str]] = []
-
-    async def fake_send(to, letter):
-        sent.append((to, letter.subject, letter.text))
-        return True
-
-    monkeypatch.setattr(mail, "send", fake_send)
-    return sent
 
 
 async def steps(db, user: User) -> list[tuple[str, str]]:

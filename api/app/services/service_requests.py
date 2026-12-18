@@ -38,7 +38,7 @@ from app.schemas.service_request import (
     StaffMember,
 )
 from app.services.letters import Button, Letter
-from app.services.notify import deliver
+from app.services.outbox import deliver
 
 log = logging.getLogger("bazarcito.service_requests")
 
@@ -488,6 +488,7 @@ def notice_letter(lang: str, row: ServiceRequest) -> Letter:
     fields = {"direction": DIRECTION_NAMES[lang][row.direction], "who": who, "number": row.id}
     url = f"{settings.public_site_url.rstrip('/')}/admin/requests/{row.id}"
     return Letter(
+        kind="request",
         lang=lang,
         subject=subject.format(**fields),
         title=title.format(**fields),
@@ -515,7 +516,7 @@ async def notify_staff(session: AsyncSession) -> int:
     for row in pending:
         sent = False
         for member in team:
-            sent = await deliver(member, notice_letter(member.lang, row)) or sent
+            sent = await deliver(session, member, notice_letter(member.lang, row)) or sent
         if sent:
             row.staff_notified_at = datetime.now(UTC)
             # saved at once: if a later request fails, this one is not announced twice

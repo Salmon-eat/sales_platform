@@ -9,7 +9,7 @@ from pydantic import BaseModel
 from app.api.deps import RedisDep, SessionDep, require_staff
 from app.models import User
 from app.models.i18n import Lang
-from app.services import mail
+from app.services import outbox
 from app.services.letter_samples import KINDS, sample
 from app.services.letters import render
 
@@ -51,6 +51,10 @@ async def send_test(
     """Only to the team member's own address: this page can never write to anybody else."""
     if not staff.email:
         raise HTTPException(status.HTTP_409_CONFLICT, "no_email")
-    if not await mail.send(staff.email, render(await sample(kind, lang, session, redis))):
+    sent = await outbox.record(
+        session, await sample(kind, lang, session, redis), staff.email, user_id=staff.id
+    )
+    await session.commit()
+    if not sent:
         raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "mail_failed")
     return LetterTestOut(sent_to=staff.email)

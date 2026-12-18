@@ -16,7 +16,7 @@ from app.models import Category, Company, Listing, Location, Section, User
 from app.models.company import MAX_CATEGORIES, shown_publicly
 from app.models.i18n import tr
 from app.schemas.company import CompanyCard, CompanyIn, CompanyOut, MyCompanyOut
-from app.services import reviews
+from app.services import event_notices, reviews
 
 EDITABLE = ("draft", "pending", "active", "rejected", "hidden")
 
@@ -150,6 +150,7 @@ async def approve(session: AsyncSession, company_id: int, staff: User) -> None:
     company.status = "active"
     company.reject_reason = company.reject_note = None
     company.moderated_by, company.moderated_at = staff.id, now
+    await event_notices.company_checked(session, company, "company_approved")
     await session.commit()
 
 
@@ -210,6 +211,8 @@ async def set_verified(session: AsyncSession, company_id: int, verified: bool) -
         raise _not_found()
     company.is_verified = verified
     company.verified_at = datetime.now(UTC) if verified else None
+    if verified:
+        await event_notices.company_checked(session, company, "company_verified")
     await session.commit()
 
 
@@ -222,6 +225,7 @@ async def reject(
     company.status = "rejected"
     company.reject_reason, company.reject_note = reason, note
     company.moderated_by, company.moderated_at = staff.id, datetime.now(UTC)
+    await event_notices.company_checked(session, company, "company_rejected")
     await session.commit()
 
 

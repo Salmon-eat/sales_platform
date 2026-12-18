@@ -19,8 +19,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import settings
 from app.models import Company, Resume, SavedSearch, User
 from app.models.enums import UserRole
-from app.services import mail
-from app.services.letters import Letter, render
+from app.services import outbox
+from app.services.letters import Letter
 from app.services.listings import take_down_owned
 
 log = logging.getLogger("bazarcito.accounts")
@@ -93,6 +93,7 @@ def code_letter(lang: str, code: str) -> Letter:
     lang = lang if lang in CODE_TEXT else "es"
     title, intro, valid, ignore = CODE_TEXT[lang]
     return Letter(
+        kind="code",
         lang=lang,
         subject=SUBJECT[lang],
         title=title,
@@ -112,7 +113,7 @@ def _hash(email: str, code: str) -> str:
     return hashlib.sha256(f"{email}:{code}".encode()).hexdigest()
 
 
-async def send_code(redis: Redis, email: str, lang: str) -> None:
+async def send_code(session: AsyncSession, redis: Redis, email: str, lang: str) -> None:
     """A six-digit code by email. The answer never says whether the address is known to us."""
     email = email.lower().strip()
     code = f"{secrets.randbelow(1_000_000):06d}"
@@ -131,7 +132,9 @@ async def send_code(redis: Redis, email: str, lang: str) -> None:
         log.error("redis is down, cannot start a sign-in: %r", exc)
         raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "try_again_later") from exc
 
-    await mail.send(email, render(code_letter(lang, code)))
+    # the history keeps that a code went, never the code itself
+    await outbox.record(session, code_letter(lang, code), email)
+    await session.commit()
 
 
 async def check_code(redis: Redis, email: str, code: str) -> None:

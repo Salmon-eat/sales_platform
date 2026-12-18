@@ -13,7 +13,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import Conversation, ConversationMessage, User
 from app.services.letters import Button, Item, Letter
-from app.services.notify import SWITCH_OFF, account_url, deliver, language_of, reachable
+from app.services.notify import SWITCH_OFF, account_url, language_of, reachable
+from app.services.outbox import deliver
 
 log = logging.getLogger("bazarcito.chat_notify")
 
@@ -147,7 +148,9 @@ async def notify_unread(session: AsyncSession) -> int:
 
         lang = language_of(user)
         sent = await deliver(
-            user, unread_letter(lang, [_line(lang, message, chat, people) for message, chat in items])
+            session,
+            user,
+            unread_letter(lang, [_line(lang, message, chat, people) for message, chat in items]),
         )
         # marked either way: a notice that cannot be delivered must not be retried forever
         await _mark(session, ids)
@@ -170,6 +173,7 @@ def unread_letter(lang: str, lines: list[tuple[str, str]]) -> Letter:
     """One letter for every waiting message: (who wrote, what they wrote)."""
     title, intro, button = TEXT[lang]
     return Letter(
+        kind="messages",
         lang=lang,
         subject=SUBJECT[lang].format(count=len(lines), word=_plural(lang, len(lines))),
         title=title,

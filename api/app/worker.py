@@ -18,9 +18,11 @@ from app.search.spelling import refresh as refresh_search_words
 from app.seo.counts import recount_seo_pages
 from app.services.cache import bump_cache_version
 from app.services.chat_notify import notify_unread
+from app.services.event_notices import subscriptions_ending
 from app.services.expiry_notify import notify_expiring
 from app.services.gdpr import anonymize_expired
 from app.services.listings import expire_listings
+from app.services.outbox import send_due
 from app.services.payments import cancel_stale
 from app.services.searches import notify_new
 from app.services.service_requests import notify_staff
@@ -38,6 +40,8 @@ SAVED_SEARCH_EVERY_MINUTES = 60
 # new ads bring new words; often enough to matter, rare enough to be cheap
 WORDS_EVERY_MINUTES = 30
 STALE_ORDERS_EVERY_MINUTES = 60
+# queued event letters (a payment, an ad checked): soon after the event, without a send per request
+OUTBOX_EVERY_MINUTES = 1
 
 
 async def expire_job() -> None:
@@ -166,6 +170,28 @@ async def gdpr_job() -> None:
         logger.exception("gdpr anonymization failed")
 
 
+async def outbox_job() -> None:
+    """Send the event letters that are due."""
+    try:
+        async with SessionLocal() as session:
+            count = await send_due(session)
+        if count:
+            logger.info("sent %s queued letters", count)
+    except Exception:
+        logger.exception("sending queued letters failed")
+
+
+async def subscriptions_ending_job() -> None:
+    """Remind people that a plan ends in a few days."""
+    try:
+        async with SessionLocal() as session:
+            count = await subscriptions_ending(session)
+        if count:
+            logger.info("%s plans end soon: reminders queued", count)
+    except Exception:
+        logger.exception("plan reminders failed")
+
+
 async def main() -> None:
     scheduler = AsyncIOScheduler(timezone="Europe/Madrid")
     scheduler.add_job(
@@ -197,6 +223,10 @@ async def main() -> None:
     scheduler.add_job(analytics_cleanup_job, "cron", hour=4, id="analytics_cleanup", coalesce=True)
     scheduler.add_job(gdpr_job, "cron", hour=4, minute=30, id="gdpr_anonymize", coalesce=True)
     scheduler.add_job(expiry_notify_job, "cron", hour=10, id="expiry_notify", coalesce=True)
+    scheduler.add_job(outbox_job, "interval", minutes=OUTBOX_EVERY_MINUTES, id="outbox", coalesce=True)
+    scheduler.add_job(
+        subscriptions_ending_job, "cron", hour=10, minute=15, id="subscriptions_ending", coalesce=True
+    )
     scheduler.start()
     logger.info("worker started")
     await expire_job()  # catch up right after a restart

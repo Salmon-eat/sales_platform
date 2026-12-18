@@ -18,7 +18,8 @@ from app.models.saved_search import FREQUENCY_GAP, MAX_SEARCHES, RETRY_GAP
 from app.search.service import search_listings
 from app.services.chat_notify import _short
 from app.services.letters import Button, Item, Letter
-from app.services.notify import deliver, reachable
+from app.services.notify import reachable
+from app.services.outbox import deliver
 
 log = logging.getLogger("bazarcito.searches")
 
@@ -129,6 +130,7 @@ def new_ads_letter(lang: str, title: str, count: str, cards: list, url: str, sit
     heading, line, button, why = TEXT[lang]
     prefix = f"{site.rstrip('/')}/{url_prefix(lang)}"
     return Letter(
+        kind="new_ads",
         lang=lang,
         subject=SUBJECT[lang].format(title=_short(title, 60)),
         title=heading,
@@ -306,7 +308,7 @@ async def notify_new(session: AsyncSession, redis: Redis, site: str) -> int:
         url = await _url(session, search, site)
         letter = new_ads_letter(lang, search.title, count, fresh[:IN_LETTER], url, site)
 
-        delivered = await deliver(user, letter)
+        delivered = await deliver(session, user, letter)
         if not delivered and reachable(user):
             # the person can get letters but this one did not go (mail down or not set up yet):
             # leave the cursor as it was, so a later run tries again with the same new ads

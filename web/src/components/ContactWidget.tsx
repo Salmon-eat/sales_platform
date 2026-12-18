@@ -13,7 +13,8 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
 import { track } from "@/lib/analytics";
-import { SiteChat, useChatUnread } from "./SiteChat";
+import { supportToken, withoutSupportToken } from "@/lib/support-link";
+import { adoptChatToken, SiteChat, useChatUnread } from "./SiteChat";
 
 type Props = {
   /** phone numbers in any format; the links are built from the digits */
@@ -99,6 +100,16 @@ export function ContactWidget({
   const box = useRef<HTMLDivElement>(null);
   // a manager replied while the window was closed
   const unread = useChatUnread(open && chat);
+
+  // a support letter's button: open the chat on that conversation, in any browser
+  useEffect(() => {
+    const token = supportToken(window.location.search);
+    if (!token) return;
+    adoptChatToken(token);
+    window.history.replaceState(window.history.state, "", withoutSupportToken(window.location.href));
+    setChat(true);
+    setOpen(true);
+  }, []);
 
   useEffect(() => {
     const onOpen = () => setOpen(true);

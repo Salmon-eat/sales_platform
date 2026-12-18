@@ -21,7 +21,7 @@ from app.models import (
 )
 from app.models.i18n import tr
 from app.schemas.resume import ApplyIn, ApplyOut, ResumeIn, ResumeOut
-from app.services import cv, questions
+from app.services import cv, event_notices, questions
 
 # applying twice to the same job in a day is the same application, not a second one
 DUPLICATE_WINDOW = timedelta(hours=24)
@@ -135,6 +135,7 @@ async def apply(session: AsyncSession, user: User, resume: Resume, data: ApplyIn
 
     if file is not None:
         await cv.attach(session, application.id, file)
+    await event_notices.vacancy_answered(session, application, listing)
     await session.commit()
     return ApplyOut(application_id=application.id, duplicate=False, with_file=file is not None)
 

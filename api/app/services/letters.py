@@ -52,7 +52,13 @@ class Letter:
     lang: str
     subject: str
     title: str
+    # which letter this is, for the history of sent letters ("code", "payment_ok", ...)
+    kind: str = ""
+    # which address it goes out from: noreply, info or support (models.email.EMAIL_SENDERS)
+    sender: str = "noreply"
     paragraphs: tuple[str, ...] = ()
+    # a receipt's lines: (what, value), e.g. ("Сума", "4,99 €")
+    facts: tuple[tuple[str, str], ...] = ()
     code: str | None = None
     # one line right under the code: how long it lasts
     code_note: str = ""
@@ -125,6 +131,20 @@ def _items_html(items: tuple[Item, ...]) -> str:
     )
 
 
+def _facts_html(facts: tuple[tuple[str, str], ...]) -> str:
+    rows = "".join(
+        f'<tr><td style="padding:10px 0;border-bottom:1px solid {LINE};font-size:15px;color:{MUTED}">'
+        f"{escape(label)}</td>"
+        f'<td align="right" style="padding:10px 0;border-bottom:1px solid {LINE};font-size:15px;'
+        f'font-weight:700;color:{INK}">{escape(value)}</td></tr>'
+        for label, value in facts
+    )
+    return (
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
+        f'style="margin:8px 0 8px">{rows}</table>'
+    )
+
+
 def _button_html(button: Button) -> str:
     return (
         '<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" '
@@ -158,6 +178,8 @@ def render_html(letter: Letter) -> str:
                 f'<p style="margin:0 0 8px;font-size:15px;line-height:22px;color:{INK};text-align:center">'
                 f"{escape(letter.code_note)}</p>"
             )
+    if letter.facts:
+        body.append(_facts_html(letter.facts))
     if letter.items:
         body.append(_items_html(letter.items))
     if letter.button:
@@ -209,6 +231,9 @@ def render_text(letter: Letter) -> str:
         lines += [letter.code, ""]
         if letter.code_note:
             lines += [letter.code_note, ""]
+    lines += [f"{label}: {value}" for label, value in letter.facts]
+    if letter.facts:
+        lines.append("")
     for item in letter.items:
         lines.append(f"· {item.title}" + (f" — {item.meta}" if item.meta else ""))
         if item.url:

@@ -139,3 +139,18 @@ def login(db: AsyncSession) -> Login:
 @pytest.fixture
 def make(db: AsyncSession) -> Make:
     return Make(db)
+
+
+@pytest.fixture
+def letters(monkeypatch) -> list[tuple[str, str, str]]:
+    """Every letter that would go out, as (to, subject, plain text); the mail service always takes it."""
+    from app.services import mail
+
+    sent: list[tuple[str, str, str]] = []
+
+    async def fake_send(to, letter, sender="noreply"):
+        sent.append((to, letter.subject, letter.text))
+        return None
+
+    monkeypatch.setattr(mail, "try_send", fake_send)
+    return sent

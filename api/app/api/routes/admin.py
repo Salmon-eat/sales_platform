@@ -36,7 +36,7 @@ from app.schemas.application import (
 from app.schemas.common import Page
 from app.schemas.location import AdminLocation
 from app.schemas.taxonomy import AdminSection
-from app.services import contact_requests, questions
+from app.services import contact_requests, event_notices, questions
 from app.services.applications import chat_messages
 from app.services.dashboard import STALE_AFTER
 from app.services.gdpr import anonymize, export_person, person_applications
@@ -320,6 +320,8 @@ async def reply_in_chat(
     if application.status == "new":
         application.status = "in_progress"
     application.updated_at = datetime.now(UTC)
+    await session.flush()
+    await event_notices.support_replied(session, application, message)
     await session.commit()
     return [
         AdminChatMessage.model_validate(m, from_attributes=True)

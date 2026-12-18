@@ -19,6 +19,7 @@ from app.models.contact_request import (
     ContactRequest,
     ContactRequestPhoto,
 )
+from app.models.email import EMAIL_SENDERS, EMAIL_STATUSES, Email
 from app.models.enums import UserRole
 from app.models.listing import (
     CONTRACTS,
@@ -53,6 +54,9 @@ from app.models.user import Favorite, User, UserSession
 __all__ = [
     "RequestDirection",
     "MarketingConsent",
+    "EMAIL_SENDERS",
+    "EMAIL_STATUSES",
+    "Email",
     "ServiceRequest",
     "ServiceRequestEvent",
     "STOP_WORD_GROUPS",

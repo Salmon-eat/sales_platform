@@ -37,6 +37,11 @@ function store(key: string, value: string | null) {
   }
 }
 
+/** A support letter's link brings its conversation: this browser takes it as its own chat. */
+export function adoptChatToken(token: string): void {
+  store(TOKEN_KEY, token);
+}
+
 async function loadMessages(token: string): Promise<ChatMessage[] | null> {
   const res = await fetch(`/v1/chat/${token}`, { cache: "no-store" });
   if (res.status === 404) return null;

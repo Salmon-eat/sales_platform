@@ -24,7 +24,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
 from app.models import Company, Listing, Order, PromoCode, User
-from app.services import pricing
+from app.services import event_notices, pricing
 
 log = logging.getLogger("bazarcito.payments")
 
@@ -162,6 +162,7 @@ async def _settle(session: AsyncSession, order: Order, provider: str, reference:
     order.paid_at = order.paid_at or now
     await _apply(session, order, now)
     order.applied_at = now
+    await event_notices.order_paid(session, order)
 
 
 async def cancel_unpaid(session: AsyncSession, order_id: int) -> bool:

@@ -47,10 +47,12 @@ async def _sign_in(
 
 
 @router.post("/code", status_code=status.HTTP_202_ACCEPTED)
-async def request_code(body: CodeRequestIn, request: Request, redis: RedisDep) -> dict[str, bool]:
+async def request_code(
+    body: CodeRequestIn, request: Request, session: SessionDep, redis: RedisDep
+) -> dict[str, bool]:
     """Send a sign-in code. The answer is the same whether or not the address has an account."""
     await antibot.require_human(body.captcha, client_ip(request))
-    await accounts.send_code(redis, body.email, body.lang)
+    await accounts.send_code(session, redis, body.email, body.lang)
     return {"sent": True}
 
 

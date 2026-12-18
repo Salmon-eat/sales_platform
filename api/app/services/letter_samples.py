@@ -1,7 +1,7 @@
 """Every letter the site sends, filled with example data, so the team can see and test the look.
 
 Each sample is built by the same function the real letter uses: what the admin shows is what people get.
-The new-ads letter takes the newest real ads, so it shows real photos.
+The new-ads and ad-published letters take real recent ads, so they show real photos.
 """
 
 from collections.abc import Callable
@@ -15,6 +15,7 @@ from app.core.config import settings
 from app.models import Listing, ListingTranslation, ServiceRequest
 from app.models.i18n import url_prefix
 from app.search.service import search_listings
+from app.services import event_letters
 from app.services.accounts import code_letter
 from app.services.chat_notify import unread_letter
 from app.services.expiry_notify import message_for
@@ -34,7 +35,8 @@ def _ad(id_: int, title: str, days: int) -> Listing:
     )
 
 
-async def _new_ads(session: AsyncSession, redis: Redis, lang: str) -> Letter:
+async def _recent(session: AsyncSession, redis: Redis, lang: str, count: int) -> list:
+    """The newest real ads, preferring ones with a photo."""
     try:
         found = await search_listings(
             session,
@@ -44,11 +46,16 @@ async def _new_ads(session: AsyncSession, redis: Redis, lang: str) -> Letter:
             category_slug=None,
             location_slug=None,
             raw={},
-            per_page=3,
+            per_page=20,
         )
-        cards = list(found.items)
     except HTTPException:
-        cards = []
+        return []
+    cards = list(found.items)
+    return sorted(cards, key=lambda card: card.photo is None)[:count]
+
+
+async def _new_ads(session: AsyncSession, redis: Redis, lang: str) -> Letter:
+    cards = await _recent(session, redis, lang, 3)
     site = settings.public_site_url.rstrip("/")
     return new_ads_letter(lang, "Valencia", str(len(cards)), cards, f"{site}/{url_prefix(lang)}", site)
 
@@ -76,10 +83,47 @@ PLAIN: dict[str, Callable[[str], Letter]] = {
     "expiring": lambda lang: message_for(lang, [_ad(1, "Seat León 2019", 2), _ad(2, "Piso en Valencia", 3)]),
     "request": _request,
 }
-KINDS = ("code", "messages", "expiring", "new_ads", "request")
+
+# what an event letter is built from, as event_notices would take it
+EVENT_PAYLOADS: dict[str, dict] = {
+    "payment_ok": {
+        "order": 1042,
+        "product": {"es": "Destacar 7 días", "en": "Highlight for 7 days", "uk": "Виділити на 7 днів"},
+        "amount": 499,
+        "currency": "EUR",
+        "days": 7,
+    },
+    "subscription_ending": {"plan": {"es": "Profesional", "uk": "Професійний"}, "ends_on": "2027-01-15"},
+    "ad_published": {"title": "Piso en Valencia", "url": None, "photo": None},
+    "ad_rejected": {"title": "Seat León 2019"},
+    "company_approved": {"name": "Transportes Sol", "slug": "transportes-sol"},
+    "company_rejected": {"name": "Transportes Sol"},
+    "company_verified": {"name": "Transportes Sol", "slug": "transportes-sol"},
+    "job_response": {"title": "Conductor C+E", "name": "Marta García"},
+    "support_reply": {
+        "number": 10428,
+        "text": "Hemos revisado tu anuncio: ya puedes actualizarlo en tu cuenta.",
+        "token": None,
+    },
+}
+KINDS = (*PLAIN, "new_ads", *EVENT_PAYLOADS)
+
+
+async def _published(session: AsyncSession, redis: Redis, lang: str) -> Letter:
+    """With a real recent ad, so the photo shows as people will see it."""
+    payload = dict(EVENT_PAYLOADS["ad_published"])
+    cards = await _recent(session, redis, lang, 1)
+    if cards:
+        card = cards[0]
+        payload |= {"title": card.title, "url": f"/{url_prefix(lang)}/{card.path}", "photo": card.photo}
+    return event_letters.KINDS["ad_published"].build(lang, payload, None)
 
 
 async def sample(kind: str, lang: str, session: AsyncSession, redis: Redis) -> Letter:
     if kind == "new_ads":
         return await _new_ads(session, redis, lang)
+    if kind == "ad_published":
+        return await _published(session, redis, lang)
+    if kind in EVENT_PAYLOADS:
+        return event_letters.KINDS[kind].build(lang, EVENT_PAYLOADS[kind], None)
     return PLAIN[kind](lang)

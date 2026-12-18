@@ -16,7 +16,8 @@ from sqlalchemy.orm import selectinload
 from app.models import Listing, User
 from app.services.chat_notify import _short
 from app.services.letters import Button, Item, Letter
-from app.services.notify import SWITCH_OFF, account_url, deliver, language_of, reachable
+from app.services.notify import SWITCH_OFF, account_url, language_of, reachable
+from app.services.outbox import deliver
 
 log = logging.getLogger("bazarcito.expiry_notify")
 
@@ -103,6 +104,7 @@ def message_for(lang: str, listings: list[Listing]) -> Letter:
         for ad in sorted(listings, key=lambda ad: ad.expires_at)
     )
     return Letter(
+        kind="expiring",
         lang=lang,
         subject=SUBJECT[lang],
         title=title,
@@ -151,7 +153,7 @@ async def notify_expiring(session: AsyncSession) -> int:
     for owner_id, listings in by_owner.items():
         user = owners.get(owner_id)
         if user is not None and reachable(user):
-            told += 1 if await deliver(user, message_for(language_of(user), listings)) else 0
+            told += 1 if await deliver(session, user, message_for(language_of(user), listings)) else 0
         # marked either way: an author we cannot reach must not be retried every day
         for listing in listings:
             listing.expiry_notice_for = listing.expires_at

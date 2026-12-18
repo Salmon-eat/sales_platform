@@ -41,21 +41,9 @@ def code_from(sent: list[tuple[str, str, str]]) -> str:
     return "".join(ch for ch in sent[-1][2] if ch.isdigit())[:6]
 
 
-@pytest.fixture
-def letters(monkeypatch):
-    sent: list[tuple[str, str, str]] = []
-
-    async def fake_send(to, letter):
-        sent.append((to, letter.subject, letter.text))
-        return True
-
-    monkeypatch.setattr(accounts.mail, "send", fake_send)
-    return sent
-
-
-async def test_code_arrives_and_opens_the_account(letters):
+async def test_code_arrives_and_opens_the_account(db, letters):
     redis = FakeRedis()
-    await accounts.send_code(redis, "Olena@Example.com ", "uk")
+    await accounts.send_code(db, redis, "Olena@Example.com ", "uk")
     assert letters[-1][0] == "olena@example.com"
     assert "Ваш код" in letters[-1][1]
     await accounts.check_code(redis, "olena@example.com", code_from(letters))
@@ -65,9 +53,9 @@ async def test_code_arrives_and_opens_the_account(letters):
     assert error.value.detail == "code_expired"
 
 
-async def test_a_wrong_code_is_refused_and_guessing_is_capped(letters):
+async def test_a_wrong_code_is_refused_and_guessing_is_capped(db, letters):
     redis = FakeRedis()
-    await accounts.send_code(redis, "olena@example.com", "es")
+    await accounts.send_code(db, redis, "olena@example.com", "es")
     for _ in range(accounts.MAX_TRIES):
         with pytest.raises(HTTPException) as error:
             await accounts.check_code(redis, "olena@example.com", "000000")
@@ -77,18 +65,18 @@ async def test_a_wrong_code_is_refused_and_guessing_is_capped(letters):
     assert error.value.status_code == 429  # even the right code no longer helps
 
 
-async def test_a_new_code_cannot_be_asked_for_every_second(letters):
+async def test_a_new_code_cannot_be_asked_for_every_second(db, letters):
     redis = FakeRedis()
-    await accounts.send_code(redis, "olena@example.com", "es")
+    await accounts.send_code(db, redis, "olena@example.com", "es")
     with pytest.raises(HTTPException) as error:
-        await accounts.send_code(redis, "olena@example.com", "es")
+        await accounts.send_code(db, redis, "olena@example.com", "es")
     assert error.value.detail == "wait_before_resend"
 
 
-async def test_the_letter_is_written_in_the_visitors_language(letters):
+async def test_the_letter_is_written_in_the_visitors_language(db, letters):
     redis = FakeRedis()
     expected_words = (("es", "Usa este código"), ("en", "Use this one-time code"), ("ru", "одноразовый код"))
     for lang, expected in expected_words:
         redis.ttls.clear()
-        await accounts.send_code(redis, f"{lang}@example.com", lang)
+        await accounts.send_code(db, redis, f"{lang}@example.com", lang)
         assert expected in letters[-1][2]
