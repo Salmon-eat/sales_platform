@@ -18,6 +18,7 @@ from app.api.routes import (
     admin_service_requests,
     admin_stop_words,
     admin_synonyms,
+    admin_tariffs,
     admin_users,
     analytics,
     applications,
@@ -77,6 +78,7 @@ admin_router.include_router(admin_service_requests.router)
 admin_router.include_router(admin_service_requests.directions_router)
 admin_router.include_router(admin_audit.router)
 admin_router.include_router(admin_orders.router)
+admin_router.include_router(admin_tariffs.router)
 admin_router.include_router(posts.admin_router)
 admin_router.include_router(admin_analytics.router)
 admin_router.include_router(admin_users.router)

@@ -38,9 +38,14 @@ async def orders(
             select(Order).where(*conds).order_by(Order.created_at.desc()).limit(limit)
         )
     ).all()
+    # one query for every buyer on the page, not one per order
+    buyer_ids = {o.user_id for o in rows if o.user_id}
+    buyers = {}
+    if buyer_ids:
+        buyers = {u.id: u for u in await session.scalars(select(User).where(User.id.in_(buyer_ids)))}
     out = []
     for order in rows:
-        buyer = await session.get(User, order.user_id) if order.user_id else None
+        buyer = buyers.get(order.user_id) if order.user_id else None
         out.append(
             {
                 "id": order.id,
@@ -53,6 +58,7 @@ async def orders(
                 "listing_id": order.listing_id,
                 "company_id": order.company_id,
                 "buyer": (buyer.name or buyer.email) if buyer else None,
+                "promo_code_id": order.promo_code_id,
                 "note": order.note,
                 "created_at": order.created_at,
                 "paid_at": order.paid_at,
