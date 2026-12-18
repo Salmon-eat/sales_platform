@@ -411,6 +411,14 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
 .popup-top .popup-top__close:focus-visible {
   background: var(--line);
 }
+/* a drop-down with a top row draws its own thin bar (.popup-top__bar): the browser's own scroll bar,
+   with its arrows, would be a second one next to it */
+:has(> .popup-top) {
+  scrollbar-width: none;
+}
+:has(> .popup-top)::-webkit-scrollbar {
+  display: none;
+}
 .popup-top__bar {
   position: absolute;
   right: -4px;
