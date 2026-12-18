@@ -60,11 +60,12 @@ export async function apiFetch<T>(
   if (lang) headers["Accept-Language"] = lang;
   if (clientIp) headers["X-Forwarded-For"] = clientIp;
 
-  const send = () =>
+  const send = (signal?: AbortSignal) =>
     fetch(`${API_URL}/v1${path}`, {
       method,
       headers,
       body: body === undefined ? undefined : JSON.stringify(body),
+      signal,
       ...(revalidate === false || token ? { cache: "no-store" } : { next: { revalidate, tags } }),
     });
   let res: Response;
@@ -74,7 +75,9 @@ export async function apiFetch<T>(
     // a reading request whose kept-alive connection the API had just closed is safe to send once more;
     // without it the header lost its section tabs now and then (the page fell back to no sections)
     if (method !== "GET" || !isClosedConnection(error)) throw error;
-    res = await send();
+    // a signal of its own: Next.js dedupes same GETs during a render, rejected ones too, and would hand
+    // the retry the same failure without asking the API again
+    res = await send(new AbortController().signal);
   }
 
   if (!res.ok) {
