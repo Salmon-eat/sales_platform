@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import DateTime, ForeignKey, Select, String, func, select
+from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Select, String, func, select
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.models.base import Base, TimestampMixin, str_enum
@@ -11,6 +11,7 @@ class User(TimestampMixin, Base):
     """Staff are a whitelist: a manager/admin row with the email must exist before Google sign-in works."""
 
     __tablename__ = "users"
+    __table_args__ = (CheckConstraint("marketing IN ('off', 'asked', 'on')", name="marketing"),)
 
     id: Mapped[int] = mapped_column(primary_key=True)
     email: Mapped[str | None] = mapped_column(String(320), unique=True)
@@ -25,6 +26,11 @@ class User(TimestampMixin, Base):
     phone: Mapped[str | None] = mapped_column(String(20))
     # whether we may email them that a message is waiting; on until they say otherwise
     notify_email: Mapped[bool] = mapped_column(default=True, server_default="true")
+    # the newsletter: "off", "asked" (the confirming letter went out) or "on"; off until they say so
+    # and confirm (app.models.marketing keeps the proof)
+    marketing: Mapped[str] = mapped_column(String(10), default="off", server_default="off")
+    # when the current state began: an ask older than its letter's link no longer confirms
+    marketing_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     # Access is switched off, never deleted, so the name stays in notes and history (admin spec §1).
     is_active: Mapped[bool] = mapped_column(default=True, server_default="true")
     # why it was switched off, so the team remembers and the person can be told

@@ -30,6 +30,7 @@ from app.api.routes import (
     listings,
     locations,
     my,
+    newsletter,
     pages,
     payments,
     posts,
@@ -47,6 +48,7 @@ api_router.include_router(locations.router)
 api_router.include_router(listings.router)
 api_router.include_router(pages.router)
 api_router.include_router(service_requests.router)
+api_router.include_router(newsletter.router)
 api_router.include_router(applications.router)
 api_router.include_router(applications.chat_router)
 api_router.include_router(applications.agency_request_router)

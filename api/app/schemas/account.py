@@ -18,11 +18,14 @@ class CodeRequestIn(EmailIn):
 
 class CodeIn(EmailIn):
     code: str = Field(min_length=4, max_length=8, pattern=r"^\d+$")
+    # the separate, unticked newsletter box of the sign-in form: a confirming letter follows
+    newsletter: bool = False
 
 
 class GoogleLoginIn(BaseModel):
     credential: str = Field(min_length=20, max_length=4096)
     lang: Lang = "es"
+    newsletter: bool = False
 
 
 class AccountOut(BaseModel):
@@ -35,6 +38,12 @@ class AccountOut(BaseModel):
     role: str
     created_at: datetime
     notify_email: bool = True
+    # the newsletter: "off", "asked" (waiting for the letter's link) or "on"
+    marketing: str = "off"
+
+
+class NewsletterIn(BaseModel):
+    on: bool
 
 
 class AccountSession(BaseModel):

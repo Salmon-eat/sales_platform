@@ -35,6 +35,7 @@ from app.models.listing import (
     ListingTranslation,
 )
 from app.models.location import LOCATION_LEVELS, Location, PostalCode, SlugHistory
+from app.models.marketing import MarketingConsent
 from app.models.order import ORDER_STATUSES, PROVIDERS, Order
 from app.models.pages import ContentBlock, SeoPage
 from app.models.post import MAX_BODY, POST_STATUSES, Post
@@ -51,6 +52,7 @@ from app.models.user import Favorite, User, UserSession
 
 __all__ = [
     "RequestDirection",
+    "MarketingConsent",
     "ServiceRequest",
     "ServiceRequestEvent",
     "STOP_WORD_GROUPS",
