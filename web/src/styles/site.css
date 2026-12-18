@@ -1702,6 +1702,7 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 10px 0;
   margin: 16px 0 0;
   padding: 0;
@@ -1717,7 +1718,11 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
   box-shadow: 0 1px 4px rgb(0 0 0 / 0.06);
   color: var(--ink);
   font-size: 14.5px;
-  font-weight: 600;
+  font-weight: 500;
+}
+/* only the number stands out, as in the client's design */
+.home-stats b {
+  font-weight: 700;
 }
 .home-stats li + li {
   margin-left: 33px;
@@ -1730,7 +1735,7 @@ body:has(.home-search) .site-header:not([data-scrolled]) {
   left: -17px;
   top: 25%;
   height: 50%;
-  border-left: 1px solid var(--line);
+  border-left: 1px solid var(--line-strong);
 }
 .home-stats svg {
   color: var(--accent);

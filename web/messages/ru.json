@@ -85,7 +85,7 @@
     "allSectionsOption": "Все разделы",
     "searchButton": "Найти",
     "radiusCityOnly": "Только город",
-    "statsListings": "{count}+ объявлений",
+    "statsListings": "<b>{count}+</b> объявлений",
     "statsSections": "{count, plural, one {# категория} few {# категории} other {# категорий}}",
     "statsVerified": "Объявления проверены",
     "mainTitle": "Основные категории",

@@ -85,7 +85,7 @@
     "allSectionsOption": "All sections",
     "searchButton": "Search",
     "radiusCityOnly": "City only",
-    "statsListings": "{count}+ listings",
+    "statsListings": "<b>{count}+</b> listings",
     "statsSections": "{count, plural, one {# category} other {# categories}}",
     "statsVerified": "Verified listings",
     "mainTitle": "Main categories",

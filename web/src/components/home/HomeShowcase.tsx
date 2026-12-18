@@ -32,7 +32,10 @@ export async function HomeShowcase({ locale, home }: { locale: Locale; home: Hom
             <ul className="home-stats">
               <li>
                 <Tag size={17} aria-hidden />
-                {t("statsListings", { count: number.format(roundedDown(home.totals.listings)) })}
+                {t.rich("statsListings", {
+                  count: number.format(roundedDown(home.totals.listings)),
+                  b: (chunks) => <b>{chunks}</b>,
+                })}
               </li>
               <li>
                 <LayoutGrid size={17} aria-hidden />

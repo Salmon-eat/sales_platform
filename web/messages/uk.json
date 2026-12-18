@@ -85,7 +85,7 @@
     "allSectionsOption": "Усі розділи",
     "searchButton": "Знайти",
     "radiusCityOnly": "Лише місто",
-    "statsListings": "{count}+ оголошень",
+    "statsListings": "<b>{count}+</b> оголошень",
     "statsSections": "{count, plural, one {# категорія} few {# категорії} other {# категорій}}",
     "statsVerified": "Оголошення перевірені",
     "mainTitle": "Основні категорії",

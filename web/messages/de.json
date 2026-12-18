@@ -85,7 +85,7 @@
     "allSectionsOption": "Alle Rubriken",
     "searchButton": "Suchen",
     "radiusCityOnly": "Nur die Stadt",
-    "statsListings": "{count}+ Anzeigen",
+    "statsListings": "<b>{count}+</b> Anzeigen",
     "statsSections": "{count, plural, one {# Kategorie} other {# Kategorien}}",
     "statsVerified": "Geprüfte Anzeigen",
     "mainTitle": "Hauptkategorien",

@@ -85,7 +85,7 @@
     "allSectionsOption": "Todas as secções",
     "searchButton": "Procurar",
     "radiusCityOnly": "Só a cidade",
-    "statsListings": "{count}+ anúncios",
+    "statsListings": "<b>{count}+</b> anúncios",
     "statsSections": "{count, plural, one {# categoria} other {# categorias}}",
     "statsVerified": "Anúncios verificados",
     "mainTitle": "Categorias principais",
