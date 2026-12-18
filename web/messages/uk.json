@@ -83,9 +83,9 @@
     "allSectionsOption": "Усі розділи",
     "searchButton": "Знайти",
     "radiusCityOnly": "Лише місто",
-    "statsListings": "оголошень",
-    "statsToday": "нових сьогодні",
-    "statsSections": "розділів",
+    "statsListings": "{count}+ оголошень",
+    "statsSections": "{count, plural, one {# категорія} few {# категорії} other {# категорій}}",
+    "statsVerified": "Оголошення перевірені",
     "mainTitle": "Основні категорії",
     "mainLead": "Знайдіть на Citobazar саме те, що шукаєте",
     "cards": {

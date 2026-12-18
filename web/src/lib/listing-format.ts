@@ -31,3 +31,11 @@ export function formatSalaryRange(min: number | null, max: number | null, locale
   if (min !== null && max !== null && max !== min) return `${formatEuro(min, locale)}–${formatEuro(max, locale).slice(1)}`;
   return formatEuro((min ?? max) as number, locale);
 }
+
+/** A big count as a round floor for a "6 900+" badge: two leading digits kept, the rest zeroed, so the
+ * badge never claims more than there is and does not change with every new ad. Small counts stay exact. */
+export function roundedDown(count: number): number {
+  if (count < 100) return Math.max(0, Math.floor(count));
+  const step = 10 ** (Math.floor(Math.log10(count)) - 1);
+  return Math.floor(count / step) * step;
+}

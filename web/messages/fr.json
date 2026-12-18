@@ -83,9 +83,9 @@
     "allSectionsOption": "Toutes les rubriques",
     "searchButton": "Rechercher",
     "radiusCityOnly": "Ville uniquement",
-    "statsListings": "annonces",
-    "statsToday": "nouvelles aujourd'hui",
-    "statsSections": "rubriques",
+    "statsListings": "{count}+ annonces",
+    "statsSections": "{count, plural, one {# catégorie} other {# catégories}}",
+    "statsVerified": "Annonces vérifiées",
     "mainTitle": "Catégories principales",
     "mainLead": "Trouvez exactement ce que vous cherchez sur Citobazar",
     "cards": {

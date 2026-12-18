@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+import { LayoutGrid, Plus, ShieldCheck, Tag } from "lucide-react";
 import Link from "@/components/SiteLink";
 import { getTranslations } from "next-intl/server";
 
@@ -10,6 +10,7 @@ import { MainCategories } from "@/components/home/MainCategories";
 import { ProBanner } from "@/components/home/ProBanner";
 import { ViewedHistory } from "@/components/home/ViewedHistory";
 import type { Locale } from "@/i18n/routing";
+import { roundedDown } from "@/lib/listing-format";
 import { localizedPath, prefixed } from "@/lib/routes";
 import type { Home } from "@/lib/types";
 
@@ -28,17 +29,20 @@ export async function HomeShowcase({ locale, home }: { locale: Locale; home: Hom
           <AdSearch sections={home.sections} />
           {/* the client asked for no zero counters: an empty board shows no numbers at all */}
           {home.totals.listings > 0 && (
-            <p className="home-search__stats">
-              <strong>{number.format(home.totals.listings)}</strong> {t("statsListings")}
-              {home.totals.today > 0 && (
-                <>
-                  <span aria-hidden> · </span>
-                  <strong>{number.format(home.totals.today)}</strong> {t("statsToday")}
-                </>
-              )}
-              <span aria-hidden> · </span>
-              <strong>{home.totals.sections}</strong> {t("statsSections")}
-            </p>
+            <ul className="home-stats">
+              <li>
+                <Tag size={17} aria-hidden />
+                {t("statsListings", { count: number.format(roundedDown(home.totals.listings)) })}
+              </li>
+              <li>
+                <LayoutGrid size={17} aria-hidden />
+                {t("statsSections", { count: home.totals.sections })}
+              </li>
+              <li>
+                <ShieldCheck size={17} aria-hidden />
+                {t("statsVerified")}
+              </li>
+            </ul>
           )}
         </div>
       </section>
