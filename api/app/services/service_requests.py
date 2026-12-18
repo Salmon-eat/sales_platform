@@ -37,6 +37,7 @@ from app.schemas.service_request import (
     ServiceRequestIn,
     StaffMember,
 )
+from app.services.letters import Button, Letter
 from app.services.notify import deliver
 
 log = logging.getLogger("bazarcito.service_requests")
@@ -419,19 +420,27 @@ async def history(session: AsyncSession, request_id: int) -> list[dict]:
 NOTICE = {
     "es": (
         "Nueva solicitud ({direction}): {who} (#{number})",
-        "Ha llegado una solicitud ({direction}) de {who}.\n\nÁbrela en el panel: {url}",
+        "Nueva solicitud n.º {number}",
+        "Ha llegado una solicitud ({direction}) de {who}.",
+        "Abrir en el panel",
     ),
     "en": (
         "New request ({direction}): {who} (#{number})",
-        "A request ({direction}) has come in from {who}.\n\nOpen it in the admin: {url}",
+        "New request No. {number}",
+        "A request ({direction}) has come in from {who}.",
+        "Open in the admin",
     ),
     "uk": (
         "Нова заявка ({direction}): {who} (#{number})",
-        "Надійшла заявка ({direction}) від {who}.\n\nВідкрити в адмінці: {url}",
+        "Нова заявка №{number}",
+        "Надійшла заявка ({direction}) від {who}.",
+        "Відкрити в адмінці",
     ),
     "ru": (
         "Новая заявка ({direction}): {who} (#{number})",
-        "Пришла заявка ({direction}) от {who}.\n\nОткрыть в админке: {url}",
+        "Новая заявка №{number}",
+        "Пришла заявка ({direction}) от {who}.",
+        "Открыть в админке",
     ),
 }
 # the direction's name in the letter, in the admin's languages
@@ -471,16 +480,20 @@ DIRECTION_NAMES = {
 }
 
 
-def notice_letter(lang: str, row: ServiceRequest) -> tuple[str, str]:
-    """Subject and text. Only who sent it (the company, or the person): contacts and the request itself
-    stay in the admin."""
+def notice_letter(lang: str, row: ServiceRequest) -> Letter:
+    """Only who sent it (the company, or the person): contacts and the request itself stay in the admin."""
     lang = lang if lang in NOTICE else "es"
-    subject, body = NOTICE[lang]
+    subject, title, line, button = NOTICE[lang]
     who = " ".join((row.company or row.contact_name).split())  # a line break would break the email header
-    direction = DIRECTION_NAMES[lang][row.direction]
+    fields = {"direction": DIRECTION_NAMES[lang][row.direction], "who": who, "number": row.id}
     url = f"{settings.public_site_url.rstrip('/')}/admin/requests/{row.id}"
-    fields = {"direction": direction, "who": who, "number": row.id, "url": url}
-    return subject.format(**fields), body.format(**fields)
+    return Letter(
+        lang=lang,
+        subject=subject.format(**fields),
+        title=title.format(**fields),
+        paragraphs=(line.format(**fields),),
+        button=Button(button, url),
+    )
 
 
 async def notify_staff(session: AsyncSession) -> int:
@@ -502,8 +515,7 @@ async def notify_staff(session: AsyncSession) -> int:
     for row in pending:
         sent = False
         for member in team:
-            subject, body = notice_letter(member.lang, row)
-            sent = await deliver(member, subject, body) or sent
+            sent = await deliver(member, notice_letter(member.lang, row)) or sent
         if sent:
             row.staff_notified_at = datetime.now(UTC)
             # saved at once: if a later request fails, this one is not announced twice

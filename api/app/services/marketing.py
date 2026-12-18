@@ -17,6 +17,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import settings
 from app.models import MarketingConsent, User
 from app.services import mail, notify
+from app.services.letters import Button, Letter, render
 
 # the wording of the consent on the site; bump it when the text changes, the log keeps which one was seen
 TEXT_VERSION = "2026-12-18"
@@ -27,36 +28,70 @@ RESEND_AFTER = timedelta(minutes=10)
 # an unsubscribe link must keep working in any old letter
 UNSUBSCRIBE_SECONDS: int | None = None
 
+# subject, title, what they asked for, the button, what if it was not them
 LETTER = {
-    "es": ("Confirma tu suscripción a Citobazar",
-           "Has pedido recibir novedades y ofertas de Citobazar por correo.\n\n"
-           "Para confirmarlo, abre este enlace:\n{url}\n\n"
-           "Si no lo pediste tú, ignora este mensaje: sin confirmación no te enviaremos nada."),
-    "en": ("Confirm your Citobazar subscription",
-           "You asked to receive Citobazar news and offers by email.\n\n"
-           "To confirm, open this link:\n{url}\n\n"
-           "If it was not you, ignore this message: without confirmation we will send you nothing."),
-    "pt": ("Confirme a sua subscrição da Citobazar",
-           "Pediu para receber novidades e ofertas da Citobazar por e-mail.\n\n"
-           "Para confirmar, abra esta ligação:\n{url}\n\n"
-           "Se não foi você, ignore esta mensagem: sem confirmação não lhe enviaremos nada."),
-    "fr": ("Confirmez votre abonnement à Citobazar",
-           "Vous avez demandé à recevoir les nouveautés et offres de Citobazar par e-mail.\n\n"
-           "Pour confirmer, ouvrez ce lien :\n{url}\n\n"
-           "Si ce n’était pas vous, ignorez ce message : sans confirmation, nous ne vous enverrons rien."),
-    "de": ("Bestätigen Sie Ihr Citobazar-Abo",
-           "Sie möchten Neuigkeiten und Angebote von Citobazar per E-Mail erhalten.\n\n"
-           "Zum Bestätigen öffnen Sie diesen Link:\n{url}\n\n"
-           "Waren Sie das nicht, ignorieren Sie diese Nachricht: ohne Bestätigung senden wir nichts."),
-    "uk": ("Підтвердіть підписку на Citobazar",
-           "Ви попросили надсилати вам новини й пропозиції Citobazar на пошту.\n\n"
-           "Щоб підтвердити, відкрийте посилання:\n{url}\n\n"
-           "Якщо це були не ви, просто проігноруйте лист: без підтвердження ми нічого не надсилатимемо."),
-    "ru": ("Подтвердите подписку на Citobazar",
-           "Вы попросили присылать вам новости и предложения Citobazar на почту.\n\n"
-           "Чтобы подтвердить, откройте ссылку:\n{url}\n\n"
-           "Если это были не вы, просто проигнорируйте письмо: без подтверждения мы ничего не пришлём."),
+    "es": (
+        "Confirma tu suscripción a Citobazar",
+        "Confirma tu suscripción",
+        "Has pedido recibir novedades y ofertas de Citobazar por correo.",
+        "Confirmar suscripción",
+        "Si no lo pediste tú, ignora este mensaje: sin confirmación no te enviaremos nada.",
+    ),
+    "en": (
+        "Confirm your Citobazar subscription",
+        "Confirm your subscription",
+        "You asked to receive Citobazar news and offers by email.",
+        "Confirm subscription",
+        "If it was not you, ignore this message: without confirmation we will send you nothing.",
+    ),
+    "pt": (
+        "Confirme a sua subscrição da Citobazar",
+        "Confirme a sua subscrição",
+        "Pediu para receber novidades e ofertas da Citobazar por e-mail.",
+        "Confirmar subscrição",
+        "Se não foi você, ignore esta mensagem: sem confirmação não lhe enviaremos nada.",
+    ),
+    "fr": (
+        "Confirmez votre abonnement à Citobazar",
+        "Confirmez votre abonnement",
+        "Vous avez demandé à recevoir les nouveautés et offres de Citobazar par e-mail.",
+        "Confirmer l’abonnement",
+        "Si ce n’était pas vous, ignorez ce message : sans confirmation, nous ne vous enverrons rien.",
+    ),
+    "de": (
+        "Bestätigen Sie Ihr Citobazar-Abo",
+        "Bestätigen Sie Ihr Abo",
+        "Sie möchten Neuigkeiten und Angebote von Citobazar per E-Mail erhalten.",
+        "Abo bestätigen",
+        "Waren Sie das nicht, ignorieren Sie diese Nachricht: ohne Bestätigung senden wir nichts.",
+    ),
+    "uk": (
+        "Підтвердіть підписку на Citobazar",
+        "Підтвердіть підписку",
+        "Ви попросили надсилати вам новини й пропозиції Citobazar на пошту.",
+        "Підтвердити підписку",
+        "Якщо це були не ви, просто проігноруйте лист: без підтвердження ми нічого не надсилатимемо.",
+    ),
+    "ru": (
+        "Подтвердите подписку на Citobazar",
+        "Подтвердите подписку",
+        "Вы попросили присылать вам новости и предложения Citobazar на почту.",
+        "Подтвердить подписку",
+        "Если это были не вы, просто проигнорируйте письмо: без подтверждения мы ничего не пришлём.",
+    ),
 }
+
+
+def confirm_letter(lang: str, url: str) -> Letter:
+    subject, title, asked, button, not_you = LETTER[lang]
+    return Letter(
+        lang=lang,
+        subject=subject,
+        title=title,
+        paragraphs=(asked,),
+        button=Button(button, url),
+        notes=(not_you,),
+    )
 
 
 # ------------------------------------------------------------------------------------------------ tokens
@@ -153,8 +188,7 @@ async def ask(session: AsyncSession, user: User, *, source: str, ip: str | None)
     lang = notify.language_of(user)
     # the link names this very ask: a later ask or leaving makes it worthless
     url = notify.newsletter_url(lang, "confirm", make_token("confirm", user.id, stamp(now)))
-    subject, text = LETTER[lang]
-    if not await mail.send(user.email, subject, text.format(url=url)):
+    if not await mail.send(user.email, render(confirm_letter(lang, url))):
         await session.commit()
         return False
     user.marketing, user.marketing_at = "asked", now

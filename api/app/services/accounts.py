@@ -20,6 +20,7 @@ from app.core.config import settings
 from app.models import Company, Resume, SavedSearch, User
 from app.models.enums import UserRole
 from app.services import mail
+from app.services.letters import Letter, render
 from app.services.listings import take_down_owned
 
 log = logging.getLogger("bazarcito.accounts")
@@ -38,21 +39,69 @@ SUBJECT = {
     "uk": "Ваш код входу на Citobazar",
     "ru": "Ваш код входа на Citobazar",
 }
-BODY = {
-    "es": "Tu código es {code}. Caduca en 10 minutos.\n\nSi no lo has pedido, ignora este mensaje.",
-    "en": "Your code is {code}. It expires in 10 minutes.\n\nIf you did not ask for it, ignore this email.",
-    "pt": "O seu código é {code}. É válido durante 10 minutos.\n\nSe não o pediu, ignore esta mensagem.",
+# title, the line above the code, the line under it, the small print
+CODE_TEXT = {
+    "es": (
+        "Acceso a Citobazar",
+        "Usa este código de un solo uso para entrar en tu cuenta.",
+        "El código es válido 10 minutos.",
+        "Si no lo has pedido, ignora este mensaje. No compartas el código con nadie.",
+    ),
+    "en": (
+        "Sign in to Citobazar",
+        "Use this one-time code to sign in to your account.",
+        "The code is valid for 10 minutes.",
+        "If you did not ask for it, ignore this email. Never share the code with anyone.",
+    ),
+    "pt": (
+        "Acesso ao Citobazar",
+        "Use este código de utilização única para entrar na sua conta.",
+        "O código é válido durante 10 minutos.",
+        "Se não o pediu, ignore esta mensagem. Não partilhe o código com ninguém.",
+    ),
     "fr": (
-        "Votre code est {code}. Il expire dans 10 minutes.\n\n"
-        "Si vous ne l'avez pas demandé, ignorez ce message."
+        "Connexion à Citobazar",
+        "Utilisez ce code à usage unique pour vous connecter à votre compte.",
+        "Le code est valable 10 minutes.",
+        "Si vous ne l'avez pas demandé, ignorez ce message. Ne communiquez le code à personne.",
     ),
     "de": (
-        "Ihr Code lautet {code}. Er ist 10 Minuten gültig.\n\n"
-        "Falls Sie ihn nicht angefordert haben, ignorieren Sie diese E-Mail."
+        "Anmeldung bei Citobazar",
+        "Verwenden Sie diesen Einmalcode, um sich in Ihrem Konto anzumelden.",
+        "Der Code ist 10 Minuten gültig.",
+        "Falls Sie ihn nicht angefordert haben, ignorieren Sie diese E-Mail. "
+        "Geben Sie den Code niemandem weiter.",
     ),
-    "uk": "Ваш код: {code}. Він дійсний 10 хвилин.\n\nЯкщо ви його не замовляли, просто проігноруйте лист.",
-    "ru": "Ваш код: {code}. Он действует 10 минут.\n\nЕсли вы его не запрашивали, проигнорируйте письмо.",
+    "uk": (
+        "Вхід у Citobazar",
+        "Використайте цей одноразовий код для входу у свій кабінет.",
+        "Код дійсний 10 хвилин.",
+        "Якщо ви не запитували код, проігноруйте цей лист. Нікому не передавайте код.",
+    ),
+    "ru": (
+        "Вход в Citobazar",
+        "Используйте этот одноразовый код для входа в свой кабинет.",
+        "Код действует 10 минут.",
+        "Если вы не запрашивали код, проигнорируйте письмо. Никому не сообщайте код.",
+    ),
 }
+
+
+def code_letter(lang: str, code: str) -> Letter:
+    """No button back to the site: the person already has the sign-in page open and waiting for the code,
+    and a fresh page there would ask for the address again."""
+    lang = lang if lang in CODE_TEXT else "es"
+    title, intro, valid, ignore = CODE_TEXT[lang]
+    return Letter(
+        lang=lang,
+        subject=SUBJECT[lang],
+        title=title,
+        paragraphs=(intro,),
+        code=code,
+        code_note=valid,
+        notes=(ignore,),
+        preheader=f"{code} · {valid}",
+    )
 
 
 def _key(email: str) -> str:
@@ -82,8 +131,7 @@ async def send_code(redis: Redis, email: str, lang: str) -> None:
         log.error("redis is down, cannot start a sign-in: %r", exc)
         raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "try_again_later") from exc
 
-    text = BODY.get(lang, BODY["es"]).format(code=code)
-    await mail.send(email, SUBJECT.get(lang, SUBJECT["es"]), text)
+    await mail.send(email, render(code_letter(lang, code)))
 
 
 async def check_code(redis: Redis, email: str, code: str) -> None:

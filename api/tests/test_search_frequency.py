@@ -11,6 +11,13 @@ from app.services.searches import due
 from tests.conftest import MemoryRedis
 
 
+def _card(id_: int, title: str) -> SimpleNamespace:
+    """The fields of a search result the letter reads."""
+    return SimpleNamespace(
+        id=id_, title=title, path=f"motor/van-{id_}", photo=None, price=None, salary_min=None, location=None
+    )
+
+
 async def test_each_frequency_waits_its_own_time_after_the_last_letter(db, login, make):
     owner = await login.user()
     now = datetime.now(UTC)
@@ -62,7 +69,7 @@ async def test_a_letter_that_did_not_go_is_tried_again_next_run(db, login, make,
     await db.flush()
 
     async def two_new_ads(*_):
-        return [SimpleNamespace(id=10, title="Van"), SimpleNamespace(id=11, title="Van 2")]
+        return [_card(10, "Van"), _card(11, "Van 2")]
 
     sent_ok = False
 
@@ -93,7 +100,7 @@ async def test_someone_who_switched_letters_off_does_not_hold_the_search_back(db
     await db.flush()
 
     async def one_new_ad(*_):
-        return [SimpleNamespace(id=7, title="Van")]
+        return [_card(7, "Van")]
 
     monkeypatch.setattr(searches, "_matches", one_new_ad)
     assert await searches.notify_new(db, MemoryRedis(), "https://site.test") == 0

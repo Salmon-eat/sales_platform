@@ -15,7 +15,8 @@ from sqlalchemy.orm import selectinload
 
 from app.models import Listing, User
 from app.services.chat_notify import _short
-from app.services.notify import account_url, deliver, language_of, reachable
+from app.services.letters import Button, Item, Letter
+from app.services.notify import SWITCH_OFF, account_url, deliver, language_of, reachable
 
 log = logging.getLogger("bazarcito.expiry_notify")
 
@@ -31,34 +32,49 @@ SUBJECT = {
     "uk": "Ваші оголошення на Citobazar скоро завершаться",
     "ru": "Ваши объявления на Citobazar скоро закончатся",
 }
-BODY = {
+# title, the line above the ads, the word before an ad's end date, the button
+TEXT = {
     "es": (
-        "Estos anuncios dejarán de mostrarse pronto:\n\n{lines}\n\n"
-        "Si siguen vigentes, amplíalos desde tu cuenta: {url}"
+        "Tus anuncios terminan pronto",
+        "Estos anuncios dejarán de mostrarse pronto. Si siguen vigentes, amplíalos.",
+        "Termina el",
+        "Ampliar en mi cuenta",
     ),
     "en": (
-        "These ads will stop showing soon:\n\n{lines}\n\n"
-        "If they are still on, extend them from your account: {url}"
+        "Your ads end soon",
+        "These ads will stop showing soon. If they are still on, extend them.",
+        "Ends on",
+        "Extend in my account",
     ),
     "pt": (
-        "Estes anúncios vão deixar de aparecer em breve:\n\n{lines}\n\n"
-        "Se ainda estiverem válidos, prolongue-os a partir da sua conta: {url}"
+        "Os seus anúncios terminam em breve",
+        "Estes anúncios vão deixar de aparecer em breve. Se ainda estiverem válidos, prolongue-os.",
+        "Termina a",
+        "Prolongar na minha conta",
     ),
     "fr": (
-        "Ces annonces ne seront bientôt plus affichées :\n\n{lines}\n\n"
-        "Si elles sont toujours d'actualité, prolongez-les depuis votre compte : {url}"
+        "Vos annonces se terminent bientôt",
+        "Ces annonces ne seront bientôt plus affichées. Si elles sont toujours d'actualité, prolongez-les.",
+        "Se termine le",
+        "Prolonger dans mon compte",
     ),
     "de": (
-        "Diese Anzeigen werden bald nicht mehr angezeigt:\n\n{lines}\n\n"
-        "Wenn sie noch aktuell sind, verlängern Sie sie in Ihrem Konto: {url}"
+        "Ihre Anzeigen laufen bald ab",
+        "Diese Anzeigen werden bald nicht mehr angezeigt. Wenn sie noch aktuell sind, verlängern Sie sie.",
+        "Endet am",
+        "Im Konto verlängern",
     ),
     "uk": (
-        "Ці оголошення скоро перестануть показуватися:\n\n{lines}\n\n"
-        "Якщо вони ще актуальні, продовжте їх у кабінеті: {url}"
+        "Оголошення скоро завершаться",
+        "Ці оголошення скоро перестануть показуватися. Якщо вони ще актуальні, продовжте їх.",
+        "Завершується",
+        "Продовжити в кабінеті",
     ),
     "ru": (
-        "Эти объявления скоро перестанут показываться:\n\n{lines}\n\n"
-        "Если они ещё актуальны, продлите их в кабинете: {url}"
+        "Объявления скоро закончатся",
+        "Эти объявления скоро перестанут показываться. Если они ещё актуальны, продлите их.",
+        "Заканчивается",
+        "Продлить в кабинете",
     ),
 }
 # the date as people write it in each language; no locale database needed for a day and a month
@@ -71,7 +87,6 @@ DATE = {
     "uk": "%d.%m",
     "ru": "%d.%m",
 }
-LINE = "· {title} ({date})"
 
 
 def title_of(listing: Listing) -> str:
@@ -81,12 +96,21 @@ def title_of(listing: Listing) -> str:
     return first.title if first else f"#{listing.id}"
 
 
-def message_for(lang: str, listings: list[Listing]) -> tuple[str, str]:
-    lines = [
-        LINE.format(title=_short(title_of(item), 80), date=item.expires_at.strftime(DATE[lang]))
-        for item in sorted(listings, key=lambda item: item.expires_at)
-    ]
-    return SUBJECT[lang], BODY[lang].format(lines="\n".join(lines), url=account_url(lang, "ads"))
+def message_for(lang: str, listings: list[Listing]) -> Letter:
+    title, intro, ends, button = TEXT[lang]
+    items = tuple(
+        Item(title=_short(title_of(ad), 80), meta=f"{ends} {ad.expires_at.strftime(DATE[lang])}")
+        for ad in sorted(listings, key=lambda ad: ad.expires_at)
+    )
+    return Letter(
+        lang=lang,
+        subject=SUBJECT[lang],
+        title=title,
+        paragraphs=(intro,),
+        items=items,
+        button=Button(button, account_url(lang, "ads")),
+        notes=(SWITCH_OFF[lang],),
+    )
 
 
 async def ending_soon(session: AsyncSession, now: datetime | None = None) -> list[Listing]:
@@ -120,13 +144,14 @@ async def notify_expiring(session: AsyncSession) -> int:
     for listing in await ending_soon(session):
         by_owner[listing.owner_id].append(listing)  # type: ignore[index]
 
+    owners = {
+        user.id: user for user in await session.scalars(select(User).where(User.id.in_(list(by_owner))))
+    }
     told = 0
     for owner_id, listings in by_owner.items():
-        user = await session.get(User, owner_id)
-        if reachable(user):
-            assert user is not None
-            subject, body = message_for(language_of(user), listings)
-            told += 1 if await deliver(user, subject, body) else 0
+        user = owners.get(owner_id)
+        if user is not None and reachable(user):
+            told += 1 if await deliver(user, message_for(language_of(user), listings)) else 0
         # marked either way: an author we cannot reach must not be retried every day
         for listing in listings:
             listing.expiry_notice_for = listing.expires_at

@@ -66,23 +66,25 @@ def test_an_announced_request_never_shows_as_failed() -> None:
 
 
 def test_the_letter_names_the_sender_and_the_direction_and_links_to_the_admin_only() -> None:
-    subject, body = notice_letter("uk", _row())
-    assert "Transportes Sol" in subject and "персонал" in subject
-    assert body.endswith("/admin/requests/42")
+    letter = notice_letter("uk", _row())
+    assert "Transportes Sol" in letter.subject and "персонал" in letter.subject
+    assert letter.button is not None and letter.button.url.endswith("/admin/requests/42")
+    # contacts and the request itself stay in the admin
+    assert letter.items == ()
 
 
 def test_a_private_person_is_named_by_their_name() -> None:
-    subject, _ = notice_letter("en", _row(direction="realty", company=None, contact_name="Marta"))
+    subject = notice_letter("en", _row(direction="realty", company=None, contact_name="Marta")).subject
     assert subject == "New request (real estate): Marta (#42)"
 
 
 def test_a_line_break_in_the_name_stays_out_of_the_subject() -> None:
-    subject, _ = notice_letter("en", _row(company="Acme\r\nBcc: x@y.z"))
+    subject = notice_letter("en", _row(company="Acme\r\nBcc: x@y.z")).subject
     assert "\n" not in subject and "\r" not in subject
 
 
 def test_a_team_member_in_a_language_the_admin_lacks_gets_spanish() -> None:
-    subject, _ = notice_letter("de", _row())
+    subject = notice_letter("de", _row()).subject
     assert subject.startswith("Nueva solicitud")
 
 

@@ -12,7 +12,8 @@ from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import Conversation, ConversationMessage, User
-from app.services.notify import account_url, deliver, language_of, reachable
+from app.services.letters import Button, Item, Letter
+from app.services.notify import SWITCH_OFF, account_url, deliver, language_of, reachable
 
 log = logging.getLogger("bazarcito.chat_notify")
 
@@ -57,44 +58,24 @@ def _plural(lang: str, count: int) -> str:
     return many
 
 
-BODY = {
-    "es": (
-        "Alguien te ha escrito sobre tus anuncios.\n\n{lines}\n\n"
-        "Responde desde tu cuenta: {url}\n\n"
-        "Si no quieres estos avisos, escríbenos desde la página de contacto."
-    ),
-    "en": (
-        "Somebody wrote to you about your ads.\n\n{lines}\n\n"
-        "Answer from your account: {url}\n\n"
-        "If you would rather not get these, tell us from the contact page."
-    ),
-    "pt": (
-        "Alguém lhe escreveu sobre os seus anúncios.\n\n{lines}\n\n"
-        "Responda a partir da sua conta: {url}\n\n"
-        "Se não quiser estes avisos, escreva-nos a partir da página de contacto."
-    ),
+# title, the line above the messages, the button
+TEXT = {
+    "es": ("Tienes mensajes nuevos", "Alguien te ha escrito sobre tus anuncios.", "Responder en mi cuenta"),
+    "en": ("You have new messages", "Somebody wrote to you about your ads.", "Answer in my account"),
+    "pt": ("Tem mensagens novas", "Alguém lhe escreveu sobre os seus anúncios.", "Responder na minha conta"),
     "fr": (
-        "Quelqu'un vous a écrit au sujet de vos annonces.\n\n{lines}\n\n"
-        "Répondez depuis votre compte : {url}\n\n"
-        "Si vous ne souhaitez plus recevoir ces messages, écrivez-nous depuis la page de contact."
+        "Vous avez de nouveaux messages",
+        "Quelqu'un vous a écrit au sujet de vos annonces.",
+        "Répondre depuis mon compte",
     ),
     "de": (
-        "Jemand hat Ihnen zu Ihren Anzeigen geschrieben.\n\n{lines}\n\n"
-        "Antworten Sie in Ihrem Konto: {url}\n\n"
-        "Wenn Sie diese E-Mails nicht möchten, schreiben Sie uns über die Kontaktseite."
+        "Sie haben neue Nachrichten",
+        "Jemand hat Ihnen zu Ihren Anzeigen geschrieben.",
+        "In meinem Konto antworten",
     ),
-    "uk": (
-        "Вам написали щодо ваших оголошень.\n\n{lines}\n\n"
-        "Відповісти можна в кабінеті: {url}\n\n"
-        "Якщо такі листи не потрібні — напишіть нам зі сторінки контактів."
-    ),
-    "ru": (
-        "Вам написали по вашим объявлениям.\n\n{lines}\n\n"
-        "Ответить можно в кабинете: {url}\n\n"
-        "Если такие письма не нужны — напишите нам со страницы контактов."
-    ),
+    "uk": ("У вас нові повідомлення", "Вам написали щодо ваших оголошень.", "Відповісти в кабінеті"),
+    "ru": ("У вас новые сообщения", "Вам написали по вашим объявлениям.", "Ответить в кабинете"),
 }
-LINE = "· {name}: {text}"
 BUYER_WORD = {
     "es": "Comprador",
     "en": "Buyer",
@@ -151,36 +132,52 @@ async def notify_unread(session: AsyncSession) -> int:
         recipient = chat.other_side(message.sender_id)
         for_person.setdefault(recipient, []).append((message, chat))
 
+    # everyone the letters name, in one query: recipients and the people who wrote to them
+    people_ids = set(for_person) | {m.sender_id for m, _ in pending if m.sender_id}
+    people = {user.id: user for user in await session.scalars(select(User).where(User.id.in_(people_ids)))}
+
     written = 0
     for user_id, items in for_person.items():
-        user = await session.get(User, user_id)
+        user = people.get(user_id)
         ids = [message.id for message, _ in items]
-        if not reachable(user):
+        if user is None or not reachable(user):
             # nobody to write to, or they asked not to be written to: mark and move on
             await _mark(session, ids)
             continue
-        assert user is not None
 
         lang = language_of(user)
-        lines = []
-        for message, chat in items:
-            sender = await session.get(User, message.sender_id) if message.sender_id else None
-            # a name is optional, so describe the sender by their role in this deal
-            role = SELLER_WORD[lang] if chat.is_seller(message.sender_id or 0) else BUYER_WORD[lang]
-            name = (sender.name if sender else None) or role
-            lines.append(LINE.format(name=name, text=_short(message.text)))
-
-        subject = SUBJECT[lang].format(count=len(items), word=_plural(lang, len(items)))
-        body = BODY[lang].format(lines="\n".join(lines), url=account_url(lang, "chats"))
-
-        sent = await deliver(user, subject, body)
-
+        sent = await deliver(
+            user, unread_letter(lang, [_line(lang, message, chat, people) for message, chat in items])
+        )
         # marked either way: a notice that cannot be delivered must not be retried forever
         await _mark(session, ids)
         written += 1 if sent else 0
 
     await session.commit()
     return written
+
+
+def _line(
+    lang: str, message: ConversationMessage, chat: Conversation, people: dict[int, User]
+) -> tuple[str, str]:
+    sender = people.get(message.sender_id) if message.sender_id else None
+    # a name is optional, so describe the sender by their role in this deal
+    role = SELLER_WORD[lang] if chat.is_seller(message.sender_id or 0) else BUYER_WORD[lang]
+    return (sender.name if sender else None) or role, message.text
+
+
+def unread_letter(lang: str, lines: list[tuple[str, str]]) -> Letter:
+    """One letter for every waiting message: (who wrote, what they wrote)."""
+    title, intro, button = TEXT[lang]
+    return Letter(
+        lang=lang,
+        subject=SUBJECT[lang].format(count=len(lines), word=_plural(lang, len(lines))),
+        title=title,
+        paragraphs=(intro,),
+        items=tuple(Item(title=name, meta=_short(text)) for name, text in lines),
+        button=Button(button, account_url(lang, "chats")),
+        notes=(SWITCH_OFF[lang],),
+    )
 
 
 async def _mark(session: AsyncSession, ids: list[int]) -> None:

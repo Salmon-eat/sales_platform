@@ -13,10 +13,11 @@ from sqlalchemy import and_, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import SavedSearch, Section, User
-from app.models.i18n import DEFAULT_LANG, LANGS, url_prefix
+from app.models.i18n import DEFAULT_LANG, LANGS, format_number, url_prefix
 from app.models.saved_search import FREQUENCY_GAP, MAX_SEARCHES, RETRY_GAP
 from app.search.service import search_listings
 from app.services.chat_notify import _short
+from app.services.letters import Button, Item, Letter
 from app.services.notify import deliver, reachable
 
 log = logging.getLogger("bazarcito.searches")
@@ -37,15 +38,84 @@ SUBJECT = {
     "uk": "Нове за вашим пошуком «{title}»",
     "ru": "Новое по вашему поиску «{title}»",
 }
-BODY = {
-    "es": "Han aparecido {count} anuncios nuevos:\n\n{lines}\n\nVer todos: {url}",
-    "en": "{count} new ads have appeared:\n\n{lines}\n\nSee them all: {url}",
-    "pt": "Surgiram {count} anúncios novos:\n\n{lines}\n\nVer todos: {url}",
-    "fr": "{count} nouvelles annonces sont parues :\n\n{lines}\n\nVoir toutes : {url}",
-    "de": "{count} neue Anzeigen sind erschienen:\n\n{lines}\n\nAlle ansehen: {url}",
-    "uk": "Зʼявилося нових оголошень: {count}\n\n{lines}\n\nПодивитися всі: {url}",
-    "ru": "Появилось новых объявлений: {count}\n\n{lines}\n\nПосмотреть все: {url}",
+# title, the line with the count, the button, why the letter came
+TEXT = {
+    "es": (
+        "Anuncios nuevos para tu búsqueda",
+        "Han aparecido {count} anuncios nuevos para «{title}».",
+        "Ver todos",
+        "Recibes este correo porque guardaste esta búsqueda. Puedes desactivar los avisos en tu cuenta.",
+    ),
+    "en": (
+        "New ads for your search",
+        "{count} new ads have appeared for “{title}”.",
+        "See them all",
+        "You get this email because you saved this search. You can switch the alerts off in your account.",
+    ),
+    "pt": (
+        "Anúncios novos para a sua pesquisa",
+        "Surgiram {count} anúncios novos para «{title}».",
+        "Ver todos",
+        "Recebe este e-mail porque guardou esta pesquisa. Pode desativar os avisos na sua conta.",
+    ),
+    "fr": (
+        "Nouvelles annonces pour votre recherche",
+        "{count} nouvelles annonces pour « {title} ».",
+        "Tout voir",
+        "Vous recevez cet e-mail car vous avez enregistré cette recherche. "
+        "Vous pouvez désactiver les alertes dans votre compte.",
+    ),
+    "de": (
+        "Neue Anzeigen zu Ihrer Suche",
+        "{count} neue Anzeigen zu „{title}“.",
+        "Alle ansehen",
+        "Sie erhalten diese E-Mail, weil Sie diese Suche gespeichert haben. "
+        "Sie können die Hinweise in Ihrem Konto abschalten.",
+    ),
+    "uk": (
+        "Нові оголошення за вашим пошуком",
+        "За пошуком «{title}» зʼявилося нових оголошень: {count}.",
+        "Подивитися всі",
+        "Ви отримали цей лист, бо зберегли цей пошук. Вимкнути сповіщення можна в кабінеті.",
+    ),
+    "ru": (
+        "Новые объявления по вашему поиску",
+        "По поиску «{title}» появилось новых объявлений: {count}.",
+        "Посмотреть все",
+        "Вы получили это письмо, потому что сохранили этот поиск. Отключить уведомления можно в кабинете.",
+    ),
 }
+
+
+def _card_meta(card, lang: str) -> str:
+    """Price (or pay) and place: what decides whether the ad is worth a tap."""
+    amount = card.price if card.price is not None else card.salary_min
+    parts = [f"{format_number(amount, lang)} €"] if amount else []
+    if card.location:
+        parts.append(card.location.name)
+    return " · ".join(parts)
+
+
+def new_ads_letter(lang: str, title: str, count: str, cards: list, url: str, site: str) -> Letter:
+    heading, line, button, why = TEXT[lang]
+    prefix = f"{site.rstrip('/')}/{url_prefix(lang)}"
+    return Letter(
+        lang=lang,
+        subject=SUBJECT[lang].format(title=_short(title, 60)),
+        title=heading,
+        paragraphs=(line.format(count=count, title=_short(title, 80)),),
+        items=tuple(
+            Item(
+                title=_short(card.title, 80),
+                meta=_card_meta(card, lang),
+                url=f"{prefix}/{card.path}",
+                photo=card.photo,
+            )
+            for card in cards
+        ),
+        button=Button(button, url),
+        notes=(why,),
+    )
 
 
 async def mine(session: AsyncSession, user: User) -> list[SavedSearch]:
@@ -184,6 +254,10 @@ async def notify_new(session: AsyncSession, redis: Redis, site: str) -> int:
         )
     ).all()
 
+    owners = {
+        user.id: user
+        for user in await session.scalars(select(User).where(User.id.in_({s.user_id for s in searches})))
+    }
     sent = 0
     for search in searches:
         items = await _matches(session, redis, search)
@@ -191,20 +265,19 @@ async def notify_new(session: AsyncSession, redis: Redis, site: str) -> int:
         if not fresh:
             continue
 
-        user = await session.get(User, search.user_id)
+        user = owners.get(search.user_id)
         highest = max(item.id for item in fresh)
         if user is None or not user.is_active:
             search.last_seen_id = highest
             continue
 
         lang = search.lang if search.lang in SUBJECT else "es"
-        lines = "\n".join(f"· {_short(item.title, 80)}" for item in fresh[:IN_LETTER])
-        subject = SUBJECT[lang].format(title=_short(search.title, 60))
         # a full scan means there may be more than were counted: "100+"
         count = f"{len(fresh)}+" if len(fresh) >= SCAN else str(len(fresh))
-        body = BODY[lang].format(count=count, lines=lines, url=await _url(session, search, site))
+        url = await _url(session, search, site)
+        letter = new_ads_letter(lang, search.title, count, fresh[:IN_LETTER], url, site)
 
-        delivered = await deliver(user, subject, body)
+        delivered = await deliver(user, letter)
         if not delivered and reachable(user):
             # the person can get letters but this one did not go (mail down or not set up yet):
             # leave the cursor as it was, so a later run tries again with the same new ads

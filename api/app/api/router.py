@@ -8,6 +8,7 @@ from app.api.routes import (
     admin_audit,
     admin_companies,
     admin_content,
+    admin_letters,
     admin_listings,
     admin_moderation,
     admin_orders,
@@ -89,4 +90,5 @@ admin_router.include_router(admin_synonyms.router)
 admin_router.include_router(admin_stop_words.router)
 admin_router.include_router(admin_other_professions.router)
 admin_router.include_router(admin_content.router)
+admin_router.include_router(admin_letters.router)
 api_router.include_router(admin_router)

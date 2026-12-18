@@ -18,8 +18,8 @@ from tests.test_accounts import FakeRedis
 def letters(monkeypatch):
     sent: list[tuple[str, str, str]] = []
 
-    async def fake_send(to, subject, body):
-        sent.append((to, subject, body))
+    async def fake_send(to, letter):
+        sent.append((to, letter.subject, letter.text))
         return True
 
     monkeypatch.setattr(mail, "send", fake_send)
@@ -148,7 +148,7 @@ async def test_the_log_cannot_be_rewritten_or_emptied(db, login):
 
 
 async def test_a_letter_that_did_not_go_out_records_nothing(api, db, login, monkeypatch):
-    async def broken(to, subject, body):
+    async def broken(to, letter):
         return False
 
     monkeypatch.setattr(mail, "send", broken)

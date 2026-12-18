@@ -1,0 +1,95 @@
+"""The one letter layout: safe with any text, complete in every language, the same in HTML and plain text."""
+
+from app.models.enums import UserRole
+from app.models.i18n import LANGS
+from app.services import mail
+from app.services.letter_samples import KINDS, PLAIN
+from app.services.letters import Button, Item, Letter, absolute, render
+
+
+def _letter(**fields: object) -> Letter:
+    base: dict[str, object] = {"lang": "uk", "subject": "Тема", "title": "Заголовок"}
+    return Letter(**(base | fields))  # type: ignore[arg-type]
+
+
+def test_text_from_people_cannot_break_out_of_the_html() -> None:
+    letter = render(
+        _letter(
+            title="<script>alert(1)</script>",
+            items=(Item(title="<b>Van</b>", meta="a & b", url='https://x.test/"onmouseover="x'),),
+        )
+    )
+    assert "<script>" not in letter.html and "&lt;script&gt;" in letter.html
+    assert "<b>Van</b>" not in letter.html
+    assert '"onmouseover="' not in letter.html
+    # the plain copy is plain: nothing to escape there
+    assert "<script>alert(1)</script>" in letter.text
+
+
+def test_the_plain_copy_carries_everything_needed_without_html() -> None:
+    letter = render(
+        _letter(
+            code="684696",
+            code_note="Код дійсний 10 хвилин.",
+            items=(Item(title="Квартира", meta="900 €", url="https://site.test/ua/a-1"),),
+            button=Button("Відкрити", "https://site.test/ua/kabinet"),
+            notes=("Нікому не передавайте код.",),
+        )
+    )
+    for part in (
+        "684696",
+        "Код дійсний",
+        "Квартира — 900 €",
+        "https://site.test/ua/a-1",
+        "Відкрити: https://site.test/ua/kabinet",
+        "Нікому",
+        "support@",
+    ):
+        assert part in letter.text
+
+
+def test_a_site_path_becomes_a_full_address_and_a_full_one_stays() -> None:
+    assert absolute("/media/2026/12/a.jpg").endswith("/media/2026/12/a.jpg")
+    assert absolute("/media/a.jpg").startswith("http")
+    assert absolute("https://cdn.test/a.jpg") == "https://cdn.test/a.jpg"
+    assert absolute(None) is None
+
+
+def test_every_letter_is_written_in_every_language() -> None:
+    assert set(PLAIN) | {"new_ads"} == set(KINDS)
+    for kind, build in PLAIN.items():
+        for lang in LANGS:
+            letter = build(lang)
+            assert letter.subject and letter.title, (kind, lang)
+            assert "\n" not in letter.subject, (kind, lang)
+            assert render(letter).html.startswith("<!DOCTYPE html>"), (kind, lang)
+
+
+async def test_the_team_sees_each_letter_and_gets_a_test_copy_only_itself(api, login, monkeypatch) -> None:
+    sent: list[tuple[str, str]] = []
+
+    async def fake_send(to, letter):
+        sent.append((to, letter.subject))
+        return True
+
+    monkeypatch.setattr(mail, "send", fake_send)
+    manager = await login.user(UserRole.MANAGER, email="team@example.com")
+    headers = await login.headers(manager)
+
+    shown = await api.get("/v1/admin/letters/code", params={"lang": "uk"}, headers=headers)
+    assert shown.status_code == 200 and "684696" in shown.json()["html"]
+    assert (
+        await api.get("/v1/admin/letters/new_ads", params={"lang": "es"}, headers=headers)
+    ).status_code == 200
+
+    test = await api.post("/v1/admin/letters/messages/test", params={"lang": "en"}, headers=headers)
+    assert test.json() == {"sent_to": "team@example.com"}
+    assert sent == [("team@example.com", "You have 2 new messages on Citobazar")]
+
+
+async def test_a_visitor_cannot_open_the_letters(api, login) -> None:
+    visitor = await login.user()
+    answer = await api.get(
+        "/v1/admin/letters/code", params={"lang": "es"}, headers=await login.headers(visitor)
+    )
+    assert answer.status_code in (401, 403)
