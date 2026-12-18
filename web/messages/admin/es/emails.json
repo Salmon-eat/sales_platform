@@ -1,0 +1,22 @@
+{
+  "title": "Historial de envíos",
+  "subtitle": "Cada correo que el sitio envió, tiene en cola o no pudo enviar. No guardamos los correos, solo a quién, qué y cuándo.",
+  "searchPlaceholder": "Correo o n.º de persona",
+  "kind": "Tipo de correo",
+  "anyKind": "Todos los tipos",
+  "empty": "No se encontraron correos.",
+  "letter": "Correo",
+  "to": "Para",
+  "status": "Estado",
+  "when": "Cuándo",
+  "status_queued": "En cola",
+  "status_sent": "Enviado",
+  "status_failed": "Fallido",
+  "status_skipped": "Omitido",
+  "sender_noreply": "no-reply@",
+  "sender_info": "info@",
+  "sender_support": "support@",
+  "attempts": "intentos: {count}",
+  "sentAt": "enviado {date}",
+  "nextAt": "próximo intento {date}"
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Send history",
+  "subtitle": "Every letter the site sent, has queued or could not send. The letters themselves are not kept, only to whom, what and when.",
+  "searchPlaceholder": "Email or person №",
+  "kind": "Letter type",
+  "anyKind": "All types",
+  "empty": "No letters found.",
+  "letter": "Letter",
+  "to": "To",
+  "status": "Status",
+  "when": "When",
+  "status_queued": "Queued",
+  "status_sent": "Sent",
+  "status_failed": "Failed",
+  "status_skipped": "Skipped",
+  "sender_noreply": "no-reply@",
+  "sender_info": "info@",
+  "sender_support": "support@",
+  "attempts": "attempts: {count}",
+  "sentAt": "sent {date}",
+  "nextAt": "next try {date}"
+}

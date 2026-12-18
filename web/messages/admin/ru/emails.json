@@ -1,0 +1,22 @@
+{
+  "title": "История отправок",
+  "subtitle": "Каждое письмо, которое сайт отправил, ждёт очереди или не смог отправить. Сами письма не храним, только кому, что и когда.",
+  "searchPlaceholder": "Почта или № человека",
+  "kind": "Вид письма",
+  "anyKind": "Все виды",
+  "empty": "Писем не найдено.",
+  "letter": "Письмо",
+  "to": "Кому",
+  "status": "Статус",
+  "when": "Когда",
+  "status_queued": "В очереди",
+  "status_sent": "Отправлено",
+  "status_failed": "Не удалось",
+  "status_skipped": "Пропущено",
+  "sender_noreply": "no-reply@",
+  "sender_info": "info@",
+  "sender_support": "support@",
+  "attempts": "попыток: {count}",
+  "sentAt": "отправлено {date}",
+  "nextAt": "следующая попытка {date}"
+}

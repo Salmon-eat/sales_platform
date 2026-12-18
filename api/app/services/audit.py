@@ -45,6 +45,8 @@ SENSITIVE_READS = frozenset(
         # requests to the team come from private persons too: a name, a phone, their situation
         "/admin/requests",
         "/admin/requests/{request_id}",
+        # the send history shows whom each letter went to
+        "/admin/emails",
     }
 )
 

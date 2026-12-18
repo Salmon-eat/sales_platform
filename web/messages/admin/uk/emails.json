@@ -1,0 +1,22 @@
+{
+  "title": "Історія відправлень",
+  "subtitle": "Кожен лист, який сайт надіслав, чекає черги або не зміг надіслати. Самих листів не зберігаємо, лише кому, що й коли.",
+  "searchPlaceholder": "Пошта або № людини",
+  "kind": "Вид листа",
+  "anyKind": "Усі види",
+  "empty": "Листів не знайдено.",
+  "letter": "Лист",
+  "to": "Кому",
+  "status": "Статус",
+  "when": "Коли",
+  "status_queued": "У черзі",
+  "status_sent": "Надіслано",
+  "status_failed": "Не вдалося",
+  "status_skipped": "Пропущено",
+  "sender_noreply": "no-reply@",
+  "sender_info": "info@",
+  "sender_support": "support@",
+  "attempts": "спроб: {count}",
+  "sentAt": "надіслано {date}",
+  "nextAt": "наступна спроба {date}"
+}
