@@ -1,0 +1,47 @@
+{
+  "title": "Subscriptions",
+  "subtitle": "Plans switched on by hand: payments on the site are not open yet. Nothing renews by itself.",
+  "total": "{count} listed",
+  "assignedDone": "Plan switched on.",
+  "cancelledDone": "Subscription cancelled.",
+  "badField": "Check the field “{field}”.",
+  "errors": {
+    "failed": "Something went wrong. Try again.",
+    "forbidden": "Only admins can switch plans on and off.",
+    "unknown_plan": "There is no such plan.",
+    "unknown_user": "Nobody on the site has this email.",
+    "unknown_company": "There is no firm with this number.",
+    "email_or_company": "Give either an email or a firm number.",
+    "already_cancelled": "The subscription is already cancelled.",
+    "not_found": "Subscription not found."
+  },
+  "assign": "Switch a plan on by hand",
+  "field": {
+    "email": "Person’s email",
+    "company_id": "or firm number",
+    "plan_key": "Plan",
+    "months": "Months",
+    "starts_on": "From",
+    "note": "Note",
+    "who": "Email or firm (just one)"
+  },
+  "pickPlan": "Choose a plan",
+  "assignHint": "The price is recorded as it is in the plan now; a later price change does not touch it.",
+  "assignButton": "Switch on",
+  "status_active": "Active",
+  "status_expired": "Ended",
+  "status_cancelled": "Cancelled",
+  "all": "All",
+  "empty": "No subscriptions yet.",
+  "col": {
+    "who": "Who",
+    "plan": "Plan",
+    "price": "Price",
+    "dates": "Dates",
+    "status": "Status",
+    "note": "Note"
+  },
+  "person": "person #{id}",
+  "firm": "firm #{id}",
+  "cancel": "Cancel"
+}

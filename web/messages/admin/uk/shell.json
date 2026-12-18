@@ -17,11 +17,13 @@
   "companies": "Компанії",
   "reports": "Скарги",
   "reviews": "Відгуки",
-  "orders": "Замовлення",
+  "orders": "Платежі",
   "posts": "Блог",
   "stopWords": "Стоп-слова",
   "otherProfessions": "Інші професії",
   "content": "Тексти сторінок",
   "people": "Відвідувачі",
-  "searchWords": "Слова пошуку"
+  "searchWords": "Слова пошуку",
+  "tariffs": "Тарифи",
+  "subscriptions": "Підписки"
 }

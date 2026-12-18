@@ -1,0 +1,47 @@
+{
+  "title": "Suscripciones",
+  "subtitle": "Tarifas activadas a mano: el pago en el sitio aún no está abierto. Nada se renueva solo.",
+  "total": "{count} en la lista",
+  "assignedDone": "Tarifa activada.",
+  "cancelledDone": "Suscripción cancelada.",
+  "badField": "Revisa el campo «{field}».",
+  "errors": {
+    "failed": "Algo salió mal. Inténtalo de nuevo.",
+    "forbidden": "Solo los administradores pueden activar y cancelar tarifas.",
+    "unknown_plan": "No existe esa tarifa.",
+    "unknown_user": "Nadie en el sitio tiene ese correo.",
+    "unknown_company": "No hay ninguna empresa con ese número.",
+    "email_or_company": "Indica un correo o un número de empresa, no los dos.",
+    "already_cancelled": "La suscripción ya está cancelada.",
+    "not_found": "No se encontró la suscripción."
+  },
+  "assign": "Activar una tarifa a mano",
+  "field": {
+    "email": "Correo de la persona",
+    "company_id": "o número de empresa",
+    "plan_key": "Tarifa",
+    "months": "Meses",
+    "starts_on": "Desde",
+    "note": "Nota",
+    "who": "Correo o empresa (solo uno)"
+  },
+  "pickPlan": "Elige una tarifa",
+  "assignHint": "Se guarda el precio actual de la tarifa; un cambio de precio posterior no lo toca.",
+  "assignButton": "Activar",
+  "status_active": "Activas",
+  "status_expired": "Terminadas",
+  "status_cancelled": "Canceladas",
+  "all": "Todas",
+  "empty": "Aún no hay suscripciones.",
+  "col": {
+    "who": "Para",
+    "plan": "Tarifa",
+    "price": "Precio",
+    "dates": "Fechas",
+    "status": "Estado",
+    "note": "Nota"
+  },
+  "person": "persona #{id}",
+  "firm": "empresa #{id}",
+  "cancel": "Cancelar"
+}

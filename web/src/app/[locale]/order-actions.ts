@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 
 import { accountToken } from "@/lib/account";
-import { ApiError, apiFetch } from "@/lib/api";
+import { ApiError, apiFetch, TARIFFS_TAG } from "@/lib/api";
 import type { Order, ServicePrices } from "@/lib/types";
 
 function reason(error: unknown): string {
@@ -16,7 +16,7 @@ function reason(error: unknown): string {
 
 /** The price list is the same for everybody, so it is cached like any other public data. */
 export async function getPrices(lang: string): Promise<ServicePrices> {
-  return apiFetch<ServicePrices>(`/services?lang=${lang}`, { revalidate: 300 }).catch(() => ({
+  return apiFetch<ServicePrices>(`/services?lang=${lang}`, { revalidate: 300, tags: [TARIFFS_TAG] }).catch(() => ({
     products: [],
     card_payments: false,
   }));

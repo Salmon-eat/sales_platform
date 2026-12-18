@@ -71,7 +71,13 @@ export async function ProTariffsPage({ locale }: { locale: Locale }) {
             }
           >
             <h2 className="tariff__name">{plan.name}</h2>
-            <strong className="tariff__price">
+            <strong
+              className={
+                plan.price === null
+                  ? "tariff__price tariff__price--text"
+                  : "tariff__price"
+              }
+            >
               {plan.price === null ? (
                 t("individual")
               ) : (

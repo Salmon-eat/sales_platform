@@ -145,8 +145,13 @@ export function getListingStats(category?: string) {
  * the admin switches off soon stops showing its block. */
 export const getRequestDirections = cache(() => apiFetch<RequestDirection[]>("/request-directions", { revalidate: 60 }));
 
+/** The price lists and the promote buttons: the admin refreshes this tag when a price changes. */
+export const TARIFFS_TAG = "tariffs";
+
 /** Both price lists, with names and features in the visitor's language. */
-export const getTariffs = cache((lang: string) => apiFetch<Tariffs>(`/tariffs?lang=${lang}`, { revalidate: 300 }));
+export const getTariffs = cache((lang: string) =>
+  apiFetch<Tariffs>(`/tariffs?lang=${lang}`, { revalidate: 300, tags: [TARIFFS_TAG] }),
+);
 
 export const getTaxonomy = cache((lang: string) => apiFetch<Taxonomy>(`/taxonomy?lang=${lang}`, { revalidate: 300 }));
 

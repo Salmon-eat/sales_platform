@@ -17,11 +17,13 @@
   "companies": "Компании",
   "reports": "Жалобы",
   "reviews": "Отзывы",
-  "orders": "Заказы",
+  "orders": "Платежи",
   "posts": "Блог",
   "stopWords": "Стоп-слова",
   "otherProfessions": "Другие профессии",
   "content": "Тексты страниц",
   "people": "Посетители",
-  "searchWords": "Слова поиска"
+  "searchWords": "Слова поиска",
+  "tariffs": "Тарифы",
+  "subscriptions": "Подписки"
 }

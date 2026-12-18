@@ -25,6 +25,8 @@ import type companiesMessages from "./uk/companies.json";
 import type contentMessages from "./uk/content.json";
 import type otherProfessions from "./uk/otherProfessions.json";
 import type stopWords from "./uk/stopWords.json";
+import type subscriptions from "./uk/subscriptions.json";
+import type tariffs from "./uk/tariffs.json";
 import type users from "./uk/users.json";
 
 export const ADMIN_NAMESPACES = [
@@ -49,6 +51,8 @@ export const ADMIN_NAMESPACES = [
   "content",
   "people",
   "companies",
+  "tariffs",
+  "subscriptions",
 ] as const;
 
 export type AdminMessages = {
@@ -73,6 +77,8 @@ export type AdminMessages = {
   content: typeof contentMessages;
   companies: typeof companiesMessages;
   people: typeof people;
+  tariffs: typeof tariffs;
+  subscriptions: typeof subscriptions;
 };
 
 /** A site language the admin has no texts for (the site layout loads these too) gets the Spanish ones. */

@@ -17,11 +17,13 @@
   "companies": "Empresas",
   "reports": "Denuncias",
   "reviews": "Opiniones",
-  "orders": "Pedidos",
+  "orders": "Pagos",
   "posts": "Blog",
   "stopWords": "Palabras de alerta",
   "otherProfessions": "Otras profesiones",
   "content": "Textos de páginas",
   "people": "Usuarios",
-  "searchWords": "Palabras de búsqueda"
+  "searchWords": "Palabras de búsqueda",
+  "tariffs": "Tarifas",
+  "subscriptions": "Suscripciones"
 }

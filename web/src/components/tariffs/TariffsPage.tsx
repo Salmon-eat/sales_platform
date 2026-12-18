@@ -53,7 +53,11 @@ export async function TariffsPage({ locale }: { locale: Locale }) {
 
   const price = (plan: Plan) => {
     if (plan.price === null)
-      return <strong className="tariff__price">{t("individual")}</strong>;
+      return (
+        <strong className="tariff__price tariff__price--text">
+          {t("individual")}
+        </strong>
+      );
     return (
       <strong className="tariff__price">
         {formatMoney(plan.price, locale)}

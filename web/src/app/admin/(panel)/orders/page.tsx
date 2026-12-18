@@ -6,6 +6,8 @@ import { cancelOrder, markOrderPaid } from "../../orders-actions";
 type Order = {
   id: number;
   product: string;
+  /** in the admin's language, from the price list; null when the extra is no longer sold */
+  product_name: string | null;
   days: number;
   amount: number;
   currency: string;
@@ -28,7 +30,7 @@ export default async function OrdersPage({
   const { ok, error } = await searchParams;
   const t = await adminT("orders");
   const locale = await getAdminLocale();
-  const orders = await adminFetch<Order[]>("/admin/orders");
+  const orders = await adminFetch<Order[]>(`/admin/orders?lang=${locale}`);
   const money = new Intl.NumberFormat(locale, { style: "currency", currency: "EUR" });
   const when = new Intl.DateTimeFormat(locale, {
     dateStyle: "short",
@@ -72,7 +74,7 @@ export default async function OrdersPage({
             {orders.map((order) => (
               <tr key={order.id}>
                 <td>
-                  {t(`product_${order.product}` as "product_bump")}
+                  {order.product_name ?? order.product}
                   <div className="muted small">
                     {order.listing_id ? `#${order.listing_id}` : ""}
                     {order.company_id ? `${t("company")} #${order.company_id}` : ""}

@@ -1,5 +1,5 @@
 {
-  "title": "Заказы",
+  "title": "Платежи",
   "subtitle": "Платные услуги: поднятие, выделение, топ. Перевод подтверждаем здесь.",
   "empty": "Заказов ещё не было.",
   "waiting": "{count} ждут оплаты",
@@ -17,15 +17,12 @@
   "cancel": "Отменить",
   "notePlaceholder": "Реквизиты перевода",
   "paidAt": "оплачено {date}",
-  "product_bump": "Поднятие",
-  "product_highlight_7": "Выделение, неделя",
-  "product_top_7": "Топ раздела, неделя",
-  "product_company_top_30": "Фирма в топе, месяц",
   "status_new": "Ждёт оплаты",
   "status_paid": "Оплачено",
   "status_failed": "Не прошло",
   "status_refunded": "Возвращено",
   "status_cancelled": "Отменено",
   "provider_card": "карта",
-  "provider_manual": "перевод"
+  "provider_manual": "перевод",
+  "provider_promo": "промокод"
 }

@@ -17,11 +17,13 @@
   "companies": "Companies",
   "reports": "Reports",
   "reviews": "Reviews",
-  "orders": "Orders",
+  "orders": "Payments",
   "posts": "Blog",
   "stopWords": "Stop words",
   "otherProfessions": "Other trades",
   "content": "Page texts",
   "people": "Visitors",
-  "searchWords": "Search words"
+  "searchWords": "Search words",
+  "tariffs": "Pricing",
+  "subscriptions": "Subscriptions"
 }

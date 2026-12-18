@@ -1,5 +1,5 @@
 {
-  "title": "Замовлення",
+  "title": "Платежі",
   "subtitle": "Платні послуги: підняття, виділення, топ. Переказ підтверджуємо тут.",
   "empty": "Замовлень ще не було.",
   "waiting": "{count} чекають оплати",
@@ -17,15 +17,12 @@
   "cancel": "Скасувати",
   "notePlaceholder": "Реквізити переказу",
   "paidAt": "оплачено {date}",
-  "product_bump": "Підняття",
-  "product_highlight_7": "Виділення, тиждень",
-  "product_top_7": "Топ розділу, тиждень",
-  "product_company_top_30": "Фірма в топі, місяць",
   "status_new": "Чекає оплати",
   "status_paid": "Оплачено",
   "status_failed": "Не пройшло",
   "status_refunded": "Повернено",
   "status_cancelled": "Скасовано",
   "provider_card": "картка",
-  "provider_manual": "переказ"
+  "provider_manual": "переказ",
+  "provider_promo": "промокод"
 }

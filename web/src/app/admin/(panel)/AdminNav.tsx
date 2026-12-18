@@ -16,6 +16,8 @@ type Key =
   | "reports"
   | "reviews"
   | "orders"
+  | "tariffs"
+  | "subscriptions"
   | "posts"
   | "listings"
   | "links"
@@ -38,6 +40,8 @@ const ITEMS: Item[] = [
   { href: "/admin/reviews", label: "reviews", area: "team" },
   { href: "/admin/listings", label: "listings", area: "staff" },
   { href: "/admin/orders", label: "orders", area: "staff" },
+  { href: "/admin/tariffs", label: "tariffs", area: "staff" },
+  { href: "/admin/subscriptions", label: "subscriptions", area: "staff" },
   { href: "/admin/posts", label: "posts", area: "staff" },
   { href: "/admin/links", label: "links", area: "staff" },
   { href: "/admin/search-words", label: "searchWords", area: "staff" },
