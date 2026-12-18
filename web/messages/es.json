@@ -649,8 +649,7 @@
       "notifySetup": "Configurar",
       "deleteText": "La cuenta y todos tus datos se borrarán para siempre.",
       "newsletter": "Boletín de novedades",
-      "newsletterAsked": "Te hemos enviado un correo a {email}. Abre el enlace para confirmar la suscripción.",
-      "newsletterText": "Novedades y ofertas de Citobazar por correo. La suscripción solo se activa al confirmarla con el enlace del correo; puedes darte de baja cuando quieras aquí o con el enlace de cada correo."
+      "newsletterText": "Novedades y ofertas de Citobazar por correo. Solo si lo activas tú; puedes darte de baja cuando quieras aquí o con el enlace de cada correo."
     }
   },
   "services": {
@@ -1753,14 +1752,11 @@
     "onRequest": "Bajo consulta"
   },
   "newsletter": {
-    "confirmText": "Confirma que quieres recibir novedades y ofertas de Citobazar en este correo.",
-    "confirmButton": "Confirmar suscripción",
     "leaveText": "¿Dejar de recibir novedades y ofertas de Citobazar?",
     "leaveButton": "Darme de baja",
     "about": "El boletín se gestiona en tu cuenta, en «Notificaciones».",
     "settings": "Ajustes de notificaciones",
     "result": {
-      "confirmed": "Listo, suscripción confirmada. Puedes darte de baja cuando quieras.",
       "left": "Listo, te has dado de baja. No te enviaremos más el boletín.",
       "expired": "El enlace ha caducado o ya no es válido. Puedes gestionar el boletín desde tu cuenta."
     }

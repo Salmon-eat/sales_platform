@@ -649,8 +649,7 @@
       "notifySetup": "Settings",
       "deleteText": "Your account and all your data will be deleted for good.",
       "newsletter": "Newsletter",
-      "newsletterAsked": "We sent an email to {email}. Open the link in it to confirm your subscription.",
-      "newsletterText": "Citobazar news and offers by email. The subscription starts only once you confirm it by the link in the email; you can leave at any time here or by the link in every email."
+      "newsletterText": "Citobazar news and offers by email. Only if you switch it on; leave any time here or with the link in every letter."
     }
   },
   "services": {
@@ -1753,14 +1752,11 @@
     "onRequest": "On request"
   },
   "newsletter": {
-    "confirmText": "Confirm that you want Citobazar news and offers at this email address.",
-    "confirmButton": "Confirm subscription",
     "leaveText": "Stop receiving Citobazar news and offers?",
     "leaveButton": "Unsubscribe",
     "about": "The newsletter is managed in your account, under “Notifications”.",
     "settings": "Notification settings",
     "result": {
-      "confirmed": "Done, your subscription is confirmed. You can unsubscribe at any time.",
       "left": "Done, you have unsubscribed. We will not send you the newsletter any more.",
       "expired": "This link has expired or is no longer valid. You can manage the newsletter in your account."
     }

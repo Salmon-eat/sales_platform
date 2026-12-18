@@ -649,8 +649,7 @@
       "notifySetup": "Configurar",
       "deleteText": "A conta e todos os seus dados serão apagados para sempre.",
       "newsletter": "Newsletter",
-      "newsletterAsked": "Enviámos um e-mail para {email}. Abra a ligação para confirmar a subscrição.",
-      "newsletterText": "Novidades e ofertas da Citobazar por e-mail. A subscrição só fica ativa depois de a confirmar pela ligação do e-mail; pode cancelar quando quiser aqui ou pela ligação de cada e-mail."
+      "newsletterText": "Novidades e ofertas da Citobazar por e-mail. Só se a ativar; pode cancelar quando quiser aqui ou pela ligação em cada e-mail."
     }
   },
   "services": {
@@ -1753,14 +1752,11 @@
     "onRequest": "Sob consulta"
   },
   "newsletter": {
-    "confirmText": "Confirme que quer receber novidades e ofertas da Citobazar neste e-mail.",
-    "confirmButton": "Confirmar subscrição",
     "leaveText": "Deixar de receber novidades e ofertas da Citobazar?",
     "leaveButton": "Cancelar subscrição",
     "about": "A newsletter gere-se na sua conta, em «Notificações».",
     "settings": "Definições de notificações",
     "result": {
-      "confirmed": "Pronto, subscrição confirmada. Pode cancelar quando quiser.",
       "left": "Pronto, cancelou a subscrição. Não lhe enviaremos mais a newsletter.",
       "expired": "A ligação expirou ou já não é válida. Pode gerir a newsletter na sua conta."
     }

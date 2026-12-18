@@ -649,8 +649,7 @@
       "notifySetup": "Einstellen",
       "deleteText": "Ihr Konto und alle Ihre Daten werden endgültig gelöscht.",
       "newsletter": "Newsletter",
-      "newsletterAsked": "Wir haben eine E-Mail an {email} gesendet. Öffnen Sie den Link darin, um das Abo zu bestätigen.",
-      "newsletterText": "Neuigkeiten und Angebote von Citobazar per E-Mail. Das Abo gilt erst nach der Bestätigung über den Link in der E-Mail; abbestellen können Sie jederzeit hier oder über den Link in jeder E-Mail."
+      "newsletterText": "Neuigkeiten und Angebote von Citobazar per E-Mail. Nur wenn Sie es einschalten; abmelden jederzeit hier oder über den Link in jeder E-Mail."
     }
   },
   "services": {
@@ -1753,14 +1752,11 @@
     "onRequest": "Auf Anfrage"
   },
   "newsletter": {
-    "confirmText": "Bestätigen Sie, dass Sie Neuigkeiten und Angebote von Citobazar an diese Adresse erhalten möchten.",
-    "confirmButton": "Abo bestätigen",
     "leaveText": "Keine Neuigkeiten und Angebote von Citobazar mehr erhalten?",
     "leaveButton": "Abbestellen",
     "about": "Den Newsletter verwalten Sie in Ihrem Konto unter „Benachrichtigungen“.",
     "settings": "Benachrichtigungen einstellen",
     "result": {
-      "confirmed": "Erledigt, Ihr Abo ist bestätigt. Sie können es jederzeit abbestellen.",
       "left": "Erledigt, Sie haben abbestellt. Wir senden Ihnen den Newsletter nicht mehr.",
       "expired": "Der Link ist abgelaufen oder nicht mehr gültig. Den Newsletter verwalten Sie in Ihrem Konto."
     }
